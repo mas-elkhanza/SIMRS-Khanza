@@ -5,6 +5,13 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import java.awt.Desktop;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileWriter;
+import javax.swing.text.Document;
+import javax.swing.text.html.HTMLEditorKit;
+import javax.swing.text.html.StyleSheet;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
@@ -40,6 +47,23 @@ public class InventarisSuplier extends javax.swing.JDialog {
     public InventarisSuplier(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        HTMLEditorKit kit = new HTMLEditorKit();
+        LoadHTML.setEditable(true);
+        LoadHTML.setEditorKit(kit);
+        StyleSheet styleSheet = kit.getStyleSheet();
+        styleSheet.addRule(
+                ".isi td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-bottom: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                ".isi2 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#323232;}"+
+                ".isi3 td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                ".isi4 td{font: 11px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                ".isi5 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#AA0000;}"+
+                ".isi6 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#FF0000;}"+
+                ".isi7 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#C8C800;}"+
+                ".isi8 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#00AA00;}"+
+                ".isi9 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#969696;}"
+        );
+        Document doc = kit.createDefaultDocument();
+        LoadHTML.setDocument(doc);
 
         Object[] row={"Kode Supplier","Nama Supplier","Alamat Supplier","Kota","No.Telp","Nama Bank","No.Rekening"};
         tabMode=new DefaultTableModel(null,row){
@@ -92,6 +116,9 @@ public class InventarisSuplier extends javax.swing.JDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        LoadHTML = new widget.editorpane();
+        LoadHTML.setBorder(null);
+        LoadHTML.setName("LoadHTML"); // NOI18N
         internalFrame1 = new widget.InternalFrame();
         jPanel2 = new javax.swing.JPanel();
         panelisi2 = new widget.panelisi();
@@ -623,22 +650,212 @@ public class InventarisSuplier extends javax.swing.JDialog {
             JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             BtnBatal.requestFocus();
         }else if(tabMode.getRowCount()!=0){
-            Map<String, Object> param = new HashMap<>(); 
-                param.put("namars",akses.getnamars());
-                param.put("alamatrs",akses.getalamatrs());
-                param.put("kotars",akses.getkabupatenrs());
-                param.put("propinsirs",akses.getpropinsirs());
-                param.put("kontakrs",akses.getkontakrs());
-                param.put("emailrs",akses.getemailrs());   
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
-            Valid.MyReportqry("rptSuplier.jasper","report","::[ Data Suplier ]::","select inventaris_suplier.kode_suplier, inventaris_suplier.nama_suplier, "+
-                    " inventaris_suplier.alamat,inventaris_suplier.kota, inventaris_suplier.no_telp,inventaris_suplier.nama_bank,inventaris_suplier.rekening from inventaris_suplier "+
-                    " where inventaris_suplier.kode_suplier like '%"+TCari.getText().trim()+"%' or "+
-                    " inventaris_suplier.nama_suplier like '%"+TCari.getText().trim()+"%' or "+
-                    " inventaris_suplier.alamat like '%"+TCari.getText().trim()+"%' or "+
-                    " inventaris_suplier.kota like '%"+TCari.getText().trim()+"%' or "+
-                    " inventaris_suplier.nama_bank like '%"+TCari.getText().trim()+"%' or "+
-                    " inventaris_suplier.no_telp like '%"+TCari.getText().trim()+"%' order by inventaris_suplier.kode_suplier",param);            
+            try{
+                File g = new File("file2.css");
+                BufferedWriter bg = new BufferedWriter(new FileWriter(g));
+                bg.write(
+                    ".isi td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-bottom: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                    ".isi2 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#323232;}"+
+                    ".isi3 td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                    ".isi4 td{font: 11px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                    ".isi5 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#AA0000;}"+
+                    ".isi6 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#FF0000;}"+
+                    ".isi7 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#C8C800;}"+
+                    ".isi8 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#00AA00;}"+
+                    ".isi9 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#969696;}"
+                );
+                bg.close();
+
+                File f;
+                BufferedWriter bw;
+                StringBuilder htmlContent;
+
+                String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)","Laporan 5 (Jasper)"},"Laporan 1 (HTML)");
+                if(pilihan==null){
+                    pilihan="";
+                }
+                switch (pilihan) {
+                    case "Laporan 1 (HTML)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append("<tr class='isi2'>").
+                                append("<td valign='top' colspan='7' align='center'>").
+                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                    append("<font size='2' face='Tahoma'>DATA SUPLIER<br><br></font>").
+                                append("</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Supplier</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Supplier</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Alamat Supplier</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kota</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Telp</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Bank</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rekening</b></td>").
+                            append("</tr>");
+                        for(i=0;i<tabMode.getRowCount();i++){
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,0).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,1).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,2).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,3).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,4).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,5).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,6).toString()).append("</td>").
+                                append("</tr>");
+                        }
+                        LoadHTML.setText(
+                            "<html>"+
+                              "<table width='100%' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                               htmlContent.toString()+
+                              "</table>"+
+                            "</html>"
+                        );
+                        htmlContent=null;
+
+                        f = new File("DataSuplier.html");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
+                        );
+                        bw.close();
+                        LoadHTML.setText("");
+                        Desktop.getDesktop().browse(f.toURI());
+                        break;
+                    case "Laporan 2 (WPS)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append("<tr class='isi2'>").
+                                append("<td valign='top' colspan='7' align='center'>").
+                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                    append("<font size='2' face='Tahoma'>DATA SUPLIER<br><br></font>").
+                                append("</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Supplier</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Supplier</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Alamat Supplier</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kota</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Telp</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Bank</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rekening</b></td>").
+                            append("</tr>");
+                        for(i=0;i<tabMode.getRowCount();i++){
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,0).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,1).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,2).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,3).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,4).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,5).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,6).toString()).append("</td>").
+                                append("</tr>");
+                        }
+                        LoadHTML.setText(
+                            "<html>"+
+                              "<table width='100%' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                               htmlContent.toString()+
+                              "</table>"+
+                            "</html>"
+                        );
+                        htmlContent=null;
+
+                        f = new File("DataSuplier.wps");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
+                        );
+                        bw.close();
+                        LoadHTML.setText("");
+                        Valid.panggilUrl2(f.toString());
+                        break;
+                    case "Laporan 3 (Excel)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append("<tr class='isi2'>").
+                                append("<td valign='top' colspan='7' align='center'>").
+                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                    append("<font size='2' face='Tahoma'>DATA SUPLIER<br><br></font>").
+                                append("</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Supplier</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Supplier</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Alamat Supplier</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kota</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Telp</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Bank</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rekening</b></td>").
+                            append("</tr>");
+                        for(i=0;i<tabMode.getRowCount();i++){
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,0).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,1).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,2).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,3).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,4).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,5).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,6).toString()).append("</td>").
+                                append("</tr>");
+                        }
+                        LoadHTML.setText(
+                            "<html>"+
+                              "<table width='100%' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                               htmlContent.toString()+
+                              "</table>"+
+                            "</html>"
+                        );
+                        htmlContent=null;
+
+                        f = new File("DataSuplier.xls");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
+                        );
+                        bw.close();
+                        LoadHTML.setText("");
+                        Valid.panggilUrl2(f.toString());
+                        break;
+                    case "Laporan 4 (CSV)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append(
+                            "\"Kode Supplier\";\"Nama Supplier\";\"Alamat Supplier\";\"Kota\";\"No.Telp\";\"Nama Bank\";\"No.Rekening\"\n"
+                        );
+                        for(i=0;i<tabMode.getRowCount();i++){
+                            htmlContent.append("\"").append(tbDokter.getValueAt(i,0).toString()).append("\";\"").append(tbDokter.getValueAt(i,1).toString()).append("\";\"").append(tbDokter.getValueAt(i,2).toString()).append("\";\"").append(tbDokter.getValueAt(i,3).toString()).append("\";\"").append(tbDokter.getValueAt(i,4).toString()).append("\";\"").append(tbDokter.getValueAt(i,5).toString()).append("\";\"").append(tbDokter.getValueAt(i,6).toString()).append("\"\n");
+                        }
+                        f = new File("DataSuplier.csv");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(htmlContent.toString());
+                        bw.close();
+                        htmlContent=null;
+                        Valid.panggilUrl2(f.toString());
+                        break;
+                    case "Laporan 5 (Jasper)":
+                        Map<String, Object> param = new HashMap<>(); 
+                            param.put("namars",akses.getnamars());
+                            param.put("alamatrs",akses.getalamatrs());
+                            param.put("kotars",akses.getkabupatenrs());
+                            param.put("propinsirs",akses.getpropinsirs());
+                            param.put("kontakrs",akses.getkontakrs());
+                            param.put("emailrs",akses.getemailrs());   
+                            param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                        Valid.MyReportqry("rptSuplier.jasper","report","::[ Data Suplier ]::","select inventaris_suplier.kode_suplier, inventaris_suplier.nama_suplier, "+
+                                " inventaris_suplier.alamat,inventaris_suplier.kota, inventaris_suplier.no_telp,inventaris_suplier.nama_bank,inventaris_suplier.rekening from inventaris_suplier "+
+                                " where inventaris_suplier.kode_suplier like '%"+TCari.getText().trim()+"%' or "+
+                                " inventaris_suplier.nama_suplier like '%"+TCari.getText().trim()+"%' or "+
+                                " inventaris_suplier.alamat like '%"+TCari.getText().trim()+"%' or "+
+                                " inventaris_suplier.kota like '%"+TCari.getText().trim()+"%' or "+
+                                " inventaris_suplier.nama_bank like '%"+TCari.getText().trim()+"%' or "+
+                                " inventaris_suplier.no_telp like '%"+TCari.getText().trim()+"%' order by inventaris_suplier.kode_suplier",param);            
+                        break;
+                }
+            }catch(Exception e){
+                System.out.println("Notifikasi : "+e);
+            }
         }
         this.setCursor(Cursor.getDefaultCursor());
 }//GEN-LAST:event_BtnPrintActionPerformed
@@ -691,11 +908,14 @@ public class InventarisSuplier extends javax.swing.JDialog {
             Valid.textKosong(NoRek,"Nomer Rekening");
         }else{
             if(Sequel.menyimpantf("inventaris_suplier","?,?,?,?,?,?,?","Kode Supplier",7,new String[]{
-                Kd.getText(),Nm.getText(),Alamat.getText(),Kota.getText(),Telp.getText(),Bank.getText(),NoRek.getText()        
+                Kd.getText(),Nm.getText(),Alamat.getText(),Kota.getText(),Telp.getText(),Bank.getText(),NoRek.getText()
             })==true){
-                runBackground(() ->tampil());
+                tabMode.addRow(new Object[]{
+                    Kd.getText(),Nm.getText(),Alamat.getText(),Kota.getText(),Telp.getText(),Bank.getText(),NoRek.getText()
+                });
+                LCount.setText(""+tabMode.getRowCount());
                 emptTeks();
-            }                
+            }
         }
 }//GEN-LAST:event_BtnSimpanActionPerformed
 
@@ -811,6 +1031,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private widget.editorpane LoadHTML;
     private widget.TextBox Alamat;
     private widget.TextBox Bank;
     private widget.Button BtnAll;

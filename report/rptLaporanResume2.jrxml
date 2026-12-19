@@ -1234,14 +1234,14 @@ where resume_pasien.no_rawat= $P{norawat}]]>
 				</textElement>
 				<text><![CDATA[Obat-obatan waktu pulang/nasihat :]]></text>
 			</staticText>
-			<staticText>
+			<textField>
 				<reportElement positionType="Float" x="345" y="743" width="182" height="11" uuid="bfc76e5e-0408-4be1-9ca9-53b479c6f25e"/>
 				<textElement textAlignment="Center">
 					<font fontName="Tahoma" size="8" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<text><![CDATA[#1A]]></text>
-			</staticText>
+				<textFieldExpression><![CDATA[$P{finger}]]></textFieldExpression>
+			</textField>
 		</band>
 	</detail>
 	<columnFooter>

@@ -1323,7 +1323,7 @@
 					<font fontName="Tahoma" size="8" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<text><![CDATA[Telah di berikan informasi dan penjelasan serta peringatan dan bahaya, resiko serta kemungkinan kemungkinan yang timbul apabila tidak di lakukan tindakan. Atas tanggung jawab dan resiko saya sendiri tetap menolak untuk dilakukan tindakan medis yang di anjurkan oleh dokter]]></text>
+				<text><![CDATA[Telah di berikan informasi dan penjelasan serta peringatan dan bahaya, resiko serta kemungkinan kemungkinan yang timbul apabila tidak di lakukan tindakan.]]></text>
 			</staticText>
 			<line>
 				<reportElement x="0" y="816" width="545" height="1" uuid="9294c37c-4b60-402d-9868-6d6a0310d03e"/>

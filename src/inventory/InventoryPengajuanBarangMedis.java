@@ -17,7 +17,6 @@ import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
@@ -58,6 +57,7 @@ public class InventoryPengajuanBarangMedis extends javax.swing.JDialog {
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
     private DlgCariPegawai pegawai;
+    private DlgCariDataKonversi datakonversi;
     /** Creates new form DlgProgramStudi
      * @param parent
      * @param modal */
@@ -86,6 +86,7 @@ public class InventoryPengajuanBarangMedis extends javax.swing.JDialog {
              }
         };
         tbDokter.setModel(tabMode);
+        tbDokter.putClientProperty("terminateEditOnFocusLost",Boolean.TRUE);
 
         tbDokter.setPreferredScrollableViewportSize(new Dimension(800,800));
         tbDokter.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
@@ -663,59 +664,58 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                         y=0;
                     }
                     if(y>0){
-                        DlgCariDataKonversi datakonversi=new DlgCariDataKonversi(null,false);
-                        datakonversi.addWindowListener(new WindowListener() {
-                            @Override
-                            public void windowOpened(WindowEvent e) {}
-                            @Override
-                            public void windowClosing(WindowEvent e) {}
-                            @Override
-                            public void windowClosed(WindowEvent e) {
-                                if(datakonversi.getTable().getSelectedRow()!= -1){    
-                                    tbDokter.setValueAt(datakonversi.getTable().getValueAt(datakonversi.getTable().getSelectedRow(),1).toString(),tbDokter.getSelectedRow(),1);
-                                    try{
-                                        tbDokter.setValueAt(Double.parseDouble(datakonversi.getTable().getValueAt(datakonversi.getTable().getSelectedRow(),3).toString()),tbDokter.getSelectedRow(),11);
-                                    }catch(Exception er){
-                                        JOptionPane.showMessageDialog(null,"Gagal mengambil nilai konversi, nilai barang satuan kecil dianggap bernilai 1..!!");
-                                        tbDokter.setValueAt(1,tbDokter.getSelectedRow(),11);
+                        if (datakonversi == null || !datakonversi.isDisplayable()) {
+                            datakonversi=new DlgCariDataKonversi(null,false);
+                            datakonversi.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+                            datakonversi.addWindowListener(new WindowAdapter() {
+                                @Override
+                                public void windowClosed(WindowEvent e) {
+                                    if(datakonversi.getTable().getSelectedRow()!= -1){
+                                        tbDokter.setValueAt(datakonversi.getTable().getValueAt(datakonversi.getTable().getSelectedRow(),1).toString(),tbDokter.getSelectedRow(),1);
+                                        try{
+                                            tbDokter.setValueAt(Double.parseDouble(datakonversi.getTable().getValueAt(datakonversi.getTable().getSelectedRow(),3).toString()),tbDokter.getSelectedRow(),11);
+                                        }catch(Exception er){
+                                            JOptionPane.showMessageDialog(null,"Gagal mengambil nilai konversi, nilai barang satuan kecil dianggap bernilai 1..!!");
+                                            tbDokter.setValueAt(1,tbDokter.getSelectedRow(),11);
+                                        }
+
+                                        try{
+                                            tbDokter.setValueAt(Double.parseDouble(datakonversi.getTable().getValueAt(datakonversi.getTable().getSelectedRow(),0).toString()),tbDokter.getSelectedRow(),12);
+                                        }catch(Exception er){
+                                            JOptionPane.showMessageDialog(null,"Gagal mengambil nilai konversi, nilai barang satuan besar dianggap bernilai 1..!!");
+                                            tbDokter.setValueAt(1,tbDokter.getSelectedRow(),12);
+                                        }
                                     }
+                                    tbDokter.requestFocus();
+                                    datakonversi=null;
+                                }
+                            });
 
-                                    try{
-                                        tbDokter.setValueAt(Double.parseDouble(datakonversi.getTable().getValueAt(datakonversi.getTable().getSelectedRow(),0).toString()),tbDokter.getSelectedRow(),12);
-                                    }catch(Exception er){
-                                        JOptionPane.showMessageDialog(null,"Gagal mengambil nilai konversi, nilai barang satuan besar dianggap bernilai 1..!!");
-                                        tbDokter.setValueAt(1,tbDokter.getSelectedRow(),12);
-                                    }   
-                                }   
-                                tbDokter.requestFocus();
-                            }
-                            @Override
-                            public void windowIconified(WindowEvent e) {}
-                            @Override
-                            public void windowDeiconified(WindowEvent e) {}
-                            @Override
-                            public void windowActivated(WindowEvent e) {}
-                            @Override
-                            public void windowDeactivated(WindowEvent e) {}
-                        });
+                            datakonversi.getTable().addKeyListener(new KeyListener() {
+                                @Override
+                                public void keyTyped(KeyEvent e) {}
+                                @Override
+                                public void keyPressed(KeyEvent e) {
+                                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                                        datakonversi.dispose();
+                                    }
+                                }
+                                @Override
+                                public void keyReleased(KeyEvent e) {}
+                            });
+                            datakonversi.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight());
+                            datakonversi.setLocationRelativeTo(internalFrame1);
+                        }
+                        if (!datakonversi.isVisible()) {
+                            datakonversi.setSatuanKecil(tbDokter.getValueAt(tbDokter.getSelectedRow(),4).toString());
+                            datakonversi.isCek();
+                        }
 
-                        datakonversi.getTable().addKeyListener(new KeyListener() {
-                            @Override
-                            public void keyTyped(KeyEvent e) {}
-                            @Override
-                            public void keyPressed(KeyEvent e) {
-                                if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                                    datakonversi.dispose();
-                                }     
-                            }
-                            @Override
-                            public void keyReleased(KeyEvent e) {}
-                        }); 
-                        datakonversi.setSatuanKecil(tbDokter.getValueAt(tbDokter.getSelectedRow(),4).toString());
-                        datakonversi.isCek();
-                        datakonversi.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight());
-                        datakonversi.setLocationRelativeTo(internalFrame1);
-                        datakonversi.setVisible(true);                       
+                        if (datakonversi.isVisible()) {
+                            datakonversi.toFront();
+                        }else{
+                            datakonversi.setVisible(true);
+                        }
                     }else{
                         JOptionPane.showMessageDialog(null,"Silahkan masukkan jumlah pengajuan terelebih dahulu..!!");
                     }
@@ -935,7 +935,7 @@ private void btnPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FI
             try {
                 rs=ps.executeQuery();
                 while(rs.next()){
-                    iyembuilder.append("{\"SatPengajuan\":\"").append(rs.getString("kode_satbesar")).append("\",\"KodeBarang\":\"").append(rs.getString("kode_brng")).append("\",\"NamaBarang\":\"").append(rs.getString("nama_brng").replaceAll("\"","")).append("\",\"Satuan\":\"").append(rs.getString("kode_sat")).append("\",\"JenisObat\":\"").append(rs.getString("nama")).append("\",\"Kategori\":\"").append(rs.getString("kategori")).append("\",\"Golongan\":\"").append(rs.getString("golongan")).append("\",\"HPengajuan\":\"").append(rs.getString("h_beli")).append("\",\"Isi\":\"").append(rs.getString("isi")).append("\"},");
+                    iyembuilder.append("{\"SatPengajuan\":\"").append(String.valueOf(rs.getString("kode_satbesar")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"KodeBarang\":\"").append(String.valueOf(rs.getString("kode_brng")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"NamaBarang\":\"").append(rs.getString("nama_brng").replaceAll("\"","")).append("\",\"Satuan\":\"").append(String.valueOf(rs.getString("kode_sat")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"JenisObat\":\"").append(String.valueOf(rs.getString("nama")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Kategori\":\"").append(String.valueOf(rs.getString("kategori")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Golongan\":\"").append(String.valueOf(rs.getString("golongan")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"HPengajuan\":\"").append(String.valueOf(rs.getString("h_beli")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Isi\":\"").append(String.valueOf(rs.getString("isi")).replace("\\","\\\\").replace("\"","\\\"")).append("\"},");
                 } 
             } catch (Exception e) {
                 System.out.println("Notifikasi : "+e);

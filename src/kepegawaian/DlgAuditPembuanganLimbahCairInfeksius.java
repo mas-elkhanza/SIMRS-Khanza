@@ -11,13 +11,19 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import java.awt.Desktop;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileWriter;
+import javax.swing.text.Document;
+import javax.swing.text.html.HTMLEditorKit;
+import javax.swing.text.html.StyleSheet;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -35,6 +41,8 @@ import javax.swing.Timer;
 import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
+import java.awt.event.WindowAdapter;
+import javax.swing.WindowConstants;
 
 
 /**
@@ -42,6 +50,7 @@ import javax.swing.table.TableColumn;
  * @author perpustakaan
  */
 public final class DlgAuditPembuanganLimbahCairInfeksius extends javax.swing.JDialog {
+    private Timer timerJam;
     private final DefaultTableModel tabMode;
     private Connection koneksi=koneksiDB.condb();
     private sekuel Sequel=new sekuel();
@@ -54,6 +63,7 @@ public final class DlgAuditPembuanganLimbahCairInfeksius extends javax.swing.JDi
     private double audit1=0,audit2=0,audit3=0,audit4=0,audit5=0,audit6=0,pembagi=0,
                    naaudit1=0,naaudit2=0,naaudit3=0,naaudit4=0,naaudit5=0,naaudit6=0,
                    ttlaudit1=0,ttlaudit2=0,ttlaudit3=0,ttlaudit4=0,ttlaudit5=0,ttlaudit6=0,ttlpenilaian=0;
+    private DlgCariRuangAuditKepatuhan ruang;
     
     /** Creates new form DlgRujuk
      * @param parent
@@ -61,6 +71,23 @@ public final class DlgAuditPembuanganLimbahCairInfeksius extends javax.swing.JDi
     public DlgAuditPembuanganLimbahCairInfeksius(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        HTMLEditorKit kit = new HTMLEditorKit();
+        LoadHTML.setEditable(true);
+        LoadHTML.setEditorKit(kit);
+        StyleSheet styleSheet = kit.getStyleSheet();
+        styleSheet.addRule(
+                ".isi td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-bottom: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                ".isi2 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#323232;}"+
+                ".isi3 td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                ".isi4 td{font: 11px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                ".isi5 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#AA0000;}"+
+                ".isi6 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#FF0000;}"+
+                ".isi7 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#C8C800;}"+
+                ".isi8 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#00AA00;}"+
+                ".isi9 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#969696;}"
+        );
+        Document doc = kit.createDefaultDocument();
+        LoadHTML.setDocument(doc);
         this.setLocation(8,1);
         setSize(628,674);
 
@@ -125,6 +152,9 @@ public final class DlgAuditPembuanganLimbahCairInfeksius extends javax.swing.JDi
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        LoadHTML = new widget.editorpane();
+        LoadHTML.setBorder(null);
+        LoadHTML.setName("LoadHTML"); // NOI18N
         internalFrame1 = new widget.InternalFrame();
         Scroll = new widget.ScrollPane();
         tbObat = new widget.Table();
@@ -761,33 +791,241 @@ public final class DlgAuditPembuanganLimbahCairInfeksius extends javax.swing.JDi
             JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             BtnBatal.requestFocus();
         }else if(tabMode.getRowCount()!=0){
-            Map<String, Object> param = new HashMap<>(); 
-            param.put("namars",akses.getnamars());
-            param.put("alamatrs",akses.getalamatrs());
-            param.put("kotars",akses.getkabupatenrs());
-            param.put("propinsirs",akses.getpropinsirs());
-            param.put("kontakrs",akses.getkontakrs());
-            param.put("emailrs",akses.getemailrs());   
-            param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+            try{
+                File g = new File("file2.css");
+                BufferedWriter bg = new BufferedWriter(new FileWriter(g));
+                bg.write(
+                    ".isi td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-bottom: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                    ".isi2 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#323232;}"+
+                    ".isi3 td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                    ".isi4 td{font: 11px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                    ".isi5 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#AA0000;}"+
+                    ".isi6 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#FF0000;}"+
+                    ".isi7 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#C8C800;}"+
+                    ".isi8 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#00AA00;}"+
+                    ".isi9 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#969696;}"
+                );
+                bg.close();
+
+                File f;
+                BufferedWriter bw;
+                StringBuilder htmlContent;
+
+                String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)","Laporan 5 (Jasper)"},"Laporan 1 (HTML)");
+                if(pilihan==null){
+                    pilihan="";
+                }
+                switch (pilihan) {
+                    case "Laporan 1 (HTML)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append("<tr class='isi2'>").
+                                append("<td valign='top' colspan='10' align='center'>").
+                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                    append("<font size='2' face='Tahoma'>DATA AUDIT PEMBUANGAN LIMBAH CAIR INFEKSIUS<br><br></font>").
+                                append("</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal Audit</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Ruang</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ruang/Unit</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>1.Petugas melakukan kebersihan tangan sebelum membuang limbah cair infeksius</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>2.Menggunakan APD minimal sarung tangan dan masker sebelum membuang limbah cair infeksius</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>3.Limbah cair medis infeksius dibuang dalam spoelhock atau WC diruang perawatan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>4.Limbah cair infeksius disiram menggunakan air mengalir dan banyak</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>5.APD yang sudah dipakai dilepaskan sesuia prosedur setelah pembuangan limbah cair infeksius</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>6.Melakukan kebersihan tangan sesuai prosedur setelah pembuangan limbah cair infeksius</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ttl.Nilai(%)</b></td>").
+                            append("</tr>");
+                        for(i=0;i<tabMode.getRowCount();i++){
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,0).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,1).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,2).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,3).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,4).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,5).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,6).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,7).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,8).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,9).toString()).append("</td>").
+                                append("</tr>");
+                        }
+                        LoadHTML.setText(
+                            "<html>"+
+                              "<table width='100%' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                               htmlContent.toString()+
+                              "</table>"+
+                            "</html>"
+                        );
+                        htmlContent=null;
+
+                        f = new File("DataAuditPembuanganLimbahCairInfeksius.html");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
+                        );
+                        bw.close();
+                        LoadHTML.setText("");
+                        Desktop.getDesktop().browse(f.toURI());
+                        break;
+                    case "Laporan 2 (WPS)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append("<tr class='isi2'>").
+                                append("<td valign='top' colspan='10' align='center'>").
+                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                    append("<font size='2' face='Tahoma'>DATA AUDIT PEMBUANGAN LIMBAH CAIR INFEKSIUS<br><br></font>").
+                                append("</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal Audit</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Ruang</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ruang/Unit</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>1.Petugas melakukan kebersihan tangan sebelum membuang limbah cair infeksius</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>2.Menggunakan APD minimal sarung tangan dan masker sebelum membuang limbah cair infeksius</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>3.Limbah cair medis infeksius dibuang dalam spoelhock atau WC diruang perawatan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>4.Limbah cair infeksius disiram menggunakan air mengalir dan banyak</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>5.APD yang sudah dipakai dilepaskan sesuia prosedur setelah pembuangan limbah cair infeksius</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>6.Melakukan kebersihan tangan sesuai prosedur setelah pembuangan limbah cair infeksius</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ttl.Nilai(%)</b></td>").
+                            append("</tr>");
+                        for(i=0;i<tabMode.getRowCount();i++){
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,0).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,1).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,2).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,3).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,4).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,5).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,6).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,7).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,8).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,9).toString()).append("</td>").
+                                append("</tr>");
+                        }
+                        LoadHTML.setText(
+                            "<html>"+
+                              "<table width='100%' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                               htmlContent.toString()+
+                              "</table>"+
+                            "</html>"
+                        );
+                        htmlContent=null;
+
+                        f = new File("DataAuditPembuanganLimbahCairInfeksius.wps");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
+                        );
+                        bw.close();
+                        LoadHTML.setText("");
+                        Valid.panggilUrl2(f.toString());
+                        break;
+                    case "Laporan 3 (Excel)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append("<tr class='isi2'>").
+                                append("<td valign='top' colspan='10' align='center'>").
+                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                    append("<font size='2' face='Tahoma'>DATA AUDIT PEMBUANGAN LIMBAH CAIR INFEKSIUS<br><br></font>").
+                                append("</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal Audit</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Ruang</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ruang/Unit</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>1.Petugas melakukan kebersihan tangan sebelum membuang limbah cair infeksius</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>2.Menggunakan APD minimal sarung tangan dan masker sebelum membuang limbah cair infeksius</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>3.Limbah cair medis infeksius dibuang dalam spoelhock atau WC diruang perawatan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>4.Limbah cair infeksius disiram menggunakan air mengalir dan banyak</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>5.APD yang sudah dipakai dilepaskan sesuia prosedur setelah pembuangan limbah cair infeksius</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>6.Melakukan kebersihan tangan sesuai prosedur setelah pembuangan limbah cair infeksius</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ttl.Nilai(%)</b></td>").
+                            append("</tr>");
+                        for(i=0;i<tabMode.getRowCount();i++){
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,0).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,1).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,2).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,3).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,4).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,5).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,6).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,7).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,8).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,9).toString()).append("</td>").
+                                append("</tr>");
+                        }
+                        LoadHTML.setText(
+                            "<html>"+
+                              "<table width='100%' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                               htmlContent.toString()+
+                              "</table>"+
+                            "</html>"
+                        );
+                        htmlContent=null;
+
+                        f = new File("DataAuditPembuanganLimbahCairInfeksius.xls");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
+                        );
+                        bw.close();
+                        LoadHTML.setText("");
+                        Valid.panggilUrl2(f.toString());
+                        break;
+                    case "Laporan 4 (CSV)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append(
+                            "\"Tanggal Audit\";\"ID Ruang\";\"Ruang/Unit\";\"1.Petugas melakukan kebersihan tangan sebelum membuang limbah cair infeksius\";\"2.Menggunakan APD minimal sarung tangan dan masker sebelum membuang limbah cair infeksius\";\"3.Limbah cair medis infeksius dibuang dalam spoelhock atau WC diruang perawatan\";\"4.Limbah cair infeksius disiram menggunakan air mengalir dan banyak\";\"5.APD yang sudah dipakai dilepaskan sesuia prosedur setelah pembuangan limbah cair infeksius\";\"6.Melakukan kebersihan tangan sesuai prosedur setelah pembuangan limbah cair infeksius\";\"Ttl.Nilai(%)\"\n"
+                        );
+                        for(i=0;i<tabMode.getRowCount();i++){
+                            htmlContent.append("\"").append(tbObat.getValueAt(i,0).toString()).append("\";\"").append(tbObat.getValueAt(i,1).toString()).append("\";\"").append(tbObat.getValueAt(i,2).toString()).append("\";\"").append(tbObat.getValueAt(i,3).toString()).append("\";\"").append(tbObat.getValueAt(i,4).toString()).append("\";\"").append(tbObat.getValueAt(i,5).toString()).append("\";\"").append(tbObat.getValueAt(i,6).toString()).append("\";\"").append(tbObat.getValueAt(i,7).toString()).append("\";\"").append(tbObat.getValueAt(i,8).toString()).append("\";\"").append(tbObat.getValueAt(i,9).toString()).append("\"\n");
+                        }
+                        f = new File("DataAuditPembuanganLimbahCairInfeksius.csv");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(htmlContent.toString());
+                        bw.close();
+                        htmlContent=null;
+                        Valid.panggilUrl2(f.toString());
+                        break;
+                    case "Laporan 5 (Jasper)":
+                        Map<String, Object> param = new HashMap<>(); 
+                        param.put("namars",akses.getnamars());
+                        param.put("alamatrs",akses.getalamatrs());
+                        param.put("kotars",akses.getkabupatenrs());
+                        param.put("propinsirs",akses.getpropinsirs());
+                        param.put("kontakrs",akses.getkontakrs());
+                        param.put("emailrs",akses.getemailrs());   
+                        param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
             
-            if(TCari.getText().trim().equals("")){
-                Valid.MyReportqry("rptAuditPembuanganLimbahCairInfeksius.jasper","report","::[ Data Audit Pembuangan Limbah Cair Infeksius ]::",
-                    "select audit_pembuangan_limbah_cair_infeksius.id_ruang,ruang_audit_kepatuhan.nama_ruang,audit_pembuangan_limbah_cair_infeksius.tanggal,audit_pembuangan_limbah_cair_infeksius.audit1,"+
-                    "audit_pembuangan_limbah_cair_infeksius.audit2,audit_pembuangan_limbah_cair_infeksius.audit3,"+
-                    "audit_pembuangan_limbah_cair_infeksius.audit4,audit_pembuangan_limbah_cair_infeksius.audit5,"+
-                    "audit_pembuangan_limbah_cair_infeksius.audit6 from audit_pembuangan_limbah_cair_infeksius "+
-                    "inner join ruang_audit_kepatuhan on audit_pembuangan_limbah_cair_infeksius.id_ruang=ruang_audit_kepatuhan.id_ruang where audit_pembuangan_limbah_cair_infeksius.tanggal between "+
-                    "'"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' order by audit_pembuangan_limbah_cair_infeksius.tanggal",param);
-            }else{
-                Valid.MyReportqry("rptAuditPembuanganLimbahCairInfeksius.jasper","report","::[ Data Audit Pembuangan Limbah Cair Infeksius ]::",
-                    "select audit_pembuangan_limbah_cair_infeksius.id_ruang,ruang_audit_kepatuhan.nama_ruang,audit_pembuangan_limbah_cair_infeksius.tanggal,audit_pembuangan_limbah_cair_infeksius.audit1,"+
-                    "audit_pembuangan_limbah_cair_infeksius.audit2,audit_pembuangan_limbah_cair_infeksius.audit3,"+
-                    "audit_pembuangan_limbah_cair_infeksius.audit4,audit_pembuangan_limbah_cair_infeksius.audit5,"+
-                    "audit_pembuangan_limbah_cair_infeksius.audit6 from audit_pembuangan_limbah_cair_infeksius "+
-                    "inner join ruang_audit_kepatuhan on audit_pembuangan_limbah_cair_infeksius.id_ruang=ruang_audit_kepatuhan.id_ruang where audit_pembuangan_limbah_cair_infeksius.tanggal between "+
-                    "'"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' "+
-                    "and (audit_pembuangan_limbah_cair_infeksius.id_ruang like '%"+TCari.getText().trim()+"%' or ruang_audit_kepatuhan.nama_ruang like '%"+TCari.getText().trim()+"%') order by audit_pembuangan_limbah_cair_infeksius.tanggal",param);
-            }  
+                        if(TCari.getText().trim().equals("")){
+                            Valid.MyReportqry("rptAuditPembuanganLimbahCairInfeksius.jasper","report","::[ Data Audit Pembuangan Limbah Cair Infeksius ]::",
+                                "select audit_pembuangan_limbah_cair_infeksius.id_ruang,ruang_audit_kepatuhan.nama_ruang,audit_pembuangan_limbah_cair_infeksius.tanggal,audit_pembuangan_limbah_cair_infeksius.audit1,"+
+                                "audit_pembuangan_limbah_cair_infeksius.audit2,audit_pembuangan_limbah_cair_infeksius.audit3,"+
+                                "audit_pembuangan_limbah_cair_infeksius.audit4,audit_pembuangan_limbah_cair_infeksius.audit5,"+
+                                "audit_pembuangan_limbah_cair_infeksius.audit6 from audit_pembuangan_limbah_cair_infeksius "+
+                                "inner join ruang_audit_kepatuhan on audit_pembuangan_limbah_cair_infeksius.id_ruang=ruang_audit_kepatuhan.id_ruang where audit_pembuangan_limbah_cair_infeksius.tanggal between "+
+                                "'"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' order by audit_pembuangan_limbah_cair_infeksius.tanggal",param);
+                        }else{
+                            Valid.MyReportqry("rptAuditPembuanganLimbahCairInfeksius.jasper","report","::[ Data Audit Pembuangan Limbah Cair Infeksius ]::",
+                                "select audit_pembuangan_limbah_cair_infeksius.id_ruang,ruang_audit_kepatuhan.nama_ruang,audit_pembuangan_limbah_cair_infeksius.tanggal,audit_pembuangan_limbah_cair_infeksius.audit1,"+
+                                "audit_pembuangan_limbah_cair_infeksius.audit2,audit_pembuangan_limbah_cair_infeksius.audit3,"+
+                                "audit_pembuangan_limbah_cair_infeksius.audit4,audit_pembuangan_limbah_cair_infeksius.audit5,"+
+                                "audit_pembuangan_limbah_cair_infeksius.audit6 from audit_pembuangan_limbah_cair_infeksius "+
+                                "inner join ruang_audit_kepatuhan on audit_pembuangan_limbah_cair_infeksius.id_ruang=ruang_audit_kepatuhan.id_ruang where audit_pembuangan_limbah_cair_infeksius.tanggal between "+
+                                "'"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' "+
+                                "and (audit_pembuangan_limbah_cair_infeksius.id_ruang like '%"+TCari.getText().trim()+"%' or ruang_audit_kepatuhan.nama_ruang like '%"+TCari.getText().trim()+"%') order by audit_pembuangan_limbah_cair_infeksius.tanggal",param);
+                        }  
+                        break;
+                }
+            }catch(Exception e){
+                System.out.println("Notifikasi : "+e);
+            }
         }
         this.setCursor(Cursor.getDefaultCursor());
 }//GEN-LAST:event_BtnPrintActionPerformed
@@ -887,32 +1125,33 @@ public final class DlgAuditPembuanganLimbahCairInfeksius extends javax.swing.JDi
     }//GEN-LAST:event_KdRuangKeyPressed
 
     private void btnPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPetugasActionPerformed
-        DlgCariRuangAuditKepatuhan ruang=new DlgCariRuangAuditKepatuhan(null,false);
-        ruang.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(ruang.getTable().getSelectedRow()!= -1){                   
-                    KdRuang.setText(ruang.getTable().getValueAt(ruang.getTable().getSelectedRow(),0).toString());
-                    NmRuang.setText(ruang.getTable().getValueAt(ruang.getTable().getSelectedRow(),1).toString());
-                }  
-                KdRuang.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        }); 
-        ruang.emptTeks();
-        ruang.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        ruang.setLocationRelativeTo(internalFrame1);
+        if (ruang == null || !ruang.isDisplayable()) {
+            ruang=new DlgCariRuangAuditKepatuhan(null,false);
+            ruang.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            ruang.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(ruang.getTable().getSelectedRow()!= -1){
+                        KdRuang.setText(ruang.getTable().getValueAt(ruang.getTable().getSelectedRow(),0).toString());
+                        NmRuang.setText(ruang.getTable().getValueAt(ruang.getTable().getSelectedRow(),1).toString());
+                    }
+                    KdRuang.requestFocus();
+                    ruang=null;
+                }
+            });
+
+            ruang.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            ruang.setLocationRelativeTo(internalFrame1);
+        }
+        if (ruang == null) return;
+        if (!ruang.isVisible()) {
+            ruang.emptTeks();
+        }
+
+        if (ruang.isVisible()) {
+            ruang.toFront();
+            return;
+        }
         ruang.setVisible(true);
     }//GEN-LAST:event_btnPetugasActionPerformed
 
@@ -986,6 +1225,7 @@ public final class DlgAuditPembuanganLimbahCairInfeksius extends javax.swing.JDi
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private widget.editorpane LoadHTML;
     private widget.ComboBox Audit1;
     private widget.ComboBox Audit2;
     private widget.ComboBox Audit3;
@@ -1272,7 +1512,8 @@ public final class DlgAuditPembuanganLimbahCairInfeksius extends javax.swing.JDi
             }
         };
         // Timer
-        new Timer(1000, taskPerformer).start();
+        timerJam = new javax.swing.Timer(1000, taskPerformer);
+        timerJam.start();
     }
     
     private void runBackground(Runnable task) {
@@ -1303,7 +1544,18 @@ public final class DlgAuditPembuanganLimbahCairInfeksius extends javax.swing.JDi
     
     @Override
     public void dispose() {
+        if (timerJam != null) {
+            timerJam.stop();
+        }
         executor.shutdownNow();
         super.dispose();
+    }
+    
+    @Override
+    public void addNotify() {
+        super.addNotify();
+        if (timerJam != null && !timerJam.isRunning()) {
+            timerJam.start();
+        }
     }
 }

@@ -92,6 +92,7 @@ public final class DlgUbahPeriksaLab extends javax.swing.JDialog {
         };
         
         tbPemeriksaan.setModel(tabMode);
+        tbPemeriksaan.putClientProperty("terminateEditOnFocusLost",Boolean.TRUE);
         //tampilPr();
 
         tbPemeriksaan.setPreferredScrollableViewportSize(new Dimension(500,500));
@@ -144,6 +145,7 @@ public final class DlgUbahPeriksaLab extends javax.swing.JDialog {
              }
         };
         tbTarif.setModel(tabMode2);
+        tbTarif.putClientProperty("terminateEditOnFocusLost",Boolean.TRUE);
 
         //tbObat.setDefaultRenderer(Object.class, new WarnaTable(panelJudul.getBackground(),tbObat.getBackground()));
         tbTarif.setPreferredScrollableViewportSize(new Dimension(500,500));

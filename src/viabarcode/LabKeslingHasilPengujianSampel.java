@@ -43,6 +43,7 @@ import javax.swing.table.TableColumn;
  * @author dosen
  */
 public final class LabKeslingHasilPengujianSampel extends javax.swing.JDialog {
+    private Timer timerJam;
     private final DefaultTableModel tabMode;
     private sekuel Sequel=new sekuel();
     private validasi Valid=new validasi();
@@ -83,6 +84,7 @@ public final class LabKeslingHasilPengujianSampel extends javax.swing.JDialog {
              }
         };
         tbPengujian.setModel(tabMode);        
+        tbPengujian.putClientProperty("terminateEditOnFocusLost",Boolean.TRUE);
         
         //tbObat.setDefaultRenderer(Object.class, new WarnaTable(panelJudul.getBackground(),tbObat.getBackground()));
         tbPengujian.setPreferredScrollableViewportSize(new Dimension(500,500));
@@ -1008,7 +1010,8 @@ private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
             }
         };
         // Timer
-        new Timer(1000, taskPerformer).start();
+        timerJam = new javax.swing.Timer(1000, taskPerformer);
+        timerJam.start();
     }
 
     public void isCek(){        
@@ -1057,7 +1060,18 @@ private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
     
     @Override
     public void dispose() {
+        if (timerJam != null) {
+            timerJam.stop();
+        }
         executor.shutdownNow();
         super.dispose();
+    }
+    
+    @Override
+    public void addNotify() {
+        super.addNotify();
+        if (timerJam != null && !timerJam.isRunning()) {
+            timerJam.start();
+        }
     }
 }

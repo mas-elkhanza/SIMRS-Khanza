@@ -12,7 +12,6 @@ import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
@@ -53,6 +52,7 @@ public class DlgRHJmDokter extends javax.swing.JDialog {
             psbiayadokter_anestesi,psdetaillab,psperiksa_lab,psperiksa_radiologi,psperiksa_lab2,psdetaillab2,psperiksa_radiologi2,psbiaya_dokter_pjanak,psbiaya_dokter_umum;
     private ResultSet rs,rsrawatjalandr,rsrawatjalandrpr,rsrawatinapdr,rsrawatinapdrpr,rsbiayaoperator1,rsbiayaoperator2,rsbiayaoperator3,rsbiayadokter_anak,
             rsbiayadokter_anestesi,rsdetaillab,rsperiksa_lab,rsperiksa_radiologi,rsbiaya_dokter_pjanak,rsbiaya_dokter_umum;
+    private DlgCariDokter dokter;
     /** Creates new form DlgProgramStudi
      * @param parent
      * @param modal */
@@ -557,7 +557,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
             }else if(tabMode.getRowCount()!=0){
                 Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
                 int row=tabMode.getRowCount();
-                for(int r=0;r<row;r++){  
+                for(int r=0;r<row;r++){
                     Sequel.menyimpan("temporary","'"+r+"','"+
                                     tabMode.getValueAt(r,0).toString().replaceAll("'","`") +"','"+
                                     tabMode.getValueAt(r,1).toString().replaceAll("'","`")+"','"+
@@ -566,39 +566,42 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                     tabMode.getValueAt(r,4).toString().replaceAll("'","`")+"','"+
                                     tabMode.getValueAt(r,5).toString().replaceAll("'","`")+"','"+
                                     tabMode.getValueAt(r,6).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,7).toString().replaceAll("'","`")+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Rekap Harian Tindakan Dokter"); 
+                                    tabMode.getValueAt(r,7).toString().replaceAll("'","`")+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Rekap Harian Tindakan Dokter");
                 }
-                Map<String, Object> param = new HashMap<>();                 
+                Map<String, Object> param = new HashMap<>();
                 param.put("namars",akses.getnamars());
                 param.put("alamatrs",akses.getalamatrs());
                 param.put("kotars",akses.getkabupatenrs());
                 param.put("propinsirs",akses.getpropinsirs());
                 param.put("kontakrs",akses.getkontakrs());
-                param.put("emailrs",akses.getemailrs());   
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                param.put("emailrs",akses.getemailrs());
+                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
                 Valid.MyReportqry("rptRHTindakanDokter.jasper","report","::[ Rekap Harian Tindakan Dokter ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
             }
         }else if(TabRawat.getSelectedIndex()==1){
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-            try {            
-                File g = new File("file2.css");            
+            try {
+                File g = new File("file2.css");
                 BufferedWriter bg = new BufferedWriter(new FileWriter(g));
                 bg.write(
                         ".isi td{border-right: 1px solid #e2e7dd;font: 11px tahoma;height:12px;border-bottom: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
-                        ".isi2 td{font: 11px tahoma;height:12px;background: #ffffff;color:#323232;}"+                    
+                        ".isi2 td{font: 11px tahoma;height:12px;background: #ffffff;color:#323232;}"+
                         ".isi3 td{border-right: 1px solid #e2e7dd;font: 11px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
                         ".isi4 td{font: 11px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"
                 );
                 bg.close();
 
-                File f;            
-                BufferedWriter bw; 
+                File f;
+                BufferedWriter bw;
 
-                pilihan = (String)JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)"},"Laporan 1 (HTML)");
+                pilihan = (String)JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)"},"Laporan 1 (HTML)");
+                if(pilihan==null){
+                    pilihan="";
+                }
                 switch (pilihan) {
                     case "Laporan 1 (HTML)":
-                            f = new File("RHDokter.html");            
-                            bw = new BufferedWriter(new FileWriter(f));            
+                            f = new File("RHDokter.html");
+                            bw = new BufferedWriter(new FileWriter(f));
                             bw.write("<html>"+
                                         "<head><link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" /></head>"+
                                         "<body>"+
@@ -608,23 +611,24 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                                         "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                         akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                         akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>REKAP PEMBAYARAN RAWAT JALAN PERIODE "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+        
+                                                        "<font size='2' face='Tahoma'>REKAP HARIAN JASA MEDIS DOKTER PERIODE "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+
                                                     "</td>"+
                                                "</tr>"+
                                             "</table>"+
                                             "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
                                                 htmlContent.toString()+
                                             "</table>"+
-                                        "</body>"+                   
+                                        "</body>"+
                                      "</html>"
                             );
 
-                            bw.close();                         
+                            bw.close();
+                            htmlContent=null;
                             Desktop.getDesktop().browse(f.toURI());
                         break;
                     case "Laporan 2 (WPS)":
-                            f = new File("RHDokter.wps");            
-                            bw = new BufferedWriter(new FileWriter(f));            
+                            f = new File("RHDokter.wps");
+                            bw = new BufferedWriter(new FileWriter(f));
                             bw.write("<html>"+
                                         "<head><link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" /></head>"+
                                         "<body>"+
@@ -634,23 +638,60 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                                         "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                         akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                         akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>DETAIL JM DOKTER PERIODE "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+        
+                                                        "<font size='2' face='Tahoma'>REKAP HARIAN JASA MEDIS DOKTER PERIODE "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+
                                                     "</td>"+
                                                "</tr>"+
                                             "</table>"+
                                             "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
                                                 htmlContent.toString()+
                                             "</table>"+
-                                        "</body>"+                   
+                                        "</body>"+
                                      "</html>"
                             );
 
-                            bw.close();                         
-                            Desktop.getDesktop().browse(f.toURI());
+                            bw.close();
+                            htmlContent=null;
+                            Valid.panggilUrl2(f.toString());
                         break;
-                }                 
+                    case "Laporan 3 (Excel)":
+                            f = new File("RHDokter.xls");
+                            bw = new BufferedWriter(new FileWriter(f));
+                            bw.write("<html>"+
+                                        "<head><link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" /></head>"+
+                                        "<body>"+
+                                            "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                                "<tr class='isi2'>"+
+                                                    "<td valign='top' align='center'>"+
+                                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                        "<font size='2' face='Tahoma'>REKAP HARIAN JASA MEDIS DOKTER PERIODE "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+
+                                                    "</td>"+
+                                               "</tr>"+
+                                            "</table>"+
+                                            "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                                htmlContent.toString()+
+                                            "</table>"+
+                                        "</body>"+
+                                     "</html>"
+                            );
+
+                            bw.close();
+                            htmlContent=null;
+                            Valid.panggilUrl2(f.toString());
+                        break;
+                    case "Laporan 4 (CSV)":
+                            f = new File("RHDokter.csv");
+                            bw = new BufferedWriter(new FileWriter(f));
+                            bw.write(htmlContent.toString().replaceAll("\\s*</td>\\s*<td[^>]*>\\s*","\";\"").replaceAll("\\s*<tr[^>]*>\\s*<td[^>]*>\\s*","\"").replaceAll("\\s*</td>\\s*</tr>","\"\n").replaceAll("<br>"," ").replaceAll("<[^>]*>","").trim());
+                            bw.close();
+                            htmlContent=null;
+                            Valid.panggilUrl2(f.toString());
+                            break;
+                }
+                htmlContent=null;
             } catch (Exception e) {
-            }     
+            }
         }
         this.setCursor(Cursor.getDefaultCursor());
     }//GEN-LAST:event_BtnPrintActionPerformed
@@ -694,34 +735,37 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
     }//GEN-LAST:event_BtnAllKeyPressed
 
 private void btnDokterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDokterActionPerformed
-        DlgCariDokter dokter=new DlgCariDokter(null,false);
-        dokter.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(dokter.getTable().getSelectedRow()!= -1){
-                    kddokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),0).toString());
-                    nmdokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),1).toString());
-                }  
-                kddokter.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {dokter.emptTeks();}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        dokter.isCek();
-        dokter.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        dokter.setLocationRelativeTo(internalFrame1);
-        dokter.setAlwaysOnTop(false);
-        dokter.setVisible(true);
+        if (dokter == null || !dokter.isDisplayable()) {
+            dokter=new DlgCariDokter(null,false);
+            dokter.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            dokter.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(dokter.getTable().getSelectedRow()!= -1){
+                        kddokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),0).toString());
+                        nmdokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),1).toString());
+                    }
+                    kddokter.requestFocus();
+                    dokter=null;
+                }
+                @Override
+                public void windowActivated(WindowEvent e) {
+                    dokter.emptTeks();
+                }
+            });
+
+            dokter.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            dokter.setLocationRelativeTo(internalFrame1);
+        }
+        if (!dokter.isVisible()) {
+            dokter.isCek();
+        }
+
+        if (dokter.isVisible()) {
+            dokter.toFront();
+        }else{
+            dokter.setVisible(true);
+        }
 }//GEN-LAST:event_btnDokterActionPerformed
 
 private void btnDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_btnDokterKeyPressed
@@ -1597,23 +1641,21 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                  while(rs.next()){
                     total=0;
                     z=0;
-                    htmlContent.append(
-                        "<tr class='isi'>"+
-                            "<td valign='top' align='center'>"+
-                                "<table width='100%' border='0' align='center' cellpadding='2px' cellspacing='0' class='tbl_form'>"+
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left' colspan='7'>"+i+". "+rs.getString("nm_dokter")+"</td>"+
-                                    "</tr>"+
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Tanggal</td>"+
-                                         "<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>No.Rawat</td>"+
-                                         "<td valign='middle' bgcolor='#FFFAFA' align='center' width='6%'>No.RM</td>"+
-                                         "<td valign='middle' bgcolor='#FFFAFA' align='center' width='22%'>Nama Pasien</td>"+
-                                         "<td valign='middle' bgcolor='#FFFAFA' align='center' width='33%'>Tindakan Medis</td>"+
-                                         "<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Status</td>"+
-                                         "<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Jasa Medis</td>"+
-                                    "</tr>"
-                    );
+                    htmlContent.append("<tr class='isi'>").
+                            append("<td valign='top' align='center'>").
+                                append("<table width='100%' border='0' align='center' cellpadding='2px' cellspacing='0' class='tbl_form'>").
+                                    append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left' colspan='7'>").append(i).append(". ").append(rs.getString("nm_dokter")).append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Tanggal</td>").
+                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>No.Rawat</td>").
+                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='6%'>No.RM</td>").
+                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='22%'>Nama Pasien</td>").
+                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='33%'>Tindakan Medis</td>").
+                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Status</td>").
+                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Jasa Medis</td>").
+                                    append("</tr>");
                     if(chkRalan.isSelected()==true){
                          //rawat jalan     
                          psrawatjalandr=koneksi.prepareStatement("select pasien.nm_pasien,rawat_jl_dr.tarif_tindakandr,"+
@@ -1646,32 +1688,28 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                              rsrawatjalandrpr=psrawatjalandrpr.executeQuery();
                              
                              while(rsrawatjalandr.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsrawatjalandr.getString("tgl_perawatan")+" "+rsrawatjalandr.getString("jam_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsrawatjalandr.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsrawatjalandr.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsrawatjalandr.getString("nm_pasien")+" ("+rsrawatjalandr.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsrawatjalandr.getString("nm_perawatan")+" ("+rsrawatjalandr.getString("kd_jenis_prw")+")"+"</td>"+
-                                         "<td valign='middle' align='center'>Rawat Jalan</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsrawatjalandr.getDouble("tarif_tindakandr"))+"</td>"+
-                                    "</tr>"
-                                 );               
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsrawatjalandr.getString("tgl_perawatan")).append(" ").append(rsrawatjalandr.getString("jam_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsrawatjalandr.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsrawatjalandr.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsrawatjalandr.getString("nm_pasien")).append(" (").append(rsrawatjalandr.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsrawatjalandr.getString("nm_perawatan")).append(" (").append(rsrawatjalandr.getString("kd_jenis_prw")).append(")").append("</td>").
+                                         append("<td valign='middle' align='center'>Rawat Jalan</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsrawatjalandr.getDouble("tarif_tindakandr"))).append("</td>").
+                                    append("</tr>");               
                                  total=total+rsrawatjalandr.getDouble("tarif_tindakandr");
                              }  
 
                              while(rsrawatjalandrpr.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsrawatjalandrpr.getString("tgl_perawatan")+" "+rsrawatjalandrpr.getString("jam_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsrawatjalandrpr.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsrawatjalandrpr.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsrawatjalandrpr.getString("nm_pasien")+" ("+rsrawatjalandrpr.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsrawatjalandrpr.getString("nm_perawatan")+" ("+rsrawatjalandrpr.getString("kd_jenis_prw")+")"+"</td>"+
-                                         "<td valign='middle' align='center'>Rawat Jalan</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsrawatjalandrpr.getDouble("tarif_tindakandr"))+"</td>"+
-                                    "</tr>"
-                                 ); 
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsrawatjalandrpr.getString("tgl_perawatan")).append(" ").append(rsrawatjalandrpr.getString("jam_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsrawatjalandrpr.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsrawatjalandrpr.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsrawatjalandrpr.getString("nm_pasien")).append(" (").append(rsrawatjalandrpr.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsrawatjalandrpr.getString("nm_perawatan")).append(" (").append(rsrawatjalandrpr.getString("kd_jenis_prw")).append(")").append("</td>").
+                                         append("<td valign='middle' align='center'>Rawat Jalan</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsrawatjalandrpr.getDouble("tarif_tindakandr"))).append("</td>").
+                                    append("</tr>"); 
                                  total=total+rsrawatjalandrpr.getDouble("tarif_tindakandr");
                              }
                          } catch (Exception e) {
@@ -1725,32 +1763,28 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                              psrawatinapdrpr.setString(4,"%"+KdCaraBayar.getText()+NmCaraBayar.getText()+"%");
                              rsrawatinapdrpr=psrawatinapdrpr.executeQuery();
                              while(rsrawatinapdr.next()){ 
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsrawatinapdr.getString("tgl_perawatan")+" "+rsrawatinapdr.getString("jam_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsrawatinapdr.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsrawatinapdr.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsrawatinapdr.getString("nm_pasien")+" ("+rsrawatinapdr.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsrawatinapdr.getString("nm_perawatan")+" ("+rsrawatinapdr.getString("kd_jenis_prw")+")"+"</td>"+
-                                         "<td valign='middle' align='center'>Rawat Inap</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsrawatinapdr.getDouble("tarif_tindakandr"))+"</td>"+
-                                    "</tr>"
-                                 );        
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsrawatinapdr.getString("tgl_perawatan")).append(" ").append(rsrawatinapdr.getString("jam_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsrawatinapdr.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsrawatinapdr.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsrawatinapdr.getString("nm_pasien")).append(" (").append(rsrawatinapdr.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsrawatinapdr.getString("nm_perawatan")).append(" (").append(rsrawatinapdr.getString("kd_jenis_prw")).append(")").append("</td>").
+                                         append("<td valign='middle' align='center'>Rawat Inap</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsrawatinapdr.getDouble("tarif_tindakandr"))).append("</td>").
+                                    append("</tr>");        
                                  total=total+rsrawatinapdr.getDouble("tarif_tindakandr");
                              }
 
                              while(rsrawatinapdrpr.next()){ 
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsrawatinapdrpr.getString("tgl_perawatan")+" "+rsrawatinapdrpr.getString("jam_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsrawatinapdrpr.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsrawatinapdrpr.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsrawatinapdrpr.getString("nm_pasien")+" ("+rsrawatinapdrpr.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsrawatinapdrpr.getString("nm_perawatan")+" ("+rsrawatinapdrpr.getString("kd_jenis_prw")+")"+"</td>"+
-                                         "<td valign='middle' align='center'>Rawat Inap</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsrawatinapdrpr.getDouble("tarif_tindakandr"))+"</td>"+
-                                    "</tr>"
-                                 ); 
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsrawatinapdrpr.getString("tgl_perawatan")).append(" ").append(rsrawatinapdrpr.getString("jam_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsrawatinapdrpr.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsrawatinapdrpr.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsrawatinapdrpr.getString("nm_pasien")).append(" (").append(rsrawatinapdrpr.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsrawatinapdrpr.getString("nm_perawatan")).append(" (").append(rsrawatinapdrpr.getString("kd_jenis_prw")).append(")").append("</td>").
+                                         append("<td valign='middle' align='center'>Rawat Inap</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsrawatinapdrpr.getDouble("tarif_tindakandr"))).append("</td>").
+                                    append("</tr>"); 
                                  total=total+rsrawatinapdrpr.getDouble("tarif_tindakandr");
                              }
                          } catch (Exception e) {
@@ -1880,113 +1914,99 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
 
                              //operator operasi1  
                              while(rsbiayaoperator1.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsbiayaoperator1.getString("tgl_operasi")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiayaoperator1.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiayaoperator1.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiayaoperator1.getString("nm_pasien")+" ("+rsbiayaoperator1.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiayaoperator1.getString("nm_perawatan")+" ("+rsbiayaoperator1.getString("kode_paket")+")(Operator 1)"+"</td>"+
-                                         "<td valign='middle' align='center'>Operasi/VK</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsbiayaoperator1.getDouble("biayaoperator1"))+"</td>"+
-                                    "</tr>"
-                                 ); 
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayaoperator1.getString("tgl_operasi")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiayaoperator1.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiayaoperator1.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayaoperator1.getString("nm_pasien")).append(" (").append(rsbiayaoperator1.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayaoperator1.getString("nm_perawatan")).append(" (").append(rsbiayaoperator1.getString("kode_paket")).append(")(Operator 1)").append("</td>").
+                                         append("<td valign='middle' align='center'>Operasi/VK</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsbiayaoperator1.getDouble("biayaoperator1"))).append("</td>").
+                                    append("</tr>"); 
                                  total=total+rsbiayaoperator1.getDouble("biayaoperator1");
                              }
 
                              //operator operasi2            
                              while(rsbiayaoperator2.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsbiayaoperator2.getString("tgl_operasi")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiayaoperator2.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiayaoperator2.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiayaoperator2.getString("nm_pasien")+" ("+rsbiayaoperator2.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiayaoperator2.getString("nm_perawatan")+" ("+rsbiayaoperator2.getString("kode_paket")+")(Operator 2)"+"</td>"+
-                                         "<td valign='middle' align='center'>Operasi/VK</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsbiayaoperator2.getDouble("biayaoperator2"))+"</td>"+
-                                    "</tr>"
-                                 ); 
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayaoperator2.getString("tgl_operasi")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiayaoperator2.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiayaoperator2.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayaoperator2.getString("nm_pasien")).append(" (").append(rsbiayaoperator2.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayaoperator2.getString("nm_perawatan")).append(" (").append(rsbiayaoperator2.getString("kode_paket")).append(")(Operator 2)").append("</td>").
+                                         append("<td valign='middle' align='center'>Operasi/VK</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsbiayaoperator2.getDouble("biayaoperator2"))).append("</td>").
+                                    append("</tr>"); 
                                  total=total+rsbiayaoperator2.getDouble("biayaoperator2");
                              }
 
                              //operator operasi3            
                              while(rsbiayaoperator3.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsbiayaoperator3.getString("tgl_operasi")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiayaoperator3.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiayaoperator3.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiayaoperator3.getString("nm_pasien")+" ("+rsbiayaoperator3.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiayaoperator3.getString("nm_perawatan")+" ("+rsbiayaoperator3.getString("kode_paket")+")(Operator 3)"+"</td>"+
-                                         "<td valign='middle' align='center'>Operasi/VK</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsbiayaoperator3.getDouble("biayaoperator3"))+"</td>"+
-                                    "</tr>"
-                                 );        
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayaoperator3.getString("tgl_operasi")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiayaoperator3.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiayaoperator3.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayaoperator3.getString("nm_pasien")).append(" (").append(rsbiayaoperator3.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayaoperator3.getString("nm_perawatan")).append(" (").append(rsbiayaoperator3.getString("kode_paket")).append(")(Operator 3)").append("</td>").
+                                         append("<td valign='middle' align='center'>Operasi/VK</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsbiayaoperator3.getDouble("biayaoperator3"))).append("</td>").
+                                    append("</tr>");        
                                  total=total+rsbiayaoperator3.getDouble("biayaoperator3");
                              }
 
                              //dr anak               
                              while(rsbiayadokter_anak.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsbiayadokter_anak.getString("tgl_operasi")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiayadokter_anak.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiayadokter_anak.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiayadokter_anak.getString("nm_pasien")+" ("+rsbiayadokter_anak.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiayadokter_anak.getString("nm_perawatan")+" ("+rsbiayadokter_anak.getString("kode_paket")+")(dr Anak)"+"</td>"+
-                                         "<td valign='middle' align='center'>Operasi/VK</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsbiayadokter_anak.getDouble("biayadokter_anak"))+"</td>"+
-                                    "</tr>"
-                                 );
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayadokter_anak.getString("tgl_operasi")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiayadokter_anak.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiayadokter_anak.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayadokter_anak.getString("nm_pasien")).append(" (").append(rsbiayadokter_anak.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayadokter_anak.getString("nm_perawatan")).append(" (").append(rsbiayadokter_anak.getString("kode_paket")).append(")(dr Anak)").append("</td>").
+                                         append("<td valign='middle' align='center'>Operasi/VK</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsbiayadokter_anak.getDouble("biayadokter_anak"))).append("</td>").
+                                    append("</tr>");
                                  total=total+rsbiayadokter_anak.getDouble("biayadokter_anak");
                              }
 
                              //dr anasthesi              
                              while(rsbiayadokter_anestesi.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsbiayadokter_anestesi.getString("tgl_operasi")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiayadokter_anestesi.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiayadokter_anestesi.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiayadokter_anestesi.getString("nm_pasien")+" ("+rsbiayadokter_anestesi.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiayadokter_anestesi.getString("nm_perawatan")+" ("+rsbiayadokter_anestesi.getString("kode_paket")+")(dr Anestesi)"+"</td>"+
-                                         "<td valign='middle' align='center'>Operasi/VK</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsbiayadokter_anestesi.getDouble("biayadokter_anestesi"))+"</td>"+
-                                    "</tr>"
-                                 );    
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayadokter_anestesi.getString("tgl_operasi")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiayadokter_anestesi.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiayadokter_anestesi.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayadokter_anestesi.getString("nm_pasien")).append(" (").append(rsbiayadokter_anestesi.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayadokter_anestesi.getString("nm_perawatan")).append(" (").append(rsbiayadokter_anestesi.getString("kode_paket")).append(")(dr Anestesi)").append("</td>").
+                                         append("<td valign='middle' align='center'>Operasi/VK</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsbiayadokter_anestesi.getDouble("biayadokter_anestesi"))).append("</td>").
+                                    append("</tr>");    
                                  total=total+rsbiayadokter_anestesi.getDouble("biayadokter_anestesi");
                              }
 
                              //dr pj anak               
                              while(rsbiaya_dokter_pjanak.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsbiaya_dokter_pjanak.getString("tgl_operasi")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiaya_dokter_pjanak.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiaya_dokter_pjanak.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiaya_dokter_pjanak.getString("nm_pasien")+" ("+rsbiaya_dokter_pjanak.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiaya_dokter_pjanak.getString("nm_perawatan")+" ("+rsbiaya_dokter_pjanak.getString("kode_paket")+")(dr Pj Anak)"+"</td>"+
-                                         "<td valign='middle' align='center'>Operasi/VK</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsbiaya_dokter_pjanak.getDouble("biaya_dokter_pjanak"))+"</td>"+
-                                    "</tr>"
-                                 );
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsbiaya_dokter_pjanak.getString("tgl_operasi")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiaya_dokter_pjanak.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiaya_dokter_pjanak.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiaya_dokter_pjanak.getString("nm_pasien")).append(" (").append(rsbiaya_dokter_pjanak.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiaya_dokter_pjanak.getString("nm_perawatan")).append(" (").append(rsbiaya_dokter_pjanak.getString("kode_paket")).append(")(dr Pj Anak)").append("</td>").
+                                         append("<td valign='middle' align='center'>Operasi/VK</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsbiaya_dokter_pjanak.getDouble("biaya_dokter_pjanak"))).append("</td>").
+                                    append("</tr>");
                                  total=total+rsbiaya_dokter_pjanak.getDouble("biaya_dokter_pjanak");
                              }
 
                              //dr umum
                              while(rsbiaya_dokter_umum.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsbiaya_dokter_umum.getString("tgl_operasi")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiaya_dokter_umum.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiaya_dokter_umum.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiaya_dokter_umum.getString("nm_pasien")+" ("+rsbiaya_dokter_umum.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiaya_dokter_umum.getString("nm_perawatan")+" ("+rsbiaya_dokter_umum.getString("kode_paket")+")(dr Umum)"+"</td>"+
-                                         "<td valign='middle' align='center'>Operasi/VK</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsbiaya_dokter_umum.getDouble("biaya_dokter_umum"))+"</td>"+
-                                    "</tr>"
-                                 );
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsbiaya_dokter_umum.getString("tgl_operasi")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiaya_dokter_umum.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiaya_dokter_umum.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiaya_dokter_umum.getString("nm_pasien")).append(" (").append(rsbiaya_dokter_umum.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiaya_dokter_umum.getString("nm_perawatan")).append(" (").append(rsbiaya_dokter_umum.getString("kode_paket")).append(")(dr Umum)").append("</td>").
+                                         append("<td valign='middle' align='center'>Operasi/VK</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsbiaya_dokter_umum.getDouble("biaya_dokter_umum"))).append("</td>").
+                                    append("</tr>");
                                  total=total+rsbiaya_dokter_umum.getDouble("biaya_dokter_umum");
                              }
                          } catch (Exception e) {
@@ -2056,17 +2076,15 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                              psperiksa_lab.setString(4,"%"+KdCaraBayar.getText()+NmCaraBayar.getText()+"%");
                              rsperiksa_lab=psperiksa_lab.executeQuery();
                              while(rsperiksa_lab.next()){       
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsperiksa_lab.getString("tgl_periksa")+" "+rsperiksa_lab.getString("jam")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsperiksa_lab.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsperiksa_lab.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsperiksa_lab.getString("nm_pasien")+" ("+rsperiksa_lab.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsperiksa_lab.getString("nm_perawatan")+" ("+rsperiksa_lab.getString("kd_jenis_prw")+")"+"</td>"+
-                                         "<td valign='middle' align='center'>Pemeriksaan Lab</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsperiksa_lab.getDouble("tarif_tindakan_dokter"))+"</td>"+
-                                    "</tr>"
-                                 );
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsperiksa_lab.getString("tgl_periksa")).append(" ").append(rsperiksa_lab.getString("jam")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsperiksa_lab.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsperiksa_lab.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsperiksa_lab.getString("nm_pasien")).append(" (").append(rsperiksa_lab.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsperiksa_lab.getString("nm_perawatan")).append(" (").append(rsperiksa_lab.getString("kd_jenis_prw")).append(")").append("</td>").
+                                         append("<td valign='middle' align='center'>Pemeriksaan Lab</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsperiksa_lab.getDouble("tarif_tindakan_dokter"))).append("</td>").
+                                    append("</tr>");
                                  total=total+rsperiksa_lab.getDouble("tarif_tindakan_dokter");
                              }
                          } catch (Exception e) {
@@ -2104,17 +2122,15 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                              psdetaillab.setString(4,"%"+KdCaraBayar.getText()+NmCaraBayar.getText()+"%");
                              rsdetaillab=psdetaillab.executeQuery();
                              while(rsdetaillab.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsdetaillab.getString("tgl_periksa")+" "+rsdetaillab.getString("jam")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsdetaillab.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsdetaillab.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsdetaillab.getString("nm_pasien")+" ("+rsdetaillab.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsdetaillab.getString("Pemeriksaan")+" ("+rsdetaillab.getString("kd_jenis_prw")+")"+"</td>"+
-                                         "<td valign='middle' align='center'>Detail Pemeriksaan Lab</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsdetaillab.getDouble("bagian_dokter"))+"</td>"+
-                                    "</tr>"
-                                 );  
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsdetaillab.getString("tgl_periksa")).append(" ").append(rsdetaillab.getString("jam")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsdetaillab.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsdetaillab.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsdetaillab.getString("nm_pasien")).append(" (").append(rsdetaillab.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsdetaillab.getString("Pemeriksaan")).append(" (").append(rsdetaillab.getString("kd_jenis_prw")).append(")").append("</td>").
+                                         append("<td valign='middle' align='center'>Detail Pemeriksaan Lab</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsdetaillab.getDouble("bagian_dokter"))).append("</td>").
+                                    append("</tr>");  
                                  total=total+rsdetaillab.getDouble("bagian_dokter");
                              }
                          } catch (Exception e) {
@@ -2146,17 +2162,15 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                              psperiksa_lab2.setString(4,"%"+KdCaraBayar.getText()+NmCaraBayar.getText()+"%");
                              rsperiksa_lab=psperiksa_lab2.executeQuery();
                              while(rsperiksa_lab.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsperiksa_lab.getString("tgl_periksa")+" "+rsperiksa_lab.getString("jam")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsperiksa_lab.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsperiksa_lab.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsperiksa_lab.getString("nm_pasien")+" ("+rsperiksa_lab.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsperiksa_lab.getString("nm_perawatan")+" ("+rsperiksa_lab.getString("kd_jenis_prw")+")"+"</td>"+
-                                         "<td valign='middle' align='center'>Perujuk Lab</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsperiksa_lab.getDouble("tarif_perujuk"))+"</td>"+
-                                    "</tr>"
-                                 );
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsperiksa_lab.getString("tgl_periksa")).append(" ").append(rsperiksa_lab.getString("jam")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsperiksa_lab.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsperiksa_lab.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsperiksa_lab.getString("nm_pasien")).append(" (").append(rsperiksa_lab.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsperiksa_lab.getString("nm_perawatan")).append(" (").append(rsperiksa_lab.getString("kd_jenis_prw")).append(")").append("</td>").
+                                         append("<td valign='middle' align='center'>Perujuk Lab</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsperiksa_lab.getDouble("tarif_perujuk"))).append("</td>").
+                                    append("</tr>");
                                  total=total+rsperiksa_lab.getDouble("tarif_perujuk");
                              }
                          } catch (Exception e) {
@@ -2193,17 +2207,15 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                              psdetaillab2.setString(4,"%"+KdCaraBayar.getText()+NmCaraBayar.getText()+"%");
                              rsdetaillab=psdetaillab2.executeQuery();
                              while(rsdetaillab.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsdetaillab.getString("tgl_periksa")+" "+rsdetaillab.getString("jam")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsdetaillab.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsdetaillab.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsdetaillab.getString("nm_pasien")+" ("+rsdetaillab.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsdetaillab.getString("Pemeriksaan")+" ("+rsdetaillab.getString("kd_jenis_prw")+")"+"</td>"+
-                                         "<td valign='middle' align='center'>Detail Perujuk Lab</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsdetaillab.getDouble("bagian_perujuk"))+"</td>"+
-                                    "</tr>"
-                                 );    
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsdetaillab.getString("tgl_periksa")).append(" ").append(rsdetaillab.getString("jam")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsdetaillab.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsdetaillab.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsdetaillab.getString("nm_pasien")).append(" (").append(rsdetaillab.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsdetaillab.getString("Pemeriksaan")).append(" (").append(rsdetaillab.getString("kd_jenis_prw")).append(")").append("</td>").
+                                         append("<td valign='middle' align='center'>Detail Perujuk Lab</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsdetaillab.getDouble("bagian_perujuk"))).append("</td>").
+                                    append("</tr>");    
                                  total=total+rsdetaillab.getDouble("bagian_perujuk");
                              }
                          } catch (Exception e) {
@@ -2236,17 +2248,15 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                              psperiksa_radiologi.setString(4,"%"+KdCaraBayar.getText()+NmCaraBayar.getText()+"%");
                              rsperiksa_radiologi=psperiksa_radiologi.executeQuery();
                              while(rsperiksa_radiologi.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsperiksa_radiologi.getString("tgl_periksa")+" "+rsperiksa_radiologi.getString("jam")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsperiksa_radiologi.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsperiksa_radiologi.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsperiksa_radiologi.getString("nm_pasien")+" ("+rsperiksa_radiologi.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsperiksa_radiologi.getString("nm_perawatan")+" ("+rsperiksa_radiologi.getString("kd_jenis_prw")+")"+"</td>"+
-                                         "<td valign='middle' align='center'>Pemeriksaan Radiologi</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsperiksa_radiologi.getDouble("tarif_tindakan_dokter"))+"</td>"+
-                                    "</tr>"
-                                 );
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsperiksa_radiologi.getString("tgl_periksa")).append(" ").append(rsperiksa_radiologi.getString("jam")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsperiksa_radiologi.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsperiksa_radiologi.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsperiksa_radiologi.getString("nm_pasien")).append(" (").append(rsperiksa_radiologi.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsperiksa_radiologi.getString("nm_perawatan")).append(" (").append(rsperiksa_radiologi.getString("kd_jenis_prw")).append(")").append("</td>").
+                                         append("<td valign='middle' align='center'>Pemeriksaan Radiologi</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsperiksa_radiologi.getDouble("tarif_tindakan_dokter"))).append("</td>").
+                                    append("</tr>");
                                  total=total+rsperiksa_radiologi.getDouble("tarif_tindakan_dokter");
                              }
                          } catch (Exception e) {
@@ -2276,17 +2286,15 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                              psperiksa_radiologi2.setString(4,"%"+KdCaraBayar.getText()+NmCaraBayar.getText()+"%");
                              rsperiksa_radiologi=psperiksa_radiologi2.executeQuery();
                              while(rsperiksa_radiologi.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsperiksa_radiologi.getString("tgl_periksa")+" "+rsperiksa_radiologi.getString("jam")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsperiksa_radiologi.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsperiksa_radiologi.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsperiksa_radiologi.getString("nm_pasien")+" ("+rsperiksa_radiologi.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsperiksa_radiologi.getString("nm_perawatan")+" ("+rsperiksa_radiologi.getString("kd_jenis_prw")+")"+"</td>"+
-                                         "<td valign='middle' align='center'>Perujuk Radiologi</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsperiksa_radiologi.getDouble("tarif_perujuk"))+"</td>"+
-                                    "</tr>"
-                                 );
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsperiksa_radiologi.getString("tgl_periksa")).append(" ").append(rsperiksa_radiologi.getString("jam")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsperiksa_radiologi.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsperiksa_radiologi.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsperiksa_radiologi.getString("nm_pasien")).append(" (").append(rsperiksa_radiologi.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsperiksa_radiologi.getString("nm_perawatan")).append(" (").append(rsperiksa_radiologi.getString("kd_jenis_prw")).append(")").append("</td>").
+                                         append("<td valign='middle' align='center'>Perujuk Radiologi</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsperiksa_radiologi.getDouble("tarif_perujuk"))).append("</td>").
+                                    append("</tr>");
                                  total=total+rsperiksa_radiologi.getDouble("tarif_perujuk");
                              }
                          } catch (Exception e) {
@@ -2301,19 +2309,15 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                          }
                     }           
                     
-                    htmlContent.append(
-                        "<tr class='isi'>"+
-                             "<td valign='middle' align='left' colspan='6'>&nbsp;Total :</td>"+
-                             "<td valign='middle' align='right'>"+Valid.SetAngka(total)+"</td>"+
-                        "</tr>"
-                    );  
+                    htmlContent.append("<tr class='isi'>").
+                             append("<td valign='middle' align='left' colspan='6'>&nbsp;Total :</td>").
+                             append("<td valign='middle' align='right'>").append(Valid.SetAngka(total)).append("</td>").
+                        append("</tr>");  
                     totaljm=totaljm+total;
                     
-                    htmlContent.append(
-                                "</table><br>"+
-                            "</td>"+
-                        "</tr>"
-                    );
+                    htmlContent.append("</table><br>").
+                            append("</td>").
+                        append("</tr>");
                     i++;
                  } 
             } catch (Exception e) {
@@ -2328,11 +2332,9 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             }
             
             if(totaljm>0){
-                htmlContent.append(
-                    "<tr class='isi'>"+
-                         "<td valign='middle' align='right'>Total Jasa Medis : "+Valid.SetAngka(totaljm)+"</td>"+
-                    "</tr>"
-                );
+                htmlContent.append("<tr class='isi'>").
+                         append("<td valign='middle' align='right'>Total Jasa Medis : ").append(Valid.SetAngka(totaljm)).append("</td>").
+                    append("</tr>");
             }
             LoadHTML.setText(
                     "<html>"+
@@ -2340,6 +2342,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                        htmlContent.toString()+
                       "</table>"+
                     "</html>");
+            htmlContent=null;
          }catch(Exception e){
              System.out.println("Notifikasi : "+e);
          }
@@ -3072,23 +3075,21 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                  while(rs.next()){
                     total=0;
                     z=0;
-                    htmlContent.append(
-                        "<tr class='isi'>"+
-                            "<td valign='top' align='center'>"+
-                                "<table width='100%' border='0' align='center' cellpadding='2px' cellspacing='0' class='tbl_form'>"+
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left' colspan='7'>"+i+". "+rs.getString("nm_dokter")+"</td>"+
-                                    "</tr>"+
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Tanggal</td>"+
-                                         "<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>No.Rawat</td>"+
-                                         "<td valign='middle' bgcolor='#FFFAFA' align='center' width='6%'>No.RM</td>"+
-                                         "<td valign='middle' bgcolor='#FFFAFA' align='center' width='22%'>Nama Pasien</td>"+
-                                         "<td valign='middle' bgcolor='#FFFAFA' align='center' width='33%'>Tindakan Medis</td>"+
-                                         "<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Status</td>"+
-                                         "<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Jasa Medis</td>"+
-                                    "</tr>"
-                    );
+                    htmlContent.append("<tr class='isi'>").
+                            append("<td valign='top' align='center'>").
+                                append("<table width='100%' border='0' align='center' cellpadding='2px' cellspacing='0' class='tbl_form'>").
+                                    append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left' colspan='7'>").append(i).append(". ").append(rs.getString("nm_dokter")).append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Tanggal</td>").
+                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>No.Rawat</td>").
+                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='6%'>No.RM</td>").
+                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='22%'>Nama Pasien</td>").
+                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='33%'>Tindakan Medis</td>").
+                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Status</td>").
+                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Jasa Medis</td>").
+                                    append("</tr>");
                     if(chkRalan.isSelected()==true){
                          //rawat jalan     
                          psrawatjalandr=koneksi.prepareStatement("select pasien.nm_pasien,rawat_jl_dr.tarif_tindakandr,"+
@@ -3122,32 +3123,28 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                              psrawatjalandrpr.setString(4,"%"+KdCaraBayar.getText()+NmCaraBayar.getText()+"%");
                              rsrawatjalandrpr=psrawatjalandrpr.executeQuery();
                              while(rsrawatjalandr.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsrawatjalandr.getString("tgl_perawatan")+" "+rsrawatjalandr.getString("jam_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsrawatjalandr.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsrawatjalandr.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsrawatjalandr.getString("nm_pasien")+" ("+rsrawatjalandr.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsrawatjalandr.getString("nm_perawatan")+" ("+rsrawatjalandr.getString("kd_jenis_prw")+")"+"</td>"+
-                                         "<td valign='middle' align='center'>Rawat Jalan</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsrawatjalandr.getDouble("tarif_tindakandr"))+"</td>"+
-                                    "</tr>"
-                                 );               
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsrawatjalandr.getString("tgl_perawatan")).append(" ").append(rsrawatjalandr.getString("jam_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsrawatjalandr.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsrawatjalandr.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsrawatjalandr.getString("nm_pasien")).append(" (").append(rsrawatjalandr.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsrawatjalandr.getString("nm_perawatan")).append(" (").append(rsrawatjalandr.getString("kd_jenis_prw")).append(")").append("</td>").
+                                         append("<td valign='middle' align='center'>Rawat Jalan</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsrawatjalandr.getDouble("tarif_tindakandr"))).append("</td>").
+                                    append("</tr>");               
                                  total=total+rsrawatjalandr.getDouble("tarif_tindakandr");
                              }  
 
                              while(rsrawatjalandrpr.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsrawatjalandrpr.getString("tgl_perawatan")+" "+rsrawatjalandrpr.getString("jam_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsrawatjalandrpr.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsrawatjalandrpr.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsrawatjalandrpr.getString("nm_pasien")+" ("+rsrawatjalandrpr.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsrawatjalandrpr.getString("nm_perawatan")+" ("+rsrawatjalandrpr.getString("kd_jenis_prw")+")"+"</td>"+
-                                         "<td valign='middle' align='center'>Rawat Jalan</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsrawatjalandrpr.getDouble("tarif_tindakandr"))+"</td>"+
-                                    "</tr>"
-                                 ); 
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsrawatjalandrpr.getString("tgl_perawatan")).append(" ").append(rsrawatjalandrpr.getString("jam_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsrawatjalandrpr.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsrawatjalandrpr.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsrawatjalandrpr.getString("nm_pasien")).append(" (").append(rsrawatjalandrpr.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsrawatjalandrpr.getString("nm_perawatan")).append(" (").append(rsrawatjalandrpr.getString("kd_jenis_prw")).append(")").append("</td>").
+                                         append("<td valign='middle' align='center'>Rawat Jalan</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsrawatjalandrpr.getDouble("tarif_tindakandr"))).append("</td>").
+                                    append("</tr>"); 
                                  total=total+rsrawatjalandrpr.getDouble("tarif_tindakandr");
                              }
                          } catch (Exception e) {
@@ -3204,32 +3201,28 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                              rsrawatinapdrpr=psrawatinapdrpr.executeQuery();
                              
                              while(rsrawatinapdr.next()){ 
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsrawatinapdr.getString("tgl_perawatan")+" "+rsrawatinapdr.getString("jam_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsrawatinapdr.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsrawatinapdr.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsrawatinapdr.getString("nm_pasien")+" ("+rsrawatinapdr.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsrawatinapdr.getString("nm_perawatan")+" ("+rsrawatinapdr.getString("kd_jenis_prw")+")"+"</td>"+
-                                         "<td valign='middle' align='center'>Rawat Inap</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsrawatinapdr.getDouble("tarif_tindakandr"))+"</td>"+
-                                    "</tr>"
-                                 );        
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsrawatinapdr.getString("tgl_perawatan")).append(" ").append(rsrawatinapdr.getString("jam_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsrawatinapdr.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsrawatinapdr.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsrawatinapdr.getString("nm_pasien")).append(" (").append(rsrawatinapdr.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsrawatinapdr.getString("nm_perawatan")).append(" (").append(rsrawatinapdr.getString("kd_jenis_prw")).append(")").append("</td>").
+                                         append("<td valign='middle' align='center'>Rawat Inap</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsrawatinapdr.getDouble("tarif_tindakandr"))).append("</td>").
+                                    append("</tr>");        
                                  total=total+rsrawatinapdr.getDouble("tarif_tindakandr");
                              }
 
                              while(rsrawatinapdrpr.next()){ 
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsrawatinapdrpr.getString("tgl_perawatan")+" "+rsrawatinapdrpr.getString("jam_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsrawatinapdrpr.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsrawatinapdrpr.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsrawatinapdrpr.getString("nm_pasien")+" ("+rsrawatinapdrpr.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsrawatinapdrpr.getString("nm_perawatan")+" ("+rsrawatinapdrpr.getString("kd_jenis_prw")+")"+"</td>"+
-                                         "<td valign='middle' align='center'>Rawat Inap</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsrawatinapdrpr.getDouble("tarif_tindakandr"))+"</td>"+
-                                    "</tr>"
-                                 ); 
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsrawatinapdrpr.getString("tgl_perawatan")).append(" ").append(rsrawatinapdrpr.getString("jam_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsrawatinapdrpr.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsrawatinapdrpr.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsrawatinapdrpr.getString("nm_pasien")).append(" (").append(rsrawatinapdrpr.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsrawatinapdrpr.getString("nm_perawatan")).append(" (").append(rsrawatinapdrpr.getString("kd_jenis_prw")).append(")").append("</td>").
+                                         append("<td valign='middle' align='center'>Rawat Inap</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsrawatinapdrpr.getDouble("tarif_tindakandr"))).append("</td>").
+                                    append("</tr>"); 
                                  total=total+rsrawatinapdrpr.getDouble("tarif_tindakandr");
                              }
                          } catch (Exception e) {
@@ -3366,113 +3359,99 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
 
                              //operator operasi1  
                              while(rsbiayaoperator1.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsbiayaoperator1.getString("tgl_operasi")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiayaoperator1.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiayaoperator1.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiayaoperator1.getString("nm_pasien")+" ("+rsbiayaoperator1.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiayaoperator1.getString("nm_perawatan")+" ("+rsbiayaoperator1.getString("kode_paket")+")(Operator 1)"+"</td>"+
-                                         "<td valign='middle' align='center'>Operasi/VK</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsbiayaoperator1.getDouble("biayaoperator1"))+"</td>"+
-                                    "</tr>"
-                                 ); 
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayaoperator1.getString("tgl_operasi")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiayaoperator1.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiayaoperator1.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayaoperator1.getString("nm_pasien")).append(" (").append(rsbiayaoperator1.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayaoperator1.getString("nm_perawatan")).append(" (").append(rsbiayaoperator1.getString("kode_paket")).append(")(Operator 1)").append("</td>").
+                                         append("<td valign='middle' align='center'>Operasi/VK</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsbiayaoperator1.getDouble("biayaoperator1"))).append("</td>").
+                                    append("</tr>"); 
                                  total=total+rsbiayaoperator1.getDouble("biayaoperator1");
                              }
 
                              //operator operasi2            
                              while(rsbiayaoperator2.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsbiayaoperator2.getString("tgl_operasi")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiayaoperator2.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiayaoperator2.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiayaoperator2.getString("nm_pasien")+" ("+rsbiayaoperator2.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiayaoperator2.getString("nm_perawatan")+" ("+rsbiayaoperator2.getString("kode_paket")+")(Operator 2)"+"</td>"+
-                                         "<td valign='middle' align='center'>Operasi/VK</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsbiayaoperator2.getDouble("biayaoperator2"))+"</td>"+
-                                    "</tr>"
-                                 ); 
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayaoperator2.getString("tgl_operasi")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiayaoperator2.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiayaoperator2.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayaoperator2.getString("nm_pasien")).append(" (").append(rsbiayaoperator2.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayaoperator2.getString("nm_perawatan")).append(" (").append(rsbiayaoperator2.getString("kode_paket")).append(")(Operator 2)").append("</td>").
+                                         append("<td valign='middle' align='center'>Operasi/VK</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsbiayaoperator2.getDouble("biayaoperator2"))).append("</td>").
+                                    append("</tr>"); 
                                  total=total+rsbiayaoperator2.getDouble("biayaoperator2");
                              }
 
                              //operator operasi3            
                              while(rsbiayaoperator3.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsbiayaoperator3.getString("tgl_operasi")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiayaoperator3.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiayaoperator3.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiayaoperator3.getString("nm_pasien")+" ("+rsbiayaoperator3.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiayaoperator3.getString("nm_perawatan")+" ("+rsbiayaoperator3.getString("kode_paket")+")(Operator 3)"+"</td>"+
-                                         "<td valign='middle' align='center'>Operasi/VK</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsbiayaoperator3.getDouble("biayaoperator3"))+"</td>"+
-                                    "</tr>"
-                                 );        
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayaoperator3.getString("tgl_operasi")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiayaoperator3.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiayaoperator3.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayaoperator3.getString("nm_pasien")).append(" (").append(rsbiayaoperator3.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayaoperator3.getString("nm_perawatan")).append(" (").append(rsbiayaoperator3.getString("kode_paket")).append(")(Operator 3)").append("</td>").
+                                         append("<td valign='middle' align='center'>Operasi/VK</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsbiayaoperator3.getDouble("biayaoperator3"))).append("</td>").
+                                    append("</tr>");        
                                  total=total+rsbiayaoperator3.getDouble("biayaoperator3");
                              }
 
                              //dr anak               
                              while(rsbiayadokter_anak.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsbiayadokter_anak.getString("tgl_operasi")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiayadokter_anak.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiayadokter_anak.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiayadokter_anak.getString("nm_pasien")+" ("+rsbiayadokter_anak.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiayadokter_anak.getString("nm_perawatan")+" ("+rsbiayadokter_anak.getString("kode_paket")+")(dr Anak)"+"</td>"+
-                                         "<td valign='middle' align='center'>Operasi/VK</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsbiayadokter_anak.getDouble("biayadokter_anak"))+"</td>"+
-                                    "</tr>"
-                                 );
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayadokter_anak.getString("tgl_operasi")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiayadokter_anak.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiayadokter_anak.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayadokter_anak.getString("nm_pasien")).append(" (").append(rsbiayadokter_anak.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayadokter_anak.getString("nm_perawatan")).append(" (").append(rsbiayadokter_anak.getString("kode_paket")).append(")(dr Anak)").append("</td>").
+                                         append("<td valign='middle' align='center'>Operasi/VK</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsbiayadokter_anak.getDouble("biayadokter_anak"))).append("</td>").
+                                    append("</tr>");
                                  total=total+rsbiayadokter_anak.getDouble("biayadokter_anak");
                              }
 
                              //dr anasthesi              
                              while(rsbiayadokter_anestesi.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsbiayadokter_anestesi.getString("tgl_operasi")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiayadokter_anestesi.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiayadokter_anestesi.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiayadokter_anestesi.getString("nm_pasien")+" ("+rsbiayadokter_anestesi.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiayadokter_anestesi.getString("nm_perawatan")+" ("+rsbiayadokter_anestesi.getString("kode_paket")+")(dr Anestesi)"+"</td>"+
-                                         "<td valign='middle' align='center'>Operasi/VK</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsbiayadokter_anestesi.getDouble("biayadokter_anestesi"))+"</td>"+
-                                    "</tr>"
-                                 );    
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayadokter_anestesi.getString("tgl_operasi")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiayadokter_anestesi.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiayadokter_anestesi.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayadokter_anestesi.getString("nm_pasien")).append(" (").append(rsbiayadokter_anestesi.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayadokter_anestesi.getString("nm_perawatan")).append(" (").append(rsbiayadokter_anestesi.getString("kode_paket")).append(")(dr Anestesi)").append("</td>").
+                                         append("<td valign='middle' align='center'>Operasi/VK</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsbiayadokter_anestesi.getDouble("biayadokter_anestesi"))).append("</td>").
+                                    append("</tr>");    
                                  total=total+rsbiayadokter_anestesi.getDouble("biayadokter_anestesi");
                              }
 
                              //dr pj anak               
                              while(rsbiaya_dokter_pjanak.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsbiaya_dokter_pjanak.getString("tgl_operasi")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiaya_dokter_pjanak.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiaya_dokter_pjanak.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiaya_dokter_pjanak.getString("nm_pasien")+" ("+rsbiaya_dokter_pjanak.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiaya_dokter_pjanak.getString("nm_perawatan")+" ("+rsbiaya_dokter_pjanak.getString("kode_paket")+")(dr Pj Anak)"+"</td>"+
-                                         "<td valign='middle' align='center'>Operasi/VK</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsbiaya_dokter_pjanak.getDouble("biaya_dokter_pjanak"))+"</td>"+
-                                    "</tr>"
-                                 );
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsbiaya_dokter_pjanak.getString("tgl_operasi")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiaya_dokter_pjanak.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiaya_dokter_pjanak.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiaya_dokter_pjanak.getString("nm_pasien")).append(" (").append(rsbiaya_dokter_pjanak.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiaya_dokter_pjanak.getString("nm_perawatan")).append(" (").append(rsbiaya_dokter_pjanak.getString("kode_paket")).append(")(dr Pj Anak)").append("</td>").
+                                         append("<td valign='middle' align='center'>Operasi/VK</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsbiaya_dokter_pjanak.getDouble("biaya_dokter_pjanak"))).append("</td>").
+                                    append("</tr>");
                                  total=total+rsbiaya_dokter_pjanak.getDouble("biaya_dokter_pjanak");
                              }
 
                              //dr umum
                              while(rsbiaya_dokter_umum.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsbiaya_dokter_umum.getString("tgl_operasi")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiaya_dokter_umum.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiaya_dokter_umum.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiaya_dokter_umum.getString("nm_pasien")+" ("+rsbiaya_dokter_umum.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiaya_dokter_umum.getString("nm_perawatan")+" ("+rsbiaya_dokter_umum.getString("kode_paket")+")(dr Umum)"+"</td>"+
-                                         "<td valign='middle' align='center'>Operasi/VK</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsbiaya_dokter_umum.getDouble("biaya_dokter_umum"))+"</td>"+
-                                    "</tr>"
-                                 );
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsbiaya_dokter_umum.getString("tgl_operasi")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiaya_dokter_umum.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiaya_dokter_umum.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiaya_dokter_umum.getString("nm_pasien")).append(" (").append(rsbiaya_dokter_umum.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiaya_dokter_umum.getString("nm_perawatan")).append(" (").append(rsbiaya_dokter_umum.getString("kode_paket")).append(")(dr Umum)").append("</td>").
+                                         append("<td valign='middle' align='center'>Operasi/VK</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsbiaya_dokter_umum.getDouble("biaya_dokter_umum"))).append("</td>").
+                                    append("</tr>");
                                  total=total+rsbiaya_dokter_umum.getDouble("biaya_dokter_umum");
                              }
                          } catch (Exception e) {
@@ -3543,17 +3522,15 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                              psperiksa_lab.setString(4,"%"+KdCaraBayar.getText()+NmCaraBayar.getText()+"%");
                              rsperiksa_lab=psperiksa_lab.executeQuery();
                              while(rsperiksa_lab.next()){       
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsperiksa_lab.getString("tgl_periksa")+" "+rsperiksa_lab.getString("jam")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsperiksa_lab.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsperiksa_lab.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsperiksa_lab.getString("nm_pasien")+" ("+rsperiksa_lab.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsperiksa_lab.getString("nm_perawatan")+" ("+rsperiksa_lab.getString("kd_jenis_prw")+")"+"</td>"+
-                                         "<td valign='middle' align='center'>Pemeriksaan Lab</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsperiksa_lab.getDouble("tarif_tindakan_dokter"))+"</td>"+
-                                    "</tr>"
-                                 );
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsperiksa_lab.getString("tgl_periksa")).append(" ").append(rsperiksa_lab.getString("jam")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsperiksa_lab.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsperiksa_lab.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsperiksa_lab.getString("nm_pasien")).append(" (").append(rsperiksa_lab.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsperiksa_lab.getString("nm_perawatan")).append(" (").append(rsperiksa_lab.getString("kd_jenis_prw")).append(")").append("</td>").
+                                         append("<td valign='middle' align='center'>Pemeriksaan Lab</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsperiksa_lab.getDouble("tarif_tindakan_dokter"))).append("</td>").
+                                    append("</tr>");
                                  total=total+rsperiksa_lab.getDouble("tarif_tindakan_dokter");
                              }
                          } catch (Exception e) {
@@ -3592,17 +3569,15 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                              psdetaillab.setString(4,"%"+KdCaraBayar.getText()+NmCaraBayar.getText()+"%");
                              rsdetaillab=psdetaillab.executeQuery();
                              while(rsdetaillab.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsdetaillab.getString("tgl_periksa")+" "+rsdetaillab.getString("jam")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsdetaillab.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsdetaillab.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsdetaillab.getString("nm_pasien")+" ("+rsdetaillab.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsdetaillab.getString("Pemeriksaan")+" ("+rsdetaillab.getString("kd_jenis_prw")+")"+"</td>"+
-                                         "<td valign='middle' align='center'>Detail Pemeriksaan Lab</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsdetaillab.getDouble("bagian_dokter"))+"</td>"+
-                                    "</tr>"
-                                 );  
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsdetaillab.getString("tgl_periksa")).append(" ").append(rsdetaillab.getString("jam")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsdetaillab.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsdetaillab.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsdetaillab.getString("nm_pasien")).append(" (").append(rsdetaillab.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsdetaillab.getString("Pemeriksaan")).append(" (").append(rsdetaillab.getString("kd_jenis_prw")).append(")").append("</td>").
+                                         append("<td valign='middle' align='center'>Detail Pemeriksaan Lab</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsdetaillab.getDouble("bagian_dokter"))).append("</td>").
+                                    append("</tr>");  
                                  total=total+rsdetaillab.getDouble("bagian_dokter");
                              }
                          } catch (Exception e) {
@@ -3635,17 +3610,15 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                              psperiksa_lab2.setString(4,"%"+KdCaraBayar.getText()+NmCaraBayar.getText()+"%");
                              rsperiksa_lab=psperiksa_lab2.executeQuery();
                              while(rsperiksa_lab.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsperiksa_lab.getString("tgl_periksa")+" "+rsperiksa_lab.getString("jam")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsperiksa_lab.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsperiksa_lab.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsperiksa_lab.getString("nm_pasien")+" ("+rsperiksa_lab.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsperiksa_lab.getString("nm_perawatan")+" ("+rsperiksa_lab.getString("kd_jenis_prw")+")"+"</td>"+
-                                         "<td valign='middle' align='center'>Perujuk Lab</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsperiksa_lab.getDouble("tarif_perujuk"))+"</td>"+
-                                    "</tr>"
-                                 );
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsperiksa_lab.getString("tgl_periksa")).append(" ").append(rsperiksa_lab.getString("jam")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsperiksa_lab.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsperiksa_lab.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsperiksa_lab.getString("nm_pasien")).append(" (").append(rsperiksa_lab.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsperiksa_lab.getString("nm_perawatan")).append(" (").append(rsperiksa_lab.getString("kd_jenis_prw")).append(")").append("</td>").
+                                         append("<td valign='middle' align='center'>Perujuk Lab</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsperiksa_lab.getDouble("tarif_perujuk"))).append("</td>").
+                                    append("</tr>");
                                  total=total+rsperiksa_lab.getDouble("tarif_perujuk");
                              }
                          } catch (Exception e) {
@@ -3683,17 +3656,15 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                              psdetaillab2.setString(4,"%"+KdCaraBayar.getText()+NmCaraBayar.getText()+"%");
                              rsdetaillab=psdetaillab2.executeQuery();
                              while(rsdetaillab.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsdetaillab.getString("tgl_periksa")+" "+rsdetaillab.getString("jam")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsdetaillab.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsdetaillab.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsdetaillab.getString("nm_pasien")+" ("+rsdetaillab.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsdetaillab.getString("Pemeriksaan")+" ("+rsdetaillab.getString("kd_jenis_prw")+")"+"</td>"+
-                                         "<td valign='middle' align='center'>Detail Perujuk Lab</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsdetaillab.getDouble("bagian_perujuk"))+"</td>"+
-                                    "</tr>"
-                                 );    
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsdetaillab.getString("tgl_periksa")).append(" ").append(rsdetaillab.getString("jam")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsdetaillab.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsdetaillab.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsdetaillab.getString("nm_pasien")).append(" (").append(rsdetaillab.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsdetaillab.getString("Pemeriksaan")).append(" (").append(rsdetaillab.getString("kd_jenis_prw")).append(")").append("</td>").
+                                         append("<td valign='middle' align='center'>Detail Perujuk Lab</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsdetaillab.getDouble("bagian_perujuk"))).append("</td>").
+                                    append("</tr>");    
                                  total=total+rsdetaillab.getDouble("bagian_perujuk");
                              }
                          } catch (Exception e) {
@@ -3727,17 +3698,15 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                              psperiksa_radiologi.setString(4,"%"+KdCaraBayar.getText()+NmCaraBayar.getText()+"%");
                              rsperiksa_radiologi=psperiksa_radiologi.executeQuery();
                              while(rsperiksa_radiologi.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsperiksa_radiologi.getString("tgl_periksa")+" "+rsperiksa_radiologi.getString("jam")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsperiksa_radiologi.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsperiksa_radiologi.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsperiksa_radiologi.getString("nm_pasien")+" ("+rsperiksa_radiologi.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsperiksa_radiologi.getString("nm_perawatan")+" ("+rsperiksa_radiologi.getString("kd_jenis_prw")+")"+"</td>"+
-                                         "<td valign='middle' align='center'>Pemeriksaan Radiologi</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsperiksa_radiologi.getDouble("tarif_tindakan_dokter"))+"</td>"+
-                                    "</tr>"
-                                 );
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsperiksa_radiologi.getString("tgl_periksa")).append(" ").append(rsperiksa_radiologi.getString("jam")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsperiksa_radiologi.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsperiksa_radiologi.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsperiksa_radiologi.getString("nm_pasien")).append(" (").append(rsperiksa_radiologi.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsperiksa_radiologi.getString("nm_perawatan")).append(" (").append(rsperiksa_radiologi.getString("kd_jenis_prw")).append(")").append("</td>").
+                                         append("<td valign='middle' align='center'>Pemeriksaan Radiologi</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsperiksa_radiologi.getDouble("tarif_tindakan_dokter"))).append("</td>").
+                                    append("</tr>");
                                  total=total+rsperiksa_radiologi.getDouble("tarif_tindakan_dokter");
                              }
                          } catch (Exception e) {
@@ -3768,17 +3737,15 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                              psperiksa_radiologi2.setString(4,"%"+KdCaraBayar.getText()+NmCaraBayar.getText()+"%");
                              rsperiksa_radiologi=psperiksa_radiologi2.executeQuery();
                              while(rsperiksa_radiologi.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsperiksa_radiologi.getString("tgl_periksa")+" "+rsperiksa_radiologi.getString("jam")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsperiksa_radiologi.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsperiksa_radiologi.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsperiksa_radiologi.getString("nm_pasien")+" ("+rsperiksa_radiologi.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsperiksa_radiologi.getString("nm_perawatan")+" ("+rsperiksa_radiologi.getString("kd_jenis_prw")+")"+"</td>"+
-                                         "<td valign='middle' align='center'>Perujuk Radiologi</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsperiksa_radiologi.getDouble("tarif_perujuk"))+"</td>"+
-                                    "</tr>"
-                                 );
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsperiksa_radiologi.getString("tgl_periksa")).append(" ").append(rsperiksa_radiologi.getString("jam")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsperiksa_radiologi.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsperiksa_radiologi.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsperiksa_radiologi.getString("nm_pasien")).append(" (").append(rsperiksa_radiologi.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsperiksa_radiologi.getString("nm_perawatan")).append(" (").append(rsperiksa_radiologi.getString("kd_jenis_prw")).append(")").append("</td>").
+                                         append("<td valign='middle' align='center'>Perujuk Radiologi</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsperiksa_radiologi.getDouble("tarif_perujuk"))).append("</td>").
+                                    append("</tr>");
                                  total=total+rsperiksa_radiologi.getDouble("tarif_perujuk");
                              }
                          } catch (Exception e) {
@@ -3793,19 +3760,15 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                          }
                     }               
 
-                    htmlContent.append(
-                        "<tr class='isi'>"+
-                             "<td valign='middle' align='left' colspan='6'>&nbsp;Total :</td>"+
-                             "<td valign='middle' align='right'>"+Valid.SetAngka(total)+"</td>"+
-                        "</tr>"
-                    );  
+                    htmlContent.append("<tr class='isi'>").
+                             append("<td valign='middle' align='left' colspan='6'>&nbsp;Total :</td>").
+                             append("<td valign='middle' align='right'>").append(Valid.SetAngka(total)).append("</td>").
+                        append("</tr>");  
                     totaljm=totaljm+total;
                     
-                    htmlContent.append(
-                                "</table><br>"+
-                            "</td>"+
-                        "</tr>"
-                    );
+                    htmlContent.append("</table><br>").
+                            append("</td>").
+                        append("</tr>");
                     i++;
                  } 
             } catch (Exception e) {
@@ -3820,11 +3783,9 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             }
 
             if(totaljm>0){
-                htmlContent.append(
-                    "<tr class='isi'>"+
-                         "<td valign='middle' align='right'>Total Jasa Medis : "+Valid.SetAngka(totaljm)+"</td>"+
-                    "</tr>"
-                );
+                htmlContent.append("<tr class='isi'>").
+                         append("<td valign='middle' align='right'>Total Jasa Medis : ").append(Valid.SetAngka(totaljm)).append("</td>").
+                    append("</tr>");
             }
             LoadHTML.setText(
                     "<html>"+
@@ -3832,6 +3793,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                        htmlContent.toString()+
                       "</table>"+
                     "</html>");
+            htmlContent=null;
          }catch(Exception e){
              System.out.println("Notifikasi : "+e);
          }
@@ -4546,23 +4508,21 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                  while(rs.next()){
                     total=0;
                     z=0;
-                    htmlContent.append(
-                        "<tr class='isi'>"+
-                            "<td valign='top' align='center'>"+
-                                "<table width='100%' border='0' align='center' cellpadding='2px' cellspacing='0' class='tbl_form'>"+
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left' colspan='7'>"+i+". "+rs.getString("nm_dokter")+"</td>"+
-                                    "</tr>"+
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Tanggal</td>"+
-                                         "<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>No.Rawat</td>"+
-                                         "<td valign='middle' bgcolor='#FFFAFA' align='center' width='6%'>No.RM</td>"+
-                                         "<td valign='middle' bgcolor='#FFFAFA' align='center' width='22%'>Nama Pasien</td>"+
-                                         "<td valign='middle' bgcolor='#FFFAFA' align='center' width='33%'>Tindakan Medis</td>"+
-                                         "<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Status</td>"+
-                                         "<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Jasa Medis</td>"+
-                                    "</tr>"
-                    );
+                    htmlContent.append("<tr class='isi'>").
+                            append("<td valign='top' align='center'>").
+                                append("<table width='100%' border='0' align='center' cellpadding='2px' cellspacing='0' class='tbl_form'>").
+                                    append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left' colspan='7'>").append(i).append(". ").append(rs.getString("nm_dokter")).append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Tanggal</td>").
+                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>No.Rawat</td>").
+                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='6%'>No.RM</td>").
+                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='22%'>Nama Pasien</td>").
+                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='33%'>Tindakan Medis</td>").
+                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Status</td>").
+                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Jasa Medis</td>").
+                                    append("</tr>");
                     if(chkRalan.isSelected()==true){
                          //rawat jalan     
                          psrawatjalandr=koneksi.prepareStatement("select pasien.nm_pasien,rawat_jl_dr.tarif_tindakandr,"+
@@ -4597,32 +4557,28 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                              rsrawatjalandrpr=psrawatjalandrpr.executeQuery();
                              
                              while(rsrawatjalandr.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsrawatjalandr.getString("tgl_perawatan")+" "+rsrawatjalandr.getString("jam_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsrawatjalandr.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsrawatjalandr.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsrawatjalandr.getString("nm_pasien")+" ("+rsrawatjalandr.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsrawatjalandr.getString("nm_perawatan")+" ("+rsrawatjalandr.getString("kd_jenis_prw")+")"+"</td>"+
-                                         "<td valign='middle' align='center'>Rawat Jalan</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsrawatjalandr.getDouble("tarif_tindakandr"))+"</td>"+
-                                    "</tr>"
-                                 );               
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsrawatjalandr.getString("tgl_perawatan")).append(" ").append(rsrawatjalandr.getString("jam_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsrawatjalandr.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsrawatjalandr.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsrawatjalandr.getString("nm_pasien")).append(" (").append(rsrawatjalandr.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsrawatjalandr.getString("nm_perawatan")).append(" (").append(rsrawatjalandr.getString("kd_jenis_prw")).append(")").append("</td>").
+                                         append("<td valign='middle' align='center'>Rawat Jalan</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsrawatjalandr.getDouble("tarif_tindakandr"))).append("</td>").
+                                    append("</tr>");               
                                  total=total+rsrawatjalandr.getDouble("tarif_tindakandr");
                              }  
 
                              while(rsrawatjalandrpr.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsrawatjalandrpr.getString("tgl_perawatan")+" "+rsrawatjalandrpr.getString("jam_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsrawatjalandrpr.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsrawatjalandrpr.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsrawatjalandrpr.getString("nm_pasien")+" ("+rsrawatjalandrpr.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsrawatjalandrpr.getString("nm_perawatan")+" ("+rsrawatjalandrpr.getString("kd_jenis_prw")+")"+"</td>"+
-                                         "<td valign='middle' align='center'>Rawat Jalan</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsrawatjalandrpr.getDouble("tarif_tindakandr"))+"</td>"+
-                                    "</tr>"
-                                 ); 
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsrawatjalandrpr.getString("tgl_perawatan")).append(" ").append(rsrawatjalandrpr.getString("jam_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsrawatjalandrpr.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsrawatjalandrpr.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsrawatjalandrpr.getString("nm_pasien")).append(" (").append(rsrawatjalandrpr.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsrawatjalandrpr.getString("nm_perawatan")).append(" (").append(rsrawatjalandrpr.getString("kd_jenis_prw")).append(")").append("</td>").
+                                         append("<td valign='middle' align='center'>Rawat Jalan</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsrawatjalandrpr.getDouble("tarif_tindakandr"))).append("</td>").
+                                    append("</tr>"); 
                                  total=total+rsrawatjalandrpr.getDouble("tarif_tindakandr");
                              }
                          } catch (Exception e) {
@@ -4678,32 +4634,28 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                              psrawatinapdrpr.setString(4,"%"+KdCaraBayar.getText()+NmCaraBayar.getText()+"%");
                              rsrawatinapdrpr=psrawatinapdrpr.executeQuery();
                              while(rsrawatinapdr.next()){ 
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsrawatinapdr.getString("tgl_perawatan")+" "+rsrawatinapdr.getString("jam_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsrawatinapdr.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsrawatinapdr.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsrawatinapdr.getString("nm_pasien")+" ("+rsrawatinapdr.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsrawatinapdr.getString("nm_perawatan")+" ("+rsrawatinapdr.getString("kd_jenis_prw")+")"+"</td>"+
-                                         "<td valign='middle' align='center'>Rawat Inap</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsrawatinapdr.getDouble("tarif_tindakandr"))+"</td>"+
-                                    "</tr>"
-                                 );        
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsrawatinapdr.getString("tgl_perawatan")).append(" ").append(rsrawatinapdr.getString("jam_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsrawatinapdr.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsrawatinapdr.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsrawatinapdr.getString("nm_pasien")).append(" (").append(rsrawatinapdr.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsrawatinapdr.getString("nm_perawatan")).append(" (").append(rsrawatinapdr.getString("kd_jenis_prw")).append(")").append("</td>").
+                                         append("<td valign='middle' align='center'>Rawat Inap</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsrawatinapdr.getDouble("tarif_tindakandr"))).append("</td>").
+                                    append("</tr>");        
                                  total=total+rsrawatinapdr.getDouble("tarif_tindakandr");
                              }
 
                              while(rsrawatinapdrpr.next()){ 
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsrawatinapdrpr.getString("tgl_perawatan")+" "+rsrawatinapdrpr.getString("jam_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsrawatinapdrpr.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsrawatinapdrpr.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsrawatinapdrpr.getString("nm_pasien")+" ("+rsrawatinapdrpr.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsrawatinapdrpr.getString("nm_perawatan")+" ("+rsrawatinapdrpr.getString("kd_jenis_prw")+")"+"</td>"+
-                                         "<td valign='middle' align='center'>Rawat Inap</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsrawatinapdrpr.getDouble("tarif_tindakandr"))+"</td>"+
-                                    "</tr>"
-                                 ); 
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsrawatinapdrpr.getString("tgl_perawatan")).append(" ").append(rsrawatinapdrpr.getString("jam_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsrawatinapdrpr.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsrawatinapdrpr.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsrawatinapdrpr.getString("nm_pasien")).append(" (").append(rsrawatinapdrpr.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsrawatinapdrpr.getString("nm_perawatan")).append(" (").append(rsrawatinapdrpr.getString("kd_jenis_prw")).append(")").append("</td>").
+                                         append("<td valign='middle' align='center'>Rawat Inap</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsrawatinapdrpr.getDouble("tarif_tindakandr"))).append("</td>").
+                                    append("</tr>"); 
                                  total=total+rsrawatinapdrpr.getDouble("tarif_tindakandr");
                              }
                          } catch (Exception e) {
@@ -4840,113 +4792,99 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
 
                              //operator operasi1  
                              while(rsbiayaoperator1.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsbiayaoperator1.getString("tgl_operasi")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiayaoperator1.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiayaoperator1.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiayaoperator1.getString("nm_pasien")+" ("+rsbiayaoperator1.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiayaoperator1.getString("nm_perawatan")+" ("+rsbiayaoperator1.getString("kode_paket")+")(Operator 1)"+"</td>"+
-                                         "<td valign='middle' align='center'>Operasi/VK</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsbiayaoperator1.getDouble("biayaoperator1"))+"</td>"+
-                                    "</tr>"
-                                 ); 
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayaoperator1.getString("tgl_operasi")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiayaoperator1.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiayaoperator1.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayaoperator1.getString("nm_pasien")).append(" (").append(rsbiayaoperator1.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayaoperator1.getString("nm_perawatan")).append(" (").append(rsbiayaoperator1.getString("kode_paket")).append(")(Operator 1)").append("</td>").
+                                         append("<td valign='middle' align='center'>Operasi/VK</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsbiayaoperator1.getDouble("biayaoperator1"))).append("</td>").
+                                    append("</tr>"); 
                                  total=total+rsbiayaoperator1.getDouble("biayaoperator1");
                              }
 
                              //operator operasi2            
                              while(rsbiayaoperator2.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsbiayaoperator2.getString("tgl_operasi")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiayaoperator2.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiayaoperator2.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiayaoperator2.getString("nm_pasien")+" ("+rsbiayaoperator2.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiayaoperator2.getString("nm_perawatan")+" ("+rsbiayaoperator2.getString("kode_paket")+")(Operator 2)"+"</td>"+
-                                         "<td valign='middle' align='center'>Operasi/VK</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsbiayaoperator2.getDouble("biayaoperator2"))+"</td>"+
-                                    "</tr>"
-                                 ); 
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayaoperator2.getString("tgl_operasi")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiayaoperator2.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiayaoperator2.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayaoperator2.getString("nm_pasien")).append(" (").append(rsbiayaoperator2.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayaoperator2.getString("nm_perawatan")).append(" (").append(rsbiayaoperator2.getString("kode_paket")).append(")(Operator 2)").append("</td>").
+                                         append("<td valign='middle' align='center'>Operasi/VK</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsbiayaoperator2.getDouble("biayaoperator2"))).append("</td>").
+                                    append("</tr>"); 
                                  total=total+rsbiayaoperator2.getDouble("biayaoperator2");
                              }
 
                              //operator operasi3            
                              while(rsbiayaoperator3.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsbiayaoperator3.getString("tgl_operasi")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiayaoperator3.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiayaoperator3.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiayaoperator3.getString("nm_pasien")+" ("+rsbiayaoperator3.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiayaoperator3.getString("nm_perawatan")+" ("+rsbiayaoperator3.getString("kode_paket")+")(Operator 3)"+"</td>"+
-                                         "<td valign='middle' align='center'>Operasi/VK</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsbiayaoperator3.getDouble("biayaoperator3"))+"</td>"+
-                                    "</tr>"
-                                 );        
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayaoperator3.getString("tgl_operasi")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiayaoperator3.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiayaoperator3.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayaoperator3.getString("nm_pasien")).append(" (").append(rsbiayaoperator3.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayaoperator3.getString("nm_perawatan")).append(" (").append(rsbiayaoperator3.getString("kode_paket")).append(")(Operator 3)").append("</td>").
+                                         append("<td valign='middle' align='center'>Operasi/VK</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsbiayaoperator3.getDouble("biayaoperator3"))).append("</td>").
+                                    append("</tr>");        
                                  total=total+rsbiayaoperator3.getDouble("biayaoperator3");
                              }
 
                              //dr anak               
                              while(rsbiayadokter_anak.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsbiayadokter_anak.getString("tgl_operasi")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiayadokter_anak.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiayadokter_anak.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiayadokter_anak.getString("nm_pasien")+" ("+rsbiayadokter_anak.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiayadokter_anak.getString("nm_perawatan")+" ("+rsbiayadokter_anak.getString("kode_paket")+")(dr Anak)"+"</td>"+
-                                         "<td valign='middle' align='center'>Operasi/VK</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsbiayadokter_anak.getDouble("biayadokter_anak"))+"</td>"+
-                                    "</tr>"
-                                 );
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayadokter_anak.getString("tgl_operasi")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiayadokter_anak.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiayadokter_anak.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayadokter_anak.getString("nm_pasien")).append(" (").append(rsbiayadokter_anak.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayadokter_anak.getString("nm_perawatan")).append(" (").append(rsbiayadokter_anak.getString("kode_paket")).append(")(dr Anak)").append("</td>").
+                                         append("<td valign='middle' align='center'>Operasi/VK</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsbiayadokter_anak.getDouble("biayadokter_anak"))).append("</td>").
+                                    append("</tr>");
                                  total=total+rsbiayadokter_anak.getDouble("biayadokter_anak");
                              }
 
                              //dr anasthesi              
                              while(rsbiayadokter_anestesi.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsbiayadokter_anestesi.getString("tgl_operasi")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiayadokter_anestesi.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiayadokter_anestesi.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiayadokter_anestesi.getString("nm_pasien")+" ("+rsbiayadokter_anestesi.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiayadokter_anestesi.getString("nm_perawatan")+" ("+rsbiayadokter_anestesi.getString("kode_paket")+")(dr Anestesi)"+"</td>"+
-                                         "<td valign='middle' align='center'>Operasi/VK</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsbiayadokter_anestesi.getDouble("biayadokter_anestesi"))+"</td>"+
-                                    "</tr>"
-                                 );    
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayadokter_anestesi.getString("tgl_operasi")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiayadokter_anestesi.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiayadokter_anestesi.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayadokter_anestesi.getString("nm_pasien")).append(" (").append(rsbiayadokter_anestesi.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayadokter_anestesi.getString("nm_perawatan")).append(" (").append(rsbiayadokter_anestesi.getString("kode_paket")).append(")(dr Anestesi)").append("</td>").
+                                         append("<td valign='middle' align='center'>Operasi/VK</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsbiayadokter_anestesi.getDouble("biayadokter_anestesi"))).append("</td>").
+                                    append("</tr>");    
                                  total=total+rsbiayadokter_anestesi.getDouble("biayadokter_anestesi");
                              }
 
                              //dr pj anak               
                              while(rsbiaya_dokter_pjanak.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsbiaya_dokter_pjanak.getString("tgl_operasi")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiaya_dokter_pjanak.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiaya_dokter_pjanak.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiaya_dokter_pjanak.getString("nm_pasien")+" ("+rsbiaya_dokter_pjanak.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiaya_dokter_pjanak.getString("nm_perawatan")+" ("+rsbiaya_dokter_pjanak.getString("kode_paket")+")(dr Pj Anak)"+"</td>"+
-                                         "<td valign='middle' align='center'>Operasi/VK</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsbiaya_dokter_pjanak.getDouble("biaya_dokter_pjanak"))+"</td>"+
-                                    "</tr>"
-                                 );
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsbiaya_dokter_pjanak.getString("tgl_operasi")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiaya_dokter_pjanak.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiaya_dokter_pjanak.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiaya_dokter_pjanak.getString("nm_pasien")).append(" (").append(rsbiaya_dokter_pjanak.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiaya_dokter_pjanak.getString("nm_perawatan")).append(" (").append(rsbiaya_dokter_pjanak.getString("kode_paket")).append(")(dr Pj Anak)").append("</td>").
+                                         append("<td valign='middle' align='center'>Operasi/VK</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsbiaya_dokter_pjanak.getDouble("biaya_dokter_pjanak"))).append("</td>").
+                                    append("</tr>");
                                  total=total+rsbiaya_dokter_pjanak.getDouble("biaya_dokter_pjanak");
                              }
 
                              //dr umum
                              while(rsbiaya_dokter_umum.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsbiaya_dokter_umum.getString("tgl_operasi")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiaya_dokter_umum.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiaya_dokter_umum.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiaya_dokter_umum.getString("nm_pasien")+" ("+rsbiaya_dokter_umum.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiaya_dokter_umum.getString("nm_perawatan")+" ("+rsbiaya_dokter_umum.getString("kode_paket")+")(dr Umum)"+"</td>"+
-                                         "<td valign='middle' align='center'>Operasi/VK</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsbiaya_dokter_umum.getDouble("biaya_dokter_umum"))+"</td>"+
-                                    "</tr>"
-                                 );
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsbiaya_dokter_umum.getString("tgl_operasi")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiaya_dokter_umum.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiaya_dokter_umum.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiaya_dokter_umum.getString("nm_pasien")).append(" (").append(rsbiaya_dokter_umum.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiaya_dokter_umum.getString("nm_perawatan")).append(" (").append(rsbiaya_dokter_umum.getString("kode_paket")).append(")(dr Umum)").append("</td>").
+                                         append("<td valign='middle' align='center'>Operasi/VK</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsbiaya_dokter_umum.getDouble("biaya_dokter_umum"))).append("</td>").
+                                    append("</tr>");
                                  total=total+rsbiaya_dokter_umum.getDouble("biaya_dokter_umum");
                              }
                          } catch (Exception e) {
@@ -5017,17 +4955,15 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                              psperiksa_lab.setString(4,"%"+KdCaraBayar.getText()+NmCaraBayar.getText()+"%");
                              rsperiksa_lab=psperiksa_lab.executeQuery();
                              while(rsperiksa_lab.next()){       
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsperiksa_lab.getString("tgl_periksa")+" "+rsperiksa_lab.getString("jam")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsperiksa_lab.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsperiksa_lab.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsperiksa_lab.getString("nm_pasien")+" ("+rsperiksa_lab.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsperiksa_lab.getString("nm_perawatan")+" ("+rsperiksa_lab.getString("kd_jenis_prw")+")"+"</td>"+
-                                         "<td valign='middle' align='center'>Pemeriksaan Lab</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsperiksa_lab.getDouble("tarif_tindakan_dokter"))+"</td>"+
-                                    "</tr>"
-                                 );
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsperiksa_lab.getString("tgl_periksa")).append(" ").append(rsperiksa_lab.getString("jam")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsperiksa_lab.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsperiksa_lab.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsperiksa_lab.getString("nm_pasien")).append(" (").append(rsperiksa_lab.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsperiksa_lab.getString("nm_perawatan")).append(" (").append(rsperiksa_lab.getString("kd_jenis_prw")).append(")").append("</td>").
+                                         append("<td valign='middle' align='center'>Pemeriksaan Lab</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsperiksa_lab.getDouble("tarif_tindakan_dokter"))).append("</td>").
+                                    append("</tr>");
                                  total=total+rsperiksa_lab.getDouble("tarif_tindakan_dokter");
                              }
                          } catch (Exception e) {
@@ -5066,17 +5002,15 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                              psdetaillab.setString(4,"%"+KdCaraBayar.getText()+NmCaraBayar.getText()+"%");
                              rsdetaillab=psdetaillab.executeQuery();
                              while(rsdetaillab.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsdetaillab.getString("tgl_periksa")+" "+rsdetaillab.getString("jam")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsdetaillab.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsdetaillab.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsdetaillab.getString("nm_pasien")+" ("+rsdetaillab.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsdetaillab.getString("Pemeriksaan")+" ("+rsdetaillab.getString("kd_jenis_prw")+")"+"</td>"+
-                                         "<td valign='middle' align='center'>Detail Pemeriksaan Lab</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsdetaillab.getDouble("bagian_dokter"))+"</td>"+
-                                    "</tr>"
-                                 );  
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsdetaillab.getString("tgl_periksa")).append(" ").append(rsdetaillab.getString("jam")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsdetaillab.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsdetaillab.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsdetaillab.getString("nm_pasien")).append(" (").append(rsdetaillab.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsdetaillab.getString("Pemeriksaan")).append(" (").append(rsdetaillab.getString("kd_jenis_prw")).append(")").append("</td>").
+                                         append("<td valign='middle' align='center'>Detail Pemeriksaan Lab</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsdetaillab.getDouble("bagian_dokter"))).append("</td>").
+                                    append("</tr>");  
                                  total=total+rsdetaillab.getDouble("bagian_dokter");
                              }
                          } catch (Exception e) {
@@ -5109,17 +5043,15 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                              psperiksa_lab2.setString(4,"%"+KdCaraBayar.getText()+NmCaraBayar.getText()+"%");
                              rsperiksa_lab=psperiksa_lab2.executeQuery();
                              while(rsperiksa_lab.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsperiksa_lab.getString("tgl_periksa")+" "+rsperiksa_lab.getString("jam")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsperiksa_lab.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsperiksa_lab.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsperiksa_lab.getString("nm_pasien")+" ("+rsperiksa_lab.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsperiksa_lab.getString("nm_perawatan")+" ("+rsperiksa_lab.getString("kd_jenis_prw")+")"+"</td>"+
-                                         "<td valign='middle' align='center'>Perujuk Lab</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsperiksa_lab.getDouble("tarif_perujuk"))+"</td>"+
-                                    "</tr>"
-                                 );
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsperiksa_lab.getString("tgl_periksa")).append(" ").append(rsperiksa_lab.getString("jam")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsperiksa_lab.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsperiksa_lab.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsperiksa_lab.getString("nm_pasien")).append(" (").append(rsperiksa_lab.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsperiksa_lab.getString("nm_perawatan")).append(" (").append(rsperiksa_lab.getString("kd_jenis_prw")).append(")").append("</td>").
+                                         append("<td valign='middle' align='center'>Perujuk Lab</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsperiksa_lab.getDouble("tarif_perujuk"))).append("</td>").
+                                    append("</tr>");
                                  total=total+rsperiksa_lab.getDouble("tarif_perujuk");
                              }
                          } catch (Exception e) {
@@ -5157,17 +5089,15 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                              psdetaillab2.setString(4,"%"+KdCaraBayar.getText()+NmCaraBayar.getText()+"%");
                              rsdetaillab=psdetaillab2.executeQuery();
                              while(rsdetaillab.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsdetaillab.getString("tgl_periksa")+" "+rsdetaillab.getString("jam")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsdetaillab.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsdetaillab.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsdetaillab.getString("nm_pasien")+" ("+rsdetaillab.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsdetaillab.getString("Pemeriksaan")+" ("+rsdetaillab.getString("kd_jenis_prw")+")"+"</td>"+
-                                         "<td valign='middle' align='center'>Detail Perujuk Lab</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsdetaillab.getDouble("bagian_perujuk"))+"</td>"+
-                                    "</tr>"
-                                 );    
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsdetaillab.getString("tgl_periksa")).append(" ").append(rsdetaillab.getString("jam")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsdetaillab.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsdetaillab.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsdetaillab.getString("nm_pasien")).append(" (").append(rsdetaillab.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsdetaillab.getString("Pemeriksaan")).append(" (").append(rsdetaillab.getString("kd_jenis_prw")).append(")").append("</td>").
+                                         append("<td valign='middle' align='center'>Detail Perujuk Lab</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsdetaillab.getDouble("bagian_perujuk"))).append("</td>").
+                                    append("</tr>");    
                                  total=total+rsdetaillab.getDouble("bagian_perujuk");
                              }
                          } catch (Exception e) {
@@ -5201,17 +5131,15 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                              psperiksa_radiologi.setString(4,"%"+KdCaraBayar.getText()+NmCaraBayar.getText()+"%");
                              rsperiksa_radiologi=psperiksa_radiologi.executeQuery();
                              while(rsperiksa_radiologi.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsperiksa_radiologi.getString("tgl_periksa")+" "+rsperiksa_radiologi.getString("jam")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsperiksa_radiologi.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsperiksa_radiologi.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsperiksa_radiologi.getString("nm_pasien")+" ("+rsperiksa_radiologi.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsperiksa_radiologi.getString("nm_perawatan")+" ("+rsperiksa_radiologi.getString("kd_jenis_prw")+")"+"</td>"+
-                                         "<td valign='middle' align='center'>Pemeriksaan Radiologi</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsperiksa_radiologi.getDouble("tarif_tindakan_dokter"))+"</td>"+
-                                    "</tr>"
-                                 );
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsperiksa_radiologi.getString("tgl_periksa")).append(" ").append(rsperiksa_radiologi.getString("jam")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsperiksa_radiologi.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsperiksa_radiologi.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsperiksa_radiologi.getString("nm_pasien")).append(" (").append(rsperiksa_radiologi.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsperiksa_radiologi.getString("nm_perawatan")).append(" (").append(rsperiksa_radiologi.getString("kd_jenis_prw")).append(")").append("</td>").
+                                         append("<td valign='middle' align='center'>Pemeriksaan Radiologi</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsperiksa_radiologi.getDouble("tarif_tindakan_dokter"))).append("</td>").
+                                    append("</tr>");
                                  total=total+rsperiksa_radiologi.getDouble("tarif_tindakan_dokter");
                              }
                          } catch (Exception e) {
@@ -5242,17 +5170,15 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                              psperiksa_radiologi2.setString(4,"%"+KdCaraBayar.getText()+NmCaraBayar.getText()+"%");
                              rsperiksa_radiologi=psperiksa_radiologi2.executeQuery();
                              while(rsperiksa_radiologi.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsperiksa_radiologi.getString("tgl_periksa")+" "+rsperiksa_radiologi.getString("jam")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsperiksa_radiologi.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsperiksa_radiologi.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsperiksa_radiologi.getString("nm_pasien")+" ("+rsperiksa_radiologi.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsperiksa_radiologi.getString("nm_perawatan")+" ("+rsperiksa_radiologi.getString("kd_jenis_prw")+")"+"</td>"+
-                                         "<td valign='middle' align='center'>Perujuk Radiologi</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsperiksa_radiologi.getDouble("tarif_perujuk"))+"</td>"+
-                                    "</tr>"
-                                 );
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsperiksa_radiologi.getString("tgl_periksa")).append(" ").append(rsperiksa_radiologi.getString("jam")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsperiksa_radiologi.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsperiksa_radiologi.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsperiksa_radiologi.getString("nm_pasien")).append(" (").append(rsperiksa_radiologi.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsperiksa_radiologi.getString("nm_perawatan")).append(" (").append(rsperiksa_radiologi.getString("kd_jenis_prw")).append(")").append("</td>").
+                                         append("<td valign='middle' align='center'>Perujuk Radiologi</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsperiksa_radiologi.getDouble("tarif_perujuk"))).append("</td>").
+                                    append("</tr>");
                                  total=total+rsperiksa_radiologi.getDouble("tarif_perujuk");
                              }
                          } catch (Exception e) {
@@ -5267,19 +5193,15 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                          }
                     }               
 
-                    htmlContent.append(
-                        "<tr class='isi'>"+
-                             "<td valign='middle' align='left' colspan='6'>&nbsp;Total :</td>"+
-                             "<td valign='middle' align='right'>"+Valid.SetAngka(total)+"</td>"+
-                        "</tr>"
-                    );  
+                    htmlContent.append("<tr class='isi'>").
+                             append("<td valign='middle' align='left' colspan='6'>&nbsp;Total :</td>").
+                             append("<td valign='middle' align='right'>").append(Valid.SetAngka(total)).append("</td>").
+                        append("</tr>");  
                     totaljm=totaljm+total;
                     
-                    htmlContent.append(
-                                "</table><br>"+
-                            "</td>"+
-                        "</tr>"
-                    );
+                    htmlContent.append("</table><br>").
+                            append("</td>").
+                        append("</tr>");
                     i++;
                  } 
             } catch (Exception e) {
@@ -5294,11 +5216,9 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             }
 
             if(totaljm>0){
-                htmlContent.append(
-                    "<tr class='isi'>"+
-                         "<td valign='middle' align='right'>Total Jasa Medis : "+Valid.SetAngka(totaljm)+"</td>"+
-                    "</tr>"
-                );
+                htmlContent.append("<tr class='isi'>").
+                         append("<td valign='middle' align='right'>Total Jasa Medis : ").append(Valid.SetAngka(totaljm)).append("</td>").
+                    append("</tr>");
             }
             LoadHTML.setText(
                     "<html>"+
@@ -5306,6 +5226,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                        htmlContent.toString()+
                       "</table>"+
                     "</html>");
+            htmlContent=null;
          }catch(Exception e){
              System.out.println("Notifikasi : "+e);
          }
@@ -6003,23 +5924,21 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                  while(rs.next()){
                     total=0;
                     z=0;
-                    htmlContent.append(
-                        "<tr class='isi'>"+
-                            "<td valign='top' align='center'>"+
-                                "<table width='100%' border='0' align='center' cellpadding='2px' cellspacing='0' class='tbl_form'>"+
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left' colspan='7'>"+i+". "+rs.getString("nm_dokter")+"</td>"+
-                                    "</tr>"+
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Tanggal</td>"+
-                                         "<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>No.Rawat</td>"+
-                                         "<td valign='middle' bgcolor='#FFFAFA' align='center' width='6%'>No.RM</td>"+
-                                         "<td valign='middle' bgcolor='#FFFAFA' align='center' width='22%'>Nama Pasien</td>"+
-                                         "<td valign='middle' bgcolor='#FFFAFA' align='center' width='33%'>Tindakan Medis</td>"+
-                                         "<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Status</td>"+
-                                         "<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Jasa Medis</td>"+
-                                    "</tr>"
-                    );
+                    htmlContent.append("<tr class='isi'>").
+                            append("<td valign='top' align='center'>").
+                                append("<table width='100%' border='0' align='center' cellpadding='2px' cellspacing='0' class='tbl_form'>").
+                                    append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left' colspan='7'>").append(i).append(". ").append(rs.getString("nm_dokter")).append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Tanggal</td>").
+                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>No.Rawat</td>").
+                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='6%'>No.RM</td>").
+                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='22%'>Nama Pasien</td>").
+                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='33%'>Tindakan Medis</td>").
+                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Status</td>").
+                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Jasa Medis</td>").
+                                    append("</tr>");
                     if(chkRalan.isSelected()==true){
                          //rawat jalan     
                          psrawatjalandr=koneksi.prepareStatement("select pasien.nm_pasien,rawat_jl_dr.tarif_tindakandr,"+
@@ -6052,32 +5971,28 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                              rsrawatjalandrpr=psrawatjalandrpr.executeQuery();
                              
                              while(rsrawatjalandr.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsrawatjalandr.getString("tgl_perawatan")+" "+rsrawatjalandr.getString("jam_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsrawatjalandr.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsrawatjalandr.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsrawatjalandr.getString("nm_pasien")+" ("+rsrawatjalandr.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsrawatjalandr.getString("nm_perawatan")+" ("+rsrawatjalandr.getString("kd_jenis_prw")+")"+"</td>"+
-                                         "<td valign='middle' align='center'>Rawat Jalan</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsrawatjalandr.getDouble("tarif_tindakandr"))+"</td>"+
-                                    "</tr>"
-                                 );               
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsrawatjalandr.getString("tgl_perawatan")).append(" ").append(rsrawatjalandr.getString("jam_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsrawatjalandr.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsrawatjalandr.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsrawatjalandr.getString("nm_pasien")).append(" (").append(rsrawatjalandr.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsrawatjalandr.getString("nm_perawatan")).append(" (").append(rsrawatjalandr.getString("kd_jenis_prw")).append(")").append("</td>").
+                                         append("<td valign='middle' align='center'>Rawat Jalan</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsrawatjalandr.getDouble("tarif_tindakandr"))).append("</td>").
+                                    append("</tr>");               
                                  total=total+rsrawatjalandr.getDouble("tarif_tindakandr");
                              }  
 
                              while(rsrawatjalandrpr.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsrawatjalandrpr.getString("tgl_perawatan")+" "+rsrawatjalandrpr.getString("jam_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsrawatjalandrpr.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsrawatjalandrpr.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsrawatjalandrpr.getString("nm_pasien")+" ("+rsrawatjalandrpr.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsrawatjalandrpr.getString("nm_perawatan")+" ("+rsrawatjalandrpr.getString("kd_jenis_prw")+")"+"</td>"+
-                                         "<td valign='middle' align='center'>Rawat Jalan</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsrawatjalandrpr.getDouble("tarif_tindakandr"))+"</td>"+
-                                    "</tr>"
-                                 ); 
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsrawatjalandrpr.getString("tgl_perawatan")).append(" ").append(rsrawatjalandrpr.getString("jam_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsrawatjalandrpr.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsrawatjalandrpr.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsrawatjalandrpr.getString("nm_pasien")).append(" (").append(rsrawatjalandrpr.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsrawatjalandrpr.getString("nm_perawatan")).append(" (").append(rsrawatjalandrpr.getString("kd_jenis_prw")).append(")").append("</td>").
+                                         append("<td valign='middle' align='center'>Rawat Jalan</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsrawatjalandrpr.getDouble("tarif_tindakandr"))).append("</td>").
+                                    append("</tr>"); 
                                  total=total+rsrawatjalandrpr.getDouble("tarif_tindakandr");
                              }
                          } catch (Exception e) {
@@ -6131,32 +6046,28 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                              psrawatinapdrpr.setString(4,"%"+KdCaraBayar.getText()+NmCaraBayar.getText()+"%");
                              rsrawatinapdrpr=psrawatinapdrpr.executeQuery();
                              while(rsrawatinapdr.next()){ 
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsrawatinapdr.getString("tgl_perawatan")+" "+rsrawatinapdr.getString("jam_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsrawatinapdr.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsrawatinapdr.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsrawatinapdr.getString("nm_pasien")+" ("+rsrawatinapdr.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsrawatinapdr.getString("nm_perawatan")+" ("+rsrawatinapdr.getString("kd_jenis_prw")+")"+"</td>"+
-                                         "<td valign='middle' align='center'>Rawat Inap</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsrawatinapdr.getDouble("tarif_tindakandr"))+"</td>"+
-                                    "</tr>"
-                                 );        
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsrawatinapdr.getString("tgl_perawatan")).append(" ").append(rsrawatinapdr.getString("jam_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsrawatinapdr.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsrawatinapdr.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsrawatinapdr.getString("nm_pasien")).append(" (").append(rsrawatinapdr.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsrawatinapdr.getString("nm_perawatan")).append(" (").append(rsrawatinapdr.getString("kd_jenis_prw")).append(")").append("</td>").
+                                         append("<td valign='middle' align='center'>Rawat Inap</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsrawatinapdr.getDouble("tarif_tindakandr"))).append("</td>").
+                                    append("</tr>");        
                                  total=total+rsrawatinapdr.getDouble("tarif_tindakandr");
                              }
 
                              while(rsrawatinapdrpr.next()){ 
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsrawatinapdrpr.getString("tgl_perawatan")+" "+rsrawatinapdrpr.getString("jam_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsrawatinapdrpr.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsrawatinapdrpr.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsrawatinapdrpr.getString("nm_pasien")+" ("+rsrawatinapdrpr.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsrawatinapdrpr.getString("nm_perawatan")+" ("+rsrawatinapdrpr.getString("kd_jenis_prw")+")"+"</td>"+
-                                         "<td valign='middle' align='center'>Rawat Inap</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsrawatinapdrpr.getDouble("tarif_tindakandr"))+"</td>"+
-                                    "</tr>"
-                                 ); 
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsrawatinapdrpr.getString("tgl_perawatan")).append(" ").append(rsrawatinapdrpr.getString("jam_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsrawatinapdrpr.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsrawatinapdrpr.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsrawatinapdrpr.getString("nm_pasien")).append(" (").append(rsrawatinapdrpr.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsrawatinapdrpr.getString("nm_perawatan")).append(" (").append(rsrawatinapdrpr.getString("kd_jenis_prw")).append(")").append("</td>").
+                                         append("<td valign='middle' align='center'>Rawat Inap</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsrawatinapdrpr.getDouble("tarif_tindakandr"))).append("</td>").
+                                    append("</tr>"); 
                                  total=total+rsrawatinapdrpr.getDouble("tarif_tindakandr");
                              }
                          } catch (Exception e) {
@@ -6286,113 +6197,99 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
 
                              //operator operasi1  
                              while(rsbiayaoperator1.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsbiayaoperator1.getString("tgl_operasi")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiayaoperator1.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiayaoperator1.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiayaoperator1.getString("nm_pasien")+" ("+rsbiayaoperator1.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiayaoperator1.getString("nm_perawatan")+" ("+rsbiayaoperator1.getString("kode_paket")+")(Operator 1)"+"</td>"+
-                                         "<td valign='middle' align='center'>Operasi/VK</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsbiayaoperator1.getDouble("biayaoperator1"))+"</td>"+
-                                    "</tr>"
-                                 ); 
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayaoperator1.getString("tgl_operasi")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiayaoperator1.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiayaoperator1.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayaoperator1.getString("nm_pasien")).append(" (").append(rsbiayaoperator1.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayaoperator1.getString("nm_perawatan")).append(" (").append(rsbiayaoperator1.getString("kode_paket")).append(")(Operator 1)").append("</td>").
+                                         append("<td valign='middle' align='center'>Operasi/VK</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsbiayaoperator1.getDouble("biayaoperator1"))).append("</td>").
+                                    append("</tr>"); 
                                  total=total+rsbiayaoperator1.getDouble("biayaoperator1");
                              }
 
                              //operator operasi2            
                              while(rsbiayaoperator2.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsbiayaoperator2.getString("tgl_operasi")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiayaoperator2.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiayaoperator2.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiayaoperator2.getString("nm_pasien")+" ("+rsbiayaoperator2.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiayaoperator2.getString("nm_perawatan")+" ("+rsbiayaoperator2.getString("kode_paket")+")(Operator 2)"+"</td>"+
-                                         "<td valign='middle' align='center'>Operasi/VK</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsbiayaoperator2.getDouble("biayaoperator2"))+"</td>"+
-                                    "</tr>"
-                                 ); 
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayaoperator2.getString("tgl_operasi")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiayaoperator2.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiayaoperator2.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayaoperator2.getString("nm_pasien")).append(" (").append(rsbiayaoperator2.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayaoperator2.getString("nm_perawatan")).append(" (").append(rsbiayaoperator2.getString("kode_paket")).append(")(Operator 2)").append("</td>").
+                                         append("<td valign='middle' align='center'>Operasi/VK</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsbiayaoperator2.getDouble("biayaoperator2"))).append("</td>").
+                                    append("</tr>"); 
                                  total=total+rsbiayaoperator2.getDouble("biayaoperator2");
                              }
 
                              //operator operasi3            
                              while(rsbiayaoperator3.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsbiayaoperator3.getString("tgl_operasi")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiayaoperator3.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiayaoperator3.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiayaoperator3.getString("nm_pasien")+" ("+rsbiayaoperator3.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiayaoperator3.getString("nm_perawatan")+" ("+rsbiayaoperator3.getString("kode_paket")+")(Operator 3)"+"</td>"+
-                                         "<td valign='middle' align='center'>Operasi/VK</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsbiayaoperator3.getDouble("biayaoperator3"))+"</td>"+
-                                    "</tr>"
-                                 );        
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayaoperator3.getString("tgl_operasi")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiayaoperator3.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiayaoperator3.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayaoperator3.getString("nm_pasien")).append(" (").append(rsbiayaoperator3.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayaoperator3.getString("nm_perawatan")).append(" (").append(rsbiayaoperator3.getString("kode_paket")).append(")(Operator 3)").append("</td>").
+                                         append("<td valign='middle' align='center'>Operasi/VK</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsbiayaoperator3.getDouble("biayaoperator3"))).append("</td>").
+                                    append("</tr>");        
                                  total=total+rsbiayaoperator3.getDouble("biayaoperator3");
                              }
 
                              //dr anak               
                              while(rsbiayadokter_anak.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsbiayadokter_anak.getString("tgl_operasi")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiayadokter_anak.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiayadokter_anak.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiayadokter_anak.getString("nm_pasien")+" ("+rsbiayadokter_anak.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiayadokter_anak.getString("nm_perawatan")+" ("+rsbiayadokter_anak.getString("kode_paket")+")(dr Anak)"+"</td>"+
-                                         "<td valign='middle' align='center'>Operasi/VK</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsbiayadokter_anak.getDouble("biayadokter_anak"))+"</td>"+
-                                    "</tr>"
-                                 );
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayadokter_anak.getString("tgl_operasi")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiayadokter_anak.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiayadokter_anak.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayadokter_anak.getString("nm_pasien")).append(" (").append(rsbiayadokter_anak.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayadokter_anak.getString("nm_perawatan")).append(" (").append(rsbiayadokter_anak.getString("kode_paket")).append(")(dr Anak)").append("</td>").
+                                         append("<td valign='middle' align='center'>Operasi/VK</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsbiayadokter_anak.getDouble("biayadokter_anak"))).append("</td>").
+                                    append("</tr>");
                                  total=total+rsbiayadokter_anak.getDouble("biayadokter_anak");
                              }
 
                              //dr anasthesi              
                              while(rsbiayadokter_anestesi.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsbiayadokter_anestesi.getString("tgl_operasi")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiayadokter_anestesi.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiayadokter_anestesi.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiayadokter_anestesi.getString("nm_pasien")+" ("+rsbiayadokter_anestesi.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiayadokter_anestesi.getString("nm_perawatan")+" ("+rsbiayadokter_anestesi.getString("kode_paket")+")(dr Anestesi)"+"</td>"+
-                                         "<td valign='middle' align='center'>Operasi/VK</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsbiayadokter_anestesi.getDouble("biayadokter_anestesi"))+"</td>"+
-                                    "</tr>"
-                                 );    
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayadokter_anestesi.getString("tgl_operasi")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiayadokter_anestesi.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiayadokter_anestesi.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayadokter_anestesi.getString("nm_pasien")).append(" (").append(rsbiayadokter_anestesi.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayadokter_anestesi.getString("nm_perawatan")).append(" (").append(rsbiayadokter_anestesi.getString("kode_paket")).append(")(dr Anestesi)").append("</td>").
+                                         append("<td valign='middle' align='center'>Operasi/VK</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsbiayadokter_anestesi.getDouble("biayadokter_anestesi"))).append("</td>").
+                                    append("</tr>");    
                                  total=total+rsbiayadokter_anestesi.getDouble("biayadokter_anestesi");
                              }
 
                              //dr pj anak               
                              while(rsbiaya_dokter_pjanak.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsbiaya_dokter_pjanak.getString("tgl_operasi")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiaya_dokter_pjanak.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiaya_dokter_pjanak.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiaya_dokter_pjanak.getString("nm_pasien")+" ("+rsbiaya_dokter_pjanak.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiaya_dokter_pjanak.getString("nm_perawatan")+" ("+rsbiaya_dokter_pjanak.getString("kode_paket")+")(dr Pj Anak)"+"</td>"+
-                                         "<td valign='middle' align='center'>Operasi/VK</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsbiaya_dokter_pjanak.getDouble("biaya_dokter_pjanak"))+"</td>"+
-                                    "</tr>"
-                                 );
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsbiaya_dokter_pjanak.getString("tgl_operasi")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiaya_dokter_pjanak.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiaya_dokter_pjanak.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiaya_dokter_pjanak.getString("nm_pasien")).append(" (").append(rsbiaya_dokter_pjanak.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiaya_dokter_pjanak.getString("nm_perawatan")).append(" (").append(rsbiaya_dokter_pjanak.getString("kode_paket")).append(")(dr Pj Anak)").append("</td>").
+                                         append("<td valign='middle' align='center'>Operasi/VK</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsbiaya_dokter_pjanak.getDouble("biaya_dokter_pjanak"))).append("</td>").
+                                    append("</tr>");
                                  total=total+rsbiaya_dokter_pjanak.getDouble("biaya_dokter_pjanak");
                              }
 
                              //dr umum
                              while(rsbiaya_dokter_umum.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsbiaya_dokter_umum.getString("tgl_operasi")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiaya_dokter_umum.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiaya_dokter_umum.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiaya_dokter_umum.getString("nm_pasien")+" ("+rsbiaya_dokter_umum.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiaya_dokter_umum.getString("nm_perawatan")+" ("+rsbiaya_dokter_umum.getString("kode_paket")+")(dr Umum)"+"</td>"+
-                                         "<td valign='middle' align='center'>Operasi/VK</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsbiaya_dokter_umum.getDouble("biaya_dokter_umum"))+"</td>"+
-                                    "</tr>"
-                                 );
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsbiaya_dokter_umum.getString("tgl_operasi")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiaya_dokter_umum.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiaya_dokter_umum.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiaya_dokter_umum.getString("nm_pasien")).append(" (").append(rsbiaya_dokter_umum.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiaya_dokter_umum.getString("nm_perawatan")).append(" (").append(rsbiaya_dokter_umum.getString("kode_paket")).append(")(dr Umum)").append("</td>").
+                                         append("<td valign='middle' align='center'>Operasi/VK</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsbiaya_dokter_umum.getDouble("biaya_dokter_umum"))).append("</td>").
+                                    append("</tr>");
                                  total=total+rsbiaya_dokter_umum.getDouble("biaya_dokter_umum");
                              }
                          } catch (Exception e) {
@@ -6462,17 +6359,15 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                              psperiksa_lab.setString(4,"%"+KdCaraBayar.getText()+NmCaraBayar.getText()+"%");
                              rsperiksa_lab=psperiksa_lab.executeQuery();
                              while(rsperiksa_lab.next()){       
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsperiksa_lab.getString("tgl_periksa")+" "+rsperiksa_lab.getString("jam")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsperiksa_lab.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsperiksa_lab.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsperiksa_lab.getString("nm_pasien")+" ("+rsperiksa_lab.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsperiksa_lab.getString("nm_perawatan")+" ("+rsperiksa_lab.getString("kd_jenis_prw")+")"+"</td>"+
-                                         "<td valign='middle' align='center'>Pemeriksaan Lab</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsperiksa_lab.getDouble("tarif_tindakan_dokter"))+"</td>"+
-                                    "</tr>"
-                                 );
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsperiksa_lab.getString("tgl_periksa")).append(" ").append(rsperiksa_lab.getString("jam")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsperiksa_lab.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsperiksa_lab.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsperiksa_lab.getString("nm_pasien")).append(" (").append(rsperiksa_lab.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsperiksa_lab.getString("nm_perawatan")).append(" (").append(rsperiksa_lab.getString("kd_jenis_prw")).append(")").append("</td>").
+                                         append("<td valign='middle' align='center'>Pemeriksaan Lab</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsperiksa_lab.getDouble("tarif_tindakan_dokter"))).append("</td>").
+                                    append("</tr>");
                                  total=total+rsperiksa_lab.getDouble("tarif_tindakan_dokter");
                              }
                          } catch (Exception e) {
@@ -6510,17 +6405,15 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                              psdetaillab.setString(4,"%"+KdCaraBayar.getText()+NmCaraBayar.getText()+"%");
                              rsdetaillab=psdetaillab.executeQuery();
                              while(rsdetaillab.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsdetaillab.getString("tgl_periksa")+" "+rsdetaillab.getString("jam")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsdetaillab.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsdetaillab.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsdetaillab.getString("nm_pasien")+" ("+rsdetaillab.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsdetaillab.getString("Pemeriksaan")+" ("+rsdetaillab.getString("kd_jenis_prw")+")"+"</td>"+
-                                         "<td valign='middle' align='center'>Detail Pemeriksaan Lab</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsdetaillab.getDouble("bagian_dokter"))+"</td>"+
-                                    "</tr>"
-                                 );  
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsdetaillab.getString("tgl_periksa")).append(" ").append(rsdetaillab.getString("jam")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsdetaillab.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsdetaillab.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsdetaillab.getString("nm_pasien")).append(" (").append(rsdetaillab.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsdetaillab.getString("Pemeriksaan")).append(" (").append(rsdetaillab.getString("kd_jenis_prw")).append(")").append("</td>").
+                                         append("<td valign='middle' align='center'>Detail Pemeriksaan Lab</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsdetaillab.getDouble("bagian_dokter"))).append("</td>").
+                                    append("</tr>");  
                                  total=total+rsdetaillab.getDouble("bagian_dokter");
                              }
                          } catch (Exception e) {
@@ -6552,17 +6445,15 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                              psperiksa_lab2.setString(4,"%"+KdCaraBayar.getText()+NmCaraBayar.getText()+"%");
                              rsperiksa_lab=psperiksa_lab2.executeQuery();
                              while(rsperiksa_lab.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsperiksa_lab.getString("tgl_periksa")+" "+rsperiksa_lab.getString("jam")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsperiksa_lab.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsperiksa_lab.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsperiksa_lab.getString("nm_pasien")+" ("+rsperiksa_lab.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsperiksa_lab.getString("nm_perawatan")+" ("+rsperiksa_lab.getString("kd_jenis_prw")+")"+"</td>"+
-                                         "<td valign='middle' align='center'>Perujuk Lab</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsperiksa_lab.getDouble("tarif_perujuk"))+"</td>"+
-                                    "</tr>"
-                                 );
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsperiksa_lab.getString("tgl_periksa")).append(" ").append(rsperiksa_lab.getString("jam")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsperiksa_lab.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsperiksa_lab.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsperiksa_lab.getString("nm_pasien")).append(" (").append(rsperiksa_lab.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsperiksa_lab.getString("nm_perawatan")).append(" (").append(rsperiksa_lab.getString("kd_jenis_prw")).append(")").append("</td>").
+                                         append("<td valign='middle' align='center'>Perujuk Lab</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsperiksa_lab.getDouble("tarif_perujuk"))).append("</td>").
+                                    append("</tr>");
                                  total=total+rsperiksa_lab.getDouble("tarif_perujuk");
                              }
                          } catch (Exception e) {
@@ -6599,17 +6490,15 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                              psdetaillab2.setString(4,"%"+KdCaraBayar.getText()+NmCaraBayar.getText()+"%");
                              rsdetaillab=psdetaillab2.executeQuery();
                              while(rsdetaillab.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsdetaillab.getString("tgl_periksa")+" "+rsdetaillab.getString("jam")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsdetaillab.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsdetaillab.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsdetaillab.getString("nm_pasien")+" ("+rsdetaillab.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsdetaillab.getString("Pemeriksaan")+" ("+rsdetaillab.getString("kd_jenis_prw")+")"+"</td>"+
-                                         "<td valign='middle' align='center'>Detail Perujuk Lab</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsdetaillab.getDouble("bagian_perujuk"))+"</td>"+
-                                    "</tr>"
-                                 );    
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsdetaillab.getString("tgl_periksa")).append(" ").append(rsdetaillab.getString("jam")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsdetaillab.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsdetaillab.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsdetaillab.getString("nm_pasien")).append(" (").append(rsdetaillab.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsdetaillab.getString("Pemeriksaan")).append(" (").append(rsdetaillab.getString("kd_jenis_prw")).append(")").append("</td>").
+                                         append("<td valign='middle' align='center'>Detail Perujuk Lab</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsdetaillab.getDouble("bagian_perujuk"))).append("</td>").
+                                    append("</tr>");    
                                  total=total+rsdetaillab.getDouble("bagian_perujuk");
                              }
                          } catch (Exception e) {
@@ -6642,17 +6531,15 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                              psperiksa_radiologi.setString(4,"%"+KdCaraBayar.getText()+NmCaraBayar.getText()+"%");
                              rsperiksa_radiologi=psperiksa_radiologi.executeQuery();
                              while(rsperiksa_radiologi.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsperiksa_radiologi.getString("tgl_periksa")+" "+rsperiksa_radiologi.getString("jam")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsperiksa_radiologi.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsperiksa_radiologi.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsperiksa_radiologi.getString("nm_pasien")+" ("+rsperiksa_radiologi.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsperiksa_radiologi.getString("nm_perawatan")+" ("+rsperiksa_radiologi.getString("kd_jenis_prw")+")"+"</td>"+
-                                         "<td valign='middle' align='center'>Pemeriksaan Radiologi</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsperiksa_radiologi.getDouble("tarif_tindakan_dokter"))+"</td>"+
-                                    "</tr>"
-                                 );
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsperiksa_radiologi.getString("tgl_periksa")).append(" ").append(rsperiksa_radiologi.getString("jam")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsperiksa_radiologi.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsperiksa_radiologi.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsperiksa_radiologi.getString("nm_pasien")).append(" (").append(rsperiksa_radiologi.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsperiksa_radiologi.getString("nm_perawatan")).append(" (").append(rsperiksa_radiologi.getString("kd_jenis_prw")).append(")").append("</td>").
+                                         append("<td valign='middle' align='center'>Pemeriksaan Radiologi</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsperiksa_radiologi.getDouble("tarif_tindakan_dokter"))).append("</td>").
+                                    append("</tr>");
                                  total=total+rsperiksa_radiologi.getDouble("tarif_tindakan_dokter");
                              }
                          } catch (Exception e) {
@@ -6682,17 +6569,15 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                              psperiksa_radiologi2.setString(4,"%"+KdCaraBayar.getText()+NmCaraBayar.getText()+"%");
                              rsperiksa_radiologi=psperiksa_radiologi2.executeQuery();
                              while(rsperiksa_radiologi.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsperiksa_radiologi.getString("tgl_periksa")+" "+rsperiksa_radiologi.getString("jam")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsperiksa_radiologi.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsperiksa_radiologi.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsperiksa_radiologi.getString("nm_pasien")+" ("+rsperiksa_radiologi.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsperiksa_radiologi.getString("nm_perawatan")+" ("+rsperiksa_radiologi.getString("kd_jenis_prw")+")"+"</td>"+
-                                         "<td valign='middle' align='center'>Perujuk Radiologi</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsperiksa_radiologi.getDouble("tarif_perujuk"))+"</td>"+
-                                    "</tr>"
-                                 );
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsperiksa_radiologi.getString("tgl_periksa")).append(" ").append(rsperiksa_radiologi.getString("jam")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsperiksa_radiologi.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsperiksa_radiologi.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsperiksa_radiologi.getString("nm_pasien")).append(" (").append(rsperiksa_radiologi.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsperiksa_radiologi.getString("nm_perawatan")).append(" (").append(rsperiksa_radiologi.getString("kd_jenis_prw")).append(")").append("</td>").
+                                         append("<td valign='middle' align='center'>Perujuk Radiologi</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsperiksa_radiologi.getDouble("tarif_perujuk"))).append("</td>").
+                                    append("</tr>");
                                  total=total+rsperiksa_radiologi.getDouble("tarif_perujuk");
                              }
                          } catch (Exception e) {
@@ -6707,19 +6592,15 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                          }
                     }               
 
-                    htmlContent.append(
-                        "<tr class='isi'>"+
-                             "<td valign='middle' align='left' colspan='6'>&nbsp;Total :</td>"+
-                             "<td valign='middle' align='right'>"+Valid.SetAngka(total)+"</td>"+
-                        "</tr>"
-                    );  
+                    htmlContent.append("<tr class='isi'>").
+                             append("<td valign='middle' align='left' colspan='6'>&nbsp;Total :</td>").
+                             append("<td valign='middle' align='right'>").append(Valid.SetAngka(total)).append("</td>").
+                        append("</tr>");  
                     totaljm=totaljm+total;
                     
-                    htmlContent.append(
-                                "</table><br>"+
-                            "</td>"+
-                        "</tr>"
-                    );
+                    htmlContent.append("</table><br>").
+                            append("</td>").
+                        append("</tr>");
                     i++;
                  } 
             } catch (Exception e) {
@@ -6734,11 +6615,9 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             }
 
             if(totaljm>0){
-                htmlContent.append(
-                    "<tr class='isi'>"+
-                         "<td valign='middle' align='right'>Total Jasa Medis : "+Valid.SetAngka(totaljm)+"</td>"+
-                    "</tr>"
-                );
+                htmlContent.append("<tr class='isi'>").
+                         append("<td valign='middle' align='right'>Total Jasa Medis : ").append(Valid.SetAngka(totaljm)).append("</td>").
+                    append("</tr>");
             }
             LoadHTML.setText(
                     "<html>"+
@@ -6746,6 +6625,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                        htmlContent.toString()+
                       "</table>"+
                     "</html>");
+            htmlContent=null;
          }catch(Exception e){
              System.out.println("Notifikasi : "+e);
          }
@@ -7443,23 +7323,21 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                  while(rs.next()){
                     total=0;
                     z=0;
-                    htmlContent.append(
-                        "<tr class='isi'>"+
-                            "<td valign='top' align='center'>"+
-                                "<table width='100%' border='0' align='center' cellpadding='2px' cellspacing='0' class='tbl_form'>"+
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left' colspan='7'>"+i+". "+rs.getString("nm_dokter")+"</td>"+
-                                    "</tr>"+
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Tanggal</td>"+
-                                         "<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>No.Rawat</td>"+
-                                         "<td valign='middle' bgcolor='#FFFAFA' align='center' width='6%'>No.RM</td>"+
-                                         "<td valign='middle' bgcolor='#FFFAFA' align='center' width='22%'>Nama Pasien</td>"+
-                                         "<td valign='middle' bgcolor='#FFFAFA' align='center' width='33%'>Tindakan Medis</td>"+
-                                         "<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Status</td>"+
-                                         "<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Jasa Medis</td>"+
-                                    "</tr>"
-                    );
+                    htmlContent.append("<tr class='isi'>").
+                            append("<td valign='top' align='center'>").
+                                append("<table width='100%' border='0' align='center' cellpadding='2px' cellspacing='0' class='tbl_form'>").
+                                    append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left' colspan='7'>").append(i).append(". ").append(rs.getString("nm_dokter")).append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Tanggal</td>").
+                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>No.Rawat</td>").
+                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='6%'>No.RM</td>").
+                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='22%'>Nama Pasien</td>").
+                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='33%'>Tindakan Medis</td>").
+                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Status</td>").
+                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Jasa Medis</td>").
+                                    append("</tr>");
                     if(chkRalan.isSelected()==true){
                          //rawat jalan     
                          psrawatjalandr=koneksi.prepareStatement("select pasien.nm_pasien,rawat_jl_dr.tarif_tindakandr,"+
@@ -7492,32 +7370,28 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                              rsrawatjalandrpr=psrawatjalandrpr.executeQuery();
                              
                              while(rsrawatjalandr.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsrawatjalandr.getString("tgl_perawatan")+" "+rsrawatjalandr.getString("jam_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsrawatjalandr.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsrawatjalandr.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsrawatjalandr.getString("nm_pasien")+" ("+rsrawatjalandr.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsrawatjalandr.getString("nm_perawatan")+" ("+rsrawatjalandr.getString("kd_jenis_prw")+")"+"</td>"+
-                                         "<td valign='middle' align='center'>Rawat Jalan</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsrawatjalandr.getDouble("tarif_tindakandr"))+"</td>"+
-                                    "</tr>"
-                                 );               
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsrawatjalandr.getString("tgl_perawatan")).append(" ").append(rsrawatjalandr.getString("jam_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsrawatjalandr.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsrawatjalandr.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsrawatjalandr.getString("nm_pasien")).append(" (").append(rsrawatjalandr.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsrawatjalandr.getString("nm_perawatan")).append(" (").append(rsrawatjalandr.getString("kd_jenis_prw")).append(")").append("</td>").
+                                         append("<td valign='middle' align='center'>Rawat Jalan</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsrawatjalandr.getDouble("tarif_tindakandr"))).append("</td>").
+                                    append("</tr>");               
                                  total=total+rsrawatjalandr.getDouble("tarif_tindakandr");
                              }  
 
                              while(rsrawatjalandrpr.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsrawatjalandrpr.getString("tgl_perawatan")+" "+rsrawatjalandrpr.getString("jam_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsrawatjalandrpr.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsrawatjalandrpr.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsrawatjalandrpr.getString("nm_pasien")+" ("+rsrawatjalandrpr.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsrawatjalandrpr.getString("nm_perawatan")+" ("+rsrawatjalandrpr.getString("kd_jenis_prw")+")"+"</td>"+
-                                         "<td valign='middle' align='center'>Rawat Jalan</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsrawatjalandrpr.getDouble("tarif_tindakandr"))+"</td>"+
-                                    "</tr>"
-                                 ); 
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsrawatjalandrpr.getString("tgl_perawatan")).append(" ").append(rsrawatjalandrpr.getString("jam_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsrawatjalandrpr.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsrawatjalandrpr.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsrawatjalandrpr.getString("nm_pasien")).append(" (").append(rsrawatjalandrpr.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsrawatjalandrpr.getString("nm_perawatan")).append(" (").append(rsrawatjalandrpr.getString("kd_jenis_prw")).append(")").append("</td>").
+                                         append("<td valign='middle' align='center'>Rawat Jalan</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsrawatjalandrpr.getDouble("tarif_tindakandr"))).append("</td>").
+                                    append("</tr>"); 
                                  total=total+rsrawatjalandrpr.getDouble("tarif_tindakandr");
                              }
                          } catch (Exception e) {
@@ -7571,32 +7445,28 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                              psrawatinapdrpr.setString(4,"%"+KdCaraBayar.getText()+NmCaraBayar.getText()+"%");
                              rsrawatinapdrpr=psrawatinapdrpr.executeQuery();
                              while(rsrawatinapdr.next()){ 
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsrawatinapdr.getString("tgl_perawatan")+" "+rsrawatinapdr.getString("jam_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsrawatinapdr.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsrawatinapdr.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsrawatinapdr.getString("nm_pasien")+" ("+rsrawatinapdr.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsrawatinapdr.getString("nm_perawatan")+" ("+rsrawatinapdr.getString("kd_jenis_prw")+")"+"</td>"+
-                                         "<td valign='middle' align='center'>Rawat Inap</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsrawatinapdr.getDouble("tarif_tindakandr"))+"</td>"+
-                                    "</tr>"
-                                 );        
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsrawatinapdr.getString("tgl_perawatan")).append(" ").append(rsrawatinapdr.getString("jam_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsrawatinapdr.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsrawatinapdr.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsrawatinapdr.getString("nm_pasien")).append(" (").append(rsrawatinapdr.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsrawatinapdr.getString("nm_perawatan")).append(" (").append(rsrawatinapdr.getString("kd_jenis_prw")).append(")").append("</td>").
+                                         append("<td valign='middle' align='center'>Rawat Inap</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsrawatinapdr.getDouble("tarif_tindakandr"))).append("</td>").
+                                    append("</tr>");        
                                  total=total+rsrawatinapdr.getDouble("tarif_tindakandr");
                              }
 
                              while(rsrawatinapdrpr.next()){ 
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsrawatinapdrpr.getString("tgl_perawatan")+" "+rsrawatinapdrpr.getString("jam_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsrawatinapdrpr.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsrawatinapdrpr.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsrawatinapdrpr.getString("nm_pasien")+" ("+rsrawatinapdrpr.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsrawatinapdrpr.getString("nm_perawatan")+" ("+rsrawatinapdrpr.getString("kd_jenis_prw")+")"+"</td>"+
-                                         "<td valign='middle' align='center'>Rawat Inap</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsrawatinapdrpr.getDouble("tarif_tindakandr"))+"</td>"+
-                                    "</tr>"
-                                 ); 
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsrawatinapdrpr.getString("tgl_perawatan")).append(" ").append(rsrawatinapdrpr.getString("jam_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsrawatinapdrpr.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsrawatinapdrpr.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsrawatinapdrpr.getString("nm_pasien")).append(" (").append(rsrawatinapdrpr.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsrawatinapdrpr.getString("nm_perawatan")).append(" (").append(rsrawatinapdrpr.getString("kd_jenis_prw")).append(")").append("</td>").
+                                         append("<td valign='middle' align='center'>Rawat Inap</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsrawatinapdrpr.getDouble("tarif_tindakandr"))).append("</td>").
+                                    append("</tr>"); 
                                  total=total+rsrawatinapdrpr.getDouble("tarif_tindakandr");
                              }
                          } catch (Exception e) {
@@ -7726,113 +7596,99 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
 
                              //operator operasi1  
                              while(rsbiayaoperator1.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsbiayaoperator1.getString("tgl_operasi")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiayaoperator1.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiayaoperator1.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiayaoperator1.getString("nm_pasien")+" ("+rsbiayaoperator1.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiayaoperator1.getString("nm_perawatan")+" ("+rsbiayaoperator1.getString("kode_paket")+")(Operator 1)"+"</td>"+
-                                         "<td valign='middle' align='center'>Operasi/VK</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsbiayaoperator1.getDouble("biayaoperator1"))+"</td>"+
-                                    "</tr>"
-                                 ); 
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayaoperator1.getString("tgl_operasi")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiayaoperator1.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiayaoperator1.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayaoperator1.getString("nm_pasien")).append(" (").append(rsbiayaoperator1.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayaoperator1.getString("nm_perawatan")).append(" (").append(rsbiayaoperator1.getString("kode_paket")).append(")(Operator 1)").append("</td>").
+                                         append("<td valign='middle' align='center'>Operasi/VK</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsbiayaoperator1.getDouble("biayaoperator1"))).append("</td>").
+                                    append("</tr>"); 
                                  total=total+rsbiayaoperator1.getDouble("biayaoperator1");
                              }
 
                              //operator operasi2            
                              while(rsbiayaoperator2.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsbiayaoperator2.getString("tgl_operasi")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiayaoperator2.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiayaoperator2.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiayaoperator2.getString("nm_pasien")+" ("+rsbiayaoperator2.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiayaoperator2.getString("nm_perawatan")+" ("+rsbiayaoperator2.getString("kode_paket")+")(Operator 2)"+"</td>"+
-                                         "<td valign='middle' align='center'>Operasi/VK</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsbiayaoperator2.getDouble("biayaoperator2"))+"</td>"+
-                                    "</tr>"
-                                 ); 
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayaoperator2.getString("tgl_operasi")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiayaoperator2.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiayaoperator2.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayaoperator2.getString("nm_pasien")).append(" (").append(rsbiayaoperator2.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayaoperator2.getString("nm_perawatan")).append(" (").append(rsbiayaoperator2.getString("kode_paket")).append(")(Operator 2)").append("</td>").
+                                         append("<td valign='middle' align='center'>Operasi/VK</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsbiayaoperator2.getDouble("biayaoperator2"))).append("</td>").
+                                    append("</tr>"); 
                                  total=total+rsbiayaoperator2.getDouble("biayaoperator2");
                              }
 
                              //operator operasi3            
                              while(rsbiayaoperator3.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsbiayaoperator3.getString("tgl_operasi")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiayaoperator3.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiayaoperator3.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiayaoperator3.getString("nm_pasien")+" ("+rsbiayaoperator3.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiayaoperator3.getString("nm_perawatan")+" ("+rsbiayaoperator3.getString("kode_paket")+")(Operator 3)"+"</td>"+
-                                         "<td valign='middle' align='center'>Operasi/VK</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsbiayaoperator3.getDouble("biayaoperator3"))+"</td>"+
-                                    "</tr>"
-                                 );        
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayaoperator3.getString("tgl_operasi")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiayaoperator3.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiayaoperator3.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayaoperator3.getString("nm_pasien")).append(" (").append(rsbiayaoperator3.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayaoperator3.getString("nm_perawatan")).append(" (").append(rsbiayaoperator3.getString("kode_paket")).append(")(Operator 3)").append("</td>").
+                                         append("<td valign='middle' align='center'>Operasi/VK</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsbiayaoperator3.getDouble("biayaoperator3"))).append("</td>").
+                                    append("</tr>");        
                                  total=total+rsbiayaoperator3.getDouble("biayaoperator3");
                              }
 
                              //dr anak               
                              while(rsbiayadokter_anak.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsbiayadokter_anak.getString("tgl_operasi")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiayadokter_anak.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiayadokter_anak.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiayadokter_anak.getString("nm_pasien")+" ("+rsbiayadokter_anak.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiayadokter_anak.getString("nm_perawatan")+" ("+rsbiayadokter_anak.getString("kode_paket")+")(dr Anak)"+"</td>"+
-                                         "<td valign='middle' align='center'>Operasi/VK</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsbiayadokter_anak.getDouble("biayadokter_anak"))+"</td>"+
-                                    "</tr>"
-                                 );
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayadokter_anak.getString("tgl_operasi")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiayadokter_anak.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiayadokter_anak.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayadokter_anak.getString("nm_pasien")).append(" (").append(rsbiayadokter_anak.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayadokter_anak.getString("nm_perawatan")).append(" (").append(rsbiayadokter_anak.getString("kode_paket")).append(")(dr Anak)").append("</td>").
+                                         append("<td valign='middle' align='center'>Operasi/VK</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsbiayadokter_anak.getDouble("biayadokter_anak"))).append("</td>").
+                                    append("</tr>");
                                  total=total+rsbiayadokter_anak.getDouble("biayadokter_anak");
                              }
 
                              //dr anasthesi              
                              while(rsbiayadokter_anestesi.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsbiayadokter_anestesi.getString("tgl_operasi")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiayadokter_anestesi.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiayadokter_anestesi.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiayadokter_anestesi.getString("nm_pasien")+" ("+rsbiayadokter_anestesi.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiayadokter_anestesi.getString("nm_perawatan")+" ("+rsbiayadokter_anestesi.getString("kode_paket")+")(dr Anestesi)"+"</td>"+
-                                         "<td valign='middle' align='center'>Operasi/VK</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsbiayadokter_anestesi.getDouble("biayadokter_anestesi"))+"</td>"+
-                                    "</tr>"
-                                 );    
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayadokter_anestesi.getString("tgl_operasi")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiayadokter_anestesi.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiayadokter_anestesi.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayadokter_anestesi.getString("nm_pasien")).append(" (").append(rsbiayadokter_anestesi.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiayadokter_anestesi.getString("nm_perawatan")).append(" (").append(rsbiayadokter_anestesi.getString("kode_paket")).append(")(dr Anestesi)").append("</td>").
+                                         append("<td valign='middle' align='center'>Operasi/VK</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsbiayadokter_anestesi.getDouble("biayadokter_anestesi"))).append("</td>").
+                                    append("</tr>");    
                                  total=total+rsbiayadokter_anestesi.getDouble("biayadokter_anestesi");
                              }
 
                              //dr pj anak               
                              while(rsbiaya_dokter_pjanak.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsbiaya_dokter_pjanak.getString("tgl_operasi")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiaya_dokter_pjanak.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiaya_dokter_pjanak.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiaya_dokter_pjanak.getString("nm_pasien")+" ("+rsbiaya_dokter_pjanak.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiaya_dokter_pjanak.getString("nm_perawatan")+" ("+rsbiaya_dokter_pjanak.getString("kode_paket")+")(dr Pj Anak)"+"</td>"+
-                                         "<td valign='middle' align='center'>Operasi/VK</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsbiaya_dokter_pjanak.getDouble("biaya_dokter_pjanak"))+"</td>"+
-                                    "</tr>"
-                                 );
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsbiaya_dokter_pjanak.getString("tgl_operasi")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiaya_dokter_pjanak.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiaya_dokter_pjanak.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiaya_dokter_pjanak.getString("nm_pasien")).append(" (").append(rsbiaya_dokter_pjanak.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiaya_dokter_pjanak.getString("nm_perawatan")).append(" (").append(rsbiaya_dokter_pjanak.getString("kode_paket")).append(")(dr Pj Anak)").append("</td>").
+                                         append("<td valign='middle' align='center'>Operasi/VK</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsbiaya_dokter_pjanak.getDouble("biaya_dokter_pjanak"))).append("</td>").
+                                    append("</tr>");
                                  total=total+rsbiaya_dokter_pjanak.getDouble("biaya_dokter_pjanak");
                              }
 
                              //dr umum
                              while(rsbiaya_dokter_umum.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsbiaya_dokter_umum.getString("tgl_operasi")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiaya_dokter_umum.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsbiaya_dokter_umum.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiaya_dokter_umum.getString("nm_pasien")+" ("+rsbiaya_dokter_umum.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsbiaya_dokter_umum.getString("nm_perawatan")+" ("+rsbiaya_dokter_umum.getString("kode_paket")+")(dr Umum)"+"</td>"+
-                                         "<td valign='middle' align='center'>Operasi/VK</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsbiaya_dokter_umum.getDouble("biaya_dokter_umum"))+"</td>"+
-                                    "</tr>"
-                                 );
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsbiaya_dokter_umum.getString("tgl_operasi")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiaya_dokter_umum.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsbiaya_dokter_umum.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiaya_dokter_umum.getString("nm_pasien")).append(" (").append(rsbiaya_dokter_umum.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsbiaya_dokter_umum.getString("nm_perawatan")).append(" (").append(rsbiaya_dokter_umum.getString("kode_paket")).append(")(dr Umum)").append("</td>").
+                                         append("<td valign='middle' align='center'>Operasi/VK</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsbiaya_dokter_umum.getDouble("biaya_dokter_umum"))).append("</td>").
+                                    append("</tr>");
                                  total=total+rsbiaya_dokter_umum.getDouble("biaya_dokter_umum");
                              }
                          } catch (Exception e) {
@@ -7902,17 +7758,15 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                              psperiksa_lab.setString(4,"%"+KdCaraBayar.getText()+NmCaraBayar.getText()+"%");
                              rsperiksa_lab=psperiksa_lab.executeQuery();
                              while(rsperiksa_lab.next()){       
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsperiksa_lab.getString("tgl_periksa")+" "+rsperiksa_lab.getString("jam")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsperiksa_lab.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsperiksa_lab.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsperiksa_lab.getString("nm_pasien")+" ("+rsperiksa_lab.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsperiksa_lab.getString("nm_perawatan")+" ("+rsperiksa_lab.getString("kd_jenis_prw")+")"+"</td>"+
-                                         "<td valign='middle' align='center'>Pemeriksaan Lab</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsperiksa_lab.getDouble("tarif_tindakan_dokter"))+"</td>"+
-                                    "</tr>"
-                                 );
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsperiksa_lab.getString("tgl_periksa")).append(" ").append(rsperiksa_lab.getString("jam")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsperiksa_lab.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsperiksa_lab.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsperiksa_lab.getString("nm_pasien")).append(" (").append(rsperiksa_lab.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsperiksa_lab.getString("nm_perawatan")).append(" (").append(rsperiksa_lab.getString("kd_jenis_prw")).append(")").append("</td>").
+                                         append("<td valign='middle' align='center'>Pemeriksaan Lab</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsperiksa_lab.getDouble("tarif_tindakan_dokter"))).append("</td>").
+                                    append("</tr>");
                                  total=total+rsperiksa_lab.getDouble("tarif_tindakan_dokter");
                              }
                          } catch (Exception e) {
@@ -7950,17 +7804,15 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                              psdetaillab.setString(4,"%"+KdCaraBayar.getText()+NmCaraBayar.getText()+"%");
                              rsdetaillab=psdetaillab.executeQuery();
                              while(rsdetaillab.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsdetaillab.getString("tgl_periksa")+" "+rsdetaillab.getString("jam")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsdetaillab.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsdetaillab.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsdetaillab.getString("nm_pasien")+" ("+rsdetaillab.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsdetaillab.getString("Pemeriksaan")+" ("+rsdetaillab.getString("kd_jenis_prw")+")"+"</td>"+
-                                         "<td valign='middle' align='center'>Detail Pemeriksaan Lab</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsdetaillab.getDouble("bagian_dokter"))+"</td>"+
-                                    "</tr>"
-                                 );  
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsdetaillab.getString("tgl_periksa")).append(" ").append(rsdetaillab.getString("jam")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsdetaillab.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsdetaillab.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsdetaillab.getString("nm_pasien")).append(" (").append(rsdetaillab.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsdetaillab.getString("Pemeriksaan")).append(" (").append(rsdetaillab.getString("kd_jenis_prw")).append(")").append("</td>").
+                                         append("<td valign='middle' align='center'>Detail Pemeriksaan Lab</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsdetaillab.getDouble("bagian_dokter"))).append("</td>").
+                                    append("</tr>");  
                                  total=total+rsdetaillab.getDouble("bagian_dokter");
                              }
                          } catch (Exception e) {
@@ -7992,17 +7844,15 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                              psperiksa_lab2.setString(4,"%"+KdCaraBayar.getText()+NmCaraBayar.getText()+"%");
                              rsperiksa_lab=psperiksa_lab2.executeQuery();
                              while(rsperiksa_lab.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsperiksa_lab.getString("tgl_periksa")+" "+rsperiksa_lab.getString("jam")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsperiksa_lab.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsperiksa_lab.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsperiksa_lab.getString("nm_pasien")+" ("+rsperiksa_lab.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsperiksa_lab.getString("nm_perawatan")+" ("+rsperiksa_lab.getString("kd_jenis_prw")+")"+"</td>"+
-                                         "<td valign='middle' align='center'>Perujuk Lab</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsperiksa_lab.getDouble("tarif_perujuk"))+"</td>"+
-                                    "</tr>"
-                                 );
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsperiksa_lab.getString("tgl_periksa")).append(" ").append(rsperiksa_lab.getString("jam")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsperiksa_lab.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsperiksa_lab.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsperiksa_lab.getString("nm_pasien")).append(" (").append(rsperiksa_lab.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsperiksa_lab.getString("nm_perawatan")).append(" (").append(rsperiksa_lab.getString("kd_jenis_prw")).append(")").append("</td>").
+                                         append("<td valign='middle' align='center'>Perujuk Lab</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsperiksa_lab.getDouble("tarif_perujuk"))).append("</td>").
+                                    append("</tr>");
                                  total=total+rsperiksa_lab.getDouble("tarif_perujuk");
                              }
                          } catch (Exception e) {
@@ -8039,17 +7889,15 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                              psdetaillab2.setString(4,"%"+KdCaraBayar.getText()+NmCaraBayar.getText()+"%");
                              rsdetaillab=psdetaillab2.executeQuery();
                              while(rsdetaillab.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsdetaillab.getString("tgl_periksa")+" "+rsdetaillab.getString("jam")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsdetaillab.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsdetaillab.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsdetaillab.getString("nm_pasien")+" ("+rsdetaillab.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsdetaillab.getString("Pemeriksaan")+" ("+rsdetaillab.getString("kd_jenis_prw")+")"+"</td>"+
-                                         "<td valign='middle' align='center'>Detail Perujuk Lab</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsdetaillab.getDouble("bagian_perujuk"))+"</td>"+
-                                    "</tr>"
-                                 );    
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsdetaillab.getString("tgl_periksa")).append(" ").append(rsdetaillab.getString("jam")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsdetaillab.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsdetaillab.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsdetaillab.getString("nm_pasien")).append(" (").append(rsdetaillab.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsdetaillab.getString("Pemeriksaan")).append(" (").append(rsdetaillab.getString("kd_jenis_prw")).append(")").append("</td>").
+                                         append("<td valign='middle' align='center'>Detail Perujuk Lab</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsdetaillab.getDouble("bagian_perujuk"))).append("</td>").
+                                    append("</tr>");    
                                  total=total+rsdetaillab.getDouble("bagian_perujuk");
                              }
                          } catch (Exception e) {
@@ -8082,17 +7930,15 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                              psperiksa_radiologi.setString(4,"%"+KdCaraBayar.getText()+NmCaraBayar.getText()+"%");
                              rsperiksa_radiologi=psperiksa_radiologi.executeQuery();
                              while(rsperiksa_radiologi.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsperiksa_radiologi.getString("tgl_periksa")+" "+rsperiksa_radiologi.getString("jam")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsperiksa_radiologi.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsperiksa_radiologi.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsperiksa_radiologi.getString("nm_pasien")+" ("+rsperiksa_radiologi.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsperiksa_radiologi.getString("nm_perawatan")+" ("+rsperiksa_radiologi.getString("kd_jenis_prw")+")"+"</td>"+
-                                         "<td valign='middle' align='center'>Pemeriksaan Radiologi</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsperiksa_radiologi.getDouble("tarif_tindakan_dokter"))+"</td>"+
-                                    "</tr>"
-                                 );
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsperiksa_radiologi.getString("tgl_periksa")).append(" ").append(rsperiksa_radiologi.getString("jam")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsperiksa_radiologi.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsperiksa_radiologi.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsperiksa_radiologi.getString("nm_pasien")).append(" (").append(rsperiksa_radiologi.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsperiksa_radiologi.getString("nm_perawatan")).append(" (").append(rsperiksa_radiologi.getString("kd_jenis_prw")).append(")").append("</td>").
+                                         append("<td valign='middle' align='center'>Pemeriksaan Radiologi</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsperiksa_radiologi.getDouble("tarif_tindakan_dokter"))).append("</td>").
+                                    append("</tr>");
                                  total=total+rsperiksa_radiologi.getDouble("tarif_tindakan_dokter");
                              }
                          } catch (Exception e) {
@@ -8122,17 +7968,15 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                              psperiksa_radiologi2.setString(4,"%"+KdCaraBayar.getText()+NmCaraBayar.getText()+"%");
                              rsperiksa_radiologi=psperiksa_radiologi2.executeQuery();
                              while(rsperiksa_radiologi.next()){
-                                 htmlContent.append(
-                                    "<tr class='isi'>"+
-                                         "<td valign='middle' align='left'>"+rsperiksa_radiologi.getString("tgl_periksa")+" "+rsperiksa_radiologi.getString("jam")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsperiksa_radiologi.getString("no_rawat")+"</td>"+
-                                         "<td valign='middle' align='center'>"+rsperiksa_radiologi.getString("no_rkm_medis")+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsperiksa_radiologi.getString("nm_pasien")+" ("+rsperiksa_radiologi.getString("kd_pj")+")"+"</td>"+
-                                         "<td valign='middle' align='left'>"+rsperiksa_radiologi.getString("nm_perawatan")+" ("+rsperiksa_radiologi.getString("kd_jenis_prw")+")"+"</td>"+
-                                         "<td valign='middle' align='center'>Perujuk Radiologi</td>"+
-                                         "<td valign='middle' align='right'>"+Valid.SetAngka(rsperiksa_radiologi.getDouble("tarif_perujuk"))+"</td>"+
-                                    "</tr>"
-                                 );
+                                 htmlContent.append("<tr class='isi'>").
+                                         append("<td valign='middle' align='left'>").append(rsperiksa_radiologi.getString("tgl_periksa")).append(" ").append(rsperiksa_radiologi.getString("jam")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsperiksa_radiologi.getString("no_rawat")).append("</td>").
+                                         append("<td valign='middle' align='center'>").append(rsperiksa_radiologi.getString("no_rkm_medis")).append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsperiksa_radiologi.getString("nm_pasien")).append(" (").append(rsperiksa_radiologi.getString("kd_pj")).append(")").append("</td>").
+                                         append("<td valign='middle' align='left'>").append(rsperiksa_radiologi.getString("nm_perawatan")).append(" (").append(rsperiksa_radiologi.getString("kd_jenis_prw")).append(")").append("</td>").
+                                         append("<td valign='middle' align='center'>Perujuk Radiologi</td>").
+                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(rsperiksa_radiologi.getDouble("tarif_perujuk"))).append("</td>").
+                                    append("</tr>");
                                  total=total+rsperiksa_radiologi.getDouble("tarif_perujuk");
                              }
                          } catch (Exception e) {
@@ -8147,19 +7991,15 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                          }
                     }               
 
-                    htmlContent.append(
-                        "<tr class='isi'>"+
-                             "<td valign='middle' align='left' colspan='6'>&nbsp;Total :</td>"+
-                             "<td valign='middle' align='right'>"+Valid.SetAngka(total)+"</td>"+
-                        "</tr>"
-                    );  
+                    htmlContent.append("<tr class='isi'>").
+                             append("<td valign='middle' align='left' colspan='6'>&nbsp;Total :</td>").
+                             append("<td valign='middle' align='right'>").append(Valid.SetAngka(total)).append("</td>").
+                        append("</tr>");  
                     totaljm=totaljm+total;
                     
-                    htmlContent.append(
-                                "</table><br>"+
-                            "</td>"+
-                        "</tr>"
-                    );
+                    htmlContent.append("</table><br>").
+                            append("</td>").
+                        append("</tr>");
                     i++;
                  } 
             } catch (Exception e) {
@@ -8174,11 +8014,9 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             }
 
             if(totaljm>0){
-                htmlContent.append(
-                    "<tr class='isi'>"+
-                         "<td valign='middle' align='right'>Total Jasa Medis : "+Valid.SetAngka(totaljm)+"</td>"+
-                    "</tr>"
-                );
+                htmlContent.append("<tr class='isi'>").
+                         append("<td valign='middle' align='right'>Total Jasa Medis : ").append(Valid.SetAngka(totaljm)).append("</td>").
+                    append("</tr>");
             }
             LoadHTML.setText(
                     "<html>"+
@@ -8186,6 +8024,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                        htmlContent.toString()+
                       "</table>"+
                     "</html>");
+            htmlContent=null;
          }catch(SQLException e){
              System.out.println("Notifikasi : "+e);
          }

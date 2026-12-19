@@ -15,6 +15,9 @@
           <Properties>
             <Property name="text" type="java.lang.String" value="Pilih Semua"/>
             <Property name="name" type="java.lang.String" value="ppPilihSemua" noResource="true"/>
+            <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+              <Dimension value="[150, 26]"/>
+            </Property>
           </Properties>
           <Events>
             <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="ppPilihSemuaActionPerformed"/>
@@ -24,6 +27,9 @@
           <Properties>
             <Property name="text" type="java.lang.String" value="Hapus Semua"/>
             <Property name="name" type="java.lang.String" value="ppHapusSemua" noResource="true"/>
+            <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+              <Dimension value="[150, 26]"/>
+            </Property>
           </Properties>
           <Events>
             <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="ppHapusSemuaActionPerformed"/>

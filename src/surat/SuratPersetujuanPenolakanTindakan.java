@@ -32,14 +32,33 @@ import javax.swing.SwingUtilities;
 import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
-import javax.swing.text.Document;
 import javax.swing.text.html.HTMLEditorKit;
 import javax.swing.text.html.StyleSheet;
 import kepegawaian.DlgCariDokter;
 import kepegawaian.DlgCariPetugas;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.RejectedExecutionException;
 import javax.swing.WindowConstants;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.net.URI;
+import java.net.URL;
+import java.nio.channels.Channels;
+import java.nio.channels.ReadableByteChannel;
+import java.util.Base64;
+import org.apache.hc.client5.http.classic.methods.HttpPost;
+import org.apache.hc.client5.http.entity.mime.MultipartEntityBuilder;
+import org.apache.hc.client5.http.impl.classic.CloseableHttpClient;
+import org.apache.hc.client5.http.impl.classic.CloseableHttpResponse;
+import org.apache.hc.client5.http.impl.classic.HttpClients;
+import org.apache.hc.core5.http.ContentType;
+import org.apache.hc.core5.http.HttpEntity;
+import org.apache.hc.core5.http.io.entity.EntityUtils;
+import org.apache.hc.core5.http.io.entity.StringEntity;
 
 
 /**
@@ -59,7 +78,9 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
     private DlgCariDokter dokter;
     private DlgCariPetugas petugas;
     private MasterCariTemplatePersetujuanPenolakanTindakan template;
-    private String finger="",finger2="",lokasifile="",lokasifile2="";
+    private String finger="",finger2="",lokasifile="",lokasifile2="",json="";
+    private ObjectMapper mapper= new ObjectMapper();
+    private JsonNode root;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
     
@@ -69,6 +90,8 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
     public SuratPersetujuanPenolakanTindakan(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        WindowURLSertisign.setSize(570,100);
+        WindowPhrase.setSize(320,100);
         
         tabMode=new DefaultTableModel(null,new Object[]{
             "No.Pernyataan","No.Rawat","No.RM","Nama Pasien","Tgl.Lahir","J.K.","Tanggal","Diagnosa","Ya/Tidak","Tindakan Kedokteran","Ya/Tidak",
@@ -237,9 +260,8 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
                 ".isi8 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#00AA00;}"+
                 ".isi9 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#969696;}"
         );
-        Document doc = kit.createDefaultDocument();
-        LoadHTML2.setDocument(doc);
-        LoadHTML3.setDocument(doc);
+        LoadHTML2.setDocument(kit.createDefaultDocument());
+        LoadHTML3.setDocument(kit.createDefaultDocument());
     }
 
 
@@ -252,6 +274,27 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jPopupMenu1 = new widget.PopupMenu();
+        MnSuratESign = new widget.MenuItem();
+        MnSuratSertisign = new widget.MenuItem();
+        WindowURLSertisign = new javax.swing.JDialog();
+        internalFrame9 = new widget.InternalFrame();
+        jLabel43 = new widget.Label();
+        panelisi6 = new widget.panelisi();
+        BtnCloseUrl = new widget.Button();
+        BtnBukaURL = new widget.Button();
+        jLabel44 = new widget.Label();
+        URLSertisign = new widget.TextBox();
+        BtnDownloadFile = new widget.Button();
+        BtnDownloadBukaFile = new widget.Button();
+        WindowPhrase = new javax.swing.JDialog();
+        internalFrame8 = new widget.InternalFrame();
+        jLabel45 = new widget.Label();
+        panelisi5 = new widget.panelisi();
+        BtnClosePhrase = new widget.Button();
+        BtnSimpanTandaTangan = new widget.Button();
+        jLabel46 = new widget.Label();
+        Phrase = new widget.PasswordBox();
         internalFrame1 = new widget.InternalFrame();
         panelGlass8 = new widget.panelisi();
         BtnSimpan = new widget.Button();
@@ -368,6 +411,182 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
         LoadHTML2 = new widget.editorpane();
         Scroll6 = new widget.ScrollPane();
         LoadHTML3 = new widget.editorpane();
+
+        jPopupMenu1.setName("jPopupMenu1"); // NOI18N
+
+        MnSuratESign.setBackground(new java.awt.Color(255, 255, 254));
+        MnSuratESign.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        MnSuratESign.setForeground(new java.awt.Color(50, 50, 50));
+        MnSuratESign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        MnSuratESign.setText("Surat Persetujuan Penolakan Tindakan PDF E-Sign");
+        MnSuratESign.setName("MnSuratESign"); // NOI18N
+        MnSuratESign.setPreferredSize(new java.awt.Dimension(315, 26));
+        MnSuratESign.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                MnSuratESignActionPerformed(evt);
+            }
+        });
+        jPopupMenu1.add(MnSuratESign);
+
+        MnSuratSertisign.setBackground(new java.awt.Color(255, 255, 254));
+        MnSuratSertisign.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        MnSuratSertisign.setForeground(new java.awt.Color(50, 50, 50));
+        MnSuratSertisign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        MnSuratSertisign.setText("Surat Persetujuan Penolakan Tindakan PDF Sertisign");
+        MnSuratSertisign.setName("MnSuratSertisign"); // NOI18N
+        MnSuratSertisign.setPreferredSize(new java.awt.Dimension(330, 26));
+        MnSuratSertisign.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                MnSuratSertisignActionPerformed(evt);
+            }
+        });
+        jPopupMenu1.add(MnSuratSertisign);
+
+        WindowURLSertisign.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        WindowURLSertisign.setModal(true);
+        WindowURLSertisign.setName("WindowURLSertisign"); // NOI18N
+        WindowURLSertisign.setUndecorated(true);
+        WindowURLSertisign.setResizable(false);
+
+        internalFrame9.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "::[ URL File Hasil Tanda Tangan Sertisign ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
+        internalFrame9.setName("internalFrame9"); // NOI18N
+        internalFrame9.setLayout(new java.awt.BorderLayout());
+
+        jLabel43.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel43.setText("%");
+        jLabel43.setName("jLabel43"); // NOI18N
+        internalFrame9.add(jLabel43, java.awt.BorderLayout.CENTER);
+
+        panelisi6.setName("panelisi6"); // NOI18N
+        panelisi6.setPreferredSize(new java.awt.Dimension(100, 44));
+        panelisi6.setLayout(null);
+
+        BtnCloseUrl.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/cross.png"))); // NOI18N
+        BtnCloseUrl.setMnemonic('T');
+        BtnCloseUrl.setText("Tutup");
+        BtnCloseUrl.setToolTipText("Alt+T");
+        BtnCloseUrl.setName("BtnCloseUrl"); // NOI18N
+        BtnCloseUrl.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnCloseUrlActionPerformed(evt);
+            }
+        });
+        panelisi6.add(BtnCloseUrl);
+        BtnCloseUrl.setBounds(450, 40, 100, 30);
+
+        BtnBukaURL.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
+        BtnBukaURL.setMnemonic('B');
+        BtnBukaURL.setText("Buka URL");
+        BtnBukaURL.setToolTipText("Alt+B");
+        BtnBukaURL.setName("BtnBukaURL"); // NOI18N
+        BtnBukaURL.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnBukaURLActionPerformed(evt);
+            }
+        });
+        panelisi6.add(BtnBukaURL);
+        BtnBukaURL.setBounds(10, 40, 105, 30);
+
+        jLabel44.setText("URL :");
+        jLabel44.setName("jLabel44"); // NOI18N
+        panelisi6.add(jLabel44);
+        jLabel44.setBounds(0, 10, 40, 23);
+
+        URLSertisign.setEditable(false);
+        URLSertisign.setHighlighter(null);
+        URLSertisign.setName("URLSertisign"); // NOI18N
+        panelisi6.add(URLSertisign);
+        URLSertisign.setBounds(44, 10, 505, 23);
+
+        BtnDownloadFile.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/save-16x16.png"))); // NOI18N
+        BtnDownloadFile.setMnemonic('D');
+        BtnDownloadFile.setText("Download File");
+        BtnDownloadFile.setToolTipText("Alt+D");
+        BtnDownloadFile.setName("BtnDownloadFile"); // NOI18N
+        BtnDownloadFile.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnDownloadFileActionPerformed(evt);
+            }
+        });
+        panelisi6.add(BtnDownloadFile);
+        BtnDownloadFile.setBounds(125, 40, 130, 30);
+
+        BtnDownloadBukaFile.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/preview-16x16.png"))); // NOI18N
+        BtnDownloadBukaFile.setMnemonic('F');
+        BtnDownloadBukaFile.setText("Download & Buka File");
+        BtnDownloadBukaFile.setToolTipText("Alt+F");
+        BtnDownloadBukaFile.setName("BtnDownloadBukaFile"); // NOI18N
+        BtnDownloadBukaFile.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnDownloadBukaFileActionPerformed(evt);
+            }
+        });
+        panelisi6.add(BtnDownloadBukaFile);
+        BtnDownloadBukaFile.setBounds(265, 40, 175, 30);
+
+        internalFrame9.add(panelisi6, java.awt.BorderLayout.CENTER);
+
+        WindowURLSertisign.getContentPane().add(internalFrame9, java.awt.BorderLayout.CENTER);
+
+        WindowPhrase.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        WindowPhrase.setModal(true);
+        WindowPhrase.setName("WindowPhrase"); // NOI18N
+        WindowPhrase.setUndecorated(true);
+        WindowPhrase.setResizable(false);
+
+        internalFrame8.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "::[ E-Sign / Tanda Tangan Elektronik ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
+        internalFrame8.setName("internalFrame8"); // NOI18N
+        internalFrame8.setLayout(new java.awt.BorderLayout());
+
+        jLabel45.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel45.setText("%");
+        jLabel45.setName("jLabel45"); // NOI18N
+        internalFrame8.add(jLabel45, java.awt.BorderLayout.CENTER);
+
+        panelisi5.setName("panelisi5"); // NOI18N
+        panelisi5.setPreferredSize(new java.awt.Dimension(100, 44));
+        panelisi5.setLayout(null);
+
+        BtnClosePhrase.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/cross.png"))); // NOI18N
+        BtnClosePhrase.setMnemonic('U');
+        BtnClosePhrase.setText("Batal");
+        BtnClosePhrase.setToolTipText("Alt+U");
+        BtnClosePhrase.setName("BtnClosePhrase"); // NOI18N
+        BtnClosePhrase.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnClosePhraseActionPerformed(evt);
+            }
+        });
+        panelisi5.add(BtnClosePhrase);
+        BtnClosePhrase.setBounds(200, 40, 100, 30);
+
+        BtnSimpanTandaTangan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/save-16x16.png"))); // NOI18N
+        BtnSimpanTandaTangan.setMnemonic('S');
+        BtnSimpanTandaTangan.setText("Simpan");
+        BtnSimpanTandaTangan.setToolTipText("Alt+S");
+        BtnSimpanTandaTangan.setName("BtnSimpanTandaTangan"); // NOI18N
+        BtnSimpanTandaTangan.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnSimpanTandaTanganActionPerformed(evt);
+            }
+        });
+        panelisi5.add(BtnSimpanTandaTangan);
+        BtnSimpanTandaTangan.setBounds(10, 40, 100, 30);
+
+        jLabel46.setText("Masukkan Passphrase :");
+        jLabel46.setName("jLabel46"); // NOI18N
+        panelisi5.add(jLabel46);
+        jLabel46.setBounds(0, 10, 130, 23);
+
+        Phrase.setForeground(new java.awt.Color(0, 0, 0));
+        Phrase.setName("Phrase"); // NOI18N
+        Phrase.setOpaque(true);
+        panelisi5.add(Phrase);
+        Phrase.setBounds(134, 10, 160, 23);
+
+        internalFrame8.add(panelisi5, java.awt.BorderLayout.CENTER);
+
+        WindowPhrase.getContentPane().add(internalFrame8, java.awt.BorderLayout.CENTER);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setUndecorated(true);
@@ -1150,6 +1369,7 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
         Scroll.setPreferredSize(new java.awt.Dimension(452, 200));
 
         tbObat.setToolTipText("Silahkan klik untuk memilih data yang mau diedit ataupun dihapus");
+        tbObat.setComponentPopupMenu(jPopupMenu1);
         tbObat.setName("tbObat"); // NOI18N
         tbObat.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -1564,105 +1784,104 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
                         ps.setString(10,"%"+TCari.getText()+"%");
                     } 
                     rs=ps.executeQuery();
-                    pilihan = (String)JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (CSV)"},"Laporan 1 (HTML)");
+                    pilihan = (String)JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)"},"Laporan 1 (HTML)");
+                    if(pilihan==null){
+                        pilihan="";
+                    }
                     switch (pilihan) {
                         case "Laporan 1 (HTML)":
                                 htmlContent = new StringBuilder();
-                                htmlContent.append(                             
-                                    "<tr class='isi'>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>No.Pernyataan</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>No.Rawat</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>No.RM</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Nama Pasien</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Tgl.Lahir</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>J.K.</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Tanggal</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Diagnosa</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Tindakan Kedokteran</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Indikasi Tindakan</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Tata Cara</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Tujuan</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Risiko</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Komplikasi</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Prognosis</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Alternatif & Resikonya</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Lain-lain</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Biaya</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Kode Dokter</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Nama Dokter</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Nip</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Saksi II Perawat</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Penerima Informasi</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Alasan Jika Diwakilkan</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>J.K. P.I</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Tgl.Lahir P.I.</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Umur P.I.</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Alamat Penerima Informasi</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>No.H.P. P.I</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Hubungan Dengan Pasien</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Pernyataan</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Saksi I Keluarga</td>"+
-                                    "</tr>"
-                                );
+                                htmlContent.append("<tr class='isi'>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>No.Pernyataan</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>No.Rawat</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>No.RM</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Nama Pasien</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Tgl.Lahir</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>J.K.</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Tanggal</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Diagnosa</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Tindakan Kedokteran</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Indikasi Tindakan</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Tata Cara</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Tujuan</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Risiko</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Komplikasi</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Prognosis</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Alternatif & Resikonya</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Lain-lain</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Biaya</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Kode Dokter</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Nama Dokter</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Nip</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Saksi II Perawat</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Penerima Informasi</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Alasan Jika Diwakilkan</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>J.K. P.I</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Tgl.Lahir P.I.</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Umur P.I.</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Alamat Penerima Informasi</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>No.H.P. P.I</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Hubungan Dengan Pasien</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Pernyataan</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Saksi I Keluarga</td>").
+                                    append("</tr>");
                                 while(rs.next()){
-                                    htmlContent.append(
-                                        "<tr class='isi'>"+
-                                            "<td valign='top'>"+rs.getString("no_pernyataan")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("no_rawat")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("no_rkm_medis")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("nm_pasien")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("tgl_lahir")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("jk")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("tanggal")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("diagnosa")+"</td>"+
-                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("diagnosa_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
-                                            "<td valign='top'>"+rs.getString("tindakan")+"</td>"+
-                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("tindakan_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
-                                            "<td valign='top'>"+rs.getString("indikasi_tindakan")+"</td>"+
-                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("indikasi_tindakan_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
-                                            "<td valign='top'>"+rs.getString("tata_cara")+"</td>"+
-                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("tata_cara_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
-                                            "<td valign='top'>"+rs.getString("tujuan")+"</td>"+
-                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("tujuan_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
-                                            "<td valign='top'>"+rs.getString("risiko")+"</td>"+
-                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("risiko_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
-                                            "<td valign='top'>"+rs.getString("komplikasi")+"</td>"+
-                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("komplikasi_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
-                                            "<td valign='top'>"+rs.getString("prognosis")+"</td>"+
-                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("prognosis_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
-                                            "<td valign='top'>"+rs.getString("alternatif_dan_risikonya")+"</td>"+
-                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("alternatif_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
-                                            "<td valign='top'>"+rs.getString("lain_lain")+"</td>"+
-                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("lain_lain_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
-                                            "<td valign='top'>"+rs.getString("biaya")+"</td>"+
-                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("biaya_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
-                                            "<td valign='top'>"+rs.getString("kd_dokter")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("nm_dokter")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("nip")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("nama")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("penerima_informasi")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("alasan_diwakilkan_penerima_informasi")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("jk_penerima_informasi")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("tanggal_lahir_penerima_informasi")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("umur_penerima_informasi")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("alamat_penerima_informasi")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("no_hp")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("hubungan_penerima_informasi")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("pernyataan")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("saksi_keluarga")+"</td>"+ 
-                                        "</tr>"
-                                    );
+                                    htmlContent.append("<tr class='isi'>").
+                                            append("<td valign='top'>").append(rs.getString("no_pernyataan")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("no_rawat")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("nm_pasien")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("tgl_lahir")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("jk")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("tanggal")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("diagnosa")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("diagnosa_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("tindakan")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("tindakan_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("indikasi_tindakan")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("indikasi_tindakan_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("tata_cara")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("tata_cara_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("tujuan")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("tujuan_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("risiko")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("risiko_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("komplikasi")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("komplikasi_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("prognosis")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("prognosis_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("alternatif_dan_risikonya")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("alternatif_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("lain_lain")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("lain_lain_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("biaya")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("biaya_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("kd_dokter")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("nm_dokter")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("nip")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("nama")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("penerima_informasi")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("alasan_diwakilkan_penerima_informasi")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("jk_penerima_informasi")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("tanggal_lahir_penerima_informasi")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("umur_penerima_informasi")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("alamat_penerima_informasi")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("no_hp")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("hubungan_penerima_informasi")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("pernyataan")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("saksi_keluarga")).append("</td>"). 
+                                        append("</tr>");
                                 }
                                 f = new File("PersetujuanPenolakanTindakan.html");            
                                 bw = new BufferedWriter(new FileWriter(f));            
@@ -1675,107 +1894,104 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
                                             "</body>"+                   
                                          "</html>"
                                 );
+                                htmlContent=null;
 
                                 bw.close();                         
                                 Desktop.getDesktop().browse(f.toURI());
                             break;
                         case "Laporan 2 (WPS)":
                                 htmlContent = new StringBuilder();
-                                htmlContent.append(                             
-                                    "<tr class='isi'>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>No.Pernyataan</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>No.Rawat</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>No.RM</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Nama Pasien</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Tgl.Lahir</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>J.K.</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Tanggal</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Diagnosa</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Tindakan Kedokteran</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Indikasi Tindakan</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Tata Cara</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Tujuan</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Risiko</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Komplikasi</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Prognosis</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Alternatif & Resikonya</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Lain-lain</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Biaya</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Kode Dokter</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Nama Dokter</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Nip</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Saksi II Perawat</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Penerima Informasi</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Alasan Jika Diwakilkan</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>J.K. P.I</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Tgl.Lahir P.I.</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Umur P.I.</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Alamat Penerima Informasi</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>No.H.P. P.I</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Hubungan Dengan Pasien</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Pernyataan</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Saksi I Keluarga</td>"+
-                                    "</tr>"
-                                );
+                                htmlContent.append("<tr class='isi'>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>No.Pernyataan</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>No.Rawat</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>No.RM</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Nama Pasien</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Tgl.Lahir</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>J.K.</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Tanggal</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Diagnosa</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Tindakan Kedokteran</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Indikasi Tindakan</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Tata Cara</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Tujuan</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Risiko</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Komplikasi</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Prognosis</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Alternatif & Resikonya</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Lain-lain</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Biaya</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Kode Dokter</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Nama Dokter</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Nip</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Saksi II Perawat</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Penerima Informasi</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Alasan Jika Diwakilkan</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>J.K. P.I</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Tgl.Lahir P.I.</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Umur P.I.</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Alamat Penerima Informasi</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>No.H.P. P.I</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Hubungan Dengan Pasien</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Pernyataan</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Saksi I Keluarga</td>").
+                                    append("</tr>");
                                 while(rs.next()){
-                                    htmlContent.append(
-                                        "<tr class='isi'>"+
-                                            "<td valign='top'>"+rs.getString("no_pernyataan")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("no_rawat")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("no_rkm_medis")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("nm_pasien")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("tgl_lahir")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("jk")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("tanggal")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("diagnosa")+"</td>"+
-                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("diagnosa_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
-                                            "<td valign='top'>"+rs.getString("tindakan")+"</td>"+
-                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("tindakan_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
-                                            "<td valign='top'>"+rs.getString("indikasi_tindakan")+"</td>"+
-                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("indikasi_tindakan_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
-                                            "<td valign='top'>"+rs.getString("tata_cara")+"</td>"+
-                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("tata_cara_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
-                                            "<td valign='top'>"+rs.getString("tujuan")+"</td>"+
-                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("tujuan_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
-                                            "<td valign='top'>"+rs.getString("risiko")+"</td>"+
-                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("risiko_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
-                                            "<td valign='top'>"+rs.getString("komplikasi")+"</td>"+
-                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("komplikasi_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
-                                            "<td valign='top'>"+rs.getString("prognosis")+"</td>"+
-                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("prognosis_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
-                                            "<td valign='top'>"+rs.getString("alternatif_dan_risikonya")+"</td>"+
-                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("alternatif_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
-                                            "<td valign='top'>"+rs.getString("lain_lain")+"</td>"+
-                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("lain_lain_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
-                                            "<td valign='top'>"+rs.getString("biaya")+"</td>"+
-                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("biaya_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
-                                            "<td valign='top'>"+rs.getString("kd_dokter")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("nm_dokter")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("nip")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("nama")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("penerima_informasi")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("alasan_diwakilkan_penerima_informasi")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("jk_penerima_informasi")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("tanggal_lahir_penerima_informasi")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("umur_penerima_informasi")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("alamat_penerima_informasi")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("no_hp")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("hubungan_penerima_informasi")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("pernyataan")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("saksi_keluarga")+"</td>"+ 
-                                        "</tr>"
-                                    );
+                                    htmlContent.append("<tr class='isi'>").
+                                            append("<td valign='top'>").append(rs.getString("no_pernyataan")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("no_rawat")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("nm_pasien")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("tgl_lahir")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("jk")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("tanggal")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("diagnosa")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("diagnosa_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("tindakan")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("tindakan_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("indikasi_tindakan")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("indikasi_tindakan_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("tata_cara")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("tata_cara_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("tujuan")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("tujuan_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("risiko")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("risiko_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("komplikasi")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("komplikasi_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("prognosis")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("prognosis_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("alternatif_dan_risikonya")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("alternatif_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("lain_lain")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("lain_lain_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("biaya")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("biaya_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("kd_dokter")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("nm_dokter")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("nip")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("nama")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("penerima_informasi")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("alasan_diwakilkan_penerima_informasi")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("jk_penerima_informasi")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("tanggal_lahir_penerima_informasi")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("umur_penerima_informasi")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("alamat_penerima_informasi")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("no_hp")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("hubungan_penerima_informasi")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("pernyataan")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("saksi_keluarga")).append("</td>"). 
+                                        append("</tr>");
                                 }
                                 f = new File("PersetujuanPenolakanTindakan.wps");            
                                 bw = new BufferedWriter(new FileWriter(f));            
@@ -1788,26 +2004,136 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
                                             "</body>"+                   
                                          "</html>"
                                 );
+                                htmlContent=null;
 
                                 bw.close();                         
-                                Desktop.getDesktop().browse(f.toURI());
+                                Valid.panggilUrl2(f.toString());
                             break;
-                        case "Laporan 3 (CSV)":
+                        case "Laporan 3 (Excel)":
+                                htmlContent = new StringBuilder();
+                                htmlContent.append("<tr class='isi'>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>No.Pernyataan</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>No.Rawat</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>No.RM</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Nama Pasien</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Tgl.Lahir</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>J.K.</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Tanggal</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Diagnosa</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Tindakan Kedokteran</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Indikasi Tindakan</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Tata Cara</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Tujuan</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Risiko</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Komplikasi</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Prognosis</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Alternatif & Resikonya</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Lain-lain</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Biaya</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Kode Dokter</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Nama Dokter</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Nip</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Saksi II Perawat</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Penerima Informasi</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Alasan Jika Diwakilkan</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>J.K. P.I</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Tgl.Lahir P.I.</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Umur P.I.</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Alamat Penerima Informasi</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>No.H.P. P.I</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Hubungan Dengan Pasien</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Pernyataan</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Saksi I Keluarga</td>").
+                                    append("</tr>");
+                                while(rs.next()){
+                                    htmlContent.append("<tr class='isi'>").
+                                            append("<td valign='top'>").append(rs.getString("no_pernyataan")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("no_rawat")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("nm_pasien")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("tgl_lahir")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("jk")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("tanggal")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("diagnosa")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("diagnosa_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("tindakan")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("tindakan_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("indikasi_tindakan")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("indikasi_tindakan_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("tata_cara")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("tata_cara_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("tujuan")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("tujuan_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("risiko")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("risiko_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("komplikasi")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("komplikasi_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("prognosis")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("prognosis_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("alternatif_dan_risikonya")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("alternatif_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("lain_lain")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("lain_lain_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("biaya")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("biaya_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("kd_dokter")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("nm_dokter")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("nip")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("nama")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("penerima_informasi")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("alasan_diwakilkan_penerima_informasi")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("jk_penerima_informasi")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("tanggal_lahir_penerima_informasi")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("umur_penerima_informasi")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("alamat_penerima_informasi")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("no_hp")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("hubungan_penerima_informasi")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("pernyataan")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("saksi_keluarga")).append("</td>"). 
+                                        append("</tr>");
+                                }
+                                f = new File("PersetujuanPenolakanTindakan.xls");
+                                bw = new BufferedWriter(new FileWriter(f));            
+                                bw.write("<html>"+
+                                            "<head><link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" /></head>"+
+                                            "<body>"+
+                                                "<table width='3600px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                                    htmlContent.toString()+
+                                                "</table>"+
+                                            "</body>"+                   
+                                         "</html>"
+                                );
+                                htmlContent=null;
+
+                                bw.close();                         
+                                Valid.panggilUrl2(f.toString());
+                            break;
+                        case "Laporan 4 (CSV)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append(                             
                                     "\"No.Pernyataan\";\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"Tgl.Lahir\";\"J.K.\";\"Tanggal\";\"Diagnosa\";\"Ya/Tidak\";\"Tindakan Kedokteran\";\"Ya/Tidak\";\"Indikasi Tindakan\";\"Ya/Tidak\";\"Tata Cara\";\"Ya/Tidak\";\"Tujuan\";\"Ya/Tidak\";\"Risiko\";\"Ya/Tidak\";\"Komplikasi\";\"Ya/Tidak\";\"Prognosis\";\"Ya/Tidak\";\"Alternatif & Resikonya\";\"Ya/Tidak\";\"Lain-lain\";\"Ya/Tidak\";\"Biaya\";\"Ya/Tidak\";\"Kode Dokter\";\"Nama Dokter\";\"Nip\";\"Saksi II Perawat\";\"Penerima Informasi\";\"Alasan Jika Diwakilkan\";\"J.K. P.I\";\"Tgl.Lahir P.I.\";\"Umur P.I.\";\"Alamat Penerima Informasi\";\"No.H.P. P.I\";\"Hubungan Dengan Pasien\";\"Pernyataan\";\"Saksi I Keluarga\"\n"
                                 ); 
                                 while(rs.next()){
-                                    htmlContent.append(
-                                        "\""+rs.getString("no_pernyataan")+"\";\""+rs.getString("no_rawat")+"\";\" "+rs.getString("no_rkm_medis")+"\";\""+rs.getString("nm_pasien")+"\";\""+rs.getString("tgl_lahir")+"\";\""+rs.getString("jk")+"\";\""+rs.getString("tanggal")+"\";\""+rs.getString("diagnosa")+"\";\""+rs.getString("diagnosa_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")+"\";\""+rs.getString("tindakan")+"\";\""+rs.getString("tindakan_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")+"\";\""+rs.getString("indikasi_tindakan")+"\";\""+rs.getString("indikasi_tindakan_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")+"\";\""+rs.getString("tata_cara")+"\";\""+rs.getString("tata_cara_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")+"\";\""+rs.getString("tujuan")+"\";\""+rs.getString("tujuan_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")+"\";\""+rs.getString("risiko")+"\";\""+rs.getString("risiko_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")+"\";\""+rs.getString("komplikasi")+"\";\""+rs.getString("komplikasi_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")+"\";\""+rs.getString("prognosis")+"\";\""+rs.getString("prognosis_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")+"\";\""+rs.getString("alternatif_dan_risikonya")+"\";\""+rs.getString("alternatif_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")+"\";\""+rs.getString("lain_lain")+"\";\""+rs.getString("lain_lain_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")+"\";\""+rs.getString("biaya")+"\";\""+rs.getString("biaya_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")+"\";\""+rs.getString("kd_dokter")+"\";\""+rs.getString("nm_dokter")+"\";\""+rs.getString("nip")+"\";\""+rs.getString("nama")+"\";\""+rs.getString("penerima_informasi")+"\";\""+rs.getString("alasan_diwakilkan_penerima_informasi")+"\";\""+rs.getString("jk_penerima_informasi")+"\";\""+rs.getString("tanggal_lahir_penerima_informasi")+"\";\""+rs.getString("umur_penerima_informasi")+"\";\""+rs.getString("alamat_penerima_informasi")+"\";\""+rs.getString("no_hp")+"\";\""+rs.getString("hubungan_penerima_informasi")+"\";\""+rs.getString("pernyataan")+"\";\""+rs.getString("saksi_keluarga")+"\"\n"
-                                    );
+                                    htmlContent.append("\"").append(rs.getString("no_pernyataan")).append("\";\"").append(rs.getString("no_rawat")).append("\";\" ").append(rs.getString("no_rkm_medis")).append("\";\"").append(rs.getString("nm_pasien")).append("\";\"").append(rs.getString("tgl_lahir")).append("\";\"").append(rs.getString("jk")).append("\";\"").append(rs.getString("tanggal")).append("\";\"").append(rs.getString("diagnosa")).append("\";\"").append(rs.getString("diagnosa_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")).append("\";\"").append(rs.getString("tindakan")).append("\";\"").append(rs.getString("tindakan_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")).append("\";\"").append(rs.getString("indikasi_tindakan")).append("\";\"").append(rs.getString("indikasi_tindakan_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")).append("\";\"").append(rs.getString("tata_cara")).append("\";\"").append(rs.getString("tata_cara_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")).append("\";\"").append(rs.getString("tujuan")).append("\";\"").append(rs.getString("tujuan_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")).append("\";\"").append(rs.getString("risiko")).append("\";\"").append(rs.getString("risiko_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")).append("\";\"").append(rs.getString("komplikasi")).append("\";\"").append(rs.getString("komplikasi_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")).append("\";\"").append(rs.getString("prognosis")).append("\";\"").append(rs.getString("prognosis_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")).append("\";\"").append(rs.getString("alternatif_dan_risikonya")).append("\";\"").append(rs.getString("alternatif_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")).append("\";\"").append(rs.getString("lain_lain")).append("\";\"").append(rs.getString("lain_lain_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")).append("\";\"").append(rs.getString("biaya")).append("\";\"").append(rs.getString("biaya_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")).append("\";\"").append(rs.getString("kd_dokter")).append("\";\"").append(rs.getString("nm_dokter")).append("\";\"").append(rs.getString("nip")).append("\";\"").append(rs.getString("nama")).append("\";\"").append(rs.getString("penerima_informasi")).append("\";\"").append(rs.getString("alasan_diwakilkan_penerima_informasi")).append("\";\"").append(rs.getString("jk_penerima_informasi")).append("\";\"").append(rs.getString("tanggal_lahir_penerima_informasi")).append("\";\"").append(rs.getString("umur_penerima_informasi")).append("\";\"").append(rs.getString("alamat_penerima_informasi")).append("\";\"").append(rs.getString("no_hp")).append("\";\"").append(rs.getString("hubungan_penerima_informasi")).append("\";\"").append(rs.getString("pernyataan")).append("\";\"").append(rs.getString("saksi_keluarga")).append("\"\n");
                                 }
                                 f = new File("PersetujuanPenolakanTindakan.csv");            
                                 bw = new BufferedWriter(new FileWriter(f));            
                                 bw.write(htmlContent.toString());
+                                htmlContent=null;
 
                                 bw.close();                         
-                                Desktop.getDesktop().browse(f.toURI());
+                                Valid.panggilUrl2(f.toString());
                             break; 
                     }           
                 } catch (Exception e) {
@@ -2227,6 +2553,381 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
         }
     }//GEN-LAST:event_BtnPrint1ActionPerformed
 
+    private void MnSuratESignActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnSuratESignActionPerformed
+        if(tbObat.getSelectedRow()>-1){
+            if(lokasifile.equals("")){
+                JOptionPane.showMessageDialog(null,"Maaf, Silahkan ambil photo bukti persetujuan penolakan tindakan terlebih dahulu..!!!!");
+            }else{
+                if(akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),29).toString())||akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),31).toString())){
+                    WindowPhrase.setAlwaysOnTop(true);
+                    WindowPhrase.setLocationRelativeTo(internalFrame1);
+                    WindowPhrase.setVisible(true);
+                }else{
+                    JOptionPane.showMessageDialog(null,"Hanya bisa ditandatangani oleh dokter atau petugas yang bersangkutan..!!");
+                }
+            }
+        }else{
+            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data terlebih dahulu..!!!!");
+        }
+    }//GEN-LAST:event_MnSuratESignActionPerformed
+
+    private void MnSuratSertisignActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnSuratSertisignActionPerformed
+        if(tbObat.getSelectedRow()>-1){
+            if(lokasifile.equals("")){
+                JOptionPane.showMessageDialog(null,"Maaf, Silahkan ambil photo bukti persetujuan penolakan tindakan terlebih dahulu..!!!!");
+            }else{
+                if(akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),29).toString())){
+                    Map<String, Object> param = new HashMap<>();
+                    param.put("namars",akses.getnamars());
+                    param.put("alamatrs",akses.getalamatrs());
+                    param.put("kotars",akses.getkabupatenrs());
+                    param.put("propinsirs",akses.getpropinsirs());
+                    param.put("kontakrs",akses.getkontakrs());
+                    param.put("emailrs",akses.getemailrs());
+                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                    param.put("photo_penerima","http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/persetujuantindakan/"+lokasifile);
+                    param.put("photo_saksi","http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/persetujuantindakan/"+lokasifile2);
+                    finger2=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),31).toString());
+                    param.put("finger","#1A");
+                    param.put("finger2","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),32).toString()+"\nID "+(finger2.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),31).toString():finger2)+"\n"+Valid.SetTgl3(tbObat.getValueAt(tbObat.getSelectedRow(),6).toString()));
+                    if(Valid.MyReportqryPDF2("rptSuratPersetujuanPenolakanTindakanTTE.jasper","report","::[ Surat Persetujuan Penolakan Tindakan ]::",
+                        "select persetujuan_penolakan_tindakan.no_pernyataan,reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.jk,pasien.tgl_lahir,pasien.tmp_lahir,concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) as alamat,persetujuan_penolakan_tindakan.tanggal,persetujuan_penolakan_tindakan.diagnosa,persetujuan_penolakan_tindakan.diagnosa_konfirmasi,persetujuan_penolakan_tindakan.tindakan,"+
+                        "persetujuan_penolakan_tindakan.tindakan_konfirmasi,persetujuan_penolakan_tindakan.indikasi_tindakan,persetujuan_penolakan_tindakan.indikasi_tindakan_konfirmasi,persetujuan_penolakan_tindakan.tata_cara,persetujuan_penolakan_tindakan.tata_cara_konfirmasi,persetujuan_penolakan_tindakan.tujuan,persetujuan_penolakan_tindakan.tujuan_konfirmasi,persetujuan_penolakan_tindakan.risiko,persetujuan_penolakan_tindakan.risiko_konfirmasi,"+
+                        "persetujuan_penolakan_tindakan.komplikasi,persetujuan_penolakan_tindakan.komplikasi_konfirmasi,persetujuan_penolakan_tindakan.prognosis,persetujuan_penolakan_tindakan.prognosis_konfirmasi,persetujuan_penolakan_tindakan.alternatif_dan_risikonya,persetujuan_penolakan_tindakan.alternatif_konfirmasi,persetujuan_penolakan_tindakan.biaya,persetujuan_penolakan_tindakan.biaya_konfirmasi,persetujuan_penolakan_tindakan.lain_lain,"+
+                        "persetujuan_penolakan_tindakan.lain_lain_konfirmasi,persetujuan_penolakan_tindakan.kd_dokter,dokter.nm_dokter,persetujuan_penolakan_tindakan.nip,petugas.nama,persetujuan_penolakan_tindakan.penerima_informasi,persetujuan_penolakan_tindakan.alasan_diwakilkan_penerima_informasi,persetujuan_penolakan_tindakan.jk_penerima_informasi,persetujuan_penolakan_tindakan.tanggal_lahir_penerima_informasi,persetujuan_penolakan_tindakan.umur_penerima_informasi,"+
+                        "persetujuan_penolakan_tindakan.alamat_penerima_informasi,persetujuan_penolakan_tindakan.no_hp,persetujuan_penolakan_tindakan.hubungan_penerima_informasi,persetujuan_penolakan_tindakan.pernyataan,persetujuan_penolakan_tindakan.saksi_keluarga,reg_periksa.umurdaftar,reg_periksa.sttsumur from persetujuan_penolakan_tindakan inner join reg_periksa on persetujuan_penolakan_tindakan.no_rawat=reg_periksa.no_rawat inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis "+
+                        "inner join dokter on dokter.kd_dokter=persetujuan_penolakan_tindakan.kd_dokter inner join petugas on petugas.nip=persetujuan_penolakan_tindakan.nip inner join kelurahan on pasien.kd_kel=kelurahan.kd_kel inner join kecamatan on pasien.kd_kec=kecamatan.kd_kec inner join kabupaten on pasien.kd_kab=kabupaten.kd_kab inner join propinsi on pasien.kd_prop=propinsi.kd_prop "+
+                        "where persetujuan_penolakan_tindakan.no_pernyataan='"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()+"'",param)){
+                        File f = new File("./report/rptSuratPersetujuanPenolakanTindakanTTE.pdf");
+                        try {
+                            HttpPost post = new HttpPost(koneksiDB.URLAPISERTISIGN());
+                            post.addHeader("apikey",koneksiDB.APIKEYSERTISIGN());
+                            post.addHeader("Accept","application/json");
+                            MultipartEntityBuilder entityBuilder = MultipartEntityBuilder.create()
+                                .addBinaryBody("document", f, ContentType.APPLICATION_PDF, f.getName())
+                                .addTextBody("signer",Sequel.cariIsi("select dokter.email from dokter where dokter.kd_dokter=?", akses.getkode()))
+                                .addTextBody("keyword","#1A")
+                                .addTextBody("qrValue","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),30).toString()+"\nID "+Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.nik=?", akses.getkode())+"\n"+Valid.SetTgl3(tbObat.getValueAt(tbObat.getSelectedRow(),6).toString()))
+                                .addTextBody("w", "40")
+                                .addTextBody("h", "40");
+                            HttpEntity entity = entityBuilder.build();
+                            post.setEntity(entity);
+                            System.out.println("URL Kirim File : "+koneksiDB.URLAPISERTISIGN());
+                            try (CloseableHttpClient httpClient = HttpClients.createDefault(); CloseableHttpResponse response = httpClient.execute(post)) {
+                                if (response.getCode() == 200) {
+                                    json=EntityUtils.toString(response.getEntity());
+                                    System.out.println("Respon Kirim File : " + json);
+                                    root = mapper.readTree(json);
+                                    System.out.println("Id File : " +root.path("data").path("transaction_id").asText());
+                                    System.out.println("URL Callback File : "+koneksiDB.URLDOKUMENSERTISIGN()+"/"+root.path("data").path("transaction_id").asText()+".pdf");
+                                    URLSertisign.setText(koneksiDB.URLDOKUMENSERTISIGN()+"/"+root.path("data").path("transaction_id").asText()+".pdf");
+                                    WindowURLSertisign.setAlwaysOnTop(true);
+                                    WindowURLSertisign.setLocationRelativeTo(internalFrame1);
+                                    WindowURLSertisign.setVisible(true);
+                                } else {
+                                    json=EntityUtils.toString(response.getEntity());
+                                    System.out.println("Notifikasi : " + json);
+                                    JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal, kode : "+response.getCode()+"\n"+json);
+                                }
+                            } catch (Exception a) {
+                                System.out.println("Notifikasi : " + a);
+                                JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal : "+a);
+                            }
+                        } catch (Exception e) {
+                            System.out.println("Notifikasi : " + e);
+                            JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal : "+e);
+                        }
+                    }
+                }else if(akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),31).toString())){
+                    Map<String, Object> param = new HashMap<>();
+                    param.put("namars",akses.getnamars());
+                    param.put("alamatrs",akses.getalamatrs());
+                    param.put("kotars",akses.getkabupatenrs());
+                    param.put("propinsirs",akses.getpropinsirs());
+                    param.put("kontakrs",akses.getkontakrs());
+                    param.put("emailrs",akses.getemailrs());
+                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                    param.put("photo_penerima","http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/persetujuantindakan/"+lokasifile);
+                    param.put("photo_saksi","http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/persetujuantindakan/"+lokasifile2);
+                    finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),29).toString());
+                    param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),30).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),29).toString():finger)+"\n"+Valid.SetTgl3(tbObat.getValueAt(tbObat.getSelectedRow(),6).toString()));
+                    param.put("finger2","#1A");
+                    if(Valid.MyReportqryPDF2("rptSuratPersetujuanPenolakanTindakanTTE.jasper","report","::[ Surat Persetujuan Penolakan Tindakan ]::",
+                        "select persetujuan_penolakan_tindakan.no_pernyataan,reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.jk,pasien.tgl_lahir,pasien.tmp_lahir,concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) as alamat,persetujuan_penolakan_tindakan.tanggal,persetujuan_penolakan_tindakan.diagnosa,persetujuan_penolakan_tindakan.diagnosa_konfirmasi,persetujuan_penolakan_tindakan.tindakan,"+
+                        "persetujuan_penolakan_tindakan.tindakan_konfirmasi,persetujuan_penolakan_tindakan.indikasi_tindakan,persetujuan_penolakan_tindakan.indikasi_tindakan_konfirmasi,persetujuan_penolakan_tindakan.tata_cara,persetujuan_penolakan_tindakan.tata_cara_konfirmasi,persetujuan_penolakan_tindakan.tujuan,persetujuan_penolakan_tindakan.tujuan_konfirmasi,persetujuan_penolakan_tindakan.risiko,persetujuan_penolakan_tindakan.risiko_konfirmasi,"+
+                        "persetujuan_penolakan_tindakan.komplikasi,persetujuan_penolakan_tindakan.komplikasi_konfirmasi,persetujuan_penolakan_tindakan.prognosis,persetujuan_penolakan_tindakan.prognosis_konfirmasi,persetujuan_penolakan_tindakan.alternatif_dan_risikonya,persetujuan_penolakan_tindakan.alternatif_konfirmasi,persetujuan_penolakan_tindakan.biaya,persetujuan_penolakan_tindakan.biaya_konfirmasi,persetujuan_penolakan_tindakan.lain_lain,"+
+                        "persetujuan_penolakan_tindakan.lain_lain_konfirmasi,persetujuan_penolakan_tindakan.kd_dokter,dokter.nm_dokter,persetujuan_penolakan_tindakan.nip,petugas.nama,persetujuan_penolakan_tindakan.penerima_informasi,persetujuan_penolakan_tindakan.alasan_diwakilkan_penerima_informasi,persetujuan_penolakan_tindakan.jk_penerima_informasi,persetujuan_penolakan_tindakan.tanggal_lahir_penerima_informasi,persetujuan_penolakan_tindakan.umur_penerima_informasi,"+
+                        "persetujuan_penolakan_tindakan.alamat_penerima_informasi,persetujuan_penolakan_tindakan.no_hp,persetujuan_penolakan_tindakan.hubungan_penerima_informasi,persetujuan_penolakan_tindakan.pernyataan,persetujuan_penolakan_tindakan.saksi_keluarga,reg_periksa.umurdaftar,reg_periksa.sttsumur from persetujuan_penolakan_tindakan inner join reg_periksa on persetujuan_penolakan_tindakan.no_rawat=reg_periksa.no_rawat inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis "+
+                        "inner join dokter on dokter.kd_dokter=persetujuan_penolakan_tindakan.kd_dokter inner join petugas on petugas.nip=persetujuan_penolakan_tindakan.nip inner join kelurahan on pasien.kd_kel=kelurahan.kd_kel inner join kecamatan on pasien.kd_kec=kecamatan.kd_kec inner join kabupaten on pasien.kd_kab=kabupaten.kd_kab inner join propinsi on pasien.kd_prop=propinsi.kd_prop "+
+                        "where persetujuan_penolakan_tindakan.no_pernyataan='"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()+"'",param)){
+                        File f = new File("./report/rptSuratPersetujuanPenolakanTindakanTTE.pdf");
+                        try {
+                            HttpPost post = new HttpPost(koneksiDB.URLAPISERTISIGN());
+                            post.addHeader("apikey",koneksiDB.APIKEYSERTISIGN());
+                            post.addHeader("Accept","application/json");
+                            MultipartEntityBuilder entityBuilder = MultipartEntityBuilder.create()
+                                .addBinaryBody("document", f, ContentType.APPLICATION_PDF, f.getName())
+                                .addTextBody("signer",Sequel.cariIsi("select petugas.email from petugas where petugas.nip=?", akses.getkode()))
+                                .addTextBody("keyword","#1A")
+                                .addTextBody("qrValue","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),32).toString()+"\nID "+Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.nik=?", akses.getkode())+"\n"+Valid.SetTgl3(tbObat.getValueAt(tbObat.getSelectedRow(),6).toString()))
+                                .addTextBody("w", "40")
+                                .addTextBody("h", "40");
+                            HttpEntity entity = entityBuilder.build();
+                            post.setEntity(entity);
+                            System.out.println("URL Kirim File : "+koneksiDB.URLAPISERTISIGN());
+                            try (CloseableHttpClient httpClient = HttpClients.createDefault(); CloseableHttpResponse response = httpClient.execute(post)) {
+                                if (response.getCode() == 200) {
+                                    json=EntityUtils.toString(response.getEntity());
+                                    System.out.println("Respon Kirim File : " + json);
+                                    root = mapper.readTree(json);
+                                    System.out.println("Id File : " +root.path("data").path("transaction_id").asText());
+                                    System.out.println("URL Callback File : "+koneksiDB.URLDOKUMENSERTISIGN()+"/"+root.path("data").path("transaction_id").asText()+".pdf");
+                                    URLSertisign.setText(koneksiDB.URLDOKUMENSERTISIGN()+"/"+root.path("data").path("transaction_id").asText()+".pdf");
+                                    WindowURLSertisign.setAlwaysOnTop(true);
+                                    WindowURLSertisign.setLocationRelativeTo(internalFrame1);
+                                    WindowURLSertisign.setVisible(true);
+                                } else {
+                                    json=EntityUtils.toString(response.getEntity());
+                                    System.out.println("Notifikasi : " + json);
+                                    JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal, kode : "+response.getCode()+"\n"+json);
+                                }
+                            } catch (Exception a) {
+                                System.out.println("Notifikasi : " + a);
+                                JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal : "+a);
+                            }
+                        } catch (Exception e) {
+                            System.out.println("Notifikasi : " + e);
+                            JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal : "+e);
+                        }
+                    }
+                }else{
+                    JOptionPane.showMessageDialog(null,"Hanya bisa ditandatangani oleh dokter atau petugas yang bersangkutan..!!");
+                }
+            }
+        }else{
+            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data terlebih dahulu..!!!!");
+        }
+    }//GEN-LAST:event_MnSuratSertisignActionPerformed
+
+    private void BtnCloseUrlActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCloseUrlActionPerformed
+        URLSertisign.setText("");
+        WindowURLSertisign.dispose();
+    }//GEN-LAST:event_BtnCloseUrlActionPerformed
+
+    private void BtnBukaURLActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnBukaURLActionPerformed
+        try {
+            Desktop.getDesktop().browse(new URI(URLSertisign.getText()));
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(rootPane,"File belum tersedia, silahkan tunggu beberapa saat lagi..!!");
+            System.out.println("Notifikasi : " + e);
+        }
+    }//GEN-LAST:event_BtnBukaURLActionPerformed
+
+    private void BtnDownloadFileActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDownloadFileActionPerformed
+        try {
+            URL url = new URL(URLSertisign.getText());
+            try (ReadableByteChannel readableByteChannel = Channels.newChannel(url.openStream()); FileOutputStream fileOutputStream = new FileOutputStream("SuratPersetujuanPenolakanTindakan"+TNoRw.getText().trim().replaceAll("/","")+".pdf")) {
+                fileOutputStream.getChannel().transferFrom(readableByteChannel, 0, Long.MAX_VALUE);
+            }
+            System.out.println("Download Selesai : " + "SuratPersetujuanPenolakanTindakan"+TNoRw.getText().trim().replaceAll("/","")+".pdf");
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(rootPane,"File belum tersedia, silahkan tunggu & ulangi beberapa saat lagi..!!");
+            System.out.println("Notifikasi : " + e);
+        }
+    }//GEN-LAST:event_BtnDownloadFileActionPerformed
+
+    private void BtnDownloadBukaFileActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDownloadBukaFileActionPerformed
+        try {
+            URL url = new URL(URLSertisign.getText());
+            try (ReadableByteChannel readableByteChannel = Channels.newChannel(url.openStream()); FileOutputStream fileOutputStream = new FileOutputStream("SuratPersetujuanPenolakanTindakan"+TNoRw.getText().trim().replaceAll("/","")+".pdf")) {
+                fileOutputStream.getChannel().transferFrom(readableByteChannel, 0, Long.MAX_VALUE);
+            }
+            System.out.println("Download Selesai : " + "SuratPersetujuanPenolakanTindakan"+TNoRw.getText().trim().replaceAll("/","")+".pdf");
+            Desktop.getDesktop().browse(new File("SuratPersetujuanPenolakanTindakan"+TNoRw.getText().trim().replaceAll("/","")+".pdf").toURI());
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(rootPane,"File belum tersedia, silahkan tunggu & ulangi beberapa saat lagi..!!");
+            System.out.println("Notifikasi : " + e);
+        }
+    }//GEN-LAST:event_BtnDownloadBukaFileActionPerformed
+
+    private void BtnClosePhraseActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnClosePhraseActionPerformed
+        Phrase.setText("");
+        WindowPhrase.dispose();
+    }//GEN-LAST:event_BtnClosePhraseActionPerformed
+
+    private void BtnSimpanTandaTanganActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanTandaTanganActionPerformed
+        if(Phrase.getText().equals("")){
+            Valid.textKosong(Phrase,"Phrase");
+        }else{
+            if(tbObat.getSelectedRow()>-1){
+                if(lokasifile.equals("")){
+                    JOptionPane.showMessageDialog(null,"Maaf, Silahkan ambil photo bukti persetujuan penolakan tindakan terlebih dahulu..!!!!");
+                }else{
+                    if(akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),29).toString())){
+                        Map<String, Object> param = new HashMap<>();
+                        param.put("namars",akses.getnamars());
+                        param.put("alamatrs",akses.getalamatrs());
+                        param.put("kotars",akses.getkabupatenrs());
+                        param.put("propinsirs",akses.getpropinsirs());
+                        param.put("kontakrs",akses.getkontakrs());
+                        param.put("emailrs",akses.getemailrs());
+                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("photo_penerima","http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/persetujuantindakan/"+lokasifile);
+                        param.put("photo_saksi","http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/persetujuantindakan/"+lokasifile2);
+                        finger2=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),31).toString());
+                        param.put("finger","#");
+                        param.put("finger2","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),32).toString()+"\nID "+(finger2.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),31).toString():finger2)+"\n"+Valid.SetTgl3(tbObat.getValueAt(tbObat.getSelectedRow(),6).toString()));
+                        if(Valid.MyReportqryPDF2("rptSuratPersetujuanPenolakanTindakanTTE.jasper","report","::[ Surat Persetujuan Penolakan Tindakan ]::",
+                            "select persetujuan_penolakan_tindakan.no_pernyataan,reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.jk,pasien.tgl_lahir,pasien.tmp_lahir,concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) as alamat,persetujuan_penolakan_tindakan.tanggal,persetujuan_penolakan_tindakan.diagnosa,persetujuan_penolakan_tindakan.diagnosa_konfirmasi,persetujuan_penolakan_tindakan.tindakan,"+
+                            "persetujuan_penolakan_tindakan.tindakan_konfirmasi,persetujuan_penolakan_tindakan.indikasi_tindakan,persetujuan_penolakan_tindakan.indikasi_tindakan_konfirmasi,persetujuan_penolakan_tindakan.tata_cara,persetujuan_penolakan_tindakan.tata_cara_konfirmasi,persetujuan_penolakan_tindakan.tujuan,persetujuan_penolakan_tindakan.tujuan_konfirmasi,persetujuan_penolakan_tindakan.risiko,persetujuan_penolakan_tindakan.risiko_konfirmasi,"+
+                            "persetujuan_penolakan_tindakan.komplikasi,persetujuan_penolakan_tindakan.komplikasi_konfirmasi,persetujuan_penolakan_tindakan.prognosis,persetujuan_penolakan_tindakan.prognosis_konfirmasi,persetujuan_penolakan_tindakan.alternatif_dan_risikonya,persetujuan_penolakan_tindakan.alternatif_konfirmasi,persetujuan_penolakan_tindakan.biaya,persetujuan_penolakan_tindakan.biaya_konfirmasi,persetujuan_penolakan_tindakan.lain_lain,"+
+                            "persetujuan_penolakan_tindakan.lain_lain_konfirmasi,persetujuan_penolakan_tindakan.kd_dokter,dokter.nm_dokter,persetujuan_penolakan_tindakan.nip,petugas.nama,persetujuan_penolakan_tindakan.penerima_informasi,persetujuan_penolakan_tindakan.alasan_diwakilkan_penerima_informasi,persetujuan_penolakan_tindakan.jk_penerima_informasi,persetujuan_penolakan_tindakan.tanggal_lahir_penerima_informasi,persetujuan_penolakan_tindakan.umur_penerima_informasi,"+
+                            "persetujuan_penolakan_tindakan.alamat_penerima_informasi,persetujuan_penolakan_tindakan.no_hp,persetujuan_penolakan_tindakan.hubungan_penerima_informasi,persetujuan_penolakan_tindakan.pernyataan,persetujuan_penolakan_tindakan.saksi_keluarga,reg_periksa.umurdaftar,reg_periksa.sttsumur from persetujuan_penolakan_tindakan inner join reg_periksa on persetujuan_penolakan_tindakan.no_rawat=reg_periksa.no_rawat inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis "+
+                            "inner join dokter on dokter.kd_dokter=persetujuan_penolakan_tindakan.kd_dokter inner join petugas on petugas.nip=persetujuan_penolakan_tindakan.nip inner join kelurahan on pasien.kd_kel=kelurahan.kd_kel inner join kecamatan on pasien.kd_kec=kecamatan.kd_kec inner join kabupaten on pasien.kd_kab=kabupaten.kd_kab inner join propinsi on pasien.kd_prop=propinsi.kd_prop "+
+                            "where persetujuan_penolakan_tindakan.no_pernyataan='"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()+"'",param)){
+                            File f = new File("./report/rptSuratPersetujuanPenolakanTindakanTTE.pdf");
+                            try {
+                                HttpPost post = new HttpPost(koneksiDB.URLAKSESFILEESIGN());
+                                post.setHeader("Content-Type", "application/json");
+                                post.addHeader("username", koneksiDB.USERNAMEAPIESIGN());
+                                post.addHeader("password", koneksiDB.PASSAPIESIGN());
+                                post.addHeader("url", koneksiDB.URLAPIESIGN());
+
+                                byte[] fileContent = Files.readAllBytes(f.toPath());
+
+                                json="{" +
+                                         "\"file\":\""+Base64.getEncoder().encodeToString(fileContent)+"\"," +
+                                         "\"nik\":\""+Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.nik=?", akses.getkode())+"\"," +
+                                         "\"passphrase\":"+mapper.writeValueAsString(Phrase.getText())+"," +
+                                         "\"tampilan\":\"visible\"," +
+                                         "\"image\":\"false\"," +
+                                         "\"linkQR\":"+mapper.writeValueAsString("Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+" dan ditandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),30).toString()+" ID "+tbObat.getValueAt(tbObat.getSelectedRow(),29).toString()+" Tanggal "+Valid.SetTgl3(tbObat.getValueAt(tbObat.getSelectedRow(),6).toString()))+"," +
+                                         "\"width\":\"55\"," +
+                                         "\"height\":\"55\"," +
+                                         "\"tag_koordinat\":\"#\"" +
+                                      "}";
+
+                                System.out.println("URL Akses file :"+koneksiDB.URLAKSESFILEESIGN());
+                                post.setEntity(new StringEntity(json));
+                                try (CloseableHttpClient httpClient = HttpClients.createDefault(); CloseableHttpResponse response = httpClient.execute(post)) {
+                                    System.out.println("Response Status : " + response.getCode());
+                                    json=EntityUtils.toString(response.getEntity());
+                                    root = mapper.readTree(json);
+                                    if (response.getCode() == 200) {
+                                        try (FileOutputStream fos = new FileOutputStream(new File("SuratPersetujuanPenolakanTindakan"+TNoRw.getText().trim().replaceAll("/","")+"_"+TNoRM.getText().trim().replaceAll(" ","")+"_"+TPasien.getText().trim().replaceAll(" ","")+".pdf"))) {
+                                            byte[] fileBytes = Base64.getDecoder().decode(root.path("response").asText());
+                                            fos.write(fileBytes);
+                                            WindowPhrase.dispose();
+                                            JOptionPane.showMessageDialog(null,"Proses tanda tangan berhasil...");
+                                            Desktop.getDesktop().browse(new File("SuratPersetujuanPenolakanTindakan"+TNoRw.getText().trim().replaceAll("/","")+"_"+TNoRM.getText().trim().replaceAll(" ","")+"_"+TPasien.getText().trim().replaceAll(" ","")+".pdf").toURI());
+                                        } catch (Exception e) {
+                                            WindowPhrase.dispose();
+                                            JOptionPane.showMessageDialog(null,"Gagal mengkonversi base64 ke file...");
+                                            System.out.println("Notif : " +e);
+                                        }
+                                    } else {
+                                        WindowPhrase.dispose();
+                                        JOptionPane.showMessageDialog(null,"Code : "+root.path("metadata").path("code").asText()+" Pesan : "+root.path("metadata").path("message").asText());
+                                    }
+                                } catch (IOException a) {
+                                    System.out.println("Notifikasi : " + a);
+                                    WindowPhrase.dispose();
+                                    JOptionPane.showMessageDialog(null,""+a);
+                                }
+                            } catch (Exception e) {
+                                System.out.println("Notifikasi : " + e);
+                                WindowPhrase.dispose();
+                                JOptionPane.showMessageDialog(null,""+e);
+                            }
+                        }
+                    }else if(akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),31).toString())){
+                        Map<String, Object> param = new HashMap<>();
+                        param.put("namars",akses.getnamars());
+                        param.put("alamatrs",akses.getalamatrs());
+                        param.put("kotars",akses.getkabupatenrs());
+                        param.put("propinsirs",akses.getpropinsirs());
+                        param.put("kontakrs",akses.getkontakrs());
+                        param.put("emailrs",akses.getemailrs());
+                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("photo_penerima","http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/persetujuantindakan/"+lokasifile);
+                        param.put("photo_saksi","http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/persetujuantindakan/"+lokasifile2);
+                        finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),29).toString());
+                        param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),30).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),29).toString():finger)+"\n"+Valid.SetTgl3(tbObat.getValueAt(tbObat.getSelectedRow(),6).toString()));
+                        param.put("finger2","#");
+                        if(Valid.MyReportqryPDF2("rptSuratPersetujuanPenolakanTindakanTTE.jasper","report","::[ Surat Persetujuan Penolakan Tindakan ]::",
+                            "select persetujuan_penolakan_tindakan.no_pernyataan,reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.jk,pasien.tgl_lahir,pasien.tmp_lahir,concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) as alamat,persetujuan_penolakan_tindakan.tanggal,persetujuan_penolakan_tindakan.diagnosa,persetujuan_penolakan_tindakan.diagnosa_konfirmasi,persetujuan_penolakan_tindakan.tindakan,"+
+                            "persetujuan_penolakan_tindakan.tindakan_konfirmasi,persetujuan_penolakan_tindakan.indikasi_tindakan,persetujuan_penolakan_tindakan.indikasi_tindakan_konfirmasi,persetujuan_penolakan_tindakan.tata_cara,persetujuan_penolakan_tindakan.tata_cara_konfirmasi,persetujuan_penolakan_tindakan.tujuan,persetujuan_penolakan_tindakan.tujuan_konfirmasi,persetujuan_penolakan_tindakan.risiko,persetujuan_penolakan_tindakan.risiko_konfirmasi,"+
+                            "persetujuan_penolakan_tindakan.komplikasi,persetujuan_penolakan_tindakan.komplikasi_konfirmasi,persetujuan_penolakan_tindakan.prognosis,persetujuan_penolakan_tindakan.prognosis_konfirmasi,persetujuan_penolakan_tindakan.alternatif_dan_risikonya,persetujuan_penolakan_tindakan.alternatif_konfirmasi,persetujuan_penolakan_tindakan.biaya,persetujuan_penolakan_tindakan.biaya_konfirmasi,persetujuan_penolakan_tindakan.lain_lain,"+
+                            "persetujuan_penolakan_tindakan.lain_lain_konfirmasi,persetujuan_penolakan_tindakan.kd_dokter,dokter.nm_dokter,persetujuan_penolakan_tindakan.nip,petugas.nama,persetujuan_penolakan_tindakan.penerima_informasi,persetujuan_penolakan_tindakan.alasan_diwakilkan_penerima_informasi,persetujuan_penolakan_tindakan.jk_penerima_informasi,persetujuan_penolakan_tindakan.tanggal_lahir_penerima_informasi,persetujuan_penolakan_tindakan.umur_penerima_informasi,"+
+                            "persetujuan_penolakan_tindakan.alamat_penerima_informasi,persetujuan_penolakan_tindakan.no_hp,persetujuan_penolakan_tindakan.hubungan_penerima_informasi,persetujuan_penolakan_tindakan.pernyataan,persetujuan_penolakan_tindakan.saksi_keluarga,reg_periksa.umurdaftar,reg_periksa.sttsumur from persetujuan_penolakan_tindakan inner join reg_periksa on persetujuan_penolakan_tindakan.no_rawat=reg_periksa.no_rawat inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis "+
+                            "inner join dokter on dokter.kd_dokter=persetujuan_penolakan_tindakan.kd_dokter inner join petugas on petugas.nip=persetujuan_penolakan_tindakan.nip inner join kelurahan on pasien.kd_kel=kelurahan.kd_kel inner join kecamatan on pasien.kd_kec=kecamatan.kd_kec inner join kabupaten on pasien.kd_kab=kabupaten.kd_kab inner join propinsi on pasien.kd_prop=propinsi.kd_prop "+
+                            "where persetujuan_penolakan_tindakan.no_pernyataan='"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()+"'",param)){
+                            File f = new File("./report/rptSuratPersetujuanPenolakanTindakanTTE.pdf");
+                            try {
+                                HttpPost post = new HttpPost(koneksiDB.URLAKSESFILEESIGN());
+                                post.setHeader("Content-Type", "application/json");
+                                post.addHeader("username", koneksiDB.USERNAMEAPIESIGN());
+                                post.addHeader("password", koneksiDB.PASSAPIESIGN());
+                                post.addHeader("url", koneksiDB.URLAPIESIGN());
+
+                                byte[] fileContent = Files.readAllBytes(f.toPath());
+
+                                json="{" +
+                                         "\"file\":\""+Base64.getEncoder().encodeToString(fileContent)+"\"," +
+                                         "\"nik\":\""+Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.nik=?", akses.getkode())+"\"," +
+                                         "\"passphrase\":"+mapper.writeValueAsString(Phrase.getText())+"," +
+                                         "\"tampilan\":\"visible\"," +
+                                         "\"image\":\"false\"," +
+                                         "\"linkQR\":"+mapper.writeValueAsString("Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+" dan ditandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),32).toString()+" ID "+tbObat.getValueAt(tbObat.getSelectedRow(),31).toString()+" Tanggal "+Valid.SetTgl3(tbObat.getValueAt(tbObat.getSelectedRow(),6).toString()))+"," +
+                                         "\"width\":\"55\"," +
+                                         "\"height\":\"55\"," +
+                                         "\"tag_koordinat\":\"#\"" +
+                                      "}";
+
+                                System.out.println("URL Akses file :"+koneksiDB.URLAKSESFILEESIGN());
+                                post.setEntity(new StringEntity(json));
+                                try (CloseableHttpClient httpClient = HttpClients.createDefault(); CloseableHttpResponse response = httpClient.execute(post)) {
+                                    System.out.println("Response Status : " + response.getCode());
+                                    json=EntityUtils.toString(response.getEntity());
+                                    root = mapper.readTree(json);
+                                    if (response.getCode() == 200) {
+                                        try (FileOutputStream fos = new FileOutputStream(new File("SuratPersetujuanPenolakanTindakan"+TNoRw.getText().trim().replaceAll("/","")+"_"+TNoRM.getText().trim().replaceAll(" ","")+"_"+TPasien.getText().trim().replaceAll(" ","")+".pdf"))) {
+                                            byte[] fileBytes = Base64.getDecoder().decode(root.path("response").asText());
+                                            fos.write(fileBytes);
+                                            WindowPhrase.dispose();
+                                            JOptionPane.showMessageDialog(null,"Proses tanda tangan berhasil...");
+                                            Desktop.getDesktop().browse(new File("SuratPersetujuanPenolakanTindakan"+TNoRw.getText().trim().replaceAll("/","")+"_"+TNoRM.getText().trim().replaceAll(" ","")+"_"+TPasien.getText().trim().replaceAll(" ","")+".pdf").toURI());
+                                        } catch (Exception e) {
+                                            WindowPhrase.dispose();
+                                            JOptionPane.showMessageDialog(null,"Gagal mengkonversi base64 ke file...");
+                                            System.out.println("Notif : " +e);
+                                        }
+                                    } else {
+                                        WindowPhrase.dispose();
+                                        JOptionPane.showMessageDialog(null,"Code : "+root.path("metadata").path("code").asText()+" Pesan : "+root.path("metadata").path("message").asText());
+                                    }
+                                } catch (IOException a) {
+                                    System.out.println("Notifikasi : " + a);
+                                    WindowPhrase.dispose();
+                                    JOptionPane.showMessageDialog(null,""+a);
+                                }
+                            } catch (Exception e) {
+                                System.out.println("Notifikasi : " + e);
+                                WindowPhrase.dispose();
+                                JOptionPane.showMessageDialog(null,""+e);
+                            }
+                        }
+                    }
+                }
+            }else{
+                JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data terlebih dahulu..!!!!");
+            }
+            Phrase.setText("");
+            json="";
+            root=null;
+        }
+    }//GEN-LAST:event_BtnSimpanTandaTanganActionPerformed
+
     private void TabDataMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_TabDataMouseClicked
         if(TabData.getSelectedIndex()==0){
             if(lokasifile.equals("")){
@@ -2291,8 +2992,13 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
     private widget.TextBox Biaya;
     private widget.Button BtnAll;
     private widget.Button BtnBatal;
+    private widget.Button BtnBukaURL;
     private widget.Button BtnCari;
+    private widget.Button BtnClosePhrase;
+    private widget.Button BtnCloseUrl;
     private widget.Button BtnDokter;
+    private widget.Button BtnDownloadBukaFile;
+    private widget.Button BtnDownloadFile;
     private widget.Button BtnEdit;
     private widget.Button BtnHapus;
     private widget.Button BtnKeluar;
@@ -2301,6 +3007,7 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
     private widget.Button BtnPrint1;
     private widget.Button BtnRefreshPhoto1;
     private widget.Button BtnSimpan;
+    private widget.Button BtnSimpanTandaTangan;
     private widget.Button BtnTemplate;
     private widget.CekBox ChkAccor;
     private widget.Tanggal DTPCari1;
@@ -2320,12 +3027,15 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
     private widget.TextArea LainLain;
     private widget.editorpane LoadHTML2;
     private widget.editorpane LoadHTML3;
+    private widget.MenuItem MnSuratESign;
+    private widget.MenuItem MnSuratSertisign;
     private widget.TextBox NmDokter;
     private widget.TextBox NmPerawat;
     private widget.TextBox NoHPPenerima;
     private widget.TextBox NoPenyataan;
     private widget.PanelBiasa PanelAccor;
     private widget.TextBox PenerimaInformasi;
+    private widget.PasswordBox Phrase;
     private widget.TextArea Prognosis;
     private widget.TextArea Risiko;
     private widget.TextBox SaksiKeluarga;
@@ -2344,11 +3054,16 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
     private widget.Tanggal TglPernyataan;
     private widget.TextArea TindakanKedokteran;
     private widget.TextArea Tujuan;
+    private widget.TextBox URLSertisign;
     private widget.TextBox UmurPenerima;
+    private javax.swing.JDialog WindowPhrase;
+    private javax.swing.JDialog WindowURLSertisign;
     private widget.Button btnAmbil;
     private widget.InternalFrame internalFrame1;
     private widget.InternalFrame internalFrame2;
     private widget.InternalFrame internalFrame3;
+    private widget.InternalFrame internalFrame8;
+    private widget.InternalFrame internalFrame9;
     private widget.Label jLabel10;
     private widget.Label jLabel100;
     private widget.Label jLabel101;
@@ -2365,6 +3080,10 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
     private widget.Label jLabel40;
     private widget.Label jLabel41;
     private widget.Label jLabel42;
+    private widget.Label jLabel43;
+    private widget.Label jLabel44;
+    private widget.Label jLabel45;
+    private widget.Label jLabel46;
     private widget.Label jLabel6;
     private widget.Label jLabel7;
     private widget.Label jLabel8;
@@ -2380,6 +3099,7 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
     private widget.Label jLabel90;
     private widget.Label jLabel91;
     private widget.Label jLabel99;
+    private widget.PopupMenu jPopupMenu1;
     private javax.swing.JSeparator jSeparator1;
     private javax.swing.JSeparator jSeparator14;
     private javax.swing.JSeparator jSeparator2;
@@ -2389,6 +3109,8 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
     private widget.Label label15;
     private widget.panelisi panelGlass8;
     private widget.panelisi panelGlass9;
+    private widget.panelisi panelisi5;
+    private widget.panelisi panelisi6;
     private widget.ScrollPane scrollInput;
     private widget.ScrollPane scrollPane10;
     private widget.ScrollPane scrollPane11;
@@ -2753,19 +3475,33 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
     
     private void runBackground(Runnable task) {
         if (ceksukses) return;
+        if (executor.isShutdown() || executor.isTerminated()) return;
+        if (!isDisplayable()) return;
+
         ceksukses = true;
+        setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
 
-        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-
-        executor.submit(() -> {
-            try {
-                task.run();
-            } finally {
-                ceksukses = false;
-                SwingUtilities.invokeLater(() -> {
-                    this.setCursor(Cursor.getDefaultCursor());
-                });
-            }
-        });
+        try {
+            executor.submit(() -> {
+                try {
+                    task.run();
+                } finally {
+                    ceksukses = false;
+                    SwingUtilities.invokeLater(() -> {
+                        if (isDisplayable()) {
+                            setCursor(Cursor.getDefaultCursor());
+                        }
+                    });
+                }
+            });
+        } catch (RejectedExecutionException ex) {
+            ceksukses = false;
+        }
+    }
+    
+    @Override
+    public void dispose() {
+        executor.shutdownNow();
+        super.dispose();
     }
 }

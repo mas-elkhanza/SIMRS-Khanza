@@ -16,6 +16,13 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import java.awt.Desktop;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileWriter;
+import javax.swing.text.Document;
+import javax.swing.text.html.HTMLEditorKit;
+import javax.swing.text.html.StyleSheet;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
@@ -54,6 +61,23 @@ public final class DlgTemporaryPresensi extends javax.swing.JDialog {
     public DlgTemporaryPresensi(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        HTMLEditorKit kit = new HTMLEditorKit();
+        LoadHTML.setEditable(true);
+        LoadHTML.setEditorKit(kit);
+        StyleSheet styleSheet = kit.getStyleSheet();
+        styleSheet.addRule(
+                ".isi td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-bottom: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                ".isi2 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#323232;}"+
+                ".isi3 td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                ".isi4 td{font: 11px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                ".isi5 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#AA0000;}"+
+                ".isi6 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#FF0000;}"+
+                ".isi7 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#C8C800;}"+
+                ".isi8 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#00AA00;}"+
+                ".isi9 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#969696;}"
+        );
+        Document doc = kit.createDefaultDocument();
+        LoadHTML.setDocument(doc);
         Object[] row={"P","Id","NIK","Nama","Shift","Jam Datang","Saat Ini","Status","Keterlambatan","Durasi","Photo"};
         tabMode=new DefaultTableModel(null,row){
              @Override public boolean isCellEditable(int rowIndex, int colIndex){
@@ -120,6 +144,9 @@ public final class DlgTemporaryPresensi extends javax.swing.JDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        LoadHTML = new widget.editorpane();
+        LoadHTML.setBorder(null);
+        LoadHTML.setName("LoadHTML"); // NOI18N
         Popup2 = new widget.PopupMenu();
         ppVerify = new widget.MenuItem();
         ppVerifySemua = new widget.MenuItem();
@@ -510,25 +537,233 @@ public final class DlgTemporaryPresensi extends javax.swing.JDialog {
             JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             TCari.requestFocus();
         }else if(tabMode.getRowCount()!=0){
-            Map<String, Object> param = new HashMap<>();   
-                param.put("namars",akses.getnamars());
-                param.put("alamatrs",akses.getalamatrs());
-                param.put("kotars",akses.getkabupatenrs());
-                param.put("propinsirs",akses.getpropinsirs());
-                param.put("kontakrs",akses.getkontakrs());
-                param.put("emailrs",akses.getemailrs());   
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
-                Valid.MyReportqry("rptTemporaryPresensi.jasper","report","::[ Temporary Presensi ]::",
-                    "SELECT pegawai.id, pegawai.nik, pegawai.nama, temporary_presensi.shift, " +
-                    "temporary_presensi.jam_datang, now() as jam_pulang, temporary_presensi.status,  " +
-                    "temporary_presensi.keterlambatan, ((unix_timestamp(now()) - unix_timestamp(jam_datang))/3600) as durasi,temporary_presensi.photo  from pegawai  " +
-                    "inner join temporary_presensi on pegawai.id=temporary_presensi.id " +
-                    "where  pegawai.nik like '%"+TCari.getText().trim()+"%' or " +
-                    "pegawai.nama like '%"+TCari.getText().trim()+"%' or " +
-                    "temporary_presensi.shift like '%"+TCari.getText().trim()+"%' or " +
-                    "temporary_presensi.jam_datang like '%"+TCari.getText().trim()+"%' or " +
-                    "temporary_presensi.status like '%"+TCari.getText().trim()+"%' or " +
-                    "temporary_presensi.keterlambatan like '%"+TCari.getText().trim()+"%' ",param);            
+            try{
+                File g = new File("file2.css");
+                BufferedWriter bg = new BufferedWriter(new FileWriter(g));
+                bg.write(
+                    ".isi td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-bottom: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                    ".isi2 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#323232;}"+
+                    ".isi3 td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                    ".isi4 td{font: 11px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                    ".isi5 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#AA0000;}"+
+                    ".isi6 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#FF0000;}"+
+                    ".isi7 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#C8C800;}"+
+                    ".isi8 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#00AA00;}"+
+                    ".isi9 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#969696;}"
+                );
+                bg.close();
+
+                File f;
+                BufferedWriter bw;
+                StringBuilder htmlContent;
+
+                String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)","Laporan 5 (Jasper)"},"Laporan 1 (HTML)");
+                if(pilihan==null){
+                    pilihan="";
+                }
+                switch (pilihan) {
+                    case "Laporan 1 (HTML)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append("<tr class='isi2'>").
+                                append("<td valign='top' colspan='10' align='center'>").
+                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                    append("<font size='2' face='Tahoma'>TEMPORARY PRESENSI<br><br></font>").
+                                append("</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Id</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIK</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Shift</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jam Datang</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Saat Ini</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterlambatan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Durasi</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Photo</b></td>").
+                            append("</tr>");
+                        for(i=0;i<tabMode.getRowCount();i++){
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='top'>").append(tbTemporary.getValueAt(i,1).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbTemporary.getValueAt(i,2).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbTemporary.getValueAt(i,3).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbTemporary.getValueAt(i,4).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbTemporary.getValueAt(i,5).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbTemporary.getValueAt(i,6).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbTemporary.getValueAt(i,7).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbTemporary.getValueAt(i,8).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbTemporary.getValueAt(i,9).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbTemporary.getValueAt(i,10).toString()).append("</td>").
+                                append("</tr>");
+                        }
+                        LoadHTML.setText(
+                            "<html>"+
+                              "<table width='1210px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                               htmlContent.toString()+
+                              "</table>"+
+                            "</html>"
+                        );
+                        htmlContent=null;
+
+                        f = new File("TemporaryPresensi.html");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
+                        );
+                        bw.close();
+                        LoadHTML.setText("");
+                        Desktop.getDesktop().browse(f.toURI());
+                        break;
+                    case "Laporan 2 (WPS)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append("<tr class='isi2'>").
+                                append("<td valign='top' colspan='10' align='center'>").
+                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                    append("<font size='2' face='Tahoma'>TEMPORARY PRESENSI<br><br></font>").
+                                append("</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Id</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIK</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Shift</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jam Datang</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Saat Ini</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterlambatan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Durasi</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Photo</b></td>").
+                            append("</tr>");
+                        for(i=0;i<tabMode.getRowCount();i++){
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='top'>").append(tbTemporary.getValueAt(i,1).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbTemporary.getValueAt(i,2).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbTemporary.getValueAt(i,3).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbTemporary.getValueAt(i,4).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbTemporary.getValueAt(i,5).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbTemporary.getValueAt(i,6).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbTemporary.getValueAt(i,7).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbTemporary.getValueAt(i,8).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbTemporary.getValueAt(i,9).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbTemporary.getValueAt(i,10).toString()).append("</td>").
+                                append("</tr>");
+                        }
+                        LoadHTML.setText(
+                            "<html>"+
+                              "<table width='1210px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                               htmlContent.toString()+
+                              "</table>"+
+                            "</html>"
+                        );
+                        htmlContent=null;
+
+                        f = new File("TemporaryPresensi.wps");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
+                        );
+                        bw.close();
+                        LoadHTML.setText("");
+                        Valid.panggilUrl2(f.toString());
+                        break;
+                    case "Laporan 3 (Excel)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append("<tr class='isi2'>").
+                                append("<td valign='top' colspan='10' align='center'>").
+                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                    append("<font size='2' face='Tahoma'>TEMPORARY PRESENSI<br><br></font>").
+                                append("</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Id</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIK</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Shift</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jam Datang</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Saat Ini</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterlambatan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Durasi</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Photo</b></td>").
+                            append("</tr>");
+                        for(i=0;i<tabMode.getRowCount();i++){
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='top'>").append(tbTemporary.getValueAt(i,1).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbTemporary.getValueAt(i,2).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbTemporary.getValueAt(i,3).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbTemporary.getValueAt(i,4).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbTemporary.getValueAt(i,5).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbTemporary.getValueAt(i,6).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbTemporary.getValueAt(i,7).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbTemporary.getValueAt(i,8).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbTemporary.getValueAt(i,9).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbTemporary.getValueAt(i,10).toString()).append("</td>").
+                                append("</tr>");
+                        }
+                        LoadHTML.setText(
+                            "<html>"+
+                              "<table width='1210px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                               htmlContent.toString()+
+                              "</table>"+
+                            "</html>"
+                        );
+                        htmlContent=null;
+
+                        f = new File("TemporaryPresensi.xls");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
+                        );
+                        bw.close();
+                        LoadHTML.setText("");
+                        Valid.panggilUrl2(f.toString());
+                        break;
+                    case "Laporan 4 (CSV)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append(
+                            "\"Id\";\"NIK\";\"Nama\";\"Shift\";\"Jam Datang\";\"Saat Ini\";\"Status\";\"Keterlambatan\";\"Durasi\";\"Photo\"\n"
+                        );
+                        for(i=0;i<tabMode.getRowCount();i++){
+                            htmlContent.append("\"").append(tbTemporary.getValueAt(i,1).toString()).append("\";\"").append(tbTemporary.getValueAt(i,2).toString()).append("\";\"").append(tbTemporary.getValueAt(i,3).toString()).append("\";\"").append(tbTemporary.getValueAt(i,4).toString()).append("\";\"").append(tbTemporary.getValueAt(i,5).toString()).append("\";\"").append(tbTemporary.getValueAt(i,6).toString()).append("\";\"").append(tbTemporary.getValueAt(i,7).toString()).append("\";\"").append(tbTemporary.getValueAt(i,8).toString()).append("\";\"").append(tbTemporary.getValueAt(i,9).toString()).append("\";\"").append(tbTemporary.getValueAt(i,10).toString()).append("\"\n");
+                        }
+                        f = new File("TemporaryPresensi.csv");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(htmlContent.toString());
+                        bw.close();
+                        htmlContent=null;
+                        Valid.panggilUrl2(f.toString());
+                        break;
+                    case "Laporan 5 (Jasper)":
+                        Map<String, Object> param = new HashMap<>();   
+                            param.put("namars",akses.getnamars());
+                            param.put("alamatrs",akses.getalamatrs());
+                            param.put("kotars",akses.getkabupatenrs());
+                            param.put("propinsirs",akses.getpropinsirs());
+                            param.put("kontakrs",akses.getkontakrs());
+                            param.put("emailrs",akses.getemailrs());   
+                            param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                            Valid.MyReportqry("rptTemporaryPresensi.jasper","report","::[ Temporary Presensi ]::",
+                                "SELECT pegawai.id, pegawai.nik, pegawai.nama, temporary_presensi.shift, " +
+                                "temporary_presensi.jam_datang, now() as jam_pulang, temporary_presensi.status,  " +
+                                "temporary_presensi.keterlambatan, ((unix_timestamp(now()) - unix_timestamp(jam_datang))/3600) as durasi,temporary_presensi.photo  from pegawai  " +
+                                "inner join temporary_presensi on pegawai.id=temporary_presensi.id " +
+                                "where  pegawai.nik like '%"+TCari.getText().trim()+"%' or " +
+                                "pegawai.nama like '%"+TCari.getText().trim()+"%' or " +
+                                "temporary_presensi.shift like '%"+TCari.getText().trim()+"%' or " +
+                                "temporary_presensi.jam_datang like '%"+TCari.getText().trim()+"%' or " +
+                                "temporary_presensi.status like '%"+TCari.getText().trim()+"%' or " +
+                                "temporary_presensi.keterlambatan like '%"+TCari.getText().trim()+"%' ",param);
+                        break;
+                }
+            }catch(Exception e){
+                System.out.println("Notifikasi : "+e);
+            }            
         }
         this.setCursor(Cursor.getDefaultCursor());
         
@@ -677,6 +912,7 @@ public final class DlgTemporaryPresensi extends javax.swing.JDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private widget.editorpane LoadHTML;
     private widget.Button BtnAll;
     private widget.Button BtnCari;
     private widget.Button BtnHapus;

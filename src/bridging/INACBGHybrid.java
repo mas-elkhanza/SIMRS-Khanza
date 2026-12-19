@@ -57,6 +57,7 @@ import rekammedis.RMRiwayatPerawatan;
 import java.util.concurrent.RejectedExecutionException;
 import javax.swing.SwingUtilities;
 import javax.swing.WindowConstants;
+import java.awt.event.WindowAdapter;
 
 /**
  *
@@ -82,6 +83,7 @@ public class INACBGHybrid extends javax.swing.JDialog {
     private DlgBilingRalan dlgbil;
     private DlgBilingRanap billing;
     private DlgDiagnosaPenyakit diagnosa;
+    private INACBGPerawatanCorona corona;
                                     
     
     public INACBGHybrid(java.awt.Frame parent, boolean modal) {
@@ -108,12 +110,16 @@ public class INACBGHybrid extends javax.swing.JDialog {
         Platform.runLater(new Runnable() {
 
             public void run() {
+                if (engine != null) {
+                    return;
+                }
                 WebView view = new WebView();
                 
-                engine = view.getEngine();
-                engine.setJavaScriptEnabled(true);
+                final WebEngine we = view.getEngine();
+                engine = we;
+                we.setJavaScriptEnabled(true);
                 
-                engine.setCreatePopupHandler(new Callback<PopupFeatures, WebEngine>() {
+                we.setCreatePopupHandler(new Callback<PopupFeatures, WebEngine>() {
                     @Override
                     public WebEngine call(PopupFeatures p) {
                         Stage stage = new Stage(StageStyle.TRANSPARENT);
@@ -121,34 +127,34 @@ public class INACBGHybrid extends javax.swing.JDialog {
                     }
                 });
                 
-                engine.titleProperty().addListener((ObservableValue<? extends String> observable, String oldValue, final String newValue) -> {
+                we.titleProperty().addListener((ObservableValue<? extends String> observable, String oldValue, final String newValue) -> {
                     SwingUtilities.invokeLater(() -> {
                         INACBGHybrid.this.setTitle(newValue);
                     });
                 });
                 
                 
-                engine.setOnStatusChanged((final WebEvent<String> event) -> {
+                we.setOnStatusChanged((final WebEvent<String> event) -> {
                     SwingUtilities.invokeLater(() -> {
                         lblStatus.setText(event.getData());
                     });
                 });
                 
                 
-                engine.getLoadWorker().workDoneProperty().addListener((ObservableValue<? extends Number> observableValue, Number oldValue, final Number newValue) -> {
+                we.getLoadWorker().workDoneProperty().addListener((ObservableValue<? extends Number> observableValue, Number oldValue, final Number newValue) -> {
                     SwingUtilities.invokeLater(() -> {
                         progressBar.setValue(newValue.intValue());
                     });                                                   
                 });
                 
-                engine.getLoadWorker().exceptionProperty().addListener((ObservableValue<? extends Throwable> o, Throwable old, final Throwable value) -> {
-                    if (engine.getLoadWorker().getState() == FAILED) {
+                we.getLoadWorker().exceptionProperty().addListener((ObservableValue<? extends Throwable> o, Throwable old, final Throwable value) -> {
+                    if (we.getLoadWorker().getState() == FAILED) {
                         SwingUtilities.invokeLater(() -> {
                             JOptionPane.showMessageDialog(
                                     panel,
                                     (value != null) ?
-                                            engine.getLocation() + "\n" + value.getMessage() :
-                                            engine.getLocation() + "\nUnexpected Catatan.",
+                                            we.getLocation() + "\n" + value.getMessage() :
+                                            we.getLocation() + "\nUnexpected Catatan.",
                                     "Loading Catatan...",
                                     JOptionPane.ERROR_MESSAGE);
                         });
@@ -156,26 +162,26 @@ public class INACBGHybrid extends javax.swing.JDialog {
                 });
                 
                 
-                engine.locationProperty().addListener((ObservableValue<? extends String> ov, String oldValue, final String newValue) -> {
+                we.locationProperty().addListener((ObservableValue<? extends String> ov, String oldValue, final String newValue) -> {
                     SwingUtilities.invokeLater(() -> {
                         txtURL.setText(newValue);
                     });
                 });
                 
-                engine.getLoadWorker().stateProperty().addListener(new ChangeListener<State>() {
+                we.getLoadWorker().stateProperty().addListener(new ChangeListener<State>() {
                     @Override
                     public void changed(ObservableValue ov, State oldState, State newState) {
                         if (newState == State.SUCCEEDED) {
                             try {
-                                if(engine.getLocation().replaceAll("http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/","").contains("inacbg/pages")){
+                                if(we.getLocation().replaceAll("http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/","").contains("inacbg/pages")){
                                     setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-                                    Valid.panggilUrl(engine.getLocation().replaceAll("http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/",""));
-                                    engine.executeScript("history.back()");
+                                    Valid.panggilUrl(we.getLocation().replaceAll("http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/",""));
+                                    we.executeScript("history.back()");
                                     setCursor(Cursor.getDefaultCursor());
-                                }else if(engine.getLocation().replaceAll("http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/","").contains("Keluar")){
+                                }else if(we.getLocation().replaceAll("http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/","").contains("Keluar")){
                                     dispose();    
-                                }else if(engine.getLocation().replaceAll("http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/","").contains("InputDiagnosa")){
-                                    URL=engine.getLocation().replaceAll("InputDiagnosa","no");
+                                }else if(we.getLocation().replaceAll("http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/","").contains("InputDiagnosa")){
+                                    URL=we.getLocation().replaceAll("InputDiagnosa","no");
                                     ps=koneksi.prepareStatement("select temppanggilnorawat.no_rawat, reg_periksa.status_lanjut, reg_periksa.tgl_registrasi  "+
                                             "from temppanggilnorawat inner join reg_periksa on temppanggilnorawat.no_rawat=reg_periksa.no_rawat");
                                     try {
@@ -229,39 +235,39 @@ public class INACBGHybrid extends javax.swing.JDialog {
                                             ps.close();
                                         }
                                     }   
-                                }else if(engine.getLocation().replaceAll("http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/","").contains("InputCorona")){
-                                    URL=engine.getLocation().replaceAll("InputCorona","no");
+                                }else if(we.getLocation().replaceAll("http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/","").contains("InputCorona")){
+                                    URL=we.getLocation().replaceAll("InputCorona","no");
                                     ps=koneksi.prepareStatement("select temppanggilnorawat.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien "+
                                             "from temppanggilnorawat inner join reg_periksa on temppanggilnorawat.no_rawat=reg_periksa.no_rawat "+
                                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis");
                                     try {
                                         rs=ps.executeQuery();
                                         if(rs.next()){
-                                            INACBGPerawatanCorona corona=new INACBGPerawatanCorona(null,false);
-                                            corona.addWindowListener(new WindowListener() {
-                                                @Override
-                                                public void windowOpened(WindowEvent e) {}
-                                                @Override
-                                                public void windowClosing(WindowEvent e) {}
-                                                @Override
-                                                public void windowClosed(WindowEvent e) {
-                                                    runBackground(() ->loadURL(URL));
-                                                }
-                                                @Override
-                                                public void windowIconified(WindowEvent e) {}
-                                                @Override
-                                                public void windowDeiconified(WindowEvent e) {}
-                                                @Override
-                                                public void windowActivated(WindowEvent e) {}
-                                                @Override
-                                                public void windowDeactivated(WindowEvent e) {}
-                                            });
-                                            corona.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-                                            corona.setLocationRelativeTo(internalFrame1);
-                                            corona.isCek();
-                                            corona.setPasien(rs.getString("no_rawat"),rs.getString("no_rkm_medis"),rs.getString("nm_pasien"));
-                                            corona.tampil();
-                                            corona.setVisible(true); 
+                                            if (corona == null || !corona.isDisplayable()) {
+                                                corona=new INACBGPerawatanCorona(null,false);
+                                                corona.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+                                                corona.addWindowListener(new WindowAdapter() {
+                                                    @Override
+                                                    public void windowClosed(WindowEvent e) {
+                                                        runBackground(() ->loadURL(URL));
+                                                        corona=null;
+                                                    }
+                                                });
+
+                                                corona.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+                                                corona.setLocationRelativeTo(internalFrame1);
+                                            }
+                                            if (!corona.isVisible()) {
+                                                corona.isCek();
+                                                corona.setPasien(rs.getString("no_rawat"),rs.getString("no_rkm_medis"),rs.getString("nm_pasien"));
+                                                corona.tampil();
+                                            }
+
+                                            if (corona.isVisible()) {
+                                                corona.toFront();
+                                            }else{
+                                                corona.setVisible(true);
+                                            }
                                         }
                                     } catch (Exception e) {
                                         System.out.println("Notif : "+e);
@@ -273,8 +279,8 @@ public class INACBGHybrid extends javax.swing.JDialog {
                                             ps.close();
                                         }
                                     }   
-                                }else if(engine.getLocation().replaceAll("http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/","").contains("RiwayatPerawatan")){
-                                    URL=engine.getLocation().replaceAll("RiwayatPerawatan","no");
+                                }else if(we.getLocation().replaceAll("http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/","").contains("RiwayatPerawatan")){
+                                    URL=we.getLocation().replaceAll("RiwayatPerawatan","no");
                                     ps=koneksi.prepareStatement("select temppanggilnorawat.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien "+
                                             "from temppanggilnorawat inner join reg_periksa on temppanggilnorawat.no_rawat=reg_periksa.no_rawat "+
                                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis");
@@ -327,8 +333,8 @@ public class INACBGHybrid extends javax.swing.JDialog {
                                             ps.close();
                                         }
                                     }   
-                                }else if(engine.getLocation().replaceAll("http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/","").contains("DataBilling")){
-                                    URL=engine.getLocation().replaceAll("DataBilling","no");
+                                }else if(we.getLocation().replaceAll("http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/","").contains("DataBilling")){
+                                    URL=we.getLocation().replaceAll("DataBilling","no");
                                     ps=koneksi.prepareStatement("select temppanggilnorawat.no_rawat,reg_periksa.status_lanjut from temppanggilnorawat inner join reg_periksa on temppanggilnorawat.no_rawat=reg_periksa.no_rawat");
                                     try {
                                         rs=ps.executeQuery();
@@ -443,10 +449,9 @@ public class INACBGHybrid extends javax.swing.JDialog {
         }
         
         Platform.runLater(() -> {
-            try {
-                engine.load(url);
-            }catch (Exception exception) {
-                engine.load(url);
+            final WebEngine eng = engine;
+            if (eng != null) {
+                eng.load(url);
             }
         });        
     }    
@@ -568,6 +573,20 @@ public class INACBGHybrid extends javax.swing.JDialog {
     
     @Override
     public void dispose() {
+        try {
+            Platform.runLater(() -> {
+                try {
+                    WebEngine eng = engine;
+                    engine = null;
+                    if (eng != null) {
+                        eng.load(null);
+                    }
+                    jfxPanel.setScene(null);
+                } catch (Exception ignore) {
+                }
+            });
+        } catch (Exception ignore) {
+        }
         executor.shutdownNow();
         super.dispose();
     }

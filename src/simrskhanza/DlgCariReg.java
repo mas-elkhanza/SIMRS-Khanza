@@ -80,6 +80,7 @@ public final class DlgCariReg extends javax.swing.JDialog {
              }
         };
         tbPetugas.setModel(tabMode);
+        tbPetugas.putClientProperty("terminateEditOnFocusLost",Boolean.TRUE);
 
         tbPetugas.setPreferredScrollableViewportSize(new Dimension(800,800));
         tbPetugas.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);

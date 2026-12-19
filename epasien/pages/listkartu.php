@@ -57,7 +57,7 @@
                                    <td width='75%'> : ".encrypt_decrypt($_SESSION["ses_pasien"],"d")."</td>
                                 </tr>
                                 <tr>
-                                   <td width='30%' align='right'><img src=".$_SESSION["photo"]." width='150' height='150' alt='Photo' /></td>
+                                   <td width='30%' align='right'><img src='data: image/jpeg;base64,".base64_encode(@file_get_contents($_SESSION["photo"]))."' width='150' height='150' alt='Photo' /></td>
                                    <td width='75%'><img src='pages/".$PNG_WEB_DIR.basename($filename)."' width='150' height='150' alt='QR Code' /></td>
                                 </tr>
                            </table>

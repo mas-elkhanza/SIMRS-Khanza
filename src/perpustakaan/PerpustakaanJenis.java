@@ -379,9 +379,15 @@ public class PerpustakaanJenis extends javax.swing.JDialog {
         }else if(TNm.getText().trim().equals("")){
             Valid.textKosong(TNm,"Nama Jenis");
         }else{
-            Sequel.menyimpan("perpustakaan_jenis_buku","'"+TKd.getText()+"','"+TNm.getText()+"'","Kode Jenis");
-            runBackground(() ->tampil());
-            emptTeks();
+            if(Sequel.menyimpantf("perpustakaan_jenis_buku","?,?","Kode Jenis",2,new String[]{
+                TKd.getText(),TNm.getText()
+            })==true){
+                tabMode.addRow(new Object[]{
+                    TKd.getText(),TNm.getText()
+                });
+                LCount.setText(""+tabMode.getRowCount());
+                emptTeks();
+            }
         }
 }//GEN-LAST:event_BtnSimpanActionPerformed
 

@@ -61,9 +61,8 @@ public final class PCRAICRACariJenisAktivitasProyek extends javax.swing.JDialog 
         tabMode=new DefaultTableModel(null,row){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
-        
+
         tbKamar.setModel(tabMode);
-        //tbPenyakit.setDefaultRenderer(Object.class, new WarnaTable(panelJudul.getBackground(),tbPenyakit.getBackground()));
         tbKamar.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbKamar.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
@@ -77,7 +76,7 @@ public final class PCRAICRACariJenisAktivitasProyek extends javax.swing.JDialog 
         }
         tbKamar.setDefaultRenderer(Object.class, new WarnaTable());
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));
-    }    
+    }
 
     /** This method is called from within the constructor to
      * initialize the form.
@@ -225,7 +224,6 @@ public final class PCRAICRACariJenisAktivitasProyek extends javax.swing.JDialog 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-
     private void TCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TCariKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_ENTER){
             BtnCariActionPerformed(null);
@@ -268,15 +266,15 @@ public final class PCRAICRACariJenisAktivitasProyek extends javax.swing.JDialog 
     }//GEN-LAST:event_BtnKeluarActionPerformed
 
     private void BtnTambahActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnTambahActionPerformed
-        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));        
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         PCRAICRAJenisAktivitasProyek pcraicraaktivitasproyek=new PCRAICRAJenisAktivitasProyek(null,false);
         pcraicraaktivitasproyek.emptTeks();
         pcraicraaktivitasproyek.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
         pcraicraaktivitasproyek.setLocationRelativeTo(internalFrame1);
         pcraicraaktivitasproyek.setAlwaysOnTop(false);
         pcraicraaktivitasproyek.setVisible(true);
-        this.setCursor(Cursor.getDefaultCursor());   
-        
+        this.setCursor(Cursor.getDefaultCursor());
+
     }//GEN-LAST:event_BtnTambahActionPerformed
 
     private void formWindowActivated(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowActivated
@@ -313,7 +311,7 @@ public final class PCRAICRACariJenisAktivitasProyek extends javax.swing.JDialog 
                     }
                 }
             });
-        } 
+        }
     }//GEN-LAST:event_formWindowOpened
 
     private void tbKamarKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_tbKamarKeyPressed
@@ -365,12 +363,12 @@ public final class PCRAICRACariJenisAktivitasProyek extends javax.swing.JDialog 
             file.createNewFile();
             fileWriter = new FileWriter(file);
             StringBuilder iyembuilder = new StringBuilder();
-            ps=koneksi.prepareStatement("select pcra_icra_jenis_aktivitas_proyek.kode_aktivitas,pcra_icra_jenis_aktivitas_proyek.nama_aktivitas from pcra_icra_jenis_aktivitas_proyek");   
+            ps=koneksi.prepareStatement("select pcra_icra_jenis_aktivitas_proyek.kode_aktivitas,pcra_icra_jenis_aktivitas_proyek.nama_aktivitas from pcra_icra_jenis_aktivitas_proyek");
             try {
                 rs=ps.executeQuery();
                 while(rs.next()){
                     tabMode.addRow(new Object[]{rs.getString(1),rs.getString(2)});
-                    iyembuilder.append("{\"Kode\":\"").append(rs.getString(1)).append("\",\"Nama\":\"").append(rs.getString(2)).append("\"},");
+                    iyembuilder.append("{\"Kode\":\"").append(String.valueOf(rs.getString(1)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Nama\":\"").append(String.valueOf(rs.getString(2)).replace("\\","\\\\").replace("\"","\\\"")).append("\"},");
                 }
             } catch (Exception e) {
                 System.out.println("Notifikasi : "+e);
@@ -382,23 +380,23 @@ public final class PCRAICRACariJenisAktivitasProyek extends javax.swing.JDialog 
                     ps.close();
                 }
             }
-            
+
             if (iyembuilder.length() > 0) {
                 iyembuilder.setLength(iyembuilder.length() - 1);
                 fileWriter.write("{\"pcraicraaktivitasproyek\":["+iyembuilder+"]}");
                 fileWriter.flush();
             }
-            
+
             fileWriter.close();
             iyembuilder=null;
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
         }finally {
             if (fileWriter != null) try { fileWriter.close(); } catch (Exception e) {}
-        }  
+        }
         LCount.setText(""+tabMode.getRowCount());
     }
-    
+
     private void tampil2() {
         try {
             myObj = new FileReader("./cache/pcraicraaktivitasproyek.iyem");
@@ -410,14 +408,14 @@ public final class PCRAICRACariJenisAktivitasProyek extends javax.swing.JDialog 
                     for(JsonNode list:response){
                         tabMode.addRow(new Object[]{
                             list.path("Kode").asText(),list.path("Nama").asText()
-                        }); 
+                        });
                     }
                 }else{
                     for(JsonNode list:response){
                         if(list.path("Kode").asText().toLowerCase().contains(TCari.getText().toLowerCase())||list.path("Nama").asText().toLowerCase().contains(TCari.getText().toLowerCase())){
                             tabMode.addRow(new Object[]{
                                 list.path("Kode").asText(),list.path("Nama").asText()
-                            });                    
+                            });
                         }
                     }
                 }
@@ -441,15 +439,14 @@ public final class PCRAICRACariJenisAktivitasProyek extends javax.swing.JDialog 
         TCari.requestFocus();
     }
 
-
     public JTable getTable(){
         return tbKamar;
     }
-    
-    public void isCek(){        
+
+    public void isCek(){
         BtnTambah.setEnabled(akses.getpcra_icra_jenis_aktivitas_proyek());
     }
-    
+
     private void runBackground(Runnable task) {
         if (ceksukses) return;
         if (executor.isShutdown() || executor.isTerminated()) return;
@@ -475,7 +472,7 @@ public final class PCRAICRACariJenisAktivitasProyek extends javax.swing.JDialog 
             ceksukses = false;
         }
     }
-    
+
     @Override
     public void dispose() {
         executor.shutdownNow();

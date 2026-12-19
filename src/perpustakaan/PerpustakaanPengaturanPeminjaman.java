@@ -316,9 +316,14 @@ public class PerpustakaanPengaturanPeminjaman extends javax.swing.JDialog {
         }else if(Denda.getText().trim().equals("")||Denda.getText().trim().equals("0")){
             Valid.textKosong(Denda,"Denda Keterlambatan Perhari");
         }else if(tabMode.getRowCount()==0){
-            Sequel.menyimpan("perpustakaan_set_peminjaman","'"+MakBuku.getText()+"','"+Lama.getText()+"','"+Denda.getText()+"'","Pengaturan Peminjaman");
-            runBackground(() ->tampil());
-            emptTeks();
+            if(Sequel.menyimpantf("perpustakaan_set_peminjaman","?,?,?","Pengaturan Peminjaman",3,new String[]{
+                MakBuku.getText(),Lama.getText(),Denda.getText()
+            })==true){
+                tabMode.addRow(new Object[]{
+                    MakBuku.getText(),Lama.getText(),Denda.getText()
+                });
+                emptTeks();
+            }
         }else if(tabMode.getRowCount()>0){
             JOptionPane.showMessageDialog(null,"Maaf, Hanya diijinkan satu Pengaturan Peminjaman di Perpustakaan...!!!!");
             MakBuku.requestFocus();
