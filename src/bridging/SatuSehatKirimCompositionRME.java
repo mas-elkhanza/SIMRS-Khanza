@@ -431426,7 +431426,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                             json = "{" +
                                         "\"resourceType\": \"NutritionOrder\"," +
                                         "\"status\": \"active\"," +
-                                        "\"intent\": \"order\"," +
+                                        "\"intent\": \"proposal\"," +
                                         "\"patient\": {"+
                                             "\"reference\": \"Patient/" + idpasien + "\""+
                                         "}," +
@@ -431865,7 +431865,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "\"resourceType\": \"NutritionOrder\"," +
                                         "\"id\": \""+tbCatatanADIMEGizi.getValueAt(i,21).toString()+"\"," +
                                         "\"status\": \"active\"," +
-                                        "\"intent\": \"order\"," +
+                                        "\"intent\": \"proposal\"," +
                                         "\"patient\": {"+
                                             "\"reference\": \"Patient/" + idpasien + "\""+
                                         "}," +

@@ -670,6 +670,7 @@ public final class RMPenilaianAwalKeperawatanInvasifNonBedah extends javax.swing
         jLabel140 = new widget.Label();
         jLabel143 = new widget.Label();
         jLabel151 = new widget.Label();
+        jLabel164 = new widget.Label();
         internalFrame3 = new widget.InternalFrame();
         Scroll = new widget.ScrollPane();
         tbObat = new widget.Table();
@@ -1867,15 +1868,16 @@ public final class RMPenilaianAwalKeperawatanInvasifNonBedah extends javax.swing
         jLabel162.setBounds(837, 580, 20, 23);
 
         jLabel163.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel163.setText("Tes Allen :");
+        jLabel163.setText("Tes Allen/Radialis :");
         jLabel163.setName("jLabel163"); // NOI18N
         FormInput.add(jLabel163);
         jLabel163.setBounds(44, 610, 142, 23);
 
-        jLabel165.setText("Radialis Kanan :");
+        jLabel165.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel165.setText("Kanan");
         jLabel165.setName("jLabel165"); // NOI18N
         FormInput.add(jLabel165);
-        jLabel165.setBounds(30, 630, 140, 23);
+        jLabel165.setBounds(99, 630, 60, 23);
 
         AllenRadialisKanan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "-", "Adekuat", "Tidak Adekuat" }));
         AllenRadialisKanan.setName("AllenRadialisKanan"); // NOI18N
@@ -1885,12 +1887,12 @@ public final class RMPenilaianAwalKeperawatanInvasifNonBedah extends javax.swing
             }
         });
         FormInput.add(AllenRadialisKanan);
-        AllenRadialisKanan.setBounds(180, 630, 110, 23);
+        AllenRadialisKanan.setBounds(140, 630, 110, 23);
 
-        jLabel166.setText("Radialis Kiri :");
+        jLabel166.setText("Kiri :");
         jLabel166.setName("jLabel166"); // NOI18N
         FormInput.add(jLabel166);
-        jLabel166.setBounds(240, 630, 140, 23);
+        jLabel166.setBounds(250, 630, 70, 23);
 
         AllenRadialisKiri.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "-", "Adekuat", "Tidak Adekuat" }));
         AllenRadialisKiri.setName("AllenRadialisKiri"); // NOI18N
@@ -1900,23 +1902,23 @@ public final class RMPenilaianAwalKeperawatanInvasifNonBedah extends javax.swing
             }
         });
         FormInput.add(AllenRadialisKiri);
-        AllenRadialisKiri.setBounds(380, 630, 110, 23);
+        AllenRadialisKiri.setBounds(330, 630, 110, 23);
 
         jLabel167.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel167.setText("11. Arteri Dorsalis Pedis");
+        jLabel167.setText("Arteri Dorsalis Pedis :");
         jLabel167.setName("jLabel167"); // NOI18N
         FormInput.add(jLabel167);
-        jLabel167.setBounds(44, 700, 142, 23);
+        jLabel167.setBounds(500, 610, 142, 23);
 
         jLabel168.setText(":");
         jLabel168.setName("jLabel168"); // NOI18N
         FormInput.add(jLabel168);
         jLabel168.setBounds(0, 700, 186, 23);
 
-        jLabel169.setText("Pedis Kanan :");
+        jLabel169.setText("Kanan :");
         jLabel169.setName("jLabel169"); // NOI18N
         FormInput.add(jLabel169);
-        jLabel169.setBounds(190, 700, 140, 23);
+        jLabel169.setBounds(430, 630, 140, 23);
 
         DorsalisPedisKanan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "-", "Adekuat", "Tidak Adekuat" }));
         DorsalisPedisKanan.setName("DorsalisPedisKanan"); // NOI18N
@@ -1926,12 +1928,12 @@ public final class RMPenilaianAwalKeperawatanInvasifNonBedah extends javax.swing
             }
         });
         FormInput.add(DorsalisPedisKanan);
-        DorsalisPedisKanan.setBounds(334, 700, 110, 23);
+        DorsalisPedisKanan.setBounds(570, 630, 110, 23);
 
-        jLabel170.setText("Pedis Kiri :");
+        jLabel170.setText("Kiri :");
         jLabel170.setName("jLabel170"); // NOI18N
         FormInput.add(jLabel170);
-        jLabel170.setBounds(522, 700, 140, 23);
+        jLabel170.setBounds(590, 630, 140, 23);
 
         DorsalisPedisKiri.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "-", "Adekuat", "Tidak Adekuat" }));
         DorsalisPedisKiri.setName("DorsalisPedisKiri"); // NOI18N
@@ -1941,7 +1943,7 @@ public final class RMPenilaianAwalKeperawatanInvasifNonBedah extends javax.swing
             }
         });
         FormInput.add(DorsalisPedisKiri);
-        DorsalisPedisKiri.setBounds(666, 700, 110, 23);
+        DorsalisPedisKiri.setBounds(740, 630, 110, 23);
 
         jLabel171.setText("BB :");
         jLabel171.setName("jLabel171"); // NOI18N
@@ -2755,6 +2757,11 @@ public final class RMPenilaianAwalKeperawatanInvasifNonBedah extends javax.swing
         jLabel151.setName("jLabel151"); // NOI18N
         FormInput.add(jLabel151);
         jLabel151.setBounds(0, 580, 120, 23);
+
+        jLabel164.setText(":");
+        jLabel164.setName("jLabel164"); // NOI18N
+        FormInput.add(jLabel164);
+        jLabel164.setBounds(0, 630, 136, 23);
 
         scrollInput.setViewportView(FormInput);
 
@@ -4727,6 +4734,7 @@ public final class RMPenilaianAwalKeperawatanInvasifNonBedah extends javax.swing
     private widget.Label jLabel161;
     private widget.Label jLabel162;
     private widget.Label jLabel163;
+    private widget.Label jLabel164;
     private widget.Label jLabel165;
     private widget.Label jLabel166;
     private widget.Label jLabel167;

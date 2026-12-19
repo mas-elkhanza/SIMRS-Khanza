@@ -1062,6 +1062,42 @@ public final class SatuSehatMapingDiet extends javax.swing.JDialog {
         });
     }
 
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private widget.Button BtnAll;
+    private widget.Button BtnBatal;
+    private widget.Button BtnCari;
+    private widget.Button BtnEdit;
+    private widget.Button BtnHapus;
+    private widget.Button BtnKeluar;
+    private widget.Button BtnLoinc;
+    private widget.Button BtnPrint;
+    private widget.Button BtnSimpan;
+    private widget.Button BtnSnomed;
+    private widget.CekBox ChkInput;
+    private widget.TextBox Code;
+    private widget.TextBox DietSystem;
+    private widget.TextBox Display;
+    private widget.PanelBiasa FormInput;
+    private widget.TextBox KdDiet;
+    private widget.Label LCount;
+    private widget.editorpane LoadHTML;
+    private widget.TextBox NmDiet;
+    private javax.swing.JPanel PanelInput;
+    private widget.ScrollPane Scroll;
+    private widget.TextBox TCari;
+    private widget.Button btnDiet;
+    private widget.InternalFrame internalFrame1;
+    private widget.Label jLabel10;
+    private widget.Label jLabel5;
+    private widget.Label jLabel6;
+    private widget.Label jLabel7;
+    private widget.Label jLabel9;
+    private javax.swing.JPanel jPanel3;
+    private widget.panelisi panelGlass8;
+    private widget.panelisi panelGlass9;
+    private widget.Table tbDiet;
+    // End of variables declaration//GEN-END:variables
+
     private void tampil() {
         Valid.tabelKosong(tabMode);
         try{
@@ -1100,7 +1136,7 @@ public final class SatuSehatMapingDiet extends javax.swing.JDialog {
         LCount.setText(""+tabMode.getRowCount());
     }
 
-    public void emptTeks() {
+    private void emptTeks() {
         KdDiet.setText("");
         NmDiet.setText("");
         Code.setText("");
@@ -1177,40 +1213,4 @@ public final class SatuSehatMapingDiet extends javax.swing.JDialog {
         executor.shutdownNow();
         super.dispose();
     }
-
-    // Variables declaration - do not modify//GEN-BEGIN:variables
-    private widget.Button BtnAll;
-    private widget.Button BtnBatal;
-    private widget.Button BtnCari;
-    private widget.Button BtnEdit;
-    private widget.Button BtnHapus;
-    private widget.Button BtnKeluar;
-    private widget.Button BtnLoinc;
-    private widget.Button BtnPrint;
-    private widget.Button BtnSimpan;
-    private widget.Button BtnSnomed;
-    private widget.CekBox ChkInput;
-    private widget.TextBox Code;
-    private widget.TextBox DietSystem;
-    private widget.TextBox Display;
-    private widget.PanelBiasa FormInput;
-    private widget.TextBox KdDiet;
-    private widget.Label LCount;
-    private widget.editorpane LoadHTML;
-    private widget.TextBox NmDiet;
-    private javax.swing.JPanel PanelInput;
-    private widget.ScrollPane Scroll;
-    private widget.TextBox TCari;
-    private widget.Button btnDiet;
-    private widget.InternalFrame internalFrame1;
-    private widget.Label jLabel10;
-    private widget.Label jLabel5;
-    private widget.Label jLabel6;
-    private widget.Label jLabel7;
-    private widget.Label jLabel9;
-    private javax.swing.JPanel jPanel3;
-    private widget.panelisi panelGlass8;
-    private widget.panelisi panelGlass9;
-    private widget.Table tbDiet;
-    // End of variables declaration//GEN-END:variables
 }
