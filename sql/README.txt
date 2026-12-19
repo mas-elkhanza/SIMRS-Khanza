@@ -22,6 +22,9 @@ URUTAN (jalankan berurutan menurut nomor folder, lalu nama berkas)
       tabel handover dan validasi_handover, hak akses user
   6_pemberi_informasi/01_pemberi_informasi.sql
       pemberi_informasi dan jenis_pemberi_informasi (Dokter/Perawat)
+  8_pelaksanaan_edukasi/01_metode_edukasi.sql
+      Metode edukasi pada Pelaksanaan Informasi dan Edukasi diperluas menjadi 7 pilihan
+      (Ceramah, Diskusi, Demonstrasi, Simulasi, Observasi, Praktik Langsung, Lain-lain)
 
 CARA MENJALANKAN
   Pilih database SIMRS yang dipakai (USE nama_database;) lalu jalankan skrip
@@ -42,5 +45,4 @@ CATATAN PENTING
   dibuat (misalnya dari sik.sql resmi yang lebih baru).
 
 TIDAK DIPAKAI CABANG INI
-  Filter kamar ranap (mapping_kelompok_ranap) dan pilihan Metode edukasi tambahan
-  (8_pelaksanaan_edukasi) hanya ada di cabang rsph.
+  Filter kamar ranap (mapping_kelompok_ranap) hanya ada di cabang rsph.

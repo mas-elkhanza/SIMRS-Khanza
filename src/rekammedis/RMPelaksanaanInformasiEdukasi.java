@@ -773,7 +773,7 @@ public final class RMPelaksanaanInformasiEdukasi extends javax.swing.JDialog {
         FormInput.add(jLabel22);
         jLabel22.setBounds(393, 150, 70, 23);
 
-        Metode.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Ceramah", "Diskusi", "Demonstrasi" }));
+        Metode.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Ceramah", "Diskusi", "Demonstrasi", "Simulasi", "Observasi", "Praktik Langsung", "Lain-lain" }));
         Metode.setName("Metode"); // NOI18N
         Metode.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
