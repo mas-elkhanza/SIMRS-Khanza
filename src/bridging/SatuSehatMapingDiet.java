@@ -62,6 +62,41 @@ public final class SatuSehatMapingDiet extends javax.swing.JDialog {
     public SatuSehatMapingDiet(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+
+        tabMode=new DefaultTableModel(null,new Object[]{
+            "Kode Diet","Nama Diet","Diet Code","Diet System","Diet Display"}){
+             @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
+        };
+        tbDiet.setModel(tabMode);
+
+        tbDiet.setPreferredScrollableViewportSize(new Dimension(500,500));
+        tbDiet.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+
+        for (i = 0; i < 5; i++) {
+            TableColumn column = tbDiet.getColumnModel().getColumn(i);
+            if(i==0){
+                column.setPreferredWidth(65);
+            }else if(i==1){
+                column.setPreferredWidth(200);
+            }else if(i==2){
+                column.setPreferredWidth(110);
+            }else if(i==3){
+                column.setPreferredWidth(200);
+            }else if(i==4){
+                column.setPreferredWidth(200);
+            }
+        }
+        tbDiet.setDefaultRenderer(Object.class, new WarnaTable());
+
+        KdDiet.setDocument(new batasInput((byte)3).getKata(KdDiet));
+        Code.setDocument(new batasInput((byte)20).getKata(Code));
+        DietSystem.setDocument(new batasInput((byte)100).getKata(DietSystem));
+        Display.setDocument(new batasInput((byte)100).getKata(Display));
+        TCari.setDocument(new batasInput((byte)100).getKata(TCari));
+
+        ChkInput.setSelected(false);
+        isForm();
+
         HTMLEditorKit kit = new HTMLEditorKit();
         LoadHTML.setEditable(true);
         LoadHTML.setEditorKit(kit);
@@ -79,43 +114,6 @@ public final class SatuSehatMapingDiet extends javax.swing.JDialog {
         );
         Document doc = kit.createDefaultDocument();
         LoadHTML.setDocument(doc);
-
-        this.setLocation(8,1);
-        setSize(628,674);
-
-        tabMode=new DefaultTableModel(null,new Object[]{
-            "Kode Diet","Nama Diet","Diet Code","Diet System","Diet Display"}){
-             @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
-        };
-        tbDiet.setModel(tabMode);
-
-        tbDiet.setPreferredScrollableViewportSize(new Dimension(500,500));
-        tbDiet.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
-
-        for (i = 0; i < 5; i++) {
-            TableColumn column = tbDiet.getColumnModel().getColumn(i);
-            if(i==0){
-                column.setPreferredWidth(70);
-            }else if(i==1){
-                column.setPreferredWidth(250);
-            }else if(i==2){
-                column.setPreferredWidth(120);
-            }else if(i==3){
-                column.setPreferredWidth(230);
-            }else if(i==4){
-                column.setPreferredWidth(400);
-            }
-        }
-        tbDiet.setDefaultRenderer(Object.class, new WarnaTable());
-
-        KdDiet.setDocument(new batasInput((byte)3).getKata(KdDiet));
-        Code.setDocument(new batasInput((byte)20).getKata(Code));
-        DietSystem.setDocument(new batasInput((byte)100).getKata(DietSystem));
-        Display.setDocument(new batasInput((byte)100).getKata(Display));
-        TCari.setDocument(new batasInput((byte)100).getKata(TCari));
-
-        ChkInput.setSelected(false);
-        isForm();
     }
 
     /** This method is called from within the constructor to
@@ -128,8 +126,7 @@ public final class SatuSehatMapingDiet extends javax.swing.JDialog {
     private void initComponents() {
 
         LoadHTML = new widget.editorpane();
-        LoadHTML.setBorder(null);
-        LoadHTML.setName("LoadHTML"); // NOI18N
+        NmDiet = new widget.TextBox();
         internalFrame1 = new widget.InternalFrame();
         Scroll = new widget.ScrollPane();
         tbDiet = new widget.Table();
@@ -151,18 +148,23 @@ public final class SatuSehatMapingDiet extends javax.swing.JDialog {
         PanelInput = new javax.swing.JPanel();
         ChkInput = new widget.CekBox();
         FormInput = new widget.PanelBiasa();
-        jLabel4 = new widget.Label();
         KdDiet = new widget.TextBox();
-        NmDiet = new widget.TextBox();
         btnDiet = new widget.Button();
+        jLabel9 = new widget.Label();
         Code = new widget.TextBox();
         BtnSnomed = new widget.Button();
         BtnLoinc = new widget.Button();
         jLabel5 = new widget.Label();
         DietSystem = new widget.TextBox();
-        jLabel9 = new widget.Label();
         jLabel10 = new widget.Label();
         Display = new widget.TextBox();
+
+        LoadHTML.setBorder(null);
+        LoadHTML.setName("LoadHTML"); // NOI18N
+
+        NmDiet.setEditable(false);
+        NmDiet.setHighlighter(null);
+        NmDiet.setName("NmDiet"); // NOI18N
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setUndecorated(true);
@@ -385,7 +387,7 @@ public final class SatuSehatMapingDiet extends javax.swing.JDialog {
 
         PanelInput.setName("PanelInput"); // NOI18N
         PanelInput.setOpaque(false);
-        PanelInput.setPreferredSize(new java.awt.Dimension(660, 155));
+        PanelInput.setPreferredSize(new java.awt.Dimension(660, 95));
         PanelInput.setLayout(new java.awt.BorderLayout(1, 1));
 
         ChkInput.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/143.png"))); // NOI18N
@@ -413,16 +415,11 @@ public final class SatuSehatMapingDiet extends javax.swing.JDialog {
         FormInput.setPreferredSize(new java.awt.Dimension(100, 104));
         FormInput.setLayout(null);
 
-        jLabel4.setText("Diet :");
-        jLabel4.setName("jLabel4"); // NOI18N
-        FormInput.add(jLabel4);
-        jLabel4.setBounds(0, 10, 95, 23);
-
         KdDiet.setEditable(false);
         KdDiet.setHighlighter(null);
         KdDiet.setName("KdDiet"); // NOI18N
         FormInput.add(KdDiet);
-        KdDiet.setBounds(99, 10, 110, 23);
+        KdDiet.setBounds(256, 10, 110, 23);
 
         btnDiet.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         btnDiet.setMnemonic('1');
@@ -439,18 +436,12 @@ public final class SatuSehatMapingDiet extends javax.swing.JDialog {
             }
         });
         FormInput.add(btnDiet);
-        btnDiet.setBounds(211, 10, 28, 23);
-
-        NmDiet.setEditable(false);
-        NmDiet.setHighlighter(null);
-        NmDiet.setName("NmDiet"); // NOI18N
-        FormInput.add(NmDiet);
-        NmDiet.setBounds(241, 10, 483, 23);
+        btnDiet.setBounds(368, 10, 28, 23);
 
         jLabel9.setText("Diet Code :");
         jLabel9.setName("jLabel9"); // NOI18N
         FormInput.add(jLabel9);
-        jLabel9.setBounds(0, 40, 95, 23);
+        jLabel9.setBounds(0, 10, 80, 23);
 
         Code.setHighlighter(null);
         Code.setName("Code"); // NOI18N
@@ -460,7 +451,7 @@ public final class SatuSehatMapingDiet extends javax.swing.JDialog {
             }
         });
         FormInput.add(Code);
-        Code.setBounds(99, 40, 110, 23);
+        Code.setBounds(84, 10, 110, 23);
 
         BtnSnomed.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         BtnSnomed.setMnemonic('1');
@@ -477,7 +468,7 @@ public final class SatuSehatMapingDiet extends javax.swing.JDialog {
             }
         });
         FormInput.add(BtnSnomed);
-        BtnSnomed.setBounds(211, 40, 28, 23);
+        BtnSnomed.setBounds(196, 10, 28, 23);
 
         BtnLoinc.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         BtnLoinc.setMnemonic('1');
@@ -494,12 +485,12 @@ public final class SatuSehatMapingDiet extends javax.swing.JDialog {
             }
         });
         FormInput.add(BtnLoinc);
-        BtnLoinc.setBounds(241, 40, 28, 23);
+        BtnLoinc.setBounds(226, 10, 28, 23);
 
         jLabel5.setText("Diet System :");
         jLabel5.setName("jLabel5"); // NOI18N
         FormInput.add(jLabel5);
-        jLabel5.setBounds(425, 40, 100, 23);
+        jLabel5.setBounds(405, 10, 100, 23);
 
         DietSystem.setHighlighter(null);
         DietSystem.setName("DietSystem"); // NOI18N
@@ -509,12 +500,12 @@ public final class SatuSehatMapingDiet extends javax.swing.JDialog {
             }
         });
         FormInput.add(DietSystem);
-        DietSystem.setBounds(529, 40, 195, 23);
+        DietSystem.setBounds(509, 10, 215, 23);
 
         jLabel10.setText("Diet Display :");
         jLabel10.setName("jLabel10"); // NOI18N
         FormInput.add(jLabel10);
-        jLabel10.setBounds(0, 70, 95, 23);
+        jLabel10.setBounds(0, 40, 80, 23);
 
         Display.setHighlighter(null);
         Display.setName("Display"); // NOI18N
@@ -524,7 +515,7 @@ public final class SatuSehatMapingDiet extends javax.swing.JDialog {
             }
         });
         FormInput.add(Display);
-        Display.setBounds(99, 70, 625, 23);
+        Display.setBounds(84, 40, 640, 23);
 
         PanelInput.add(FormInput, java.awt.BorderLayout.CENTER);
 
@@ -536,18 +527,15 @@ public final class SatuSehatMapingDiet extends javax.swing.JDialog {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnDietActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDietActionPerformed
-        akses.setform("SatuSehatMapingDiet");
         if (diet == null || !diet.isDisplayable()) {
             diet=new DlgCariDiet(null,false);
             diet.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
             diet.addWindowListener(new WindowAdapter() {
                 @Override
                 public void windowClosed(WindowEvent e) {
-                    if(akses.getform().equals("SatuSehatMapingDiet")){
-                        if(diet.getTable().getSelectedRow()!= -1){
-                            KdDiet.setText(diet.getTable().getValueAt(diet.getTable().getSelectedRow(),0).toString());
-                            NmDiet.setText(diet.getTable().getValueAt(diet.getTable().getSelectedRow(),1).toString());
-                        }
+                    if(diet.getTable().getSelectedRow()!= -1){
+                        KdDiet.setText(diet.getTable().getValueAt(diet.getTable().getSelectedRow(),0).toString());
+                        NmDiet.setText(diet.getTable().getValueAt(diet.getTable().getSelectedRow(),1).toString());
                     }
                     Code.requestFocus();
                     diet=null;
@@ -817,28 +805,28 @@ public final class SatuSehatMapingDiet extends javax.swing.JDialog {
                     case "Laporan 1 (HTML)":
                         htmlContent = new StringBuilder();
                         htmlContent.append("<tr class='isi2'>").
-                                append("<td valign='top' colspan='5' align='center'>").
-                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                    append("<font size='2' face='Tahoma'>MAPPING DIET SATU SEHAT KEMENKES<br><br></font>").
-                                append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Diet</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Diet</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Diet Code</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Diet System</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Diet Display</b></td>").
-                            append("</tr>");
+                                        append("<td valign='top' colspan='5' align='center'>").
+                                            append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                            append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                            append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                            append("<font size='2' face='Tahoma'>MAPPING DIET SATU SEHAT KEMENKES<br><br></font>").
+                                        append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Diet</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Diet</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Diet Code</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Diet System</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Diet Display</b></td>").
+                                    append("</tr>");
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append("<tr class='isi'>").
-                                    append("<td valign='top'>").append(tbDiet.getValueAt(i,0).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbDiet.getValueAt(i,1).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbDiet.getValueAt(i,2).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbDiet.getValueAt(i,3).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbDiet.getValueAt(i,4).toString()).append("</td>").
-                                append("</tr>");
+                                            append("<td valign='top'>").append(tbDiet.getValueAt(i,0).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbDiet.getValueAt(i,1).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbDiet.getValueAt(i,2).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbDiet.getValueAt(i,3).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbDiet.getValueAt(i,4).toString()).append("</td>").
+                                        append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -861,28 +849,28 @@ public final class SatuSehatMapingDiet extends javax.swing.JDialog {
                     case "Laporan 2 (WPS)":
                         htmlContent = new StringBuilder();
                         htmlContent.append("<tr class='isi2'>").
-                                append("<td valign='top' colspan='5' align='center'>").
-                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                    append("<font size='2' face='Tahoma'>MAPPING DIET SATU SEHAT KEMENKES<br><br></font>").
-                                append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Diet</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Diet</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Diet Code</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Diet System</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Diet Display</b></td>").
-                            append("</tr>");
+                                        append("<td valign='top' colspan='5' align='center'>").
+                                            append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                            append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                            append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                            append("<font size='2' face='Tahoma'>MAPPING DIET SATU SEHAT KEMENKES<br><br></font>").
+                                        append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Diet</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Diet</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Diet Code</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Diet System</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Diet Display</b></td>").
+                                    append("</tr>");
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append("<tr class='isi'>").
-                                    append("<td valign='top'>").append(tbDiet.getValueAt(i,0).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbDiet.getValueAt(i,1).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbDiet.getValueAt(i,2).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbDiet.getValueAt(i,3).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbDiet.getValueAt(i,4).toString()).append("</td>").
-                                append("</tr>");
+                                            append("<td valign='top'>").append(tbDiet.getValueAt(i,0).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbDiet.getValueAt(i,1).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbDiet.getValueAt(i,2).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbDiet.getValueAt(i,3).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbDiet.getValueAt(i,4).toString()).append("</td>").
+                                        append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -905,28 +893,28 @@ public final class SatuSehatMapingDiet extends javax.swing.JDialog {
                     case "Laporan 3 (Excel)":
                         htmlContent = new StringBuilder();
                         htmlContent.append("<tr class='isi2'>").
-                                append("<td valign='top' colspan='5' align='center'>").
-                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                    append("<font size='2' face='Tahoma'>MAPPING DIET SATU SEHAT KEMENKES<br><br></font>").
-                                append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Diet</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Diet</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Diet Code</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Diet System</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Diet Display</b></td>").
-                            append("</tr>");
+                                        append("<td valign='top' colspan='5' align='center'>").
+                                            append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                            append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                            append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                            append("<font size='2' face='Tahoma'>MAPPING DIET SATU SEHAT KEMENKES<br><br></font>").
+                                        append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Diet</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Diet</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Diet Code</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Diet System</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Diet Display</b></td>").
+                                    append("</tr>");
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append("<tr class='isi'>").
-                                    append("<td valign='top'>").append(tbDiet.getValueAt(i,0).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbDiet.getValueAt(i,1).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbDiet.getValueAt(i,2).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbDiet.getValueAt(i,3).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbDiet.getValueAt(i,4).toString()).append("</td>").
-                                append("</tr>");
+                                            append("<td valign='top'>").append(tbDiet.getValueAt(i,0).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbDiet.getValueAt(i,1).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbDiet.getValueAt(i,2).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbDiet.getValueAt(i,3).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbDiet.getValueAt(i,4).toString()).append("</td>").
+                                        append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -1023,8 +1011,6 @@ public final class SatuSehatMapingDiet extends javax.swing.JDialog {
 }//GEN-LAST:event_tbDietMouseClicked
 
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
-        runBackground(() ->tampil());
-        emptTeks();
         if(koneksiDB.CARICEPAT().equals("aktif")){
             TCari.getDocument().addDocumentListener(new javax.swing.event.DocumentListener(){
                 @Override
@@ -1081,9 +1067,9 @@ public final class SatuSehatMapingDiet extends javax.swing.JDialog {
         try{
             ps=koneksi.prepareStatement(
                    "select diet.kd_diet,diet.nama_diet,satu_sehat_mapping_diet.code,satu_sehat_mapping_diet.system,satu_sehat_mapping_diet.display "+
-                   "from satu_sehat_mapping_diet inner join diet on satu_sehat_mapping_diet.kd_diet=diet.kd_diet "+
-                   (TCari.getText().equals("")?"":"where diet.kd_diet like ? or diet.nama_diet like ? or "+
-                   "satu_sehat_mapping_diet.code like ? or satu_sehat_mapping_diet.system like ? or satu_sehat_mapping_diet.display like ? ")+"order by diet.nama_diet");
+                   "from satu_sehat_mapping_diet inner join diet on satu_sehat_mapping_diet.kd_diet=diet.kd_diet "+(TCari.getText().equals("")?"":
+                   "where diet.kd_diet like ? or diet.nama_diet like ? or satu_sehat_mapping_diet.code like ? or "+
+                   "satu_sehat_mapping_diet.system like ? or satu_sehat_mapping_diet.display like ? ")+"order by diet.nama_diet");
             try {
                 if(!TCari.getText().equals("")){
                     ps.setString(1,"%"+TCari.getText()+"%");
@@ -1145,7 +1131,7 @@ public final class SatuSehatMapingDiet extends javax.swing.JDialog {
     private void isForm() {
         if (ChkInput.isSelected() == true) {
             ChkInput.setVisible(false);
-            PanelInput.setPreferredSize(new Dimension(WIDTH, 155));
+            PanelInput.setPreferredSize(new Dimension(WIDTH, 95));
             FormInput.setVisible(true);
             ChkInput.setVisible(true);
         } else if (ChkInput.isSelected() == false) {
@@ -1199,8 +1185,8 @@ public final class SatuSehatMapingDiet extends javax.swing.JDialog {
     private widget.Button BtnEdit;
     private widget.Button BtnHapus;
     private widget.Button BtnKeluar;
-    private widget.Button BtnPrint;
     private widget.Button BtnLoinc;
+    private widget.Button BtnPrint;
     private widget.Button BtnSimpan;
     private widget.Button BtnSnomed;
     private widget.CekBox ChkInput;
@@ -1208,21 +1194,20 @@ public final class SatuSehatMapingDiet extends javax.swing.JDialog {
     private widget.TextBox DietSystem;
     private widget.TextBox Display;
     private widget.PanelBiasa FormInput;
-    private widget.Label LCount;
     private widget.TextBox KdDiet;
+    private widget.Label LCount;
     private widget.editorpane LoadHTML;
     private widget.TextBox NmDiet;
+    private javax.swing.JPanel PanelInput;
     private widget.ScrollPane Scroll;
     private widget.TextBox TCari;
     private widget.Button btnDiet;
     private widget.InternalFrame internalFrame1;
-    private widget.Label jLabel4;
     private widget.Label jLabel10;
     private widget.Label jLabel5;
     private widget.Label jLabel6;
     private widget.Label jLabel7;
     private widget.Label jLabel9;
-    private javax.swing.JPanel PanelInput;
     private javax.swing.JPanel jPanel3;
     private widget.panelisi panelGlass8;
     private widget.panelisi panelGlass9;
