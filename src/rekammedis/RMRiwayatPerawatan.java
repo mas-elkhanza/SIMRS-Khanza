@@ -39280,12 +39280,12 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                               "<td width='76%' valign='top'>: ").append(rs2.getString("diagnosis_medis")).append("</td>").append(
                                           "</tr>").append(
                                           "<tr>").append(
-                                              "<td width='24%' valign='top'>Tujuan Tindakan</td>").append(
-                                              "<td width='76%' valign='top'>: ").append((rs2.getString("tujuan_angiografi").equals("Ya")?"&#8730; Angiografi&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("tujuan_phlebectomy").equals("Ya")?"&#8730; Phlebectomy&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("tujuan_dse_tee_endoskopi").equals("Ya")?"&#8730; DSE/TEE/Endoskopi&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("tujuan_ptca_cath_standby_pci").equals("Ya")?"&#8730; PTCA/Cath Standby PCI&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("tujuan_endovenous_laser").equals("Ya")?"&#8730; Endovenous Laser&nbsp;&nbsp;&nbsp;":"")).append("Lain-lain : ").append(rs2.getString("tujuan_lainnya")).append("</td>").append(
-                                          "</tr>").append(
-                                          "<tr>").append(
                                               "<td width='24%' valign='top'>Status Fungsional</td>").append(
                                               "<td width='76%' valign='top'>: ").append(rs2.getString("status_fungsional")).append("</td>").append(
+                                          "</tr>").append(
+                                          "<tr>").append(
+                                              "<td width='24%' valign='top'>Tujuan Tindakan</td>").append(
+                                              "<td width='76%' valign='top'>: ").append((rs2.getString("tujuan_dse_tee_endoskopi").equals("Ya")?"&#8730; DSE/TEE/Endoskopi&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("tujuan_phlebectomy").equals("Ya")?"&#8730; Phlebectomy&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("tujuan_angiografi").equals("Ya")?"&#8730; Angiografi&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("tujuan_endovenous_laser").equals("Ya")?"&#8730; Endovenous Laser&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("tujuan_ptca_cath_standby_pci").equals("Ya")?"&#8730; PTCA/Cath Standby PCI&nbsp;&nbsp;&nbsp;":"")).append("Lain-lain : ").append(rs2.getString("tujuan_lainnya")).append("</td>").append(
                                           "</tr>").append(
                                        "</table>").append(
                                     "</td>").append(
@@ -39303,56 +39303,56 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                               "<td width='76%' valign='top'>: ").append(rs2.getString("status_psikologis")).append(", Keterangan : ").append(rs2.getString("keterangan_status_psikologis")).append("</td>").append(
                                           "</tr>").append(
                                           "<tr>").append(
-                                              "<td width='24%' valign='top'>3. Riwayat Penyakit Dahulu</td>").append(
-                                              "<td width='76%' valign='top'>: ").append((rs2.getString("riwayat_hipertensi").equals("Ya")?"&#8730; Hipertensi&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("riwayat_asma").equals("Ya")?"&#8730; Asma&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("riwayat_diabetes_melitus").equals("Ya")?"&#8730; Diabetes Melitus&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("riwayat_penyakit_jantung_bawaan").equals("Ya")?"&#8730; Penyakit Jantung Bawaan&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("riwayat_penyakit_ginjal").equals("Ya")?"&#8730; Penyakit Ginjal&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("riwayat_kanker").equals("Ya")?"&#8730; Kanker&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("riwayat_operasi").equals("Ya")?"&#8730; Riwayat Operasi&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("riwayat_tuberkulosis").equals("Ya")?"&#8730; Riwayat Tuberkulosis&nbsp;&nbsp;&nbsp;":"")).append("</td>").append(
-                                          "</tr>").append(
-                                          "<tr>").append(
-                                              "<td width='24%' valign='top'>4. Sistem Pernafasan</td>").append(
-                                              "<td width='76%' valign='top'>: ").append("Warna Sputum : ").append(rs2.getString("warna_sputum")).append(", Konsistensi Sputum : ").append(rs2.getString("konsistensi_sputum")).append(", Jumlah Sputum : ").append(rs2.getString("jumlah_sputum")).append(" cc, Lain-lain : ").append(rs2.getString("pernafasan_lainnya")).append("</td>").append(
-                                          "</tr>").append(
-                                          "<tr>").append(
-                                              "<td width='24%' valign='top'>5. Sistem Pencernaan</td>").append(
-                                              "<td width='76%' valign='top'>: ").append("Muntah Darah : ").append(rs2.getString("muntah_darah")).append(", BAB : ").append(rs2.getString("bab")).append("</td>").append(
-                                          "</tr>").append(
-                                          "<tr>").append(
-                                              "<td width='24%' valign='top'>6. Sistem Perkemihan</td>").append(
-                                              "<td width='76%' valign='top'>: ").append("Urin/24 Jam : ").append(rs2.getString("urin_24_jam")).append(" cc").append("</td>").append(
-                                          "</tr>").append(
-                                          "<tr>").append(
-                                              "<td width='24%' valign='top'>7. Riwayat Pengobatan</td>").append(
-                                              "<td width='76%' valign='top'>: ").append("Double Antiplatelet : ").append(rs2.getString("double_antiplatelet")).append(" (Lama Penggunaan : ").append(rs2.getString("lama_double_antiplatelet")).append("), Beta Bloker : ").append(rs2.getString("beta_bloker")).append(" (Lama Penggunaan : ").append(rs2.getString("lama_beta_bloker")).append("), BAB : ").append(rs2.getString("pengobatan_bab")).append(" (Lama Penggunaan : ").append(rs2.getString("lama_pengobatan_bab")).append(")").append("</td>").append(
-                                          "</tr>").append(
-                                          "<tr>").append(
-                                              "<td width='24%' valign='top'>8. Riwayat Alergi</td>").append(
+                                              "<td width='24%' valign='top'>3. Riwayat Alergi</td>").append(
                                               "<td width='76%' valign='top'>: ").append(rs2.getString("alergi")).append("</td>").append(
                                           "</tr>").append(
                                           "<tr>").append(
-                                              "<td width='24%' valign='top'>9. Tanda-tanda Vital</td>").append(
+                                              "<td width='24%' valign='top'>4. Riwayat Penyakit Dahulu</td>").append(
+                                              "<td width='76%' valign='top'>: ").append((rs2.getString("riwayat_diabetes_melitus").equals("Ya")?"&#8730; Diabetes Melitus&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("riwayat_tuberkulosis").equals("Ya")?"&#8730; Tuberkulosis&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("riwayat_hipertensi").equals("Ya")?"&#8730; Hipertensi&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("riwayat_kanker").equals("Ya")?"&#8730; Kanker&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("riwayat_penyakit_jantung_bawaan").equals("Ya")?"&#8730; Jantung Bawaan&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("riwayat_penyakit_ginjal").equals("Ya")?"&#8730; Penyakit Ginjal&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("riwayat_operasi").equals("Ya")?"&#8730; Operasi&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("riwayat_asma").equals("Ya")?"&#8730; Asma&nbsp;&nbsp;&nbsp;":"")).append("</td>").append(
+                                          "</tr>").append(
+                                          "<tr>").append(
+                                              "<td width='24%' valign='top'>5. Sistem Pernafasan</td>").append(
+                                              "<td width='76%' valign='top'>: ").append("Warna Sputum : ").append(rs2.getString("warna_sputum")).append(", Jumlah Sputum : ").append(rs2.getString("jumlah_sputum")).append(" cc, Konsistensi Sputum : ").append(rs2.getString("konsistensi_sputum")).append(", Lain-lain : ").append(rs2.getString("pernafasan_lainnya")).append("</td>").append(
+                                          "</tr>").append(
+                                          "<tr>").append(
+                                              "<td width='24%' valign='top'>6. Sistem Pencernaan</td>").append(
+                                              "<td width='76%' valign='top'>: ").append("Muntah Darah : ").append(rs2.getString("muntah_darah")).append(", BAB : ").append(rs2.getString("bab")).append("</td>").append(
+                                          "</tr>").append(
+                                          "<tr>").append(
+                                              "<td width='24%' valign='top'>7. Sistem Perkemihan</td>").append(
+                                              "<td width='76%' valign='top'>: ").append("Urin/24 Jam : ").append(rs2.getString("urin_24_jam")).append(" cc").append("</td>").append(
+                                          "</tr>").append(
+                                          "<tr>").append(
+                                              "<td width='24%' valign='top'>8. Berat/Tinggi Badan</td>").append(
+                                              "<td width='76%' valign='top'>: ").append(rs2.getString("bb")).append(" Kg / ").append(rs2.getString("tb")).append(" cm").append("</td>").append(
+                                          "</tr>").append(
+                                          "<tr>").append(
+                                              "<td width='24%' valign='top'>9. Riwayat Pengobatan</td>").append(
+                                              "<td width='76%' valign='top'>: ").append("Beta Bloker : ").append(rs2.getString("beta_bloker")).append(" (Lama Penggunaan : ").append(rs2.getString("lama_beta_bloker")).append("), BAB : ").append(rs2.getString("pengobatan_bab")).append(" (Lama Penggunaan : ").append(rs2.getString("lama_pengobatan_bab")).append("), Double Antiplatelet : ").append(rs2.getString("double_antiplatelet")).append(" (Lama Penggunaan : ").append(rs2.getString("lama_double_antiplatelet")).append(")").append("</td>").append(
+                                          "</tr>").append(
+                                          "<tr>").append(
+                                              "<td width='24%' valign='top'>10. Tanda Vital</td>").append(
                                               "<td width='76%' valign='top'>: ").append("TD : ").append(rs2.getString("td")).append(" mmHg, Nadi : ").append(rs2.getString("nadi")).append(" x/menit, Saturasi : ").append(rs2.getString("saturasi")).append(" %, RR : ").append(rs2.getString("rr")).append(" x/menit, Suhu : ").append(rs2.getString("suhu")).append(" &#176;C").append("</td>").append(
                                           "</tr>").append(
                                           "<tr>").append(
-                                              "<td width='24%' valign='top'>10. Tes Allen</td>").append(
-                                              "<td width='76%' valign='top'>: ").append("Radialis Kanan : ").append(rs2.getString("allen_radialis_kanan")).append(", Radialis Kiri : ").append(rs2.getString("allen_radialis_kiri")).append("</td>").append(
+                                              "<td width='24%' valign='top'>11. Tes Allen/Radialis</td>").append(
+                                              "<td width='76%' valign='top'>: ").append("Kanan : ").append(rs2.getString("allen_radialis_kanan")).append(", Kiri : ").append(rs2.getString("allen_radialis_kiri")).append("</td>").append(
                                           "</tr>").append(
                                           "<tr>").append(
-                                              "<td width='24%' valign='top'>11. Arteri Dorsalis Pedis</td>").append(
-                                              "<td width='76%' valign='top'>: ").append("Pedis Kanan : ").append(rs2.getString("dorsalis_pedis_kanan")).append(", Pedis Kiri : ").append(rs2.getString("dorsalis_pedis_kiri")).append("</td>").append(
-                                          "</tr>").append(
-                                          "<tr>").append(
-                                              "<td width='24%' valign='top'>12. Berat Badan</td>").append(
-                                              "<td width='76%' valign='top'>: ").append(rs2.getString("bb")).append(" Kg, Tinggi Badan : ").append(rs2.getString("tb")).append(" cm").append("</td>").append(
+                                              "<td width='24%' valign='top'>12. Arteri Dorsalis Pedis</td>").append(
+                                              "<td width='76%' valign='top'>: ").append("Kanan : ").append(rs2.getString("dorsalis_pedis_kanan")).append(", Kiri : ").append(rs2.getString("dorsalis_pedis_kiri")).append("</td>").append(
                                           "</tr>").append(
                                           "<tr>").append(
                                               "<td width='24%' valign='top'>13. Keluhan Nyeri</td>").append(
-                                              "<td width='76%' valign='top'>: ").append(rs2.getString("nyeri")).append(", Lokasi : ").append(rs2.getString("lokasi_nyeri")).append(", Pencetus (P) : ").append(rs2.getString("pencetus_nyeri")).append(", Kualitas (Q) : ").append(rs2.getString("kualitas_nyeri")).append(", Penjalaran (R) : ").append(rs2.getString("penjalaran_nyeri")).append(" ").append(rs2.getString("penjalaran_nyeri_ke")).append(", Skala (S) : ").append(rs2.getString("skala_nyeri")).append(", Lamanya (T) : ").append(rs2.getString("lama_nyeri")).append(" menit").append("</td>").append(
+                                              "<td width='76%' valign='top'>: ").append(rs2.getString("nyeri")).append(", Lokasi : ").append(rs2.getString("lokasi_nyeri")).append(", Pencetus (P) : ").append(rs2.getString("pencetus_nyeri")).append(", Skala (S) : ").append(rs2.getString("skala_nyeri")).append(", Kualitas (Q) : ").append(rs2.getString("kualitas_nyeri")).append(", Lamanya (T) : ").append(rs2.getString("lama_nyeri")).append(" menit, Penjalaran (R) : ").append(rs2.getString("penjalaran_nyeri")).append(" ").append(rs2.getString("penjalaran_nyeri_ke")).append("</td>").append(
                                           "</tr>").append(
                                           "<tr>").append(
                                               "<td width='24%' valign='top'>14. Kebutuhan Edukasi</td>").append(
-                                              "<td width='76%' valign='top'>: ").append((rs2.getString("edukasi_obat").equals("Ya")?"&#8730; Obat-obatan&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("edukasi_diet_nutrisi").equals("Ya")?"&#8730; Diet Dan Nutrisi&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("edukasi_diagnosa_manajemen").equals("Ya")?"&#8730; Diagnosa Dan Manajemen&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("edukasi_perawatan_luka").equals("Ya")?"&#8730; Perawatan Luka&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("edukasi_rehabilitasi").equals("Ya")?"&#8730; Rehabilitasi&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("edukasi_manajemen_nyeri").equals("Ya")?"&#8730; Manajemen Nyeri&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("edukasi_diagnostik_non_invasif").equals("Ya")?"&#8730; Diagnostik Non Invasif&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("edukasi_intervensi_non_bedah").equals("Ya")?"&#8730; Intervensi Non Bedah&nbsp;&nbsp;&nbsp;":"")).append("Lain-lain : ").append(rs2.getString("edukasi_lainnya")).append("</td>").append(
+                                              "<td width='76%' valign='top'>: ").append((rs2.getString("edukasi_diagnostik_non_invasif").equals("Ya")?"&#8730; Diagnostik Non Invasif&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("edukasi_manajemen_nyeri").equals("Ya")?"&#8730; Manajemen Nyeri&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("edukasi_obat").equals("Ya")?"&#8730; Obat-obatan&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("edukasi_rehabilitasi").equals("Ya")?"&#8730; Rehabilitasi&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("edukasi_diagnosa_manajemen").equals("Ya")?"&#8730; Diagnosa &amp; Manajemen&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("edukasi_diet_nutrisi").equals("Ya")?"&#8730; Diet Dan Nutrisi&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("edukasi_perawatan_luka").equals("Ya")?"&#8730; Perawatan Luka&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("edukasi_intervensi_non_bedah").equals("Ya")?"&#8730; Intervensi&nbsp;&nbsp;&nbsp;":"")).append("Lain-lain : ").append(rs2.getString("edukasi_lainnya")).append("</td>").append(
                                           "</tr>").append(
                                           "<tr>").append(
                                               "<td width='24%' valign='top'>15. Laboratorium</td>").append(
-                                              "<td width='76%' valign='top'>: ").append("Hb : ").append(rs2.getString("lab_hb")).append(", Ht : ").append(rs2.getString("lab_ht")).append(", Leukosit : ").append(rs2.getString("lab_leukosit")).append(", Na : ").append(rs2.getString("lab_natrium")).append(", Ur : ").append(rs2.getString("lab_ureum")).append(", Cr : ").append(rs2.getString("lab_kreatinin")).append(", HBsAg : ").append(rs2.getString("lab_hbsag")).append(", K : ").append(rs2.getString("lab_kalium")).append(", Anti HCV : ").append(rs2.getString("lab_anti_hcv")).append(", PT/INR : ").append(rs2.getString("lab_pt_inr")).append(", PT/APTT : ").append(rs2.getString("lab_pt_aptt")).append(", GDS : ").append(rs2.getString("lab_gds")).append("</td>").append(
+                                              "<td width='76%' valign='top'>: ").append("PT/INR : ").append(rs2.getString("lab_pt_inr")).append(", Ht : ").append(rs2.getString("lab_ht")).append(", Leukosit : ").append(rs2.getString("lab_leukosit")).append(", Na : ").append(rs2.getString("lab_natrium")).append(", GDS : ").append(rs2.getString("lab_gds")).append(", Cr : ").append(rs2.getString("lab_kreatinin")).append(", HBsAg : ").append(rs2.getString("lab_hbsag")).append(", K : ").append(rs2.getString("lab_kalium")).append(", Anti HCV : ").append(rs2.getString("lab_anti_hcv")).append(", Hb : ").append(rs2.getString("lab_hb")).append(", PT/APTT : ").append(rs2.getString("lab_pt_aptt")).append(", Ur : ").append(rs2.getString("lab_ureum")).append("</td>").append(
                                           "</tr>").append(
                                           "<tr>").append(
                                               "<td width='24%' valign='top'>16. Skrining Jatuh</td>").append(
@@ -39370,7 +39370,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                        "III. MASALAH KEPERAWATAN").append(  
                                        "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").append(
                                           "<tr>").append(
-                                              "<td width='100%' valign='top'>").append((rs2.getString("masalah_penurunan_curah_jantung").equals("Ya")?"&#8730; Penurunan Curah Jantung&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("masalah_penurunan_perfusi_jantung").equals("Ya")?"&#8730; Penurunan Perfusi Jantung&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("masalah_nyeri").equals("Ya")?"&#8730; Nyeri&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("masalah_risiko_tinggi_infeksi").equals("Ya")?"&#8730; Risiko Tinggi Infeksi&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("masalah_risiko_perdarahan").equals("Ya")?"&#8730; Risiko Perdarahan&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("masalah_risiko_jatuh").equals("Ya")?"&#8730; Risiko Jatuh&nbsp;&nbsp;&nbsp;":"")).append("</td>").append(
+                                              "<td width='100%' valign='top'>").append((rs2.getString("masalah_penurunan_curah_jantung").equals("Ya")?"&#8730; Penurunan Curah Jantung&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("masalah_risiko_tinggi_infeksi").equals("Ya")?"&#8730; Risiko Tinggi Infeksi&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("masalah_risiko_perdarahan").equals("Ya")?"&#8730; Risiko Perdarahan&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("masalah_nyeri").equals("Ya")?"&#8730; Nyeri&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("masalah_penurunan_perfusi_jantung").equals("Ya")?"&#8730; Penurunan Perfusi Jantung&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("masalah_risiko_jatuh").equals("Ya")?"&#8730; Risiko Jatuh&nbsp;&nbsp;&nbsp;":"")).append("</td>").append(
                                           "</tr>").append(
                                        "</table>").append(
                                     "</td>").append(
@@ -39380,7 +39380,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                        "IV. RENCANA TINDAKAN KEPERAWATAN (MANDIRI)").append(  
                                        "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").append(
                                           "<tr>").append(
-                                              "<td width='100%' valign='top'>").append((rs2.getString("rencana_manajemen_nyeri").equals("Ya")?"&#8730; Manajemen Nyeri&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("rencana_monitoring_perdarahan").equals("Ya")?"&#8730; Monitoring Perdarahan&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("rencana_monitoring_ttv").equals("Ya")?"&#8730; Monitoring Tanda-tanda Vital&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("rencana_monitoring_kesadaran").equals("Ya")?"&#8730; Monitoring Perubahan Kesadaran&nbsp;&nbsp;&nbsp;":"")).append("Lain-lain : ").append(rs2.getString("rencana_lainnya")).append("</td>").append(
+                                              "<td width='100%' valign='top'>").append((rs2.getString("rencana_manajemen_nyeri").equals("Ya")?"&#8730; Manajemen Nyeri&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("rencana_monitoring_kesadaran").equals("Ya")?"&#8730; Monitoring Kesadaran&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("rencana_monitoring_perdarahan").equals("Ya")?"&#8730; Monitoring Perdarahan&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("rencana_monitoring_ttv").equals("Ya")?"&#8730; Monitoring Tanda Vital&nbsp;&nbsp;&nbsp;":"")).append("Lain-lain : ").append(rs2.getString("rencana_lainnya")).append("</td>").append(
                                           "</tr>").append(
                                        "</table>").append(
                                     "</td>").append(

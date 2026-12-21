@@ -254,7 +254,7 @@ CREATE TABLE `alergi_pasien` (
 
 LOCK TABLES `alergi_pasien` WRITE;
 /*!40000 ALTER TABLE `alergi_pasien` DISABLE KEYS */;
-INSERT INTO `alergi_pasien` VALUES ('000055','ok, siap'),('000063','1');
+INSERT INTO `alergi_pasien` VALUES ('000013','5'),('000055','ok, siap'),('000063','1');
 /*!40000 ALTER TABLE `alergi_pasien` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -23394,6 +23394,7 @@ CREATE TABLE `penilaian_awal_keperawatan_invasif_non_bedah` (
 
 LOCK TABLES `penilaian_awal_keperawatan_invasif_non_bedah` WRITE;
 /*!40000 ALTER TABLE `penilaian_awal_keperawatan_invasif_non_bedah` DISABLE KEYS */;
+INSERT INTO `penilaian_awal_keperawatan_invasif_non_bedah` VALUES ('2026/04/07/000001','2026-12-21 09:09:13','Autoanamnesis','120000134','1','Tidak','Tidak','Tidak','Tidak','Tidak','2','Menggunakan Kursi Roda','3	','Gelisah','4','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','6','Kental','7','8','Tidak','Darah Segar','9','Tidak','14','Tidak','12','Tidak','13','5','15','16','17','18','19','Tidak Adekuat','Tidak Adekuat','Tidak Adekuat','Tidak Adekuat','10','11','Tidak','20','21','22','23','24','Tidak','25','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','26','36','28','29','30','38','32','33','34','35','27','37','31','39','Risiko Rendah','Tidak Ada','40','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','41','','','','','','','','','','','','','','','','','','','','','','','','','','','','');
 /*!40000 ALTER TABLE `penilaian_awal_keperawatan_invasif_non_bedah` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -49851,4 +49852,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-21  8:54:07
+-- Dump completed on 2026-12-21  9:15:36

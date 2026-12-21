@@ -140,15 +140,15 @@ public final class RMPenilaianAwalKeperawatanInvasifNonBedah extends javax.swing
             }else if(i==9){
                 column.setPreferredWidth(200);
             }else if(i==10){
-                column.setPreferredWidth(76);
+                column.setPreferredWidth(70);
             }else if(i==11){
-                column.setPreferredWidth(82);
+                column.setPreferredWidth(70);
             }else if(i==12){
-                column.setPreferredWidth(119);
+                column.setPreferredWidth(70);
             }else if(i==13){
-                column.setPreferredWidth(144);
+                column.setPreferredWidth(70);
             }else if(i==14){
-                column.setPreferredWidth(113);
+                column.setPreferredWidth(70);
             }else if(i==15){
                 column.setPreferredWidth(156);
             }else if(i==16){
@@ -160,21 +160,21 @@ public final class RMPenilaianAwalKeperawatanInvasifNonBedah extends javax.swing
             }else if(i==19){
                 column.setPreferredWidth(187);
             }else if(i==20){
-                column.setPreferredWidth(125);
+                column.setPreferredWidth(70);
             }else if(i==21){
-                column.setPreferredWidth(88);
+                column.setPreferredWidth(70);
             }else if(i==22){
-                column.setPreferredWidth(162);
+                column.setPreferredWidth(70);
             }else if(i==23){
-                column.setPreferredWidth(206);
+                column.setPreferredWidth(70);
             }else if(i==24){
-                column.setPreferredWidth(156);
+                column.setPreferredWidth(70);
             }else if(i==25){
-                column.setPreferredWidth(100);
+                column.setPreferredWidth(70);
             }else if(i==26){
-                column.setPreferredWidth(107);
+                column.setPreferredWidth(70);
             }else if(i==27){
-                column.setPreferredWidth(138);
+                column.setPreferredWidth(70);
             }else if(i==28){
                 column.setPreferredWidth(88);
             }else if(i==29){
@@ -184,21 +184,21 @@ public final class RMPenilaianAwalKeperawatanInvasifNonBedah extends javax.swing
             }else if(i==31){
                 column.setPreferredWidth(125);
             }else if(i==32){
-                column.setPreferredWidth(88);
+                column.setPreferredWidth(70);
             }else if(i==33){
                 column.setPreferredWidth(60);
             }else if(i==34){
                 column.setPreferredWidth(113);
             }else if(i==35){
-                column.setPreferredWidth(131);
+                column.setPreferredWidth(70);
             }else if(i==36){
                 column.setPreferredWidth(231);
             }else if(i==37){
-                column.setPreferredWidth(82);
+                column.setPreferredWidth(70);
             }else if(i==38){
                 column.setPreferredWidth(181);
             }else if(i==39){
-                column.setPreferredWidth(100);
+                column.setPreferredWidth(70);
             }else if(i==40){
                 column.setPreferredWidth(200);
             }else if(i==41){
@@ -226,7 +226,7 @@ public final class RMPenilaianAwalKeperawatanInvasifNonBedah extends javax.swing
             }else if(i==52){
                 column.setPreferredWidth(60);
             }else if(i==53){
-                column.setPreferredWidth(94);
+                column.setPreferredWidth(70);
             }else if(i==54){
                 column.setPreferredWidth(88);
             }else if(i==55){
@@ -238,25 +238,25 @@ public final class RMPenilaianAwalKeperawatanInvasifNonBedah extends javax.swing
             }else if(i==58){
                 column.setPreferredWidth(138);
             }else if(i==59){
-                column.setPreferredWidth(138);
+                column.setPreferredWidth(70);
             }else if(i==60){
                 column.setPreferredWidth(131);
             }else if(i==61){
-                column.setPreferredWidth(131);
+                column.setPreferredWidth(70);
             }else if(i==62){
-                column.setPreferredWidth(162);
+                column.setPreferredWidth(70);
             }else if(i==63){
-                column.setPreferredWidth(200);
+                column.setPreferredWidth(70);
             }else if(i==64){
-                column.setPreferredWidth(150);
+                column.setPreferredWidth(70);
             }else if(i==65){
-                column.setPreferredWidth(138);
+                column.setPreferredWidth(70);
             }else if(i==66){
-                column.setPreferredWidth(156);
+                column.setPreferredWidth(70);
             }else if(i==67){
-                column.setPreferredWidth(200);
+                column.setPreferredWidth(70);
             }else if(i==68){
-                column.setPreferredWidth(187);
+                column.setPreferredWidth(70);
             }else if(i==69){
                 column.setPreferredWidth(107);
             }else if(i==70){
@@ -288,29 +288,29 @@ public final class RMPenilaianAwalKeperawatanInvasifNonBedah extends javax.swing
             }else if(i==83){
                 column.setPreferredWidth(88);
             }else if(i==84){
-                column.setPreferredWidth(76);
+                column.setPreferredWidth(70);
             }else if(i==85){
                 column.setPreferredWidth(200);
             }else if(i==86){
-                column.setPreferredWidth(206);
+                column.setPreferredWidth(70);
             }else if(i==87){
-                column.setPreferredWidth(218);
+                column.setPreferredWidth(70);
             }else if(i==88){
-                column.setPreferredWidth(94);
+                column.setPreferredWidth(70);
             }else if(i==89){
-                column.setPreferredWidth(193);
+                column.setPreferredWidth(70);
             }else if(i==90){
-                column.setPreferredWidth(169);
+                column.setPreferredWidth(70);
             }else if(i==91){
-                column.setPreferredWidth(138);
+                column.setPreferredWidth(70);
             }else if(i==92){
-                column.setPreferredWidth(156);
+                column.setPreferredWidth(70);
             }else if(i==93){
-                column.setPreferredWidth(193);
+                column.setPreferredWidth(70);
             }else if(i==94){
-                column.setPreferredWidth(237);
+                column.setPreferredWidth(70);
             }else if(i==95){
-                column.setPreferredWidth(249);
+                column.setPreferredWidth(70);
             }else if(i==96){
                 column.setPreferredWidth(200);
             }
@@ -3904,26 +3904,24 @@ public final class RMPenilaianAwalKeperawatanInvasifNonBedah extends javax.swing
             param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),6).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),5).toString():finger)+"\n"+Valid.SetTgl3(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString()));
             Valid.MyReportqry("rptCetakPenilaianAwalKeperawatanInvasifNonBedah.jasper","report","::[ Formulir Pengkajian Awal Keperawatan Tindakan Invasif Non Bedah ]::",
                 "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.jk,pasien.tgl_lahir,reg_periksa.tgl_registrasi,reg_periksa.jam_reg,penilaian_awal_keperawatan_invasif_non_bedah.tanggal,penilaian_awal_keperawatan_invasif_non_bedah.informasi,penilaian_awal_keperawatan_invasif_non_bedah.nip,penilaian_awal_keperawatan_invasif_non_bedah.diagnosis_medis,"+
-                "penilaian_awal_keperawatan_invasif_non_bedah.tujuan_angiografi,penilaian_awal_keperawatan_invasif_non_bedah.tujuan_phlebectomy,penilaian_awal_keperawatan_invasif_non_bedah.tujuan_dse_tee_endoskopi,penilaian_awal_keperawatan_invasif_non_bedah.tujuan_ptca_cath_standby_pci,"+
-                "penilaian_awal_keperawatan_invasif_non_bedah.tujuan_endovenous_laser,penilaian_awal_keperawatan_invasif_non_bedah.tujuan_lainnya,penilaian_awal_keperawatan_invasif_non_bedah.status_fungsional,penilaian_awal_keperawatan_invasif_non_bedah.keluhan_utama,penilaian_awal_keperawatan_invasif_non_bedah.status_psikologis,"+
-                "penilaian_awal_keperawatan_invasif_non_bedah.keterangan_status_psikologis,penilaian_awal_keperawatan_invasif_non_bedah.riwayat_hipertensi,penilaian_awal_keperawatan_invasif_non_bedah.riwayat_asma,penilaian_awal_keperawatan_invasif_non_bedah.riwayat_diabetes_melitus,penilaian_awal_keperawatan_invasif_non_bedah.riwayat_penyakit_jantung_bawaan,"+
-                "penilaian_awal_keperawatan_invasif_non_bedah.riwayat_penyakit_ginjal,penilaian_awal_keperawatan_invasif_non_bedah.riwayat_kanker,penilaian_awal_keperawatan_invasif_non_bedah.riwayat_operasi,penilaian_awal_keperawatan_invasif_non_bedah.riwayat_tuberkulosis,penilaian_awal_keperawatan_invasif_non_bedah.warna_sputum,"+
-                "penilaian_awal_keperawatan_invasif_non_bedah.konsistensi_sputum,penilaian_awal_keperawatan_invasif_non_bedah.jumlah_sputum,penilaian_awal_keperawatan_invasif_non_bedah.pernafasan_lainnya,penilaian_awal_keperawatan_invasif_non_bedah.muntah_darah,penilaian_awal_keperawatan_invasif_non_bedah.bab,"+
-                "penilaian_awal_keperawatan_invasif_non_bedah.urin_24_jam,penilaian_awal_keperawatan_invasif_non_bedah.double_antiplatelet,penilaian_awal_keperawatan_invasif_non_bedah.lama_double_antiplatelet,penilaian_awal_keperawatan_invasif_non_bedah.beta_bloker,penilaian_awal_keperawatan_invasif_non_bedah.lama_beta_bloker,"+
-                "penilaian_awal_keperawatan_invasif_non_bedah.pengobatan_bab,penilaian_awal_keperawatan_invasif_non_bedah.lama_pengobatan_bab,penilaian_awal_keperawatan_invasif_non_bedah.alergi,penilaian_awal_keperawatan_invasif_non_bedah.td,penilaian_awal_keperawatan_invasif_non_bedah.nadi,"+
-                "penilaian_awal_keperawatan_invasif_non_bedah.saturasi,penilaian_awal_keperawatan_invasif_non_bedah.rr,penilaian_awal_keperawatan_invasif_non_bedah.suhu,penilaian_awal_keperawatan_invasif_non_bedah.allen_radialis_kanan,penilaian_awal_keperawatan_invasif_non_bedah.allen_radialis_kiri,"+
-                "penilaian_awal_keperawatan_invasif_non_bedah.dorsalis_pedis_kanan,penilaian_awal_keperawatan_invasif_non_bedah.dorsalis_pedis_kiri,penilaian_awal_keperawatan_invasif_non_bedah.bb,penilaian_awal_keperawatan_invasif_non_bedah.tb,penilaian_awal_keperawatan_invasif_non_bedah.nyeri,"+
-                "penilaian_awal_keperawatan_invasif_non_bedah.lokasi_nyeri,penilaian_awal_keperawatan_invasif_non_bedah.pencetus_nyeri,penilaian_awal_keperawatan_invasif_non_bedah.skala_nyeri,penilaian_awal_keperawatan_invasif_non_bedah.kualitas_nyeri,penilaian_awal_keperawatan_invasif_non_bedah.lama_nyeri,"+
-                "penilaian_awal_keperawatan_invasif_non_bedah.penjalaran_nyeri,penilaian_awal_keperawatan_invasif_non_bedah.penjalaran_nyeri_ke,penilaian_awal_keperawatan_invasif_non_bedah.edukasi_obat,penilaian_awal_keperawatan_invasif_non_bedah.edukasi_diet_nutrisi,penilaian_awal_keperawatan_invasif_non_bedah.edukasi_diagnosa_manajemen,"+
-                "penilaian_awal_keperawatan_invasif_non_bedah.edukasi_perawatan_luka,penilaian_awal_keperawatan_invasif_non_bedah.edukasi_rehabilitasi,penilaian_awal_keperawatan_invasif_non_bedah.edukasi_manajemen_nyeri,penilaian_awal_keperawatan_invasif_non_bedah.edukasi_diagnostik_non_invasif,penilaian_awal_keperawatan_invasif_non_bedah.edukasi_intervensi_non_bedah,"+
-                "penilaian_awal_keperawatan_invasif_non_bedah.edukasi_lainnya,penilaian_awal_keperawatan_invasif_non_bedah.lab_hb,penilaian_awal_keperawatan_invasif_non_bedah.lab_ht,penilaian_awal_keperawatan_invasif_non_bedah.lab_leukosit,penilaian_awal_keperawatan_invasif_non_bedah.lab_natrium,"+
-                "penilaian_awal_keperawatan_invasif_non_bedah.lab_ureum,penilaian_awal_keperawatan_invasif_non_bedah.lab_kreatinin,penilaian_awal_keperawatan_invasif_non_bedah.lab_hbsag,penilaian_awal_keperawatan_invasif_non_bedah.lab_kalium,penilaian_awal_keperawatan_invasif_non_bedah.lab_anti_hcv,"+
-                "penilaian_awal_keperawatan_invasif_non_bedah.lab_pt_inr,penilaian_awal_keperawatan_invasif_non_bedah.lab_pt_aptt,penilaian_awal_keperawatan_invasif_non_bedah.lab_gds,penilaian_awal_keperawatan_invasif_non_bedah.skor_risiko_jatuh,penilaian_awal_keperawatan_invasif_non_bedah.risiko_jatuh,"+
-                "penilaian_awal_keperawatan_invasif_non_bedah.hasil_echo,penilaian_awal_keperawatan_invasif_non_bedah.kesan_echo,penilaian_awal_keperawatan_invasif_non_bedah.masalah_penurunan_curah_jantung,penilaian_awal_keperawatan_invasif_non_bedah.masalah_penurunan_perfusi_jantung,penilaian_awal_keperawatan_invasif_non_bedah.masalah_nyeri,"+
-                "penilaian_awal_keperawatan_invasif_non_bedah.masalah_risiko_tinggi_infeksi,penilaian_awal_keperawatan_invasif_non_bedah.masalah_risiko_perdarahan,penilaian_awal_keperawatan_invasif_non_bedah.masalah_risiko_jatuh,penilaian_awal_keperawatan_invasif_non_bedah.rencana_manajemen_nyeri,penilaian_awal_keperawatan_invasif_non_bedah.rencana_monitoring_perdarahan,"+
-                "penilaian_awal_keperawatan_invasif_non_bedah.rencana_monitoring_ttv,penilaian_awal_keperawatan_invasif_non_bedah.rencana_monitoring_kesadaran,penilaian_awal_keperawatan_invasif_non_bedah.rencana_lainnya,petugas.nama "+
-                "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                "inner join penilaian_awal_keperawatan_invasif_non_bedah on reg_periksa.no_rawat=penilaian_awal_keperawatan_invasif_non_bedah.no_rawat inner join petugas on penilaian_awal_keperawatan_invasif_non_bedah.nip=petugas.nip where penilaian_awal_keperawatan_invasif_non_bedah.no_rawat='"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()+"'",param
+                "penilaian_awal_keperawatan_invasif_non_bedah.tujuan_angiografi,penilaian_awal_keperawatan_invasif_non_bedah.tujuan_phlebectomy,penilaian_awal_keperawatan_invasif_non_bedah.tujuan_dse_tee_endoskopi,penilaian_awal_keperawatan_invasif_non_bedah.tujuan_ptca_cath_standby_pci,penilaian_awal_keperawatan_invasif_non_bedah.tujuan_endovenous_laser,"+
+                "penilaian_awal_keperawatan_invasif_non_bedah.tujuan_lainnya,penilaian_awal_keperawatan_invasif_non_bedah.status_fungsional,penilaian_awal_keperawatan_invasif_non_bedah.keluhan_utama,penilaian_awal_keperawatan_invasif_non_bedah.status_psikologis,penilaian_awal_keperawatan_invasif_non_bedah.keterangan_status_psikologis,"+
+                "penilaian_awal_keperawatan_invasif_non_bedah.riwayat_hipertensi,penilaian_awal_keperawatan_invasif_non_bedah.riwayat_asma,penilaian_awal_keperawatan_invasif_non_bedah.riwayat_diabetes_melitus,penilaian_awal_keperawatan_invasif_non_bedah.riwayat_penyakit_jantung_bawaan,penilaian_awal_keperawatan_invasif_non_bedah.riwayat_penyakit_ginjal,"+
+                "penilaian_awal_keperawatan_invasif_non_bedah.riwayat_kanker,penilaian_awal_keperawatan_invasif_non_bedah.riwayat_operasi,penilaian_awal_keperawatan_invasif_non_bedah.riwayat_tuberkulosis,penilaian_awal_keperawatan_invasif_non_bedah.warna_sputum,penilaian_awal_keperawatan_invasif_non_bedah.konsistensi_sputum,penilaian_awal_keperawatan_invasif_non_bedah.jumlah_sputum,"+
+                "penilaian_awal_keperawatan_invasif_non_bedah.pernafasan_lainnya,penilaian_awal_keperawatan_invasif_non_bedah.muntah_darah,penilaian_awal_keperawatan_invasif_non_bedah.bab,penilaian_awal_keperawatan_invasif_non_bedah.urin_24_jam,penilaian_awal_keperawatan_invasif_non_bedah.double_antiplatelet,penilaian_awal_keperawatan_invasif_non_bedah.lama_double_antiplatelet,"+
+                "penilaian_awal_keperawatan_invasif_non_bedah.beta_bloker,penilaian_awal_keperawatan_invasif_non_bedah.lama_beta_bloker,penilaian_awal_keperawatan_invasif_non_bedah.pengobatan_bab,penilaian_awal_keperawatan_invasif_non_bedah.lama_pengobatan_bab,penilaian_awal_keperawatan_invasif_non_bedah.alergi,penilaian_awal_keperawatan_invasif_non_bedah.td,"+
+                "penilaian_awal_keperawatan_invasif_non_bedah.nadi,penilaian_awal_keperawatan_invasif_non_bedah.saturasi,penilaian_awal_keperawatan_invasif_non_bedah.rr,penilaian_awal_keperawatan_invasif_non_bedah.suhu,penilaian_awal_keperawatan_invasif_non_bedah.allen_radialis_kanan,penilaian_awal_keperawatan_invasif_non_bedah.allen_radialis_kiri,"+
+                "penilaian_awal_keperawatan_invasif_non_bedah.dorsalis_pedis_kanan,penilaian_awal_keperawatan_invasif_non_bedah.dorsalis_pedis_kiri,penilaian_awal_keperawatan_invasif_non_bedah.bb,penilaian_awal_keperawatan_invasif_non_bedah.tb,penilaian_awal_keperawatan_invasif_non_bedah.nyeri,penilaian_awal_keperawatan_invasif_non_bedah.lokasi_nyeri,"+
+                "penilaian_awal_keperawatan_invasif_non_bedah.pencetus_nyeri,penilaian_awal_keperawatan_invasif_non_bedah.skala_nyeri,penilaian_awal_keperawatan_invasif_non_bedah.kualitas_nyeri,penilaian_awal_keperawatan_invasif_non_bedah.lama_nyeri,penilaian_awal_keperawatan_invasif_non_bedah.penjalaran_nyeri,penilaian_awal_keperawatan_invasif_non_bedah.penjalaran_nyeri_ke,"+
+                "penilaian_awal_keperawatan_invasif_non_bedah.edukasi_obat,penilaian_awal_keperawatan_invasif_non_bedah.edukasi_diet_nutrisi,penilaian_awal_keperawatan_invasif_non_bedah.edukasi_diagnosa_manajemen,penilaian_awal_keperawatan_invasif_non_bedah.edukasi_perawatan_luka,penilaian_awal_keperawatan_invasif_non_bedah.edukasi_rehabilitasi,"+
+                "penilaian_awal_keperawatan_invasif_non_bedah.edukasi_manajemen_nyeri,penilaian_awal_keperawatan_invasif_non_bedah.edukasi_diagnostik_non_invasif,penilaian_awal_keperawatan_invasif_non_bedah.edukasi_intervensi_non_bedah,penilaian_awal_keperawatan_invasif_non_bedah.edukasi_lainnya,penilaian_awal_keperawatan_invasif_non_bedah.lab_hb,"+
+                "penilaian_awal_keperawatan_invasif_non_bedah.lab_ht,penilaian_awal_keperawatan_invasif_non_bedah.lab_leukosit,penilaian_awal_keperawatan_invasif_non_bedah.lab_natrium,penilaian_awal_keperawatan_invasif_non_bedah.lab_ureum,penilaian_awal_keperawatan_invasif_non_bedah.lab_kreatinin,penilaian_awal_keperawatan_invasif_non_bedah.lab_hbsag,"+
+                "penilaian_awal_keperawatan_invasif_non_bedah.lab_kalium,penilaian_awal_keperawatan_invasif_non_bedah.lab_anti_hcv,penilaian_awal_keperawatan_invasif_non_bedah.lab_pt_inr,penilaian_awal_keperawatan_invasif_non_bedah.lab_pt_aptt,penilaian_awal_keperawatan_invasif_non_bedah.lab_gds,penilaian_awal_keperawatan_invasif_non_bedah.skor_risiko_jatuh,"+
+                "penilaian_awal_keperawatan_invasif_non_bedah.risiko_jatuh,penilaian_awal_keperawatan_invasif_non_bedah.hasil_echo,penilaian_awal_keperawatan_invasif_non_bedah.kesan_echo,penilaian_awal_keperawatan_invasif_non_bedah.masalah_penurunan_curah_jantung,penilaian_awal_keperawatan_invasif_non_bedah.masalah_penurunan_perfusi_jantung,"+
+                "penilaian_awal_keperawatan_invasif_non_bedah.masalah_nyeri,penilaian_awal_keperawatan_invasif_non_bedah.masalah_risiko_tinggi_infeksi,penilaian_awal_keperawatan_invasif_non_bedah.masalah_risiko_perdarahan,penilaian_awal_keperawatan_invasif_non_bedah.masalah_risiko_jatuh,penilaian_awal_keperawatan_invasif_non_bedah.rencana_manajemen_nyeri,"+
+                "penilaian_awal_keperawatan_invasif_non_bedah.rencana_monitoring_perdarahan,penilaian_awal_keperawatan_invasif_non_bedah.rencana_monitoring_ttv,penilaian_awal_keperawatan_invasif_non_bedah.rencana_monitoring_kesadaran,penilaian_awal_keperawatan_invasif_non_bedah.rencana_lainnya,petugas.nama from reg_periksa "+
+                "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join penilaian_awal_keperawatan_invasif_non_bedah on reg_periksa.no_rawat=penilaian_awal_keperawatan_invasif_non_bedah.no_rawat inner join petugas on penilaian_awal_keperawatan_invasif_non_bedah.nip=petugas.nip "+
+                "where penilaian_awal_keperawatan_invasif_non_bedah.no_rawat='"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()+"'",param
             );
         }else{
             JOptionPane.showMessageDialog(rootPane,"Silahkan anda pilih data terlebih dahulu..!!");
@@ -3957,28 +3955,26 @@ public final class RMPenilaianAwalKeperawatanInvasifNonBedah extends javax.swing
                 param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
                 param.put("finger","#1A");
                 if(Valid.MyReportqryPDF2("rptCetakPenilaianAwalKeperawatanInvasifNonBedahTTE.jasper","report","::[ Formulir Pengkajian Awal Keperawatan Tindakan Invasif Non Bedah ]::",
-                    "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.jk,pasien.tgl_lahir,reg_periksa.tgl_registrasi,reg_periksa.jam_reg,penilaian_awal_keperawatan_invasif_non_bedah.tanggal,penilaian_awal_keperawatan_invasif_non_bedah.informasi,penilaian_awal_keperawatan_invasif_non_bedah.nip,"+
-                    "penilaian_awal_keperawatan_invasif_non_bedah.diagnosis_medis,penilaian_awal_keperawatan_invasif_non_bedah.tujuan_angiografi,penilaian_awal_keperawatan_invasif_non_bedah.tujuan_phlebectomy,penilaian_awal_keperawatan_invasif_non_bedah.tujuan_dse_tee_endoskopi,penilaian_awal_keperawatan_invasif_non_bedah.tujuan_ptca_cath_standby_pci,"+
-                    "penilaian_awal_keperawatan_invasif_non_bedah.tujuan_endovenous_laser,penilaian_awal_keperawatan_invasif_non_bedah.tujuan_lainnya,penilaian_awal_keperawatan_invasif_non_bedah.status_fungsional,penilaian_awal_keperawatan_invasif_non_bedah.keluhan_utama,penilaian_awal_keperawatan_invasif_non_bedah.status_psikologis,"+
-                    "penilaian_awal_keperawatan_invasif_non_bedah.keterangan_status_psikologis,penilaian_awal_keperawatan_invasif_non_bedah.riwayat_hipertensi,penilaian_awal_keperawatan_invasif_non_bedah.riwayat_asma,penilaian_awal_keperawatan_invasif_non_bedah.riwayat_diabetes_melitus,penilaian_awal_keperawatan_invasif_non_bedah.riwayat_penyakit_jantung_bawaan,"+
-                    "penilaian_awal_keperawatan_invasif_non_bedah.riwayat_penyakit_ginjal,penilaian_awal_keperawatan_invasif_non_bedah.riwayat_kanker,penilaian_awal_keperawatan_invasif_non_bedah.riwayat_operasi,penilaian_awal_keperawatan_invasif_non_bedah.riwayat_tuberkulosis,penilaian_awal_keperawatan_invasif_non_bedah.warna_sputum,"+
-                    "penilaian_awal_keperawatan_invasif_non_bedah.konsistensi_sputum,penilaian_awal_keperawatan_invasif_non_bedah.jumlah_sputum,penilaian_awal_keperawatan_invasif_non_bedah.pernafasan_lainnya,penilaian_awal_keperawatan_invasif_non_bedah.muntah_darah,penilaian_awal_keperawatan_invasif_non_bedah.bab,"+
-                    "penilaian_awal_keperawatan_invasif_non_bedah.urin_24_jam,penilaian_awal_keperawatan_invasif_non_bedah.double_antiplatelet,penilaian_awal_keperawatan_invasif_non_bedah.lama_double_antiplatelet,penilaian_awal_keperawatan_invasif_non_bedah.beta_bloker,penilaian_awal_keperawatan_invasif_non_bedah.lama_beta_bloker,"+
-                    "penilaian_awal_keperawatan_invasif_non_bedah.pengobatan_bab,penilaian_awal_keperawatan_invasif_non_bedah.lama_pengobatan_bab,penilaian_awal_keperawatan_invasif_non_bedah.alergi,penilaian_awal_keperawatan_invasif_non_bedah.td,penilaian_awal_keperawatan_invasif_non_bedah.nadi,"+
-                    "penilaian_awal_keperawatan_invasif_non_bedah.saturasi,penilaian_awal_keperawatan_invasif_non_bedah.rr,penilaian_awal_keperawatan_invasif_non_bedah.suhu,penilaian_awal_keperawatan_invasif_non_bedah.allen_radialis_kanan,penilaian_awal_keperawatan_invasif_non_bedah.allen_radialis_kiri,"+
-                    "penilaian_awal_keperawatan_invasif_non_bedah.dorsalis_pedis_kanan,penilaian_awal_keperawatan_invasif_non_bedah.dorsalis_pedis_kiri,penilaian_awal_keperawatan_invasif_non_bedah.bb,penilaian_awal_keperawatan_invasif_non_bedah.tb,penilaian_awal_keperawatan_invasif_non_bedah.nyeri,"+
-                    "penilaian_awal_keperawatan_invasif_non_bedah.lokasi_nyeri,penilaian_awal_keperawatan_invasif_non_bedah.pencetus_nyeri,penilaian_awal_keperawatan_invasif_non_bedah.skala_nyeri,penilaian_awal_keperawatan_invasif_non_bedah.kualitas_nyeri,penilaian_awal_keperawatan_invasif_non_bedah.lama_nyeri,"+
-                    "penilaian_awal_keperawatan_invasif_non_bedah.penjalaran_nyeri,penilaian_awal_keperawatan_invasif_non_bedah.penjalaran_nyeri_ke,penilaian_awal_keperawatan_invasif_non_bedah.edukasi_obat,penilaian_awal_keperawatan_invasif_non_bedah.edukasi_diet_nutrisi,penilaian_awal_keperawatan_invasif_non_bedah.edukasi_diagnosa_manajemen,"+
-                    "penilaian_awal_keperawatan_invasif_non_bedah.edukasi_perawatan_luka,penilaian_awal_keperawatan_invasif_non_bedah.edukasi_rehabilitasi,penilaian_awal_keperawatan_invasif_non_bedah.edukasi_manajemen_nyeri,penilaian_awal_keperawatan_invasif_non_bedah.edukasi_diagnostik_non_invasif,penilaian_awal_keperawatan_invasif_non_bedah.edukasi_intervensi_non_bedah,"+
-                    "penilaian_awal_keperawatan_invasif_non_bedah.edukasi_lainnya,penilaian_awal_keperawatan_invasif_non_bedah.lab_hb,penilaian_awal_keperawatan_invasif_non_bedah.lab_ht,penilaian_awal_keperawatan_invasif_non_bedah.lab_leukosit,penilaian_awal_keperawatan_invasif_non_bedah.lab_natrium,"+
-                    "penilaian_awal_keperawatan_invasif_non_bedah.lab_ureum,penilaian_awal_keperawatan_invasif_non_bedah.lab_kreatinin,penilaian_awal_keperawatan_invasif_non_bedah.lab_hbsag,penilaian_awal_keperawatan_invasif_non_bedah.lab_kalium,penilaian_awal_keperawatan_invasif_non_bedah.lab_anti_hcv,"+
-                    "penilaian_awal_keperawatan_invasif_non_bedah.lab_pt_inr,penilaian_awal_keperawatan_invasif_non_bedah.lab_pt_aptt,penilaian_awal_keperawatan_invasif_non_bedah.lab_gds,penilaian_awal_keperawatan_invasif_non_bedah.skor_risiko_jatuh,penilaian_awal_keperawatan_invasif_non_bedah.risiko_jatuh,"+
-                    "penilaian_awal_keperawatan_invasif_non_bedah.hasil_echo,penilaian_awal_keperawatan_invasif_non_bedah.kesan_echo,penilaian_awal_keperawatan_invasif_non_bedah.masalah_penurunan_curah_jantung,penilaian_awal_keperawatan_invasif_non_bedah.masalah_penurunan_perfusi_jantung,penilaian_awal_keperawatan_invasif_non_bedah.masalah_nyeri,"+
-                    "penilaian_awal_keperawatan_invasif_non_bedah.masalah_risiko_tinggi_infeksi,penilaian_awal_keperawatan_invasif_non_bedah.masalah_risiko_perdarahan,penilaian_awal_keperawatan_invasif_non_bedah.masalah_risiko_jatuh,penilaian_awal_keperawatan_invasif_non_bedah.rencana_manajemen_nyeri,penilaian_awal_keperawatan_invasif_non_bedah.rencana_monitoring_perdarahan,"+
-                    "penilaian_awal_keperawatan_invasif_non_bedah.rencana_monitoring_ttv,penilaian_awal_keperawatan_invasif_non_bedah.rencana_monitoring_kesadaran,penilaian_awal_keperawatan_invasif_non_bedah.rencana_lainnya,petugas.nama "+
-                    "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                    "inner join penilaian_awal_keperawatan_invasif_non_bedah on reg_periksa.no_rawat=penilaian_awal_keperawatan_invasif_non_bedah.no_rawat "+
-                    "inner join petugas on penilaian_awal_keperawatan_invasif_non_bedah.nip=petugas.nip where penilaian_awal_keperawatan_invasif_non_bedah.no_rawat='"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()+"'",param)){
+                        "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.jk,pasien.tgl_lahir,reg_periksa.tgl_registrasi,reg_periksa.jam_reg,penilaian_awal_keperawatan_invasif_non_bedah.tanggal,penilaian_awal_keperawatan_invasif_non_bedah.informasi,penilaian_awal_keperawatan_invasif_non_bedah.nip,penilaian_awal_keperawatan_invasif_non_bedah.diagnosis_medis,"+
+                        "penilaian_awal_keperawatan_invasif_non_bedah.tujuan_angiografi,penilaian_awal_keperawatan_invasif_non_bedah.tujuan_phlebectomy,penilaian_awal_keperawatan_invasif_non_bedah.tujuan_dse_tee_endoskopi,penilaian_awal_keperawatan_invasif_non_bedah.tujuan_ptca_cath_standby_pci,penilaian_awal_keperawatan_invasif_non_bedah.tujuan_endovenous_laser,"+
+                        "penilaian_awal_keperawatan_invasif_non_bedah.tujuan_lainnya,penilaian_awal_keperawatan_invasif_non_bedah.status_fungsional,penilaian_awal_keperawatan_invasif_non_bedah.keluhan_utama,penilaian_awal_keperawatan_invasif_non_bedah.status_psikologis,penilaian_awal_keperawatan_invasif_non_bedah.keterangan_status_psikologis,"+
+                        "penilaian_awal_keperawatan_invasif_non_bedah.riwayat_hipertensi,penilaian_awal_keperawatan_invasif_non_bedah.riwayat_asma,penilaian_awal_keperawatan_invasif_non_bedah.riwayat_diabetes_melitus,penilaian_awal_keperawatan_invasif_non_bedah.riwayat_penyakit_jantung_bawaan,penilaian_awal_keperawatan_invasif_non_bedah.riwayat_penyakit_ginjal,"+
+                        "penilaian_awal_keperawatan_invasif_non_bedah.riwayat_kanker,penilaian_awal_keperawatan_invasif_non_bedah.riwayat_operasi,penilaian_awal_keperawatan_invasif_non_bedah.riwayat_tuberkulosis,penilaian_awal_keperawatan_invasif_non_bedah.warna_sputum,penilaian_awal_keperawatan_invasif_non_bedah.konsistensi_sputum,penilaian_awal_keperawatan_invasif_non_bedah.jumlah_sputum,"+
+                        "penilaian_awal_keperawatan_invasif_non_bedah.pernafasan_lainnya,penilaian_awal_keperawatan_invasif_non_bedah.muntah_darah,penilaian_awal_keperawatan_invasif_non_bedah.bab,penilaian_awal_keperawatan_invasif_non_bedah.urin_24_jam,penilaian_awal_keperawatan_invasif_non_bedah.double_antiplatelet,penilaian_awal_keperawatan_invasif_non_bedah.lama_double_antiplatelet,"+
+                        "penilaian_awal_keperawatan_invasif_non_bedah.beta_bloker,penilaian_awal_keperawatan_invasif_non_bedah.lama_beta_bloker,penilaian_awal_keperawatan_invasif_non_bedah.pengobatan_bab,penilaian_awal_keperawatan_invasif_non_bedah.lama_pengobatan_bab,penilaian_awal_keperawatan_invasif_non_bedah.alergi,penilaian_awal_keperawatan_invasif_non_bedah.td,"+
+                        "penilaian_awal_keperawatan_invasif_non_bedah.nadi,penilaian_awal_keperawatan_invasif_non_bedah.saturasi,penilaian_awal_keperawatan_invasif_non_bedah.rr,penilaian_awal_keperawatan_invasif_non_bedah.suhu,penilaian_awal_keperawatan_invasif_non_bedah.allen_radialis_kanan,penilaian_awal_keperawatan_invasif_non_bedah.allen_radialis_kiri,"+
+                        "penilaian_awal_keperawatan_invasif_non_bedah.dorsalis_pedis_kanan,penilaian_awal_keperawatan_invasif_non_bedah.dorsalis_pedis_kiri,penilaian_awal_keperawatan_invasif_non_bedah.bb,penilaian_awal_keperawatan_invasif_non_bedah.tb,penilaian_awal_keperawatan_invasif_non_bedah.nyeri,penilaian_awal_keperawatan_invasif_non_bedah.lokasi_nyeri,"+
+                        "penilaian_awal_keperawatan_invasif_non_bedah.pencetus_nyeri,penilaian_awal_keperawatan_invasif_non_bedah.skala_nyeri,penilaian_awal_keperawatan_invasif_non_bedah.kualitas_nyeri,penilaian_awal_keperawatan_invasif_non_bedah.lama_nyeri,penilaian_awal_keperawatan_invasif_non_bedah.penjalaran_nyeri,penilaian_awal_keperawatan_invasif_non_bedah.penjalaran_nyeri_ke,"+
+                        "penilaian_awal_keperawatan_invasif_non_bedah.edukasi_obat,penilaian_awal_keperawatan_invasif_non_bedah.edukasi_diet_nutrisi,penilaian_awal_keperawatan_invasif_non_bedah.edukasi_diagnosa_manajemen,penilaian_awal_keperawatan_invasif_non_bedah.edukasi_perawatan_luka,penilaian_awal_keperawatan_invasif_non_bedah.edukasi_rehabilitasi,"+
+                        "penilaian_awal_keperawatan_invasif_non_bedah.edukasi_manajemen_nyeri,penilaian_awal_keperawatan_invasif_non_bedah.edukasi_diagnostik_non_invasif,penilaian_awal_keperawatan_invasif_non_bedah.edukasi_intervensi_non_bedah,penilaian_awal_keperawatan_invasif_non_bedah.edukasi_lainnya,penilaian_awal_keperawatan_invasif_non_bedah.lab_hb,"+
+                        "penilaian_awal_keperawatan_invasif_non_bedah.lab_ht,penilaian_awal_keperawatan_invasif_non_bedah.lab_leukosit,penilaian_awal_keperawatan_invasif_non_bedah.lab_natrium,penilaian_awal_keperawatan_invasif_non_bedah.lab_ureum,penilaian_awal_keperawatan_invasif_non_bedah.lab_kreatinin,penilaian_awal_keperawatan_invasif_non_bedah.lab_hbsag,"+
+                        "penilaian_awal_keperawatan_invasif_non_bedah.lab_kalium,penilaian_awal_keperawatan_invasif_non_bedah.lab_anti_hcv,penilaian_awal_keperawatan_invasif_non_bedah.lab_pt_inr,penilaian_awal_keperawatan_invasif_non_bedah.lab_pt_aptt,penilaian_awal_keperawatan_invasif_non_bedah.lab_gds,penilaian_awal_keperawatan_invasif_non_bedah.skor_risiko_jatuh,"+
+                        "penilaian_awal_keperawatan_invasif_non_bedah.risiko_jatuh,penilaian_awal_keperawatan_invasif_non_bedah.hasil_echo,penilaian_awal_keperawatan_invasif_non_bedah.kesan_echo,penilaian_awal_keperawatan_invasif_non_bedah.masalah_penurunan_curah_jantung,penilaian_awal_keperawatan_invasif_non_bedah.masalah_penurunan_perfusi_jantung,"+
+                        "penilaian_awal_keperawatan_invasif_non_bedah.masalah_nyeri,penilaian_awal_keperawatan_invasif_non_bedah.masalah_risiko_tinggi_infeksi,penilaian_awal_keperawatan_invasif_non_bedah.masalah_risiko_perdarahan,penilaian_awal_keperawatan_invasif_non_bedah.masalah_risiko_jatuh,penilaian_awal_keperawatan_invasif_non_bedah.rencana_manajemen_nyeri,"+
+                        "penilaian_awal_keperawatan_invasif_non_bedah.rencana_monitoring_perdarahan,penilaian_awal_keperawatan_invasif_non_bedah.rencana_monitoring_ttv,penilaian_awal_keperawatan_invasif_non_bedah.rencana_monitoring_kesadaran,penilaian_awal_keperawatan_invasif_non_bedah.rencana_lainnya,petugas.nama from reg_periksa "+
+                        "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join penilaian_awal_keperawatan_invasif_non_bedah on reg_periksa.no_rawat=penilaian_awal_keperawatan_invasif_non_bedah.no_rawat inner join petugas on penilaian_awal_keperawatan_invasif_non_bedah.nip=petugas.nip "+
+                        "where penilaian_awal_keperawatan_invasif_non_bedah.no_rawat='"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()+"'",param
+                    )){
                     File f = new File("./report/rptCetakPenilaianAwalKeperawatanInvasifNonBedahTTE.pdf");
                     try {
                         HttpPost post = new HttpPost(koneksiDB.URLAPISERTISIGN());
@@ -4090,28 +4086,26 @@ public final class RMPenilaianAwalKeperawatanInvasifNonBedah extends javax.swing
                 param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
                 param.put("finger","#");
                 if(Valid.MyReportqryPDF2("rptCetakPenilaianAwalKeperawatanInvasifNonBedahTTE.jasper","report","::[ Formulir Pengkajian Awal Keperawatan Tindakan Invasif Non Bedah ]::",
-                    "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.jk,pasien.tgl_lahir,reg_periksa.tgl_registrasi,reg_periksa.jam_reg,penilaian_awal_keperawatan_invasif_non_bedah.tanggal,penilaian_awal_keperawatan_invasif_non_bedah.informasi,penilaian_awal_keperawatan_invasif_non_bedah.nip,"+
-                    "penilaian_awal_keperawatan_invasif_non_bedah.diagnosis_medis,penilaian_awal_keperawatan_invasif_non_bedah.tujuan_angiografi,penilaian_awal_keperawatan_invasif_non_bedah.tujuan_phlebectomy,penilaian_awal_keperawatan_invasif_non_bedah.tujuan_dse_tee_endoskopi,penilaian_awal_keperawatan_invasif_non_bedah.tujuan_ptca_cath_standby_pci,"+
-                    "penilaian_awal_keperawatan_invasif_non_bedah.tujuan_endovenous_laser,penilaian_awal_keperawatan_invasif_non_bedah.tujuan_lainnya,penilaian_awal_keperawatan_invasif_non_bedah.status_fungsional,penilaian_awal_keperawatan_invasif_non_bedah.keluhan_utama,penilaian_awal_keperawatan_invasif_non_bedah.status_psikologis,"+
-                    "penilaian_awal_keperawatan_invasif_non_bedah.keterangan_status_psikologis,penilaian_awal_keperawatan_invasif_non_bedah.riwayat_hipertensi,penilaian_awal_keperawatan_invasif_non_bedah.riwayat_asma,penilaian_awal_keperawatan_invasif_non_bedah.riwayat_diabetes_melitus,penilaian_awal_keperawatan_invasif_non_bedah.riwayat_penyakit_jantung_bawaan,"+
-                    "penilaian_awal_keperawatan_invasif_non_bedah.riwayat_penyakit_ginjal,penilaian_awal_keperawatan_invasif_non_bedah.riwayat_kanker,penilaian_awal_keperawatan_invasif_non_bedah.riwayat_operasi,penilaian_awal_keperawatan_invasif_non_bedah.riwayat_tuberkulosis,penilaian_awal_keperawatan_invasif_non_bedah.warna_sputum,"+
-                    "penilaian_awal_keperawatan_invasif_non_bedah.konsistensi_sputum,penilaian_awal_keperawatan_invasif_non_bedah.jumlah_sputum,penilaian_awal_keperawatan_invasif_non_bedah.pernafasan_lainnya,penilaian_awal_keperawatan_invasif_non_bedah.muntah_darah,penilaian_awal_keperawatan_invasif_non_bedah.bab,"+
-                    "penilaian_awal_keperawatan_invasif_non_bedah.urin_24_jam,penilaian_awal_keperawatan_invasif_non_bedah.double_antiplatelet,penilaian_awal_keperawatan_invasif_non_bedah.lama_double_antiplatelet,penilaian_awal_keperawatan_invasif_non_bedah.beta_bloker,penilaian_awal_keperawatan_invasif_non_bedah.lama_beta_bloker,"+
-                    "penilaian_awal_keperawatan_invasif_non_bedah.pengobatan_bab,penilaian_awal_keperawatan_invasif_non_bedah.lama_pengobatan_bab,penilaian_awal_keperawatan_invasif_non_bedah.alergi,penilaian_awal_keperawatan_invasif_non_bedah.td,penilaian_awal_keperawatan_invasif_non_bedah.nadi,"+
-                    "penilaian_awal_keperawatan_invasif_non_bedah.saturasi,penilaian_awal_keperawatan_invasif_non_bedah.rr,penilaian_awal_keperawatan_invasif_non_bedah.suhu,penilaian_awal_keperawatan_invasif_non_bedah.allen_radialis_kanan,penilaian_awal_keperawatan_invasif_non_bedah.allen_radialis_kiri,"+
-                    "penilaian_awal_keperawatan_invasif_non_bedah.dorsalis_pedis_kanan,penilaian_awal_keperawatan_invasif_non_bedah.dorsalis_pedis_kiri,penilaian_awal_keperawatan_invasif_non_bedah.bb,penilaian_awal_keperawatan_invasif_non_bedah.tb,penilaian_awal_keperawatan_invasif_non_bedah.nyeri,"+
-                    "penilaian_awal_keperawatan_invasif_non_bedah.lokasi_nyeri,penilaian_awal_keperawatan_invasif_non_bedah.pencetus_nyeri,penilaian_awal_keperawatan_invasif_non_bedah.skala_nyeri,penilaian_awal_keperawatan_invasif_non_bedah.kualitas_nyeri,penilaian_awal_keperawatan_invasif_non_bedah.lama_nyeri,"+
-                    "penilaian_awal_keperawatan_invasif_non_bedah.penjalaran_nyeri,penilaian_awal_keperawatan_invasif_non_bedah.penjalaran_nyeri_ke,penilaian_awal_keperawatan_invasif_non_bedah.edukasi_obat,penilaian_awal_keperawatan_invasif_non_bedah.edukasi_diet_nutrisi,penilaian_awal_keperawatan_invasif_non_bedah.edukasi_diagnosa_manajemen,"+
-                    "penilaian_awal_keperawatan_invasif_non_bedah.edukasi_perawatan_luka,penilaian_awal_keperawatan_invasif_non_bedah.edukasi_rehabilitasi,penilaian_awal_keperawatan_invasif_non_bedah.edukasi_manajemen_nyeri,penilaian_awal_keperawatan_invasif_non_bedah.edukasi_diagnostik_non_invasif,penilaian_awal_keperawatan_invasif_non_bedah.edukasi_intervensi_non_bedah,"+
-                    "penilaian_awal_keperawatan_invasif_non_bedah.edukasi_lainnya,penilaian_awal_keperawatan_invasif_non_bedah.lab_hb,penilaian_awal_keperawatan_invasif_non_bedah.lab_ht,penilaian_awal_keperawatan_invasif_non_bedah.lab_leukosit,penilaian_awal_keperawatan_invasif_non_bedah.lab_natrium,"+
-                    "penilaian_awal_keperawatan_invasif_non_bedah.lab_ureum,penilaian_awal_keperawatan_invasif_non_bedah.lab_kreatinin,penilaian_awal_keperawatan_invasif_non_bedah.lab_hbsag,penilaian_awal_keperawatan_invasif_non_bedah.lab_kalium,penilaian_awal_keperawatan_invasif_non_bedah.lab_anti_hcv,"+
-                    "penilaian_awal_keperawatan_invasif_non_bedah.lab_pt_inr,penilaian_awal_keperawatan_invasif_non_bedah.lab_pt_aptt,penilaian_awal_keperawatan_invasif_non_bedah.lab_gds,penilaian_awal_keperawatan_invasif_non_bedah.skor_risiko_jatuh,penilaian_awal_keperawatan_invasif_non_bedah.risiko_jatuh,"+
-                    "penilaian_awal_keperawatan_invasif_non_bedah.hasil_echo,penilaian_awal_keperawatan_invasif_non_bedah.kesan_echo,penilaian_awal_keperawatan_invasif_non_bedah.masalah_penurunan_curah_jantung,penilaian_awal_keperawatan_invasif_non_bedah.masalah_penurunan_perfusi_jantung,penilaian_awal_keperawatan_invasif_non_bedah.masalah_nyeri,"+
-                    "penilaian_awal_keperawatan_invasif_non_bedah.masalah_risiko_tinggi_infeksi,penilaian_awal_keperawatan_invasif_non_bedah.masalah_risiko_perdarahan,penilaian_awal_keperawatan_invasif_non_bedah.masalah_risiko_jatuh,penilaian_awal_keperawatan_invasif_non_bedah.rencana_manajemen_nyeri,penilaian_awal_keperawatan_invasif_non_bedah.rencana_monitoring_perdarahan,"+
-                    "penilaian_awal_keperawatan_invasif_non_bedah.rencana_monitoring_ttv,penilaian_awal_keperawatan_invasif_non_bedah.rencana_monitoring_kesadaran,penilaian_awal_keperawatan_invasif_non_bedah.rencana_lainnya,petugas.nama "+
-                    "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                    "inner join penilaian_awal_keperawatan_invasif_non_bedah on reg_periksa.no_rawat=penilaian_awal_keperawatan_invasif_non_bedah.no_rawat "+
-                    "inner join petugas on penilaian_awal_keperawatan_invasif_non_bedah.nip=petugas.nip where penilaian_awal_keperawatan_invasif_non_bedah.no_rawat='"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()+"'",param)){
+                        "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.jk,pasien.tgl_lahir,reg_periksa.tgl_registrasi,reg_periksa.jam_reg,penilaian_awal_keperawatan_invasif_non_bedah.tanggal,penilaian_awal_keperawatan_invasif_non_bedah.informasi,penilaian_awal_keperawatan_invasif_non_bedah.nip,penilaian_awal_keperawatan_invasif_non_bedah.diagnosis_medis,"+
+                        "penilaian_awal_keperawatan_invasif_non_bedah.tujuan_angiografi,penilaian_awal_keperawatan_invasif_non_bedah.tujuan_phlebectomy,penilaian_awal_keperawatan_invasif_non_bedah.tujuan_dse_tee_endoskopi,penilaian_awal_keperawatan_invasif_non_bedah.tujuan_ptca_cath_standby_pci,penilaian_awal_keperawatan_invasif_non_bedah.tujuan_endovenous_laser,"+
+                        "penilaian_awal_keperawatan_invasif_non_bedah.tujuan_lainnya,penilaian_awal_keperawatan_invasif_non_bedah.status_fungsional,penilaian_awal_keperawatan_invasif_non_bedah.keluhan_utama,penilaian_awal_keperawatan_invasif_non_bedah.status_psikologis,penilaian_awal_keperawatan_invasif_non_bedah.keterangan_status_psikologis,"+
+                        "penilaian_awal_keperawatan_invasif_non_bedah.riwayat_hipertensi,penilaian_awal_keperawatan_invasif_non_bedah.riwayat_asma,penilaian_awal_keperawatan_invasif_non_bedah.riwayat_diabetes_melitus,penilaian_awal_keperawatan_invasif_non_bedah.riwayat_penyakit_jantung_bawaan,penilaian_awal_keperawatan_invasif_non_bedah.riwayat_penyakit_ginjal,"+
+                        "penilaian_awal_keperawatan_invasif_non_bedah.riwayat_kanker,penilaian_awal_keperawatan_invasif_non_bedah.riwayat_operasi,penilaian_awal_keperawatan_invasif_non_bedah.riwayat_tuberkulosis,penilaian_awal_keperawatan_invasif_non_bedah.warna_sputum,penilaian_awal_keperawatan_invasif_non_bedah.konsistensi_sputum,penilaian_awal_keperawatan_invasif_non_bedah.jumlah_sputum,"+
+                        "penilaian_awal_keperawatan_invasif_non_bedah.pernafasan_lainnya,penilaian_awal_keperawatan_invasif_non_bedah.muntah_darah,penilaian_awal_keperawatan_invasif_non_bedah.bab,penilaian_awal_keperawatan_invasif_non_bedah.urin_24_jam,penilaian_awal_keperawatan_invasif_non_bedah.double_antiplatelet,penilaian_awal_keperawatan_invasif_non_bedah.lama_double_antiplatelet,"+
+                        "penilaian_awal_keperawatan_invasif_non_bedah.beta_bloker,penilaian_awal_keperawatan_invasif_non_bedah.lama_beta_bloker,penilaian_awal_keperawatan_invasif_non_bedah.pengobatan_bab,penilaian_awal_keperawatan_invasif_non_bedah.lama_pengobatan_bab,penilaian_awal_keperawatan_invasif_non_bedah.alergi,penilaian_awal_keperawatan_invasif_non_bedah.td,"+
+                        "penilaian_awal_keperawatan_invasif_non_bedah.nadi,penilaian_awal_keperawatan_invasif_non_bedah.saturasi,penilaian_awal_keperawatan_invasif_non_bedah.rr,penilaian_awal_keperawatan_invasif_non_bedah.suhu,penilaian_awal_keperawatan_invasif_non_bedah.allen_radialis_kanan,penilaian_awal_keperawatan_invasif_non_bedah.allen_radialis_kiri,"+
+                        "penilaian_awal_keperawatan_invasif_non_bedah.dorsalis_pedis_kanan,penilaian_awal_keperawatan_invasif_non_bedah.dorsalis_pedis_kiri,penilaian_awal_keperawatan_invasif_non_bedah.bb,penilaian_awal_keperawatan_invasif_non_bedah.tb,penilaian_awal_keperawatan_invasif_non_bedah.nyeri,penilaian_awal_keperawatan_invasif_non_bedah.lokasi_nyeri,"+
+                        "penilaian_awal_keperawatan_invasif_non_bedah.pencetus_nyeri,penilaian_awal_keperawatan_invasif_non_bedah.skala_nyeri,penilaian_awal_keperawatan_invasif_non_bedah.kualitas_nyeri,penilaian_awal_keperawatan_invasif_non_bedah.lama_nyeri,penilaian_awal_keperawatan_invasif_non_bedah.penjalaran_nyeri,penilaian_awal_keperawatan_invasif_non_bedah.penjalaran_nyeri_ke,"+
+                        "penilaian_awal_keperawatan_invasif_non_bedah.edukasi_obat,penilaian_awal_keperawatan_invasif_non_bedah.edukasi_diet_nutrisi,penilaian_awal_keperawatan_invasif_non_bedah.edukasi_diagnosa_manajemen,penilaian_awal_keperawatan_invasif_non_bedah.edukasi_perawatan_luka,penilaian_awal_keperawatan_invasif_non_bedah.edukasi_rehabilitasi,"+
+                        "penilaian_awal_keperawatan_invasif_non_bedah.edukasi_manajemen_nyeri,penilaian_awal_keperawatan_invasif_non_bedah.edukasi_diagnostik_non_invasif,penilaian_awal_keperawatan_invasif_non_bedah.edukasi_intervensi_non_bedah,penilaian_awal_keperawatan_invasif_non_bedah.edukasi_lainnya,penilaian_awal_keperawatan_invasif_non_bedah.lab_hb,"+
+                        "penilaian_awal_keperawatan_invasif_non_bedah.lab_ht,penilaian_awal_keperawatan_invasif_non_bedah.lab_leukosit,penilaian_awal_keperawatan_invasif_non_bedah.lab_natrium,penilaian_awal_keperawatan_invasif_non_bedah.lab_ureum,penilaian_awal_keperawatan_invasif_non_bedah.lab_kreatinin,penilaian_awal_keperawatan_invasif_non_bedah.lab_hbsag,"+
+                        "penilaian_awal_keperawatan_invasif_non_bedah.lab_kalium,penilaian_awal_keperawatan_invasif_non_bedah.lab_anti_hcv,penilaian_awal_keperawatan_invasif_non_bedah.lab_pt_inr,penilaian_awal_keperawatan_invasif_non_bedah.lab_pt_aptt,penilaian_awal_keperawatan_invasif_non_bedah.lab_gds,penilaian_awal_keperawatan_invasif_non_bedah.skor_risiko_jatuh,"+
+                        "penilaian_awal_keperawatan_invasif_non_bedah.risiko_jatuh,penilaian_awal_keperawatan_invasif_non_bedah.hasil_echo,penilaian_awal_keperawatan_invasif_non_bedah.kesan_echo,penilaian_awal_keperawatan_invasif_non_bedah.masalah_penurunan_curah_jantung,penilaian_awal_keperawatan_invasif_non_bedah.masalah_penurunan_perfusi_jantung,"+
+                        "penilaian_awal_keperawatan_invasif_non_bedah.masalah_nyeri,penilaian_awal_keperawatan_invasif_non_bedah.masalah_risiko_tinggi_infeksi,penilaian_awal_keperawatan_invasif_non_bedah.masalah_risiko_perdarahan,penilaian_awal_keperawatan_invasif_non_bedah.masalah_risiko_jatuh,penilaian_awal_keperawatan_invasif_non_bedah.rencana_manajemen_nyeri,"+
+                        "penilaian_awal_keperawatan_invasif_non_bedah.rencana_monitoring_perdarahan,penilaian_awal_keperawatan_invasif_non_bedah.rencana_monitoring_ttv,penilaian_awal_keperawatan_invasif_non_bedah.rencana_monitoring_kesadaran,penilaian_awal_keperawatan_invasif_non_bedah.rencana_lainnya,petugas.nama from reg_periksa "+
+                        "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join penilaian_awal_keperawatan_invasif_non_bedah on reg_periksa.no_rawat=penilaian_awal_keperawatan_invasif_non_bedah.no_rawat inner join petugas on penilaian_awal_keperawatan_invasif_non_bedah.nip=petugas.nip "+
+                        "where penilaian_awal_keperawatan_invasif_non_bedah.no_rawat='"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()+"'",param
+                    )){
                     File f = new File("./report/rptCetakPenilaianAwalKeperawatanInvasifNonBedahTTE.pdf");
                     try {
                         HttpPost post = new HttpPost(koneksiDB.URLAKSESFILEESIGN());
@@ -4290,11 +4284,11 @@ public final class RMPenilaianAwalKeperawatanInvasifNonBedah extends javax.swing
     }//GEN-LAST:event_JumlahSputumKeyPressed
 
     private void PernafasanLainnyaKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_PernafasanLainnyaKeyPressed
-        Valid.pindah(evt,KonsistensiSputum,BB);
+        Valid.pindah(evt,KonsistensiSputum,MuntahDarah);
     }//GEN-LAST:event_PernafasanLainnyaKeyPressed
 
     private void MuntahDarahKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_MuntahDarahKeyPressed
-        Valid.pindah(evt,TB,BAB);
+        Valid.pindah(evt,PernafasanLainnya,BAB);
     }//GEN-LAST:event_MuntahDarahKeyPressed
 
     private void BABKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BABKeyPressed
@@ -4302,7 +4296,7 @@ public final class RMPenilaianAwalKeperawatanInvasifNonBedah extends javax.swing
     }//GEN-LAST:event_BABKeyPressed
 
     private void Urin24JamKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_Urin24JamKeyPressed
-        Valid.pindah(evt,BAB,BetaBloker);
+        Valid.pindah(evt,BAB,BB);
     }//GEN-LAST:event_Urin24JamKeyPressed
 
     private void DoubleAntiplateletKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_DoubleAntiplateletKeyPressed
@@ -4314,7 +4308,7 @@ public final class RMPenilaianAwalKeperawatanInvasifNonBedah extends javax.swing
     }//GEN-LAST:event_LamaDoubleAntiplateletKeyPressed
 
     private void BetaBlokerKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BetaBlokerKeyPressed
-        Valid.pindah(evt,Urin24Jam,LamaBetaBloker);
+        Valid.pindah(evt,TB,LamaBetaBloker);
     }//GEN-LAST:event_BetaBlokerKeyPressed
 
     private void LamaBetaBlokerKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_LamaBetaBlokerKeyPressed
@@ -4370,11 +4364,11 @@ public final class RMPenilaianAwalKeperawatanInvasifNonBedah extends javax.swing
     }//GEN-LAST:event_DorsalisPedisKiriKeyPressed
 
     private void BBKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BBKeyPressed
-        Valid.pindah(evt,PernafasanLainnya,TB);
+        Valid.pindah(evt,Urin24Jam,TB);
     }//GEN-LAST:event_BBKeyPressed
 
     private void TBKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TBKeyPressed
-        Valid.pindah(evt,BB,MuntahDarah);
+        Valid.pindah(evt,BB,BetaBloker);
     }//GEN-LAST:event_TBKeyPressed
 
     private void NyeriKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_NyeriKeyPressed
@@ -4406,51 +4400,51 @@ public final class RMPenilaianAwalKeperawatanInvasifNonBedah extends javax.swing
     }//GEN-LAST:event_PenjalaranNyeriKeyPressed
 
     private void PenjalaranNyeriKeKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_PenjalaranNyeriKeKeyPressed
-        Valid.pindah(evt,PenjalaranNyeri,EdukasiObat);
+        Valid.pindah(evt,PenjalaranNyeri,EdukasiDiagnostikNonInvasif);
     }//GEN-LAST:event_PenjalaranNyeriKeKeyPressed
 
     private void EdukasiObatKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_EdukasiObatKeyPressed
-        Valid.pindah(evt,PenjalaranNyeriKe,EdukasiDietNutrisi);
+        Valid.pindah(evt,EdukasiManajemenNyeri,EdukasiRehabilitasi);
     }//GEN-LAST:event_EdukasiObatKeyPressed
 
     private void EdukasiDietNutrisiKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_EdukasiDietNutrisiKeyPressed
-        Valid.pindah(evt,EdukasiObat,EdukasiDiagnosaManajemen);
+        Valid.pindah(evt,EdukasiDiagnosaManajemen,EdukasiPerawatanLuka);
     }//GEN-LAST:event_EdukasiDietNutrisiKeyPressed
 
     private void EdukasiDiagnosaManajemenKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_EdukasiDiagnosaManajemenKeyPressed
-        Valid.pindah(evt,EdukasiDietNutrisi,EdukasiPerawatanLuka);
+        Valid.pindah(evt,EdukasiRehabilitasi,EdukasiDietNutrisi);
     }//GEN-LAST:event_EdukasiDiagnosaManajemenKeyPressed
 
     private void EdukasiPerawatanLukaKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_EdukasiPerawatanLukaKeyPressed
-        Valid.pindah(evt,EdukasiDiagnosaManajemen,EdukasiRehabilitasi);
+        Valid.pindah(evt,EdukasiDietNutrisi,EdukasiIntervensiNonBedah);
     }//GEN-LAST:event_EdukasiPerawatanLukaKeyPressed
 
     private void EdukasiRehabilitasiKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_EdukasiRehabilitasiKeyPressed
-        Valid.pindah(evt,EdukasiPerawatanLuka,EdukasiManajemenNyeri);
+        Valid.pindah(evt,EdukasiObat,EdukasiDiagnosaManajemen);
     }//GEN-LAST:event_EdukasiRehabilitasiKeyPressed
 
     private void EdukasiManajemenNyeriKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_EdukasiManajemenNyeriKeyPressed
-        Valid.pindah(evt,EdukasiRehabilitasi,EdukasiDiagnostikNonInvasif);
+        Valid.pindah(evt,EdukasiDiagnostikNonInvasif,EdukasiObat);
     }//GEN-LAST:event_EdukasiManajemenNyeriKeyPressed
 
     private void EdukasiDiagnostikNonInvasifKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_EdukasiDiagnostikNonInvasifKeyPressed
-        Valid.pindah(evt,EdukasiManajemenNyeri,EdukasiIntervensiNonBedah);
+        Valid.pindah(evt,PenjalaranNyeriKe,EdukasiManajemenNyeri);
     }//GEN-LAST:event_EdukasiDiagnostikNonInvasifKeyPressed
 
     private void EdukasiIntervensiNonBedahKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_EdukasiIntervensiNonBedahKeyPressed
-        Valid.pindah(evt,EdukasiDiagnostikNonInvasif,EdukasiLainnya);
+        Valid.pindah(evt,EdukasiPerawatanLuka,EdukasiLainnya);
     }//GEN-LAST:event_EdukasiIntervensiNonBedahKeyPressed
 
     private void EdukasiLainnyaKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_EdukasiLainnyaKeyPressed
-        Valid.pindah(evt,EdukasiIntervensiNonBedah,LabHb);
+        Valid.pindah(evt,EdukasiIntervensiNonBedah,LabPTINR);
     }//GEN-LAST:event_EdukasiLainnyaKeyPressed
 
     private void LabHbKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_LabHbKeyPressed
-        Valid.pindah(evt,EdukasiLainnya,LabHt);
+        Valid.pindah(evt,LabAntiHCV,LabPTAPTT);
     }//GEN-LAST:event_LabHbKeyPressed
 
     private void LabHtKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_LabHtKeyPressed
-        Valid.pindah(evt,LabHb,LabLeukosit);
+        Valid.pindah(evt,LabPTINR,LabLeukosit);
     }//GEN-LAST:event_LabHtKeyPressed
 
     private void LabLeukositKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_LabLeukositKeyPressed
@@ -4458,15 +4452,15 @@ public final class RMPenilaianAwalKeperawatanInvasifNonBedah extends javax.swing
     }//GEN-LAST:event_LabLeukositKeyPressed
 
     private void LabNatriumKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_LabNatriumKeyPressed
-        Valid.pindah(evt,LabLeukosit,LabUreum);
+        Valid.pindah(evt,LabLeukosit,LabGDS);
     }//GEN-LAST:event_LabNatriumKeyPressed
 
     private void LabUreumKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_LabUreumKeyPressed
-        Valid.pindah(evt,LabNatrium,LabKreatinin);
+        Valid.pindah(evt,LabPTAPTT,SkorJatuh);
     }//GEN-LAST:event_LabUreumKeyPressed
 
     private void LabKreatininKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_LabKreatininKeyPressed
-        Valid.pindah(evt,LabUreum,LabHBsAg);
+        Valid.pindah(evt,LabGDS,LabHBsAg);
     }//GEN-LAST:event_LabKreatininKeyPressed
 
     private void LabHBsAgKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_LabHBsAgKeyPressed
@@ -4478,23 +4472,23 @@ public final class RMPenilaianAwalKeperawatanInvasifNonBedah extends javax.swing
     }//GEN-LAST:event_LabKaliumKeyPressed
 
     private void LabAntiHCVKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_LabAntiHCVKeyPressed
-        Valid.pindah(evt,LabKalium,LabPTINR);
+        Valid.pindah(evt,LabKalium,LabHb);
     }//GEN-LAST:event_LabAntiHCVKeyPressed
 
     private void LabPTINRKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_LabPTINRKeyPressed
-        Valid.pindah(evt,LabAntiHCV,LabPTAPTT);
+        Valid.pindah(evt,EdukasiLainnya,LabHt);
     }//GEN-LAST:event_LabPTINRKeyPressed
 
     private void LabPTAPTTKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_LabPTAPTTKeyPressed
-        Valid.pindah(evt,LabPTINR,LabGDS);
+        Valid.pindah(evt,LabHb,LabUreum);
     }//GEN-LAST:event_LabPTAPTTKeyPressed
 
     private void LabGDSKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_LabGDSKeyPressed
-        Valid.pindah(evt,LabPTAPTT,SkorJatuh);
+        Valid.pindah(evt,LabNatrium,LabKreatinin);
     }//GEN-LAST:event_LabGDSKeyPressed
 
     private void SkorJatuhKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_SkorJatuhKeyPressed
-        Valid.pindah(evt,LabGDS,RisikoJatuh);
+        Valid.pindah(evt,LabUreum,RisikoJatuh);
     }//GEN-LAST:event_SkorJatuhKeyPressed
 
     private void RisikoJatuhKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_RisikoJatuhKeyPressed
@@ -4510,47 +4504,47 @@ public final class RMPenilaianAwalKeperawatanInvasifNonBedah extends javax.swing
     }//GEN-LAST:event_KesanEchoKeyPressed
 
     private void MasalahCurahJantungKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_MasalahCurahJantungKeyPressed
-        Valid.pindah(evt,KesanEcho,MasalahPerfusiJantung);
+        Valid.pindah(evt,KesanEcho,MasalahRisikoInfeksi);
     }//GEN-LAST:event_MasalahCurahJantungKeyPressed
 
     private void MasalahPerfusiJantungKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_MasalahPerfusiJantungKeyPressed
-        Valid.pindah(evt,MasalahCurahJantung,MasalahNyeri);
+        Valid.pindah(evt,MasalahNyeri,MasalahRisikoJatuh);
     }//GEN-LAST:event_MasalahPerfusiJantungKeyPressed
 
     private void MasalahNyeriKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_MasalahNyeriKeyPressed
-        Valid.pindah(evt,MasalahPerfusiJantung,MasalahRisikoInfeksi);
+        Valid.pindah(evt,MasalahRisikoPerdarahan,MasalahPerfusiJantung);
     }//GEN-LAST:event_MasalahNyeriKeyPressed
 
     private void MasalahRisikoInfeksiKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_MasalahRisikoInfeksiKeyPressed
-        Valid.pindah(evt,MasalahNyeri,MasalahRisikoPerdarahan);
+        Valid.pindah(evt,MasalahCurahJantung,MasalahRisikoPerdarahan);
     }//GEN-LAST:event_MasalahRisikoInfeksiKeyPressed
 
     private void MasalahRisikoPerdarahanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_MasalahRisikoPerdarahanKeyPressed
-        Valid.pindah(evt,MasalahRisikoInfeksi,MasalahRisikoJatuh);
+        Valid.pindah(evt,MasalahRisikoInfeksi,MasalahNyeri);
     }//GEN-LAST:event_MasalahRisikoPerdarahanKeyPressed
 
     private void MasalahRisikoJatuhKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_MasalahRisikoJatuhKeyPressed
-        Valid.pindah(evt,MasalahRisikoPerdarahan,RencanaManajemenNyeri);
+        Valid.pindah(evt,MasalahPerfusiJantung,RencanaManajemenNyeri);
     }//GEN-LAST:event_MasalahRisikoJatuhKeyPressed
 
     private void RencanaManajemenNyeriKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_RencanaManajemenNyeriKeyPressed
-        Valid.pindah(evt,MasalahRisikoJatuh,RencanaMonitoringPerdarahan);
+        Valid.pindah(evt,MasalahRisikoJatuh,RencanaMonitoringKesadaran);
     }//GEN-LAST:event_RencanaManajemenNyeriKeyPressed
 
     private void RencanaMonitoringPerdarahanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_RencanaMonitoringPerdarahanKeyPressed
-        Valid.pindah(evt,RencanaManajemenNyeri,RencanaMonitoringTTV);
+        Valid.pindah(evt,RencanaMonitoringKesadaran,RencanaMonitoringTTV);
     }//GEN-LAST:event_RencanaMonitoringPerdarahanKeyPressed
 
     private void RencanaMonitoringTTVKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_RencanaMonitoringTTVKeyPressed
-        Valid.pindah(evt,RencanaMonitoringPerdarahan,RencanaMonitoringKesadaran);
+        Valid.pindah(evt,RencanaMonitoringPerdarahan,RencanaLainnya);
     }//GEN-LAST:event_RencanaMonitoringTTVKeyPressed
 
     private void RencanaMonitoringKesadaranKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_RencanaMonitoringKesadaranKeyPressed
-        Valid.pindah(evt,RencanaMonitoringTTV,RencanaLainnya);
+        Valid.pindah(evt,RencanaManajemenNyeri,RencanaMonitoringPerdarahan);
     }//GEN-LAST:event_RencanaMonitoringKesadaranKeyPressed
 
     private void RencanaLainnyaKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_RencanaLainnyaKeyPressed
-        Valid.pindah(evt,RencanaMonitoringKesadaran,BtnSimpan);
+        Valid.pindah(evt,RencanaMonitoringTTV,BtnSimpan);
     }//GEN-LAST:event_RencanaLainnyaKeyPressed
 
     /**
@@ -5239,26 +5233,26 @@ public final class RMPenilaianAwalKeperawatanInvasifNonBedah extends javax.swing
 
     private void ganti() {
         if(Sequel.mengedittf("penilaian_awal_keperawatan_invasif_non_bedah","no_rawat=?","no_rawat=?,tanggal=?,informasi=?,nip=?,diagnosis_medis=?,tujuan_angiografi=?,tujuan_phlebectomy=?,tujuan_dse_tee_endoskopi=?,tujuan_ptca_cath_standby_pci=?,"+
-            "tujuan_endovenous_laser=?,tujuan_lainnya=?,status_fungsional=?,keluhan_utama=?,status_psikologis=?,keterangan_status_psikologis=?,riwayat_hipertensi=?,riwayat_asma=?,riwayat_diabetes_melitus=?,riwayat_penyakit_jantung_bawaan=?,"+
-            "riwayat_penyakit_ginjal=?,riwayat_kanker=?,riwayat_operasi=?,riwayat_tuberkulosis=?,warna_sputum=?,konsistensi_sputum=?,jumlah_sputum=?,pernafasan_lainnya=?,muntah_darah=?,bab=?,urin_24_jam=?,double_antiplatelet=?,"+
-            "lama_double_antiplatelet=?,beta_bloker=?,lama_beta_bloker=?,pengobatan_bab=?,lama_pengobatan_bab=?,alergi=?,td=?,nadi=?,saturasi=?,rr=?,suhu=?,allen_radialis_kanan=?,allen_radialis_kiri=?,dorsalis_pedis_kanan=?,dorsalis_pedis_kiri=?,"+
-            "bb=?,tb=?,nyeri=?,lokasi_nyeri=?,pencetus_nyeri=?,skala_nyeri=?,kualitas_nyeri=?,lama_nyeri=?,penjalaran_nyeri=?,penjalaran_nyeri_ke=?,edukasi_obat=?,edukasi_diet_nutrisi=?,edukasi_diagnosa_manajemen=?,edukasi_perawatan_luka=?,"+
-            "edukasi_rehabilitasi=?,edukasi_manajemen_nyeri=?,edukasi_diagnostik_non_invasif=?,edukasi_intervensi_non_bedah=?,edukasi_lainnya=?,lab_hb=?,lab_ht=?,lab_leukosit=?,lab_natrium=?,lab_ureum=?,lab_kreatinin=?,lab_hbsag=?,lab_kalium=?,"+
-            "lab_anti_hcv=?,lab_pt_inr=?,lab_pt_aptt=?,lab_gds=?,skor_risiko_jatuh=?,risiko_jatuh=?,hasil_echo=?,kesan_echo=?,masalah_penurunan_curah_jantung=?,masalah_penurunan_perfusi_jantung=?,masalah_nyeri=?,masalah_risiko_tinggi_infeksi=?,"+
-            "masalah_risiko_perdarahan=?,masalah_risiko_jatuh=?,rencana_manajemen_nyeri=?,rencana_monitoring_perdarahan=?,rencana_monitoring_ttv=?,rencana_monitoring_kesadaran=?,rencana_lainnya=?",93,new String[]{
-            TNoRw.getText(),Valid.SetTgl(TglAsuhan.getSelectedItem()+"")+" "+TglAsuhan.getSelectedItem().toString().substring(11,19),Informasi.getSelectedItem().toString(),KdPetugas.getText(),DiagnosisMedis.getText(),TujuanAngiografi.getSelectedItem().toString(),TujuanPhlebectomy.getSelectedItem().toString(),
-            TujuanDSETEEEndoskopi.getSelectedItem().toString(),TujuanPTCACathStandby.getSelectedItem().toString(),TujuanEndovenousLaser.getSelectedItem().toString(),TujuanLainnya.getText(),StatusFungsional.getSelectedItem().toString(),KeluhanUtama.getText(),
-            StatusPsikologis.getSelectedItem().toString(),KetStatusPsikologis.getText(),RiwayatHipertensi.getSelectedItem().toString(),RiwayatAsma.getSelectedItem().toString(),RiwayatDiabetesMelitus.getSelectedItem().toString(),RiwayatJantungBawaan.getSelectedItem().toString(),
-            RiwayatPenyakitGinjal.getSelectedItem().toString(),RiwayatKanker.getSelectedItem().toString(),RiwayatOperasi.getSelectedItem().toString(),RiwayatTuberkulosis.getSelectedItem().toString(),WarnaSputum.getText(),KonsistensiSputum.getSelectedItem().toString(),
-            JumlahSputum.getText(),PernafasanLainnya.getText(),MuntahDarah.getSelectedItem().toString(),BAB.getSelectedItem().toString(),Urin24Jam.getText(),DoubleAntiplatelet.getSelectedItem().toString(),LamaDoubleAntiplatelet.getText(),BetaBloker.getSelectedItem().toString(),
-            LamaBetaBloker.getText(),PengobatanBAB.getSelectedItem().toString(),LamaPengobatanBAB.getText(),Alergi.getText(),TD.getText(),Nadi.getText(),Saturasi.getText(),RR.getText(),Suhu.getText(),AllenRadialisKanan.getSelectedItem().toString(),
-            AllenRadialisKiri.getSelectedItem().toString(),DorsalisPedisKanan.getSelectedItem().toString(),DorsalisPedisKiri.getSelectedItem().toString(),BB.getText(),TB.getText(),Nyeri.getSelectedItem().toString(),LokasiNyeri.getText(),PencetusNyeri.getText(),SkalaNyeri.getText(),
-            KualitasNyeri.getText(),LamaNyeri.getText(),PenjalaranNyeri.getSelectedItem().toString(),PenjalaranNyeriKe.getText(),EdukasiObat.getSelectedItem().toString(),EdukasiDietNutrisi.getSelectedItem().toString(),EdukasiDiagnosaManajemen.getSelectedItem().toString(),
-            EdukasiPerawatanLuka.getSelectedItem().toString(),EdukasiRehabilitasi.getSelectedItem().toString(),EdukasiManajemenNyeri.getSelectedItem().toString(),EdukasiDiagnostikNonInvasif.getSelectedItem().toString(),EdukasiIntervensiNonBedah.getSelectedItem().toString(),
-            EdukasiLainnya.getText(),LabHb.getText(),LabHt.getText(),LabLeukosit.getText(),LabNatrium.getText(),LabUreum.getText(),LabKreatinin.getText(),LabHBsAg.getText(),LabKalium.getText(),LabAntiHCV.getText(),LabPTINR.getText(),LabPTAPTT.getText(),LabGDS.getText(),
-            SkorJatuh.getText(),RisikoJatuh.getSelectedItem().toString(),HasilEcho.getSelectedItem().toString(),KesanEcho.getText(),MasalahCurahJantung.getSelectedItem().toString(),MasalahPerfusiJantung.getSelectedItem().toString(),MasalahNyeri.getSelectedItem().toString(),
-            MasalahRisikoInfeksi.getSelectedItem().toString(),MasalahRisikoPerdarahan.getSelectedItem().toString(),MasalahRisikoJatuh.getSelectedItem().toString(),RencanaManajemenNyeri.getSelectedItem().toString(),RencanaMonitoringPerdarahan.getSelectedItem().toString(),
-            RencanaMonitoringTTV.getSelectedItem().toString(),RencanaMonitoringKesadaran.getSelectedItem().toString(),RencanaLainnya.getText(),tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()
+                "tujuan_endovenous_laser=?,tujuan_lainnya=?,status_fungsional=?,keluhan_utama=?,status_psikologis=?,keterangan_status_psikologis=?,riwayat_hipertensi=?,riwayat_asma=?,riwayat_diabetes_melitus=?,riwayat_penyakit_jantung_bawaan=?,"+
+                "riwayat_penyakit_ginjal=?,riwayat_kanker=?,riwayat_operasi=?,riwayat_tuberkulosis=?,warna_sputum=?,konsistensi_sputum=?,jumlah_sputum=?,pernafasan_lainnya=?,muntah_darah=?,bab=?,urin_24_jam=?,double_antiplatelet=?,"+
+                "lama_double_antiplatelet=?,beta_bloker=?,lama_beta_bloker=?,pengobatan_bab=?,lama_pengobatan_bab=?,alergi=?,td=?,nadi=?,saturasi=?,rr=?,suhu=?,allen_radialis_kanan=?,allen_radialis_kiri=?,dorsalis_pedis_kanan=?,dorsalis_pedis_kiri=?,"+
+                "bb=?,tb=?,nyeri=?,lokasi_nyeri=?,pencetus_nyeri=?,skala_nyeri=?,kualitas_nyeri=?,lama_nyeri=?,penjalaran_nyeri=?,penjalaran_nyeri_ke=?,edukasi_obat=?,edukasi_diet_nutrisi=?,edukasi_diagnosa_manajemen=?,edukasi_perawatan_luka=?,"+
+                "edukasi_rehabilitasi=?,edukasi_manajemen_nyeri=?,edukasi_diagnostik_non_invasif=?,edukasi_intervensi_non_bedah=?,edukasi_lainnya=?,lab_hb=?,lab_ht=?,lab_leukosit=?,lab_natrium=?,lab_ureum=?,lab_kreatinin=?,lab_hbsag=?,lab_kalium=?,"+
+                "lab_anti_hcv=?,lab_pt_inr=?,lab_pt_aptt=?,lab_gds=?,skor_risiko_jatuh=?,risiko_jatuh=?,hasil_echo=?,kesan_echo=?,masalah_penurunan_curah_jantung=?,masalah_penurunan_perfusi_jantung=?,masalah_nyeri=?,masalah_risiko_tinggi_infeksi=?,"+
+                "masalah_risiko_perdarahan=?,masalah_risiko_jatuh=?,rencana_manajemen_nyeri=?,rencana_monitoring_perdarahan=?,rencana_monitoring_ttv=?,rencana_monitoring_kesadaran=?,rencana_lainnya=?",93,new String[]{
+                TNoRw.getText(),Valid.SetTgl(TglAsuhan.getSelectedItem()+"")+" "+TglAsuhan.getSelectedItem().toString().substring(11,19),Informasi.getSelectedItem().toString(),KdPetugas.getText(),DiagnosisMedis.getText(),TujuanAngiografi.getSelectedItem().toString(),TujuanPhlebectomy.getSelectedItem().toString(),
+                TujuanDSETEEEndoskopi.getSelectedItem().toString(),TujuanPTCACathStandby.getSelectedItem().toString(),TujuanEndovenousLaser.getSelectedItem().toString(),TujuanLainnya.getText(),StatusFungsional.getSelectedItem().toString(),KeluhanUtama.getText(),
+                StatusPsikologis.getSelectedItem().toString(),KetStatusPsikologis.getText(),RiwayatHipertensi.getSelectedItem().toString(),RiwayatAsma.getSelectedItem().toString(),RiwayatDiabetesMelitus.getSelectedItem().toString(),RiwayatJantungBawaan.getSelectedItem().toString(),
+                RiwayatPenyakitGinjal.getSelectedItem().toString(),RiwayatKanker.getSelectedItem().toString(),RiwayatOperasi.getSelectedItem().toString(),RiwayatTuberkulosis.getSelectedItem().toString(),WarnaSputum.getText(),KonsistensiSputum.getSelectedItem().toString(),
+                JumlahSputum.getText(),PernafasanLainnya.getText(),MuntahDarah.getSelectedItem().toString(),BAB.getSelectedItem().toString(),Urin24Jam.getText(),DoubleAntiplatelet.getSelectedItem().toString(),LamaDoubleAntiplatelet.getText(),BetaBloker.getSelectedItem().toString(),
+                LamaBetaBloker.getText(),PengobatanBAB.getSelectedItem().toString(),LamaPengobatanBAB.getText(),Alergi.getText(),TD.getText(),Nadi.getText(),Saturasi.getText(),RR.getText(),Suhu.getText(),AllenRadialisKanan.getSelectedItem().toString(),
+                AllenRadialisKiri.getSelectedItem().toString(),DorsalisPedisKanan.getSelectedItem().toString(),DorsalisPedisKiri.getSelectedItem().toString(),BB.getText(),TB.getText(),Nyeri.getSelectedItem().toString(),LokasiNyeri.getText(),PencetusNyeri.getText(),SkalaNyeri.getText(),
+                KualitasNyeri.getText(),LamaNyeri.getText(),PenjalaranNyeri.getSelectedItem().toString(),PenjalaranNyeriKe.getText(),EdukasiObat.getSelectedItem().toString(),EdukasiDietNutrisi.getSelectedItem().toString(),EdukasiDiagnosaManajemen.getSelectedItem().toString(),
+                EdukasiPerawatanLuka.getSelectedItem().toString(),EdukasiRehabilitasi.getSelectedItem().toString(),EdukasiManajemenNyeri.getSelectedItem().toString(),EdukasiDiagnostikNonInvasif.getSelectedItem().toString(),EdukasiIntervensiNonBedah.getSelectedItem().toString(),
+                EdukasiLainnya.getText(),LabHb.getText(),LabHt.getText(),LabLeukosit.getText(),LabNatrium.getText(),LabUreum.getText(),LabKreatinin.getText(),LabHBsAg.getText(),LabKalium.getText(),LabAntiHCV.getText(),LabPTINR.getText(),LabPTAPTT.getText(),LabGDS.getText(),
+                SkorJatuh.getText(),RisikoJatuh.getSelectedItem().toString(),HasilEcho.getSelectedItem().toString(),KesanEcho.getText(),MasalahCurahJantung.getSelectedItem().toString(),MasalahPerfusiJantung.getSelectedItem().toString(),MasalahNyeri.getSelectedItem().toString(),
+                MasalahRisikoInfeksi.getSelectedItem().toString(),MasalahRisikoPerdarahan.getSelectedItem().toString(),MasalahRisikoJatuh.getSelectedItem().toString(),RencanaManajemenNyeri.getSelectedItem().toString(),RencanaMonitoringPerdarahan.getSelectedItem().toString(),
+                RencanaMonitoringTTV.getSelectedItem().toString(),RencanaMonitoringKesadaran.getSelectedItem().toString(),RencanaLainnya.getText(),tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()
             })==true){
                if(!Alergi.getText().equals("")){
                    Sequel.menyimpan2("alergi_pasien","?,?",2,new String[]{TNoRM.getText(),Alergi.getText()},"no_rkm_medis=?","alergi=?",2,new String[]{Alergi.getText(),TNoRM.getText()});
@@ -5368,24 +5362,23 @@ public final class RMPenilaianAwalKeperawatanInvasifNonBedah extends javax.swing
     private void simpan() {
         if(Sequel.menyimpantf("penilaian_awal_keperawatan_invasif_non_bedah","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','','','','','','',''","No.Rawat",92,new String[]{
                 TNoRw.getText(),Valid.SetTgl(TglAsuhan.getSelectedItem()+"")+" "+TglAsuhan.getSelectedItem().toString().substring(11,19),Informasi.getSelectedItem().toString(),KdPetugas.getText(),DiagnosisMedis.getText(),TujuanAngiografi.getSelectedItem().toString(),TujuanPhlebectomy.getSelectedItem().toString(),TujuanDSETEEEndoskopi.getSelectedItem().toString(),
-                TujuanPTCACathStandby.getSelectedItem().toString(),TujuanEndovenousLaser.getSelectedItem().toString(),TujuanLainnya.getText(),StatusFungsional.getSelectedItem().toString(),KeluhanUtama.getText(),StatusPsikologis.getSelectedItem().toString(),KetStatusPsikologis.getText(),RiwayatHipertensi.getSelectedItem().toString(),
-                RiwayatAsma.getSelectedItem().toString(),RiwayatDiabetesMelitus.getSelectedItem().toString(),RiwayatJantungBawaan.getSelectedItem().toString(),RiwayatPenyakitGinjal.getSelectedItem().toString(),RiwayatKanker.getSelectedItem().toString(),RiwayatOperasi.getSelectedItem().toString(),RiwayatTuberkulosis.getSelectedItem().toString(),
-                WarnaSputum.getText(),KonsistensiSputum.getSelectedItem().toString(),JumlahSputum.getText(),PernafasanLainnya.getText(),MuntahDarah.getSelectedItem().toString(),BAB.getSelectedItem().toString(),Urin24Jam.getText(),DoubleAntiplatelet.getSelectedItem().toString(),LamaDoubleAntiplatelet.getText(),
-                BetaBloker.getSelectedItem().toString(),LamaBetaBloker.getText(),PengobatanBAB.getSelectedItem().toString(),LamaPengobatanBAB.getText(),Alergi.getText(),TD.getText(),Nadi.getText(),Saturasi.getText(),RR.getText(),Suhu.getText(),AllenRadialisKanan.getSelectedItem().toString(),AllenRadialisKiri.getSelectedItem().toString(),
-                DorsalisPedisKanan.getSelectedItem().toString(),DorsalisPedisKiri.getSelectedItem().toString(),BB.getText(),TB.getText(),Nyeri.getSelectedItem().toString(),LokasiNyeri.getText(),PencetusNyeri.getText(),SkalaNyeri.getText(),KualitasNyeri.getText(),LamaNyeri.getText(),PenjalaranNyeri.getSelectedItem().toString(),
-                PenjalaranNyeriKe.getText(),EdukasiObat.getSelectedItem().toString(),EdukasiDietNutrisi.getSelectedItem().toString(),EdukasiDiagnosaManajemen.getSelectedItem().toString(),EdukasiPerawatanLuka.getSelectedItem().toString(),EdukasiRehabilitasi.getSelectedItem().toString(),EdukasiManajemenNyeri.getSelectedItem().toString(),
-                EdukasiDiagnostikNonInvasif.getSelectedItem().toString(),EdukasiIntervensiNonBedah.getSelectedItem().toString(),EdukasiLainnya.getText(),LabHb.getText(),LabHt.getText(),LabLeukosit.getText(),LabNatrium.getText(),LabUreum.getText(),LabKreatinin.getText(),LabHBsAg.getText(),LabKalium.getText(),LabAntiHCV.getText(),
-                LabPTINR.getText(),LabPTAPTT.getText(),LabGDS.getText(),SkorJatuh.getText(),RisikoJatuh.getSelectedItem().toString(),HasilEcho.getSelectedItem().toString(),KesanEcho.getText(),MasalahCurahJantung.getSelectedItem().toString(),MasalahPerfusiJantung.getSelectedItem().toString(),MasalahNyeri.getSelectedItem().toString(),
-                MasalahRisikoInfeksi.getSelectedItem().toString(),MasalahRisikoPerdarahan.getSelectedItem().toString(),MasalahRisikoJatuh.getSelectedItem().toString(),RencanaManajemenNyeri.getSelectedItem().toString(),RencanaMonitoringPerdarahan.getSelectedItem().toString(),RencanaMonitoringTTV.getSelectedItem().toString(),
+                TujuanPTCACathStandby.getSelectedItem().toString(),TujuanEndovenousLaser.getSelectedItem().toString(),TujuanLainnya.getText(),StatusFungsional.getSelectedItem().toString(),KeluhanUtama.getText(),StatusPsikologis.getSelectedItem().toString(),KetStatusPsikologis.getText(),RiwayatHipertensi.getSelectedItem().toString(),RiwayatAsma.getSelectedItem().toString(),
+                RiwayatDiabetesMelitus.getSelectedItem().toString(),RiwayatJantungBawaan.getSelectedItem().toString(),RiwayatPenyakitGinjal.getSelectedItem().toString(),RiwayatKanker.getSelectedItem().toString(),RiwayatOperasi.getSelectedItem().toString(),RiwayatTuberkulosis.getSelectedItem().toString(),WarnaSputum.getText(),KonsistensiSputum.getSelectedItem().toString(),
+                JumlahSputum.getText(),PernafasanLainnya.getText(),MuntahDarah.getSelectedItem().toString(),BAB.getSelectedItem().toString(),Urin24Jam.getText(),DoubleAntiplatelet.getSelectedItem().toString(),LamaDoubleAntiplatelet.getText(),BetaBloker.getSelectedItem().toString(),LamaBetaBloker.getText(),PengobatanBAB.getSelectedItem().toString(),LamaPengobatanBAB.getText(),
+                Alergi.getText(),TD.getText(),Nadi.getText(),Saturasi.getText(),RR.getText(),Suhu.getText(),AllenRadialisKanan.getSelectedItem().toString(),AllenRadialisKiri.getSelectedItem().toString(),DorsalisPedisKanan.getSelectedItem().toString(),DorsalisPedisKiri.getSelectedItem().toString(),BB.getText(),TB.getText(),Nyeri.getSelectedItem().toString(),LokasiNyeri.getText(),
+                PencetusNyeri.getText(),SkalaNyeri.getText(),KualitasNyeri.getText(),LamaNyeri.getText(),PenjalaranNyeri.getSelectedItem().toString(),PenjalaranNyeriKe.getText(),EdukasiObat.getSelectedItem().toString(),EdukasiDietNutrisi.getSelectedItem().toString(),EdukasiDiagnosaManajemen.getSelectedItem().toString(),EdukasiPerawatanLuka.getSelectedItem().toString(),
+                EdukasiRehabilitasi.getSelectedItem().toString(),EdukasiManajemenNyeri.getSelectedItem().toString(),EdukasiDiagnostikNonInvasif.getSelectedItem().toString(),EdukasiIntervensiNonBedah.getSelectedItem().toString(),EdukasiLainnya.getText(),LabHb.getText(),LabHt.getText(),LabLeukosit.getText(),LabNatrium.getText(),LabUreum.getText(),LabKreatinin.getText(),
+                LabHBsAg.getText(),LabKalium.getText(),LabAntiHCV.getText(),LabPTINR.getText(),LabPTAPTT.getText(),LabGDS.getText(),SkorJatuh.getText(),RisikoJatuh.getSelectedItem().toString(),HasilEcho.getSelectedItem().toString(),KesanEcho.getText(),MasalahCurahJantung.getSelectedItem().toString(),MasalahPerfusiJantung.getSelectedItem().toString(),
+                MasalahNyeri.getSelectedItem().toString(),MasalahRisikoInfeksi.getSelectedItem().toString(),MasalahRisikoPerdarahan.getSelectedItem().toString(),MasalahRisikoJatuh.getSelectedItem().toString(),RencanaManajemenNyeri.getSelectedItem().toString(),RencanaMonitoringPerdarahan.getSelectedItem().toString(),RencanaMonitoringTTV.getSelectedItem().toString(),
                 RencanaMonitoringKesadaran.getSelectedItem().toString(),RencanaLainnya.getText()
             })==true){
                 if(!Alergi.getText().equals("")){
                     Sequel.menyimpan2("alergi_pasien","?,?",2,new String[]{TNoRM.getText(),Alergi.getText()},"no_rkm_medis=?","alergi=?",2,new String[]{Alergi.getText(),TNoRM.getText()});
                 }
                 tabMode.addRow(new Object[]{
-                    TNoRw.getText(),TNoRM.getText(),TPasien.getText(),TglLahir.getText(),Jk.getText(),KdPetugas.getText(),NmPetugas.getText(),Valid.SetTgl(TglAsuhan.getSelectedItem()+"")+" "+TglAsuhan.getSelectedItem().toString().substring(11,19),Informasi.getSelectedItem().toString(),DiagnosisMedis.getText(),TujuanAngiografi.getSelectedItem().toString(),TujuanPhlebectomy.getSelectedItem().toString(),
-                    TujuanDSETEEEndoskopi.getSelectedItem().toString(),TujuanPTCACathStandby.getSelectedItem().toString(),TujuanEndovenousLaser.getSelectedItem().toString(),TujuanLainnya.getText(),StatusFungsional.getSelectedItem().toString(),KeluhanUtama.getText(),StatusPsikologis.getSelectedItem().toString(),KetStatusPsikologis.getText(),
-                    RiwayatHipertensi.getSelectedItem().toString(),RiwayatAsma.getSelectedItem().toString(),RiwayatDiabetesMelitus.getSelectedItem().toString(),RiwayatJantungBawaan.getSelectedItem().toString(),RiwayatPenyakitGinjal.getSelectedItem().toString(),RiwayatKanker.getSelectedItem().toString(),RiwayatOperasi.getSelectedItem().toString(),
+                    TNoRw.getText(),TNoRM.getText(),TPasien.getText(),TglLahir.getText(),Jk.getText(),KdPetugas.getText(),NmPetugas.getText(),Valid.SetTgl(TglAsuhan.getSelectedItem()+"")+" "+TglAsuhan.getSelectedItem().toString().substring(11,19),Informasi.getSelectedItem().toString(),DiagnosisMedis.getText(),TujuanAngiografi.getSelectedItem().toString(),
+                    TujuanPhlebectomy.getSelectedItem().toString(),TujuanDSETEEEndoskopi.getSelectedItem().toString(),TujuanPTCACathStandby.getSelectedItem().toString(),TujuanEndovenousLaser.getSelectedItem().toString(),TujuanLainnya.getText(),StatusFungsional.getSelectedItem().toString(),KeluhanUtama.getText(),StatusPsikologis.getSelectedItem().toString(),
+                    KetStatusPsikologis.getText(),RiwayatHipertensi.getSelectedItem().toString(),RiwayatAsma.getSelectedItem().toString(),RiwayatDiabetesMelitus.getSelectedItem().toString(),RiwayatJantungBawaan.getSelectedItem().toString(),RiwayatPenyakitGinjal.getSelectedItem().toString(),RiwayatKanker.getSelectedItem().toString(),RiwayatOperasi.getSelectedItem().toString(),
                     RiwayatTuberkulosis.getSelectedItem().toString(),WarnaSputum.getText(),KonsistensiSputum.getSelectedItem().toString(),JumlahSputum.getText(),PernafasanLainnya.getText(),MuntahDarah.getSelectedItem().toString(),BAB.getSelectedItem().toString(),Urin24Jam.getText(),DoubleAntiplatelet.getSelectedItem().toString(),LamaDoubleAntiplatelet.getText(),
                     BetaBloker.getSelectedItem().toString(),LamaBetaBloker.getText(),PengobatanBAB.getSelectedItem().toString(),LamaPengobatanBAB.getText(),Alergi.getText(),TD.getText(),Nadi.getText(),Saturasi.getText(),RR.getText(),Suhu.getText(),AllenRadialisKanan.getSelectedItem().toString(),AllenRadialisKiri.getSelectedItem().toString(),
                     DorsalisPedisKanan.getSelectedItem().toString(),DorsalisPedisKiri.getSelectedItem().toString(),BB.getText(),TB.getText(),Nyeri.getSelectedItem().toString(),LokasiNyeri.getText(),PencetusNyeri.getText(),SkalaNyeri.getText(),KualitasNyeri.getText(),LamaNyeri.getText(),PenjalaranNyeri.getSelectedItem().toString(),PenjalaranNyeriKe.getText(),
