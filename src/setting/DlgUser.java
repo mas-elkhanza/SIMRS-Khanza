@@ -311,7 +311,8 @@ public class DlgUser extends javax.swing.JDialog {
                 "[M]Pelaksanaan Pencegahan Jatuh Geriatri",
                 "[M]Pelaksanaan Pencegahan Jatuh Psikiatri",
                 "[M]Handover Pasien (SBAR)",
-                "[M]Validasi Handover"
+                "[M]Validasi Handover",
+                "[P]Daftar Bimbingan Rohani"
         };
         
         tabMode=new DefaultTableModel(null,row){
@@ -670,7 +671,7 @@ public class DlgUser extends javax.swing.JDialog {
         tbUser.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbUser.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        for (i = 0; i < 1277;i++) {
+        for (i = 0; i < 1278;i++) {
             TableColumn column = tbUser.getColumnModel().getColumn(i);
             switch (i) {
                 case 0: column.setPreferredWidth(130); break;
@@ -1767,6 +1768,7 @@ public class DlgUser extends javax.swing.JDialog {
                 case 1274: column.setPreferredWidth(239); break;
                 case 1275: column.setPreferredWidth(160); break;
                 case 1276: column.setPreferredWidth(135); break;
+                case 1277: column.setPreferredWidth(150); break;
                 default: column.setPreferredWidth(133); break;
             }
         }
@@ -2197,7 +2199,7 @@ public class DlgUser extends javax.swing.JDialog {
                     "'false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false',"+
                     "'false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false',"+
                     "'false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false',"+
-                    "'false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false'","User")==true){
+                    "'false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false'","User")==true){
                 tabMode.addRow(new Object[]{
                     TKd.getText(),TNmUser.getText(),Jabatan.getText(),TPass.getText(),false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,
                     false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,
@@ -2229,7 +2231,7 @@ public class DlgUser extends javax.swing.JDialog {
                     false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,
                     false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,
                     false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,
-                    false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false
+                    false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false
                 });
                 emptTeks();
                 LCount.setText(""+tabMode.getRowCount());
@@ -3553,7 +3555,8 @@ public class DlgUser extends javax.swing.JDialog {
                     "pelaksanaan_pencegahan_jatuh_geriatri='"+tbUser.getValueAt(i,1273).toString()+"',"+
                     "pelaksanaan_pencegahan_jatuh_psikiatri='"+tbUser.getValueAt(i,1274).toString()+"',"+
                     "handover='"+tbUser.getValueAt(i,1275).toString()+"',"+
-                    "validasi_handover='"+tbUser.getValueAt(i,1276).toString()+"'")==true){
+                    "validasi_handover='"+tbUser.getValueAt(i,1276).toString()+"',"+
+                    "daftar_bimbingan_rohani='"+tbUser.getValueAt(i,1277).toString()+"'")==true){
                     emptTeks();
                 }
             }         
@@ -5114,7 +5117,8 @@ private void BtnPrintKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                                         "pelaksanaan_pencegahan_jatuh_geriatri='"+tbUser.getValueAt(barisdicopy,1273).toString()+"',"+
                                         "pelaksanaan_pencegahan_jatuh_psikiatri='"+tbUser.getValueAt(barisdicopy,1274).toString()+"',"+
                                         "handover='"+tbUser.getValueAt(barisdicopy,1275).toString()+"',"+
-                                        "validasi_handover='"+tbUser.getValueAt(barisdicopy,1276).toString()+"'");
+                                        "validasi_handover='"+tbUser.getValueAt(barisdicopy,1276).toString()+"',"+
+                                        "daftar_bimbingan_rohani='"+tbUser.getValueAt(barisdicopy,1277).toString()+"'");
                                 }
                                 userdicopy="";
                                 copyhakakses="";
@@ -5464,7 +5468,7 @@ private void BtnPrintKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                             "user.pcra_icra_jadwal_monitoring_infeksi,user.pcra_icra_pengingat_monitoring_konstruksi,user.pcra_icra_pengingat_monitoring_infeksi,user.pcra_icra_analisis_temuan_konstruksi,"+
                             "user.pcra_icra_analisis_temuan_infeksi,user.pcra_icra_rekap_kinerja_kontraktor,user.pcra_icra_rekap_kepatuhan_konstruksi,user.pcra_icra_rekap_kepatuhan_infeksi,"+
                             "user.rekap_kepatuhan_kebersihan_tangan,user.skp_rekap_kepatuhan_petugas,user.rekap_kepatuhan_bundle_hais,user.rekap_kepatuhan_audit_ppi,user.rekap_pasien_isolasi,"+
-                            "user.penilaian_awal_keperawatan_invasif_non_bedah,user.satu_sehat_kirim_nutritionorder,user.satu_sehat_mapping_diet,user.penandaan_lokasi_luka,user.catatan_durante_anestesi,user.catatan_observasi_ruang_pulih,user.skor_padss_pasca_anestesi,user.pelaksanaan_pencegahan_jatuh_dewasa,user.pelaksanaan_pencegahan_jatuh_anak,user.pelaksanaan_pencegahan_jatuh_lansia,user.pelaksanaan_pencegahan_jatuh_neonatus,user.pelaksanaan_pencegahan_jatuh_geriatri,user.pelaksanaan_pencegahan_jatuh_psikiatri,user.handover,user.validasi_handover from user order by AES_DECRYPT(user.id_user,'nur')");
+                            "user.penilaian_awal_keperawatan_invasif_non_bedah,user.satu_sehat_kirim_nutritionorder,user.satu_sehat_mapping_diet,user.penandaan_lokasi_luka,user.catatan_durante_anestesi,user.catatan_observasi_ruang_pulih,user.skor_padss_pasca_anestesi,user.pelaksanaan_pencegahan_jatuh_dewasa,user.pelaksanaan_pencegahan_jatuh_anak,user.pelaksanaan_pencegahan_jatuh_lansia,user.pelaksanaan_pencegahan_jatuh_neonatus,user.pelaksanaan_pencegahan_jatuh_geriatri,user.pelaksanaan_pencegahan_jatuh_psikiatri,user.handover,user.validasi_handover,user.daftar_bimbingan_rohani from user order by AES_DECRYPT(user.id_user,'nur')");
                         try {
                             rs=ps.executeQuery();
                             i=0;
@@ -6755,7 +6759,8 @@ private void BtnPrintKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                                            rs.getBoolean("pelaksanaan_pencegahan_jatuh_geriatri"),
                                            rs.getBoolean("pelaksanaan_pencegahan_jatuh_psikiatri"),
                                            rs.getBoolean("handover"),
-                                           rs.getBoolean("validasi_handover")
+                                           rs.getBoolean("validasi_handover"),
+                                           rs.getBoolean("daftar_bimbingan_rohani")
                                         });
                                     }   
                                 } catch (Exception e) {
@@ -8034,7 +8039,8 @@ private void BtnPrintKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                                        rs.getBoolean("pelaksanaan_pencegahan_jatuh_geriatri"),
                                        rs.getBoolean("pelaksanaan_pencegahan_jatuh_psikiatri"),
                                        rs.getBoolean("handover"),
-                                       rs.getBoolean("validasi_handover")
+                                       rs.getBoolean("validasi_handover"),
+                                       rs.getBoolean("daftar_bimbingan_rohani")
                                     });
                                 }                                             
                              }

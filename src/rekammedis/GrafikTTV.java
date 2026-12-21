@@ -10,7 +10,9 @@
  *   - baris isian bawah : Respirasi, Tensi (sistolik/diastolik), SpO2 (dari data Pemeriksaan Ranap),
  *     Oral / Parenteral / Injeksi dan blok Intake / Output / Balance Cairan (dikosongkan untuk tulisan tangan)
  *
- * Sumber data : tabel pemeriksaan_ranap (suhu_tubuh, tensi, nadi, respirasi, spo2) per No.Rawat.
+ * Sumber data : tabel pemeriksaan_ranap (suhu_tubuh, tensi, nadi, respirasi, spo2) per No.Rawat,
+ *   ditambah Catatan Observasi Rawat Inap (tabel catatan_observasi_ranap : suhu, td, hr, rr, spo2).
+ *   Bila waktunya sama dengan pemeriksaan ranap, catatan observasi hanya melengkapi nilai yang kosong.
  * Satuan mengikuti Kamus Data RME Kemenkes (KMK HK.01.07/MENKES/1423/2022) :
  *   denyut jantung dan pernapasan per menit, tekanan darah mmHg, suhu derajat Celsius.
  *
@@ -325,6 +327,13 @@ public class GrafikTTV {
         muatKamar(k, d.info);
         muatRS(k, d.info);
         muatPemeriksaan(k, d);
+        muatObservasi(k, d);
+        java.util.Collections.sort(d.titik, new java.util.Comparator<Titik>() {
+            @Override
+            public int compare(Titik a, Titik b) {
+                return a.waktu.compareTo(b.waktu);
+            }
+        });
         d.hitungAwal();
         return d;
     }
@@ -470,6 +479,62 @@ public class GrafikTTV {
             }
         } catch (Exception e) {
             System.out.println("Notifikasi Grafik TTV (pemeriksaan) : " + e);
+        } finally {
+            tutup(rs, ps);
+        }
+    }
+
+    /** Catatan Observasi Rawat Inap (catatan_observasi_ranap) ikut menjadi titik grafik. Tidak pernah melempar exception. */
+    private static void muatObservasi(Connection k, Data d) {
+        PreparedStatement ps = null;
+        ResultSet rs = null;
+        try {
+            ps = k.prepareStatement("select tgl_perawatan,jam_rawat,suhu,td,hr,rr,spo2 from catatan_observasi_ranap "
+                    + "where no_rawat=? order by tgl_perawatan,jam_rawat");
+            ps.setString(1, d.info.noRawat);
+            rs = ps.executeQuery();
+            while (rs.next()) {
+                java.sql.Date tg = rs.getDate(1);
+                java.sql.Time jm = rs.getTime(2);
+                if (tg == null || jm == null) {
+                    continue;
+                }
+                LocalDateTime w = LocalDateTime.of(tg.toLocalDate(), jm.toLocalTime());
+                Titik t = null;
+                for (Titik x : d.titik) {
+                    if (x.waktu.equals(w)) {
+                        t = x;
+                        break;
+                    }
+                }
+                boolean baru = (t == null);
+                if (baru) {
+                    t = new Titik();
+                    t.waktu = w;
+                }
+                if (t.suhu == null) {
+                    t.suhu = angka(rs.getString(3));
+                }
+                Integer[] td = tensi(rs.getString(4));
+                if (t.sistole == null) {
+                    t.sistole = td[0];
+                    t.diastole = td[1];
+                }
+                if (t.nadi == null) {
+                    t.nadi = angka(rs.getString(5));
+                }
+                if (t.resp == null) {
+                    t.resp = angka(rs.getString(6));
+                }
+                if (t.spo2 == null) {
+                    t.spo2 = angka(rs.getString(7));
+                }
+                if (baru && (t.suhu != null || t.sistole != null || t.nadi != null || t.resp != null || t.spo2 != null)) {
+                    d.titik.add(t);
+                }
+            }
+        } catch (Exception e) {
+            System.out.println("Notifikasi Grafik TTV (observasi) : " + e);
         } finally {
             tutup(rs, ps);
         }

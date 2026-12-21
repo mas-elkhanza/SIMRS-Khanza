@@ -16,7 +16,7 @@
 	<parameter name="logo" class="java.io.InputStream"/>
 	<queryString>
 		<![CDATA[select resep_pulang.no_rawat,resep_pulang.tanggal, 
-reg_periksa.no_rkm_medis,pasien.nm_pasien,databarang.nama_brng,
+reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.tgl_lahir,databarang.nama_brng,
 resep_pulang.dosis,resep_pulang.jml_barang,kodesatuan.satuan 
 from resep_pulang inner join reg_periksa on resep_pulang.no_rawat=reg_periksa.no_rawat 
 inner join databarang on resep_pulang.kode_brng=databarang.kode_brng 
@@ -39,6 +39,12 @@ inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis]]>
 		<property name="com.jaspersoft.studio.field.name" value="no_rkm_medis"/>
 		<property name="com.jaspersoft.studio.field.label" value="no_rkm_medis"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="reg_periksa"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="tgl_lahir" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="tgl_lahir"/>
+		<property name="com.jaspersoft.studio.field.label" value="tgl_lahir"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="pasien"/>
 		<fieldDescription><![CDATA[]]></fieldDescription>
 	</field>
 	<field name="nm_pasien" class="java.lang.String">
@@ -231,12 +237,28 @@ inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis]]>
 				<text><![CDATA[No.RM]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="30" y="71" width="102" height="9" uuid="65cd242b-2e99-45fd-90f9-e9044cfeaa53"/>
+				<reportElement x="30" y="71" width="40" height="9" uuid="65cd242b-2e99-45fd-90f9-e9044cfeaa53"/>
 				<textElement verticalAlignment="Top">
 					<font fontName="Tahoma" size="7"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{no_rkm_medis}]]></textFieldExpression>
+			</textField>
+					<staticText>
+				<reportElement x="56" y="71" width="33" height="9" uuid="7047505d-ef33-4837-9750-72bd3cb8da78"/>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font fontName="Tahoma" size="7"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Tgl.Lahir :]]></text>
+			</staticText>
+			<textField pattern="dd/MM/yyyy">
+				<reportElement x="89" y="71" width="43" height="9" uuid="c782313f-33a2-4dfa-9cf4-22ac0c89c05b"/>
+				<textElement textAlignment="Right" verticalAlignment="Top">
+					<font fontName="Tahoma" size="7"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{tgl_lahir}]]></textFieldExpression>
 			</textField>
 		</band>
 	</detail>

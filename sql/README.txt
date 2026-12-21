@@ -76,6 +76,18 @@ URUTAN SKRIP LAMA (jalankan berurutan menurut nomor folder, lalu nama berkas)
   Urutan kolom di penilaian_awal_keperawatan_ranap dan penilaian_awal_keperawatan_kebidanan_ranap:
   kolom asli, 7 kolom rsph, lalu kolom baru upstream (sesuai INSERT posisional di kode).
 
+10_perbaikan_rsph/  (perbaikan setelah update upstream; jalankan SETELAH 9_update_upstream 01-05)
+  01_keseimbangan_cairan_kolom.sql  catatan_keseimbangan_cairan.keseimbangan varchar(4) -> varchar(10)
+                                    (nilai seperti 400, -100, 3000 sebelumnya gagal disimpan: Data too long)
+  02_labpa_narasi_longtext.sql      temporary_lab.temp3/temp4 varchar(1000) -> longtext
+                                    (narasi makroskopik/mikroskopik cetak Lab PA tidak lagi terpotong 1000 karakter)
+  03_hak_akses_daftar_bimbingan_rohani.sql
+                                    kolom hak akses user.daftar_bimbingan_rohani (menu Daftar Bimbingan Rohani).
+                                    WAJIB sebelum aplikasi versi ini dijalankan: akses.java membaca kolom ini saat login.
+  Catatan: form MEOWS dan Keseimbangan Cairan versi upstream menyimpan semua kolom (INSERT posisional),
+  jadi 9_update_upstream/02 (kolom baru) harus sudah dijalankan pada database yang dipakai.
+  Deploy bersamaan: jar hasil build baru + folder report (rptLabelDiet, rptLabelDaftarObat, rptItemResepPulang*.jasper).
+
 sql_satusehat/ (dari upstream): TIDAK perlu dijalankan. Kolom ID SatuSehat yang ditambahkannya
 (penilaian_bayi_baru_lahir dan penilaian_medis_igd) sudah ada di 9_update_upstream/02_kolom_baru_upstream.sql.
 Kedua skrip itu tanpa IF NOT EXISTS, jadi bila dijalankan setelah 02 hasilnya error "Duplicate column".

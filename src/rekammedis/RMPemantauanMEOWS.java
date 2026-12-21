@@ -2372,39 +2372,66 @@ public final class RMPemantauanMEOWS extends javax.swing.JDialog {
         cmbSkor1.requestFocus();
     } 
 
+    private String nilaiBaris(int kolom){
+        Object nilai=tbObat.getValueAt(tbObat.getSelectedRow(),kolom);
+        return nilai==null?"":nilai.toString();
+    }
+    
+    private void pilihCombo(javax.swing.JComboBox<?> cmb,int kolom,int indexAwal){
+        String nilai=nilaiBaris(kolom);
+        if(nilai.equals("")){
+            cmb.setSelectedIndex(indexAwal);
+        }else{
+            cmb.setSelectedItem(nilai);
+        }
+    }
+    
     private void getData() {
         if(tbObat.getSelectedRow()!= -1){
-            TNoRw.setText(tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
-            TNoRM.setText(tbObat.getValueAt(tbObat.getSelectedRow(),1).toString());
-            TPasien.setText(tbObat.getValueAt(tbObat.getSelectedRow(),2).toString());
-            cmbSkor1.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),6).toString());
-            Skor1.setText(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString());  
-            cmbSkor2.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),8).toString());
-            Skor2.setText(tbObat.getValueAt(tbObat.getSelectedRow(),9).toString());  
-            cmbSkor3.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),10).toString());
-            Skor3.setText(tbObat.getValueAt(tbObat.getSelectedRow(),11).toString());
-            cmbSkor4.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),12).toString());
-            Skor4.setText(tbObat.getValueAt(tbObat.getSelectedRow(),13).toString());
-            cmbSkor5.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),14).toString());
-            Skor5.setText(tbObat.getValueAt(tbObat.getSelectedRow(),15).toString());
-            cmbSkor6.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),16).toString());
-            Skor6.setText(tbObat.getValueAt(tbObat.getSelectedRow(),17).toString());
-            cmbSkor7.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),18).toString());
-            Skor7.setText(tbObat.getValueAt(tbObat.getSelectedRow(),19).toString());
-            cmbSkor8.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),20).toString());
-            Skor8.setText(tbObat.getValueAt(tbObat.getSelectedRow(),21).toString());
-            cmbSkor9.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),22).toString());
-            Skor9.setText(tbObat.getValueAt(tbObat.getSelectedRow(),23).toString());
-            cmbSkor10.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),24).toString());
-            Skor10.setText(tbObat.getValueAt(tbObat.getSelectedRow(),25).toString());
-            TotalSkor.setText(tbObat.getValueAt(tbObat.getSelectedRow(),26).toString());  
-            ParameterSkor.setText(tbObat.getValueAt(tbObat.getSelectedRow(),27).toString()); 
-            cmbCodeBlue.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),28).toString());  
-            TglLahir.setText(tbObat.getValueAt(tbObat.getSelectedRow(),31).toString());
-            Valid.SetTgl(Tanggal,tbObat.getValueAt(tbObat.getSelectedRow(),5).toString());  
-            Jam.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),5).toString().substring(11,13));
-            Menit.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),5).toString().substring(14,16));
-            Detik.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),5).toString().substring(17,19));
+            TNoRw.setText(nilaiBaris(0));
+            TNoRM.setText(nilaiBaris(1));
+            TPasien.setText(nilaiBaris(2));
+            //kolom parameter bisa kosong (NULL) pada data lama, jadi dipakai pilihan awal dan skornya dihitung ulang
+            pilihCombo(cmbSkor1,6,2);
+            Skor1.setText(nilaiBaris(7));  
+            pilihCombo(cmbSkor2,8,0);
+            Skor2.setText(nilaiBaris(9));  
+            pilihCombo(cmbSkor3,10,2);
+            Skor3.setText(nilaiBaris(11));
+            pilihCombo(cmbSkor4,12,2);
+            Skor4.setText(nilaiBaris(13));
+            pilihCombo(cmbSkor5,14,2);
+            Skor5.setText(nilaiBaris(15));
+            pilihCombo(cmbSkor6,16,2);
+            Skor6.setText(nilaiBaris(17));
+            pilihCombo(cmbSkor7,18,0);
+            Skor7.setText(nilaiBaris(19));
+            pilihCombo(cmbSkor8,20,0);
+            Skor8.setText(nilaiBaris(21));
+            pilihCombo(cmbSkor9,22,0);
+            Skor9.setText(nilaiBaris(23));
+            pilihCombo(cmbSkor10,24,0);
+            Skor10.setText(nilaiBaris(25));
+            if(Skor1.getText().equals("")){isCombo1();}
+            if(Skor2.getText().equals("")){isCombo2();}
+            if(Skor3.getText().equals("")){isCombo3();}
+            if(Skor4.getText().equals("")){isCombo4();}
+            if(Skor5.getText().equals("")){isCombo5();}
+            if(Skor6.getText().equals("")){isCombo6();}
+            if(Skor7.getText().equals("")){isCombo7();}
+            if(Skor8.getText().equals("")){isCombo8();}
+            if(Skor9.getText().equals("")){isCombo9();}
+            if(Skor10.getText().equals("")){isCombo10();}
+            TotalSkor.setText(nilaiBaris(26));  
+            if(TotalSkor.getText().equals("")){isjml();}
+            ParameterSkor.setText(nilaiBaris(27)); 
+            if(ParameterSkor.getText().equals("")){isHitung();}
+            pilihCombo(cmbCodeBlue,28,0);  
+            TglLahir.setText(nilaiBaris(31));
+            Valid.SetTgl(Tanggal,nilaiBaris(5));  
+            Jam.setSelectedItem(nilaiBaris(5).substring(11,13));
+            Menit.setSelectedItem(nilaiBaris(5).substring(14,16));
+            Detik.setSelectedItem(nilaiBaris(5).substring(17,19));
         }
     }
     

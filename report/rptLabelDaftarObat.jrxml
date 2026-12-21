@@ -26,6 +26,7 @@
 	<parameter name="peresep" class="java.lang.String"/>
 	<parameter name="noresep" class="java.lang.String"/>
 	<parameter name="poli" class="java.lang.String"/>
+	<parameter name="tgllahir" class="java.lang.String"/>
 	<queryString>
 		<![CDATA[select * from temporary_resep]]>
 	</queryString>
@@ -188,7 +189,7 @@
 		<band splitType="Stretch"/>
 	</background>
 	<title>
-		<band height="61" splitType="Stretch">
+		<band height="68" splitType="Stretch">
 			<textField>
 				<reportElement x="2" y="0" width="170" height="8" uuid="d8be6aea-f634-4f94-9b05-67ac12748fa0">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -326,7 +327,7 @@
 				<text><![CDATA[Instalasi Farmasi]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Transparent" x="2" y="45" width="45" height="8" uuid="8dfaff6b-e431-490b-9612-a3debfa1eb0f">
+				<reportElement mode="Transparent" x="2" y="52" width="45" height="8" uuid="8dfaff6b-e431-490b-9612-a3debfa1eb0f">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement markup="none">
@@ -336,7 +337,7 @@
 				<text><![CDATA[Poliklinik]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Transparent" x="48" y="45" width="5" height="8" uuid="316aa497-a1ed-4e2f-b5e3-af2dbad52887"/>
+				<reportElement mode="Transparent" x="48" y="52" width="5" height="8" uuid="316aa497-a1ed-4e2f-b5e3-af2dbad52887"/>
 				<textElement markup="none">
 					<font fontName="Tahoma" size="6"/>
 					<paragraph lineSpacing="Single"/>
@@ -344,14 +345,14 @@
 				<text><![CDATA[:]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="53" y="45" width="119" height="8" uuid="41a22e08-2ab7-4ed8-ba35-a3ad7615ebcf"/>
+				<reportElement x="53" y="52" width="119" height="8" uuid="41a22e08-2ab7-4ed8-ba35-a3ad7615ebcf"/>
 				<textElement>
 					<font fontName="Tahoma" size="6"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{poli}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement mode="Transparent" x="2" y="53" width="12" height="8" uuid="5ad2c197-4178-473e-87a7-2d9b251c6906"/>
+				<reportElement mode="Transparent" x="2" y="60" width="12" height="8" uuid="5ad2c197-4178-473e-87a7-2d9b251c6906"/>
 				<textElement markup="none">
 					<font fontName="Tahoma" size="6"/>
 					<paragraph lineSpacing="Single"/>
@@ -359,7 +360,7 @@
 				<text><![CDATA[No.]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Transparent" x="14" y="53" width="86" height="8" uuid="99bb4ac1-1017-4a5b-81d7-445f5e7989d6"/>
+				<reportElement mode="Transparent" x="14" y="60" width="86" height="8" uuid="99bb4ac1-1017-4a5b-81d7-445f5e7989d6"/>
 				<textElement markup="none">
 					<font fontName="Tahoma" size="6"/>
 					<paragraph lineSpacing="Single"/>
@@ -367,7 +368,7 @@
 				<text><![CDATA[Nama Obat]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Transparent" x="100" y="53" width="55" height="8" uuid="d55b112b-51d0-46c1-b5b8-5adde5665e40"/>
+				<reportElement mode="Transparent" x="100" y="60" width="55" height="8" uuid="d55b112b-51d0-46c1-b5b8-5adde5665e40"/>
 				<textElement textAlignment="Center" markup="none">
 					<font fontName="Tahoma" size="6"/>
 					<paragraph lineSpacing="Single"/>
@@ -375,13 +376,38 @@
 				<text><![CDATA[Signa]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Transparent" x="155" y="53" width="17" height="8" uuid="90318fc0-74b5-4868-bb82-42849651a0c2"/>
+				<reportElement mode="Transparent" x="155" y="60" width="17" height="8" uuid="90318fc0-74b5-4868-bb82-42849651a0c2"/>
 				<textElement textAlignment="Center" markup="none">
 					<font fontName="Tahoma" size="6"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
 				<text><![CDATA[Qty]]></text>
 			</staticText>
+					<staticText>
+				<reportElement mode="Transparent" x="2" y="45" width="45" height="8" uuid="79b83638-44ef-45ef-8bc0-b5b98e603078">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement markup="none">
+					<font fontName="Tahoma" size="6"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Tgl.Lahir]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="48" y="45" width="5" height="8" uuid="63964a03-a6c1-48a1-9bd2-7e0e09014311"/>
+				<textElement markup="none">
+					<font fontName="Tahoma" size="6"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="53" y="45" width="119" height="8" uuid="e19e4c59-781f-4890-9a57-9c4db5913979"/>
+				<textElement>
+					<font fontName="Tahoma" size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{tgllahir}]]></textFieldExpression>
+			</textField>
 		</band>
 	</title>
 	<pageHeader>

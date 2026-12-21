@@ -157,7 +157,7 @@ public final class RMDataCatatanKeseimbanganCairan extends javax.swing.JDialog {
         Drain.setDocument(new batasInput((byte)4).getOnlyAngka(Drain));
         NGT.setDocument(new batasInput((byte)4).getOnlyAngka(NGT));
         IWL.setDocument(new batasInput((byte)4).getOnlyAngka(IWL));
-        Keseimbangan.setDocument(new batasInput((byte)4).getOnlyAngka(Keseimbangan));
+        Keseimbangan.setDocument(new batasInput((byte)10).getOnlyAngka(Keseimbangan));
         Keterangan.setDocument(new batasInput((int)200).getKata(Keterangan));
         
         ChkInput.setSelected(false);
@@ -1755,6 +1755,9 @@ public final class RMDataCatatanKeseimbanganCairan extends javax.swing.JDialog {
     }
     
     private void isRawat() {
+        //variabel lokal: field ps/rs dipakai juga oleh tampil() di thread latar
+        PreparedStatement ps=null;
+        ResultSet rs=null;
         try {
             ps=koneksi.prepareStatement(
                     "select reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.jk,pasien.tgl_lahir,reg_periksa.tgl_registrasi,reg_periksa.umurdaftar,"+
@@ -1951,21 +1954,17 @@ public final class RMDataCatatanKeseimbanganCairan extends javax.swing.JDialog {
         }
     }
     
+    private java.math.BigDecimal angkaCairan(String teks){
+        return teks.trim().equals("")?java.math.BigDecimal.ZERO:new java.math.BigDecimal(teks.trim());
+    }
+    
     private void hitungKeseimbangan() {
         try {
-            double infus = Infus.getText().isEmpty()?0:Double.parseDouble(Infus.getText());
-            double tranfusi =Tranfusi.getText().isEmpty()?0:Double.parseDouble(Tranfusi.getText());
-            double minum = Minum.getText().isEmpty()?0:Double.parseDouble(Minum.getText());
-            double urine = Urine.getText().isEmpty()?0:Double.parseDouble(Urine.getText());
-            double drain = Drain.getText().isEmpty()?0:Double.parseDouble(Drain.getText());
-            double ngt = NGT.getText().isEmpty()?0:Double.parseDouble(NGT.getText());
-            double iwl = IWL.getText().isEmpty()?0:Double.parseDouble(IWL.getText());
-
-            double totalInput = infus + tranfusi + minum;
-            double totalOutput = urine + drain + ngt + iwl;
-            double hasil = totalInput - totalOutput;
-
-            Keseimbangan.setText(String.valueOf(hasil));
+            java.math.BigDecimal totalInput=angkaCairan(Infus.getText()).add(angkaCairan(Tranfusi.getText())).add(angkaCairan(Minum.getText()));
+            java.math.BigDecimal totalOutput=angkaCairan(Urine.getText()).add(angkaCairan(Drain.getText())).add(angkaCairan(NGT.getText())).add(angkaCairan(IWL.getText()));
+            java.math.BigDecimal hasil=totalInput.subtract(totalOutput);
+            //tanpa ".0" di belakang angka bulat, supaya muat di kolom keseimbangan
+            Keseimbangan.setText(hasil.signum()==0?"0":hasil.stripTrailingZeros().toPlainString());
         } catch (NumberFormatException e) {
             Keseimbangan.setText("0");
         }
