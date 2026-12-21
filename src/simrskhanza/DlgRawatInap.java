@@ -12080,10 +12080,6 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         if(akses.getpenilaian_awal_keperawatan_invasif_non_bedah()==true){
             tinggi=tinggi+24;
         }
-        BtnPenilaianAwalFungsiKognitifMoCAINA.setVisible(akses.getpenilaian_awal_fungsi_kognitif_moca_ina()); 
-        if(akses.getpenilaian_awal_fungsi_kognitif_moca_ina()==true){
-            tinggi=tinggi+24;
-        }
         BtnPenilaianKorbanKekerasan.setVisible(akses.getpenilaian_korban_kekerasan()); 
         if(akses.getpenilaian_korban_kekerasan()==true){
             tinggi=tinggi+24;
@@ -12378,6 +12374,10 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         }
         BtnPenilaianDerajatDehidrasi.setVisible(akses.getpenilaian_derajat_dehidrasi());   
         if(akses.getpenilaian_derajat_dehidrasi()==true){
+            tinggi=tinggi+24;
+        }
+        BtnPenilaianAwalFungsiKognitifMoCAINA.setVisible(akses.getpenilaian_awal_fungsi_kognitif_moca_ina()); 
+        if(akses.getpenilaian_awal_fungsi_kognitif_moca_ina()==true){
             tinggi=tinggi+24;
         }
         BtnPelaksanaanInformasiEdukasi.setVisible(akses.getpelaksanaan_informasi_edukasi());   
@@ -13289,6 +13289,19 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         BtnPenilaianDerajatDehidrasi.setRoundRect(false);
         BtnPenilaianDerajatDehidrasi.addActionListener(this::BtnPenilaianDerajatDehidrasiActionPerformed);
         
+        BtnPenilaianAwalFungsiKognitifMoCAINA = new widget.Button();
+        BtnPenilaianAwalFungsiKognitifMoCAINA.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/item.png"))); 
+        BtnPenilaianAwalFungsiKognitifMoCAINA.setText("Fungsi Kognitif MoCA-INA");
+        BtnPenilaianAwalFungsiKognitifMoCAINA.setFocusPainted(false);
+        BtnPenilaianAwalFungsiKognitifMoCAINA.setFont(new java.awt.Font("Tahoma", 0, 11)); 
+        BtnPenilaianAwalFungsiKognitifMoCAINA.setGlassColor(new java.awt.Color(255, 255, 255));
+        BtnPenilaianAwalFungsiKognitifMoCAINA.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        BtnPenilaianAwalFungsiKognitifMoCAINA.setMargin(new java.awt.Insets(1, 1, 1, 1));
+        BtnPenilaianAwalFungsiKognitifMoCAINA.setName("BtnPenilaianAwalFungsiKognitifMoCAINA"); 
+        BtnPenilaianAwalFungsiKognitifMoCAINA.setPreferredSize(new java.awt.Dimension(190, 23));
+        BtnPenilaianAwalFungsiKognitifMoCAINA.setRoundRect(false);
+        BtnPenilaianAwalFungsiKognitifMoCAINA.addActionListener(this::BtnPenilaianAwalFungsiKognitifMoCAINAActionPerformed);
+        
         BtnCatatanAnastesiSedasi = new widget.Button();
         BtnCatatanAnastesiSedasi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/item.png"))); 
         BtnCatatanAnastesiSedasi.setText("Catatan Anestesi-Sedasi");
@@ -13588,19 +13601,6 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         BtnPenilaianAwalKeperawatanInvasifNonBedah.setRoundRect(false);
         BtnPenilaianAwalKeperawatanInvasifNonBedah.addActionListener(this::BtnPenilaianAwalKeperawatanInvasifNonBedahActionPerformed);
         
-        BtnPenilaianAwalFungsiKognitifMoCAINA = new widget.Button();
-        BtnPenilaianAwalFungsiKognitifMoCAINA.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/item.png"))); 
-        BtnPenilaianAwalFungsiKognitifMoCAINA.setText("Fungsi Kognitif MoCA-INA");
-        BtnPenilaianAwalFungsiKognitifMoCAINA.setFocusPainted(false);
-        BtnPenilaianAwalFungsiKognitifMoCAINA.setFont(new java.awt.Font("Tahoma", 0, 11)); 
-        BtnPenilaianAwalFungsiKognitifMoCAINA.setGlassColor(new java.awt.Color(255, 255, 255));
-        BtnPenilaianAwalFungsiKognitifMoCAINA.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        BtnPenilaianAwalFungsiKognitifMoCAINA.setMargin(new java.awt.Insets(1, 1, 1, 1));
-        BtnPenilaianAwalFungsiKognitifMoCAINA.setName("BtnPenilaianAwalFungsiKognitifMoCAINA"); 
-        BtnPenilaianAwalFungsiKognitifMoCAINA.setPreferredSize(new java.awt.Dimension(190, 23));
-        BtnPenilaianAwalFungsiKognitifMoCAINA.setRoundRect(false);
-        BtnPenilaianAwalFungsiKognitifMoCAINA.addActionListener(this::BtnPenilaianAwalFungsiKognitifMoCAINAActionPerformed);
-        
         MnCopySOAP = new widget.MenuItem();
         MnCopySOAP.setBackground(new java.awt.Color(255, 255, 254));
         MnCopySOAP.setFont(new java.awt.Font("Tahoma", 0, 11));
@@ -13668,7 +13668,6 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         FormMenu.add(BtnAwalKeperawatanNeonatus);
         FormMenu.add(BtnAwalKeperawatanBayiAnak);
         FormMenu.add(BtnPenilaianAwalKeperawatanInvasifNonBedah);
-        FormMenu.add(BtnPenilaianAwalFungsiKognitifMoCAINA);
         FormMenu.add(BtnAwalFisioterapi);
         FormMenu.add(BtnAwalMedis);
         FormMenu.add(BtnAwalMedisKandungan);
@@ -13788,6 +13787,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         FormMenu.add(BtnPenilaianTambahanPerilakuKekerasan);
         FormMenu.add(BtnPenilaianTambahanMelarikanDiri);
         FormMenu.add(BtnPenilaianDerajatDehidrasi);
+        FormMenu.add(BtnPenilaianAwalFungsiKognitifMoCAINA);
     }
 
     private void simpan() {
