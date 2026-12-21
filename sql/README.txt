@@ -1,36 +1,35 @@
 SQL KHUSUS CABANG rsph
 ======================
 Isi folder ini adalah modifikasi database yang dipakai kode cabang rsph.
-Database lengkap cabang ini ada di berkas sikrsph.sql (di akar repo, menggantikan sik.sql).
+Struktur database lengkap cabang ini ada di berkas sikrsph.sql (di akar repo, menggantikan sik.sql):
+dump DB real rsph (database rsph21022026, MariaDB 10.11.14, 1209 tabel), HANYA STRUKTUR, tanpa data.
 
-!! PERINGATAN KEAMANAN !!
-  sikrsph.sql adalah dump database yang dipakai RS apa adanya (database sik161126, MariaDB 10.11).
-  Isinya data nyata: pasien, pegawai/dokter, akun login, dan pengaturan bridging/bank
-  (kolom password/secret/consumer key). Jika repo GitHub ini PUBLIK, data itu terbuka untuk umum
-  dan tidak bisa ditarik kembali dengan menghapus berkasnya. Disarankan: jadikan repo PRIVATE
-  dan ganti semua password/secret/token yang ada di dump.
+!! CATATAN KEAMANAN !!
+  sikrsph.sql sekarang hanya struktur (tanpa data). Versi sebelumnya (commit 9176ef0ad) berisi data nyata
+  (pasien, pegawai, akun login, kunci bank) dan MASIH ADA di riwayat git repo publik ini. Anggap data itu
+  sudah terbuka: ganti semua password/secret/token yang ada di database lama, dan pertimbangkan memindahkan
+  proyek ke repo private baru.
 
-!! sikrsph.sql berisi DROP TABLE IF EXISTS untuk semua 1206 tabel !!
-  Mengimpornya ke database yang sedang dipakai akan MENGHAPUS data di database itu.
-  Impor hanya ke database kosong/baru, atau setelah membuat cadangan.
+!! sikrsph.sql berisi DROP TABLE IF EXISTS untuk semua 1209 tabel !!
+  Mengimpornya ke database yang sedang dipakai akan MENGHAPUS seluruh data di database itu (tabel dibuat ulang kosong).
+  Impor hanya ke database kosong/baru. JANGAN diimpor ke database yang berisi data.
 
-JALUR A. DATABASE BARU (impor sikrsph.sql lalu migrasi)
+JALUR A. DATABASE BARU/KOSONG (impor sikrsph.sql lalu migrasi)
   1. Buat database kosong, lalu impor (charset utf8mb4):
          mysql -u root -p --default-character-set=utf8mb4 --max_allowed_packet=256M nama_db < sikrsph.sql
-  2. 5_handover/01_tabel_handover.sql
-     5_handover/02_hak_akses_user.sql
-        (sikrsph.sql belum memuat tabel handover, validasi_handover dan kolom hak aksesnya)
-  3. 9_update_upstream/01 sampai 05 (berurutan), lalu 06 jika perlu.
-     Tanpa langkah 3 aplikasi versi terbaru TIDAK bisa login (kolom hak akses baru di tabel user)
+  2. 9_update_upstream/01 sampai 05 (berurutan), lalu 06 jika perlu.
+     Tanpa langkah 2 aplikasi versi terbaru TIDAK bisa login (kolom hak akses baru di tabel user)
      dan beberapa form gagal (tabel/kolom baru dari upstream).
+  sikrsph.sql sudah memuat tabel handover dan hak aksesnya, jadi 5_handover tidak perlu dijalankan.
 
-JALUR B. DATABASE YANG SUDAH BERJALAN (sudah berisi isi folder 1,2,3,4,6,8)
-  Cadangkan database, lalu jalankan 5_handover (jika belum) dan 9_update_upstream/01 sampai 05.
+JALUR B. DATABASE YANG SUDAH BERJALAN DAN BERISI DATA (jangan impor sikrsph.sql)
+  Cadangkan database, lalu jalankan 9_update_upstream/01 sampai 05 (06 jika perlu).
+  Jika database itu belum punya tabel handover, jalankan juga 5_handover/01 dan 02 lebih dulu.
 
-ISI sikrsph.sql (sudah termasuk modifikasi cabang ini, jadi folder 1,2,3,4,6,8 tidak perlu dijalankan
+ISI sikrsph.sql (sudah termasuk modifikasi cabang ini, jadi folder 1,2,3,4,5,6,8 tidak perlu dijalankan
 lagi di Jalur A): tabel bedah/anestesi, penandaan lokasi luka, jam persetujuan, perencanaan pulang
-(7 kolom), pelaksanaan_pencegahan_jatuh_*, pemberi_informasi, serta mapping_kelompok_ranap dan
-mapping_kelompok_ranap_nama (filter kamar ranap). Folder 1,2,3,4,6,8 tetap disimpan sebagai
+(7 kolom), pelaksanaan_pencegahan_jatuh_*, handover dan validasi_handover, pemberi_informasi, serta
+mapping_kelompok_ranap dan mapping_kelompok_ranap_nama (filter kamar ranap). Folder 1,2,3,4,5,6,8 tetap disimpan sebagai
 riwayat dan untuk database lain yang belum punya perubahan itu.
 
 URUTAN SKRIP LAMA (jalankan berurutan menurut nomor folder, lalu nama berkas)
@@ -59,6 +58,8 @@ URUTAN SKRIP LAMA (jalankan berurutan menurut nomor folder, lalu nama berkas)
 
 9_update_upstream/  (penyesuaian DB dengan upstream mas-elkhanza/simrs-khanza, tip 658e8e022)
   Dihasilkan dengan membandingkan struktur sikrsph.sql dengan sik.sql upstream terbaru.
+  Diuji dua kali berturut-turut pada struktur sikrsph.sql: tanpa error, hasil akhir sama dengan upstream
+  kecuali bagian milik rsph (daftar di bawah).
   01_tabel_baru_upstream.sql        42 tabel baru (tanpa data contoh upstream)
   02_kolom_baru_upstream.sql        3344 kolom baru pada 211 tabel lama (ditambah di ujung tabel)
   03_hak_akses_user_upstream.sql    38 kolom hak akses baru di tabel user (wajib untuk login)
@@ -69,11 +70,15 @@ URUTAN SKRIP LAMA (jalankan berurutan menurut nomor folder, lalu nama berkas)
                                     (mis. 'Lain-lain' tertulis 'Lain' + 3 karakter aneh) dan pindahkan data lamanya
   06_data_awal_master_opsional.sql  OPSIONAL: data master tabel baru (item PCRA/ICRA, kelas kewaspadaan, mapping diet)
   Sengaja TIDAK diubah (milik rsph): persetujuan_penolakan_tindakan.tanggal (datetime) dan
-  hubungan_penerima_informasi (ada Suami/Istri), surat_persetujuan_umum.tanggal (datetime),
+  hubungan_penerima_informasi (ada Suami/Istri), surat_persetujuan_umum.tanggal (datetime), detail_periksa_labpa.makroskopik/mikroskopik (longtext),
   penilaian_lanjutan_resiko_jatuh_*.saran (text), kolom tambahan rsph di tabel user dan di
   dua tabel penilaian_awal_keperawatan_* (7 kolom perencanaan pulang).
   Urutan kolom di penilaian_awal_keperawatan_ranap dan penilaian_awal_keperawatan_kebidanan_ranap:
   kolom asli, 7 kolom rsph, lalu kolom baru upstream (sesuai INSERT posisional di kode).
+
+sql_satusehat/ (dari upstream): TIDAK perlu dijalankan. Kolom ID SatuSehat yang ditambahkannya
+(penilaian_bayi_baru_lahir dan penilaian_medis_igd) sudah ada di 9_update_upstream/02_kolom_baru_upstream.sql.
+Kedua skrip itu tanpa IF NOT EXISTS, jadi bila dijalankan setelah 02 hasilnya error "Duplicate column".
 
 CARA MENJALANKAN SKRIP
   Pilih database SIMRS yang dipakai lalu jalankan skrip sesuai urutan, misalnya lewat
