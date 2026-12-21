@@ -17,6 +17,7 @@ import java.sql.ResultSet;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.RejectedExecutionException;
+import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 import javax.swing.event.DocumentEvent;
 import javax.swing.text.Document;
@@ -240,36 +241,88 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         try {
-            
-            File g = new File("file2.css");            
+
+            File g = new File("file2.css");
             BufferedWriter bg = new BufferedWriter(new FileWriter(g));
             bg.write(
                     ".isi td{border-right: 1px solid #e2e7dd;font: 11px tahoma;height:12px;border-bottom: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
-                    ".isi2 td{font: 11px tahoma;height:12px;background: #ffffff;color:#323232;}"+                    
+                    ".isi2 td{font: 11px tahoma;height:12px;background: #ffffff;color:#323232;}"+
                     ".isi3 td{border-right: 1px solid #e2e7dd;font: 11px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
                     ".isi4 td{font: 11px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"
             );
             bg.close();
-            
-            File f = new File("HarianHAIs.html");            
-            BufferedWriter bw = new BufferedWriter(new FileWriter(f));            
-            bw.write(LoadHTML.getText().replaceAll("<head>","<head><link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                        "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                            "<tr class='isi2'>"+
-                                "<td valign='top' align='center'>"+
-                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+       
-                                "</td>"+
-                           "</tr>"+
-                        "</table>")
-            );
-            bw.close();                         
-            Desktop.getDesktop().browse(f.toURI());
+
+            File f;
+            BufferedWriter bw;
+
+            String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)"},"Laporan 1 (HTML)");
+            if(pilihan==null){
+                pilihan="";
+            }
+            switch (pilihan) {
+                case "Laporan 1 (HTML)":
+                    f = new File("KlasifikasiPasienPerBangsal.html");
+                    bw = new BufferedWriter(new FileWriter(f));
+                    bw.write(LoadHTML.getText().replaceAll("<head>","<head><link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                    "<tr class='isi2'>"+
+                                        "<td valign='top' align='center'>"+
+                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                        "</td>"+
+                                   "</tr>"+
+                                "</table>")
+                    );
+                    bw.close();
+                    Desktop.getDesktop().browse(f.toURI());
+                    break;
+                case "Laporan 2 (WPS)":
+                    f = new File("KlasifikasiPasienPerBangsal.wps");
+                    bw = new BufferedWriter(new FileWriter(f));
+                    bw.write(LoadHTML.getText().replaceAll("<head>","<head><link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                    "<tr class='isi2'>"+
+                                        "<td valign='top' align='center'>"+
+                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                        "</td>"+
+                                   "</tr>"+
+                                "</table>")
+                    );
+                    bw.close();
+                    Valid.panggilUrl2(f.toString());
+                    break;
+                case "Laporan 3 (Excel)":
+                    f = new File("KlasifikasiPasienPerBangsal.xls");
+                    bw = new BufferedWriter(new FileWriter(f));
+                    bw.write(LoadHTML.getText().replaceAll("<head>","<head><link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                    "<tr class='isi2'>"+
+                                        "<td valign='top' align='center'>"+
+                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                        "</td>"+
+                                   "</tr>"+
+                                "</table>")
+                    );
+                    bw.close();
+                    Valid.panggilUrl2(f.toString());
+                    break;
+                case "Laporan 4 (CSV)":
+                    f = new File("KlasifikasiPasienPerBangsal.csv");
+                    bw = new BufferedWriter(new FileWriter(f));
+                    bw.write(LoadHTML.getText().replaceAll("\\s+"," ").replaceAll("\\s*</td>\\s*<td[^>]*>\\s*","\";\"").replaceAll("\\s*<tr[^>]*>\\s*<td[^>]*>\\s*","\"").replaceAll("\\s*</td>\\s*</tr>","\"\n").replaceAll("<br>"," ").replaceAll("<[^>]*>","").replaceAll("&nbsp;|&#160;"," ").replaceAll("&lt;","<").replaceAll("&gt;",">").replaceAll("&quot;","\"\"").replaceAll("&amp;","&").trim());
+                    bw.close();
+                    Valid.panggilUrl2(f.toString());
+                    break;
+            }
         } catch (Exception e) {
             System.out.println("Notifikasi : "+e);
-        }     
-        
+        }
+
         this.setCursor(Cursor.getDefaultCursor());
     }//GEN-LAST:event_BtnPrintActionPerformed
 
@@ -391,19 +444,17 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         try {
             htmlContent = new StringBuilder();
-            htmlContent.append(                             
-                "<tr class='isi'>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='2%' rowspan='2'>No.</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='50%' rowspan='2'>Kamar/Bangsal</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%' rowspan='2'>Jml.Pasien</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='38%' colspan='3'>Klasifikasi Pasien Ranap</td>"+
-                "</tr>"+
-                "<tr class='isi'>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Minimal</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Partial</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Total</td>"+
-                "</tr>"
-            );     
+            htmlContent.append("<tr class='isi'>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='2%' rowspan='2'>No.</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='50%' rowspan='2'>Kamar/Bangsal</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%' rowspan='2'>Jml.Pasien</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='38%' colspan='3'>Klasifikasi Pasien Ranap</td>").
+                append("</tr>").
+                append("<tr class='isi'>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Minimal</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Partial</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Total</td>").
+                append("</tr>");     
             ps=koneksi.prepareStatement(
                     "select kd_bangsal,nm_bangsal from bangsal where status='1' and nm_bangsal like ? order by nm_bangsal");
             try {
@@ -421,28 +472,24 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                         jmlPartial=jmlPartial+Partial;
                         Total=Sequel.cariInteger("select count(data_klasifikasi_pasien_ranap.Total) from data_klasifikasi_pasien_ranap inner join kamar inner join bangsal on data_klasifikasi_pasien_ranap.kd_kamar=kamar.kd_kamar and kamar.kd_bangsal=bangsal.kd_bangsal where data_klasifikasi_pasien_ranap.Total='IYA' and data_klasifikasi_pasien_ranap.tanggal between ? and ? and kamar.kd_bangsal=?",Valid.SetTgl(Tgl1.getSelectedItem()+""),Valid.SetTgl(Tgl2.getSelectedItem()+""),rs.getString("kd_bangsal"));
                         jmlTotal=jmlTotal+Total;
-                        htmlContent.append(                             
-                            "<tr class='isi'>"+
-                                "<td valign='middle' align='center'>"+i+"</td>"+
-                                "<td valign='middle' align='left'>"+rs.getString("nm_bangsal")+"</td>"+
-                                "<td valign='middle' align='center'>"+pasien+"</td>"+
-                                "<td valign='middle' align='center'>"+Minimal+"</td>"+
-                                "<td valign='middle' align='center'>"+Partial+"</td>"+
-                                "<td valign='middle' align='center'>"+Total+"</td>"+
-                            "</tr>"
-                        ); 
+                        htmlContent.append("<tr class='isi'>").
+                                append("<td valign='middle' align='center'>").append(i).append("</td>").
+                                append("<td valign='middle' align='left'>").append(rs.getString("nm_bangsal")).append("</td>").
+                                append("<td valign='middle' align='center'>").append(pasien).append("</td>").
+                                append("<td valign='middle' align='center'>").append(Minimal).append("</td>").
+                                append("<td valign='middle' align='center'>").append(Partial).append("</td>").
+                                append("<td valign='middle' align='center'>").append(Total).append("</td>").
+                            append("</tr>"); 
                         i++;
                     }                        
                 }
-                htmlContent.append(                             
-                    "<tr class='isi'>"+
-                        "<td valign='middle' align='right' colspan='2'>Total :</td>"+
-                        "<td valign='middle' align='center'>"+jmlpasien+"</td>"+
-                        "<td valign='middle' align='center'>"+jmlMinimal+"</td>"+
-                        "<td valign='middle' align='center'>"+jmlPartial+"</td>"+
-                        "<td valign='middle' align='center'>"+jmlTotal+"</td>"+
-                    "</tr>"
-                ); 
+                htmlContent.append("<tr class='isi'>").
+                        append("<td valign='middle' align='right' colspan='2'>Total :</td>").
+                        append("<td valign='middle' align='center'>").append(jmlpasien).append("</td>").
+                        append("<td valign='middle' align='center'>").append(jmlMinimal).append("</td>").
+                        append("<td valign='middle' align='center'>").append(jmlPartial).append("</td>").
+                        append("<td valign='middle' align='center'>").append(jmlTotal).append("</td>").
+                    append("</tr>"); 
             } catch (Exception e) {
                 System.out.println("laporan.DlgHarianHAIs.tampil() : "+e);
             } finally{
@@ -460,6 +507,7 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                        htmlContent.toString()+
                       "</table>"+
                     "</html>");
+            htmlContent=null;
         } catch (Exception e) {
             System.out.println("laporan.DlgRL4A.tampil() 5 : "+e);
         } 

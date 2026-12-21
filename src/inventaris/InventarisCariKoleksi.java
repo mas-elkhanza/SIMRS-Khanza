@@ -22,7 +22,6 @@ import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
@@ -41,6 +40,8 @@ import javax.swing.table.TableColumn;
 import javax.swing.text.Document;
 import javax.swing.text.html.HTMLEditorKit;
 import javax.swing.text.html.StyleSheet;
+import java.awt.event.WindowAdapter;
+import javax.swing.WindowConstants;
 
 /**
  *
@@ -61,6 +62,7 @@ public final class InventarisCariKoleksi extends javax.swing.JDialog {
     private FileReader myObj;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+    private InventarisRuang ruang;
 
 
     /** Creates new form DlgJnsPerawatan
@@ -455,46 +457,44 @@ public final class InventarisCariKoleksi extends javax.swing.JDialog {
     }//GEN-LAST:event_formWindowOpened
 
     private void btnRuang1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRuang1ActionPerformed
-        InventarisRuang ruang=new InventarisRuang(null,false); 
-        ruang.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(ruang.getTable().getSelectedRow()!= -1){ 
-                    NmRuangan.setText(ruang.getTable().getValueAt(ruang.getTable().getSelectedRow(),1).toString());
-                    TCari.requestFocus();                   
-                }                   
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
+        if (ruang == null || !ruang.isDisplayable()) {
+            ruang=new InventarisRuang(null,false);
+            ruang.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            ruang.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(ruang.getTable().getSelectedRow()!= -1){
+                        NmRuangan.setText(ruang.getTable().getValueAt(ruang.getTable().getSelectedRow(),1).toString());
+                        TCari.requestFocus();
+                    }
+                    ruang=null;
+                }
+            });
 
-        });
-        
-        ruang.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                    ruang.dispose();
-                }                
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        });
-        ruang.isCek();
-        ruang.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        ruang.setLocationRelativeTo(internalFrame1);
-        ruang.setAlwaysOnTop(false);
+            ruang.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {}
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        ruang.dispose();
+                    }
+                }
+                @Override
+                public void keyReleased(KeyEvent e) {}
+            });
+            ruang.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            ruang.setLocationRelativeTo(internalFrame1);
+        }
+        if (ruang == null) return;
+        if (!ruang.isVisible()) {
+            ruang.isCek();
+        }
+
+        if (ruang.isVisible()) {
+            ruang.toFront();
+            return;
+        }
         ruang.setVisible(true);
     }//GEN-LAST:event_btnRuang1ActionPerformed
 
@@ -603,14 +603,14 @@ public final class InventarisCariKoleksi extends javax.swing.JDialog {
                         rs.getString("nama_jenis"),rs.getString("asal_barang"),rs.getString("tgl_pengadaan"),Valid.SetAngka(rs.getDouble("harga")),
                         rs.getString("status_barang"),rs.getString("nama_ruang"),rs.getString("no_rak"),rs.getString("no_box")
                     });
-                    iyembuilder.append("{\"NoInventaris\":\"").append(rs.getString("no_inventaris")).append("\",\"KodeBarang\":\"").append(rs.getString("kode_barang")).
-                                append("\",\"NamaBarang\":\"").append(rs.getString("nama_barang")).append("\",\"Produsen\":\"").append(rs.getString("nama_produsen")).
-                                append("\",\"Merk\":\"").append(rs.getString("nama_merk")).append("\",\"ThnProduksi\":\"").append(rs.getString("thn_produksi").substring(0,4)).
-                                append("\",\"BarcodeSN\":\"").append(rs.getString("isbn")).append("\",\"Kategori\":\"").append(rs.getString("nama_kategori")).
-                                append("\",\"Jenis\":\"").append(rs.getString("nama_jenis")).append("\",\"AsalBarang\":\"").append(rs.getString("asal_barang")).
-                                append("\",\"TglPengadaan\":\"").append(rs.getString("tgl_pengadaan")).append("\",\"Harga\":\"").append(Valid.SetAngka(rs.getDouble("harga"))).
-                                append("\",\"SttsBarang\":\"").append(rs.getString("status_barang")).append("\",\"Ruang\":\"").append(rs.getString("nama_ruang")).
-                                append("\",\"NoRak\":\"").append(rs.getString("no_rak")).append("\",\"NoBox\":\"").append(rs.getString("no_box")).append("\"},");
+                    iyembuilder.append("{\"NoInventaris\":\"").append(String.valueOf(rs.getString("no_inventaris")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"KodeBarang\":\"").append(String.valueOf(rs.getString("kode_barang")).replace("\\","\\\\").replace("\"","\\\"")).
+                                append("\",\"NamaBarang\":\"").append(String.valueOf(rs.getString("nama_barang")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Produsen\":\"").append(String.valueOf(rs.getString("nama_produsen")).replace("\\","\\\\").replace("\"","\\\"")).
+                                append("\",\"Merk\":\"").append(String.valueOf(rs.getString("nama_merk")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"ThnProduksi\":\"").append(rs.getString("thn_produksi").substring(0,4)).
+                                append("\",\"BarcodeSN\":\"").append(String.valueOf(rs.getString("isbn")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Kategori\":\"").append(String.valueOf(rs.getString("nama_kategori")).replace("\\","\\\\").replace("\"","\\\"")).
+                                append("\",\"Jenis\":\"").append(String.valueOf(rs.getString("nama_jenis")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"AsalBarang\":\"").append(String.valueOf(rs.getString("asal_barang")).replace("\\","\\\\").replace("\"","\\\"")).
+                                append("\",\"TglPengadaan\":\"").append(String.valueOf(rs.getString("tgl_pengadaan")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Harga\":\"").append(Valid.SetAngka(rs.getDouble("harga"))).
+                                append("\",\"SttsBarang\":\"").append(String.valueOf(rs.getString("status_barang")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Ruang\":\"").append(String.valueOf(rs.getString("nama_ruang")).replace("\\","\\\\").replace("\"","\\\"")).
+                                append("\",\"NoRak\":\"").append(String.valueOf(rs.getString("no_rak")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"NoBox\":\"").append(String.valueOf(rs.getString("no_box")).replace("\\","\\\\").replace("\"","\\\"")).append("\"},");
                 }
             }catch(Exception e){
                 System.out.println("Notifikasi : "+e);

@@ -389,7 +389,7 @@ public final class DlgCariAturanPakai extends javax.swing.JDialog {
                 rs=ps.executeQuery();
                 while(rs.next()){
                     tabMode.addRow(new Object[]{rs.getString(1)});
-                    iyembuilder.append("{\"AturanPakai\":\"").append(rs.getString(1)).append("\"},");
+                    iyembuilder.append("{\"AturanPakai\":\"").append(String.valueOf(rs.getString(1)).replace("\\","\\\\").replace("\"","\\\"")).append("\"},");
                 }
             } catch (Exception e) {
                 System.out.println(e);

@@ -31,7 +31,6 @@ import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
@@ -56,12 +55,15 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import simrskhanza.DlgKtgPerawatan;
+import java.awt.event.WindowAdapter;
+import javax.swing.WindowConstants;
 
 /**
  *
  * @author dosen
  */
 public final class DlgCariPerawatanRanap extends javax.swing.JDialog {
+    private Timer timerJam;
     private final DefaultTableModel tabMode;
     private sekuel Sequel=new sekuel();
     private validasi Valid=new validasi();
@@ -90,6 +92,9 @@ public final class DlgCariPerawatanRanap extends javax.swing.JDialog {
     private FileReader myObj;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+    private DlgCariDokter dokter;
+    private DlgCariPetugas petugas;
+    private DlgKtgPerawatan ktg;
     
     /** Creates new form DlgPenyakit
      * @param parent
@@ -991,99 +996,96 @@ private void btnDokterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
         switch (pilihtable) {
             case "rawat_inap_dr":
                 {
-                    DlgCariDokter dokter=new DlgCariDokter(null,false);
-                    dokter.addWindowListener(new WindowListener() {
-                        @Override
-                        public void windowOpened(WindowEvent e) {}
-                        @Override
-                        public void windowClosing(WindowEvent e) {}
-                        @Override
-                        public void windowClosed(WindowEvent e) {
-                            if(dokter.getTable().getSelectedRow()!= -1){
-                                kddokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),0).toString());
-                                nmdokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),1).toString());
-                            }  
-                            kddokter.requestFocus();                   
-                        }
-                        @Override
-                        public void windowIconified(WindowEvent e) {}
-                        @Override
-                        public void windowDeiconified(WindowEvent e) {}
-                        @Override
-                        public void windowActivated(WindowEvent e) {}
-                        @Override
-                        public void windowDeactivated(WindowEvent e) {}
-                    });
-                    dokter.isCek();
-                    dokter.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-                    dokter.setLocationRelativeTo(internalFrame1);
-                    dokter.setAlwaysOnTop(false);
-                    dokter.setVisible(true);
+                    if (dokter == null || !dokter.isDisplayable()) {
+                        dokter=new DlgCariDokter(null,false);
+                        dokter.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+                        dokter.addWindowListener(new WindowAdapter() {
+                            @Override
+                            public void windowClosed(WindowEvent e) {
+                                if(dokter.getTable().getSelectedRow()!= -1){
+                                    kddokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),0).toString());
+                                    nmdokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),1).toString());
+                                }
+                                kddokter.requestFocus();
+                                dokter=null;
+                            }
+                        });
+
+                        dokter.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+                        dokter.setLocationRelativeTo(internalFrame1);
+                    }
+                    if (!dokter.isVisible()) {
+                        dokter.isCek();
+                    }
+
+                    if (dokter.isVisible()) {
+                        dokter.toFront();
+                    }else{
+                        dokter.setVisible(true);
+                    }
                 }
                 
                 break;
             case "rawat_inap_pr":
                 {
-                    DlgCariPetugas petugas=new DlgCariPetugas(null,false);
-                    petugas.addWindowListener(new WindowListener() {
-                        @Override
-                        public void windowOpened(WindowEvent e) {}
-                        @Override
-                        public void windowClosing(WindowEvent e) {}
-                        @Override
-                        public void windowClosed(WindowEvent e) {
-                            if(petugas.getTable().getSelectedRow()!= -1){ 
-                                kddokter.setText(petugas.getTable().getValueAt(petugas.getTable().getSelectedRow(),0).toString());
-                                nmdokter.setText(petugas.getTable().getValueAt(petugas.getTable().getSelectedRow(),1).toString());
-                                kddokter.requestFocus();
-                            }                     
-                        }
-                        @Override
-                        public void windowIconified(WindowEvent e) {}
-                        @Override
-                        public void windowDeiconified(WindowEvent e) {}
-                        @Override
-                        public void windowActivated(WindowEvent e) {}
-                        @Override
-                        public void windowDeactivated(WindowEvent e) {}
-                    });
-                    petugas.isCek();
-                    petugas.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-                    petugas.setLocationRelativeTo(internalFrame1);
-                    petugas.setAlwaysOnTop(false);
-                    petugas.setVisible(true);
+                    if (petugas == null || !petugas.isDisplayable()) {
+                        petugas=new DlgCariPetugas(null,false);
+                        petugas.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+                        petugas.addWindowListener(new WindowAdapter() {
+                            @Override
+                            public void windowClosed(WindowEvent e) {
+                                if(petugas.getTable().getSelectedRow()!= -1){
+                                    kddokter.setText(petugas.getTable().getValueAt(petugas.getTable().getSelectedRow(),0).toString());
+                                    nmdokter.setText(petugas.getTable().getValueAt(petugas.getTable().getSelectedRow(),1).toString());
+                                    kddokter.requestFocus();
+                                }
+                                petugas=null;
+                            }
+                        });
+
+                        petugas.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+                        petugas.setLocationRelativeTo(internalFrame1);
+                    }
+                    if (!petugas.isVisible()) {
+                        petugas.isCek();
+                    }
+
+                    if (petugas.isVisible()) {
+                        petugas.toFront();
+                    }else{
+                        petugas.setVisible(true);
+                    }
                 }   
                 break;
             case "rawat_inap_drpr":
                 {
-                    DlgCariDokter dokter=new DlgCariDokter(null,false);
-                    dokter.addWindowListener(new WindowListener() {
-                        @Override
-                        public void windowOpened(WindowEvent e) {}
-                        @Override
-                        public void windowClosing(WindowEvent e) {}
-                        @Override
-                        public void windowClosed(WindowEvent e) {
-                            if(dokter.getTable().getSelectedRow()!= -1){
-                                kddokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),0).toString());
-                                nmdokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),1).toString());
-                            }  
-                            kddokter.requestFocus();                   
-                        }
-                        @Override
-                        public void windowIconified(WindowEvent e) {}
-                        @Override
-                        public void windowDeiconified(WindowEvent e) {}
-                        @Override
-                        public void windowActivated(WindowEvent e) {}
-                        @Override
-                        public void windowDeactivated(WindowEvent e) {}
-                    });
-                    dokter.isCek();
-                    dokter.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-                    dokter.setLocationRelativeTo(internalFrame1);
-                    dokter.setAlwaysOnTop(false);
-                    dokter.setVisible(true);
+                    if (dokter == null || !dokter.isDisplayable()) {
+                        dokter=new DlgCariDokter(null,false);
+                        dokter.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+                        dokter.addWindowListener(new WindowAdapter() {
+                            @Override
+                            public void windowClosed(WindowEvent e) {
+                                if(dokter.getTable().getSelectedRow()!= -1){
+                                    kddokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),0).toString());
+                                    nmdokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),1).toString());
+                                }
+                                kddokter.requestFocus();
+                                dokter=null;
+                            }
+                        });
+
+                        dokter.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+                        dokter.setLocationRelativeTo(internalFrame1);
+                    }
+                    if (!dokter.isVisible()) {
+                        dokter.isCek();
+                    }
+
+                    if (dokter.isVisible()) {
+                        dokter.toFront();
+                    }else{
+                        dokter.setVisible(true);
+                    }
                 }   
                 break;      
         }        
@@ -1130,33 +1132,33 @@ private void ppPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
     }//GEN-LAST:event_KdPtg2KeyPressed
 
     private void btnPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPetugasActionPerformed
-        DlgCariPetugas petugas=new DlgCariPetugas(null,false);
-        petugas.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(petugas.getTable().getSelectedRow()!= -1){ 
-                    KdPtg2.setText(petugas.getTable().getValueAt(petugas.getTable().getSelectedRow(),0).toString());
-                    NmPtg2.setText(petugas.getTable().getValueAt(petugas.getTable().getSelectedRow(),1).toString());                        
-                    KdPtg2.requestFocus();
-                }                     
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        petugas.isCek();
-        petugas.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        petugas.setLocationRelativeTo(internalFrame1);
-        petugas.setAlwaysOnTop(false);
+        if (petugas == null || !petugas.isDisplayable()) {
+            petugas=new DlgCariPetugas(null,false);
+            petugas.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            petugas.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(petugas.getTable().getSelectedRow()!= -1){
+                        KdPtg2.setText(petugas.getTable().getValueAt(petugas.getTable().getSelectedRow(),0).toString());
+                        NmPtg2.setText(petugas.getTable().getValueAt(petugas.getTable().getSelectedRow(),1).toString());
+                        KdPtg2.requestFocus();
+                    }
+                    petugas=null;
+                }
+            });
+
+            petugas.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            petugas.setLocationRelativeTo(internalFrame1);
+        }
+        if (petugas == null) return;
+        if (!petugas.isVisible()) {
+            petugas.isCek();
+        }
+
+        if (petugas.isVisible()) {
+            petugas.toFront();
+            return;
+        }
         petugas.setVisible(true);
     }//GEN-LAST:event_btnPetugasActionPerformed
 
@@ -1186,45 +1188,45 @@ private void ppPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
     }//GEN-LAST:event_NmKtgKeyPressed
 
     private void btnKategoriActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnKategoriActionPerformed
-        DlgKtgPerawatan ktg=new DlgKtgPerawatan(null,false);
-        ktg.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(ktg.getTable().getSelectedRow()!= -1){                   
-                    KdKtg.setText(ktg.getTable().getValueAt(ktg.getTable().getSelectedRow(),1).toString());
-                    NmKtg.setText(ktg.getTable().getValueAt(ktg.getTable().getSelectedRow(),2).toString());
-                }     
-                KdKtg.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        
-        ktg.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                    ktg.dispose();
+        if (ktg == null || !ktg.isDisplayable()) {
+            ktg=new DlgKtgPerawatan(null,false);
+            ktg.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            ktg.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(ktg.getTable().getSelectedRow()!= -1){
+                        KdKtg.setText(ktg.getTable().getValueAt(ktg.getTable().getSelectedRow(),1).toString());
+                        NmKtg.setText(ktg.getTable().getValueAt(ktg.getTable().getSelectedRow(),2).toString());
+                    }
+                    KdKtg.requestFocus();
+                    ktg=null;
                 }
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        });
-        ktg.emptTeks();
-        ktg.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        ktg.setLocationRelativeTo(internalFrame1);
+            });
+
+            ktg.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {}
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        ktg.dispose();
+                    }
+                }
+                @Override
+                public void keyReleased(KeyEvent e) {}
+            });
+            ktg.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            ktg.setLocationRelativeTo(internalFrame1);
+        }
+        if (ktg == null) return;
+        if (!ktg.isVisible()) {
+            ktg.emptTeks();
+        }
+
+        if (ktg.isVisible()) {
+            ktg.toFront();
+            return;
+        }
         ktg.setVisible(true);
     }//GEN-LAST:event_btnKategoriActionPerformed
 
@@ -1388,7 +1390,7 @@ private void ppPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                                     rs.getDouble("tarif_tindakanpr"),rs.getDouble("kso"),
                                     rs.getDouble("menejemen"),rs.getString("kelas")
                                 });
-                                iyembuilder.append("{\"Kode\":\"").append(rs.getString(1)).append("\",\"NamaPerawatan\":\"").append(rs.getString(2).replaceAll("\"","")).append("\",\"KategoriPerawatan\":\"").append(rs.getString(3)).append("\",\"Tarif\":\"").append(rs.getString("total_byrdr")).append("\",\"BagianRS\":\"").append(rs.getString("material")).append("\",\"BHP\":\"").append(rs.getString("bhp")).append("\",\"JMDokter\":\"").append(rs.getString("tarif_tindakandr")).append("\",\"JMPerawat\":\"").append(rs.getString("tarif_tindakanpr")).append("\",\"KSO\":\"").append(rs.getString("kso")).append("\",\"Menejemen\":\"").append(rs.getString("menejemen")).append("\",\"Kelas\":\"").append(rs.getString("kelas")).append("\"},");
+                                iyembuilder.append("{\"Kode\":\"").append(String.valueOf(rs.getString(1)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"NamaPerawatan\":\"").append(rs.getString(2).replaceAll("\"","")).append("\",\"KategoriPerawatan\":\"").append(String.valueOf(rs.getString(3)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Tarif\":\"").append(String.valueOf(rs.getString("total_byrdr")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"BagianRS\":\"").append(String.valueOf(rs.getString("material")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"BHP\":\"").append(String.valueOf(rs.getString("bhp")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"JMDokter\":\"").append(String.valueOf(rs.getString("tarif_tindakandr")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"JMPerawat\":\"").append(String.valueOf(rs.getString("tarif_tindakanpr")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"KSO\":\"").append(String.valueOf(rs.getString("kso")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Menejemen\":\"").append(String.valueOf(rs.getString("menejemen")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Kelas\":\"").append(String.valueOf(rs.getString("kelas")).replace("\\","\\\\").replace("\"","\\\"")).append("\"},");
                             }                        
                         }   
                         break;
@@ -1402,7 +1404,7 @@ private void ppPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                                     rs.getDouble("tarif_tindakanpr"),rs.getDouble("kso"),
                                     rs.getDouble("menejemen"),rs.getString("kelas")
                                 });
-                                iyembuilder.append("{\"Kode\":\"").append(rs.getString(1)).append("\",\"NamaPerawatan\":\"").append(rs.getString(2).replaceAll("\"","")).append("\",\"KategoriPerawatan\":\"").append(rs.getString(3)).append("\",\"Tarif\":\"").append(rs.getString("total_byrpr")).append("\",\"BagianRS\":\"").append(rs.getString("material")).append("\",\"BHP\":\"").append(rs.getString("bhp")).append("\",\"JMDokter\":\"").append(rs.getString("tarif_tindakandr")).append("\",\"JMPerawat\":\"").append(rs.getString("tarif_tindakanpr")).append("\",\"KSO\":\"").append(rs.getString("kso")).append("\",\"Menejemen\":\"").append(rs.getString("menejemen")).append("\",\"Kelas\":\"").append(rs.getString("kelas")).append("\"},");
+                                iyembuilder.append("{\"Kode\":\"").append(String.valueOf(rs.getString(1)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"NamaPerawatan\":\"").append(rs.getString(2).replaceAll("\"","")).append("\",\"KategoriPerawatan\":\"").append(String.valueOf(rs.getString(3)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Tarif\":\"").append(String.valueOf(rs.getString("total_byrpr")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"BagianRS\":\"").append(String.valueOf(rs.getString("material")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"BHP\":\"").append(String.valueOf(rs.getString("bhp")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"JMDokter\":\"").append(String.valueOf(rs.getString("tarif_tindakandr")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"JMPerawat\":\"").append(String.valueOf(rs.getString("tarif_tindakanpr")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"KSO\":\"").append(String.valueOf(rs.getString("kso")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Menejemen\":\"").append(String.valueOf(rs.getString("menejemen")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Kelas\":\"").append(String.valueOf(rs.getString("kelas")).replace("\\","\\\\").replace("\"","\\\"")).append("\"},");
                             }                            
                         }   
                         break;
@@ -1416,7 +1418,7 @@ private void ppPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                                     rs.getDouble("tarif_tindakanpr"),rs.getDouble("kso"),
                                     rs.getDouble("menejemen"),rs.getString("kelas")
                                 });
-                                iyembuilder.append("{\"Kode\":\"").append(rs.getString(1)).append("\",\"NamaPerawatan\":\"").append(rs.getString(2).replaceAll("\"","")).append("\",\"KategoriPerawatan\":\"").append(rs.getString(3)).append("\",\"Tarif\":\"").append(rs.getString("total_byrdrpr")).append("\",\"BagianRS\":\"").append(rs.getString("material")).append("\",\"BHP\":\"").append(rs.getString("bhp")).append("\",\"JMDokter\":\"").append(rs.getString("tarif_tindakandr")).append("\",\"JMPerawat\":\"").append(rs.getString("tarif_tindakanpr")).append("\",\"KSO\":\"").append(rs.getString("kso")).append("\",\"Menejemen\":\"").append(rs.getString("menejemen")).append("\",\"Kelas\":\"").append(rs.getString("kelas")).append("\"},");
+                                iyembuilder.append("{\"Kode\":\"").append(String.valueOf(rs.getString(1)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"NamaPerawatan\":\"").append(rs.getString(2).replaceAll("\"","")).append("\",\"KategoriPerawatan\":\"").append(String.valueOf(rs.getString(3)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Tarif\":\"").append(String.valueOf(rs.getString("total_byrdrpr")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"BagianRS\":\"").append(String.valueOf(rs.getString("material")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"BHP\":\"").append(String.valueOf(rs.getString("bhp")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"JMDokter\":\"").append(String.valueOf(rs.getString("tarif_tindakandr")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"JMPerawat\":\"").append(String.valueOf(rs.getString("tarif_tindakanpr")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"KSO\":\"").append(String.valueOf(rs.getString("kso")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Menejemen\":\"").append(String.valueOf(rs.getString("menejemen")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Kelas\":\"").append(String.valueOf(rs.getString("kelas")).replace("\\","\\\\").replace("\"","\\\"")).append("\"},");
                             }                        
                         }   
                         break;
@@ -1727,7 +1729,8 @@ private void ppPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
             }
         };
         // Timer
-        new Timer(1000, taskPerformer).start();
+        timerJam = new javax.swing.Timer(1000, taskPerformer);
+        timerJam.start();
     }
     
     private void isktg(){
@@ -1820,7 +1823,18 @@ private void ppPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
     
     @Override
     public void dispose() {
+        if (timerJam != null) {
+            timerJam.stop();
+        }
         executor.shutdownNow();
         super.dispose();
+    }
+    
+    @Override
+    public void addNotify() {
+        super.addNotify();
+        if (timerJam != null && !timerJam.isRunning()) {
+            timerJam.start();
+        }
     }
 }

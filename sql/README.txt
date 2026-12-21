@@ -1,8 +1,39 @@
 SQL KHUSUS CABANG rsph
 ======================
-Isi folder ini hanya modifikasi database yang dipakai kode cabang rsph.
+Isi folder ini adalah modifikasi database yang dipakai kode cabang rsph.
+Database lengkap cabang ini ada di berkas sikrsph.sql (di akar repo, menggantikan sik.sql).
 
-URUTAN (jalankan berurutan menurut nomor folder, lalu nama berkas)
+!! PERINGATAN KEAMANAN !!
+  sikrsph.sql adalah dump database yang dipakai RS apa adanya (database sik161126, MariaDB 10.11).
+  Isinya data nyata: pasien, pegawai/dokter, akun login, dan pengaturan bridging/bank
+  (kolom password/secret/consumer key). Jika repo GitHub ini PUBLIK, data itu terbuka untuk umum
+  dan tidak bisa ditarik kembali dengan menghapus berkasnya. Disarankan: jadikan repo PRIVATE
+  dan ganti semua password/secret/token yang ada di dump.
+
+!! sikrsph.sql berisi DROP TABLE IF EXISTS untuk semua 1206 tabel !!
+  Mengimpornya ke database yang sedang dipakai akan MENGHAPUS data di database itu.
+  Impor hanya ke database kosong/baru, atau setelah membuat cadangan.
+
+JALUR A. DATABASE BARU (impor sikrsph.sql lalu migrasi)
+  1. Buat database kosong, lalu impor (charset utf8mb4):
+         mysql -u root -p --default-character-set=utf8mb4 --max_allowed_packet=256M nama_db < sikrsph.sql
+  2. 5_handover/01_tabel_handover.sql
+     5_handover/02_hak_akses_user.sql
+        (sikrsph.sql belum memuat tabel handover, validasi_handover dan kolom hak aksesnya)
+  3. 9_update_upstream/01 sampai 05 (berurutan), lalu 06 jika perlu.
+     Tanpa langkah 3 aplikasi versi terbaru TIDAK bisa login (kolom hak akses baru di tabel user)
+     dan beberapa form gagal (tabel/kolom baru dari upstream).
+
+JALUR B. DATABASE YANG SUDAH BERJALAN (sudah berisi isi folder 1,2,3,4,6,8)
+  Cadangkan database, lalu jalankan 5_handover (jika belum) dan 9_update_upstream/01 sampai 05.
+
+ISI sikrsph.sql (sudah termasuk modifikasi cabang ini, jadi folder 1,2,3,4,6,8 tidak perlu dijalankan
+lagi di Jalur A): tabel bedah/anestesi, penandaan lokasi luka, jam persetujuan, perencanaan pulang
+(7 kolom), pelaksanaan_pencegahan_jatuh_*, pemberi_informasi, serta mapping_kelompok_ranap dan
+mapping_kelompok_ranap_nama (filter kamar ranap). Folder 1,2,3,4,6,8 tetap disimpan sebagai
+riwayat dan untuk database lain yang belum punya perubahan itu.
+
+URUTAN SKRIP LAMA (jalankan berurutan menurut nomor folder, lalu nama berkas)
   1_bedah_anestesi/01_tabel_baru.sql
   1_bedah_anestesi/02_persetujuan_pasien_penandaan.sql
   1_bedah_anestesi/03_jam_persetujuan_penandaan.sql
@@ -26,27 +57,28 @@ URUTAN (jalankan berurutan menurut nomor folder, lalu nama berkas)
       Metode edukasi pada Pelaksanaan Informasi dan Edukasi diperluas menjadi 7 pilihan
       (Ceramah, Diskusi, Demonstrasi, Simulasi, Observasi, Praktik Langsung, Lain-lain)
 
-CARA MENJALANKAN
-  Pilih database SIMRS yang dipakai (USE nama_database;) lalu jalankan skrip
-  sesuai urutan di bawah, misalnya lewat HeidiSQL/Navicat atau:
-      mysql -u root -p nama_database < sql/1_bedah_anestesi/01_tabel_baru.sql
-  Semua skrip aman dijalankan berulang (CREATE TABLE IF NOT EXISTS,
-  ADD COLUMN IF NOT EXISTS, atau dicek lewat information_schema).
-  Butuh MariaDB 10.0.2 ke atas. Cadangkan database sebelum menjalankan.
-  File sik.sql TIDAK diubah; folder ini hanya berisi modifikasi cabang ini.
+9_update_upstream/  (penyesuaian DB dengan upstream mas-elkhanza/simrs-khanza, tip 658e8e022)
+  Dihasilkan dengan membandingkan struktur sikrsph.sql dengan sik.sql upstream terbaru.
+  01_tabel_baru_upstream.sql        42 tabel baru (tanpa data contoh upstream)
+  02_kolom_baru_upstream.sql        3344 kolom baru pada 211 tabel lama (ditambah di ujung tabel)
+  03_hak_akses_user_upstream.sql    38 kolom hak akses baru di tabel user (wajib untuk login)
+  04_penyesuaian_struktur_upstream.sql
+                                    25 varchar diperlebar, skrining_nutrisi_lansia.nilai4 jadi enum('0','1','2'),
+                                    7 foreign key pcra_icra_pengkajian_risiko_prakonstruksi_* (ON DELETE CASCADE)
+  05_perbaiki_enum_karakter.sql     perbaiki 9 kolom enum yang karakternya rusak di sikrsph.sql
+                                    (mis. 'Lain-lain' tertulis 'Lain' + 3 karakter aneh) dan pindahkan data lamanya
+  06_data_awal_master_opsional.sql  OPSIONAL: data master tabel baru (item PCRA/ICRA, kelas kewaspadaan, mapping diet)
+  Sengaja TIDAK diubah (milik rsph): persetujuan_penolakan_tindakan.tanggal (datetime) dan
+  hubungan_penerima_informasi (ada Suami/Istri), surat_persetujuan_umum.tanggal (datetime),
+  penilaian_lanjutan_resiko_jatuh_*.saran (text), kolom tambahan rsph di tabel user dan di
+  dua tabel penilaian_awal_keperawatan_* (7 kolom perencanaan pulang).
+  Urutan kolom di penilaian_awal_keperawatan_ranap dan penilaian_awal_keperawatan_kebidanan_ranap:
+  kolom asli, 7 kolom rsph, lalu kolom baru upstream (sesuai INSERT posisional di kode).
 
-CATATAN PENTING
-  Tabel penandaan_lokasi_luka, catatan_durante_anestesi dan
-  catatan_observasi_ruang_pulih sudah ada di database RS dan dipakai apa
-  adanya. Tabel itu TIDAK ada di sik.sql repo ini dan tidak dibuat oleh skrip
-  mana pun di sini. 02_persetujuan_pasien_penandaan.sql memerlukan
-  penandaan_lokasi_luka sudah ada (foreign key). Pada database kosong yang
-  hanya berisi sik.sql dari repo, skrip itu akan gagal sampai tabel tersebut
-  dibuat (misalnya dari sik.sql resmi yang lebih baru).
-
-SKRIP YANG BELUM ADA
-  Filter kamar ranap (mapping_kelompok_ranap dan mapping_kelompok_ranap_nama)
-  dipakai oleh DlgKamarInap.java dan DlgMappingKamarInap.java di cabang ini,
-  tetapi skrip pembuatannya BELUM ada di repo. Tempatnya dicadangkan di folder
-  7_mapping_kelompok_ranap/ (berkas 07_mapping_kelompok_ranap.sql milik
-  cabang ini).
+CARA MENJALANKAN SKRIP
+  Pilih database SIMRS yang dipakai lalu jalankan skrip sesuai urutan, misalnya lewat
+  HeidiSQL/Navicat atau:
+      mysql -u root -p --default-character-set=utf8mb4 nama_database < sql/9_update_upstream/01_tabel_baru_upstream.sql
+  Semua skrip aman dijalankan berulang (CREATE TABLE IF NOT EXISTS, ADD COLUMN IF NOT EXISTS,
+  atau dicek lewat information_schema). Butuh MariaDB 10.0.2 ke atas (diuji di 10.11).
+  Cadangkan database sebelum menjalankan. Skrip membutuhkan hak ALTER/CREATE/DROP FOREIGN KEY.

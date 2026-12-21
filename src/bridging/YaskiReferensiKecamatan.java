@@ -227,7 +227,9 @@ public final class YaskiReferensiKecamatan extends javax.swing.JDialog {
     }// </editor-fold>//GEN-END:initComponents
 
     private void BtnKeluarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnKeluarActionPerformed
-        kabupaten.dispose();
+        if(kabupaten!=null){
+            kabupaten.dispose();
+        }
         dispose();
     }//GEN-LAST:event_BtnKeluarActionPerformed
 
@@ -268,36 +270,36 @@ public final class YaskiReferensiKecamatan extends javax.swing.JDialog {
 
     private void BtnPropinsiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPropinsiActionPerformed
         if (kabupaten == null || !kabupaten.isDisplayable()) {
-                kabupaten=new YaskiReferensiKabupaten(null,false);
-                kabupaten.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-                kabupaten.addWindowListener(new WindowAdapter() {
-                    @Override
-                    public void windowClosed(WindowEvent e) {
-                        if(kabupaten.getTable().getSelectedRow()!= -1){   
-                            KdKab.setText(kabupaten.getTable().getValueAt(kabupaten.getTable().getSelectedRow(),1).toString());
-                            NmKab.setText(kabupaten.getTable().getValueAt(kabupaten.getTable().getSelectedRow(),2).toString().toUpperCase());
-                        } 
-                        kabupaten=null;
+            kabupaten=new YaskiReferensiKabupaten(null,false);
+            kabupaten.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            kabupaten.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(kabupaten.getTable().getSelectedRow()!= -1){
+                        KdKab.setText(kabupaten.getTable().getValueAt(kabupaten.getTable().getSelectedRow(),1).toString());
+                        NmKab.setText(kabupaten.getTable().getValueAt(kabupaten.getTable().getSelectedRow(),2).toString().toUpperCase());
                     }
-                }); 
+                    kabupaten=null;
+                }
+            });
 
-                kabupaten.getTable().addKeyListener(new KeyAdapter() {
-                    @Override
-                    public void keyPressed(KeyEvent e) {
-                        if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                            kabupaten.dispose();
-                        } 
+            kabupaten.getTable().addKeyListener(new KeyAdapter() {
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        kabupaten.dispose();
                     }
-                });   
-                kabupaten.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-                kabupaten.setLocationRelativeTo(internalFrame1);
-            }
-            if (kabupaten == null) return;
-            if (kabupaten.isVisible()) {
-                kabupaten.toFront();
-                return;
-            }    
-            kabupaten.setVisible(true);
+                }
+            });
+            kabupaten.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            kabupaten.setLocationRelativeTo(internalFrame1);
+        }
+        if (kabupaten == null) return;
+        if (kabupaten.isVisible()) {
+            kabupaten.toFront();
+            return;
+        }
+        kabupaten.setVisible(true);
     }//GEN-LAST:event_BtnPropinsiActionPerformed
 
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened

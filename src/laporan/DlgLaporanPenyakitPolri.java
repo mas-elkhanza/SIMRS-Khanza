@@ -15,8 +15,8 @@ import java.sql.ResultSet;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.RejectedExecutionException;
+import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
-import javax.swing.text.Document;
 import javax.swing.text.html.HTMLEditorKit;
 import javax.swing.text.html.StyleSheet;
 
@@ -56,11 +56,10 @@ public class DlgLaporanPenyakitPolri extends javax.swing.JDialog {
                 ".isi3 td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
                 ".isi4 td{font: 11px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"
         );
-        Document doc = kit.createDefaultDocument();
-        LoadHTML.setDocument(doc);
-        LoadHTML1.setDocument(doc);
-        LoadHTML2.setDocument(doc);
-        LoadHTML3.setDocument(doc);
+        LoadHTML.setDocument(kit.createDefaultDocument());
+        LoadHTML1.setDocument(kit.createDefaultDocument());
+        LoadHTML2.setDocument(kit.createDefaultDocument());
+        LoadHTML3.setDocument(kit.createDefaultDocument());
     }
 
     /** This method is called from within the constructor to
@@ -255,81 +254,234 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         try {
-            
-            File g = new File("file2.css");            
+
+            File g = new File("file2.css");
             BufferedWriter bg = new BufferedWriter(new FileWriter(g));
             bg.write(
                     ".isi td{border-right: 1px solid #e2e7dd;font: 11px tahoma;height:12px;border-bottom: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
-                    ".isi2 td{font: 11px tahoma;height:12px;background: #ffffff;color:#323232;}"+                    
+                    ".isi2 td{font: 11px tahoma;height:12px;background: #ffffff;color:#323232;}"+
                     ".isi3 td{border-right: 1px solid #e2e7dd;font: 11px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
                     ".isi4 td{font: 11px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"
             );
             bg.close();
-            
-            File f = new File("LaporanPenyakitPolri.html");            
-            BufferedWriter bw = new BufferedWriter(new FileWriter(f));
-            if(TabRawat.getSelectedIndex()==0){
-                bw.write(LoadHTML.getText().replaceAll("<head>","<head><link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                            "<table width='"+(330+((jumlahcari+jumlahcarabayar)*70))+"px' border='0' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                "<tr class='isi2'>"+
-                                    "<td valign='top' align='center'>"+
-                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                        "<font size='2' face='Tahoma'>JENIS PENYAKIT DENGAN  JUMLAH PASIEN<br>PERIODE "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+        
-                                    "</td>"+
-                               "</tr>"+
-                            "</table>")
-                );
-                bw.close();
-            }else if(TabRawat.getSelectedIndex()==1){
-                bw.write(LoadHTML1.getText().replaceAll("<head>","<head><link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                            "<table width='"+(330+((jumlahcari+jumlahcarabayar)*70))+"px' border='0' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                "<tr class='isi2'>"+
-                                    "<td valign='top' align='center'>"+
-                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                        "<font size='2' face='Tahoma'>JENIS PENYAKIT DENGAN  JUMLAH PASIEN<br>PERIODE "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+        
-                                    "</td>"+
-                               "</tr>"+
-                            "</table>")
-                );
-                bw.close();
-            }else if(TabRawat.getSelectedIndex()==2){
-                bw.write(LoadHTML2.getText().replaceAll("<head>","<head><link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                            "<table width='"+(330+((jumlahcari+jumlahcarabayar)*70))+"px' border='0' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                "<tr class='isi2'>"+
-                                    "<td valign='top' align='center'>"+
-                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                        "<font size='2' face='Tahoma'>JENIS PENYAKIT DENGAN  JUMLAH PASIEN<br>PERIODE "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+        
-                                    "</td>"+
-                               "</tr>"+
-                            "</table>")
-                );
-                bw.close();
-            }else if(TabRawat.getSelectedIndex()==3){
-                bw.write(LoadHTML3.getText().replaceAll("<head>","<head><link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                            "<table width='"+(330+((jumlahcari+jumlahcarabayar)*70))+"px' border='0' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                "<tr class='isi2'>"+
-                                    "<td valign='top' align='center'>"+
-                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                        "<font size='2' face='Tahoma'>JENIS PENYAKIT DENGAN  JUMLAH PASIEN<br>PERIODE "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+        
-                                    "</td>"+
-                               "</tr>"+
-                            "</table>")
-                );
-                bw.close();
-            }                  
-            Desktop.getDesktop().browse(f.toURI());
+
+            File f;
+            BufferedWriter bw;
+
+            String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)"},"Laporan 1 (HTML)");
+            if(pilihan==null){
+                pilihan="";
+            }
+            switch (pilihan) {
+                case "Laporan 1 (HTML)":
+                    f = new File("LaporanPenyakitPolri.html");
+                    bw = new BufferedWriter(new FileWriter(f));
+                    if(TabRawat.getSelectedIndex()==0){
+                        bw.write(LoadHTML.getText().replaceAll("<head>","<head><link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                    "<table width='"+(330+((jumlahcari+jumlahcarabayar)*70))+"px' border='0' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                        "<tr class='isi2'>"+
+                                            "<td valign='top' align='center'>"+
+                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                "<font size='2' face='Tahoma'>JENIS PENYAKIT DENGAN  JUMLAH PASIEN<br>PERIODE "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+
+                                            "</td>"+
+                                       "</tr>"+
+                                    "</table>")
+                        );
+                        bw.close();
+                    }else if(TabRawat.getSelectedIndex()==1){
+                        bw.write(LoadHTML1.getText().replaceAll("<head>","<head><link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                    "<table width='"+(330+((jumlahcari+jumlahcarabayar)*70))+"px' border='0' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                        "<tr class='isi2'>"+
+                                            "<td valign='top' align='center'>"+
+                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                "<font size='2' face='Tahoma'>JENIS PENYAKIT DENGAN  JUMLAH PASIEN<br>PERIODE "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+
+                                            "</td>"+
+                                       "</tr>"+
+                                    "</table>")
+                        );
+                        bw.close();
+                    }else if(TabRawat.getSelectedIndex()==2){
+                        bw.write(LoadHTML2.getText().replaceAll("<head>","<head><link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                    "<table width='"+(330+((jumlahcari+jumlahcarabayar)*70))+"px' border='0' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                        "<tr class='isi2'>"+
+                                            "<td valign='top' align='center'>"+
+                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                "<font size='2' face='Tahoma'>JENIS PENYAKIT DENGAN  JUMLAH PASIEN<br>PERIODE "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+
+                                            "</td>"+
+                                       "</tr>"+
+                                    "</table>")
+                        );
+                        bw.close();
+                    }else if(TabRawat.getSelectedIndex()==3){
+                        bw.write(LoadHTML3.getText().replaceAll("<head>","<head><link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                    "<table width='"+(330+((jumlahcari+jumlahcarabayar)*70))+"px' border='0' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                        "<tr class='isi2'>"+
+                                            "<td valign='top' align='center'>"+
+                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                "<font size='2' face='Tahoma'>JENIS PENYAKIT DENGAN  JUMLAH PASIEN<br>PERIODE "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+
+                                            "</td>"+
+                                       "</tr>"+
+                                    "</table>")
+                        );
+                        bw.close();
+                    }
+                    Desktop.getDesktop().browse(f.toURI());
+                    break;
+                case "Laporan 2 (WPS)":
+                    f = new File("LaporanPenyakitPolri.wps");
+                    bw = new BufferedWriter(new FileWriter(f));
+                    if(TabRawat.getSelectedIndex()==0){
+                        bw.write(LoadHTML.getText().replaceAll("<head>","<head><link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                    "<table width='"+(330+((jumlahcari+jumlahcarabayar)*70))+"px' border='0' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                        "<tr class='isi2'>"+
+                                            "<td valign='top' align='center'>"+
+                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                "<font size='2' face='Tahoma'>JENIS PENYAKIT DENGAN  JUMLAH PASIEN<br>PERIODE "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+
+                                            "</td>"+
+                                       "</tr>"+
+                                    "</table>")
+                        );
+                        bw.close();
+                    }else if(TabRawat.getSelectedIndex()==1){
+                        bw.write(LoadHTML1.getText().replaceAll("<head>","<head><link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                    "<table width='"+(330+((jumlahcari+jumlahcarabayar)*70))+"px' border='0' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                        "<tr class='isi2'>"+
+                                            "<td valign='top' align='center'>"+
+                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                "<font size='2' face='Tahoma'>JENIS PENYAKIT DENGAN  JUMLAH PASIEN<br>PERIODE "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+
+                                            "</td>"+
+                                       "</tr>"+
+                                    "</table>")
+                        );
+                        bw.close();
+                    }else if(TabRawat.getSelectedIndex()==2){
+                        bw.write(LoadHTML2.getText().replaceAll("<head>","<head><link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                    "<table width='"+(330+((jumlahcari+jumlahcarabayar)*70))+"px' border='0' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                        "<tr class='isi2'>"+
+                                            "<td valign='top' align='center'>"+
+                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                "<font size='2' face='Tahoma'>JENIS PENYAKIT DENGAN  JUMLAH PASIEN<br>PERIODE "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+
+                                            "</td>"+
+                                       "</tr>"+
+                                    "</table>")
+                        );
+                        bw.close();
+                    }else if(TabRawat.getSelectedIndex()==3){
+                        bw.write(LoadHTML3.getText().replaceAll("<head>","<head><link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                    "<table width='"+(330+((jumlahcari+jumlahcarabayar)*70))+"px' border='0' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                        "<tr class='isi2'>"+
+                                            "<td valign='top' align='center'>"+
+                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                "<font size='2' face='Tahoma'>JENIS PENYAKIT DENGAN  JUMLAH PASIEN<br>PERIODE "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+
+                                            "</td>"+
+                                       "</tr>"+
+                                    "</table>")
+                        );
+                        bw.close();
+                    }
+                    Valid.panggilUrl2(f.toString());
+                    break;
+                case "Laporan 3 (Excel)":
+                    f = new File("LaporanPenyakitPolri.xls");
+                    bw = new BufferedWriter(new FileWriter(f));
+                    if(TabRawat.getSelectedIndex()==0){
+                        bw.write(LoadHTML.getText().replaceAll("<head>","<head><link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                    "<table width='"+(330+((jumlahcari+jumlahcarabayar)*70))+"px' border='0' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                        "<tr class='isi2'>"+
+                                            "<td valign='top' align='center'>"+
+                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                "<font size='2' face='Tahoma'>JENIS PENYAKIT DENGAN  JUMLAH PASIEN<br>PERIODE "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+
+                                            "</td>"+
+                                       "</tr>"+
+                                    "</table>")
+                        );
+                        bw.close();
+                    }else if(TabRawat.getSelectedIndex()==1){
+                        bw.write(LoadHTML1.getText().replaceAll("<head>","<head><link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                    "<table width='"+(330+((jumlahcari+jumlahcarabayar)*70))+"px' border='0' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                        "<tr class='isi2'>"+
+                                            "<td valign='top' align='center'>"+
+                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                "<font size='2' face='Tahoma'>JENIS PENYAKIT DENGAN  JUMLAH PASIEN<br>PERIODE "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+
+                                            "</td>"+
+                                       "</tr>"+
+                                    "</table>")
+                        );
+                        bw.close();
+                    }else if(TabRawat.getSelectedIndex()==2){
+                        bw.write(LoadHTML2.getText().replaceAll("<head>","<head><link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                    "<table width='"+(330+((jumlahcari+jumlahcarabayar)*70))+"px' border='0' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                        "<tr class='isi2'>"+
+                                            "<td valign='top' align='center'>"+
+                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                "<font size='2' face='Tahoma'>JENIS PENYAKIT DENGAN  JUMLAH PASIEN<br>PERIODE "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+
+                                            "</td>"+
+                                       "</tr>"+
+                                    "</table>")
+                        );
+                        bw.close();
+                    }else if(TabRawat.getSelectedIndex()==3){
+                        bw.write(LoadHTML3.getText().replaceAll("<head>","<head><link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                    "<table width='"+(330+((jumlahcari+jumlahcarabayar)*70))+"px' border='0' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                        "<tr class='isi2'>"+
+                                            "<td valign='top' align='center'>"+
+                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                "<font size='2' face='Tahoma'>JENIS PENYAKIT DENGAN  JUMLAH PASIEN<br>PERIODE "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+
+                                            "</td>"+
+                                       "</tr>"+
+                                    "</table>")
+                        );
+                        bw.close();
+                    }
+                    Valid.panggilUrl2(f.toString());
+                    break;
+                case "Laporan 4 (CSV)":
+                    f = new File("LaporanPenyakitPolri.csv");
+                    bw = new BufferedWriter(new FileWriter(f));
+                    if(TabRawat.getSelectedIndex()==0){
+                        bw.write(LoadHTML.getText().replaceAll("\\s+"," ").replaceAll("\\s*</td>\\s*<td[^>]*>\\s*","\";\"").replaceAll("\\s*<tr[^>]*>\\s*<td[^>]*>\\s*","\"").replaceAll("\\s*</td>\\s*</tr>","\"\n").replaceAll("<br>"," ").replaceAll("<[^>]*>","").replaceAll("&nbsp;|&#160;"," ").replaceAll("&lt;","<").replaceAll("&gt;",">").replaceAll("&quot;","\"\"").replaceAll("&amp;","&").trim());
+                        bw.close();
+                    }else if(TabRawat.getSelectedIndex()==1){
+                        bw.write(LoadHTML1.getText().replaceAll("\\s+"," ").replaceAll("\\s*</td>\\s*<td[^>]*>\\s*","\";\"").replaceAll("\\s*<tr[^>]*>\\s*<td[^>]*>\\s*","\"").replaceAll("\\s*</td>\\s*</tr>","\"\n").replaceAll("<br>"," ").replaceAll("<[^>]*>","").replaceAll("&nbsp;|&#160;"," ").replaceAll("&lt;","<").replaceAll("&gt;",">").replaceAll("&quot;","\"\"").replaceAll("&amp;","&").trim());
+                        bw.close();
+                    }else if(TabRawat.getSelectedIndex()==2){
+                        bw.write(LoadHTML2.getText().replaceAll("\\s+"," ").replaceAll("\\s*</td>\\s*<td[^>]*>\\s*","\";\"").replaceAll("\\s*<tr[^>]*>\\s*<td[^>]*>\\s*","\"").replaceAll("\\s*</td>\\s*</tr>","\"\n").replaceAll("<br>"," ").replaceAll("<[^>]*>","").replaceAll("&nbsp;|&#160;"," ").replaceAll("&lt;","<").replaceAll("&gt;",">").replaceAll("&quot;","\"\"").replaceAll("&amp;","&").trim());
+                        bw.close();
+                    }else if(TabRawat.getSelectedIndex()==3){
+                        bw.write(LoadHTML3.getText().replaceAll("\\s+"," ").replaceAll("\\s*</td>\\s*<td[^>]*>\\s*","\";\"").replaceAll("\\s*<tr[^>]*>\\s*<td[^>]*>\\s*","\"").replaceAll("\\s*</td>\\s*</tr>","\"\n").replaceAll("<br>"," ").replaceAll("<[^>]*>","").replaceAll("&nbsp;|&#160;"," ").replaceAll("&lt;","<").replaceAll("&gt;",">").replaceAll("&quot;","\"\"").replaceAll("&amp;","&").trim());
+                        bw.close();
+                    }
+                    Valid.panggilUrl2(f.toString());
+                    break;
+            }
         } catch (Exception e) {
             System.out.println("Notifikasi : "+e);
-        }     
-        
+        }
+
         this.setCursor(Cursor.getDefaultCursor());
     }//GEN-LAST:event_BtnPrintActionPerformed
 
@@ -422,16 +574,14 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
             jumlahcarabayar=Sequel.cariInteger("select count(penjab.kd_pj) from penjab where penjab.status='1' order by penjab.kd_pj");
             kodebayar=new String[jumlahcarabayar];
             htmlContent = new StringBuilder();
-            htmlContent.append(                             
-                "<tr class='isi'>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2' width='30px'>NO</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2' width='50px'>ICD 10</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2' width='200px'>JENIS PENYAKIT</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='"+(jumlahcari)+"'>PASIEN POLRI</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='"+(jumlahcarabayar)+"'>PASIEN UMUM</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2' width='50px'>Total</td>"+
-                "</tr>"
-            );
+            htmlContent.append("<tr class='isi'>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2' width='30px'>NO</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2' width='50px'>ICD 10</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2' width='200px'>JENIS PENYAKIT</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='").append((jumlahcari)).append("'>PASIEN POLRI</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='").append((jumlahcarabayar)).append("'>PASIEN UMUM</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2' width='50px'>Total</td>").
+                append("</tr>");
             
             htmlContent.append(                             
                 "<tr class='isi'>");
@@ -442,7 +592,7 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                 while(rs.next()){
                     kodecari[kolom]=rs.getString("id");
                     kolom++;
-                    htmlContent.append("<td valign='middle' bgcolor='#FFFFF8' align='center' width='70px'>"+rs.getString("nama_golongan")+"</td>");
+                    htmlContent.append("<td valign='middle' bgcolor='#FFFFF8' align='center' width='70px'>").append(rs.getString("nama_golongan")).append("</td>");
                 }
             } catch (Exception e) {
                 System.out.println("Akun Bayar : "+e);
@@ -461,7 +611,7 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                 while(rs.next()){
                     kodebayar[kolom]=rs.getString("kd_pj");
                     kolom++;
-                    htmlContent.append("<td valign='middle' bgcolor='#FFFFF8' align='center' width='70px'>"+rs.getString("png_jawab")+"</td>");
+                    htmlContent.append("<td valign='middle' bgcolor='#FFFFF8' align='center' width='70px'>").append(rs.getString("png_jawab")).append("</td>");
                 }
             } catch (Exception e) {
                 System.out.println("Akun Bayar : "+e);
@@ -487,23 +637,19 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                 no=1;
                 while(rs.next()){
                     total=0;
-                    htmlContent.append(
-                        "<tr class='isi'>"+
-                            "<td valign='middle' align='center'>"+no+"</td>"+
-                            "<td valign='middle' align='center'>"+rs.getString("kd_penyakit")+"</td>"+
-                            "<td valign='middle' align='left'>"+rs.getString("nm_penyakit")+"</td>"
-                    );    
+                    htmlContent.append("<tr class='isi'>").
+                            append("<td valign='middle' align='center'>").append(no).append("</td>").
+                            append("<td valign='middle' align='center'>").append(rs.getString("kd_penyakit")).append("</td>").
+                            append("<td valign='middle' align='left'>").append(rs.getString("nm_penyakit")).append("</td>");    
                     for(i=0;i<jumlahcari;i++){
                         kolom=Sequel.cariInteger(
                                "select count(diagnosa_pasien.kd_penyakit) from diagnosa_pasien inner join reg_periksa on diagnosa_pasien.no_rawat=reg_periksa.no_rawat "+
                                "inner join pasien_polri on reg_periksa.no_rkm_medis=pasien_polri.no_rkm_medis where diagnosa_pasien.kd_penyakit=? and pasien_polri.golongan_polri=? "+
                                "and reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"'",rs.getString("kd_penyakit"),kodecari[i]);
                         total=total+kolom;
-                        htmlContent.append(
-                            "<td valign='middle' align='center'>"+
-                                Valid.SetAngka(kolom)+
-                            "</td>"
-                        );
+                        htmlContent.append("<td valign='middle' align='center'>").
+                                append(Valid.SetAngka(kolom)).
+                            append("</td>");
                     }
                     for(i=0;i<jumlahcarabayar;i++){
                         kolom=Sequel.cariInteger(
@@ -511,18 +657,14 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                                "where reg_periksa.no_rkm_medis not in (select pasien_polri.no_rkm_medis from pasien_polri) and diagnosa_pasien.kd_penyakit=? and reg_periksa.kd_pj=? "+
                                "and reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"'",rs.getString("kd_penyakit"),kodebayar[i]);
                         total=total+kolom;
-                        htmlContent.append(
-                            "<td valign='middle' align='center'>"+
-                                Valid.SetAngka(kolom)+
-                            "</td>"
-                        );
+                        htmlContent.append("<td valign='middle' align='center'>").
+                                append(Valid.SetAngka(kolom)).
+                            append("</td>");
                     }
-                    htmlContent.append(
-                            "<td valign='middle' align='center'>"+
-                                Valid.SetAngka(total)+
-                            "</td>"+
-                        "</tr>"
-                    );
+                    htmlContent.append("<td valign='middle' align='center'>").
+                                append(Valid.SetAngka(total)).
+                            append("</td>").
+                        append("</tr>");
                     no++;
                 }
             } catch (Exception e) {
@@ -541,6 +683,7 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                        htmlContent.toString()+
                       "</table>"+
                     "</html>");
+            htmlContent=null;
         } catch (Exception e) {
             System.out.println("Notif : "+e);
         } 
@@ -556,16 +699,14 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
             jumlahcarabayar=Sequel.cariInteger("select count(penjab.kd_pj) from penjab where penjab.status='1' order by penjab.kd_pj");
             kodebayar=new String[jumlahcarabayar];
             htmlContent = new StringBuilder();
-            htmlContent.append(                             
-                "<tr class='isi'>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2' width='30px'>NO</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2' width='50px'>ICD 10</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2' width='200px'>JENIS PENYAKIT</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='"+(jumlahcari)+"'>PASIEN POLRI</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='"+(jumlahcarabayar)+"'>PASIEN UMUM</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2' width='50px'>Total</td>"+
-                "</tr>"
-            );
+            htmlContent.append("<tr class='isi'>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2' width='30px'>NO</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2' width='50px'>ICD 10</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2' width='200px'>JENIS PENYAKIT</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='").append((jumlahcari)).append("'>PASIEN POLRI</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='").append((jumlahcarabayar)).append("'>PASIEN UMUM</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2' width='50px'>Total</td>").
+                append("</tr>");
             
             htmlContent.append(                             
                 "<tr class='isi'>");
@@ -576,7 +717,7 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                 while(rs.next()){
                     kodecari[kolom]=rs.getString("id");
                     kolom++;
-                    htmlContent.append("<td valign='middle' bgcolor='#FFFFF8' align='center' width='70px'>"+rs.getString("nama_satuan")+"</td>");
+                    htmlContent.append("<td valign='middle' bgcolor='#FFFFF8' align='center' width='70px'>").append(rs.getString("nama_satuan")).append("</td>");
                 }
             } catch (Exception e) {
                 System.out.println("Akun Bayar : "+e);
@@ -595,7 +736,7 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                 while(rs.next()){
                     kodebayar[kolom]=rs.getString("kd_pj");
                     kolom++;
-                    htmlContent.append("<td valign='middle' bgcolor='#FFFFF8' align='center' width='70px'>"+rs.getString("png_jawab")+"</td>");
+                    htmlContent.append("<td valign='middle' bgcolor='#FFFFF8' align='center' width='70px'>").append(rs.getString("png_jawab")).append("</td>");
                 }
             } catch (Exception e) {
                 System.out.println("Akun Bayar : "+e);
@@ -621,23 +762,19 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                 no=1;
                 while(rs.next()){
                     total=0;
-                    htmlContent.append(
-                        "<tr class='isi'>"+
-                            "<td valign='middle' align='center'>"+no+"</td>"+
-                            "<td valign='middle' align='center'>"+rs.getString("kd_penyakit")+"</td>"+
-                            "<td valign='middle' align='left'>"+rs.getString("nm_penyakit")+"</td>"
-                    );    
+                    htmlContent.append("<tr class='isi'>").
+                            append("<td valign='middle' align='center'>").append(no).append("</td>").
+                            append("<td valign='middle' align='center'>").append(rs.getString("kd_penyakit")).append("</td>").
+                            append("<td valign='middle' align='left'>").append(rs.getString("nm_penyakit")).append("</td>");    
                     for(i=0;i<jumlahcari;i++){
                         kolom=Sequel.cariInteger(
                                "select count(diagnosa_pasien.kd_penyakit) from diagnosa_pasien inner join reg_periksa on diagnosa_pasien.no_rawat=reg_periksa.no_rawat "+
                                "inner join pasien_polri on reg_periksa.no_rkm_medis=pasien_polri.no_rkm_medis where diagnosa_pasien.kd_penyakit=? and pasien_polri.satuan_polri=? "+
                                "and reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"'",rs.getString("kd_penyakit"),kodecari[i]);
                         total=total+kolom;
-                        htmlContent.append(
-                            "<td valign='middle' align='center'>"+
-                                Valid.SetAngka(kolom)+
-                            "</td>"
-                        );
+                        htmlContent.append("<td valign='middle' align='center'>").
+                                append(Valid.SetAngka(kolom)).
+                            append("</td>");
                     }
                     for(i=0;i<jumlahcarabayar;i++){
                         kolom=Sequel.cariInteger(
@@ -645,18 +782,14 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                                "where reg_periksa.no_rkm_medis not in (select pasien_polri.no_rkm_medis from pasien_polri) and diagnosa_pasien.kd_penyakit=? and reg_periksa.kd_pj=? "+
                                "and reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"'",rs.getString("kd_penyakit"),kodebayar[i]);
                         total=total+kolom;
-                        htmlContent.append(
-                            "<td valign='middle' align='center'>"+
-                                Valid.SetAngka(kolom)+
-                            "</td>"
-                        );
+                        htmlContent.append("<td valign='middle' align='center'>").
+                                append(Valid.SetAngka(kolom)).
+                            append("</td>");
                     }
-                    htmlContent.append(
-                            "<td valign='middle' align='center'>"+
-                                Valid.SetAngka(total)+
-                            "</td>"+
-                        "</tr>"
-                    );
+                    htmlContent.append("<td valign='middle' align='center'>").
+                                append(Valid.SetAngka(total)).
+                            append("</td>").
+                        append("</tr>");
                     no++;
                 }
             } catch (Exception e) {
@@ -675,6 +808,7 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                        htmlContent.toString()+
                       "</table>"+
                     "</html>");
+            htmlContent=null;
         } catch (Exception e) {
             System.out.println("Notif : "+e);
         } 
@@ -689,16 +823,14 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
             jumlahcarabayar=Sequel.cariInteger("select count(penjab.kd_pj) from penjab where penjab.status='1' order by penjab.kd_pj");
             kodebayar=new String[jumlahcarabayar];
             htmlContent = new StringBuilder();
-            htmlContent.append(                             
-                "<tr class='isi'>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2' width='30px'>NO</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2' width='50px'>ICD 10</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2' width='200px'>JENIS PENYAKIT</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='"+(jumlahcari)+"'>PASIEN POLRI</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='"+(jumlahcarabayar)+"'>PASIEN UMUM</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2' width='50px'>Total</td>"+
-                "</tr>"
-            );
+            htmlContent.append("<tr class='isi'>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2' width='30px'>NO</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2' width='50px'>ICD 10</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2' width='200px'>JENIS PENYAKIT</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='").append((jumlahcari)).append("'>PASIEN POLRI</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='").append((jumlahcarabayar)).append("'>PASIEN UMUM</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2' width='50px'>Total</td>").
+                append("</tr>");
             
             htmlContent.append(                             
                 "<tr class='isi'>");
@@ -709,7 +841,7 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                 while(rs.next()){
                     kodecari[kolom]=rs.getString("id");
                     kolom++;
-                    htmlContent.append("<td valign='middle' bgcolor='#FFFFF8' align='center' width='70px'>"+rs.getString("nama_pangkat")+"</td>");
+                    htmlContent.append("<td valign='middle' bgcolor='#FFFFF8' align='center' width='70px'>").append(rs.getString("nama_pangkat")).append("</td>");
                 }
             } catch (Exception e) {
                 System.out.println("Akun Bayar : "+e);
@@ -728,7 +860,7 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                 while(rs.next()){
                     kodebayar[kolom]=rs.getString("kd_pj");
                     kolom++;
-                    htmlContent.append("<td valign='middle' bgcolor='#FFFFF8' align='center' width='70px'>"+rs.getString("png_jawab")+"</td>");
+                    htmlContent.append("<td valign='middle' bgcolor='#FFFFF8' align='center' width='70px'>").append(rs.getString("png_jawab")).append("</td>");
                 }
             } catch (Exception e) {
                 System.out.println("Akun Bayar : "+e);
@@ -754,23 +886,19 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                 no=1;
                 while(rs.next()){
                     total=0;
-                    htmlContent.append(
-                        "<tr class='isi'>"+
-                            "<td valign='middle' align='center'>"+no+"</td>"+
-                            "<td valign='middle' align='center'>"+rs.getString("kd_penyakit")+"</td>"+
-                            "<td valign='middle' align='left'>"+rs.getString("nm_penyakit")+"</td>"
-                    );    
+                    htmlContent.append("<tr class='isi'>").
+                            append("<td valign='middle' align='center'>").append(no).append("</td>").
+                            append("<td valign='middle' align='center'>").append(rs.getString("kd_penyakit")).append("</td>").
+                            append("<td valign='middle' align='left'>").append(rs.getString("nm_penyakit")).append("</td>");    
                     for(i=0;i<jumlahcari;i++){
                         kolom=Sequel.cariInteger(
                                "select count(diagnosa_pasien.kd_penyakit) from diagnosa_pasien inner join reg_periksa on diagnosa_pasien.no_rawat=reg_periksa.no_rawat "+
                                "inner join pasien_polri on reg_periksa.no_rkm_medis=pasien_polri.no_rkm_medis where diagnosa_pasien.kd_penyakit=? and pasien_polri.pangkat_polri=? "+
                                "and reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"'",rs.getString("kd_penyakit"),kodecari[i]);
                         total=total+kolom;
-                        htmlContent.append(
-                            "<td valign='middle' align='center'>"+
-                                Valid.SetAngka(kolom)+
-                            "</td>"
-                        );
+                        htmlContent.append("<td valign='middle' align='center'>").
+                                append(Valid.SetAngka(kolom)).
+                            append("</td>");
                     }
                     for(i=0;i<jumlahcarabayar;i++){
                         kolom=Sequel.cariInteger(
@@ -778,18 +906,14 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                                "where reg_periksa.no_rkm_medis not in (select pasien_polri.no_rkm_medis from pasien_polri) and diagnosa_pasien.kd_penyakit=? and reg_periksa.kd_pj=? "+
                                "and reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"'",rs.getString("kd_penyakit"),kodebayar[i]);
                         total=total+kolom;
-                        htmlContent.append(
-                            "<td valign='middle' align='center'>"+
-                                Valid.SetAngka(kolom)+
-                            "</td>"
-                        );
+                        htmlContent.append("<td valign='middle' align='center'>").
+                                append(Valid.SetAngka(kolom)).
+                            append("</td>");
                     }
-                    htmlContent.append(
-                            "<td valign='middle' align='center'>"+
-                                Valid.SetAngka(total)+
-                            "</td>"+
-                        "</tr>"
-                    );
+                    htmlContent.append("<td valign='middle' align='center'>").
+                                append(Valid.SetAngka(total)).
+                            append("</td>").
+                        append("</tr>");
                     no++;
                 }
             } catch (Exception e) {
@@ -808,6 +932,7 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                        htmlContent.toString()+
                       "</table>"+
                     "</html>");
+            htmlContent=null;
         } catch (Exception e) {
             System.out.println("Notif : "+e);
         } 
@@ -822,16 +947,14 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
             jumlahcarabayar=Sequel.cariInteger("select count(penjab.kd_pj) from penjab where penjab.status='1' order by penjab.kd_pj");
             kodebayar=new String[jumlahcarabayar];
             htmlContent = new StringBuilder();
-            htmlContent.append(                             
-                "<tr class='isi'>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2' width='30px'>NO</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2' width='50px'>ICD 10</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2' width='200px'>JENIS PENYAKIT</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='"+(jumlahcari)+"'>PASIEN POLRI</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='"+(jumlahcarabayar)+"'>PASIEN UMUM</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2' width='50px'>Total</td>"+
-                "</tr>"
-            );
+            htmlContent.append("<tr class='isi'>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2' width='30px'>NO</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2' width='50px'>ICD 10</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2' width='200px'>JENIS PENYAKIT</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='").append((jumlahcari)).append("'>PASIEN POLRI</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='").append((jumlahcarabayar)).append("'>PASIEN UMUM</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2' width='50px'>Total</td>").
+                append("</tr>");
             
             htmlContent.append(                             
                 "<tr class='isi'>");
@@ -842,7 +965,7 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                 while(rs.next()){
                     kodecari[kolom]=rs.getString("id");
                     kolom++;
-                    htmlContent.append("<td valign='middle' bgcolor='#FFFFF8' align='center' width='70px'>"+rs.getString("nama_jabatan")+"</td>");
+                    htmlContent.append("<td valign='middle' bgcolor='#FFFFF8' align='center' width='70px'>").append(rs.getString("nama_jabatan")).append("</td>");
                 }
             } catch (Exception e) {
                 System.out.println("Akun Bayar : "+e);
@@ -861,7 +984,7 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                 while(rs.next()){
                     kodebayar[kolom]=rs.getString("kd_pj");
                     kolom++;
-                    htmlContent.append("<td valign='middle' bgcolor='#FFFFF8' align='center' width='70px'>"+rs.getString("png_jawab")+"</td>");
+                    htmlContent.append("<td valign='middle' bgcolor='#FFFFF8' align='center' width='70px'>").append(rs.getString("png_jawab")).append("</td>");
                 }
             } catch (Exception e) {
                 System.out.println("Akun Bayar : "+e);
@@ -887,23 +1010,19 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                 no=1;
                 while(rs.next()){
                     total=0;
-                    htmlContent.append(
-                        "<tr class='isi'>"+
-                            "<td valign='middle' align='center'>"+no+"</td>"+
-                            "<td valign='middle' align='center'>"+rs.getString("kd_penyakit")+"</td>"+
-                            "<td valign='middle' align='left'>"+rs.getString("nm_penyakit")+"</td>"
-                    );    
+                    htmlContent.append("<tr class='isi'>").
+                            append("<td valign='middle' align='center'>").append(no).append("</td>").
+                            append("<td valign='middle' align='center'>").append(rs.getString("kd_penyakit")).append("</td>").
+                            append("<td valign='middle' align='left'>").append(rs.getString("nm_penyakit")).append("</td>");    
                     for(i=0;i<jumlahcari;i++){
                         kolom=Sequel.cariInteger(
                                "select count(diagnosa_pasien.kd_penyakit) from diagnosa_pasien inner join reg_periksa on diagnosa_pasien.no_rawat=reg_periksa.no_rawat "+
                                "inner join pasien_polri on reg_periksa.no_rkm_medis=pasien_polri.no_rkm_medis where diagnosa_pasien.kd_penyakit=? and pasien_polri.jabatan_polri=? "+
                                "and reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"'",rs.getString("kd_penyakit"),kodecari[i]);
                         total=total+kolom;
-                        htmlContent.append(
-                            "<td valign='middle' align='center'>"+
-                                Valid.SetAngka(kolom)+
-                            "</td>"
-                        );
+                        htmlContent.append("<td valign='middle' align='center'>").
+                                append(Valid.SetAngka(kolom)).
+                            append("</td>");
                     }
                     for(i=0;i<jumlahcarabayar;i++){
                         kolom=Sequel.cariInteger(
@@ -911,18 +1030,14 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                                "where reg_periksa.no_rkm_medis not in (select pasien_polri.no_rkm_medis from pasien_polri) and diagnosa_pasien.kd_penyakit=? and reg_periksa.kd_pj=? "+
                                "and reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"'",rs.getString("kd_penyakit"),kodebayar[i]);
                         total=total+kolom;
-                        htmlContent.append(
-                            "<td valign='middle' align='center'>"+
-                                Valid.SetAngka(kolom)+
-                            "</td>"
-                        );
+                        htmlContent.append("<td valign='middle' align='center'>").
+                                append(Valid.SetAngka(kolom)).
+                            append("</td>");
                     }
-                    htmlContent.append(
-                            "<td valign='middle' align='center'>"+
-                                Valid.SetAngka(total)+
-                            "</td>"+
-                        "</tr>"
-                    );
+                    htmlContent.append("<td valign='middle' align='center'>").
+                                append(Valid.SetAngka(total)).
+                            append("</td>").
+                        append("</tr>");
                     no++;
                 }
             } catch (Exception e) {
@@ -941,6 +1056,7 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                        htmlContent.toString()+
                       "</table>"+
                     "</html>");
+            htmlContent=null;
         } catch (Exception e) {
             System.out.println("Notif : "+e);
         } 

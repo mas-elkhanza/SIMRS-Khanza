@@ -54,7 +54,6 @@ public final class PCRAICRAIdentifikasiRisikoKebakaran extends javax.swing.JDial
         super(parent, modal);
         initComponents();
         this.setLocation(10,10);
-        
 
         Object[] row={"Kode","Risiko Kebakaran"};
         tabMode=new DefaultTableModel(null,row){
@@ -62,8 +61,6 @@ public final class PCRAICRAIdentifikasiRisikoKebakaran extends javax.swing.JDial
         };
 
         tbJabatan.setModel(tabMode);
-        //runBackground(() ->tampil());
-        //tbJabatan.setDefaultRenderer(Object.class, new WarnaTable(Scroll.getBackground(),Color.GREEN));
         tbJabatan.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbJabatan.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
@@ -130,7 +127,7 @@ public final class PCRAICRAIdentifikasiRisikoKebakaran extends javax.swing.JDial
         Scroll.setName("Scroll"); // NOI18N
         Scroll.setOpaque(true);
 
-        tbJabatan.setAutoCreateRowSorter(false);
+        tbJabatan.setAutoCreateRowSorter(true);
         tbJabatan.setToolTipText("Silahkan klik untuk memilih data yang mau diedit ataupun dihapus");
         tbJabatan.setName("tbJabatan"); // NOI18N
         tbJabatan.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -148,13 +145,13 @@ public final class PCRAICRAIdentifikasiRisikoKebakaran extends javax.swing.JDial
         internalFrame1.add(Scroll, java.awt.BorderLayout.CENTER);
 
         panelGlass7.setName("panelGlass7"); // NOI18N
-        panelGlass7.setPreferredSize(new java.awt.Dimension(44, 47));
+        panelGlass7.setPreferredSize(new java.awt.Dimension(44, 45));
         panelGlass7.setLayout(null);
 
         jLabel3.setText("Kode Risiko :");
         jLabel3.setName("jLabel3"); // NOI18N
         panelGlass7.add(jLabel3);
-        jLabel3.setBounds(0, 12, 80, 23);
+        jLabel3.setBounds(0, 10, 80, 23);
 
         KodeRisiko.setHighlighter(null);
         KodeRisiko.setName("KodeRisiko"); // NOI18N
@@ -164,12 +161,12 @@ public final class PCRAICRAIdentifikasiRisikoKebakaran extends javax.swing.JDial
             }
         });
         panelGlass7.add(KodeRisiko);
-        KodeRisiko.setBounds(84, 12, 60, 23);
+        KodeRisiko.setBounds(84, 10, 60, 23);
 
         jLabel4.setText("Risiko Kebakaran :");
         jLabel4.setName("jLabel4"); // NOI18N
         panelGlass7.add(jLabel4);
-        jLabel4.setBounds(147, 12, 130, 23);
+        jLabel4.setBounds(147, 10, 130, 23);
 
         NamaRisiko.setName("NamaRisiko"); // NOI18N
         NamaRisiko.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -178,7 +175,7 @@ public final class PCRAICRAIdentifikasiRisikoKebakaran extends javax.swing.JDial
             }
         });
         panelGlass7.add(NamaRisiko);
-        NamaRisiko.setBounds(281, 12, 235, 23);
+        NamaRisiko.setBounds(281, 10, 235, 23);
 
         internalFrame1.add(panelGlass7, java.awt.BorderLayout.PAGE_START);
 
@@ -409,7 +406,7 @@ public final class PCRAICRAIdentifikasiRisikoKebakaran extends javax.swing.JDial
             }
         }else{
             JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data yang mau dihapus...!!!!");
-        } 
+        }
 }//GEN-LAST:event_BtnHapusActionPerformed
 
     private void BtnHapusKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnHapusKeyPressed
@@ -436,7 +433,7 @@ public final class PCRAICRAIdentifikasiRisikoKebakaran extends javax.swing.JDial
                 }
             }else{
                 JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data yang mau diganti...!!!!");
-            } 
+            }
         }
 }//GEN-LAST:event_BtnEditActionPerformed
 
@@ -607,11 +604,11 @@ public final class PCRAICRAIdentifikasiRisikoKebakaran extends javax.swing.JDial
                 if(rs!=null){
                     rs.close();
                 }
-                
+
                 if(ps!=null){
                     ps.close();
                 }
-            } 
+            }
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
         }
@@ -632,7 +629,7 @@ public final class PCRAICRAIdentifikasiRisikoKebakaran extends javax.swing.JDial
         KodeRisiko.requestFocus();
         Valid.autoNomer(" pcra_icra_identifkasi_risiko_kebakaran ","RA",3,KodeRisiko);
     }
-    
+
     public JTextField getTextField(){
         return KodeRisiko;
     }
@@ -640,7 +637,7 @@ public final class PCRAICRAIdentifikasiRisikoKebakaran extends javax.swing.JDial
     public JButton getButton(){
         return BtnKeluar;
     }
-    
+
     private void runBackground(Runnable task) {
         if (ceksukses) return;
         if (executor.isShutdown() || executor.isTerminated()) return;
@@ -666,7 +663,7 @@ public final class PCRAICRAIdentifikasiRisikoKebakaran extends javax.swing.JDial
             ceksukses = false;
         }
     }
-    
+
     @Override
     public void dispose() {
         executor.shutdownNow();

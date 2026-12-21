@@ -18,7 +18,6 @@ import fungsi.batasInput;
 import fungsi.koneksiDB;
 import fungsi.validasi;
 import fungsi.akses;
-import fungsi.sekuel;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
@@ -388,7 +387,7 @@ public final class DlgCariMasterMenolakAnjuranMedis extends javax.swing.JDialog 
                 rs=ps.executeQuery();
                 while(rs.next()){
                     tabMode.addRow(new Object[]{rs.getString(1),rs.getString(2) });
-                    iyembuilder.append("{\"KodePenolakan\":\"").append(rs.getString(1)).append("\",\"NamaPenolakan\":\"").append(rs.getString(2).replaceAll("\"","")).append("\"},");
+                    iyembuilder.append("{\"KodePenolakan\":\"").append(String.valueOf(rs.getString(1)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"NamaPenolakan\":\"").append(rs.getString(2).replaceAll("\"","")).append("\"},");
                 }
             } catch (Exception e) {
                 System.out.println(e);

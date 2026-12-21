@@ -379,9 +379,15 @@ public class K3RSJenisCidera extends javax.swing.JDialog {
         }else if(TNm.getText().trim().equals("")){
             Valid.textKosong(TNm,"Jenis Cidera");
         }else{
-            Sequel.menyimpan("k3rs_jenis_cidera","'"+TKd.getText()+"','"+TNm.getText()+"'","Kode Jenis");
-            runBackground(() ->tampil());
-            emptTeks();
+            if(Sequel.menyimpantf("k3rs_jenis_cidera","?,?","Kode Jenis",2,new String[]{
+                TKd.getText(),TNm.getText()
+            })==true){
+                tabMode.addRow(new Object[]{
+                    TKd.getText(),TNm.getText()
+                });
+                LCount.setText(""+tabMode.getRowCount());
+                emptTeks();
+            }
         }
 }//GEN-LAST:event_BtnSimpanActionPerformed
 

@@ -72,6 +72,7 @@ public final class DlgTemplateUTD extends javax.swing.JDialog {
              }
         };
         tbKamar.setModel(tabMode);
+        tbKamar.putClientProperty("terminateEditOnFocusLost",Boolean.TRUE);
         //tbPenyakit.setDefaultRenderer(Object.class, new WarnaTable(panelJudul.getBackground(),tbPenyakit.getBackground()));
         tbKamar.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbKamar.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);

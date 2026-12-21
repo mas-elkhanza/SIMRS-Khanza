@@ -316,9 +316,14 @@ public class DlgSetHargaToko extends javax.swing.JDialog {
         }else if(Retail.getText().trim().equals("")){
             Valid.textKosong(Retail,"Keuntungan Jual Retail");
         }else if(tabMode.getRowCount()==0){
-            Sequel.menyimpan("tokosetharga","'"+Distributor.getText()+"','"+Grosir.getText()+"','"+Retail.getText()+"'","Set Harga");
-            runBackground(() ->tampil());
-            emptTeks();
+            if(Sequel.menyimpantf("tokosetharga","?,?,?","Set Harga",3,new String[]{
+                Distributor.getText(),Grosir.getText(),Retail.getText()
+            })==true){
+                tabMode.addRow(new Object[]{
+                    Distributor.getText(),Grosir.getText(),Retail.getText()
+                });
+                emptTeks();
+            }
         }else if(tabMode.getRowCount()>0){
             JOptionPane.showMessageDialog(null,"Maaf, Hanya diijinkan satu setup ...!!!!");
             Distributor.requestFocus();

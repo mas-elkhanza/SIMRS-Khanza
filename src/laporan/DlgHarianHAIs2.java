@@ -1,6 +1,5 @@
 package laporan;
 import fungsi.koneksiDB;
-import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
 import java.awt.Cursor;
@@ -8,7 +7,6 @@ import java.awt.Desktop;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
@@ -18,6 +16,7 @@ import java.sql.ResultSet;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.RejectedExecutionException;
+import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 import javax.swing.event.DocumentEvent;
 import javax.swing.text.Document;
@@ -25,6 +24,8 @@ import javax.swing.text.html.HTMLEditorKit;
 import javax.swing.text.html.StyleSheet;
 import simrskhanza.DlgCariBangsal;
 import simrskhanza.DlgCariCaraBayar;
+import java.awt.event.WindowAdapter;
+import javax.swing.WindowConstants;
 
 public class DlgHarianHAIs2 extends javax.swing.JDialog {
     private final validasi Valid=new validasi();
@@ -36,6 +37,8 @@ public class DlgHarianHAIs2 extends javax.swing.JDialog {
     private int i=0,jmlETT,jmlCVL,
             jmlIVL,jmlUC,jmlVAP,jmlIAD,jmlPLEB,jmlISK,jmlILO,jmldeku,jmlsputum,
             jmlHAP,jmlTinea,jmlScabies,jmldarah,jmlurine,jmlANTIBIOTIK;
+    private DlgCariBangsal bangsal;
+    private DlgCariCaraBayar penjab;
     
     /** Creates new form DlgProgramStudi
      * @param parent
@@ -315,35 +318,89 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         try {
-            File g = new File("file2.css");            
+            File g = new File("file2.css");
             BufferedWriter bg = new BufferedWriter(new FileWriter(g));
             bg.write(
                 ".isi td{border-right: 1px solid #e2e7dd;font: 11px tahoma;height:12px;border-bottom: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
-                ".isi2 td{font: 11px tahoma;height:12px;background: #ffffff;color:#323232;}"+                    
+                ".isi2 td{font: 11px tahoma;height:12px;background: #ffffff;color:#323232;}"+
                 ".isi3 td{border-right: 1px solid #e2e7dd;font: 11px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
                 ".isi4 td{font: 11px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"
             );
             bg.close();
-            
-            File f = new File("HarianHAIs.html");            
-            BufferedWriter bw = new BufferedWriter(new FileWriter(f));            
-            bw.write(LoadHTML.getText().replaceAll(
-                "<head>","<head><link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                "<table width='1500px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                    "<tr class='isi2'>"+
-                        "<td valign='top' align='center'>"+
-                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+       
-                        "</td>"+
-                   "</tr>"+
-                "</table>")
-            );
-            bw.close();                         
-            Desktop.getDesktop().browse(f.toURI());
+
+            File f;
+            BufferedWriter bw;
+
+            String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)"},"Laporan 1 (HTML)");
+            if(pilihan==null){
+                pilihan="";
+            }
+            switch (pilihan) {
+                case "Laporan 1 (HTML)":
+                    f = new File("HarianHAIs2.html");
+                    bw = new BufferedWriter(new FileWriter(f));
+                    bw.write(LoadHTML.getText().replaceAll(
+                        "<head>","<head><link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                        "<table width='1500px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                            "<tr class='isi2'>"+
+                                "<td valign='top' align='center'>"+
+                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                "</td>"+
+                           "</tr>"+
+                        "</table>")
+                    );
+                    bw.close();
+                    Desktop.getDesktop().browse(f.toURI());
+                    break;
+                case "Laporan 2 (WPS)":
+                    f = new File("HarianHAIs2.wps");
+                    bw = new BufferedWriter(new FileWriter(f));
+                    bw.write(LoadHTML.getText().replaceAll(
+                        "<head>","<head><link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                        "<table width='1500px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                            "<tr class='isi2'>"+
+                                "<td valign='top' align='center'>"+
+                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                "</td>"+
+                           "</tr>"+
+                        "</table>")
+                    );
+                    bw.close();
+                    Valid.panggilUrl2(f.toString());
+                    break;
+                case "Laporan 3 (Excel)":
+                    f = new File("HarianHAIs2.xls");
+                    bw = new BufferedWriter(new FileWriter(f));
+                    bw.write(LoadHTML.getText().replaceAll(
+                        "<head>","<head><link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                        "<table width='1500px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                            "<tr class='isi2'>"+
+                                "<td valign='top' align='center'>"+
+                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                "</td>"+
+                           "</tr>"+
+                        "</table>")
+                    );
+                    bw.close();
+                    Valid.panggilUrl2(f.toString());
+                    break;
+                case "Laporan 4 (CSV)":
+                    f = new File("HarianHAIs2.csv");
+                    bw = new BufferedWriter(new FileWriter(f));
+                    bw.write(LoadHTML.getText().replaceAll("\\s+"," ").replaceAll("\\s*</td>\\s*<td[^>]*>\\s*","\";\"").replaceAll("\\s*<tr[^>]*>\\s*<td[^>]*>\\s*","\"").replaceAll("\\s*</td>\\s*</tr>","\"\n").replaceAll("<br>"," ").replaceAll("<[^>]*>","").replaceAll("&nbsp;|&#160;"," ").replaceAll("&lt;","<").replaceAll("&gt;",">").replaceAll("&quot;","\"\"").replaceAll("&amp;","&").trim());
+                    bw.close();
+                    Valid.panggilUrl2(f.toString());
+                    break;
+            }
         } catch (Exception e) {
             System.out.println("Notifikasi : "+e);
-        }  
+        }
         this.setCursor(Cursor.getDefaultCursor());
     }//GEN-LAST:event_BtnPrintActionPerformed
 
@@ -413,32 +470,33 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
     }//GEN-LAST:event_TCariKeyPressed
 
     private void BtnSeek2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSeek2ActionPerformed
-        DlgCariBangsal bangsal=new DlgCariBangsal(null,false);
-        bangsal.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(bangsal.getTable().getSelectedRow()!= -1){                          
-                    NmKamar.setText(bangsal.getTable().getValueAt(bangsal.getTable().getSelectedRow(),1).toString());
-                    NmKamar.requestFocus();                           
-                }                         
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        bangsal.emptTeks();
-        bangsal.isCek();
-        bangsal.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        bangsal.setLocationRelativeTo(internalFrame1);
+        if (bangsal == null || !bangsal.isDisplayable()) {
+            bangsal=new DlgCariBangsal(null,false);
+            bangsal.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            bangsal.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(bangsal.getTable().getSelectedRow()!= -1){
+                        NmKamar.setText(bangsal.getTable().getValueAt(bangsal.getTable().getSelectedRow(),1).toString());
+                        NmKamar.requestFocus();
+                    }
+                    bangsal=null;
+                }
+            });
+
+            bangsal.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            bangsal.setLocationRelativeTo(internalFrame1);
+        }
+        if (bangsal == null) return;
+        if (!bangsal.isVisible()) {
+            bangsal.emptTeks();
+            bangsal.isCek();
+        }
+
+        if (bangsal.isVisible()) {
+            bangsal.toFront();
+            return;
+        }
         bangsal.setVisible(true);
     }//GEN-LAST:event_BtnSeek2ActionPerformed
 
@@ -447,45 +505,48 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
     }//GEN-LAST:event_BtnSeek2KeyPressed
 
     private void BtnSeek3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSeek3ActionPerformed
-        DlgCariCaraBayar penjab=new DlgCariCaraBayar(null,false);
-        penjab.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(penjab.getTable().getSelectedRow()!= -1){
-                    NmPenjab.setText(penjab.getTable().getValueAt(penjab.getTable().getSelectedRow(),2).toString());
-                }      
-                NmPenjab.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {penjab.emptTeks();}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });   
-        
-        penjab.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                    penjab.dispose();
+        if (penjab == null || !penjab.isDisplayable()) {
+            penjab=new DlgCariCaraBayar(null,false);
+            penjab.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            penjab.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(penjab.getTable().getSelectedRow()!= -1){
+                        NmPenjab.setText(penjab.getTable().getValueAt(penjab.getTable().getSelectedRow(),2).toString());
+                    }
+                    NmPenjab.requestFocus();
+                    penjab=null;
                 }
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        });
-        penjab.isCek();
-        penjab.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        penjab.setLocationRelativeTo(internalFrame1);
-        penjab.setAlwaysOnTop(false);
+                @Override
+                public void windowActivated(WindowEvent e) {
+                    penjab.emptTeks();
+                }
+            });
+
+            penjab.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {}
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        penjab.dispose();
+                    }
+                }
+                @Override
+                public void keyReleased(KeyEvent e) {}
+            });
+            penjab.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            penjab.setLocationRelativeTo(internalFrame1);
+        }
+        if (penjab == null) return;
+        if (!penjab.isVisible()) {
+            penjab.isCek();
+        }
+
+        if (penjab.isVisible()) {
+            penjab.toFront();
+            return;
+        }
         penjab.setVisible(true);
     }//GEN-LAST:event_BtnSeek3ActionPerformed
 
@@ -556,37 +617,35 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
     private void prosesCari() {
         try {
             StringBuilder htmlContent = new StringBuilder();
-            htmlContent.append(                             
-                "<tr class='isi'>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='2%' rowspan='2'>No.</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='4%' rowspan='2'>No.R.M</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%' rowspan='2'>Nama Pasien</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%' rowspan='2'>Tanggal</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%' colspan='4'>Hari Pemasangan</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='20%' colspan='8'>Infeksi</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='3%' rowspan='2'>Deku</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='24%' colspan='3'>Hasil Kultur</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='8%' rowspan='2'>Antibiotik</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%' rowspan='2'>Kamar/Bangsal</td>"+
-                "</tr>"+
-                "<tr class='isi'>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>ETT</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>CVL</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>IVL</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>UC</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>VAP</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>IAD</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Pleb</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>ISK</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>ILO</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>HAP</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Tinea</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Scabies</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Sputum</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Darah</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Urine</td>"+
-                "</tr>"
-            );     
+            htmlContent.append("<tr class='isi'>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='2%' rowspan='2'>No.</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='4%' rowspan='2'>No.R.M</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%' rowspan='2'>Nama Pasien</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%' rowspan='2'>Tanggal</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%' colspan='4'>Hari Pemasangan</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='20%' colspan='8'>Infeksi</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='3%' rowspan='2'>Deku</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='24%' colspan='3'>Hasil Kultur</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='8%' rowspan='2'>Antibiotik</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%' rowspan='2'>Kamar/Bangsal</td>").
+                append("</tr>").
+                append("<tr class='isi'>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>ETT</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>CVL</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>IVL</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>UC</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>VAP</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>IAD</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Pleb</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>ISK</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>ILO</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>HAP</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Tinea</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Scabies</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Sputum</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Darah</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Urine</td>").
+                append("</tr>");     
             ps=koneksi.prepareStatement(
                 "select data_HAIs.tanggal,data_HAIs.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,"+
                 "data_HAIs.ETT,data_HAIs.CVL,data_HAIs.IVL,data_HAIs.UC,data_HAIs.VAP,data_HAIs.IAD,"+
@@ -655,58 +714,54 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                     jmlHAP=jmlHAP+rs.getInt("HAP");
                     jmlTinea=jmlTinea+rs.getInt("Tinea");
                     jmlScabies=jmlScabies+rs.getInt("Scabies");
-                    htmlContent.append(
-                        "<tr class='isi'>"+
-                            "<td valign='middle' align='center'>"+i+"</td>"+
-                            "<td valign='middle' align='left'>"+rs.getString("no_rkm_medis")+"</td>"+
-                            "<td valign='middle' align='left'>"+rs.getString("nm_pasien")+"</td>"+
-                            "<td valign='middle' align='center'>"+rs.getString("tanggal")+"</td>"+
-                            "<td valign='middle' align='center'>"+rs.getString("ETT")+"</td>"+
-                            "<td valign='middle' align='center'>"+rs.getString("CVL")+"</td>"+
-                            "<td valign='middle' align='center'>"+rs.getString("IVL")+"</td>"+
-                            "<td valign='middle' align='center'>"+rs.getString("UC")+"</td>"+
-                            "<td valign='middle' align='center'>"+rs.getString("VAP")+"</td>"+
-                            "<td valign='middle' align='center'>"+rs.getString("IAD")+"</td>"+
-                            "<td valign='middle' align='center'>"+rs.getString("PLEB")+"</td>"+
-                            "<td valign='middle' align='center'>"+rs.getString("ISK")+"</td>"+
-                            "<td valign='middle' align='center'>"+rs.getString("ILO")+"</td>"+
-                            "<td valign='middle' align='center'>"+rs.getString("HAP")+"</td>"+
-                            "<td valign='middle' align='center'>"+rs.getString("Tinea")+"</td>"+
-                            "<td valign='middle' align='center'>"+rs.getString("Scabies")+"</td>"+
-                            "<td valign='middle' align='center'>"+rs.getString("DEKU")+"</td>"+
-                            "<td valign='middle' align='left'>"+rs.getString("SPUTUM")+"</td>"+
-                            "<td valign='middle' align='left'>"+rs.getString("DARAH")+"</td>"+
-                            "<td valign='middle' align='left'>"+rs.getString("URINE")+"</td>"+
-                            "<td valign='middle' align='left'>"+rs.getString("ANTIBIOTIK")+"</td>"+
-                            "<td valign='middle' align='left'>"+rs.getString("ruang")+"</td>"+
-                        "</tr>"
-                    );
+                    htmlContent.append("<tr class='isi'>").
+                            append("<td valign='middle' align='center'>").append(i).append("</td>").
+                            append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                            append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
+                            append("<td valign='middle' align='center'>").append(rs.getString("tanggal")).append("</td>").
+                            append("<td valign='middle' align='center'>").append(rs.getString("ETT")).append("</td>").
+                            append("<td valign='middle' align='center'>").append(rs.getString("CVL")).append("</td>").
+                            append("<td valign='middle' align='center'>").append(rs.getString("IVL")).append("</td>").
+                            append("<td valign='middle' align='center'>").append(rs.getString("UC")).append("</td>").
+                            append("<td valign='middle' align='center'>").append(rs.getString("VAP")).append("</td>").
+                            append("<td valign='middle' align='center'>").append(rs.getString("IAD")).append("</td>").
+                            append("<td valign='middle' align='center'>").append(rs.getString("PLEB")).append("</td>").
+                            append("<td valign='middle' align='center'>").append(rs.getString("ISK")).append("</td>").
+                            append("<td valign='middle' align='center'>").append(rs.getString("ILO")).append("</td>").
+                            append("<td valign='middle' align='center'>").append(rs.getString("HAP")).append("</td>").
+                            append("<td valign='middle' align='center'>").append(rs.getString("Tinea")).append("</td>").
+                            append("<td valign='middle' align='center'>").append(rs.getString("Scabies")).append("</td>").
+                            append("<td valign='middle' align='center'>").append(rs.getString("DEKU")).append("</td>").
+                            append("<td valign='middle' align='left'>").append(rs.getString("SPUTUM")).append("</td>").
+                            append("<td valign='middle' align='left'>").append(rs.getString("DARAH")).append("</td>").
+                            append("<td valign='middle' align='left'>").append(rs.getString("URINE")).append("</td>").
+                            append("<td valign='middle' align='left'>").append(rs.getString("ANTIBIOTIK")).append("</td>").
+                            append("<td valign='middle' align='left'>").append(rs.getString("ruang")).append("</td>").
+                        append("</tr>");
                     i++;
                 }
                 if(i>1){
-                    htmlContent.append(
-                        "<tr class='isi'>"+
-                            "<td valign='middle' align='right' colspan='4'>Total :</td>"+
-                            "<td valign='middle' align='center'>"+jmlETT+"</td>"+
-                            "<td valign='middle' align='center'>"+jmlCVL+"</td>"+
-                            "<td valign='middle' align='center'>"+jmlIVL+"</td>"+
-                            "<td valign='middle' align='center'>"+jmlUC+"</td>"+
-                            "<td valign='middle' align='center'>"+jmlVAP+"</td>"+
-                            "<td valign='middle' align='center'>"+jmlIAD+"</td>"+
-                            "<td valign='middle' align='center'>"+jmlPLEB+"</td>"+
-                            "<td valign='middle' align='center'>"+jmlISK+"</td>"+
-                            "<td valign='middle' align='center'>"+jmlILO+"</td>"+
-                            "<td valign='middle' align='center'>"+jmlHAP+"</td>"+
-                            "<td valign='middle' align='center'>"+jmlTinea+"</td>"+
-                            "<td valign='middle' align='center'>"+jmlScabies+"</td>"+
-                            "<td valign='middle' align='center'>"+jmldeku+"</td>"+
-                            "<td valign='middle' align='center'>"+jmlsputum+"</td>"+
-                            "<td valign='middle' align='center'>"+jmldarah+"</td>"+
-                            "<td valign='middle' align='center'>"+jmlurine+"</td>"+
-                            "<td valign='middle' align='center'>"+jmlANTIBIOTIK+"</td>"+
-                            "<td valign='middle' align='center'>&nbsp;</td>"+
-                        "</tr>"
-                    );
+                    htmlContent.append("<tr class='isi'>").
+                            append("<td valign='middle' align='right' colspan='4'>Total :</td>").
+                            append("<td valign='middle' align='center'>").append(jmlETT).append("</td>").
+                            append("<td valign='middle' align='center'>").append(jmlCVL).append("</td>").
+                            append("<td valign='middle' align='center'>").append(jmlIVL).append("</td>").
+                            append("<td valign='middle' align='center'>").append(jmlUC).append("</td>").
+                            append("<td valign='middle' align='center'>").append(jmlVAP).append("</td>").
+                            append("<td valign='middle' align='center'>").append(jmlIAD).append("</td>").
+                            append("<td valign='middle' align='center'>").append(jmlPLEB).append("</td>").
+                            append("<td valign='middle' align='center'>").append(jmlISK).append("</td>").
+                            append("<td valign='middle' align='center'>").append(jmlILO).append("</td>").
+                            append("<td valign='middle' align='center'>").append(jmlHAP).append("</td>").
+                            append("<td valign='middle' align='center'>").append(jmlTinea).append("</td>").
+                            append("<td valign='middle' align='center'>").append(jmlScabies).append("</td>").
+                            append("<td valign='middle' align='center'>").append(jmldeku).append("</td>").
+                            append("<td valign='middle' align='center'>").append(jmlsputum).append("</td>").
+                            append("<td valign='middle' align='center'>").append(jmldarah).append("</td>").
+                            append("<td valign='middle' align='center'>").append(jmlurine).append("</td>").
+                            append("<td valign='middle' align='center'>").append(jmlANTIBIOTIK).append("</td>").
+                            append("<td valign='middle' align='center'>&nbsp;</td>").
+                        append("</tr>");
                 }                    
             } catch (Exception e) {
                 System.out.println("Notif : "+e);

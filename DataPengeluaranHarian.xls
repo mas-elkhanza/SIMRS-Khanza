@@ -1,0 +1,249 @@
+<html>
+  <head><link href="file2.css" rel="stylesheet" type="text/css" /><table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'><tr class='isi2'><td valign='top' align='center'><font size='4' face='Tahoma'>RS SIMRS Khanza</font><br>GUWOSARI, Pajangan, Bantul<br>Hp: 08562675039, 085296559963, E-mail : khanzasoftmedia@gmail.com<br><br><font size='2' face='Tahoma'>DATA PENGELUARAN HARIAN<br><br></font></td></tr></table>
+    
+  </head>
+  <body>
+    <table width="100%" border="0" align="center" cellpadding="1px" cellspacing="0" class="tbl_form">
+      <tr class="isi">
+        <td valign="middle" bgcolor="#FFFAFA" align="center">
+          <b>Nomor</b>
+        </td>
+        <td valign="middle" bgcolor="#FFFAFA" align="center">
+          <b>Tanggal</b>
+        </td>
+        <td valign="middle" bgcolor="#FFFAFA" align="center">
+          <b>Kategori</b>
+        </td>
+        <td valign="middle" bgcolor="#FFFAFA" align="center">
+          <b>Petugas</b>
+        </td>
+        <td valign="middle" bgcolor="#FFFAFA" align="center">
+          <b>Pengeluaran</b>
+        </td>
+        <td valign="middle" bgcolor="#FFFAFA" align="center">
+          <b>Keterangan</b>
+        </td>
+      </tr>
+      <tr class="isi">
+        <td valign="top">
+          PH20260709001
+        </td>
+        <td valign="top">
+          2026-07-09 12:27:54.0
+        </td>
+        <td valign="top">
+          01 BIAYA SERVIS KENDARAAN
+        </td>
+        <td valign="top">
+          12/09/1988/001 ANJASMARA
+        </td>
+        <td valign="top">
+          1.000.000
+        </td>
+        <td valign="top">
+          PAK DENDI SERVISE MOBIL AVANZA
+        </td>
+      </tr>
+      <tr class="isi">
+        <td valign="top">
+          PH20260807001
+        </td>
+        <td valign="top">
+          2026-08-07 19:54:22.0
+        </td>
+        <td valign="top">
+          05 BELI BBM
+        </td>
+        <td valign="top">
+          120000134 TULUS SANTOSO
+        </td>
+        <td valign="top">
+          300.000
+        </td>
+        <td valign="top">
+          PAK BEJO BELI SOLAR
+        </td>
+      </tr>
+      <tr class="isi">
+        <td valign="top">
+          PH20260901001
+        </td>
+        <td valign="top">
+          2026-09-01 17:00:43.0
+        </td>
+        <td valign="top">
+          03 BIAYA PEMELIHARAAN MOBIL MANDIRI
+        </td>
+        <td valign="top">
+          120000134 TULUS SANTOSO
+        </td>
+        <td valign="top">
+          1.000.000.000
+        </td>
+        <td valign="top">
+          MAS MUL BELI ALPHARD
+        </td>
+      </tr>
+      <tr class="isi">
+        <td valign="top">
+          PH20260918001
+        </td>
+        <td valign="top">
+          2026-09-18 10:30:04.0
+        </td>
+        <td valign="top">
+          05 BELI BBM
+        </td>
+        <td valign="top">
+          120000134 TULUS SANTOSO
+        </td>
+        <td valign="top">
+          300.000
+        </td>
+        <td valign="top">
+          PAK BEJO BELI SOLAR UNTUK GENSET
+        </td>
+      </tr>
+      <tr class="isi">
+        <td valign="top">
+          PK20260918001
+        </td>
+        <td valign="top">
+          2026-09-18 11:25:04.0
+        </td>
+        <td valign="top">
+          06 WORKSHOP KARYAWAN VIA KAS
+        </td>
+        <td valign="top">
+          12/09/1988/001 ANJASMARA
+        </td>
+        <td valign="top">
+          10.500.000
+        </td>
+        <td valign="top">
+          Validasi pengajuan No.PK20260918001 tanggal 2026-09-18 oleh FREDIAN 
+          AHMAD NIP 123124
+        </td>
+      </tr>
+      <tr class="isi">
+        <td valign="top">
+          PK20261020001
+        </td>
+        <td valign="top">
+          2026-10-20 15:49:58.0
+        </td>
+        <td valign="top">
+          06 WORKSHOP KARYAWAN VIA KAS
+        </td>
+        <td valign="top">
+          120000134 TULUS SANTOSO
+        </td>
+        <td valign="top">
+          5.000.000
+        </td>
+        <td valign="top">
+          Validasi pengajuan No.PK20261020001 tanggal 2026-10-20 oleh FREDIAN 
+          AHMAD NIP 123124
+        </td>
+      </tr>
+      <tr class="isi">
+        <td valign="top">
+          PK20261125001
+        </td>
+        <td valign="top">
+          2026-11-25 14:23:46.0
+        </td>
+        <td valign="top">
+          01 BIAYA SERVIS KENDARAAN
+        </td>
+        <td valign="top">
+          01010101 RAHMI DEWI
+        </td>
+        <td valign="top">
+          2.700.000
+        </td>
+        <td valign="top">
+          Validasi pengajuan No.PK20261125001 tanggal 2026-11-25 oleh SRI 
+          WAHYUNI NIP 08998998
+        </td>
+      </tr>
+      <tr class="isi">
+        <td valign="top">
+          PH20261125002
+        </td>
+        <td valign="top">
+          2026-11-25 14:25:47.0
+        </td>
+        <td valign="top">
+          06 WORKSHOP KARYAWAN VIA KAS
+        </td>
+        <td valign="top">
+          120000134 TULUS SANTOSO
+        </td>
+        <td valign="top">
+          4.000.000
+        </td>
+        <td valign="top">
+          WORKSHOP SIMRS KHANZA
+        </td>
+      </tr>
+      <tr class="isi">
+        <td valign="top">
+          PH20261201001
+        </td>
+        <td valign="top">
+          2026-12-01 10:29:37.0
+        </td>
+        <td valign="top">
+          08 PENGEMBALIAN UANG PASIEN
+        </td>
+        <td valign="top">
+          12/09/1988/001 ANJASMARA
+        </td>
+        <td valign="top">
+          60.000
+        </td>
+        <td valign="top">
+          TES
+        </td>
+      </tr>
+      <tr class="isi">
+        <td valign="top">
+          PH20261202001
+        </td>
+        <td valign="top">
+          2026-12-02 09:08:28.0
+        </td>
+        <td valign="top">
+          02 BIAYA PEMELIHARAAN MOBIL
+        </td>
+        <td valign="top">
+          12/09/1988/001 ANJASMARA
+        </td>
+        <td valign="top">
+          500.000
+        </td>
+        <td valign="top">
+          SERVICE AMBULANCE
+        </td>
+      </tr>
+      <tr class="isi">
+        <td valign="top">
+          
+        </td>
+        <td valign="top">
+          &gt;&gt; Total Pengeluaran :
+        </td>
+        <td valign="top">
+          
+        </td>
+        <td valign="top">
+          
+        </td>
+        <td valign="top">
+          1.024.360.000
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

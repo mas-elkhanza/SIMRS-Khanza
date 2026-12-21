@@ -525,7 +525,7 @@ public class DlgKelurahan extends javax.swing.JDialog {
                 rs=ps.executeQuery();
                 while(rs.next()){                
                     tabMode.addRow(new Object[]{rs.getString(1),rs.getString(2)});
-                    iyembuilder.append("{\"NamaKel\":\"").append(rs.getString(1)).append("\",\"KodeKel\":\"").append(rs.getString(2)).append("\"},");
+                    iyembuilder.append("{\"NamaKel\":\"").append(String.valueOf(rs.getString(1)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"KodeKel\":\"").append(String.valueOf(rs.getString(2)).replace("\\","\\\\").replace("\"","\\\"")).append("\"},");
                 }
             } catch (Exception e) {
                 System.out.println("Notif : "+e);

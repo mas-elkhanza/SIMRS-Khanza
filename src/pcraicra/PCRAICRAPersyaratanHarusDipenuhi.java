@@ -54,7 +54,6 @@ public final class PCRAICRAPersyaratanHarusDipenuhi extends javax.swing.JDialog 
         super(parent, modal);
         initComponents();
         this.setLocation(10,10);
-        
 
         Object[] row={"Kode","Persyaratan Yang Harus Dipenuhi"};
         tabMode=new DefaultTableModel(null,row){
@@ -62,8 +61,6 @@ public final class PCRAICRAPersyaratanHarusDipenuhi extends javax.swing.JDialog 
         };
 
         tbPersyaratan.setModel(tabMode);
-        //runBackground(() ->tampil());
-        //tbJabatan.setDefaultRenderer(Object.class, new WarnaTable(Scroll.getBackground(),Color.GREEN));
         tbPersyaratan.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbPersyaratan.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
@@ -130,7 +127,7 @@ public final class PCRAICRAPersyaratanHarusDipenuhi extends javax.swing.JDialog 
         Scroll.setName("Scroll"); // NOI18N
         Scroll.setOpaque(true);
 
-        tbPersyaratan.setAutoCreateRowSorter(false);
+        tbPersyaratan.setAutoCreateRowSorter(true);
         tbPersyaratan.setToolTipText("Silahkan klik untuk memilih data yang mau diedit ataupun dihapus");
         tbPersyaratan.setName("tbPersyaratan"); // NOI18N
         tbPersyaratan.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -148,13 +145,13 @@ public final class PCRAICRAPersyaratanHarusDipenuhi extends javax.swing.JDialog 
         internalFrame1.add(Scroll, java.awt.BorderLayout.CENTER);
 
         panelGlass7.setName("panelGlass7"); // NOI18N
-        panelGlass7.setPreferredSize(new java.awt.Dimension(44, 47));
+        panelGlass7.setPreferredSize(new java.awt.Dimension(44, 45));
         panelGlass7.setLayout(null);
 
         jLabel3.setText("Kode :");
         jLabel3.setName("jLabel3"); // NOI18N
         panelGlass7.add(jLabel3);
-        jLabel3.setBounds(0, 12, 45, 23);
+        jLabel3.setBounds(0, 10, 45, 23);
 
         KodePersyaratan.setHighlighter(null);
         KodePersyaratan.setName("KodePersyaratan"); // NOI18N
@@ -164,12 +161,12 @@ public final class PCRAICRAPersyaratanHarusDipenuhi extends javax.swing.JDialog 
             }
         });
         panelGlass7.add(KodePersyaratan);
-        KodePersyaratan.setBounds(49, 12, 60, 23);
+        KodePersyaratan.setBounds(49, 10, 60, 23);
 
         jLabel4.setText("Persyaratan :");
         jLabel4.setName("jLabel4"); // NOI18N
         panelGlass7.add(jLabel4);
-        jLabel4.setBounds(112, 12, 80, 23);
+        jLabel4.setBounds(112, 10, 80, 23);
 
         NamaPersyaratan.setName("NamaPersyaratan"); // NOI18N
         NamaPersyaratan.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -178,7 +175,7 @@ public final class PCRAICRAPersyaratanHarusDipenuhi extends javax.swing.JDialog 
             }
         });
         panelGlass7.add(NamaPersyaratan);
-        NamaPersyaratan.setBounds(196, 12, 325, 23);
+        NamaPersyaratan.setBounds(196, 10, 325, 23);
 
         internalFrame1.add(panelGlass7, java.awt.BorderLayout.PAGE_START);
 
@@ -409,7 +406,7 @@ public final class PCRAICRAPersyaratanHarusDipenuhi extends javax.swing.JDialog 
             }
         }else{
             JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data yang mau dihapus...!!!!");
-        } 
+        }
 }//GEN-LAST:event_BtnHapusActionPerformed
 
     private void BtnHapusKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnHapusKeyPressed
@@ -436,7 +433,7 @@ public final class PCRAICRAPersyaratanHarusDipenuhi extends javax.swing.JDialog 
                 }
             }else{
                 JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data yang mau diganti...!!!!");
-            } 
+            }
         }
 }//GEN-LAST:event_BtnEditActionPerformed
 
@@ -607,11 +604,11 @@ public final class PCRAICRAPersyaratanHarusDipenuhi extends javax.swing.JDialog 
                 if(rs!=null){
                     rs.close();
                 }
-                
+
                 if(ps!=null){
                     ps.close();
                 }
-            } 
+            }
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
         }
@@ -632,7 +629,7 @@ public final class PCRAICRAPersyaratanHarusDipenuhi extends javax.swing.JDialog 
         KodePersyaratan.requestFocus();
         Valid.autoNomer(" pcra_icra_persyaratan_harus_dipenuhi ","PH",3,KodePersyaratan);
     }
-    
+
     public JTextField getTextField(){
         return KodePersyaratan;
     }
@@ -640,7 +637,7 @@ public final class PCRAICRAPersyaratanHarusDipenuhi extends javax.swing.JDialog 
     public JButton getButton(){
         return BtnKeluar;
     }
-    
+
     private void runBackground(Runnable task) {
         if (ceksukses) return;
         if (executor.isShutdown() || executor.isTerminated()) return;
@@ -666,7 +663,7 @@ public final class PCRAICRAPersyaratanHarusDipenuhi extends javax.swing.JDialog 
             ceksukses = false;
         }
     }
-    
+
     @Override
     public void dispose() {
         executor.shutdownNow();
