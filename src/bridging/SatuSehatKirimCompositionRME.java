@@ -48,7 +48,37 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     private DefaultTableModel tabModeIGDPrimer,tabModeIGDSekunder,tabModeAwalKeperawatanIGD,tabModeAwalKeperawatanRalan,tabModeAwalKeperawatanGigi,tabModeAwalKeperawatanBayi,
             tabModeAwalKeperawatanKandungan,tabModeAwalKeperawatanPsikiatri,tabModeAwalKeperawatanGeriatri,tabModeAwalFisioterapi,tabModeTerapiWicara,tabModeTerapiOkupasi,tabModePsikologi,
             tabModePsikologiKlinis,tabModeBayiBaruLahir,tabModeAwalMedisIGD,tabModeMedisIGDPsikiatri,tabModeMCU,tabModeMedisRalanUmum,tabModeMedisRalanKandungan,tabModeMedisRalanAnak,
-            tabModeMedisRalanTHT,tabModeMedisRalanPsikiatrik,tabModeMedisRalanPenyakitDalam,tabModeMedisRalanMata,tabModeMedisRalanNeurologi,tabModeMedisRalanOrthopedi,tabModeMedisRalanBedah,tabModeMedisRalanBedahMulut,tabModeMedisRalanGeriatri,tabModeMedisRalanKulitKelamin,tabModeMedisRalanParu,tabModeMedisRalanJantung,tabModeMedisRalanUrologi,tabModeMedisRalanGigi,tabModeMedisRalanRehabMedik,tabModeLayananKFR,tabModeLayananProgramKFR,tabModeUjiFungsiKFR,tabModeHemodialisa,tabModePemeriksaanRalan,tabModeAwalKeperawatanRanap,tabModeAwalKeperawatanKandunganRanap,tabModeMedisRanapUmum,tabModeMedisRanapKandungan,tabModeMedisRanapNeonatus,tabModeAwalKeperawatanRanapBayi,tabModeMedisRanapPsikiatrik,tabModeMedisHemodialisa,tabModeMedisRanapJantung,tabModeAdmisiTOLAC,tabModePenilaianBishop,tabModeEdukasiPasienKeluargaRJ,tabModePerencanaanPemulangan,tabModeMonitoringTOLAC,tabModeCatatanObservasiIGD,tabModeCatatanObservasiCHBP,tabModeCatatanObservasiInduksiPersalinan,tabModeCatatanCekGDS,tabModeCatatanKeseimbanganCairan,tabModeCatatanCairanHemodialisa,tabModePenilaianUlangNyeri,tabModeIntervensiNyeriFarmakologi,tabModeIntervensiNyeriNonFarmakologi,tabModePemeriksaanObstetriRalan,tabModePemeriksaanGinekologiRalan,tabModeCatatanKeperawatanRalan,tabModePemeriksaanRanap,tabModePemeriksaanObstetriRanap,tabModePemeriksaanGinekologiRanap,tabModeCatatanObservasiRanap,tabModeCatatanObservasiRanapKebidanan,tabModeCatatanObservasiRanapPostPartum,tabModeCatatanObservasiBayi,tabModeCatatanObservasiHemodialisa,tabModeCatatanObservasiRestrainNonFarma,tabModeCatatanObservasiVentilator,tabModeCatatanKeperawatanRanap,tabModeKonsultasiMedik,tabModeKonsultasiPerawat,tabModeFollowUpDBD,tabModeMonitoringReaksiTranfusi,tabModeLaporanReaksiTransfusi,tabModePenilaianLanjutanResikoJatuhDewasa,tabModePenilaianLanjutanResikoJatuhAnak,tabModePenilaianLanjutanResikoJatuhLansia,tabModePenilaianLanjutanResikoJatuhGeriatri,tabModePenilaianLanjutanResikoJatuhPsikiatri,tabModePenilaianRisikoJatuhNeonatus,tabModePenilaianLanjutanSkriningFungsional,tabModePenilaianRisikoDekubitus,tabModePenilaianTambahanGeriatri,tabModePenilaianTambahanBunuhDiri,tabModePenilaianTambahanPerilakuKekerasan,tabModePenilaianTambahanMelarikanDiri,tabModePemantauanPEWSAnak,tabModePemantauanEWSDewasa,tabModePemantauanMEOWSObstetri,tabModePemantauanEWSNeonatus,tabModePenilaianGRACE,tabModePenilaianPreInduksi,tabModeChecklistPreOperasi,tabModeSignInSebelumAnestesi,tabModeTimeOutSebelumInsisi,tabModeSignOutSebelumMenutupLuka,tabModeChecklistPostOperasi,tabModePenilaianPreOperasi,tabModeCatatanAnestesiSedasi,tabModePenilaianPreAnestesi,tabModeChecklistKesiapanAnestesi,tabModeSkorAldrettePascaAnestesi,tabModeSkorStewardPascaAnestesi,tabModeSkorBromagePascaAnestesi,tabModeCatatanPengkajianPaskaOperasi,tabModeCatatanObservasiRuangOperasi,tabModeChecklistKriteriaMasukHCU,tabModeChecklistKriteriaKeluarHCU,tabModeChecklistKriteriaMasukICU,tabModeChecklistKriteriaKeluarICU,tabModeChecklistKriteriaMasukNICU,tabModeChecklistKriteriaKeluarNICU,tabModeChecklistKriteriaMasukPICU,tabModeChecklistKriteriaKeluarPICU,tabModeChecklistKriteriaMasukIsolasi,tabModeChecklistKriteriaKeluarIsolasi,tabModeHasilUSGKandungan,tabModeHasilUSGUrologi,tabModeHasilUSGKepala,tabModeHasilUSGNeonatus,tabModeHasilUSGGynecologi,tabModeHasilUSGAbdomen,tabModeHasilUSGTestis,tabModeHasilUSGMammae,tabModeHasilPemeriksaanEKG,tabModeHasilPemeriksaanSlitLamp,tabModeHasilPemeriksaanOCT,tabModeHasilPemeriksaanEcho,tabModeHasilPemeriksaanEchoPediatrik,tabModeHasilPemeriksaanTreadmill,tabModeHasilPemeriksaanSpirometri,tabModeHasilEndoskopiFaringLaring,tabModeHasilEndoskopiHidung,tabModeHasilEndoskopiTelinga,tabModeCatatanPersalinan,tabModeHasilPersalinanTolac,tabModeLaporanTindakan,tabModeHasilTindakanESWL,tabModePenilaianPasienTerminal,tabModePenilaianKorbanKekerasan,tabModeLevelKecemasanRanapAnak,tabModePasienPenyakitMenular,tabModePasienImunitasRendah,tabModePenilaianDehidrasi,tabModePasienKeracunan,tabModeSkriningNutrisiDewasa,tabModeSkriningNutrisiLansia,tabModeSkriningNutrisiAnak,tabModeSkriningGiziKehamilan,tabModeSkriningGiziLanjut,tabModeAsuhanGizi,tabModeMonitoringAsuhanGizi,tabModeCatatanADIMEGizi,tabModeSkriningMerokokRemaja,tabModeSkriningKekerasanPerempuan,tabModeSkriningObesitas,tabModeSkriningDiabetesMelitus,tabModeSkriningAnemia,tabModeSkriningHipertensi,tabModeSkriningPenglihatan,tabModeSkriningPendengaran,tabModeSkriningRisikoKankerPayudara,tabModeSkriningRisikoKankerParu,tabModeSkriningRisikoKankerServiks,tabModeSkriningGigiMulutRemaja,tabModeSkriningGigiMulutBalita,tabModeSkriningGigiMulutDewasa,tabModeSkriningGigiMulutLansia,tabModeSkriningTBC,tabModeSkriningPSI,tabModeSkriningCURB65,tabModeSkriningPUMA,tabModeSkriningAdiksiNikotin,tabModeSkriningThalassemia,tabModeSkriningInstrumenSDQ,tabModeSkriningInstrumenSRQ,tabModeSkriningInstrumenACRS,tabModeSkriningInstrumenAMT,tabModeSkriningInstrumenESAT,tabModeSkriningMentalEmosional,tabModeSkriningKankerKolorektal,tabModeSkriningFrailtySyndrome,tabModeSkriningTOLAC,tabModeChecklistPemberianFibrinolitik,tabModeRekonsiliasiObat,tabModeKonselingFarmasi,tabModePelayananInformasiObat,tabModeLaporanMESO,tabModeTransferAntarRuang,tabModePengkajianRestrain,tabModeCatatanDokter,tabModeLaporanOperasi,tabModeResumePasienRalan,tabModeResumePasienRanap,tabModeAwalKeperawatanInvasifNonBedah;
+            tabModeMedisRalanTHT,tabModeMedisRalanPsikiatrik,tabModeMedisRalanPenyakitDalam,tabModeMedisRalanMata,tabModeMedisRalanNeurologi,tabModeMedisRalanOrthopedi,tabModeMedisRalanBedah,
+            tabModeMedisRalanBedahMulut,tabModeMedisRalanGeriatri,tabModeMedisRalanKulitKelamin,tabModeMedisRalanParu,tabModeMedisRalanJantung,tabModeMedisRalanUrologi,tabModeMedisRalanGigi,
+            tabModeMedisRalanRehabMedik,tabModeLayananKFR,tabModeLayananProgramKFR,tabModeUjiFungsiKFR,tabModeHemodialisa,tabModePemeriksaanRalan,tabModeAwalKeperawatanRanap,
+            tabModeAwalKeperawatanKandunganRanap,tabModeMedisRanapUmum,tabModeMedisRanapKandungan,tabModeMedisRanapNeonatus,tabModeAwalKeperawatanRanapBayi,tabModeMedisRanapPsikiatrik,
+            tabModeMedisHemodialisa,tabModeMedisRanapJantung,tabModeAdmisiTOLAC,tabModePenilaianBishop,tabModeEdukasiPasienKeluargaRJ,tabModePerencanaanPemulangan,tabModeMonitoringTOLAC,
+            tabModeCatatanObservasiIGD,tabModeCatatanObservasiCHBP,tabModeCatatanObservasiInduksiPersalinan,tabModeCatatanCekGDS,tabModeCatatanKeseimbanganCairan,tabModeCatatanCairanHemodialisa,
+            tabModePenilaianUlangNyeri,tabModeIntervensiNyeriFarmakologi,tabModeIntervensiNyeriNonFarmakologi,tabModePemeriksaanObstetriRalan,tabModePemeriksaanGinekologiRalan,
+            tabModeCatatanKeperawatanRalan,tabModePemeriksaanRanap,tabModePemeriksaanObstetriRanap,tabModePemeriksaanGinekologiRanap,tabModeCatatanObservasiRanap,tabModeCatatanObservasiRanapKebidanan,
+            tabModeCatatanObservasiRanapPostPartum,tabModeCatatanObservasiBayi,tabModeCatatanObservasiHemodialisa,tabModeCatatanObservasiRestrainNonFarma,tabModeCatatanObservasiVentilator,
+            tabModeCatatanKeperawatanRanap,tabModeKonsultasiMedik,tabModeKonsultasiPerawat,tabModeFollowUpDBD,tabModeMonitoringReaksiTranfusi,tabModeLaporanReaksiTransfusi,
+            tabModePenilaianLanjutanResikoJatuhDewasa,tabModePenilaianLanjutanResikoJatuhAnak,tabModePenilaianLanjutanResikoJatuhLansia,tabModePenilaianLanjutanResikoJatuhGeriatri,
+            tabModePenilaianLanjutanResikoJatuhPsikiatri,tabModePenilaianRisikoJatuhNeonatus,tabModePenilaianLanjutanSkriningFungsional,tabModePenilaianRisikoDekubitus,
+            tabModePenilaianTambahanGeriatri,tabModePenilaianTambahanBunuhDiri,tabModePenilaianTambahanPerilakuKekerasan,tabModePenilaianTambahanMelarikanDiri,tabModePemantauanPEWSAnak,
+            tabModePemantauanEWSDewasa,tabModePemantauanMEOWSObstetri,tabModePemantauanEWSNeonatus,tabModePenilaianGRACE,tabModePenilaianPreInduksi,tabModeChecklistPreOperasi,
+            tabModeSignInSebelumAnestesi,tabModeTimeOutSebelumInsisi,tabModeSignOutSebelumMenutupLuka,tabModeChecklistPostOperasi,tabModePenilaianPreOperasi,tabModeCatatanAnestesiSedasi,
+            tabModePenilaianPreAnestesi,tabModeChecklistKesiapanAnestesi,tabModeSkorAldrettePascaAnestesi,tabModeSkorStewardPascaAnestesi,tabModeSkorBromagePascaAnestesi,
+            tabModeCatatanPengkajianPaskaOperasi,tabModeCatatanObservasiRuangOperasi,tabModeChecklistKriteriaMasukHCU,tabModeChecklistKriteriaKeluarHCU,tabModeChecklistKriteriaMasukICU,
+            tabModeChecklistKriteriaKeluarICU,tabModeChecklistKriteriaMasukNICU,tabModeChecklistKriteriaKeluarNICU,tabModeChecklistKriteriaMasukPICU,tabModeChecklistKriteriaKeluarPICU,
+            tabModeChecklistKriteriaMasukIsolasi,tabModeChecklistKriteriaKeluarIsolasi,tabModeHasilUSGKandungan,tabModeHasilUSGUrologi,tabModeHasilUSGKepala,tabModeHasilUSGNeonatus,
+            tabModeHasilUSGGynecologi,tabModeHasilUSGAbdomen,tabModeHasilUSGTestis,tabModeHasilUSGMammae,tabModeHasilPemeriksaanEKG,tabModeHasilPemeriksaanSlitLamp,tabModeHasilPemeriksaanOCT,
+            tabModeHasilPemeriksaanEcho,tabModeHasilPemeriksaanEchoPediatrik,tabModeHasilPemeriksaanTreadmill,tabModeHasilPemeriksaanSpirometri,tabModeHasilEndoskopiFaringLaring,
+            tabModeHasilEndoskopiHidung,tabModeHasilEndoskopiTelinga,tabModeCatatanPersalinan,tabModeHasilPersalinanTolac,tabModeLaporanTindakan,tabModeHasilTindakanESWL,tabModePenilaianPasienTerminal,
+            tabModePenilaianKorbanKekerasan,tabModeLevelKecemasanRanapAnak,tabModePasienPenyakitMenular,tabModePasienImunitasRendah,tabModePenilaianDehidrasi,tabModePasienKeracunan,
+            tabModeSkriningNutrisiDewasa,tabModeSkriningNutrisiLansia,tabModeSkriningNutrisiAnak,tabModeSkriningGiziKehamilan,tabModeSkriningGiziLanjut,tabModeAsuhanGizi,tabModeMonitoringAsuhanGizi,
+            tabModeCatatanADIMEGizi,tabModeSkriningMerokokRemaja,tabModeSkriningKekerasanPerempuan,tabModeSkriningObesitas,tabModeSkriningDiabetesMelitus,tabModeSkriningAnemia,
+            tabModeSkriningHipertensi,tabModeSkriningPenglihatan,tabModeSkriningPendengaran,tabModeSkriningRisikoKankerPayudara,tabModeSkriningRisikoKankerParu,tabModeSkriningRisikoKankerServiks,
+            tabModeSkriningGigiMulutRemaja,tabModeSkriningGigiMulutBalita,tabModeSkriningGigiMulutDewasa,tabModeSkriningGigiMulutLansia,tabModeSkriningTBC,tabModeSkriningPSI,tabModeSkriningCURB65,
+            tabModeSkriningPUMA,tabModeSkriningAdiksiNikotin,tabModeSkriningThalassemia,tabModeSkriningInstrumenSDQ,tabModeSkriningInstrumenSRQ,tabModeSkriningInstrumenACRS,tabModeSkriningInstrumenAMT,
+            tabModeSkriningInstrumenESAT,tabModeSkriningMentalEmosional,tabModeSkriningKankerKolorektal,tabModeSkriningFrailtySyndrome,tabModeSkriningTOLAC,tabModeChecklistPemberianFibrinolitik,
+            tabModeRekonsiliasiObat,tabModeKonselingFarmasi,tabModePelayananInformasiObat,tabModeLaporanMESO,tabModeTransferAntarRuang,tabModePengkajianRestrain,tabModeCatatanDokter,
+            tabModeLaporanOperasi,tabModeResumePasienRalan,tabModeResumePasienRanap,tabModeAwalKeperawatanInvasifNonBedah;
     private sekuel Sequel=new sekuel();
     private validasi Valid=new validasi();
     private Connection koneksi=koneksiDB.condb();
@@ -349,67 +379,46 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
 
         siapkanTabelIGDPrimer();
         siapkanTabelIGDSekunder();
-
         siapkanTabelAwalKeperawatanIGD();
         siapkanTabelAwalKeperawatanRalan();
-
         siapkanTabelAwalKeperawatanGigi();
         siapkanTabelAwalKeperawatanBayi();
-
         siapkanTabelAwalKeperawatanKandungan();
         siapkanTabelAwalKeperawatanPsikiatri();
-
         siapkanTabelAwalKeperawatanGeriatri();
         siapkanTabelAwalFisioterapi();
-
         siapkanTabelTerapiWicara();
         siapkanTabelTerapiOkupasi();
-
         siapkanTabelPsikologi();
         siapkanTabelPsikologiKlinis();
-
         siapkanTabelBayiBaruLahir();
         siapkanTabelAwalMedisIGD();
-
         siapkanTabelMedisIGDPsikiatri();
         siapkanTabelMCU();
-
         siapkanTabelMedisRalanUmum();
         siapkanTabelMedisRalanKandungan();
-
         siapkanTabelMedisRalanAnak();
         siapkanTabelMedisRalanTHT();
-
         siapkanTabelMedisRalanPsikiatrik();
         siapkanTabelMedisRalanPenyakitDalam();
-
         siapkanTabelMedisRalanMata();
         siapkanTabelMedisRalanNeurologi();
-
         siapkanTabelMedisRalanOrthopedi();
         siapkanTabelMedisRalanBedah();
-
         siapkanTabelMedisRalanBedahMulut();
         siapkanTabelMedisRalanGeriatri();
-
         siapkanTabelMedisRalanKulitKelamin();
         siapkanTabelMedisRalanParu();
-
         siapkanTabelMedisRalanJantung();
         siapkanTabelMedisRalanUrologi();
-
         siapkanTabelMedisRalanGigi();
         siapkanTabelMedisRalanRehabMedik();
-
         siapkanTabelLayananKFR();
         siapkanTabelLayananProgramKFR();
-
         siapkanTabelUjiFungsiKFR();
         siapkanTabelHemodialisa();
-
         siapkanTabelPemeriksaanRalan();
         siapkanTabelAwalKeperawatanRanap();
-
         siapkanTabelAwalKeperawatanKandunganRanap();
         siapkanTabelMedisRanapUmum();
         siapkanTabelMedisRanapKandungan();

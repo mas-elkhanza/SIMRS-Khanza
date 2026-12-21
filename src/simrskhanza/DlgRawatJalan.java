@@ -180,6 +180,7 @@ import rekammedis.RMPenilaianAwalMedisRalanUrologi;
 import rekammedis.RMPenilaianBayiBaruLahir;
 import rekammedis.RMPenilaianBishop;
 import rekammedis.RMPenilaianAwalKeperawatanInvasifNonBedah;
+import rekammedis.RMPenilaianAwalFungsiKognitifMoCAINA;
 import rekammedis.RMPenilaianDerajatDehidrasi;
 import rekammedis.RMPenilaianFisioterapi;
 import rekammedis.RMPenilaianGRACE;
@@ -13502,6 +13503,24 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         }
     }
     
+    
+    private void BtnPenilaianAwalFungsiKognitifMoCAINAActionPerformed(java.awt.event.ActionEvent evt) {
+        if(TPasien.getText().trim().equals("")||TNoRw.getText().trim().equals("")){
+            JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu dengan menklik data pada table...!!!");
+            TCari.requestFocus();
+        }else{
+            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            RMPenilaianAwalFungsiKognitifMoCAINA form=new RMPenilaianAwalFungsiKognitifMoCAINA(null,false);
+            form.isCek();
+            form.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            form.setLocationRelativeTo(internalFrame1);
+            form.setVisible(true);
+            form.emptTeks();
+            form.setNoRm(TNoRw.getText(),DTPCari2.getDate());
+            this.setCursor(Cursor.getDefaultCursor());
+        }
+    }
+    
     private void BtnProfilRawatJalanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnMonitoringReaksiTranfusiActionPerformed
         if(TPasien.getText().trim().equals("")||TNoRw.getText().trim().equals("")){
             JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu dengan menklik data pada table...!!!");
@@ -14001,7 +14020,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                           BtnChecklistKriteriaMasukNICU,BtnChecklistKriteriaMasukPICU,BtnSkriningInstrumenMentalEmosional,BtnSkriningInstrumenAMT,BtnSkriningPneumoniaSeverityIndex,BtnAwalMedisJantung,BtnAwalMedisUrologi,
                           BtnHasilPemeriksaanTreadmill,BtnHasilPemeriksaanECHOPediatrik,BtnSkriningCURB65,BtnSkriningGiziKehamilan,BtnResepIterasiBPJS,BtnPermintaanKonsultasiPerawat,BtnCatatanObservasiRuangOperasi,
                           BtnHasilPemeriksaanUSGAbdomen,BtnIntervensiNyeriFarmakologi,BtnIntervensiNyeriNonFarmakologi,BtnChecklistKriteriaMasukIsolasi,BtnSkriningTOLAC,BtnAdmisiSkoringTOLAC,BtnMonitoringTolac,
-                          BtnHasilPersalinanTOLAC,BtnLaporanReaksiTranfusi,BtnPenilaianGRACEScore,BtnPenilaianBISHOPScore,BtnPenilaianAwalKeperawatanInvasifNonBedah,BtnProfilRawatJalan,BtnHasilPemeriksaanUSGTestis,BtnHasilPemeriksaanUSGKepala,BtnHasilPemeriksaanUSGMammae,
+                          BtnHasilPersalinanTOLAC,BtnLaporanReaksiTranfusi,BtnPenilaianGRACEScore,BtnPenilaianBISHOPScore,BtnPenilaianAwalKeperawatanInvasifNonBedah,BtnPenilaianAwalFungsiKognitifMoCAINA,BtnProfilRawatJalan,BtnHasilPemeriksaanUSGTestis,BtnHasilPemeriksaanUSGKepala,BtnHasilPemeriksaanUSGMammae,
                           BtnHasilPemeriksaanSpirometri,BtnAwalMedisGigi,BtnLaporanMESO;   
     private widget.PopupMenu PopupSOAP,PopupPemeriksaan;
     private widget.MenuItem MnSOAPDokter,MnSOAPDokterESign,MnSOAPDokterSertisign,MnSOAPPetugas,MnSOAPPetugasESign,MnSOAPPetugasSertisign,MnCopySOAP,MnPasteSOAP;
@@ -14630,6 +14649,10 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         }
         BtnPenilaianAwalKeperawatanInvasifNonBedah.setVisible(akses.getpenilaian_awal_keperawatan_invasif_non_bedah()); 
         if(akses.getpenilaian_awal_keperawatan_invasif_non_bedah()==true){
+            tinggi=tinggi+24;
+        }
+        BtnPenilaianAwalFungsiKognitifMoCAINA.setVisible(akses.getpenilaian_awal_fungsi_kognitif_moca_ina()); 
+        if(akses.getpenilaian_awal_fungsi_kognitif_moca_ina()==true){
             tinggi=tinggi+24;
         }
         BtnProfilRawatJalan.setVisible(akses.getprofil_ringkas_rawat_jalan()); 
@@ -17144,6 +17167,19 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         BtnSkriningInstrumenAMT.setRoundRect(false);
         BtnSkriningInstrumenAMT.addActionListener(this::BtnSkriningInstrumenAMTActionPerformed);
         
+        BtnPenilaianAwalFungsiKognitifMoCAINA = new widget.Button();
+        BtnPenilaianAwalFungsiKognitifMoCAINA.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/item.png"))); 
+        BtnPenilaianAwalFungsiKognitifMoCAINA.setText("Fungsi Kognitif MoCA-INA");
+        BtnPenilaianAwalFungsiKognitifMoCAINA.setFocusPainted(false);
+        BtnPenilaianAwalFungsiKognitifMoCAINA.setFont(new java.awt.Font("Tahoma", 0, 11)); 
+        BtnPenilaianAwalFungsiKognitifMoCAINA.setGlassColor(new java.awt.Color(255, 255, 255));
+        BtnPenilaianAwalFungsiKognitifMoCAINA.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        BtnPenilaianAwalFungsiKognitifMoCAINA.setMargin(new java.awt.Insets(1, 1, 1, 1));
+        BtnPenilaianAwalFungsiKognitifMoCAINA.setName("BtnPenilaianAwalFungsiKognitifMoCAINA"); 
+        BtnPenilaianAwalFungsiKognitifMoCAINA.setPreferredSize(new java.awt.Dimension(190, 23));
+        BtnPenilaianAwalFungsiKognitifMoCAINA.setRoundRect(false);
+        BtnPenilaianAwalFungsiKognitifMoCAINA.addActionListener(this::BtnPenilaianAwalFungsiKognitifMoCAINAActionPerformed);
+        
         BtnSkriningPneumoniaSeverityIndex = new widget.Button();
         BtnSkriningPneumoniaSeverityIndex.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/item.png"))); 
         BtnSkriningPneumoniaSeverityIndex.setText("Skrining PSI");
@@ -17795,6 +17831,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         FormMenu.add(BtnSkriningInstrumenACRS);
         FormMenu.add(BtnSkriningInstrumenMentalEmosional);
         FormMenu.add(BtnSkriningInstrumenAMT);
+        FormMenu.add(BtnPenilaianAwalFungsiKognitifMoCAINA);
         FormMenu.add(BtnSkriningKankerKolorektal);
         FormMenu.add(BtnSkriningDiabetesMelitus);
         FormMenu.add(BtnSkriningAnemia);

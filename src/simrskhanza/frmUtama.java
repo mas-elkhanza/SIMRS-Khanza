@@ -1041,6 +1041,7 @@ import rekammedis.RMPenilaianAwalKeperawatanRanap;
 import rekammedis.RMPenilaianAwalKeperawatanRanapBayiAnak;
 import rekammedis.RMPenilaianAwalKeperawatanRanapNeonatus;
 import rekammedis.RMPenilaianAwalKeperawatanInvasifNonBedah;
+import rekammedis.RMPenilaianAwalFungsiKognitifMoCAINA;
 import rekammedis.RMPenilaianAwalMedisHemodialisa;
 import rekammedis.RMPenilaianAwalMedisIGD;
 import rekammedis.RMPenilaianAwalMedisIGDPsikiatri;
@@ -21337,6 +21338,20 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
         this.setCursor(Cursor.getDefaultCursor());
     }
     
+    private void btnPenilaianAwalFungsiKognitifMoCAINAActionPerformed(java.awt.event.ActionEvent evt) {
+        isTutup();
+        DlgHome.dispose();
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        RMPenilaianAwalFungsiKognitifMoCAINA aplikasi=new RMPenilaianAwalFungsiKognitifMoCAINA(this,false);
+        aplikasi.isCek();
+        aplikasi.emptTeks();
+        aplikasi.setTampil();
+        aplikasi.setSize(PanelUtama.getWidth(), PanelUtama.getHeight());
+        aplikasi.setLocationRelativeTo(PanelUtama);
+        aplikasi.setVisible(true);
+        this.setCursor(Cursor.getDefaultCursor());
+    }
+    
     private void btnKirimObservationRadiologiSatuSehatActionPerformed(java.awt.event.ActionEvent evt) {
         isTutup();
         DlgHome.dispose();
@@ -25005,7 +25020,8 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
             btnLaporanMESO,btnPCRAICRAKelasKewaspadaan,btnPCRAICRAMatriksKelasKewaspadaan,btnPCRAICRAPengkajianRisikoInfeksi,btnPCRAICRAItemMonitoring,btnPCRAICRAMonitoring,btnPCRAICRAItemEvaluasi,
             btnPCRAICRAEvaluasiAkhir,btnPCRAICRAItemMonitoringKonstruksi,btnPCRAICRAMonitoringKonstruksi,btnPCRAICRAItemEvaluasiKonstruksi,btnPCRAICRAEvaluasiKonstruksi,btnPCRAICRARekapStatusProyek,
             btnPCRAICRAJadwalMonitoringKonstruksi,btnPCRAICRAJadwalMonitoringInfeksi,btnPCRAICRAPengingatMonitoringKonstruksi,btnPCRAICRAPengingatMonitoringInfeksi,btnPCRAICRAAnalisisTemuanKonstruksi,
-            btnPCRAICRAAnalisisTemuanInfeksi,btnPCRAICRARekapKinerjaKontraktor,btnPCRAICRARekapKepatuhanKonstruksi,btnPCRAICRARekapKepatuhanInfeksi,btnKirimNutritionOrderSatuSehat,btnMappingDietSatuSehat;
+            btnPCRAICRAAnalisisTemuanInfeksi,btnPCRAICRARekapKinerjaKontraktor,btnPCRAICRARekapKepatuhanKonstruksi,btnPCRAICRARekapKepatuhanInfeksi,btnKirimNutritionOrderSatuSehat,btnMappingDietSatuSehat,
+            btnPenilaianAwalFungsiKognitifMoCAINA;
     
     public void isWall(){
         try{            
@@ -28488,10 +28504,12 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
                 Panelmenu.add(btnKirimDietSatuSehat);
                 jmlmenu++;
             }
+            
             if(akses.getsatu_sehat_kirim_nutritionorder()==true){
                 Panelmenu.add(btnKirimNutritionOrderSatuSehat);
                 jmlmenu++;
             }
+            
             if(akses.getsatu_sehat_mapping_diet()==true){
                 Panelmenu.add(btnMappingDietSatuSehat);
                 jmlmenu++;
@@ -29081,6 +29099,11 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
             
             if(akses.getpenilaian_awal_keperawatan_invasif_non_bedah()==true){
                 Panelmenu.add(btnPenilaianAwalKeperawatanInvasifNonBedah);
+                jmlmenu++;
+            }
+
+            if(akses.getpenilaian_awal_fungsi_kognitif_moca_ina()==true){
+                Panelmenu.add(btnPenilaianAwalFungsiKognitifMoCAINA);
                 jmlmenu++;
             }
             
@@ -34760,10 +34783,12 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
             Panelmenu.add(btnKirimDietSatuSehat);
             jmlmenu++;
         }
+        
         if(akses.getsatu_sehat_kirim_nutritionorder()==true){
             Panelmenu.add(btnKirimNutritionOrderSatuSehat);
             jmlmenu++;
         }
+        
         if(akses.getsatu_sehat_mapping_diet()==true){
             Panelmenu.add(btnMappingDietSatuSehat);
             jmlmenu++;
@@ -35352,6 +35377,11 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
         
         if(akses.getpenilaian_awal_keperawatan_invasif_non_bedah()==true){
             Panelmenu.add(btnPenilaianAwalKeperawatanInvasifNonBedah);
+            jmlmenu++;
+        }
+
+        if(akses.getpenilaian_awal_fungsi_kognitif_moca_ina()==true){
+            Panelmenu.add(btnPenilaianAwalFungsiKognitifMoCAINA);
             jmlmenu++;
         }
         
@@ -42353,12 +42383,14 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
                 jmlmenu++;
             }                
         }
+        
         if(akses.getsatu_sehat_kirim_nutritionorder()==true){
             if(btnKirimNutritionOrderSatuSehat.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
                 Panelmenu.add(btnKirimNutritionOrderSatuSehat);
                 jmlmenu++;
             }                
         }
+        
         if(akses.getsatu_sehat_mapping_diet()==true){
             if(btnMappingDietSatuSehat.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
                 Panelmenu.add(btnMappingDietSatuSehat);
@@ -43187,6 +43219,13 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
         if(akses.getpenilaian_awal_keperawatan_invasif_non_bedah()==true){
             if(btnPenilaianAwalKeperawatanInvasifNonBedah.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
                 Panelmenu.add(btnPenilaianAwalKeperawatanInvasifNonBedah);
+                jmlmenu++;
+            }
+        }
+
+        if(akses.getpenilaian_awal_fungsi_kognitif_moca_ina()==true){
+            if(btnPenilaianAwalFungsiKognitifMoCAINA.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
+                Panelmenu.add(btnPenilaianAwalFungsiKognitifMoCAINA);
                 jmlmenu++;
             }
         }
@@ -52867,7 +52906,7 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
         btnSKPRekapKepatuhanPetugas.addActionListener(this::btnSKPRekapKepatuhanPetugasActionPerformed);
 
         btnPenilaianAwalKeperawatanInvasifNonBedah = new widget.ButtonBig();
-        btnPenilaianAwalKeperawatanInvasifNonBedah.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/6217204_anatomy_heart_human_medical_organ_icon.png")));
+        btnPenilaianAwalKeperawatanInvasifNonBedah.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/pengkajian_invasif_non_bedah.png")));
         btnPenilaianAwalKeperawatanInvasifNonBedah.setText("Awal Keperawatan Invasif Non Bedah");
         btnPenilaianAwalKeperawatanInvasifNonBedah.setIconTextGap(0);
         btnPenilaianAwalKeperawatanInvasifNonBedah.setName("btnPenilaianAwalKeperawatanInvasifNonBedah");
@@ -52891,5 +52930,13 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
         btnMappingDietSatuSehat.setName("btnMappingDietSatuSehat");
         btnMappingDietSatuSehat.setPreferredSize(new java.awt.Dimension(200, 90));
         btnMappingDietSatuSehat.addActionListener(this::btnMappingDietSatuSehatActionPerformed);
+
+        btnPenilaianAwalFungsiKognitifMoCAINA = new widget.ButtonBig();
+        btnPenilaianAwalFungsiKognitifMoCAINA.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/fungsi_kognitif_moca_ina.png")));
+        btnPenilaianAwalFungsiKognitifMoCAINA.setText("Awal Fungsi Kognitif MoCA-INA");
+        btnPenilaianAwalFungsiKognitifMoCAINA.setIconTextGap(0);
+        btnPenilaianAwalFungsiKognitifMoCAINA.setName("btnPenilaianAwalFungsiKognitifMoCAINA");
+        btnPenilaianAwalFungsiKognitifMoCAINA.setPreferredSize(new java.awt.Dimension(200, 90));
+        btnPenilaianAwalFungsiKognitifMoCAINA.addActionListener(this::btnPenilaianAwalFungsiKognitifMoCAINAActionPerformed);
     }
 }
