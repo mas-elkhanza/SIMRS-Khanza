@@ -23049,6 +23049,16 @@ CREATE TABLE `penilaian_awal_fungsi_kognitif_moca_ina` (
   `waktu_evaluasi_ulang` varchar(30) NOT NULL,
   `alasan_evaluasi_ulang` varchar(200) NOT NULL,
   `catatan_instruksi` varchar(1000) NOT NULL,
+  `id_observation_identitas` varchar(40) DEFAULT '',
+  `id_observation_informan` varchar(40) DEFAULT '',
+  `id_observation_riwayat` varchar(40) DEFAULT '',
+  `id_observation_kondisi` varchar(40) DEFAULT '',
+  `id_observation_domain` varchar(40) DEFAULT '',
+  `id_observation_total` varchar(40) DEFAULT '',
+  `id_observation_hasil` varchar(40) DEFAULT '',
+  `id_observation_rencana` varchar(40) DEFAULT '',
+  `id_observation_petugas` varchar(40) DEFAULT '',
+  `id_composition` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`),
   KEY `nip` (`nip`),
   KEY `kd_dokter` (`kd_dokter`),
@@ -49961,4 +49971,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-22  7:57:43
+-- Dump completed on 2026-12-22  8:10:18

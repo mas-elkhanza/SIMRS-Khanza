@@ -102,15 +102,15 @@ public final class RMPenilaianAwalFungsiKognitifMoCAINA extends javax.swing.JDia
         WindowPhrase.setSize(320,100);
         
         tabMode=new DefaultTableModel(null,new Object[]{
-            "No.Rawat","No.RM","Nama Pasien","Tgl.Lahir","J.K.","NIP","Nama Petugas","Tanggal","Kode Dokter","Nama Dokter P.J.",
-            "Pendidikan","Bahasa","Lama Sekolah (Tahun)","Dominan Tangan","Informan/Pendamping","Hubungan Informan","Diagnosis Stroke Iskemik","Diagnosis Stroke Hemoragik","Diagnosis Demensia","Diagnosis Lainnya",
-            "Onset & Perjalanan Keluhan","Tanggal Kejadian Stroke","Fase Stroke","Keluhan Lupa","Keluhan Sulit Perhatian","Keluhan Bingung/Orientasi","Keluhan Sulit Bicara","Keluhan Perubahan Perilaku","Keluhan Kognitif Lainnya","Faktor Nyeri",
-            "Faktor Lelah/Mengantuk","Faktor Delirium Akut","Faktor Gangguan Tidur","Faktor Depresi/Cemas","Faktor Obat Sedatif","Hambatan Afasia","Hambatan Disartria","Hambatan Hemiparesis/Kelemahan Tangan","Hambatan Gangguan Penglihatan/Pendengaran","Catatan Kondisi",
-            "Kesadaran","Keterangan Kesadaran","Kooperatif","Kontak","Komunikasi","Keterangan Komunikasi","Sensorik/Motorik","Keputusan Melakukan Tes","Alasan Keputusan Tes","Skor Visuospasial/Eksekutif",
-            "Catatan Visuospasial/Eksekutif","Skor Penamaan","Catatan Penamaan","Skor Atensi","Catatan Atensi","Skor Bahasa","Catatan Bahasa","Skor Abstraksi","Catatan Abstraksi","Skor Memori Tertunda",
-            "Catatan Memori Tertunda","Skor Orientasi","Catatan Orientasi","Total Skor Mentah","Tambahan Pendidikan","Skor Akhir","Cut-off","Acuan Cut-off","Hasil Skrining","Ranah Memori Terganggu",
-            "Ranah Atensi Terganggu","Ranah Eksekutif Terganggu","Ranah Visuospasial Terganggu","Ranah Bahasa Terganggu","Ranah Orientasi Terganggu","Ranah Abstraksi Terganggu","Dampak Aktivitas Harian","Contoh Dampak","Informasi Keluarga/Pendamping","Interpretasi Pemeriksa",
-            "Kesimpulan","Rencana Evaluasi Dokter/Sp.N","Rencana Pemeriksaan Neuropsikologi","Rencana Rehabilitasi Kognitif","Rencana Evaluasi Penyebab Reversibel","Rencana Edukasi Keluarga","Waktu Evaluasi Ulang","Alasan Evaluasi Ulang","Catatan/Instruksi"
+            "No.Rawat","No.RM","Nama Pasien","Tgl.Lahir","J.K.","NIP","Nama Petugas","Tanggal","Kode Dokter","Nama Dokter P.J.","Pendidikan","Bahasa","Lama Sekolah (Tahun)","Dominan Tangan","Informan/Pendamping","Hubungan Informan",
+            "Diagnosis Stroke Iskemik","Diagnosis Stroke Hemoragik","Diagnosis Demensia","Diagnosis Lainnya","Onset & Perjalanan Keluhan","Tanggal Kejadian Stroke","Fase Stroke","Keluhan Lupa","Keluhan Sulit Perhatian","Keluhan Bingung/Orientasi",
+            "Keluhan Sulit Bicara","Keluhan Perubahan Perilaku","Keluhan Kognitif Lainnya","Faktor Nyeri","Faktor Lelah/Mengantuk","Faktor Delirium Akut","Faktor Gangguan Tidur","Faktor Depresi/Cemas","Faktor Obat Sedatif","Hambatan Afasia",
+            "Hambatan Disartria","Hambatan Hemiparesis/Kelemahan Tangan","Hambatan Gangguan Penglihatan/Pendengaran","Catatan Kondisi","Kesadaran","Keterangan Kesadaran","Kooperatif","Kontak","Komunikasi","Keterangan Komunikasi","Sensorik/Motorik",
+            "Keputusan Melakukan Tes","Alasan Keputusan Tes","Skor Visuospasial/Eksekutif","Catatan Visuospasial/Eksekutif","Skor Penamaan","Catatan Penamaan","Skor Atensi","Catatan Atensi","Skor Bahasa","Catatan Bahasa","Skor Abstraksi",
+            "Catatan Abstraksi","Skor Memori Tertunda","Catatan Memori Tertunda","Skor Orientasi","Catatan Orientasi","Total Skor Mentah","Tambahan Pendidikan","Skor Akhir","Cut-off","Acuan Cut-off","Hasil Skrining","Ranah Memori Terganggu",
+            "Ranah Atensi Terganggu","Ranah Eksekutif Terganggu","Ranah Visuospasial Terganggu","Ranah Bahasa Terganggu","Ranah Orientasi Terganggu","Ranah Abstraksi Terganggu","Dampak Aktivitas Harian","Contoh Dampak","Informasi Keluarga/Pendamping",
+            "Interpretasi Pemeriksa","Kesimpulan","Rencana Evaluasi Dokter/Sp.N","Rencana Pemeriksaan Neuropsikologi","Rencana Rehabilitasi Kognitif","Rencana Evaluasi Penyebab Reversibel","Rencana Edukasi Keluarga","Waktu Evaluasi Ulang",
+            "Alasan Evaluasi Ulang","Catatan/Instruksi"
         }){
             @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
@@ -4875,17 +4875,14 @@ public final class RMPenilaianAwalFungsiKognitifMoCAINA extends javax.swing.JDia
         try{
             if(TCari.getText().trim().equals("")){
                 ps=koneksi.prepareStatement(
-                    "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.jk,"+
-                    "pasien.tgl_lahir,pasien.pnd,bahasa_pasien.nama_bahasa,penilaian_awal_fungsi_kognitif_moca_ina.tanggal,"+
-                    "penilaian_awal_fungsi_kognitif_moca_ina.nip,petugas.nama,penilaian_awal_fungsi_kognitif_moca_ina.kd_dokter,dokter.nm_dokter,"+
-                    "penilaian_awal_fungsi_kognitif_moca_ina.lama_sekolah,penilaian_awal_fungsi_kognitif_moca_ina.dominan_tangan,penilaian_awal_fungsi_kognitif_moca_ina.informan,penilaian_awal_fungsi_kognitif_moca_ina.hubungan_informan,"+
-                    "penilaian_awal_fungsi_kognitif_moca_ina.diagnosis_stroke_iskemik,penilaian_awal_fungsi_kognitif_moca_ina.diagnosis_stroke_hemoragik,penilaian_awal_fungsi_kognitif_moca_ina.diagnosis_demensia,penilaian_awal_fungsi_kognitif_moca_ina.diagnosis_lainnya,"+
-                    "penilaian_awal_fungsi_kognitif_moca_ina.onset_perjalanan_keluhan,penilaian_awal_fungsi_kognitif_moca_ina.tanggal_kejadian_stroke,penilaian_awal_fungsi_kognitif_moca_ina.fase_stroke,penilaian_awal_fungsi_kognitif_moca_ina.keluhan_lupa,"+
-                    "penilaian_awal_fungsi_kognitif_moca_ina.keluhan_sulit_perhatian,penilaian_awal_fungsi_kognitif_moca_ina.keluhan_bingung_orientasi,penilaian_awal_fungsi_kognitif_moca_ina.keluhan_sulit_bicara,penilaian_awal_fungsi_kognitif_moca_ina.keluhan_perubahan_perilaku,"+
-                    "penilaian_awal_fungsi_kognitif_moca_ina.keluhan_kognitif_lainnya,penilaian_awal_fungsi_kognitif_moca_ina.faktor_nyeri,penilaian_awal_fungsi_kognitif_moca_ina.faktor_lelah_mengantuk,penilaian_awal_fungsi_kognitif_moca_ina.faktor_delirium_akut,"+
-                    "penilaian_awal_fungsi_kognitif_moca_ina.faktor_gangguan_tidur,penilaian_awal_fungsi_kognitif_moca_ina.faktor_depresi_cemas,penilaian_awal_fungsi_kognitif_moca_ina.faktor_obat_sedatif,penilaian_awal_fungsi_kognitif_moca_ina.hambatan_afasia,"+
-                    "penilaian_awal_fungsi_kognitif_moca_ina.hambatan_disartria,penilaian_awal_fungsi_kognitif_moca_ina.hambatan_hemiparesis,penilaian_awal_fungsi_kognitif_moca_ina.hambatan_gangguan_penglihatan_pendengaran,penilaian_awal_fungsi_kognitif_moca_ina.catatan_kondisi,"+
-                    "penilaian_awal_fungsi_kognitif_moca_ina.kesadaran,penilaian_awal_fungsi_kognitif_moca_ina.keterangan_kesadaran,penilaian_awal_fungsi_kognitif_moca_ina.kooperatif,penilaian_awal_fungsi_kognitif_moca_ina.kontak,"+
+                    "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.jk,pasien.tgl_lahir,pasien.pnd,bahasa_pasien.nama_bahasa,penilaian_awal_fungsi_kognitif_moca_ina.tanggal,penilaian_awal_fungsi_kognitif_moca_ina.nip,petugas.nama,penilaian_awal_fungsi_kognitif_moca_ina.kd_dokter,dokter.nm_dokter,"+
+                    "penilaian_awal_fungsi_kognitif_moca_ina.lama_sekolah,penilaian_awal_fungsi_kognitif_moca_ina.dominan_tangan,penilaian_awal_fungsi_kognitif_moca_ina.informan,penilaian_awal_fungsi_kognitif_moca_ina.hubungan_informan,penilaian_awal_fungsi_kognitif_moca_ina.diagnosis_stroke_iskemik,"+
+                    "penilaian_awal_fungsi_kognitif_moca_ina.diagnosis_stroke_hemoragik,penilaian_awal_fungsi_kognitif_moca_ina.diagnosis_demensia,penilaian_awal_fungsi_kognitif_moca_ina.diagnosis_lainnya,penilaian_awal_fungsi_kognitif_moca_ina.onset_perjalanan_keluhan,penilaian_awal_fungsi_kognitif_moca_ina.tanggal_kejadian_stroke,"+
+                    "penilaian_awal_fungsi_kognitif_moca_ina.fase_stroke,penilaian_awal_fungsi_kognitif_moca_ina.keluhan_lupa,penilaian_awal_fungsi_kognitif_moca_ina.keluhan_sulit_perhatian,penilaian_awal_fungsi_kognitif_moca_ina.keluhan_bingung_orientasi,penilaian_awal_fungsi_kognitif_moca_ina.keluhan_sulit_bicara,"+
+                    "penilaian_awal_fungsi_kognitif_moca_ina.keluhan_perubahan_perilaku,penilaian_awal_fungsi_kognitif_moca_ina.keluhan_kognitif_lainnya,penilaian_awal_fungsi_kognitif_moca_ina.faktor_nyeri,penilaian_awal_fungsi_kognitif_moca_ina.faktor_lelah_mengantuk,penilaian_awal_fungsi_kognitif_moca_ina.faktor_delirium_akut,"+
+                    "penilaian_awal_fungsi_kognitif_moca_ina.faktor_gangguan_tidur,penilaian_awal_fungsi_kognitif_moca_ina.faktor_depresi_cemas,penilaian_awal_fungsi_kognitif_moca_ina.faktor_obat_sedatif,penilaian_awal_fungsi_kognitif_moca_ina.hambatan_afasia,penilaian_awal_fungsi_kognitif_moca_ina.hambatan_disartria,"+
+                    "penilaian_awal_fungsi_kognitif_moca_ina.hambatan_hemiparesis,penilaian_awal_fungsi_kognitif_moca_ina.hambatan_gangguan_penglihatan_pendengaran,penilaian_awal_fungsi_kognitif_moca_ina.catatan_kondisi,penilaian_awal_fungsi_kognitif_moca_ina.kesadaran,penilaian_awal_fungsi_kognitif_moca_ina.keterangan_kesadaran,"+
+                    "penilaian_awal_fungsi_kognitif_moca_ina.kooperatif,penilaian_awal_fungsi_kognitif_moca_ina.kontak,"+
                     "penilaian_awal_fungsi_kognitif_moca_ina.komunikasi,penilaian_awal_fungsi_kognitif_moca_ina.keterangan_komunikasi,penilaian_awal_fungsi_kognitif_moca_ina.sensorik_motorik,penilaian_awal_fungsi_kognitif_moca_ina.keputusan_tes,"+
                     "penilaian_awal_fungsi_kognitif_moca_ina.alasan_keputusan_tes,penilaian_awal_fungsi_kognitif_moca_ina.skor_visuospasial_eksekutif,penilaian_awal_fungsi_kognitif_moca_ina.catatan_visuospasial_eksekutif,penilaian_awal_fungsi_kognitif_moca_ina.skor_penamaan,"+
                     "penilaian_awal_fungsi_kognitif_moca_ina.catatan_penamaan,penilaian_awal_fungsi_kognitif_moca_ina.skor_atensi,penilaian_awal_fungsi_kognitif_moca_ina.catatan_atensi,penilaian_awal_fungsi_kognitif_moca_ina.skor_bahasa,"+
@@ -5254,19 +5251,19 @@ public final class RMPenilaianAwalFungsiKognitifMoCAINA extends javax.swing.JDia
     }
 
     private void ganti() {
-        if(Sequel.mengedittf("penilaian_awal_fungsi_kognitif_moca_ina","no_rawat=?","no_rawat=?,tanggal=?,nip=?,kd_dokter=?,lama_sekolah=?,dominan_tangan=?"+
-                "informan=?,hubungan_informan=?,diagnosis_stroke_iskemik=?,diagnosis_stroke_hemoragik=?,diagnosis_demensia=?,diagnosis_lainnya=?"+
-                "onset_perjalanan_keluhan=?,tanggal_kejadian_stroke=?,fase_stroke=?,keluhan_lupa=?,keluhan_sulit_perhatian=?,keluhan_bingung_orientasi=?"+
-                "keluhan_sulit_bicara=?,keluhan_perubahan_perilaku=?,keluhan_kognitif_lainnya=?,faktor_nyeri=?,faktor_lelah_mengantuk=?,faktor_delirium_akut=?"+
-                "faktor_gangguan_tidur=?,faktor_depresi_cemas=?,faktor_obat_sedatif=?,hambatan_afasia=?,hambatan_disartria=?,hambatan_hemiparesis=?"+
-                "hambatan_gangguan_penglihatan_pendengaran=?,catatan_kondisi=?,kesadaran=?,keterangan_kesadaran=?,kooperatif=?,kontak=?"+
-                "komunikasi=?,keterangan_komunikasi=?,sensorik_motorik=?,keputusan_tes=?,alasan_keputusan_tes=?,skor_visuospasial_eksekutif=?"+
-                "catatan_visuospasial_eksekutif=?,skor_penamaan=?,catatan_penamaan=?,skor_atensi=?,catatan_atensi=?,skor_bahasa=?"+
-                "catatan_bahasa=?,skor_abstraksi=?,catatan_abstraksi=?,skor_memori_tertunda=?,catatan_memori_tertunda=?,skor_orientasi=?"+
-                "catatan_orientasi=?,total_skor_mentah=?,tambahan_pendidikan=?,skor_akhir=?,cut_off=?,acuan_cut_off=?"+
-                "hasil_skrining=?,ranah_memori=?,ranah_atensi=?,ranah_eksekutif=?,ranah_visuospasial=?,ranah_bahasa=?"+
-                "ranah_orientasi=?,ranah_abstraksi=?,dampak_aktivitas_harian=?,contoh_dampak=?,informasi_keluarga=?,interpretasi_pemeriksa=?"+
-                "kesimpulan=?,rencana_evaluasi_dokter=?,rencana_pemeriksaan_neuropsikologi=?,rencana_rehabilitasi_kognitif=?,rencana_evaluasi_penyebab_reversibel=?,rencana_edukasi_keluarga=?"+
+        if(Sequel.mengedittf("penilaian_awal_fungsi_kognitif_moca_ina","no_rawat=?","no_rawat=?,tanggal=?,nip=?,kd_dokter=?,lama_sekolah=?,dominan_tangan=?,"+
+                "informan=?,hubungan_informan=?,diagnosis_stroke_iskemik=?,diagnosis_stroke_hemoragik=?,diagnosis_demensia=?,diagnosis_lainnya=?,"+
+                "onset_perjalanan_keluhan=?,tanggal_kejadian_stroke=?,fase_stroke=?,keluhan_lupa=?,keluhan_sulit_perhatian=?,keluhan_bingung_orientasi=?,"+
+                "keluhan_sulit_bicara=?,keluhan_perubahan_perilaku=?,keluhan_kognitif_lainnya=?,faktor_nyeri=?,faktor_lelah_mengantuk=?,faktor_delirium_akut=?,"+
+                "faktor_gangguan_tidur=?,faktor_depresi_cemas=?,faktor_obat_sedatif=?,hambatan_afasia=?,hambatan_disartria=?,hambatan_hemiparesis=?,"+
+                "hambatan_gangguan_penglihatan_pendengaran=?,catatan_kondisi=?,kesadaran=?,keterangan_kesadaran=?,kooperatif=?,kontak=?,"+
+                "komunikasi=?,keterangan_komunikasi=?,sensorik_motorik=?,keputusan_tes=?,alasan_keputusan_tes=?,skor_visuospasial_eksekutif=?,"+
+                "catatan_visuospasial_eksekutif=?,skor_penamaan=?,catatan_penamaan=?,skor_atensi=?,catatan_atensi=?,skor_bahasa=?,"+
+                "catatan_bahasa=?,skor_abstraksi=?,catatan_abstraksi=?,skor_memori_tertunda=?,catatan_memori_tertunda=?,skor_orientasi=?,"+
+                "catatan_orientasi=?,total_skor_mentah=?,tambahan_pendidikan=?,skor_akhir=?,cut_off=?,acuan_cut_off=?,"+
+                "hasil_skrining=?,ranah_memori=?,ranah_atensi=?,ranah_eksekutif=?,ranah_visuospasial=?,ranah_bahasa=?,"+
+                "ranah_orientasi=?,ranah_abstraksi=?,dampak_aktivitas_harian=?,contoh_dampak=?,informasi_keluarga=?,interpretasi_pemeriksa=?,"+
+                "kesimpulan=?,rencana_evaluasi_dokter=?,rencana_pemeriksaan_neuropsikologi=?,rencana_rehabilitasi_kognitif=?,rencana_evaluasi_penyebab_reversibel=?,rencana_edukasi_keluarga=?,"+
                 "waktu_evaluasi_ulang=?,alasan_evaluasi_ulang=?,catatan_instruksi=?",82,new String[]{
                 TNoRw.getText(),Valid.SetTgl(TglAsuhan.getSelectedItem()+"")+" "+TglAsuhan.getSelectedItem().toString().substring(11,19),KdPetugas.getText(),KdDokter.getText(),
                 LamaSekolah.getText(),DominanTangan.getSelectedItem().toString(),Informan.getText(),HubunganInforman.getText(),
@@ -5385,7 +5382,7 @@ public final class RMPenilaianAwalFungsiKognitifMoCAINA extends javax.swing.JDia
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("penilaian_awal_fungsi_kognitif_moca_ina","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","No.Rawat",81,new String[]{
+        if(Sequel.menyimpantf("penilaian_awal_fungsi_kognitif_moca_ina","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','',''","No.Rawat",81,new String[]{
                 TNoRw.getText(),Valid.SetTgl(TglAsuhan.getSelectedItem()+"")+" "+TglAsuhan.getSelectedItem().toString().substring(11,19),KdPetugas.getText(),KdDokter.getText(),
                 LamaSekolah.getText(),DominanTangan.getSelectedItem().toString(),Informan.getText(),HubunganInforman.getText(),
                 DiagnosisStrokeIskemik.getSelectedItem().toString(),DiagnosisStrokeHemoragik.getSelectedItem().toString(),DiagnosisDemensia.getSelectedItem().toString(),DiagnosisLainnya.getText(),
