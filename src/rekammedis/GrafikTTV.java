@@ -11,7 +11,7 @@
  *     Oral / Parenteral / Injeksi dan blok Intake / Output / Balance Cairan (dikosongkan untuk tulisan tangan)
  *
  * Sumber data : tabel pemeriksaan_ranap (suhu_tubuh, tensi, nadi, respirasi, spo2) per No.Rawat,
- *   ditambah Catatan Observasi Rawat Inap (tabel catatan_observasi_ranap : suhu, td, hr, rr, spo2).
+ *   ditambah Catatan Observasi Ranap, Kebidanan dan Postpartum (tabel catatan_observasi_ranap, _kebidanan, _postpartum : suhu, td, hr, rr, spo2).
  *   Bila waktunya sama dengan pemeriksaan ranap, catatan observasi hanya melengkapi nilai yang kosong.
  * Satuan mengikuti Kamus Data RME Kemenkes (KMK HK.01.07/MENKES/1423/2022) :
  *   denyut jantung dan pernapasan per menit, tekanan darah mmHg, suhu derajat Celsius.
@@ -484,12 +484,25 @@ public class GrafikTTV {
         }
     }
 
-    /** Catatan Observasi Rawat Inap (catatan_observasi_ranap) ikut menjadi titik grafik. Tidak pernah melempar exception. */
+    /** Nama tabel catatan observasi yang ikut menjadi titik grafik (kolom sama: suhu, td, hr, rr, spo2). */
+    private static final String[] TABEL_OBSERVASI = {
+        "catatan_observasi_ranap",
+        "catatan_observasi_ranap_kebidanan",
+        "catatan_observasi_ranap_postpartum"
+    };
+
+    /** Catatan Observasi Rawat Inap, Kebidanan dan Postpartum ikut menjadi titik grafik. Tidak pernah melempar exception. */
     private static void muatObservasi(Connection k, Data d) {
+        for (String tabel : TABEL_OBSERVASI) {
+            muatObservasiTabel(k, d, tabel);
+        }
+    }
+
+    private static void muatObservasiTabel(Connection k, Data d, String tabel) {
         PreparedStatement ps = null;
         ResultSet rs = null;
         try {
-            ps = k.prepareStatement("select tgl_perawatan,jam_rawat,suhu,td,hr,rr,spo2 from catatan_observasi_ranap "
+            ps = k.prepareStatement("select tgl_perawatan,jam_rawat,suhu,td,hr,rr,spo2 from " + tabel + " "
                     + "where no_rawat=? order by tgl_perawatan,jam_rawat");
             ps.setString(1, d.info.noRawat);
             rs = ps.executeQuery();
@@ -534,7 +547,7 @@ public class GrafikTTV {
                 }
             }
         } catch (Exception e) {
-            System.out.println("Notifikasi Grafik TTV (observasi) : " + e);
+            System.out.println("Notifikasi Grafik TTV (" + tabel + ") : " + e);
         } finally {
             tutup(rs, ps);
         }

@@ -1998,6 +1998,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
             param.put("norawat",TNoRw.getText());
             param.put("pasien",TPasien.getText());
             param.put("norm",TNoRm.getText());
+            param.put("tgllahir",Sequel.cariIsi("select DATE_FORMAT(pasien.tgl_lahir,'%d/%m/%Y') from pasien where pasien.no_rkm_medis=?",TNoRm.getText()));
             param.put("peresep",NmDokter.getText());
             param.put("noresep",NoResep.getText());
             param.put("jam",cmbJam.getSelectedItem()+":"+cmbMnt.getSelectedItem()+":"+cmbDtk.getSelectedItem());
@@ -2429,6 +2430,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
             param.put("norawat",TNoRw.getText());
             param.put("pasien",TPasien.getText());
             param.put("norm",TNoRm.getText());
+            param.put("tgllahir",Sequel.cariIsi("select DATE_FORMAT(pasien.tgl_lahir,'%d/%m/%Y') from pasien where pasien.no_rkm_medis=?",TNoRm.getText()));
             param.put("peresep",NmDokter.getText());
             param.put("noresep",NoResep.getText());
             finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",KdDokter.getText());
@@ -2582,6 +2584,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                 param.put("norawat",TNoRw.getText());
                 param.put("pasien",TPasien.getText());
                 param.put("norm",TNoRm.getText());
+                param.put("tgllahir",Sequel.cariIsi("select DATE_FORMAT(pasien.tgl_lahir,'%d/%m/%Y') from pasien where pasien.no_rkm_medis=?",TNoRm.getText()));
                 param.put("peresep",NmDokter.getText());
                 param.put("noresep",NoResep.getText());
                 param.put("finger","#1A");
@@ -2890,6 +2893,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
             param.put("norawat",TNoRw.getText());
             param.put("pasien",TPasien.getText());
             param.put("norm",TNoRm.getText());
+            param.put("tgllahir",Sequel.cariIsi("select DATE_FORMAT(pasien.tgl_lahir,'%d/%m/%Y') from pasien where pasien.no_rkm_medis=?",TNoRm.getText()));
             param.put("peresep",NmDokter.getText());
             if(akses.getkode().equals("Admin Utama")){
                 param.put("diserahkanoleh","Petugas Farmasi");
@@ -3050,6 +3054,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                 param.put("norawat",TNoRw.getText());
                 param.put("pasien",TPasien.getText());
                 param.put("norm",TNoRm.getText());
+                param.put("tgllahir",Sequel.cariIsi("select DATE_FORMAT(pasien.tgl_lahir,'%d/%m/%Y') from pasien where pasien.no_rkm_medis=?",TNoRm.getText()));
                 param.put("peresep",NmDokter.getText());
                 if(akses.getkode().equals("Admin Utama")){
                     param.put("diserahkanoleh","Petugas Farmasi");
@@ -3284,6 +3289,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                         param.put("norawat",TNoRw.getText());
                         param.put("pasien",TPasien.getText());
                         param.put("norm",TNoRm.getText());
+                        param.put("tgllahir",Sequel.cariIsi("select DATE_FORMAT(pasien.tgl_lahir,'%d/%m/%Y') from pasien where pasien.no_rkm_medis=?",TNoRm.getText()));
                         param.put("peresep",NmDokter.getText());
                         param.put("noresep",NoResep.getText());
                         param.put("finger","#");
@@ -3472,6 +3478,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                         param.put("norawat",TNoRw.getText());
                         param.put("pasien",TPasien.getText());
                         param.put("norm",TNoRm.getText());
+                        param.put("tgllahir",Sequel.cariIsi("select DATE_FORMAT(pasien.tgl_lahir,'%d/%m/%Y') from pasien where pasien.no_rkm_medis=?",TNoRm.getText()));
                         param.put("peresep",NmDokter.getText());
                         if(akses.getkode().equals("Admin Utama")){
                             param.put("diserahkanoleh","Petugas Farmasi");

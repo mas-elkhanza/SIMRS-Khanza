@@ -5409,6 +5409,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         param.put("norawat",NoRawat);
                         param.put("pasien",Pasien);
                         param.put("norm",NoRM);
+                        param.put("tgllahir",Sequel.cariIsi("select DATE_FORMAT(pasien.tgl_lahir,'%d/%m/%Y') from pasien where pasien.no_rkm_medis=?",NoRM));
                         param.put("peresep",DokterPeresep);
                         param.put("noresep",NoResep);
                         finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",KodeDokter);
@@ -5525,6 +5526,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         param.put("norawat",NoRawat);
                         param.put("pasien",Pasien);
                         param.put("norm",NoRM);
+                        param.put("tgllahir",Sequel.cariIsi("select DATE_FORMAT(pasien.tgl_lahir,'%d/%m/%Y') from pasien where pasien.no_rkm_medis=?",NoRM));
                         param.put("peresep",DokterPeresep);
                         param.put("noresep",NoResep);
                         finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",KodeDokter);
@@ -5692,6 +5694,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                             param.put("norawat",NoRawat);
                             param.put("pasien",Pasien);
                             param.put("norm",NoRM);
+                            param.put("tgllahir",Sequel.cariIsi("select DATE_FORMAT(pasien.tgl_lahir,'%d/%m/%Y') from pasien where pasien.no_rkm_medis=?",NoRM));
                             param.put("peresep",DokterPeresep);
                             param.put("noresep",NoResep);
                             param.put("finger","#1A");
@@ -5851,6 +5854,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                             param.put("norawat",NoRawat);
                             param.put("pasien",Pasien);
                             param.put("norm",NoRM);
+                            param.put("tgllahir",Sequel.cariIsi("select DATE_FORMAT(pasien.tgl_lahir,'%d/%m/%Y') from pasien where pasien.no_rkm_medis=?",NoRM));
                             param.put("peresep",DokterPeresep);
                             param.put("noresep",NoResep);
                             param.put("finger","#1A");
@@ -6066,6 +6070,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                             param.put("norawat",NoRawat);
                             param.put("pasien",Pasien);
                             param.put("norm",NoRM);
+                            param.put("tgllahir",Sequel.cariIsi("select DATE_FORMAT(pasien.tgl_lahir,'%d/%m/%Y') from pasien where pasien.no_rkm_medis=?",NoRM));
                             param.put("peresep",DokterPeresep);
                             param.put("noresep",NoResep);
                             param.put("finger","#");
@@ -6237,6 +6242,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                             param.put("norawat",NoRawat);
                             param.put("pasien",Pasien);
                             param.put("norm",NoRM);
+                            param.put("tgllahir",Sequel.cariIsi("select DATE_FORMAT(pasien.tgl_lahir,'%d/%m/%Y') from pasien where pasien.no_rkm_medis=?",NoRM));
                             param.put("peresep",DokterPeresep);
                             param.put("noresep",NoResep);
                             param.put("finger","#");

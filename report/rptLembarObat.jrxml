@@ -18,6 +18,7 @@
 	<parameter name="norawat" class="java.lang.String"/>
 	<parameter name="pasien" class="java.lang.String"/>
 	<parameter name="norm" class="java.lang.String"/>
+	<parameter name="tgllahir" class="java.lang.String"/>
 	<parameter name="peresep" class="java.lang.String"/>
 	<parameter name="noresep" class="java.lang.String"/>
 	<queryString>
@@ -61,7 +62,7 @@ where detail_pemberian_obat.tgl_perawatan=$P{tanggal} and detail_pemberian_obat.
 		<band splitType="Stretch"/>
 	</background>
 	<title>
-		<band height="110" splitType="Stretch">
+		<band height="119" splitType="Stretch">
 			<textField>
 				<reportElement x="48" y="14" width="229" height="14"/>
 				<textElement textAlignment="Center" lineSpacing="Single">
@@ -115,21 +116,21 @@ where detail_pemberian_obat.tgl_perawatan=$P{tanggal} and detail_pemberian_obat.
 				<text><![CDATA[No. R.M.]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Transparent" x="2" y="81" width="57" height="9"/>
+				<reportElement mode="Transparent" x="2" y="90" width="57" height="9"/>
 				<textElement lineSpacing="Single" markup="none">
 					<font fontName="Tahoma" size="7"/>
 				</textElement>
 				<text><![CDATA[Penanggung]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Transparent" x="2" y="90" width="57" height="9"/>
+				<reportElement mode="Transparent" x="2" y="99" width="57" height="9"/>
 				<textElement lineSpacing="Single" markup="none">
 					<font fontName="Tahoma" size="7"/>
 				</textElement>
 				<text><![CDATA[Pemberi Resep]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Transparent" x="2" y="99" width="57" height="9"/>
+				<reportElement mode="Transparent" x="2" y="108" width="57" height="9"/>
 				<textElement lineSpacing="Single" markup="none">
 					<font fontName="Tahoma" size="7"/>
 				</textElement>
@@ -150,7 +151,21 @@ where detail_pemberian_obat.tgl_perawatan=$P{tanggal} and detail_pemberian_obat.
 				<text><![CDATA[:]]></text>
 			</staticText>
 			<staticText>
+				<reportElement mode="Transparent" x="59" y="99" width="5" height="9"/>
+				<textElement lineSpacing="Single" markup="none">
+					<font fontName="Tahoma" size="7"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
 				<reportElement mode="Transparent" x="59" y="90" width="5" height="9"/>
+				<textElement lineSpacing="Single" markup="none">
+					<font fontName="Tahoma" size="7"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="59" y="108" width="5" height="9"/>
 				<textElement lineSpacing="Single" markup="none">
 					<font fontName="Tahoma" size="7"/>
 				</textElement>
@@ -164,21 +179,7 @@ where detail_pemberian_obat.tgl_perawatan=$P{tanggal} and detail_pemberian_obat.
 				<text><![CDATA[:]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Transparent" x="59" y="99" width="5" height="9"/>
-				<textElement lineSpacing="Single" markup="none">
-					<font fontName="Tahoma" size="7"/>
-				</textElement>
-				<text><![CDATA[:]]></text>
-			</staticText>
-			<staticText>
-				<reportElement mode="Transparent" x="59" y="72" width="5" height="9"/>
-				<textElement lineSpacing="Single" markup="none">
-					<font fontName="Tahoma" size="7"/>
-				</textElement>
-				<text><![CDATA[:]]></text>
-			</staticText>
-			<staticText>
-				<reportElement mode="Transparent" x="2" y="72" width="57" height="9"/>
+				<reportElement mode="Transparent" x="2" y="81" width="57" height="9"/>
 				<textElement lineSpacing="Single" markup="none">
 					<font fontName="Tahoma" size="7"/>
 				</textElement>
@@ -199,32 +200,53 @@ where detail_pemberian_obat.tgl_perawatan=$P{tanggal} and detail_pemberian_obat.
 				<textFieldExpression class="java.lang.String"><![CDATA[$P{norm}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement mode="Transparent" x="64" y="72" width="213" height="9"/>
+				<reportElement mode="Transparent" x="64" y="81" width="213" height="9"/>
 				<textElement lineSpacing="Single" markup="none">
 					<font fontName="Tahoma" size="7"/>
 				</textElement>
 				<textFieldExpression class="java.lang.String"><![CDATA[$P{norawat}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement mode="Transparent" x="64" y="81" width="213" height="9"/>
+				<reportElement mode="Transparent" x="64" y="90" width="213" height="9"/>
 				<textElement lineSpacing="Single" markup="none">
 					<font fontName="Tahoma" size="7"/>
 				</textElement>
 				<textFieldExpression class="java.lang.String"><![CDATA[$P{penanggung}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement mode="Transparent" x="64" y="90" width="213" height="9"/>
+				<reportElement mode="Transparent" x="64" y="99" width="213" height="9"/>
 				<textElement lineSpacing="Single" markup="none">
 					<font fontName="Tahoma" size="7"/>
 				</textElement>
 				<textFieldExpression class="java.lang.String"><![CDATA[$P{peresep}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement mode="Transparent" x="64" y="99" width="213" height="9"/>
+				<reportElement mode="Transparent" x="64" y="108" width="213" height="9"/>
 				<textElement lineSpacing="Single" markup="none">
 					<font fontName="Tahoma" size="7"/>
 				</textElement>
 				<textFieldExpression class="java.lang.String"><![CDATA[$P{noresep}]]></textFieldExpression>
+			</textField>
+					<staticText>
+				<reportElement mode="Transparent" x="2" y="72" width="57" height="9"/>
+				<textElement lineSpacing="Single" markup="none">
+					<font fontName="Tahoma" size="7"/>
+				</textElement>
+				<text><![CDATA[Tgl. Lahir]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="59" y="72" width="5" height="9"/>
+				<textElement lineSpacing="Single" markup="none">
+					<font fontName="Tahoma" size="7"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement mode="Transparent" x="64" y="72" width="213" height="9"/>
+				<textElement lineSpacing="Single" markup="none">
+					<font fontName="Tahoma" size="7"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{tgllahir}]]></textFieldExpression>
 			</textField>
 		</band>
 	</title>
