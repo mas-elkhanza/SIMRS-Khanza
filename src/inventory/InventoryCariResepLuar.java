@@ -1375,6 +1375,7 @@ public final class InventoryCariResepLuar extends javax.swing.JDialog {
                                 param.put("norawat",rs.getString("no_rawat"));
                                 param.put("pasien",rs.getString("nm_pasien"));
                                 param.put("norm",rs.getString("no_rkm_medis"));
+                                param.put("tgllahir",Sequel.cariIsi("select DATE_FORMAT(pasien.tgl_lahir,'%d/%m/%Y') from pasien where pasien.no_rkm_medis=?",rs.getString("no_rkm_medis")));
                                 param.put("peresep",rs.getString("nm_dokter"));
                                 param.put("noresep",rs.getString("no_resep"));
                                 finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",rs.getString("kd_dokter"));
@@ -1555,6 +1556,7 @@ public final class InventoryCariResepLuar extends javax.swing.JDialog {
                                     param.put("norawat",rs.getString("no_rawat"));
                                     param.put("pasien",rs.getString("nm_pasien"));
                                     param.put("norm",rs.getString("no_rkm_medis"));
+                                    param.put("tgllahir",Sequel.cariIsi("select DATE_FORMAT(pasien.tgl_lahir,'%d/%m/%Y') from pasien where pasien.no_rkm_medis=?",rs.getString("no_rkm_medis")));
                                     param.put("peresep",rs.getString("nm_dokter"));
                                     param.put("noresep",rs.getString("no_resep"));
                                     param.put("finger","#1A");
@@ -1783,6 +1785,7 @@ public final class InventoryCariResepLuar extends javax.swing.JDialog {
                                     param.put("norawat",rs.getString("no_rawat"));
                                     param.put("pasien",rs.getString("nm_pasien"));
                                     param.put("norm",rs.getString("no_rkm_medis"));
+                                    param.put("tgllahir",Sequel.cariIsi("select DATE_FORMAT(pasien.tgl_lahir,'%d/%m/%Y') from pasien where pasien.no_rkm_medis=?",rs.getString("no_rkm_medis")));
                                     param.put("peresep",rs.getString("nm_dokter"));
                                     param.put("noresep",rs.getString("no_resep"));
                                     param.put("finger","#");

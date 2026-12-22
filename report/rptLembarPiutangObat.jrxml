@@ -21,6 +21,7 @@
 	<parameter name="norawat" class="java.lang.String"/>
 	<parameter name="pasien" class="java.lang.String"/>
 	<parameter name="norm" class="java.lang.String"/>
+	<parameter name="tgllahir" class="java.lang.String"/>
 	<parameter name="peresep" class="java.lang.String"/>
 	<parameter name="noresep" class="java.lang.String"/>
 	<parameter name="tanggal" class="java.lang.String"/>
@@ -69,7 +70,7 @@ where detailpiutang.nota_piutang=$P{norawat}]]>
 		<band splitType="Stretch"/>
 	</background>
 	<title>
-		<band height="110" splitType="Stretch">
+		<band height="119" splitType="Stretch">
 			<textField>
 				<reportElement x="48" y="14" width="229" height="14" uuid="a186b91a-b613-47b5-94d6-4f4cf522fb59"/>
 				<textElement textAlignment="Center">
@@ -129,7 +130,15 @@ where detailpiutang.nota_piutang=$P{norawat}]]>
 				<text><![CDATA[No. R.M.]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Transparent" x="2" y="81" width="57" height="9" uuid="7dd2a628-2936-4e39-b108-b939fa315a95"/>
+				<reportElement mode="Transparent" x="2" y="72" width="57" height="9" uuid="2c62f792-8feb-47a3-b7bf-5dcff6aa10c5"/>
+				<textElement markup="none">
+					<font fontName="Tahoma" size="7"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Tgl. Lahir]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="2" y="90" width="57" height="9" uuid="7dd2a628-2936-4e39-b108-b939fa315a95"/>
 				<textElement markup="none">
 					<font fontName="Tahoma" size="7"/>
 					<paragraph lineSpacing="Single"/>
@@ -137,7 +146,7 @@ where detailpiutang.nota_piutang=$P{norawat}]]>
 				<text><![CDATA[Penanggung]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Transparent" x="2" y="90" width="57" height="9" uuid="a15ab15c-11a9-4950-8e88-01b102a5010d"/>
+				<reportElement mode="Transparent" x="2" y="99" width="57" height="9" uuid="a15ab15c-11a9-4950-8e88-01b102a5010d"/>
 				<textElement markup="none">
 					<font fontName="Tahoma" size="7"/>
 					<paragraph lineSpacing="Single"/>
@@ -145,7 +154,7 @@ where detailpiutang.nota_piutang=$P{norawat}]]>
 				<text><![CDATA[Pemberi Resep]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Transparent" x="2" y="99" width="57" height="9" uuid="0d4c05bc-9ddd-4677-bbc4-9bd729c55d24"/>
+				<reportElement mode="Transparent" x="2" y="108" width="57" height="9" uuid="0d4c05bc-9ddd-4677-bbc4-9bd729c55d24"/>
 				<textElement markup="none">
 					<font fontName="Tahoma" size="7"/>
 					<paragraph lineSpacing="Single"/>
@@ -161,6 +170,14 @@ where detailpiutang.nota_piutang=$P{norawat}]]>
 				<text><![CDATA[:]]></text>
 			</staticText>
 			<staticText>
+				<reportElement mode="Transparent" x="59" y="72" width="5" height="9" uuid="9d65107f-44ef-4068-9f6f-75b822bfbec9"/>
+				<textElement markup="none">
+					<font fontName="Tahoma" size="7"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
 				<reportElement mode="Transparent" x="59" y="54" width="5" height="9" uuid="352a5e56-9d7a-44c3-aac2-acd207ab081d"/>
 				<textElement markup="none">
 					<font fontName="Tahoma" size="7"/>
@@ -169,7 +186,7 @@ where detailpiutang.nota_piutang=$P{norawat}]]>
 				<text><![CDATA[:]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Transparent" x="59" y="90" width="5" height="9" uuid="4fc46c34-41ec-4756-9db7-641af8fa9ca3"/>
+				<reportElement mode="Transparent" x="59" y="99" width="5" height="9" uuid="4fc46c34-41ec-4756-9db7-641af8fa9ca3"/>
 				<textElement markup="none">
 					<font fontName="Tahoma" size="7"/>
 					<paragraph lineSpacing="Single"/>
@@ -177,7 +194,7 @@ where detailpiutang.nota_piutang=$P{norawat}]]>
 				<text><![CDATA[:]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Transparent" x="59" y="81" width="5" height="9" uuid="b4e5d635-c47d-48cd-8063-405f4c3bd5d4"/>
+				<reportElement mode="Transparent" x="59" y="90" width="5" height="9" uuid="b4e5d635-c47d-48cd-8063-405f4c3bd5d4"/>
 				<textElement markup="none">
 					<font fontName="Tahoma" size="7"/>
 					<paragraph lineSpacing="Single"/>
@@ -185,7 +202,7 @@ where detailpiutang.nota_piutang=$P{norawat}]]>
 				<text><![CDATA[:]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Transparent" x="59" y="99" width="5" height="9" uuid="d799f1b9-6fe2-4511-8ba3-28a73fa39b10"/>
+				<reportElement mode="Transparent" x="59" y="108" width="5" height="9" uuid="d799f1b9-6fe2-4511-8ba3-28a73fa39b10"/>
 				<textElement markup="none">
 					<font fontName="Tahoma" size="7"/>
 					<paragraph lineSpacing="Single"/>
@@ -193,7 +210,7 @@ where detailpiutang.nota_piutang=$P{norawat}]]>
 				<text><![CDATA[:]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Transparent" x="59" y="72" width="5" height="9" uuid="8b17a762-890d-4873-aced-0ad77eba8d07"/>
+				<reportElement mode="Transparent" x="59" y="81" width="5" height="9" uuid="8b17a762-890d-4873-aced-0ad77eba8d07"/>
 				<textElement markup="none">
 					<font fontName="Tahoma" size="7"/>
 					<paragraph lineSpacing="Single"/>
@@ -201,7 +218,7 @@ where detailpiutang.nota_piutang=$P{norawat}]]>
 				<text><![CDATA[:]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Transparent" x="2" y="72" width="57" height="9" uuid="ee96ec36-a207-4db6-b99d-cf162b7e2b54"/>
+				<reportElement mode="Transparent" x="2" y="81" width="57" height="9" uuid="ee96ec36-a207-4db6-b99d-cf162b7e2b54"/>
 				<textElement markup="none">
 					<font fontName="Tahoma" size="7"/>
 					<paragraph lineSpacing="Single"/>
@@ -224,8 +241,16 @@ where detailpiutang.nota_piutang=$P{norawat}]]>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{norm}]]></textFieldExpression>
 			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement mode="Transparent" x="64" y="72" width="213" height="9" uuid="436950a5-9f9f-4d3b-9180-e0381e225431"/>
+				<textElement markup="none">
+					<font fontName="Tahoma" size="7"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{tgllahir}]]></textFieldExpression>
+			</textField>
 			<textField>
-				<reportElement mode="Transparent" x="64" y="72" width="213" height="9" uuid="c6a31ce6-e4f6-4d0b-9139-0e9c76f1297e"/>
+				<reportElement mode="Transparent" x="64" y="81" width="213" height="9" uuid="c6a31ce6-e4f6-4d0b-9139-0e9c76f1297e"/>
 				<textElement markup="none">
 					<font fontName="Tahoma" size="7"/>
 					<paragraph lineSpacing="Single"/>
@@ -233,7 +258,7 @@ where detailpiutang.nota_piutang=$P{norawat}]]>
 				<textFieldExpression><![CDATA[$P{norawat}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement mode="Transparent" x="64" y="81" width="213" height="9" uuid="c74f1b0d-91e8-425d-976e-71b0fd71ec78"/>
+				<reportElement mode="Transparent" x="64" y="90" width="213" height="9" uuid="c74f1b0d-91e8-425d-976e-71b0fd71ec78"/>
 				<textElement markup="none">
 					<font fontName="Tahoma" size="7"/>
 					<paragraph lineSpacing="Single"/>
@@ -241,7 +266,7 @@ where detailpiutang.nota_piutang=$P{norawat}]]>
 				<textFieldExpression><![CDATA[$P{penanggung}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement mode="Transparent" x="64" y="90" width="213" height="9" uuid="285ce10a-4624-404e-a1dc-87931dd3f9e2"/>
+				<reportElement mode="Transparent" x="64" y="99" width="213" height="9" uuid="285ce10a-4624-404e-a1dc-87931dd3f9e2"/>
 				<textElement markup="none">
 					<font fontName="Tahoma" size="7"/>
 					<paragraph lineSpacing="Single"/>
@@ -249,7 +274,7 @@ where detailpiutang.nota_piutang=$P{norawat}]]>
 				<textFieldExpression><![CDATA[$P{peresep}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement mode="Transparent" x="64" y="99" width="213" height="9" uuid="207de038-d5bc-4943-94e6-aa17251ca830"/>
+				<reportElement mode="Transparent" x="64" y="108" width="213" height="9" uuid="207de038-d5bc-4943-94e6-aa17251ca830"/>
 				<textElement markup="none">
 					<font fontName="Tahoma" size="7"/>
 					<paragraph lineSpacing="Single"/>

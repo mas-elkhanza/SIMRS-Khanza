@@ -1721,6 +1721,7 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                     param.put("norawat",tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString().trim());
                     nomorrm=Sequel.cariIsi("select reg_periksa.no_rkm_medis from reg_periksa where reg_periksa.no_rawat=?",tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString().trim());
                     param.put("norm",nomorrm);
+                    param.put("tgllahir",Sequel.cariIsi("select DATE_FORMAT(pasien.tgl_lahir,'%d/%m/%Y') from pasien where pasien.no_rkm_medis=?",nomorrm));
                     param.put("tanggal",tbDokter.getValueAt(tbDokter.getSelectedRow(),1).toString().trim());
                     param.put("pasien",Sequel.cariIsi("select pasien.nm_pasien from pasien where pasien.no_rkm_medis=?",nomorrm));
                     param.put("peresep",Sequel.cariIsi("select dokter.nm_dokter from dokter where dokter.kd_dokter=?",kodedokter));
@@ -1792,6 +1793,7 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                     param.put("norawat",tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString().trim());
                     mem=Sequel.cariIsi("select reg_periksa.no_rkm_medis from reg_periksa where reg_periksa.no_rawat=?",tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString().trim());
                     param.put("norm",mem);
+                    param.put("tgllahir",Sequel.cariIsi("select DATE_FORMAT(pasien.tgl_lahir,'%d/%m/%Y') from pasien where pasien.no_rkm_medis=?",mem));
                     param.put("tanggal",tbDokter.getValueAt(tbDokter.getSelectedRow(),1).toString().trim());
                     param.put("pasien",Sequel.cariIsi("select pasien.nm_pasien from pasien where pasien.no_rkm_medis=?",mem));
                     namadokter=Sequel.cariIsi("select dokter.nm_dokter from dokter where dokter.kd_dokter=?",kodedokter);
@@ -1892,6 +1894,7 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                         param.put("norawat",tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString().trim());
                         mem=Sequel.cariIsi("select reg_periksa.no_rkm_medis from reg_periksa where reg_periksa.no_rawat=?",tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString().trim());
                         param.put("norm",mem);
+                        param.put("tgllahir",Sequel.cariIsi("select DATE_FORMAT(pasien.tgl_lahir,'%d/%m/%Y') from pasien where pasien.no_rkm_medis=?",mem));
                         param.put("tanggal",tbDokter.getValueAt(tbDokter.getSelectedRow(),1).toString().trim());
                         param.put("pasien",Sequel.cariIsi("select pasien.nm_pasien from pasien where pasien.no_rkm_medis=?",mem));
                         namadokter=Sequel.cariIsi("select dokter.nm_dokter from dokter where dokter.kd_dokter=?",kodedokter);
@@ -2057,6 +2060,7 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                             param.put("norawat",tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString().trim());
                             mem=Sequel.cariIsi("select reg_periksa.no_rkm_medis from reg_periksa where reg_periksa.no_rawat=?",tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString().trim());
                             param.put("norm",mem);
+                            param.put("tgllahir",Sequel.cariIsi("select DATE_FORMAT(pasien.tgl_lahir,'%d/%m/%Y') from pasien where pasien.no_rkm_medis=?",mem));
                             param.put("tanggal",tbDokter.getValueAt(tbDokter.getSelectedRow(),1).toString().trim());
                             param.put("pasien",Sequel.cariIsi("select pasien.nm_pasien from pasien where pasien.no_rkm_medis=?",mem));
                             namadokter=Sequel.cariIsi("select dokter.nm_dokter from dokter where dokter.kd_dokter=?",kodedokter);
