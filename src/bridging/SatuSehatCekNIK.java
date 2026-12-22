@@ -31,6 +31,8 @@ public class SatuSehatCekNIK {
     private JsonNode root;
     private JsonNode response;
     private FileReader dataPropinsi,dataKabupaten,dataKecamatan,dataKelurahan;
+    private final java.util.Map<String,String> cacheIDPasien=new java.util.concurrent.ConcurrentHashMap<>();
+    private final java.util.Map<String,String> cacheIDPraktisi=new java.util.concurrent.ConcurrentHashMap<>();
         
     public SatuSehatCekNIK(){
         super();
@@ -238,6 +240,13 @@ public class SatuSehatCekNIK {
     }
     
     public String tampilIDPasien(String cari) {
+        idpasien=cacheIDPasien.get(cari);
+        if(idpasien!=null){
+            if(!idpasien.equals("")){
+            cacheIDPasien.put(cari,idpasien);
+        }
+        return idpasien;
+        }
         idpasien="";
         try{
             headers = new HttpHeaders();
@@ -259,6 +268,13 @@ public class SatuSehatCekNIK {
     }
     
     public String tampilIDParktisi(String cari) {
+        idpasien=cacheIDPraktisi.get(cari);
+        if(idpasien!=null){
+            if(!idpasien.equals("")){
+            cacheIDPraktisi.put(cari,idpasien);
+        }
+        return idpasien;
+        }
         idpasien="";
         try{
             headers = new HttpHeaders();

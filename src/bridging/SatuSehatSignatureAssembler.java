@@ -236,11 +236,11 @@ public class SatuSehatSignatureAssembler {
             case "kd_penata":
                 return pegawaiDariKolomJamak(h.noRawat,
                         "select ifnull(pg.nama,'') nama, ifnull(pg.no_ktp,'') ktp from laporan_anestesi la "
-                        + "join pegawai pg on pg.nik=la.kd_penata where la.no_rawat=? limit 1");
+                        + "join pegawai pg on pg.nik=la.penata_anestesi where la.no_rawat=? limit 1");
             case "kd_dokter_bedah":
                 return pegawaiDariKolomJamak(h.noRawat,
                         "select ifnull(pg.nama,'') nama, ifnull(pg.no_ktp,'') ktp from laporan_anestesi la "
-                        + "join pegawai pg on pg.nik=la.kd_dokter_bedah where la.no_rawat=? limit 1");
+                        + "join pegawai pg on pg.nik=la.operator1 where la.no_rawat=? limit 1");
             case "nip_bidan":
                 return pegawaiDariKolomJamak(h.noRawat,
                         "select ifnull(pg.nama,'') nama, ifnull(pg.no_ktp,'') ktp from catatan_persalinan cp "
@@ -362,18 +362,29 @@ public class SatuSehatSignatureAssembler {
 
     /** Ambil id_encounter kunjungan (untuk Task.encounter yang wajib). */
     private void resolveEncounter(String noRawat, Hasil h) {
+        PreparedStatement p = null;
+        ResultSet r = null;
         try {
-            PreparedStatement p = koneksi.prepareStatement(
+            p = koneksi.prepareStatement(
                     "select ifnull(id_encounter,'') as id_encounter from satu_sehat_encounter where no_rawat=? limit 1");
             p.setString(1, noRawat);
-            ResultSet r = p.executeQuery();
+            r = p.executeQuery();
             if (r.next()) {
                 h.idEncounter = nz(r.getString("id_encounter"));
             }
-            r.close();
-            p.close();
         } catch (Exception e) {
             System.out.println("Notifikasi TTEPerakit resolveEncounter : " + e);
+        } finally {
+            try {
+                if (r != null) {
+                    r.close();
+                }
+                if (p != null) {
+                    p.close();
+                }
+            } catch (Exception ex) {
+                System.out.println("Notifikasi TTEPerakit tutup : " + ex);
+            }
         }
     }
 
@@ -393,15 +404,17 @@ public class SatuSehatSignatureAssembler {
 
     /** DPJP asli dari dpjp_ranap. @return true bila kunjungan punya DPJP (dipakai sebagai signer). */
     private boolean resolveDariDpjpRanap(String noRawat, Hasil h) {
+        PreparedStatement p = null;
+        ResultSet r = null;
         try {
-            PreparedStatement p = koneksi.prepareStatement(
+            p = koneksi.prepareStatement(
                     "select ifnull(dr.nm_dokter,'') as nm_dokter, ifnull(pg.no_ktp,'') as ktp_dokter "
                     + "from dpjp_ranap dj "
                     + "left join dokter dr on dr.kd_dokter=dj.kd_dokter "
                     + "left join pegawai pg on pg.nik=dj.kd_dokter "
                     + "where dj.no_rawat=? limit 1");
             p.setString(1, noRawat);
-            ResultSet r = p.executeQuery();
+            r = p.executeQuery();
             boolean ada = false;
             if (r.next()) {
                 // Ada baris DPJP -> pakai DPJP ini sebagai signer (walau IHS belum ter-mapping,
@@ -410,65 +423,98 @@ public class SatuSehatSignatureAssembler {
                 h.idPractitioner = nz(cek.tampilIDParktisi(nz(r.getString("ktp_dokter"))));
                 ada = true;
             }
-            r.close();
-            p.close();
             return ada;
         } catch (Exception e) {
             // dpjp_ranap bisa tak ada di skema tertentu -> fallback ke reg_periksa.
             System.out.println("Notifikasi TTEPerakit resolveDariDpjpRanap : " + e);
             return false;
+        } finally {
+            try {
+                if (r != null) {
+                    r.close();
+                }
+                if (p != null) {
+                    p.close();
+                }
+            } catch (Exception ex) {
+                System.out.println("Notifikasi TTEPerakit tutup : " + ex);
+            }
         }
     }
 
     /** Dokter registrasi/IGD dari reg_periksa -> h.namaReg/idReg (penanda-tangan resume ralan/SPRI). */
     private void resolveReg(String noRawat, Hasil h) {
+        PreparedStatement p = null;
+        ResultSet r = null;
         try {
-            PreparedStatement p = koneksi.prepareStatement(
+            p = koneksi.prepareStatement(
                     "select ifnull(dr.nm_dokter,'') as nm_dokter, ifnull(pg.no_ktp,'') as ktp_dokter "
                     + "from reg_periksa rp "
                     + "left join dokter dr on dr.kd_dokter=rp.kd_dokter "
                     + "left join pegawai pg on pg.nik=rp.kd_dokter "
                     + "where rp.no_rawat=? limit 1");
             p.setString(1, noRawat);
-            ResultSet r = p.executeQuery();
+            r = p.executeQuery();
             if (r.next()) {
                 h.namaReg = nz(r.getString("nm_dokter"));
                 h.idReg = nz(cek.tampilIDParktisi(nz(r.getString("ktp_dokter"))));
             }
-            r.close();
-            p.close();
         } catch (Exception e) {
             System.out.println("Notifikasi TTEPerakit resolveReg : " + e);
+        } finally {
+            try {
+                if (r != null) {
+                    r.close();
+                }
+                if (p != null) {
+                    p.close();
+                }
+            } catch (Exception ex) {
+                System.out.println("Notifikasi TTEPerakit tutup : " + ex);
+            }
         }
     }
 
     /** Author resume ranap dari resume_pasien_ranap.kd_dokter -> h.namaRanap/idRanap (dokter yg TTD). */
     private void resolveRanapAuthor(String noRawat, Hasil h) {
+        PreparedStatement p = null;
+        ResultSet r = null;
         try {
-            PreparedStatement p = koneksi.prepareStatement(
+            p = koneksi.prepareStatement(
                     "select ifnull(dr.nm_dokter,'') as nm_dokter, ifnull(pg.no_ktp,'') as ktp_dokter "
                     + "from resume_pasien_ranap rpr "
                     + "left join dokter dr on dr.kd_dokter=rpr.kd_dokter "
                     + "left join pegawai pg on pg.nik=rpr.kd_dokter "
                     + "where rpr.no_rawat=? limit 1");
             p.setString(1, noRawat);
-            ResultSet r = p.executeQuery();
+            r = p.executeQuery();
             if (r.next()) {
                 h.namaRanap = nz(r.getString("nm_dokter"));
                 h.idRanap = nz(cek.tampilIDParktisi(nz(r.getString("ktp_dokter"))));
             }
-            r.close();
-            p.close();
         } catch (Exception e) {
             // Tabel bisa tak ada di skema tertentu -> biarkan kosong (jatuh ke cadangan DPJP/reg).
             System.out.println("Notifikasi TTEPerakit resolveRanapAuthor : " + e);
+        } finally {
+            try {
+                if (r != null) {
+                    r.close();
+                }
+                if (p != null) {
+                    p.close();
+                }
+            } catch (Exception ex) {
+                System.out.println("Notifikasi TTEPerakit tutup : " + ex);
+            }
         }
     }
 
     /** Operator bedah (operasi.operator1) -> penanda-tangan Laporan Operasi (= author Composition-nya). */
     private void resolveOperator(String noRawat, Hasil h) {
+        PreparedStatement p = null;
+        ResultSet r = null;
         try {
-            PreparedStatement p = koneksi.prepareStatement(
+            p = koneksi.prepareStatement(
                     "select ifnull(dr.nm_dokter,'') as nm_dokter, ifnull(pg.no_ktp,'') as ktp_dokter "
                     + "from laporan_operasi lo "
                     + "left join operasi o on o.no_rawat=lo.no_rawat "
@@ -476,38 +522,58 @@ public class SatuSehatSignatureAssembler {
                     + "left join pegawai pg on pg.nik=o.operator1 "
                     + "where lo.no_rawat=? limit 1");
             p.setString(1, noRawat);
-            ResultSet r = p.executeQuery();
+            r = p.executeQuery();
             if (r.next()) {
                 h.namaOperator = nz(r.getString("nm_dokter"));
                 h.idOperator = nz(cek.tampilIDParktisi(nz(r.getString("ktp_dokter"))));
             }
-            r.close();
-            p.close();
         } catch (Exception e) {
             // Tabel operasi/laporan_operasi bisa tak ada di skema tertentu -> biarkan kosong.
             System.out.println("Notifikasi TTEPerakit resolveOperator : " + e);
+        } finally {
+            try {
+                if (r != null) {
+                    r.close();
+                }
+                if (p != null) {
+                    p.close();
+                }
+            } catch (Exception ex) {
+                System.out.println("Notifikasi TTEPerakit tutup : " + ex);
+            }
         }
     }
 
     /** Dokter anestesi (laporan_anestesi.kd_dokter_anastesi) -> penanda-tangan Laporan Anestesi. */
     private void resolveAnestesi(String noRawat, Hasil h) {
+        PreparedStatement p = null;
+        ResultSet r = null;
         try {
-            PreparedStatement p = koneksi.prepareStatement(
+            p = koneksi.prepareStatement(
                     "select ifnull(dr.nm_dokter,'') as nm_dokter, ifnull(pg.no_ktp,'') as ktp_dokter "
                     + "from laporan_anestesi la "
-                    + "left join dokter dr on dr.kd_dokter=la.kd_dokter_anastesi "
-                    + "left join pegawai pg on pg.nik=la.kd_dokter_anastesi "
-                    + "where la.no_rawat=? order by la.tanggal desc limit 1");
+                    + "left join dokter dr on dr.kd_dokter=la.dokter_anestesi "
+                    + "left join pegawai pg on pg.nik=la.dokter_anestesi "
+                    + "where la.no_rawat=? order by la.mulai desc limit 1");
             p.setString(1, noRawat);
-            ResultSet r = p.executeQuery();
+            r = p.executeQuery();
             if (r.next()) {
                 h.namaAnestesi = nz(r.getString("nm_dokter"));
                 h.idAnestesi = nz(cek.tampilIDParktisi(nz(r.getString("ktp_dokter"))));
             }
-            r.close();
-            p.close();
         } catch (Exception e) {
             System.out.println("Notifikasi TTEPerakit resolveAnestesi : " + e);
+        } finally {
+            try {
+                if (r != null) {
+                    r.close();
+                }
+                if (p != null) {
+                    p.close();
+                }
+            } catch (Exception ex) {
+                System.out.println("Notifikasi TTEPerakit tutup : " + ex);
+            }
         }
     }
 
@@ -605,23 +671,34 @@ public class SatuSehatSignatureAssembler {
     }
 
     private void tambahResume(String noRawat, String tabel, String label, Hasil h) {
+        PreparedStatement p = null;
+        ResultSet r = null;
         try {
-            PreparedStatement p = koneksi.prepareStatement(
+            p = koneksi.prepareStatement(
                     "select id_composition from " + tabel
                     + " where no_rawat=? and ifnull(id_composition,'')<>'' limit 1");
             p.setString(1, noRawat);
-            ResultSet r = p.executeQuery();
+            r = p.executeQuery();
             if (r.next()) {
                 String id = nz(r.getString("id_composition"));
                 if (!id.equals("")) {
                     h.dokumen.add(new SatuSehatBridgingTTE.DokumenTte(label, "Composition/" + id, label));
                 }
             }
-            r.close();
-            p.close();
         } catch (Exception e) {
             // Tabel/kolom bisa saja tak ada di skema tertentu -> lewati diam-diam.
             System.out.println("Notifikasi TTEPerakit tambahResume(" + tabel + ") : " + e);
+        } finally {
+            try {
+                if (r != null) {
+                    r.close();
+                }
+                if (p != null) {
+                    p.close();
+                }
+            } catch (Exception ex) {
+                System.out.println("Notifikasi TTEPerakit tutup : " + ex);
+            }
         }
     }
 
@@ -655,12 +732,14 @@ public class SatuSehatSignatureAssembler {
 
     /** Tambah dokumen Surat Kontrol / Rencana Kontrol (ServiceRequest, satu_sehat_servicerequest_kontrol) bila id sudah ada. */
     private void tambahSpri(String noRawat, Hasil h) {
+        PreparedStatement p = null;
+        ResultSet r = null;
         try {
-            PreparedStatement p = koneksi.prepareStatement(
+            p = koneksi.prepareStatement(
                     "select id_servicerequest from satu_sehat_servicerequest_kontrol "
                     + "where no_rawat=? and ifnull(id_servicerequest,'')<>'' limit 1");
             p.setString(1, noRawat);
-            ResultSet r = p.executeQuery();
+            r = p.executeQuery();
             if (r.next()) {
                 String id = nz(r.getString("id_servicerequest"));
                 if (!id.equals("")) {
@@ -668,10 +747,19 @@ public class SatuSehatSignatureAssembler {
                             "Surat Kontrol / Rencana Kontrol", "ServiceRequest/" + id, "Surat Kontrol / Rencana Kontrol"));
                 }
             }
-            r.close();
-            p.close();
         } catch (Exception e) {
             System.out.println("Notifikasi TTEPerakit tambahSpri : " + e);
+        } finally {
+            try {
+                if (r != null) {
+                    r.close();
+                }
+                if (p != null) {
+                    p.close();
+                }
+            } catch (Exception ex) {
+                System.out.println("Notifikasi TTEPerakit tutup : " + ex);
+            }
         }
     }
 

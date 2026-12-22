@@ -27,7 +27,7 @@ import org.springframework.web.client.RestTemplate;
 
 public class ApiSatuSehat {        
     private String key,clientid,urlauth,token;
-    private long millis;
+    private long millis,tokenKadaluarsa=0;
     private SSLContext sslContext;
     private SSLSocketFactory sslFactory;
     private Scheme scheme;
@@ -48,13 +48,17 @@ public class ApiSatuSehat {
         }
     }
 
-    public String TokenSatuSehat(){
+    public synchronized String TokenSatuSehat(){
+        if((token!=null)&&(!token.equals(""))&&(System.currentTimeMillis()<tokenKadaluarsa)){
+            return token;
+        }
         try {    
             header = new HttpHeaders();
             header.setContentType(MediaType.APPLICATION_FORM_URLENCODED);
             requestEntity = new HttpEntity("client_id="+clientid+"&client_secret="+key,header);
             root = mapper.readTree(getRest().exchange(urlauth+"/accesstoken?grant_type=client_credentials", HttpMethod.POST, requestEntity, String.class).getBody());
             token=root.path("access_token").asText();
+            tokenKadaluarsa=System.currentTimeMillis()+((root.path("expires_in").asLong(0)-120)*1000);
         } catch (Exception ex) {
             System.out.println("Notifikasi : "+ex);
         }

@@ -918,30 +918,30 @@ public class SatuSehatBridgingTTE extends JDialog {
                 + "where ifnull(se.id_encounter,'')<>'' and rp.tgl_registrasi between ? and ? "
                 + (pakaiCari ? "and (rp.no_rawat like ? or rp.no_rkm_medis like ? or p.nm_pasien like ?) " : "")
                 + "order by rp.tgl_registrasi desc, rp.jam_reg desc limit 500";
-        PreparedStatement p = koneksi.prepareStatement(sql);
-        p.setString(1, dari);
-        p.setString(2, sampai);
-        if (pakaiCari) {
-            p.setString(3, "%" + cari + "%");
-            p.setString(4, "%" + cari + "%");
-            p.setString(5, "%" + cari + "%");
-        }
-        ResultSet r = p.executeQuery();
-        while (r.next()) {
-            String dokterIgd = nz(r.getString("dokter_igd"));
-            String dpjp = nz(r.getString("dpjp"));
-            if (dpjp.equals("")) {
-                dpjp = dokterIgd; // fallback: bila DPJP tak tercatat, tampilkan dokter registrasi.
+        try (PreparedStatement p = koneksi.prepareStatement(sql)) {
+            p.setString(1, dari);
+            p.setString(2, sampai);
+            if (pakaiCari) {
+                p.setString(3, "%" + cari + "%");
+                p.setString(4, "%" + cari + "%");
+                p.setString(5, "%" + cari + "%");
             }
-            out.add(new Object[]{
-                nz(r.getString("tgl_registrasi")) + " " + nz(r.getString("jam_reg")),
-                nz(r.getString("no_rawat")), nz(r.getString("no_rkm_medis")),
-                nz(r.getString("nm_pasien")), dokterIgd, dpjp,
-                nz(r.getString("id_encounter")), nz(r.getString("status_lanjut"))
-            });
+            try (ResultSet r = p.executeQuery()) {
+                while (r.next()) {
+                    String dokterIgd = nz(r.getString("dokter_igd"));
+                    String dpjp = nz(r.getString("dpjp"));
+                    if (dpjp.equals("")) {
+                        dpjp = dokterIgd; // fallback: bila DPJP tak tercatat, tampilkan dokter registrasi.
+                    }
+                    out.add(new Object[]{
+                        nz(r.getString("tgl_registrasi")) + " " + nz(r.getString("jam_reg")),
+                        nz(r.getString("no_rawat")), nz(r.getString("no_rkm_medis")),
+                        nz(r.getString("nm_pasien")), dokterIgd, dpjp,
+                        nz(r.getString("id_encounter")), nz(r.getString("status_lanjut"))
+                    });
+                }
+            }
         }
-        r.close();
-        p.close();
     }
 
     /** Buka DlgCariDokter (standar Khanza) -> set nama dokter sebagai filter pasien. */
