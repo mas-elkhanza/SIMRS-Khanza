@@ -72,8 +72,8 @@ public final class DaftarBimbinganRohani extends javax.swing.JDialog {
     public DaftarBimbinganRohani(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-        this.setLocation(8, 1);
-        setSize(628, 674);
+        setUndecorated(true);
+        setResizable(false);
 
         tabMode = new DefaultTableModel(null, KOLOM) {
             @Override
