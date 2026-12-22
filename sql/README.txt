@@ -99,3 +99,13 @@ CARA MENJALANKAN SKRIP
   Semua skrip aman dijalankan berulang (CREATE TABLE IF NOT EXISTS, ADD COLUMN IF NOT EXISTS,
   atau dicek lewat information_schema). Butuh MariaDB 10.0.2 ke atas (diuji di 10.11).
   Cadangkan database sebelum menjalankan. Skrip membutuhkan hak ALTER/CREATE/DROP FOREIGN KEY.
+
+PEMERIKSAAN SETELAH 9_update_upstream/02 (INSERT form ini posisional, jumlah kolom harus tepat)
+  Jalankan di database yang dipakai aplikasi; hasilnya harus persis seperti kolom "harus":
+      SELECT table_name, COUNT(*) AS jumlah_kolom FROM information_schema.columns
+      WHERE table_schema = DATABASE()
+        AND table_name IN ('penilaian_awal_keperawatan_kebidanan_ranap','penilaian_awal_keperawatan_ranap','laporan_operasi')
+      GROUP BY table_name;
+  penilaian_awal_keperawatan_kebidanan_ranap harus 237, penilaian_awal_keperawatan_ranap harus 257, laporan_operasi harus 16.
+  Kurang dari itu: jalankan 02_kolom_baru_upstream.sql. Lebih dari itu: ada kolom tambahan lain di DB itu,
+  periksa dulu; aplikasi akan gagal simpan dengan pesan "Column count doesn't match value count".
