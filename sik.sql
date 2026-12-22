@@ -41783,6 +41783,24 @@ CREATE TABLE `skrining_tolac` (
   `edukasi_diberikan` enum('Ya','Tidak') DEFAULT NULL,
   `keterangan` varchar(100) NOT NULL,
   `kd_dokter` varchar(15) DEFAULT NULL,
+  `id_condition_diagnosa` varchar(40) DEFAULT '',
+  `id_observation_gpa` varchar(40) DEFAULT '',
+  `id_observation_riwayat_sc` varchar(40) DEFAULT '',
+  `id_observation_pervaginam` varchar(40) DEFAULT '',
+  `id_observation_tbj` varchar(40) DEFAULT '',
+  `id_observation_presentasi_janin` varchar(40) DEFAULT '',
+  `id_observation_inklusi_riwayat_sc` varchar(40) DEFAULT '',
+  `id_observation_inklusi_panggul` varchar(40) DEFAULT '',
+  `id_observation_inklusi_janin` varchar(40) DEFAULT '',
+  `id_observation_inklusi_tbj` varchar(40) DEFAULT '',
+  `id_observation_eksklusi_klasik` varchar(40) DEFAULT '',
+  `id_observation_eksklusi_sc2x` varchar(40) DEFAULT '',
+  `id_observation_eksklusi_plasenta` varchar(40) DEFAULT '',
+  `id_observation_edukasi` varchar(40) DEFAULT '',
+  `id_observation_keterangan` varchar(40) DEFAULT '',
+  `id_observation_dokter` varchar(40) DEFAULT '',
+  `id_careplan_kesimpulan` varchar(40) DEFAULT '',
+  `id_composition` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`),
   KEY `kd_dokter` (`kd_dokter`),
   CONSTRAINT `skrining_tolac_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `reg_periksa` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
@@ -41796,7 +41814,7 @@ CREATE TABLE `skrining_tolac` (
 
 LOCK TABLES `skrining_tolac` WRITE;
 /*!40000 ALTER TABLE `skrining_tolac` DISABLE KEYS */;
-INSERT INTO `skrining_tolac` VALUES ('2026/09/27/000001','2026-09-28 08:57:31','1','2','3','','4 tes','-','Tidak Pernah','5','6','Ya','Ya','Ya','Ya','Tidak','Tidak','Tidak','Kandidat TOLAC','Ya','7','D0000004');
+INSERT INTO `skrining_tolac` VALUES ('2026/09/27/000001','2026-09-28 08:57:31','1','2','3','','4 tes','-','Tidak Pernah','5','6','Ya','Ya','Ya','Ya','Tidak','Tidak','Tidak','Kandidat TOLAC','Ya','7','D0000004','','','','','','','','','','','','','','','','','','');
 /*!40000 ALTER TABLE `skrining_tolac` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -49971,4 +49989,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-22  8:40:34
+-- Dump completed on 2026-12-22  8:43:55
