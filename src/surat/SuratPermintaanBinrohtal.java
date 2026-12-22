@@ -231,6 +231,7 @@ public final class SuratPermintaanBinrohtal extends javax.swing.JDialog {
         BtnEdit = new widget.Button();
         BtnPrint = new widget.Button();
         BtnAll = new widget.Button();
+        BtnDaftar = new widget.Button();
         BtnKeluar = new widget.Button();
         panelGlass9 = new widget.panelisi();
         jLabel19 = new widget.Label();
@@ -628,6 +629,24 @@ public final class SuratPermintaanBinrohtal extends javax.swing.JDialog {
             }
         });
         panelGlass8.add(BtnAll);
+
+        BtnDaftar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Agenda-1-16x16.png"))); // NOI18N
+        BtnDaftar.setMnemonic('D');
+        BtnDaftar.setText("Daftar");
+        BtnDaftar.setToolTipText("Alt+D");
+        BtnDaftar.setName("BtnDaftar"); // NOI18N
+        BtnDaftar.setPreferredSize(new java.awt.Dimension(100, 30));
+        BtnDaftar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnDaftarActionPerformed(evt);
+            }
+        });
+        BtnDaftar.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                BtnDaftarKeyPressed(evt);
+            }
+        });
+        panelGlass8.add(BtnDaftar);
 
         BtnKeluar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
         BtnKeluar.setMnemonic('K');
@@ -1577,6 +1596,22 @@ public final class SuratPermintaanBinrohtal extends javax.swing.JDialog {
             Valid.pindah(evt, BtnCari, TPasien);
         }
 }//GEN-LAST:event_BtnAllKeyPressed
+
+    private void BtnDaftarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDaftarActionPerformed
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        DaftarBimbinganRohani form=new DaftarBimbinganRohani(null,false);
+        form.isCek();
+        form.setSize(this.getWidth(),this.getHeight());
+        form.setLocationRelativeTo(this);
+        form.setVisible(true);
+        this.setCursor(Cursor.getDefaultCursor());
+}//GEN-LAST:event_BtnDaftarActionPerformed
+
+    private void BtnDaftarKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnDaftarKeyPressed
+        if(evt.getKeyCode()==KeyEvent.VK_SPACE){
+            BtnDaftarActionPerformed(null);
+        }else{Valid.pindah(evt,BtnAll,BtnKeluar);}
+}//GEN-LAST:event_BtnDaftarKeyPressed
    
                                   
     private void tbObatMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tbObatMouseClicked
@@ -2133,6 +2168,7 @@ public final class SuratPermintaanBinrohtal extends javax.swing.JDialog {
     private widget.Button BtnCari;
     private widget.Button BtnClosePhrase;
     private widget.Button BtnCloseUrl;
+    private widget.Button BtnDaftar;
     private widget.Button BtnDokter;
     private widget.Button BtnDownloadBukaFile;
     private widget.Button BtnDownloadFile;
@@ -2398,6 +2434,7 @@ public final class SuratPermintaanBinrohtal extends javax.swing.JDialog {
         BtnHapus.setEnabled(akses.getpermintaan_binrohtal());
         BtnEdit.setEnabled(akses.getpermintaan_binrohtal());
         BtnPrint.setEnabled(akses.getpermintaan_binrohtal()); 
+        BtnDaftar.setEnabled(akses.getdaftar_bimbingan_rohani());
         if(akses.getjml2()>=1){
             NIK.setEditable(false);
             BtnPegawai.setEnabled(false);
