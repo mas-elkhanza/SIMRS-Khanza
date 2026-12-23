@@ -2068,7 +2068,7 @@
                           </Properties>
                           <Constraints>
                             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="0" y="580" width="196" height="23"/>
+                              <AbsoluteConstraints x="0" y="580" width="102" height="23"/>
                             </Constraint>
                           </Constraints>
                         </Component>
@@ -2101,7 +2101,7 @@
                           </Events>
                           <Constraints>
                             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="200" y="580" width="120" height="23"/>
+                              <AbsoluteConstraints x="106" y="580" width="120" height="23"/>
                             </Constraint>
                           </Constraints>
                         </Component>
@@ -2115,7 +2115,7 @@
                           </Events>
                           <Constraints>
                             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="324" y="580" width="180" height="23"/>
+                              <AbsoluteConstraints x="229" y="580" width="275" height="23"/>
                             </Constraint>
                           </Constraints>
                         </Component>
@@ -2126,7 +2126,7 @@
                           </Properties>
                           <Constraints>
                             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="508" y="580" width="78" height="23"/>
+                              <AbsoluteConstraints x="526" y="580" width="78" height="23"/>
                             </Constraint>
                           </Constraints>
                         </Component>
@@ -2146,7 +2146,7 @@
                           </Events>
                           <Constraints>
                             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="590" y="580" width="75" height="23"/>
+                              <AbsoluteConstraints x="608" y="580" width="80" height="23"/>
                             </Constraint>
                           </Constraints>
                         </Component>
@@ -2157,7 +2157,7 @@
                           </Properties>
                           <Constraints>
                             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="695" y="580" width="80" height="23"/>
+                              <AbsoluteConstraints x="695" y="580" width="75" height="23"/>
                             </Constraint>
                           </Constraints>
                         </Component>
@@ -2176,7 +2176,7 @@
                           </Events>
                           <Constraints>
                             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="779" y="580" width="75" height="23"/>
+                              <AbsoluteConstraints x="774" y="580" width="80" height="23"/>
                             </Constraint>
                           </Constraints>
                         </Component>

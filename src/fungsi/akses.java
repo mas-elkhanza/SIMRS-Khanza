@@ -275,7 +275,7 @@ public final class akses {
             pcra_icra_rekap_status_proyek=false,pcra_icra_jadwal_monitoring_konstruksi=false,pcra_icra_jadwal_monitoring_infeksi=false,pcra_icra_pengingat_monitoring_konstruksi=false,
             pcra_icra_pengingat_monitoring_infeksi=false,pcra_icra_analisis_temuan_konstruksi=false,pcra_icra_analisis_temuan_infeksi=false,pcra_icra_rekap_kinerja_kontraktor=false,
             pcra_icra_rekap_kepatuhan_konstruksi=false,pcra_icra_rekap_kepatuhan_infeksi=false,rekap_kepatuhan_kebersihan_tangan=false,skp_rekap_kepatuhan_petugas=false,
-            rekap_kepatuhan_bundle_hais=false,rekap_kepatuhan_audit_ppi=false,rekap_pasien_isolasi=false,penilaian_awal_keperawatan_invasif_non_bedah=false,penilaian_awal_fungsi_kognitif_moca_ina=false,penilaian_awal_keperawatan_intensif_dewasa=false,master_masalah_keperawatan_intensif=false,master_rencana_keperawatan_intensif=false,penilaian_awal_keperawatan_intensif_anak=false,master_masalah_keperawatan_intensif_anak=false,master_rencana_keperawatan_intensif_anak=false;
+            rekap_kepatuhan_bundle_hais=false,rekap_kepatuhan_audit_ppi=false,rekap_pasien_isolasi=false,penilaian_awal_keperawatan_invasif_non_bedah=false,penilaian_awal_fungsi_kognitif_moca_ina=false,penilaian_awal_keperawatan_intensif_dewasa=false,master_masalah_keperawatan_intensif=false,master_rencana_keperawatan_intensif=false,penilaian_awal_keperawatan_intensif_anak=false,master_masalah_keperawatan_intensif_anak=false,master_rencana_keperawatan_intensif_anak=false,penilaian_awal_keperawatan_intensif_neonatus=false,master_masalah_keperawatan_intensif_neonatus=false,master_rencana_keperawatan_intensif_neonatus=false;
     
     public static void setData(String user, String pass) {
         try {        
@@ -1570,6 +1570,9 @@ public final class akses {
                         akses.penilaian_awal_keperawatan_intensif_anak=true;
                         akses.master_masalah_keperawatan_intensif_anak=true;
                         akses.master_rencana_keperawatan_intensif_anak=true;
+                        akses.penilaian_awal_keperawatan_intensif_neonatus=true;
+                        akses.master_masalah_keperawatan_intensif_neonatus=true;
+                        akses.master_rencana_keperawatan_intensif_neonatus=true;
                     }else if(rs2.getRow()>=1){   
                         rs2.beforeFirst();
                         rs2.next();
@@ -2848,6 +2851,9 @@ public final class akses {
                         akses.penilaian_awal_keperawatan_intensif_anak=rs2.getBoolean("penilaian_awal_keperawatan_intensif_anak");
                         akses.master_masalah_keperawatan_intensif_anak=rs2.getBoolean("master_masalah_keperawatan_intensif_anak");
                         akses.master_rencana_keperawatan_intensif_anak=rs2.getBoolean("master_rencana_keperawatan_intensif_anak");
+                        akses.penilaian_awal_keperawatan_intensif_neonatus=rs2.getBoolean("penilaian_awal_keperawatan_intensif_neonatus");
+                        akses.master_masalah_keperawatan_intensif_neonatus=rs2.getBoolean("master_masalah_keperawatan_intensif_neonatus");
+                        akses.master_rencana_keperawatan_intensif_neonatus=rs2.getBoolean("master_rencana_keperawatan_intensif_neonatus");
                     }else if((rs.getRow()==0)&&(rs2.getRow()==0)){
                         setLogOut();
                     }
@@ -4148,6 +4154,9 @@ public final class akses {
         akses.penilaian_awal_keperawatan_intensif_anak=false;
         akses.master_masalah_keperawatan_intensif_anak=false;
         akses.master_rencana_keperawatan_intensif_anak=false;
+        akses.penilaian_awal_keperawatan_intensif_neonatus=false;
+        akses.master_masalah_keperawatan_intensif_neonatus=false;
+        akses.master_rencana_keperawatan_intensif_neonatus=false;
     }
     
     public static int getjml1() {return akses.jml1;}    
@@ -5465,4 +5474,7 @@ public final class akses {
     public static boolean getpenilaian_awal_keperawatan_intensif_anak(){return akses.penilaian_awal_keperawatan_intensif_anak;}
     public static boolean getmaster_masalah_keperawatan_intensif_anak(){return akses.master_masalah_keperawatan_intensif_anak;}
     public static boolean getmaster_rencana_keperawatan_intensif_anak(){return akses.master_rencana_keperawatan_intensif_anak;}
+    public static boolean getpenilaian_awal_keperawatan_intensif_neonatus(){return akses.penilaian_awal_keperawatan_intensif_neonatus;}
+    public static boolean getmaster_masalah_keperawatan_intensif_neonatus(){return akses.master_masalah_keperawatan_intensif_neonatus;}
+    public static boolean getmaster_rencana_keperawatan_intensif_neonatus(){return akses.master_rencana_keperawatan_intensif_neonatus;}
 }   
