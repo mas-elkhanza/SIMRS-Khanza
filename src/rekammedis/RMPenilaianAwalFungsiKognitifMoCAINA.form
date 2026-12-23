@@ -2352,7 +2352,7 @@
                           </Properties>
                           <Constraints>
                             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="0" y="740" width="880" height="1"/>
+                              <AbsoluteConstraints x="0" y="670" width="880" height="1"/>
                             </Constraint>
                           </Constraints>
                         </Component>
@@ -2364,18 +2364,7 @@
                           </Properties>
                           <Constraints>
                             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="10" y="740" width="380" height="23"/>
-                            </Constraint>
-                          </Constraints>
-                        </Component>
-                        <Component class="widget.Label" name="jLabel162">
-                          <Properties>
-                            <Property name="text" type="java.lang.String" value=":"/>
-                            <Property name="name" type="java.lang.String" value="jLabel162" noResource="true"/>
-                          </Properties>
-                          <Constraints>
-                            <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="0" y="760" width="196" height="23"/>
+                              <AbsoluteConstraints x="10" y="670" width="380" height="23"/>
                             </Constraint>
                           </Constraints>
                         </Component>
@@ -2387,7 +2376,7 @@
                           </Properties>
                           <Constraints>
                             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="44" y="760" width="146" height="23"/>
+                              <AbsoluteConstraints x="44" y="690" width="120" height="23"/>
                             </Constraint>
                           </Constraints>
                         </Component>
@@ -2411,7 +2400,7 @@
                           </Events>
                           <Constraints>
                             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="200" y="760" width="50" height="23"/>
+                              <AbsoluteConstraints x="165" y="690" width="50" height="23"/>
                             </Constraint>
                           </Constraints>
                         </Component>
@@ -2423,7 +2412,7 @@
                           </Properties>
                           <Constraints>
                             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="254" y="760" width="30" height="23"/>
+                              <AbsoluteConstraints x="220" y="690" width="30" height="23"/>
                             </Constraint>
                           </Constraints>
                         </Component>
@@ -2434,7 +2423,7 @@
                           </Properties>
                           <Constraints>
                             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="288" y="760" width="112" height="23"/>
+                              <AbsoluteConstraints x="238" y="690" width="112" height="23"/>
                             </Constraint>
                           </Constraints>
                         </Component>
@@ -2448,18 +2437,7 @@
                           </Events>
                           <Constraints>
                             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="404" y="760" width="450" height="23"/>
-                            </Constraint>
-                          </Constraints>
-                        </Component>
-                        <Component class="widget.Label" name="jLabel166">
-                          <Properties>
-                            <Property name="text" type="java.lang.String" value=":"/>
-                            <Property name="name" type="java.lang.String" value="jLabel166" noResource="true"/>
-                          </Properties>
-                          <Constraints>
-                            <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="0" y="790" width="196" height="23"/>
+                              <AbsoluteConstraints x="354" y="690" width="500" height="23"/>
                             </Constraint>
                           </Constraints>
                         </Component>
@@ -2471,7 +2449,7 @@
                           </Properties>
                           <Constraints>
                             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="44" y="790" width="146" height="23"/>
+                              <AbsoluteConstraints x="44" y="720" width="120" height="23"/>
                             </Constraint>
                           </Constraints>
                         </Component>
@@ -2493,7 +2471,7 @@
                           </Events>
                           <Constraints>
                             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="200" y="790" width="50" height="23"/>
+                              <AbsoluteConstraints x="165" y="720" width="50" height="23"/>
                             </Constraint>
                           </Constraints>
                         </Component>
@@ -2505,7 +2483,7 @@
                           </Properties>
                           <Constraints>
                             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="254" y="790" width="30" height="23"/>
+                              <AbsoluteConstraints x="220" y="720" width="30" height="23"/>
                             </Constraint>
                           </Constraints>
                         </Component>
@@ -2516,7 +2494,7 @@
                           </Properties>
                           <Constraints>
                             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="288" y="790" width="112" height="23"/>
+                              <AbsoluteConstraints x="238" y="720" width="112" height="23"/>
                             </Constraint>
                           </Constraints>
                         </Component>
@@ -2530,18 +2508,7 @@
                           </Events>
                           <Constraints>
                             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="404" y="790" width="450" height="23"/>
-                            </Constraint>
-                          </Constraints>
-                        </Component>
-                        <Component class="widget.Label" name="jLabel170">
-                          <Properties>
-                            <Property name="text" type="java.lang.String" value=":"/>
-                            <Property name="name" type="java.lang.String" value="jLabel170" noResource="true"/>
-                          </Properties>
-                          <Constraints>
-                            <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="0" y="820" width="196" height="23"/>
+                              <AbsoluteConstraints x="354" y="720" width="500" height="23"/>
                             </Constraint>
                           </Constraints>
                         </Component>
@@ -2553,7 +2520,7 @@
                           </Properties>
                           <Constraints>
                             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="44" y="820" width="146" height="23"/>
+                              <AbsoluteConstraints x="44" y="750" width="120" height="23"/>
                             </Constraint>
                           </Constraints>
                         </Component>
@@ -2578,7 +2545,7 @@
                           </Events>
                           <Constraints>
                             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="200" y="820" width="50" height="23"/>
+                              <AbsoluteConstraints x="165" y="750" width="50" height="23"/>
                             </Constraint>
                           </Constraints>
                         </Component>
@@ -2590,7 +2557,7 @@
                           </Properties>
                           <Constraints>
                             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="254" y="820" width="30" height="23"/>
+                              <AbsoluteConstraints x="220" y="750" width="30" height="23"/>
                             </Constraint>
                           </Constraints>
                         </Component>
@@ -2601,7 +2568,7 @@
                           </Properties>
                           <Constraints>
                             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="288" y="820" width="112" height="23"/>
+                              <AbsoluteConstraints x="238" y="750" width="112" height="23"/>
                             </Constraint>
                           </Constraints>
                         </Component>
@@ -2615,18 +2582,7 @@
                           </Events>
                           <Constraints>
                             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="404" y="820" width="450" height="23"/>
-                            </Constraint>
-                          </Constraints>
-                        </Component>
-                        <Component class="widget.Label" name="jLabel174">
-                          <Properties>
-                            <Property name="text" type="java.lang.String" value=":"/>
-                            <Property name="name" type="java.lang.String" value="jLabel174" noResource="true"/>
-                          </Properties>
-                          <Constraints>
-                            <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="0" y="850" width="196" height="23"/>
+                              <AbsoluteConstraints x="354" y="750" width="500" height="23"/>
                             </Constraint>
                           </Constraints>
                         </Component>
@@ -2638,7 +2594,7 @@
                           </Properties>
                           <Constraints>
                             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="44" y="850" width="146" height="23"/>
+                              <AbsoluteConstraints x="44" y="780" width="120" height="23"/>
                             </Constraint>
                           </Constraints>
                         </Component>
@@ -2660,7 +2616,7 @@
                           </Events>
                           <Constraints>
                             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="200" y="850" width="50" height="23"/>
+                              <AbsoluteConstraints x="165" y="780" width="50" height="23"/>
                             </Constraint>
                           </Constraints>
                         </Component>
@@ -2672,7 +2628,7 @@
                           </Properties>
                           <Constraints>
                             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="254" y="850" width="30" height="23"/>
+                              <AbsoluteConstraints x="220" y="780" width="30" height="23"/>
                             </Constraint>
                           </Constraints>
                         </Component>
@@ -2683,7 +2639,7 @@
                           </Properties>
                           <Constraints>
                             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="288" y="850" width="112" height="23"/>
+                              <AbsoluteConstraints x="238" y="780" width="112" height="23"/>
                             </Constraint>
                           </Constraints>
                         </Component>
@@ -2697,18 +2653,7 @@
                           </Events>
                           <Constraints>
                             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="404" y="850" width="450" height="23"/>
-                            </Constraint>
-                          </Constraints>
-                        </Component>
-                        <Component class="widget.Label" name="jLabel178">
-                          <Properties>
-                            <Property name="text" type="java.lang.String" value=":"/>
-                            <Property name="name" type="java.lang.String" value="jLabel178" noResource="true"/>
-                          </Properties>
-                          <Constraints>
-                            <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="0" y="880" width="196" height="23"/>
+                              <AbsoluteConstraints x="354" y="780" width="500" height="23"/>
                             </Constraint>
                           </Constraints>
                         </Component>
@@ -2720,7 +2665,7 @@
                           </Properties>
                           <Constraints>
                             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="44" y="880" width="146" height="23"/>
+                              <AbsoluteConstraints x="44" y="810" width="120" height="23"/>
                             </Constraint>
                           </Constraints>
                         </Component>
@@ -2741,7 +2686,7 @@
                           </Events>
                           <Constraints>
                             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="200" y="880" width="50" height="23"/>
+                              <AbsoluteConstraints x="165" y="810" width="50" height="23"/>
                             </Constraint>
                           </Constraints>
                         </Component>
@@ -2753,7 +2698,7 @@
                           </Properties>
                           <Constraints>
                             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="254" y="880" width="30" height="23"/>
+                              <AbsoluteConstraints x="220" y="810" width="30" height="23"/>
                             </Constraint>
                           </Constraints>
                         </Component>
@@ -2764,7 +2709,7 @@
                           </Properties>
                           <Constraints>
                             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="288" y="880" width="112" height="23"/>
+                              <AbsoluteConstraints x="238" y="810" width="112" height="23"/>
                             </Constraint>
                           </Constraints>
                         </Component>
@@ -2778,18 +2723,7 @@
                           </Events>
                           <Constraints>
                             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="404" y="880" width="450" height="23"/>
-                            </Constraint>
-                          </Constraints>
-                        </Component>
-                        <Component class="widget.Label" name="jLabel182">
-                          <Properties>
-                            <Property name="text" type="java.lang.String" value=":"/>
-                            <Property name="name" type="java.lang.String" value="jLabel182" noResource="true"/>
-                          </Properties>
-                          <Constraints>
-                            <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="0" y="910" width="196" height="23"/>
+                              <AbsoluteConstraints x="354" y="810" width="500" height="23"/>
                             </Constraint>
                           </Constraints>
                         </Component>
@@ -2801,7 +2735,7 @@
                           </Properties>
                           <Constraints>
                             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="44" y="910" width="146" height="23"/>
+                              <AbsoluteConstraints x="44" y="840" width="120" height="23"/>
                             </Constraint>
                           </Constraints>
                         </Component>
@@ -2825,7 +2759,7 @@
                           </Events>
                           <Constraints>
                             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="200" y="910" width="50" height="23"/>
+                              <AbsoluteConstraints x="165" y="840" width="50" height="23"/>
                             </Constraint>
                           </Constraints>
                         </Component>
@@ -2837,7 +2771,7 @@
                           </Properties>
                           <Constraints>
                             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="254" y="910" width="30" height="23"/>
+                              <AbsoluteConstraints x="220" y="840" width="30" height="23"/>
                             </Constraint>
                           </Constraints>
                         </Component>
@@ -2848,7 +2782,7 @@
                           </Properties>
                           <Constraints>
                             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="288" y="910" width="112" height="23"/>
+                              <AbsoluteConstraints x="238" y="840" width="112" height="23"/>
                             </Constraint>
                           </Constraints>
                         </Component>
@@ -2862,18 +2796,7 @@
                           </Events>
                           <Constraints>
                             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="404" y="910" width="450" height="23"/>
-                            </Constraint>
-                          </Constraints>
-                        </Component>
-                        <Component class="widget.Label" name="jLabel186">
-                          <Properties>
-                            <Property name="text" type="java.lang.String" value=":"/>
-                            <Property name="name" type="java.lang.String" value="jLabel186" noResource="true"/>
-                          </Properties>
-                          <Constraints>
-                            <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="0" y="940" width="196" height="23"/>
+                              <AbsoluteConstraints x="354" y="840" width="500" height="23"/>
                             </Constraint>
                           </Constraints>
                         </Component>
@@ -2885,7 +2808,7 @@
                           </Properties>
                           <Constraints>
                             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="44" y="940" width="146" height="23"/>
+                              <AbsoluteConstraints x="44" y="870" width="120" height="23"/>
                             </Constraint>
                           </Constraints>
                         </Component>
@@ -2910,7 +2833,7 @@
                           </Events>
                           <Constraints>
                             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="200" y="940" width="50" height="23"/>
+                              <AbsoluteConstraints x="165" y="870" width="50" height="23"/>
                             </Constraint>
                           </Constraints>
                         </Component>
@@ -2922,7 +2845,7 @@
                           </Properties>
                           <Constraints>
                             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="254" y="940" width="30" height="23"/>
+                              <AbsoluteConstraints x="220" y="870" width="30" height="23"/>
                             </Constraint>
                           </Constraints>
                         </Component>
@@ -2933,7 +2856,7 @@
                           </Properties>
                           <Constraints>
                             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="288" y="940" width="112" height="23"/>
+                              <AbsoluteConstraints x="238" y="870" width="112" height="23"/>
                             </Constraint>
                           </Constraints>
                         </Component>
@@ -2947,18 +2870,7 @@
                           </Events>
                           <Constraints>
                             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="404" y="940" width="450" height="23"/>
-                            </Constraint>
-                          </Constraints>
-                        </Component>
-                        <Component class="widget.Label" name="jLabel190">
-                          <Properties>
-                            <Property name="text" type="java.lang.String" value=":"/>
-                            <Property name="name" type="java.lang.String" value="jLabel190" noResource="true"/>
-                          </Properties>
-                          <Constraints>
-                            <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="0" y="970" width="196" height="23"/>
+                              <AbsoluteConstraints x="354" y="870" width="500" height="23"/>
                             </Constraint>
                           </Constraints>
                         </Component>
@@ -2970,7 +2882,7 @@
                           </Properties>
                           <Constraints>
                             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="44" y="970" width="146" height="23"/>
+                              <AbsoluteConstraints x="44" y="900" width="120" height="23"/>
                             </Constraint>
                           </Constraints>
                         </Component>
@@ -2984,7 +2896,7 @@
                           </Properties>
                           <Constraints>
                             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="200" y="970" width="50" height="23"/>
+                              <AbsoluteConstraints x="165" y="900" width="50" height="23"/>
                             </Constraint>
                           </Constraints>
                         </Component>
@@ -2996,7 +2908,7 @@
                           </Properties>
                           <Constraints>
                             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="254" y="970" width="30" height="23"/>
+                              <AbsoluteConstraints x="220" y="900" width="30" height="23"/>
                             </Constraint>
                           </Constraints>
                         </Component>
@@ -3019,7 +2931,7 @@
                           </Properties>
                           <Constraints>
                             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="0" y="1000" width="880" height="1"/>
+                              <AbsoluteConstraints x="0" y="930" width="880" height="1"/>
                             </Constraint>
                           </Constraints>
                         </Component>
@@ -3031,7 +2943,7 @@
                           </Properties>
                           <Constraints>
                             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="10" y="1000" width="380" height="23"/>
+                              <AbsoluteConstraints x="10" y="930" width="380" height="23"/>
                             </Constraint>
                           </Constraints>
                         </Component>
