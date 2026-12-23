@@ -387,7 +387,7 @@
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement stretchType="RelativeToBandHeight" x="135" y="1" width="81" height="13" uuid="cb600bc6-49c0-4047-8dd2-10424c554fcc">
-					<printWhenExpression><![CDATA[($F{temp5}!="" ? Boolean.TRUE:Boolean.FALSE)]]></printWhenExpression>
+					<printWhenExpression><![CDATA[$F{temp5} == null || (!$F{temp5}.equalsIgnoreCase("l") && !$F{temp5}.equalsIgnoreCase("h") && !$F{temp5}.equalsIgnoreCase("t"))]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Tahoma" size="10"/>

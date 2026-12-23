@@ -592,7 +592,7 @@
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="135" y="1" width="81" height="13" uuid="26e0642a-9a6c-43c5-8813-655499efcd44">
-					<printWhenExpression><![CDATA[($F{temp5}!="" ? Boolean.TRUE:Boolean.FALSE)]]></printWhenExpression>
+					<printWhenExpression><![CDATA[$F{temp5} == null || (!$F{temp5}.equalsIgnoreCase("l") && !$F{temp5}.equalsIgnoreCase("h") && !$F{temp5}.equalsIgnoreCase("t"))]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Tahoma" size="10"/>
