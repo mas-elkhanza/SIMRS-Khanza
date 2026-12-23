@@ -819,38 +819,47 @@ private void TanggalKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_T
                 pspasien=koneksi.prepareStatement(
                         "select pasien.no_rkm_medis,pasien.nm_pasien,pasien.jk,pasien.umur from pasien inner join reg_periksa on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                                 "where reg_periksa.no_rawat=?");
-                pspasien.setString(1,TNoRw.getText());
-                rspasien=pspasien.executeQuery();
-                while(rspasien.next()){
-                    Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
-                    for(i=0;i<tbObat.getRowCount();i++){
-                        Sequel.menyimpan("temporary","'"+i+"','"+
-                                tbObat.getValueAt(i,2).toString()+"','"+
-                                tbObat.getValueAt(i,3).toString()+"','"+
-                                tbObat.getValueAt(i,4).toString()+"','"+
-                                tbObat.getValueAt(i,5).toString()+"','"+
-                                tbObat.getValueAt(i,6).toString()+"','"+
-                                tbObat.getValueAt(i,7).toString()+"','"+
-                                tbObat.getValueAt(i,8).toString()+"','"+
-                                tbObat.getValueAt(i,9).toString()+"','"+
-                                tbObat.getValueAt(i,10).toString()+"','"+
-                                tbObat.getValueAt(i,11).toString()+"','"+
-                                tbObat.getValueAt(i,12).toString()+"','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Data User");
+                try {
+                    pspasien.setString(1,TNoRw.getText());
+                    rspasien=pspasien.executeQuery();
+                    while(rspasien.next()){
+                        Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
+                        for(i=0;i<tbObat.getRowCount();i++){
+                            Sequel.menyimpan("temporary","'"+i+"','"+
+                                    tbObat.getValueAt(i,2).toString()+"','"+
+                                    tbObat.getValueAt(i,3).toString()+"','"+
+                                    tbObat.getValueAt(i,4).toString()+"','"+
+                                    tbObat.getValueAt(i,5).toString()+"','"+
+                                    tbObat.getValueAt(i,6).toString()+"','"+
+                                    tbObat.getValueAt(i,7).toString()+"','"+
+                                    tbObat.getValueAt(i,8).toString()+"','"+
+                                    tbObat.getValueAt(i,9).toString()+"','"+
+                                    tbObat.getValueAt(i,10).toString()+"','"+
+                                    tbObat.getValueAt(i,11).toString()+"','"+
+                                    tbObat.getValueAt(i,12).toString()+"','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Data User");
+                        }
+                        Map<String, Object> param = new HashMap<>();
+                        param.put("norm",rspasien.getString("no_rkm_medis"));
+                        param.put("namapasien",rspasien.getString("nm_pasien"));
+                        param.put("jkel",rspasien.getString("jk"));
+                        param.put("umur",rspasien.getString("umur"));
+                        param.put("tanggal",Valid.SetTgl(Tanggal.getSelectedItem()+""));param.put("namars",akses.getnamars());
+                        param.put("alamatrs",akses.getalamatrs());
+                        param.put("kotars",akses.getkabupatenrs());
+                        param.put("propinsirs",akses.getpropinsirs());
+                        param.put("kontakrs",akses.getkontakrs());
+                        param.put("emailrs",akses.getemailrs());
+                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        Valid.MyReportqry("rptObatPasien.jasper","report","::[ Obat Keluar Masuk ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
                     }
-                    Map<String, Object> param = new HashMap<>();
-                    param.put("norm",rspasien.getString("no_rkm_medis"));
-                    param.put("namapasien",rspasien.getString("nm_pasien"));
-                    param.put("jkel",rspasien.getString("jk"));
-                    param.put("umur",rspasien.getString("umur"));
-                    param.put("tanggal",Valid.SetTgl(Tanggal.getSelectedItem()+""));param.put("namars",akses.getnamars());
-                    param.put("alamatrs",akses.getalamatrs());
-                    param.put("kotars",akses.getkabupatenrs());
-                    param.put("propinsirs",akses.getpropinsirs());
-                    param.put("kontakrs",akses.getkontakrs());
-                    param.put("emailrs",akses.getemailrs());   
-                    param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
-                    Valid.MyReportqry("rptObatPasien.jasper","report","::[ Obat Keluar Masuk ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
-                }                
+                } finally{
+                    if(rspasien!=null){
+                        rspasien.close();
+                    }
+                    if(pspasien!=null){
+                        pspasien.close();
+                    }
+                }
             } catch (Exception ex) {
                 System.out.println(ex);
             }

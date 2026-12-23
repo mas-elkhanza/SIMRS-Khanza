@@ -532,9 +532,7 @@ private void TTeksKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TTe
 
     private void prosesCari(String sql) {
         Valid.tabelKosong(tabMode);
-        try{
-            java.sql.Statement stat=koneksi.createStatement();
-            ResultSet rs=stat.executeQuery(sql);
+        try(java.sql.Statement stat=koneksi.createStatement();ResultSet rs=stat.executeQuery(sql)){
             while(rs.next()){
                 Object[] data={rs.getString(1),rs.getString(2),rs.getString(3)};
                 tabMode.addRow(data);
@@ -549,9 +547,11 @@ private void TTeksKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TTe
         if(row!= -1){
             TTeks.setText(tabMode.getValueAt(row,0).toString());
             YesNo.setSelectedItem(tabMode.getValueAt(row,1).toString());
-            try {
-                ResultSet hasil = koneksi.createStatement().executeQuery(
-                        "select gambar from runtextapotek where teks='"+tabMode.getValueAt(row,0).toString()+"'");
+            try (
+                java.sql.Statement stat = koneksi.createStatement();
+                ResultSet hasil = stat.executeQuery(
+                        "select gambar from runtextapotek where teks='"+tabMode.getValueAt(row,0).toString()+"'")
+            ) {
                 for (int I = 0; hasil.next(); I++) {
                     ((Painter) PhotoGambar).setImage(gambar(tabMode.getValueAt(row,0).toString()));
                     Blob blob = hasil.getBlob(1);
@@ -559,7 +559,6 @@ private void TTeksKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TTe
                         blob.getBytes(1, (int) (blob.length()))));
                     blob.free();
                 }
-                hasil.close();
             } catch (Exception ex) {
                 cetak(ex.toString());
             }

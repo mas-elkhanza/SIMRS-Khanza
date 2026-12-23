@@ -2513,7 +2513,7 @@ public final class RMChecklistKriteriaKeluarPICU extends javax.swing.JDialog {
             tbObat.setValueAt(TindakLanjut1.getSelectedItem().toString(),tbObat.getSelectedRow(),16);
             tbObat.setValueAt(TindakLanjut2.getSelectedItem().toString(),tbObat.getSelectedRow(),17);
             tbObat.setValueAt(TindakLanjut3.getSelectedItem().toString(),tbObat.getSelectedRow(),18);
-            tbObat.setValueAt(TindakLanjut3.getSelectedItem().toString(),tbObat.getSelectedRow(),19);
+            tbObat.setValueAt(TindakLanjut4.getSelectedItem().toString(),tbObat.getSelectedRow(),19);
             tbObat.setValueAt(Keputusan.getSelectedItem().toString(),tbObat.getSelectedRow(),20);
             tbObat.setValueAt(Keterangan.getText(),tbObat.getSelectedRow(),21);
             tbObat.setValueAt(KodePetugas.getText(),tbObat.getSelectedRow(),22);

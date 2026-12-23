@@ -2576,6 +2576,18 @@ private void ppPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                 if(pscari4 != null){
                     pscari4.close();
                 }
+                if(pscari5 != null){
+                    pscari5.close();
+                }
+                if(pscari6 != null){
+                    pscari6.close();
+                }
+                if(pscari7 != null){
+                    pscari7.close();
+                }
+                if(pscari8 != null){
+                    pscari8.close();
+                }
             }                
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
@@ -3045,6 +3057,18 @@ private void ppPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                 }
                 if(pscari4 != null){
                     pscari4.close();
+                }
+                if(pscari5 != null){
+                    pscari5.close();
+                }
+                if(pscari6 != null){
+                    pscari6.close();
+                }
+                if(pscari7 != null){
+                    pscari7.close();
+                }
+                if(pscari8 != null){
+                    pscari8.close();
                 }
             }
         }catch(Exception e){

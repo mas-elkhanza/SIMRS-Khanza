@@ -3067,7 +3067,7 @@ public final class RMHasilPemeriksaanEchoPediatrik extends javax.swing.JDialog {
             IVSS.setText(tbObat.getValueAt(tbObat.getSelectedRow(),22).toString());
             LVIDdextra.setText(tbObat.getValueAt(tbObat.getSelectedRow(),23).toString());
             LVIDsinistra.setText(tbObat.getValueAt(tbObat.getSelectedRow(),24).toString());
-            LVPWdextra.setText(tbObat.getValueAt(tbObat.getSelectedRow(),24).toString());
+            LVPWdextra.setText(tbObat.getValueAt(tbObat.getSelectedRow(),25).toString());
             LVPWsinistra.setText(tbObat.getValueAt(tbObat.getSelectedRow(),26).toString());
             EjectionFraction.setText(tbObat.getValueAt(tbObat.getSelectedRow(),27).toString());
             FractionShotening.setText(tbObat.getValueAt(tbObat.getSelectedRow(),28).toString());
@@ -3157,11 +3157,14 @@ public final class RMHasilPemeriksaanEchoPediatrik extends javax.swing.JDialog {
     }
 
     private void ganti() {
-        if(Sequel.mengedittf("hasil_pemeriksaan_echo_pediatrik","no_rawat=?","no_rawat=?,tanggal=?,kd_dokter=?,sistolik=?,diastolic=?,kontraktilitas=?,dimensi_ruang=?,katup=?,"+
-                "analisa_segmental=?,erap=?,lain_lain=?,kesimpulan=?",13,new String[]{
+        if(Sequel.mengedittf("hasil_pemeriksaan_echo_pediatrik","no_rawat=?","no_rawat=?,tanggal=?,kd_dokter=?,diagnosa_klinis=?,kiriman_dari=?,situs=?,av_va=?,drainase_vena_pulmonalis=?,katup_mitral=?,katup_aorta=?,"+
+                "katup_tricuspid=?,katup_pulmonal=?,katup_septum_atrium=?,katup_septum_ventrikal=?,katup_arkus_aorta=?,katup_keterangan_lainnya=?,ruang_jantung=?,mode_ivds=?,mode_ivss=?,"+
+                "mode_lvid_dextra=?,mode_lvid_sinistra=?,mode_lvpw_dextra=?,mode_lvpw_sinistra=?,mode_ejection_fraction=?,mode_fraction_shotening=?,doppler=?,kesimpulan=?,saran=?",29,new String[]{
                 TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Tanggal.getSelectedItem().toString().substring(11,19),KdDokter.getText(),
-                Situs.getText(),AVVA.getText(),Drainase.getText(),Tricuspid.getText(),Pulmonal.getText(),SeptumAtrium.getText(),
-                RuangJantung.getText(),Dopler.getText(),Kesimpulan.getText(),tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()
+                DiagnosaKlinis.getText(),KirimanDari.getText(),Situs.getText(),AVVA.getText(),Drainase.getText(),Mitral.getText(),Aorta.getText(),Tricuspid.getText(),
+                Pulmonal.getText(),SeptumAtrium.getText(),SeptumVentrikal.getText(),ArkusAorta.getText(),Lainlain.getText(),RuangJantung.getText(),
+                IVDS.getText(),IVSS.getText(),LVIDdextra.getText(),LVIDsinistra.getText(),LVPWdextra.getText(),LVPWsinistra.getText(),EjectionFraction.getText(),
+                FractionShotening.getText(),Dopler.getText(),Kesimpulan.getText(),Saran.getText(),tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()
             })==true){
                tbObat.setValueAt(TNoRw.getText(),tbObat.getSelectedRow(),0);
                 tbObat.setValueAt(TNoRM.getText(),tbObat.getSelectedRow(),1);
@@ -3188,7 +3191,7 @@ public final class RMHasilPemeriksaanEchoPediatrik extends javax.swing.JDialog {
                 tbObat.setValueAt(IVSS.getText(),tbObat.getSelectedRow(),22);
                 tbObat.setValueAt(LVIDdextra.getText(),tbObat.getSelectedRow(),23);
                 tbObat.setValueAt(LVIDsinistra.getText(),tbObat.getSelectedRow(),24);
-                tbObat.setValueAt(LVPWdextra.getText(),tbObat.getSelectedRow(),24);
+                tbObat.setValueAt(LVPWdextra.getText(),tbObat.getSelectedRow(),25);
                 tbObat.setValueAt(LVPWsinistra.getText(),tbObat.getSelectedRow(),26);
                 tbObat.setValueAt(EjectionFraction.getText(),tbObat.getSelectedRow(),27);
                 tbObat.setValueAt(FractionShotening.getText(),tbObat.getSelectedRow(),28);

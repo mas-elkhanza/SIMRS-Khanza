@@ -1488,23 +1488,23 @@ private void btnJenisActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
 
     private void getData() {
         if(tbJnsPerawatan.getSelectedRow()!= -1){
-            try {
-                PreparedStatement ps=koneksiDB.condb().prepareStatement(
+            try (PreparedStatement ps=koneksiDB.condb().prepareStatement(
                        "select inventaris_barang.kode_barang, inventaris_barang.nama_barang, inventaris_barang.jml_barang, "+
                        "inventaris_barang.kode_produsen, inventaris_barang.id_merk, inventaris_barang.thn_produksi, inventaris_barang.isbn,"+
-                       "inventaris_barang.id_kategori, inventaris_barang.id_jenis from inventaris_barang where inventaris_barang.kode_barang=? ");
+                       "inventaris_barang.id_kategori, inventaris_barang.id_jenis from inventaris_barang where inventaris_barang.kode_barang=? ")) {
                 ps.setString(1,tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),0).toString());
-                ResultSet rs=ps.executeQuery();
-                if(rs.next()){
-                    kode_barang.setText(rs.getString("kode_barang"));
-                    nama_barang.setText(rs.getString("nama_barang"));
-                    jml_barang.setText(rs.getString("jml_barang"));
-                    kode_produsen.setText(rs.getString("kode_produsen"));
-                    id_merk.setText(rs.getString("id_merk"));
-                    thn_produksi.setSelectedItem(rs.getString("thn_produksi"));
-                    isbn.setText(rs.getString("isbn"));
-                    id_kategori.setText(rs.getString("id_kategori"));
-                    id_jenis.setText(rs.getString("id_jenis"));
+                try (ResultSet rs=ps.executeQuery()) {
+                    if(rs.next()){
+                        kode_barang.setText(rs.getString("kode_barang"));
+                        nama_barang.setText(rs.getString("nama_barang"));
+                        jml_barang.setText(rs.getString("jml_barang"));
+                        kode_produsen.setText(rs.getString("kode_produsen"));
+                        id_merk.setText(rs.getString("id_merk"));
+                        thn_produksi.setSelectedItem(rs.getString("thn_produksi"));
+                        isbn.setText(rs.getString("isbn"));
+                        id_kategori.setText(rs.getString("id_kategori"));
+                        id_jenis.setText(rs.getString("id_jenis"));
+                    }
                 }
                 nama_produsen.setText(tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),3).toString());
                 nm_merk.setText(tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),4).toString());

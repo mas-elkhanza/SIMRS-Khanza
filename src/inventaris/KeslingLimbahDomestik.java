@@ -641,7 +641,7 @@ public final class KeslingLimbahDomestik extends javax.swing.JDialog {
         }else{ 
             if(tbObat.getSelectedRow()> -1){
                 if(Sequel.mengedittf("kesling_limbah_domestik","nip=? and tanggal=?","nip=?,tanggal=?,jumlahlimbah=?,tanggalangkut=?,keterangan=?",7,new String[]{
-                        KdPetugas.getText(),Valid.SetTgl(TanggalAngkut.getSelectedItem()+"")+" "+TanggalAngkut.getSelectedItem().toString().substring(11,19),
+                        KdPetugas.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Tanggal.getSelectedItem().toString().substring(11,19),
                         Jumlah.getText(),Valid.SetTgl(TanggalAngkut.getSelectedItem()+"")+" "+TanggalAngkut.getSelectedItem().toString().substring(11,19),Keterangan.getText(),tbObat.getValueAt(tbObat.getSelectedRow(),1).toString(),
                         tbObat.getValueAt(tbObat.getSelectedRow(),3).toString()
                     })==true){

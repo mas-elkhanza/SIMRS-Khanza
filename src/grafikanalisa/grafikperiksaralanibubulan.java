@@ -67,9 +67,10 @@ public class grafikperiksaralanibubulan extends JDialog {
           DefaultCategoryDataset result = new DefaultCategoryDataset();
           String series1 = "Registrasi Perbulan";
           
-            try {
+            try (
                 Statement stat = koneksiDB.condb().createStatement();
-                ResultSet rs = stat.executeQuery(symbol);
+                ResultSet rs = stat.executeQuery(symbol)
+                ) {
                 while (rs.next()) {
                     String tksbr=rs.getString(1)+"("+rs.getString(2)+")";
                     double field1=rs.getDouble(2);
@@ -88,9 +89,10 @@ public class grafikperiksaralanibubulan extends JDialog {
             DefaultCategoryDataset result = new DefaultCategoryDataset();
             String series1 = "Registrasi Perbulan";             
 
-            try {
+            try (
                 Statement stat = koneksiDB.condb().createStatement();
-                ResultSet rs = stat.executeQuery(symbol);
+                ResultSet rs = stat.executeQuery(symbol)
+                ) {
                 while (rs.next()) {
                     String tksbr=rs.getString(1)+"("+rs.getString(2)+")";
                     double field1=rs.getDouble(2);

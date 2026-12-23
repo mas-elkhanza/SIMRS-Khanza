@@ -826,6 +826,19 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
     @Override
     public void dispose() {
         executor.shutdownNow();
+        try {
+            if(pstanggal!=null){
+                pstanggal.close();
+            }
+            if(psradiologi!=null){
+                psradiologi.close();
+            }
+            if(psusg!=null){
+                psusg.close();
+            }
+        } catch (Exception e) {
+            System.out.println("Notifikasi : "+e);
+        }
         super.dispose();
     }
 }

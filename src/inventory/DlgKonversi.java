@@ -937,9 +937,7 @@ public final class DlgKonversi extends javax.swing.JDialog {
 
     private void prosesCari(String sql) {
         Valid.tabelKosong(tabMode);
-        try{
-            java.sql.Statement stat=koneksiDB.condb().createStatement();
-            ResultSet rs=stat.executeQuery(sql);
+        try(java.sql.Statement stat=koneksiDB.condb().createStatement();ResultSet rs=stat.executeQuery(sql)){
             while(rs.next()){
                 String[] data={rs.getString(1),
                                rs.getString(2),

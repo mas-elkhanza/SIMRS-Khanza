@@ -5451,7 +5451,7 @@ public final class InhealthCekEligibilitas extends javax.swing.JDialog {
         Sequel.queryu4("insert ignore into kelurahan values(?,?)",2,new String[]{"0",Kelurahan.getText()});
         Sequel.queryu4("insert ignore into kecamatan values(?,?)",2,new String[]{"0",Kecamatan.getText()});
         Sequel.queryu4("insert ignore into kabupaten values(?,?)",2,new String[]{"0",Kabupaten.getText()});
-        Sequel.queryu4("insert into penjab values(?,?)",2,new String[]{Kdpnj.getText(),nmpnj.getText()});
+        Sequel.queryu4("insert into penjab values(?,?,'-','-','-','-','1')",2,new String[]{Kdpnj.getText(),nmpnj.getText()});
         Sequel.queryu4("insert ignore into propinsi values(?,?)",2,new String[]{"0",Propinsi.getText()});
         
         if(statuspasien.equals("baru")){

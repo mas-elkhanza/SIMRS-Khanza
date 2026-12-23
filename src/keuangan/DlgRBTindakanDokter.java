@@ -1462,6 +1462,79 @@ private void ppTampilkanPasienBtnPrintActionPerformed(java.awt.event.ActionEvent
     @Override
     public void dispose() {
         executor.shutdownNow();
+        try {
+            if(psdokter!=null){
+                psdokter.close();
+            }
+            if(pstindakan!=null){
+                pstindakan.close();
+            }
+            if(pstindakan2!=null){
+                pstindakan2.close();
+            }
+            if(psobat!=null){
+                psobat.close();
+            }
+            if(psobatlangsung!=null){
+                psobatlangsung.close();
+            }
+            if(pstambahan!=null){
+                pstambahan.close();
+            }
+            if(pspotongan!=null){
+                pspotongan.close();
+            }
+            if(pslaborat!=null){
+                pslaborat.close();
+            }
+            if(psitemlaborat!=null){
+                psitemlaborat.close();
+            }
+            if(psradiologi!=null){
+                psradiologi.close();
+            }
+            if(psdetaillaborat!=null){
+                psdetaillaborat.close();
+            }
+            if(psdetailradiologi!=null){
+                psdetailradiologi.close();
+            }
+            if(psdetailitemlaborat!=null){
+                psdetailitemlaborat.close();
+            }
+            if(pspasien!=null){
+                pspasien.close();
+            }
+            if(psdetailtindakan!=null){
+                psdetailtindakan.close();
+            }
+            if(psdetailtindakan2!=null){
+                psdetailtindakan2.close();
+            }
+            if(psdetailobat!=null){
+                psdetailobat.close();
+            }
+            if(psdetailobatlangsung!=null){
+                psdetailobatlangsung.close();
+            }
+            if(psdetailtambahan!=null){
+                psdetailtambahan.close();
+            }
+            if(psdetailpotongan!=null){
+                psdetailpotongan.close();
+            }
+            if(psregistrasi!=null){
+                psregistrasi.close();
+            }
+            if(psdetailregistrasi!=null){
+                psdetailregistrasi.close();
+            }
+            if(pscarabayar!=null){
+                pscarabayar.close();
+            }
+        } catch (Exception e) {
+            System.out.println("Notifikasi : "+e);
+        }
         super.dispose();
     }
 }

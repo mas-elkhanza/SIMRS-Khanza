@@ -2461,8 +2461,8 @@ private void normKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_norm
                 if(rs!=null){
                     rs.close();
                 }
-                if(ps!=null){
-                    ps.close();
+                if(ps4!=null){
+                    ps4.close();
                 }
             }                
         }catch(Exception e){

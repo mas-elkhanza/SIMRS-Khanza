@@ -73,11 +73,12 @@ public class grafiklahirbulan extends JDialog {
           String series1 = "Kelahiran Perbulan Bayi";
           String series2 = "Kelahiran Perbulan";
 
-            try {
+            try (
                 Statement stat = koneksiDB.condb().createStatement();
                 ResultSet rs = stat.executeQuery("SELECT DATE_FORMAT(tgl_lahir, '%Y-%m'),count(DATE_FORMAT(tgl_lahir, '%Y-%m')) as jumlah  FROM pasien_bayi "+
                         "inner join pasien on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis"+
-                " "+symbol+" group by DATE_FORMAT(tgl_lahir, '%Y-%m')");
+                " "+symbol+" group by DATE_FORMAT(tgl_lahir, '%Y-%m')")
+                ) {
                 while (rs.next()) {
                     String tksbr=rs.getString(1)+"("+rs.getString(2)+")";
                     double field1=rs.getDouble(2);
@@ -103,11 +104,12 @@ public class grafiklahirbulan extends JDialog {
              String series1 = "Kelahiran Perbulan Bayi";
              String series2 = "Kelahiran Perbulan";
 
-             try {
+             try (
                 Statement stat = koneksiDB.condb().createStatement();
                 ResultSet rs = stat.executeQuery("SELECT DATE_FORMAT(tgl_lahir, '%Y-%m'),count(DATE_FORMAT(tgl_lahir, '%Y-%m')) as jumlah  FROM pasien_bayi "+
                         "inner join pasien on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis"+
-                " "+symbol+" group by DATE_FORMAT(tgl_lahir, '%Y-%m')");
+                " "+symbol+" group by DATE_FORMAT(tgl_lahir, '%Y-%m')")
+                ) {
                 while (rs.next()) {
                     String tksbr=rs.getString(1)+"("+rs.getString(2)+")";
                     double field1=rs.getDouble(2);

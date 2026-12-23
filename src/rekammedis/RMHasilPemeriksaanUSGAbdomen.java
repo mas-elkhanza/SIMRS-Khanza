@@ -2650,7 +2650,7 @@ public final class RMHasilPemeriksaanUSGAbdomen extends javax.swing.JDialog {
             })==true){
                 tabMode.addRow(new Object[]{
                     TNoRw.getText(),TNoRM.getText(),TPasien.getText(),TglLahir.getText(),KdDokter.getText(),NmDokter.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Tanggal.getSelectedItem().toString().substring(11,19),
-                    KirimanDari.getText(),DiagnosaKlinis.getText(),KirimanDari.getText(),Esofagus.getText(),Colon.getText(),Gaster.getText(),Hepar.getText(),GallBlader.getText(),Lien.getText(),Pancreas.getText(),
+                    KirimanDari.getText(),DiagnosaKlinis.getText(),Esofagus.getText(),Colon.getText(),Gaster.getText(),Hepar.getText(),GallBlader.getText(),Lien.getText(),Pancreas.getText(),
                     GinjalDextra.getText(),GinjalSinistra.getText(),Kesimpulan.getText()
                 });
                 emptTeks();

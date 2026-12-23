@@ -3105,7 +3105,7 @@ public final class RMChecklistPostOperasi extends javax.swing.JDialog {
             NmPetugasAnest.setText(tbObat.getValueAt(tbObat.getSelectedRow(),37).toString());
             Valid.SetTgl2(Tanggal,tbObat.getValueAt(tbObat.getSelectedRow(),5).toString());
             if(!tbObat.getValueAt(tbObat.getSelectedRow(),25).toString().equals("")){
-                Valid.SetTgl2(Tanggal,tbObat.getValueAt(tbObat.getSelectedRow(),25).toString());
+                Valid.SetTgl2(TanggalKateter,tbObat.getValueAt(tbObat.getSelectedRow(),25).toString());
             }
         }
     }

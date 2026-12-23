@@ -77,11 +77,12 @@ public class grafikperiksaperhari extends JDialog {
           String series1 = "Tanggal";
           String series2 = "Tanggal";
 
-            try {
+            try (
                 Statement stat = koneksiDB.condb().createStatement();
                 ResultSet rs = stat.executeQuery("select DATE_FORMAT(reg_periksa.tgl_registrasi, '%y-%m-%d'),count(DATE_FORMAT(reg_periksa.tgl_registrasi, '%y-%m-%d')) as jumlah "+
                    "from reg_periksa  "+
-                   symbol+" group by DATE_FORMAT(reg_periksa.tgl_registrasi, '%y-%m-%d')");
+                   symbol+" group by DATE_FORMAT(reg_periksa.tgl_registrasi, '%y-%m-%d')")
+                ) {
                 while (rs.next()) {
                     String tksbr=rs.getString(1)+"("+rs.getString(2)+")";
                     double field1=rs.getDouble(2);
@@ -107,11 +108,12 @@ public class grafikperiksaperhari extends JDialog {
              String series1 = "Tanggal";
              String series2 = "Tanggal";
 
-             try {
+             try (
                 Statement stat = koneksiDB.condb().createStatement();
                 ResultSet rs = stat.executeQuery("select DATE_FORMAT(reg_periksa.tgl_registrasi, '%y-%m-%d'),count(DATE_FORMAT(reg_periksa.tgl_registrasi, '%y-%m-%d')) as jumlah "+
                    "from reg_periksa  "+
-                   symbol+" group by DATE_FORMAT(reg_periksa.tgl_registrasi, '%y-%m-%d')");
+                   symbol+" group by DATE_FORMAT(reg_periksa.tgl_registrasi, '%y-%m-%d')")
+                ) {
                 while (rs.next()) {
                     String tksbr=rs.getString(1)+"("+rs.getString(2)+")";
                     double field1=rs.getDouble(2);

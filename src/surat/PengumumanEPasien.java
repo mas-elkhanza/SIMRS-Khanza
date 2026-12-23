@@ -603,7 +603,7 @@ public final class PengumumanEPasien extends javax.swing.JDialog {
                         tbObat.setValueAt(KdPetugas.getText(),tbObat.getSelectedRow(),1);
                         tbObat.setValueAt(NmPetugas.getText(),tbObat.getSelectedRow(),2);
                         tbObat.setValueAt(Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Tanggal.getSelectedItem().toString().substring(11,19),tbObat.getSelectedRow(),3);
-                        tbObat.setValueAt(Pengumuman.getText(),tbObat.getSelectedRow(),3);
+                        tbObat.setValueAt(Pengumuman.getText(),tbObat.getSelectedRow(),4);
                         emptTeks();
                 }
             }

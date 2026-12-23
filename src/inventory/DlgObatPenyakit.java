@@ -622,9 +622,10 @@ public final class DlgObatPenyakit extends javax.swing.JDialog {
         }else if(TRef.getText().trim().equals("")){
             Valid.textKosong(TRef,"Referensi/Sumber Informasi");
         }else{
-            try{
+            try(
                 java.sql.Statement stat=koneksi.createStatement();
-                ResultSet rs=stat.executeQuery("select * from obat_penyakit where kd_penyakit='"+kdpenyakit.getText()+"' and kode_brng='"+kdobat.getText()+"'");
+                ResultSet rs=stat.executeQuery("select * from obat_penyakit where kd_penyakit='"+kdpenyakit.getText()+"' and kode_brng='"+kdobat.getText()+"'")
+            ){
                 rs.last();
                 if(rs.getRow()>=1){
                     JOptionPane.showMessageDialog(null,"Maaf, gagal menyimpan. Ada data yang sama disimpan sebelumnya...!");

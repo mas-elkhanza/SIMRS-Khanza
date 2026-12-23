@@ -82,10 +82,11 @@ public class grafikibu extends JDialog {
           String series1 = "Status Keinginan";
           String series2 = "Pendidikan";
 
-            try {
+            try (
                 Statement stat = koneksiDB.condb().createStatement();
                 ResultSet rs = stat.executeQuery("SELECT stts_ingin,count(stts_ingin) as ingin  FROM pasien_ibu "+
-                " "+symbol+" group by stts_ingin");
+                " "+symbol+" group by stts_ingin")
+                ) {
                 while (rs.next()) {
                     String tksbr=rs.getString(1)+"("+rs.getString(2)+")";
                     double luas=rs.getDouble(2);
@@ -112,10 +113,11 @@ public class grafikibu extends JDialog {
              String series1 = "Status Keinginan";
              String series2 = "Pendidikan";
 
-             try {
+             try (
                 Statement stat = koneksiDB.condb().createStatement();
                 ResultSet rs = stat.executeQuery("SELECT stts_ingin,count(stts_ingin) as ingin FROM pasien_ibu "+
-                " "+symbol+" group by stts_ingin");
+                " "+symbol+" group by stts_ingin")
+                ) {
                 while (rs.next()) {
                     String tksbr=rs.getString(1)+"("+rs.getString(2)+")";
                     double luas=rs.getDouble(2);

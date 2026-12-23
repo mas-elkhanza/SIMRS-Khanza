@@ -2830,9 +2830,9 @@ public final class RMChecklistKriteriaMasukNICU extends javax.swing.JDialog {
             tbObat.setValueAt(Kardio1.getSelectedItem().toString(),tbObat.getSelectedRow(),13);
             tbObat.setValueAt(Kardio2.getSelectedItem().toString(),tbObat.getSelectedRow(),14);
             tbObat.setValueAt(Kardio3.getSelectedItem().toString(),tbObat.getSelectedRow(),15);
-            tbObat.setValueAt(Neuro1.getSelectedItem().toString(),tbObat.getSelectedRow(),15);
-            tbObat.setValueAt(Neuro2.getSelectedItem().toString(),tbObat.getSelectedRow(),16);
-            tbObat.setValueAt(Neuro3.getSelectedItem().toString(),tbObat.getSelectedRow(),17);
+            tbObat.setValueAt(Neuro1.getSelectedItem().toString(),tbObat.getSelectedRow(),16);
+            tbObat.setValueAt(Neuro2.getSelectedItem().toString(),tbObat.getSelectedRow(),17);
+            tbObat.setValueAt(Neuro3.getSelectedItem().toString(),tbObat.getSelectedRow(),18);
             tbObat.setValueAt(Metabolik1.getSelectedItem().toString(),tbObat.getSelectedRow(),19);
             tbObat.setValueAt(Metabolik2.getSelectedItem().toString(),tbObat.getSelectedRow(),20);
             tbObat.setValueAt(Metabolik3.getSelectedItem().toString(),tbObat.getSelectedRow(),21);

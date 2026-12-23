@@ -562,8 +562,8 @@ public final class RMPenilaianAwalFungsiKognitifMoCAINA extends javax.swing.JDia
         jSeparator5 = new javax.swing.JSeparator();
         jLabel193 = new widget.Label();
         jLabel194 = new widget.Label();
-        jLabel195 = new widget.Label();
         TambahanPendidikan = new widget.ComboBox();
+        jLabel195 = new widget.Label();
         jLabel196 = new widget.Label();
         jLabel197 = new widget.Label();
         SkorAkhir = new widget.TextBox();
@@ -573,8 +573,8 @@ public final class RMPenilaianAwalFungsiKognitifMoCAINA extends javax.swing.JDia
         jLabel200 = new widget.Label();
         HasilSkrining = new widget.TextBox();
         jLabel201 = new widget.Label();
-        jLabel202 = new widget.Label();
         AcuanCutOff = new widget.TextBox();
+        jLabel202 = new widget.Label();
         jSeparator6 = new javax.swing.JSeparator();
         jLabel203 = new widget.Label();
         jLabel204 = new widget.Label();
@@ -1086,7 +1086,7 @@ public final class RMPenilaianAwalFungsiKognitifMoCAINA extends javax.swing.JDia
         label11.setBounds(658, 10, 52, 23);
 
         TglAsuhan.setForeground(new java.awt.Color(50, 70, 50));
-        TglAsuhan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "22-12-2026 08:42:55" }));
+        TglAsuhan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "23-12-2026 21:21:03" }));
         TglAsuhan.setDisplayFormat("dd-MM-yyyy HH:mm:ss");
         TglAsuhan.setName("TglAsuhan"); // NOI18N
         TglAsuhan.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -2195,13 +2195,7 @@ public final class RMPenilaianAwalFungsiKognitifMoCAINA extends javax.swing.JDia
         jLabel194.setText(":");
         jLabel194.setName("jLabel194"); // NOI18N
         FormInput.add(jLabel194);
-        jLabel194.setBounds(0, 950, 196, 23);
-
-        jLabel195.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel195.setText("Tambahan Pendidikan");
-        jLabel195.setName("jLabel195"); // NOI18N
-        FormInput.add(jLabel195);
-        jLabel195.setBounds(44, 950, 146, 23);
+        jLabel194.setBounds(0, 950, 158, 23);
 
         TambahanPendidikan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "0", "1" }));
         TambahanPendidikan.setName("TambahanPendidikan"); // NOI18N
@@ -2216,35 +2210,41 @@ public final class RMPenilaianAwalFungsiKognitifMoCAINA extends javax.swing.JDia
             }
         });
         FormInput.add(TambahanPendidikan);
-        TambahanPendidikan.setBounds(200, 950, 50, 23);
+        TambahanPendidikan.setBounds(162, 950, 50, 23);
+
+        jLabel195.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel195.setText("Tambahan Pendidikan");
+        jLabel195.setName("jLabel195"); // NOI18N
+        FormInput.add(jLabel195);
+        jLabel195.setBounds(44, 950, 146, 23);
 
         jLabel196.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel196.setText("Poin");
         jLabel196.setName("jLabel196"); // NOI18N
         FormInput.add(jLabel196);
-        jLabel196.setBounds(254, 950, 30, 23);
+        jLabel196.setBounds(214, 950, 30, 23);
 
         jLabel197.setText("Skor Akhir :");
         jLabel197.setName("jLabel197"); // NOI18N
         FormInput.add(jLabel197);
-        jLabel197.setBounds(288, 950, 112, 23);
+        jLabel197.setBounds(250, 950, 80, 23);
 
         SkorAkhir.setEditable(false);
         SkorAkhir.setHighlighter(null);
         SkorAkhir.setName("SkorAkhir"); // NOI18N
         FormInput.add(SkorAkhir);
-        SkorAkhir.setBounds(404, 950, 50, 23);
+        SkorAkhir.setBounds(334, 950, 50, 23);
 
         jLabel198.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel198.setText("/ 30");
         jLabel198.setName("jLabel198"); // NOI18N
         FormInput.add(jLabel198);
-        jLabel198.setBounds(458, 950, 30, 23);
+        jLabel198.setBounds(387, 950, 30, 23);
 
         jLabel199.setText("Cut-off :");
         jLabel199.setName("jLabel199"); // NOI18N
         FormInput.add(jLabel199);
-        jLabel199.setBounds(492, 950, 64, 23);
+        jLabel199.setBounds(417, 950, 64, 23);
 
         CutOff.setFocusTraversalPolicyProvider(true);
         CutOff.setName("CutOff"); // NOI18N
@@ -2257,29 +2257,23 @@ public final class RMPenilaianAwalFungsiKognitifMoCAINA extends javax.swing.JDia
             }
         });
         FormInput.add(CutOff);
-        CutOff.setBounds(560, 950, 40, 23);
+        CutOff.setBounds(485, 950, 40, 23);
 
         jLabel200.setText("Hasil Skrining :");
         jLabel200.setName("jLabel200"); // NOI18N
         FormInput.add(jLabel200);
-        jLabel200.setBounds(604, 950, 86, 23);
+        jLabel200.setBounds(547, 950, 86, 23);
 
         HasilSkrining.setEditable(false);
         HasilSkrining.setHighlighter(null);
         HasilSkrining.setName("HasilSkrining"); // NOI18N
         FormInput.add(HasilSkrining);
-        HasilSkrining.setBounds(694, 950, 160, 23);
+        HasilSkrining.setBounds(637, 950, 217, 23);
 
         jLabel201.setText(":");
         jLabel201.setName("jLabel201"); // NOI18N
         FormInput.add(jLabel201);
-        jLabel201.setBounds(0, 980, 196, 23);
-
-        jLabel202.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel202.setText("Acuan Cut-off");
-        jLabel202.setName("jLabel202"); // NOI18N
-        FormInput.add(jLabel202);
-        jLabel202.setBounds(44, 980, 146, 23);
+        jLabel201.setBounds(0, 980, 119, 23);
 
         AcuanCutOff.setFocusTraversalPolicyProvider(true);
         AcuanCutOff.setName("AcuanCutOff"); // NOI18N
@@ -2289,7 +2283,13 @@ public final class RMPenilaianAwalFungsiKognitifMoCAINA extends javax.swing.JDia
             }
         });
         FormInput.add(AcuanCutOff);
-        AcuanCutOff.setBounds(200, 980, 654, 23);
+        AcuanCutOff.setBounds(123, 980, 731, 23);
+
+        jLabel202.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel202.setText("Acuan Cut-off");
+        jLabel202.setName("jLabel202"); // NOI18N
+        FormInput.add(jLabel202);
+        jLabel202.setBounds(44, 980, 146, 23);
 
         jSeparator6.setBackground(new java.awt.Color(239, 244, 234));
         jSeparator6.setForeground(new java.awt.Color(239, 244, 234));
@@ -2313,13 +2313,13 @@ public final class RMPenilaianAwalFungsiKognitifMoCAINA extends javax.swing.JDia
         jLabel205.setText(":");
         jLabel205.setName("jLabel205"); // NOI18N
         FormInput.add(jLabel205);
-        jLabel205.setBounds(0, 1050, 256, 23);
+        jLabel205.setBounds(0, 1050, 142, 23);
 
         jLabel206.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel206.setText("Memori");
         jLabel206.setName("jLabel206"); // NOI18N
         FormInput.add(jLabel206);
-        jLabel206.setBounds(99, 1050, 151, 23);
+        jLabel206.setBounds(99, 1050, 60, 23);
 
         RanahMemori.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya" }));
         RanahMemori.setName("RanahMemori"); // NOI18N
@@ -2329,12 +2329,12 @@ public final class RMPenilaianAwalFungsiKognitifMoCAINA extends javax.swing.JDia
             }
         });
         FormInput.add(RanahMemori);
-        RanahMemori.setBounds(260, 1050, 70, 23);
+        RanahMemori.setBounds(146, 1050, 70, 23);
 
         jLabel207.setText("Atensi :");
         jLabel207.setName("jLabel207"); // NOI18N
         FormInput.add(jLabel207);
-        jLabel207.setBounds(334, 1050, 182, 23);
+        jLabel207.setBounds(400, 1050, 80, 23);
 
         RanahAtensi.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya" }));
         RanahAtensi.setName("RanahAtensi"); // NOI18N
@@ -2344,12 +2344,12 @@ public final class RMPenilaianAwalFungsiKognitifMoCAINA extends javax.swing.JDia
             }
         });
         FormInput.add(RanahAtensi);
-        RanahAtensi.setBounds(520, 1050, 70, 23);
+        RanahAtensi.setBounds(480, 1050, 70, 23);
 
         jLabel208.setText("Eksekutif :");
         jLabel208.setName("jLabel208"); // NOI18N
         FormInput.add(jLabel208);
-        jLabel208.setBounds(594, 1050, 186, 23);
+        jLabel208.setBounds(710, 1050, 70, 23);
 
         RanahEksekutif.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya" }));
         RanahEksekutif.setName("RanahEksekutif"); // NOI18N
@@ -2385,7 +2385,7 @@ public final class RMPenilaianAwalFungsiKognitifMoCAINA extends javax.swing.JDia
         jLabel211.setText("Bahasa :");
         jLabel211.setName("jLabel211"); // NOI18N
         FormInput.add(jLabel211);
-        jLabel211.setBounds(334, 1080, 182, 23);
+        jLabel211.setBounds(240, 1050, 70, 23);
 
         RanahBahasa.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya" }));
         RanahBahasa.setName("RanahBahasa"); // NOI18N
@@ -2395,12 +2395,12 @@ public final class RMPenilaianAwalFungsiKognitifMoCAINA extends javax.swing.JDia
             }
         });
         FormInput.add(RanahBahasa);
-        RanahBahasa.setBounds(520, 1080, 70, 23);
+        RanahBahasa.setBounds(320, 1050, 70, 23);
 
         jLabel212.setText("Orientasi :");
         jLabel212.setName("jLabel212"); // NOI18N
         FormInput.add(jLabel212);
-        jLabel212.setBounds(594, 1080, 186, 23);
+        jLabel212.setBounds(556, 1050, 80, 23);
 
         RanahOrientasi.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya" }));
         RanahOrientasi.setName("RanahOrientasi"); // NOI18N
@@ -2410,7 +2410,7 @@ public final class RMPenilaianAwalFungsiKognitifMoCAINA extends javax.swing.JDia
             }
         });
         FormInput.add(RanahOrientasi);
-        RanahOrientasi.setBounds(784, 1080, 70, 23);
+        RanahOrientasi.setBounds(640, 1050, 70, 23);
 
         jLabel213.setText(":");
         jLabel213.setName("jLabel213"); // NOI18N
@@ -2785,7 +2785,7 @@ public final class RMPenilaianAwalFungsiKognitifMoCAINA extends javax.swing.JDia
         panelGlass9.add(jLabel19);
 
         DTPCari1.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "22-12-2026" }));
+        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "23-12-2026" }));
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
         DTPCari1.setPreferredSize(new java.awt.Dimension(90, 23));
@@ -2798,7 +2798,7 @@ public final class RMPenilaianAwalFungsiKognitifMoCAINA extends javax.swing.JDia
         panelGlass9.add(jLabel21);
 
         DTPCari2.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "22-12-2026" }));
+        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "23-12-2026" }));
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
         DTPCari2.setPreferredSize(new java.awt.Dimension(90, 23));

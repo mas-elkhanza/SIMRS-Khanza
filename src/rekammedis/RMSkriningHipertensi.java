@@ -2587,7 +2587,7 @@ public final class RMSkriningHipertensi extends javax.swing.JDialog {
             tabMode.addRow(new Object[]{
                 TNoRw.getText(),TNoRM.getText(),TPasien.getText(),TglLahir.getText(),Jk.getText(),KdPetugas.getText(),NmPetugas.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),
                 Anamnesis1.getSelectedItem().toString(),Anamnesis2.getSelectedItem().toString(),Anamnesis3.getSelectedItem().toString(),Anamnesis4.getSelectedItem().toString(),Anamnesis5.getSelectedItem().toString(),Anamnesis6.getSelectedItem().toString(),
-                Anamnesis7.getSelectedItem().toString(),Anamnesis8.getSelectedItem().toString(),Sistole.getText(),Diastole.getText(),Klasifikasi.getText(),HasilSkrining.getText(),Keterangan.getText(),HasilSkrining.getText(),Keterangan.getText()
+                Anamnesis7.getSelectedItem().toString(),Anamnesis8.getSelectedItem().toString(),Sistole.getText(),Diastole.getText(),Klasifikasi.getText(),HasilSkrining.getText(),Keterangan.getText()
             });
             LCount.setText(""+tabMode.getRowCount());
             emptTeks();

@@ -897,11 +897,11 @@ private void BtnHapusKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
             } catch (Exception e) {
                 System.out.println("Notif : "+e);
             } finally{
-                if(rs2!=null){
-                    rs2.close();
+                if(rs!=null){
+                    rs.close();
                 }
-                if(ps2!=null){
-                    ps2.close();
+                if(ps!=null){
+                    ps.close();
                 }
             }
             

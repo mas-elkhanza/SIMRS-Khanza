@@ -840,6 +840,16 @@ private void BtnCari1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
     @Override
     public void dispose() {
         executor.shutdownNow();
+        try {
+            if(ps!=null){
+                ps.close();
+            }
+            if(ps2!=null){
+                ps2.close();
+            }
+        } catch (Exception e) {
+            System.out.println("Notifikasi : "+e);
+        }
         super.dispose();
     }
 }

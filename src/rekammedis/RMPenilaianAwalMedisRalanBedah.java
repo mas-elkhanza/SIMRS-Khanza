@@ -3158,9 +3158,9 @@ public final class RMPenilaianAwalMedisRalanBedah extends javax.swing.JDialog {
             Thoraks.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),25).toString());
             Abdomen.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),26).toString());
             Ekstremitas.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),27).toString());
-            Columna.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),28).toString());
-            Muskulos.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),29).toString());
-            Genetalia.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),30).toString());
+            Columna.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),29).toString());
+            Muskulos.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),30).toString());
+            Genetalia.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),28).toString());
             Lainnya.setText(tbObat.getValueAt(tbObat.getSelectedRow(),31).toString());
             KetLokalis.setText(tbObat.getValueAt(tbObat.getSelectedRow(),32).toString());
             Lab.setText(tbObat.getValueAt(tbObat.getSelectedRow(),33).toString());

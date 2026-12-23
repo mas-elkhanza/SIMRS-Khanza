@@ -125,15 +125,6 @@ public class DlgFeeBacaanEKG extends javax.swing.JDialog {
                     "and rawat_inap_dr.no_rawat=? and jns_perawatan_inap.nm_perawatan like '%bacaan%' "+
                     "and jns_perawatan_inap.nm_perawatan like '%ekg%' ");
             psbacaanralan=koneksi.prepareStatement(
-                    "select count(rawat_inap_dr.kd_jenis_prw) as jml,"+
-                    "rawat_inap_dr.tarif_tindakandr as tarif,"+
-                    "sum(rawat_inap_dr.tarif_tindakandr)as bayardokter "+
-                    "from rawat_inap_dr inner join jns_perawatan_inap "+
-                    "on jns_perawatan_inap.kd_jenis_prw=rawat_inap_dr.kd_jenis_prw where "+
-                    "rawat_inap_dr.tarif_tindakandr>0 and rawat_inap_dr.kd_dokter=? "+
-                    "and rawat_inap_dr.no_rawat=? and jns_perawatan_inap.nm_perawatan like '%bacaan%' "+
-                    "and jns_perawatan_inap.nm_perawatan like '%ekg%' ");
-            psbacaanralan=koneksi.prepareStatement(
                     "select reg_periksa.tgl_registrasi,pasien.nm_pasien,penjab.png_jawab,"+
                     "count(rawat_jl_dr.kd_jenis_prw) as jml,rawat_jl_dr.tarif_tindakandr as tarif,"+
                     "sum(rawat_jl_dr.tarif_tindakandr) as bayardokter "+
@@ -808,5 +799,22 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
     public void isCek(){
        // BtnPrint.setEnabled(var.getfee_bacaan_ekg());
     }
-    
+
+    @Override
+    public void dispose() {
+        try {
+            if(pskamar!=null){
+                pskamar.close();
+            }
+            if(psbacaanranap!=null){
+                psbacaanranap.close();
+            }
+            if(psbacaanralan!=null){
+                psbacaanralan.close();
+            }
+        } catch (Exception e) {
+            System.out.println("Notifikasi : "+e);
+        }
+        super.dispose();
+    }
 }

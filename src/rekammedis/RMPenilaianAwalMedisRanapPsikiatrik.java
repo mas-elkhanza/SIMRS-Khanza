@@ -3586,7 +3586,7 @@ public final class RMPenilaianAwalMedisRanapPsikiatrik extends javax.swing.JDial
                tbObat.setValueAt(Kulit.getSelectedItem().toString(),tbObat.getSelectedRow(),45);
                tbObat.setValueAt(KetFisik.getText(),tbObat.getSelectedRow(),46);
                tbObat.setValueAt(Penunjang.getText(),tbObat.getSelectedRow(),47);
-               tbObat.setValueAt(Diagnosis.getText(),tbObat.getSelectedRow(),49);
+               tbObat.setValueAt(Diagnosis.getText(),tbObat.getSelectedRow(),48);
                tbObat.setValueAt(Tatalaksana.getText(),tbObat.getSelectedRow(),49);
                tbObat.setValueAt(Konsul.getText(),tbObat.getSelectedRow(),50);
                emptTeks();

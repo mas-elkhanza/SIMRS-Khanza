@@ -80,10 +80,11 @@ public class grafikpiutangtersedikit extends JDialog {
           String series2 = "Nilai Barang(Rp)";
           DecimalFormat df2 = new DecimalFormat("###,###,###,###,###,###,###"); 
 
-            try {
+            try (
                 Statement stat = koneksiDB.condb().createStatement();
                 ResultSet rs = stat.executeQuery("SELECT databarang.nama_brng,sum(detailpiutang.jumlah),sum(detailpiutang.total) from piutang inner join detailpiutang inner join databarang "+
-                        " on piutang.nota_piutang=detailpiutang.nota_piutang and detailpiutang.kode_brng=databarang.kode_brng where "+symbol+" group by databarang.nama_brng order by sum(detailpiutang.jumlah) asc limit 10");
+                        " on piutang.nota_piutang=detailpiutang.nota_piutang and detailpiutang.kode_brng=databarang.kode_brng where "+symbol+" group by databarang.nama_brng order by sum(detailpiutang.jumlah) asc limit 10")
+                ) {
                 while (rs.next()) {
                     String tksbr=rs.getString(1)+"("+df2.format(rs.getDouble(2))+"; Rp"+df2.format(rs.getDouble(3))+")";
                     double njop=rs.getDouble(2);
@@ -110,10 +111,11 @@ public class grafikpiutangtersedikit extends JDialog {
              String series2 = "Nilai Barang(Rp)";
              DecimalFormat df2 = new DecimalFormat("###,###,###,###,###,###,###");
 
-             try {
+             try (
                 Statement stat = koneksiDB.condb().createStatement();
                 ResultSet rs = stat.executeQuery("SELECT databarang.nama_brng,sum(detailpiutang.jumlah),sum(detailpiutang.total) from piutang inner join detailpiutang inner join databarang "+
-                        " on piutang.nota_piutang=detailpiutang.nota_piutang and detailpiutang.kode_brng=databarang.kode_brng where "+symbol+" group by databarang.nama_brng order by sum(detailpiutang.jumlah) asc limit 10");
+                        " on piutang.nota_piutang=detailpiutang.nota_piutang and detailpiutang.kode_brng=databarang.kode_brng where "+symbol+" group by databarang.nama_brng order by sum(detailpiutang.jumlah) asc limit 10")
+                ) {
                 while (rs.next()) {
                     String tksbr=rs.getString(1)+"("+df2.format(rs.getDouble(2))+"; Rp"+df2.format(rs.getDouble(3))+")";
                     double njop=rs.getDouble(2);

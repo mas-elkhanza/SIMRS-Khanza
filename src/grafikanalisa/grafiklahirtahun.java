@@ -77,11 +77,12 @@ public class grafiklahirtahun extends JDialog {
           String series1 = "Kelahiran Pertahun Bayi";
           String series2 = "Kelahiran Pertahun";
 
-            try {
+            try (
                 Statement stat = koneksiDB.condb().createStatement();
                 ResultSet rs = stat.executeQuery("SELECT year(tgl_lahir),count(year(tgl_lahir)) as jumlah  FROM pasien_bayi "+
                         "inner join pasien on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis "+
-                " "+symbol+" group by year(tgl_lahir)");
+                " "+symbol+" group by year(tgl_lahir)")
+                ) {
                 while (rs.next()) {
                     String tksbr=rs.getString(1)+"("+rs.getString(2)+")";
                     double field1=rs.getDouble(2);
@@ -107,11 +108,12 @@ public class grafiklahirtahun extends JDialog {
              String series1 = "Kelahiran Pertahun Bayi";
              String series2 = "Kelahiran Pertahun";
 
-             try {
+             try (
                 Statement stat = koneksiDB.condb().createStatement();
                 ResultSet rs = stat.executeQuery("SELECT year(tgl_lahir),count(year(tgl_lahir)) as jumlah  FROM pasien_bayi "+
                         "inner join pasien on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis "+
-                " "+symbol+" group by year(tgl_lahir)");
+                " "+symbol+" group by year(tgl_lahir)")
+                ) {
                 while (rs.next()) {
                     String tksbr=rs.getString(1)+"("+rs.getString(2)+")";
                     double field1=rs.getDouble(2);

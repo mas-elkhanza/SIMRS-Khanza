@@ -2661,10 +2661,10 @@ public class DlgBookingPeriksa extends javax.swing.JFrame {
             }
             
             Sequel.queryu4("insert into cacat_fisik values(?,?)",2,new String[]{"0","-"});
-            Sequel.queryu4("insert into penjab values(?,?)",2,new String[]{"-","-"});
+            Sequel.queryu4("insert into penjab values(?,?,'-','-','-','-','1')",2,new String[]{"-","-"});
             Sequel.queryu4("insert into bahasa_pasien values(?,?)",2,new String[]{"0","-"});
             Sequel.queryu4("insert into suku_bangsa values(?,?)",2,new String[]{"0","-"});
-            Sequel.queryu4("insert into perusahaan_pasien values(?,?,?,?,?)",2,new String[]{"-","-","-","-","-"});
+            Sequel.queryu4("insert into perusahaan_pasien values(?,?,?,?,?)",5,new String[]{"-","-","-","-","-"});
 
             autoNomor();
             if(Sequel.menyimpantf2("pasien","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","No.Rekam Medis Pasien",36,new String[]{

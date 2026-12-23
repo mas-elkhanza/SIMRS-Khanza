@@ -12793,8 +12793,8 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                 if(rs!=null) {
                     rs.close();
                 }
-                if(ps5!=null) {
-                    ps5.close();
+                if(ps6!=null) {
+                    ps6.close();
                 }
             }
         } catch (Exception e) {

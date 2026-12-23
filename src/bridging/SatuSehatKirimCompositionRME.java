@@ -60975,7 +60975,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbIGDPrimer.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbIGDPrimer.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \"" +tbIGDPrimer.getValueAt(i, 34).toString().replace("\"", "'")+ "\"" +
+                                        "\"valueString\": \"" +tbIGDPrimer.getValueAt(i, 34).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+ "\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -61310,7 +61310,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         root = mapper.readTree(json);
                                         response = root.path("id");
                                         if(!response.asText().equals("")){
-                                            if(Sequel.mengedittf("data_triase_igdprimer","no_rawat=?","id_observation_skala=?",3,new String[]{
+                                            if(Sequel.mengedittf("data_triase_igdprimer","no_rawat=?","id_observation_skala=?",2,new String[]{
                                                     response.asText(),tbIGDPrimer.getValueAt(i,1).toString()
                                                 })==true){
                                                 tbIGDPrimer.setValueAt(response.asText(), i,38);
@@ -61385,7 +61385,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                     root = mapper.readTree(json);
                                                     response = root.path("id");
                                                     if(!response.asText().equals("")){
-                                                        Sequel.mengedit("data_triase_igddetail_skala2","no_rawat=? AND kode_skala2=?","id_observation_skala2=?",2,new String[]{
+                                                        Sequel.mengedit("data_triase_igddetail_skala2","no_rawat=? AND kode_skala2=?","id_observation_skala2=?",3,new String[]{
                                                             response.asText(),tbIGDPrimer.getValueAt(i,1).toString(),rs2.getString("kode_skala2")
                                                         });
                                                         iyembuilder.append("{\"reference\": \"Observation/").append(response.asText()).append("\"},");
@@ -62388,7 +62388,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbIGDSekunder.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbIGDSekunder.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \"" +tbIGDSekunder.getValueAt(i, 32).toString().replace("\"", "'")+ "\"" +
+                                        "\"valueString\": \"" +tbIGDSekunder.getValueAt(i, 32).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+ "\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -62723,7 +62723,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         root = mapper.readTree(json);
                                         response = root.path("id");
                                         if(!response.asText().equals("")){
-                                            if(Sequel.mengedittf("data_triase_igdsekunder","no_rawat=?","id_observation_skala=?",3,new String[]{
+                                            if(Sequel.mengedittf("data_triase_igdsekunder","no_rawat=?","id_observation_skala=?",2,new String[]{
                                                     response.asText(),tbIGDSekunder.getValueAt(i,1).toString()
                                                 })==true){
                                                 tbIGDSekunder.setValueAt(response.asText(), i,36);
@@ -62798,7 +62798,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                     root = mapper.readTree(json);
                                                     response = root.path("id");
                                                     if(!response.asText().equals("")){
-                                                        Sequel.mengedit("data_triase_igddetail_skala4","no_rawat=? AND kode_skala4=?","id_observation_skala4=?",2,new String[]{
+                                                        Sequel.mengedit("data_triase_igddetail_skala4","no_rawat=? AND kode_skala4=?","id_observation_skala4=?",3,new String[]{
                                                             response.asText(),tbIGDSekunder.getValueAt(i,1).toString(),rs2.getString("kode_skala4")
                                                         });
                                                         iyembuilder.append("{\"reference\": \"Observation/").append(response.asText()).append("\"},");
@@ -62909,7 +62909,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         root = mapper.readTree(json);
                                         response = root.path("id");
                                         if(!response.asText().equals("")){
-                                            if(Sequel.mengedittf("data_triase_igdsekunder","no_rawat=?","id_observation_skala=?",3,new String[]{
+                                            if(Sequel.mengedittf("data_triase_igdsekunder","no_rawat=?","id_observation_skala=?",2,new String[]{
                                                     response.asText(),tbIGDSekunder.getValueAt(i,1).toString()
                                                 })==true){
                                                 tbIGDSekunder.setValueAt(response.asText(), i,36);
@@ -62984,7 +62984,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                     root = mapper.readTree(json);
                                                     response = root.path("id");
                                                     if(!response.asText().equals("")){
-                                                        Sequel.mengedit("data_triase_igddetail_skala5","no_rawat=? AND kode_skala5=?","id_observation_skala5=?",2,new String[]{
+                                                        Sequel.mengedit("data_triase_igddetail_skala5","no_rawat=? AND kode_skala5=?","id_observation_skala5=?",3,new String[]{
                                                             response.asText(),tbIGDSekunder.getValueAt(i,1).toString(),rs2.getString("kode_skala5")
                                                         });
                                                         iyembuilder.append("{\"reference\": \"Observation/").append(response.asText()).append("\"},");
@@ -66381,7 +66381,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbIGDPrimer.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbIGDPrimer.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \"" +tbIGDPrimer.getValueAt(i, 34).toString().replace("\"", "'")+ "\"" +
+                                        "\"valueString\": \"" +tbIGDPrimer.getValueAt(i, 34).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+ "\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -67658,7 +67658,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbIGDSekunder.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbIGDSekunder.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \"" +tbIGDSekunder.getValueAt(i, 32).toString().replace("\"", "'")+ "\"" +
+                                        "\"valueString\": \"" +tbIGDSekunder.getValueAt(i, 32).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+ "\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation/"+tbIGDSekunder.getValueAt(i,33).toString());
                             System.out.println("Request JSON : "+json);
@@ -194037,7 +194037,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                     "}" +
                                                 "]," +
                                                 "\"code\": {" +
-                                                    "\"text\": \""+rs.getString("nama_masalah").replace("\"", "'")+"\"" +
+                                                    "\"text\": \""+rs.getString("nama_masalah").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                                 "}," +
                                                 "\"subject\": {" +
                                                     "\"reference\": \"Patient/"+idpasien+"\"" +
@@ -194091,7 +194091,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                         "\"status\": \"active\"," +
                                                         "\"intent\": \"plan\"," +
                                                         "\"title\": \"Rencana Keperawatan\"," +
-                                                        "\"description\": \""+rs2.getString("rencana_keperawatan").replace("\"", "'")+"\"," +
+                                                        "\"description\": \""+rs2.getString("rencana_keperawatan").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
                                                         "\"subject\": {"+
                                                             "\"reference\": \"Patient/" + idpasien + "\""+
                                                         "}," +
@@ -197607,7 +197607,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                     "}" +
                                                 "]," +
                                                 "\"code\": {" +
-                                                    "\"text\": \""+rs.getString("nama_masalah").replace("\"", "'")+"\"" +
+                                                    "\"text\": \""+rs.getString("nama_masalah").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                                 "}," +
                                                 "\"subject\": {" +
                                                     "\"reference\": \"Patient/"+idpasien+"\"" +
@@ -197653,7 +197653,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                         "\"status\": \"active\"," +
                                                         "\"intent\": \"plan\"," +
                                                         "\"title\": \"Rencana Keperawatan\"," +
-                                                        "\"description\": \""+rs2.getString("rencana_keperawatan").replace("\"", "'")+"\"," +
+                                                        "\"description\": \""+rs2.getString("rencana_keperawatan").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
                                                         "\"subject\": {"+
                                                             "\"reference\": \"Patient/" + idpasien + "\""+
                                                         "}," +
@@ -221413,7 +221413,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                     "}" +
                                                 "]," +
                                                 "\"code\": {" +
-                                                    "\"text\": \""+rs.getString("nama_masalah").replace("\"", "'")+"\"" +
+                                                    "\"text\": \""+rs.getString("nama_masalah").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                                 "}," +
                                                 "\"subject\": {" +
                                                     "\"reference\": \"Patient/"+idpasien+"\"" +
@@ -221467,7 +221467,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                         "\"status\": \"active\"," +
                                                         "\"intent\": \"plan\"," +
                                                         "\"title\": \"Rencana Keperawatan\"," +
-                                                        "\"description\": \""+rs2.getString("rencana_keperawatan").replace("\"", "'")+"\"," +
+                                                        "\"description\": \""+rs2.getString("rencana_keperawatan").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
                                                         "\"subject\": {"+
                                                             "\"reference\": \"Patient/" + idpasien + "\""+
                                                         "}," +
@@ -224731,7 +224731,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                     "}" +
                                                 "]," +
                                                 "\"code\": {" +
-                                                    "\"text\": \""+rs.getString("nama_masalah").replace("\"", "'")+"\"" +
+                                                    "\"text\": \""+rs.getString("nama_masalah").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                                 "}," +
                                                 "\"subject\": {" +
                                                     "\"reference\": \"Patient/"+idpasien+"\"" +
@@ -224777,7 +224777,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                         "\"status\": \"active\"," +
                                                         "\"intent\": \"plan\"," +
                                                         "\"title\": \"Rencana Keperawatan\"," +
-                                                        "\"description\": \""+rs2.getString("rencana_keperawatan").replace("\"", "'")+"\"," +
+                                                        "\"description\": \""+rs2.getString("rencana_keperawatan").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
                                                         "\"subject\": {"+
                                                             "\"reference\": \"Patient/" + idpasien + "\""+
                                                         "}," +

@@ -959,6 +959,19 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
     @Override
     public void dispose() {
         executor.shutdownNow();
+        try {
+            if(pspenjab!=null){
+                pspenjab.close();
+            }
+            if(psresep!=null){
+                psresep.close();
+            }
+            if(psresep2!=null){
+                psresep2.close();
+            }
+        } catch (Exception e) {
+            System.out.println("Notifikasi : "+e);
+        }
         super.dispose();
     }
 }

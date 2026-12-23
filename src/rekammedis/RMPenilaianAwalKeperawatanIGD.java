@@ -5351,7 +5351,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             Bahasa.setText(tbObat.getValueAt(tbObat.getSelectedRow(),5).toString());
             CacatFisik.setText(tbObat.getValueAt(tbObat.getSelectedRow(),6).toString());
             TglLahir.setText(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString()); 
-            Informasi.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),8).toString()); 
+            Informasi.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),9).toString()); 
             KeluhanUtama.setText(tbObat.getValueAt(tbObat.getSelectedRow(),10).toString());
             RPD.setText(tbObat.getValueAt(tbObat.getSelectedRow(),11).toString());
             RPO.setText(tbObat.getValueAt(tbObat.getSelectedRow(),12).toString());
