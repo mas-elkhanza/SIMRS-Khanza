@@ -557,7 +557,7 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
         DeskripsiLokasiProyek.setDocument(new batasInput((int)1000).getKata(DeskripsiLokasiProyek));
         PenyebabRisikoLainnya.setDocument(new batasInput((int)500).getKata(PenyebabRisikoLainnya));
         RekomendasiSelamaPengerjaan.setDocument(new batasInput((int)300).getKata(RekomendasiSelamaPengerjaan));
-        RekomendasiSetelahPengerjaan.setDocument(new batasInput((int)400).getKata(RekomendasiSetelahPengerjaan));
+        RekomendasiSetelahPengerjaan.setDocument(new batasInput((int)300).getKata(RekomendasiSetelahPengerjaan));
         MonotoringHalKhusus.setDocument(new batasInput((int)500).getKata(MonotoringHalKhusus));
         CatatanProyek.setDocument(new batasInput((int)500).getKata(CatatanProyek));
         NomorPengkajian.setDocument(new batasInput((int)20).getKata(NomorPengkajian));

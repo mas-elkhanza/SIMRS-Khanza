@@ -227,9 +227,9 @@ public final class RMPenilaianAwalMedisRalanGeriatri extends javax.swing.JDialog
         KeteranganAbdomen.setDocument(new batasInput((byte)100).getKata(KeteranganAbdomen));
         KeteranganEkstremitas.setDocument(new batasInput((byte)100).getKata(KeteranganEkstremitas));
         Lainnya.setDocument(new batasInput((int)1000).getKata(Lainnya));
-        Lab.setDocument(new batasInput((int)1000).getKata(Lab));
-        Rad.setDocument(new batasInput((int)1000).getKata(Rad));
-        PenunjangLain.setDocument(new batasInput((int)1000).getKata(PenunjangLain));
+        Lab.setDocument(new batasInput((int)500).getKata(Lab));
+        Rad.setDocument(new batasInput((int)500).getKata(Rad));
+        PenunjangLain.setDocument(new batasInput((int)500).getKata(PenunjangLain));
         Diagnosis.setDocument(new batasInput((int)500).getKata(Diagnosis));
         Diagnosis2.setDocument(new batasInput((int)500).getKata(Diagnosis2));
         Permasalahan.setDocument(new batasInput((int)500).getKata(Permasalahan));

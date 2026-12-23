@@ -127,9 +127,9 @@ public final class DlgICD9 extends javax.swing.JDialog {
         tbPenyakit.setDefaultRenderer(Object.class, new WarnaTable());
 
         
-        Kode.setDocument(new batasInput((byte)10).getKata(Kode));
-        Pendek.setDocument(new batasInput((int)100).getKata(Pendek));
-        Panjang.setDocument(new batasInput((int)1500).getKata(Panjang));
+        Kode.setDocument(new batasInput((byte)8).getKata(Kode));
+        Pendek.setDocument(new batasInput((int)40).getKata(Pendek));
+        Panjang.setDocument(new batasInput((int)350).getKata(Panjang));
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));
         ChkInput.setSelected(false);
         isForm(); 

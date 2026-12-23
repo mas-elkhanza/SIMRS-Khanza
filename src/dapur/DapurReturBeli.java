@@ -109,9 +109,9 @@ public class DapurReturBeli extends javax.swing.JDialog {
         warna.kolom=0;
         tbDokter.setDefaultRenderer(Object.class,warna);
 
-        NoRetur.setDocument(new batasInput((byte)20).getKata(NoRetur));
+        NoRetur.setDocument(new batasInput((byte)15).getKata(NoRetur));
         kdsup.setDocument(new batasInput((byte)5).getKata(kdsup));
-        kdptg.setDocument(new batasInput((byte)25).getKata(kdptg)); 
+        kdptg.setDocument(new batasInput((byte)20).getKata(kdptg));
         Catatan.setDocument(new batasInput((int)40).getKata(Catatan));         
         TCari.setDocument(new batasInput((int)100).getKata(TCari));
     }

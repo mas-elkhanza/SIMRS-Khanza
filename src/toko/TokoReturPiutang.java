@@ -110,9 +110,9 @@ public class TokoReturPiutang extends javax.swing.JDialog {
         warna.kolom=0;
         tbDokter.setDefaultRenderer(Object.class,warna);
 
-        NoRetur.setDocument(new batasInput((byte)20).getKata(NoRetur));
+        NoRetur.setDocument(new batasInput((byte)15).getKata(NoRetur));
         kdmem.setDocument(new batasInput((byte)5).getKata(kdmem));
-        kdptg.setDocument(new batasInput((byte)25).getKata(kdptg)); 
+        kdptg.setDocument(new batasInput((byte)20).getKata(kdptg));
         Catatan.setDocument(new batasInput((int)40).getKata(Catatan));         
         TCari.setDocument(new batasInput((int)100).getKata(TCari));
         
@@ -521,12 +521,12 @@ private void NoReturKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_N
 
 private void kdmemKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_kdmemKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_PAGE_DOWN){
-            Sequel.cariIsi("select nama_member from tokomember where kode_member=?", nmmem,kdmem.getText());           
+            Sequel.cariIsi("select tokomember.nama from tokomember where tokomember.no_member=?", nmmem,kdmem.getText());
         }else if(evt.getKeyCode()==KeyEvent.VK_PAGE_UP){
-            Sequel.cariIsi("select nama_member from tokomember where kode_member=?", nmmem,kdmem.getText());
+            Sequel.cariIsi("select tokomember.nama from tokomember where tokomember.no_member=?", nmmem,kdmem.getText());
             NoRetur.requestFocus();
         }else if(evt.getKeyCode()==KeyEvent.VK_ENTER){
-            Sequel.cariIsi("select nama_member from tokomember where kode_member=?", nmmem,kdmem.getText());
+            Sequel.cariIsi("select tokomember.nama from tokomember where tokomember.no_member=?", nmmem,kdmem.getText());
             kdptg.requestFocus(); 
         }else if(evt.getKeyCode()==KeyEvent.VK_UP){
             btnSuplierActionPerformed(null);

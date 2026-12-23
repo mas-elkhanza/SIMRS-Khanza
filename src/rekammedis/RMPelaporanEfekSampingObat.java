@@ -391,7 +391,7 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
         Bentuk_Manifestasi.setDocument(new batasInput((int)2000).getKata(Bentuk_Manifestasi));
         Masalah_Kualitas.setDocument(new batasInput((int)1000).getKata(Masalah_Kualitas));
         Riwayat_eso.setDocument(new batasInput((int)1000).getKata(Riwayat_eso));
-        Penyakit_Utama.setDocument(new batasInput((int)5000).getKata(Penyakit_Utama));
+        Penyakit_Utama.setDocument(new batasInput((int)2000).getKata(Penyakit_Utama));
         TCari.setDocument(new batasInput((int)100).getKata(TCari));
         
         if(koneksiDB.CARICEPAT().equals("aktif")){

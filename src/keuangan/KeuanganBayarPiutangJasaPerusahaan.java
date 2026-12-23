@@ -144,7 +144,7 @@ public final class KeuanganBayarPiutangJasaPerusahaan extends javax.swing.JDialo
         }
         tbKamar.setDefaultRenderer(Object.class, new WarnaTable());
         
-        NoPiutang.setDocument(new batasInput((byte)17).getKata(NoPiutang));
+        NoPiutang.setDocument(new batasInput((byte)20).getKata(NoPiutang));
         Cicilan.setDocument(new batasInput((byte)15).getOnlyAngka(Cicilan));
         Keterangan.setDocument(new batasInput((byte)100).getKata(Keterangan));
         KdPerusahaan.setDocument(new batasInput((byte)5).getKata(KdPerusahaan));

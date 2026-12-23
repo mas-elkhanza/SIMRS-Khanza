@@ -155,7 +155,7 @@ public final class LabKeslingBayarTagihanPengujianSampel extends javax.swing.JDi
         tbAkunBayar.setDefaultRenderer(Object.class,warna);
 
         NoBayar.setDocument(new batasInput((byte)20).getKata(NoBayar));
-        DibayarOleh.setDocument(new batasInput((int)60).getKata(DibayarOleh)); 
+        DibayarOleh.setDocument(new batasInput((int)50).getKata(DibayarOleh));
         
         try {
             ps=koneksi.prepareStatement(

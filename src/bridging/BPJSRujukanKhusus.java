@@ -207,7 +207,7 @@ public final class BPJSRujukanKhusus extends javax.swing.JDialog {
         tbProsedur.setDefaultRenderer(Object.class,warna);
 
         NoPeserta.setDocument(new batasInput((byte)17).getKata(NoPeserta));
-        NoRujukan.setDocument(new batasInput((int)200).getKata(NoRujukan));
+        NoRujukan.setDocument(new batasInput((int)40).getKata(NoRujukan));
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));
 
         

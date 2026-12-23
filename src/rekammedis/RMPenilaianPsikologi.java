@@ -159,7 +159,7 @@ public final class RMPenilaianPsikologi extends javax.swing.JDialog {
         
         TNoRw.setDocument(new batasInput((byte)17).getKata(TNoRw));
         KetAlloAuto.setDocument(new batasInput((int)2000).getKata(KetAlloAuto));
-        Ciriyangmenyolok.setDocument(new batasInput((int)1000).getKata(Ciriyangmenyolok));
+        Ciriyangmenyolok.setDocument(new batasInput((int)500).getKata(Ciriyangmenyolok));
         Hasilpsikotes.setDocument(new batasInput((int)2000).getKata(Hasilpsikotes));
         Kepribadian.setDocument(new batasInput((int)3000).getKata(Kepribadian));
         Psikodinamika.setDocument(new batasInput((int)3000).getKata(Psikodinamika));

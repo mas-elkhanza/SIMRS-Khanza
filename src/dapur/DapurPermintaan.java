@@ -100,7 +100,7 @@ public class DapurPermintaan extends javax.swing.JDialog {
 
         NoPermintaan.setDocument(new batasInput((byte)15).getKata(NoPermintaan));
         Ruangan.setDocument(new batasInput((byte)50).getKata(Ruangan));
-        kdptg.setDocument(new batasInput((byte)25).getKata(kdptg));        
+        kdptg.setDocument(new batasInput((byte)20).getKata(kdptg));
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));
     }
 

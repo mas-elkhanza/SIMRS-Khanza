@@ -386,7 +386,7 @@ public final class RMPenilaianAwalKeperawatanGigi extends javax.swing.JDialog {
         BMI.setDocument(new batasInput((byte)5).getKata(BMI));
         KeluhanUtama.setDocument(new batasInput((int)150).getKata(KeluhanUtama));
         Alergi.setDocument(new batasInput((int)80).getKata(Alergi));
-        KetBantu.setDocument(new batasInput((int)50).getKata(KetBantu));
+        KetBantu.setDocument(new batasInput((int)30).getKata(KetBantu));
         KetProthesa.setDocument(new batasInput((int)50).getKata(KetProthesa));
         KetPsiko.setDocument(new batasInput((int)70).getKata(KetPsiko));
         KetTinggal.setDocument(new batasInput((int)40).getKata(KetTinggal));

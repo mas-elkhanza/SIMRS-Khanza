@@ -216,7 +216,7 @@ public final class RMChecklistPemberianFibrinolitik extends javax.swing.JDialog 
 
         TNoRw.setDocument(new batasInput((byte)17).getKata(TNoRw));
         KdPetugas.setDocument(new batasInput((byte)20).getKata(KdPetugas));
-        Kesimpulan.setDocument(new batasInput((int)300).getKata(Kesimpulan));
+        Kesimpulan.setDocument(new batasInput((int)150).getKata(Kesimpulan));
         TCari.setDocument(new batasInput((int)100).getKata(TCari));
         
         ChkInput.setSelected(false);

@@ -105,7 +105,7 @@ public class DlgPermintaan extends javax.swing.JDialog {
 
         NoPermintaan.setDocument(new batasInput((byte)15).getKata(NoPermintaan));
         kdgudangTujuan.setDocument(new batasInput((byte)5).getKata(kdgudangTujuan));
-        kdptg.setDocument(new batasInput((byte)25).getKata(kdptg));        
+        kdptg.setDocument(new batasInput((byte)20).getKata(kdptg));
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));
         
         try {

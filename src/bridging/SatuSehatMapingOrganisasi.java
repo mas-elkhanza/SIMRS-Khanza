@@ -116,7 +116,7 @@ public final class SatuSehatMapingOrganisasi extends javax.swing.JDialog {
         }
         tbJnsPerawatan.setDefaultRenderer(Object.class, new WarnaTable());
 
-        KodeDepartemen.setDocument(new batasInput((byte)5).getKata(KodeDepartemen)); 
+        KodeDepartemen.setDocument(new batasInput((byte)4).getKata(KodeDepartemen));
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));        
         
         try {

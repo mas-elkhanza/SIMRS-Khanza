@@ -81,7 +81,7 @@ public class MasterTemplateInformasiEdukasi extends javax.swing.JDialog {
         tbSpesialis.setDefaultRenderer(Object.class, new WarnaTable());
 
         KodeEdukasi.setDocument(new batasInput((byte)3).getKata(KodeEdukasi));
-        LamaEdukasi.setDocument(new batasInput((int)100).getKata(LamaEdukasi));
+        LamaEdukasi.setDocument(new batasInput((int)10).getKata(LamaEdukasi));
         TCari.setDocument(new batasInput((int)100).getKata(TCari));
     }
 

@@ -97,7 +97,7 @@ public final class DlgTemplateLaboratorium extends javax.swing.JDialog {
             }
         }
         tbKamar.setDefaultRenderer(Object.class, new WarnaTable());
-        KdPeriksa.setDocument(new batasInput((byte)100).getKata(KdPeriksa));  
+        KdPeriksa.setDocument(new batasInput((byte)15).getKata(KdPeriksa));
     }
 
 

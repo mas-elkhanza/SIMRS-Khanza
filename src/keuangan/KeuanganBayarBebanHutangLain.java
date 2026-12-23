@@ -147,7 +147,7 @@ public final class KeuanganBayarBebanHutangLain extends javax.swing.JDialog {
         }
         tbKamar.setDefaultRenderer(Object.class, new WarnaTable());
         
-        NoHutang.setDocument(new batasInput((byte)17).getKata(NoHutang));
+        NoHutang.setDocument(new batasInput((byte)20).getKata(NoHutang));
         Cicilan.setDocument(new batasInput((byte)15).getOnlyAngka(Cicilan));
         Sisa.setDocument(new batasInput((byte)15).getOnlyAngka(Sisa));
         NoBukti.setDocument(new batasInput((byte)30).getKata(NoBukti));

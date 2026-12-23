@@ -1238,7 +1238,7 @@
                         <StringItem index="1" value="Informasi Medis"/>
                         <StringItem index="2" value="Batasan Pengunjung "/>
                         <StringItem index="3" value="Ruangan"/>
-                        <StringItem index="4" value="Media"/>
+                        <StringItem index="4" value="Akses Media"/>
                         <StringItem index="5" value="Administrasi"/>
                         <StringItem index="6" value="Khusus"/>
                         <StringItem index="7" value="Lainnya"/>

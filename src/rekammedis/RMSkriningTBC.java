@@ -196,7 +196,7 @@ public final class RMSkriningTBC extends javax.swing.JDialog {
         TB.setDocument(new batasInput((byte)8).getOnlyAngka(TB));
         BB.setDocument(new batasInput((byte)6).getOnlyAngka(BB));
         LP.setDocument(new batasInput((byte)6).getOnlyAngka(LP));
-        KetGejalaPenyakit.setDocument(new batasInput((byte)40).getKata(KetGejalaPenyakit));
+        KetGejalaPenyakit.setDocument(new batasInput((byte)30).getKata(KetGejalaPenyakit));
         KetHasilSkrining.setDocument(new batasInput((byte)40).getKata(KetHasilSkrining));
         TCari.setDocument(new batasInput((int)100).getKata(TCari));
         

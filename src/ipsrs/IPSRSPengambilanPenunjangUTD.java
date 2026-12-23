@@ -587,12 +587,12 @@ private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
 
     private void NipKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_NipKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_PAGE_DOWN){
-            Sequel.cariIsi("select nm_bangsal from petugas where kd_bangsal='"+Nip.getText()+"'",Nama);
+            Sequel.cariIsi("select petugas.nama from petugas where petugas.nip='"+Nip.getText()+"'",Nama);
         }else if(evt.getKeyCode()==KeyEvent.VK_PAGE_UP){
-            Sequel.cariIsi("select nm_bangsal from petugas where kd_bangsal='"+Nip.getText()+"'",Nama);
+            Sequel.cariIsi("select petugas.nama from petugas where petugas.nip='"+Nip.getText()+"'",Nama);
             TCari.requestFocus();
         }else if(evt.getKeyCode()==KeyEvent.VK_ENTER){
-            Sequel.cariIsi("select nm_bangsal from petugas where kd_bangsal='"+Nip.getText()+"'",Nama);
+            Sequel.cariIsi("select petugas.nama from petugas where petugas.nip='"+Nip.getText()+"'",Nama);
             //kdke.requestFocus();
         }else if(evt.getKeyCode()==KeyEvent.VK_UP){
             btnPetugasActionPerformed(null);

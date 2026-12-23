@@ -187,7 +187,7 @@ public final class RMPenilaianAwalMedisRalanKulitDanKelamin extends javax.swing.
         BB.setDocument(new batasInput((byte)5).getKata(BB));
         Nyeri.setDocument(new batasInput((byte)50).getKata(Nyeri));
         GCS.setDocument(new batasInput((byte)10).getKata(GCS));
-        Statusderma.setDocument(new batasInput((int)2000).getKata(Statusderma));
+        Statusderma.setDocument(new batasInput((int)1000).getKata(Statusderma));
         Pemeriksaan.setDocument(new batasInput((int)1000).getKata(Pemeriksaan));
         Diagnosis.setDocument(new batasInput((int)500).getKata(Diagnosis));
         Diagnosis2.setDocument(new batasInput((int)500).getKata(Diagnosis2));

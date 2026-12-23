@@ -504,7 +504,7 @@ public final class RMPenilaianAwalKeperawatanRalanPsikiatri extends javax.swing.
 
         TNoRw.setDocument(new batasInput((byte)17).getKata(TNoRw));
         KeluhanUtama.setDocument(new batasInput((int)500).getKata(KeluhanUtama));
-        BMI.setDocument(new batasInput((byte)8).getKata(BMI));
+        BMI.setDocument(new batasInput((byte)5).getKata(BMI));
         RKDKeluhan.setDocument(new batasInput((int)500).getKata(RKDKeluhan));
         KetPutusObat.setDocument(new batasInput((int)50).getKata(KetPutusObat));
         KetMasalahEkonomi.setDocument(new batasInput((int)50).getKata(KetMasalahEkonomi));

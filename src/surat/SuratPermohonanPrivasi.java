@@ -952,7 +952,7 @@ public final class SuratPermohonanPrivasi extends javax.swing.JDialog {
         FormInput.add(jLabel24);
         jLabel24.setBounds(15, 70, 90, 23);
 
-        KategoriPermohonan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Identitas Diri", "Informasi Medis", "Batasan Pengunjung ", "Ruangan", "Media", "Administrasi", "Khusus", "Lainnya" }));
+        KategoriPermohonan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Identitas Diri", "Informasi Medis", "Batasan Pengunjung ", "Ruangan", "Akses Media", "Administrasi", "Khusus", "Lainnya" }));
         KategoriPermohonan.setName("KategoriPermohonan"); // NOI18N
         KategoriPermohonan.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {

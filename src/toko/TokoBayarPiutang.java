@@ -150,10 +150,10 @@ public final class TokoBayarPiutang extends javax.swing.JDialog {
         }
         tbKamar.setDefaultRenderer(Object.class, new WarnaTable());
         
-        NoNota.setDocument(new batasInput((byte)17).getKata(NoNota));
+        NoNota.setDocument(new batasInput((byte)15).getKata(NoNota));
         Cicilan.setDocument(new batasInput((byte)15).getOnlyAngka(Cicilan));
         Keterangan.setDocument(new batasInput((byte)100).getKata(Keterangan));
-        Kdmem.setDocument(new batasInput((byte)15).getKata(Kdmem));
+        Kdmem.setDocument(new batasInput((byte)10).getKata(Kdmem));
         
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));
         

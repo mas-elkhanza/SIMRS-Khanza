@@ -172,9 +172,9 @@ public final class RMHasilPemeriksaanEKG extends javax.swing.JDialog {
         Irama.setDocument(new batasInput((int)40).getKata(Irama));
         LajuJantung.setDocument(new batasInput((int)30).getKata(LajuJantung));
         GelombangP.setDocument(new batasInput((int)15).getKata(GelombangP));
-        IntervalPR.setDocument(new batasInput((int)50).getKata(IntervalPR));
-        Axis.setDocument(new batasInput((int)60).getKata(Axis));
-        KompleksQRS.setDocument(new batasInput((int)60).getKata(KompleksQRS));
+        IntervalPR.setDocument(new batasInput((int)40).getKata(IntervalPR));
+        Axis.setDocument(new batasInput((int)40).getKata(Axis));
+        KompleksQRS.setDocument(new batasInput((int)40).getKata(KompleksQRS));
         Kesimpulan.setDocument(new batasInput((int)200).getKata(Kesimpulan));
         TCari.setDocument(new batasInput((int)100).getKata(TCari));
         

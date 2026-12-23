@@ -203,7 +203,7 @@ public class DlgBookingRegistrasi extends javax.swing.JDialog {
         tbObat.setDefaultRenderer(Object.class, new WarnaTable());
 
 
-        TNoRM.setDocument(new batasInput((byte)17).getKata(TNoRM));
+        TNoRM.setDocument(new batasInput((byte)15).getKata(TNoRM));
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));
         KdDokter.setDocument(new batasInput((byte)3).getKata(KdDokter));
         
