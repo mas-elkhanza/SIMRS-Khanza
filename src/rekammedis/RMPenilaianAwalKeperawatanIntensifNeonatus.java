@@ -14231,12 +14231,13 @@ public final class RMPenilaianAwalKeperawatanIntensifNeonatus extends javax.swin
         LokasiNyeri.setText("");
         TindakanNyeri.setText("");
         Rencana.setText("");
-        hitungDW();
-        hitungGZ();
-        hitungNP();
-        hitungPP();
-        hitungNS();
-        hitungSepsis();
+        KesimpulanSepsis.setText("Tidak Berisiko Sepsis");
+        KategoriDW.setText("Tidak Ada Gawat Napas");
+        KategoriGZ.setText("Tidak Berisiko Malnutrisi");
+        KategoriNP.setText("Tidak Nyeri");
+        KategoriPP.setText("Tidak Nyeri/Nyeri Minimal");
+        KategoriNS.setText("Tidak Nyeri/Terkontrol");
+        KategoriSedasiNS.setText("Tidak Tersedasi");
         isAlatUkur();
         for (i = 0; i < tabModeMasalah.getRowCount(); i++) {
             tabModeMasalah.setValueAt(false,i,0);
@@ -14521,13 +14522,6 @@ public final class RMPenilaianAwalKeperawatanIntensifNeonatus extends javax.swin
             LokasiNyeri.setText(tbObat.getValueAt(tbObat.getSelectedRow(),271).toString());
             TindakanNyeri.setText(tbObat.getValueAt(tbObat.getSelectedRow(),272).toString());
             Rencana.setText(tbObat.getValueAt(tbObat.getSelectedRow(),273).toString());
-            hitungDW();
-            hitungGZ();
-            hitungNP();
-            hitungPP();
-            hitungNS();
-            hitungSepsis();
-            isAlatUkur();
             Valid.tabelKosong(tabModeMasalah);
             Valid.tabelKosong(tabModeRencana);
             for (i = 0; i < tbMasalahDetailMasalah.getRowCount(); i++) {

@@ -12260,19 +12260,11 @@ public final class RMPenilaianAwalKeperawatanIntensifAnak extends javax.swing.JD
         InfoTerapiObat.setSelectedIndex(0);
         InfoPerawatanRumah.setSelectedIndex(0);
         KetInfoLainnya.setText("");
-        NilaiHD1.setText("0");
-        NilaiHD2.setText("0");
         SkalaHD3.setSelectedIndex(0);
-        NilaiHD3.setText("0");
         SkalaHD4.setSelectedIndex(0);
-        NilaiHD4.setText("0");
         SkalaHD5.setSelectedIndex(0);
-        NilaiHD5.setText("0");
         SkalaHD6.setSelectedIndex(0);
-        NilaiHD6.setText("0");
         SkalaHD7.setSelectedIndex(0);
-        NilaiHD7.setText("0");
-        TotalHD.setText("0");
         SkalaSK1.setSelectedIndex(0);
         NilaiSK1.setText("0");
         SkalaSK2.setSelectedIndex(0);
@@ -12315,7 +12307,7 @@ public final class RMPenilaianAwalKeperawatanIntensifAnak extends javax.swing.JD
         KetPeringanNyeri.setText("");
         Rencana.setText("");
         hitungHD();
-        hitungSK();
+        KategoriSK.setText("Risiko Rendah");
         for (i = 0; i < tabModeMasalah.getRowCount(); i++) {
             tabModeMasalah.setValueAt(false,i,0);
         }
@@ -12559,8 +12551,6 @@ public final class RMPenilaianAwalKeperawatanIntensifAnak extends javax.swing.JD
             PeringanNyeriPosisi.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),231).toString());
             KetPeringanNyeri.setText(tbObat.getValueAt(tbObat.getSelectedRow(),232).toString());
             Rencana.setText(tbObat.getValueAt(tbObat.getSelectedRow(),233).toString());
-            hitungHD();
-            hitungSK();
             Valid.tabelKosong(tabModeMasalah);
             Valid.tabelKosong(tabModeRencana);
             for (i = 0; i < tbMasalahDetailMasalah.getRowCount(); i++) {

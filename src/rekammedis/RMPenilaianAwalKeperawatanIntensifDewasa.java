@@ -13230,9 +13230,9 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
         PeringanNyeriPosisi.setSelectedIndex(0);
         KetPeringanNyeri.setText("");
         Rencana.setText("");
-        hitungMorse();
-        hitungMST();
-        hitungMNA();
+        KategoriMorse.setText("Tidak Berisiko");
+        KategoriMST.setText("Tidak Berisiko Malnutrisi");
+        KategoriMNA.setText("Malnutrisi");
         isKategori();
         for (i = 0; i < tabModeMasalah.getRowCount(); i++) {
             tabModeMasalah.setValueAt(false,i,0);
@@ -13500,10 +13500,6 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
             PeringanNyeriPosisi.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),254).toString());
             KetPeringanNyeri.setText(tbObat.getValueAt(tbObat.getSelectedRow(),255).toString());
             Rencana.setText(tbObat.getValueAt(tbObat.getSelectedRow(),256).toString());
-            hitungMorse();
-            hitungMST();
-            hitungMNA();
-            isKategori();
             Valid.tabelKosong(tabModeMasalah);
             Valid.tabelKosong(tabModeRencana);
             for (i = 0; i < tbMasalahDetailMasalah.getRowCount(); i++) {
