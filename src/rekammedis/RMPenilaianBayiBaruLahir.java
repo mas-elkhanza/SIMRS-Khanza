@@ -76,8 +76,8 @@ public final class RMPenilaianBayiBaruLahir extends javax.swing.JDialog {
     private Connection koneksi=koneksiDB.condb();
     private sekuel Sequel=new sekuel();
     private validasi Valid=new validasi();
-    private PreparedStatement ps;
-    private ResultSet rs;
+    private PreparedStatement ps,ps2;
+    private ResultSet rs,rs2;
     private int i=0;
     private DlgCariDokter dokter;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
@@ -825,10 +825,9 @@ public final class RMPenilaianBayiBaruLahir extends javax.swing.JDialog {
         panelBiasa2.setLayout(null);
 
         TanggalPersalinan.setForeground(new java.awt.Color(50, 70, 50));
-        TanggalPersalinan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "25-06-2026" }));
+        TanggalPersalinan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "22-12-2026" }));
         TanggalPersalinan.setDisplayFormat("dd-MM-yyyy");
         TanggalPersalinan.setName("TanggalPersalinan"); // NOI18N
-        TanggalPersalinan.setOpaque(false);
         panelBiasa2.add(TanggalPersalinan);
         TanggalPersalinan.setBounds(530, 10, 95, 23);
 
@@ -1328,7 +1327,6 @@ public final class RMPenilaianBayiBaruLahir extends javax.swing.JDialog {
         internalFrame1.add(panelGlass8, java.awt.BorderLayout.PAGE_END);
 
         TabRawat.setBackground(new java.awt.Color(254, 255, 254));
-        TabRawat.setForeground(new java.awt.Color(50, 50, 50));
         TabRawat.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         TabRawat.setName("TabRawat"); // NOI18N
 
@@ -1450,10 +1448,9 @@ public final class RMPenilaianBayiBaruLahir extends javax.swing.JDialog {
         label11.setBounds(668, 40, 52, 23);
 
         TglAsuhan.setForeground(new java.awt.Color(50, 70, 50));
-        TglAsuhan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "25-06-2026 07:29:47" }));
+        TglAsuhan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "22-12-2026 14:32:52" }));
         TglAsuhan.setDisplayFormat("dd-MM-yyyy HH:mm:ss");
         TglAsuhan.setName("TglAsuhan"); // NOI18N
-        TglAsuhan.setOpaque(false);
         TglAsuhan.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
                 TglAsuhanKeyPressed(evt);
@@ -2961,10 +2958,9 @@ public final class RMPenilaianBayiBaruLahir extends javax.swing.JDialog {
         panelGlass9.add(jLabel19);
 
         DTPCari1.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "25-06-2026" }));
+        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "22-12-2026" }));
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
-        DTPCari1.setOpaque(false);
         DTPCari1.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(DTPCari1);
 
@@ -2975,10 +2971,9 @@ public final class RMPenilaianBayiBaruLahir extends javax.swing.JDialog {
         panelGlass9.add(jLabel21);
 
         DTPCari2.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "25-06-2026" }));
+        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "22-12-2026" }));
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
-        DTPCari2.setOpaque(false);
         DTPCari2.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(DTPCari2);
 
@@ -4578,6 +4573,38 @@ public final class RMPenilaianBayiBaruLahir extends javax.swing.JDialog {
             param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
             String finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),10).toString());
             param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),11).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),10).toString():finger)+"\n"+Valid.SetTgl3(tbObat.getValueAt(tbObat.getSelectedRow(),12).toString()));
+            try {
+                ps2=koneksi.prepareStatement("select riwayat_persalinan_pasien.tgl_thn,riwayat_persalinan_pasien.tempat_persalinan,riwayat_persalinan_pasien.usia_hamil,riwayat_persalinan_pasien.jenis_persalinan,riwayat_persalinan_pasien.penolong,riwayat_persalinan_pasien.penyulit,riwayat_persalinan_pasien.jk,riwayat_persalinan_pasien.bbpb,riwayat_persalinan_pasien.keadaan from riwayat_persalinan_pasien where riwayat_persalinan_pasien.no_rkm_medis=? order by riwayat_persalinan_pasien.tgl_thn");
+                try {
+                    ps2.setString(1,tbObat.getValueAt(tbObat.getSelectedRow(),5).toString());
+                    rs2=ps2.executeQuery();
+                    i=1;
+                    while(rs2.next()){
+                        param.put("no"+i,i+"");
+                        param.put("tgl"+i,rs2.getString("tgl_thn"));
+                        param.put("tempatpersalinan"+i,rs2.getString("tempat_persalinan"));
+                        param.put("usiahamil"+i,rs2.getString("usia_hamil"));
+                        param.put("jenispersalinan"+i,rs2.getString("jenis_persalinan"));
+                        param.put("penolong"+i,rs2.getString("penolong"));
+                        param.put("penyulit"+i,rs2.getString("penyulit"));
+                        param.put("jk"+i,rs2.getString("jk"));
+                        param.put("bbpb"+i,rs2.getString("bbpb"));
+                        param.put("keadaan"+i,rs2.getString("keadaan"));
+                        i++;
+                    }
+                } catch (Exception e) {
+                    System.out.println("Notif : "+e);
+                } finally{
+                    if(rs2!=null){
+                        rs2.close();
+                    }
+                    if(ps2!=null){
+                        ps2.close();
+                    }
+                }
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
+            }
 
             Valid.MyReportqry("rptCetakPenilaianBayiBaruLahir.jasper","report","::[ Cetak Penilaian Bayi Baru Lahir ]::",
                 "select penilaian_bayi_baru_lahir.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,date_format(pasien.tgl_lahir,'%d-%m-%Y') as tgl_lahir,pasien.jk,"+
@@ -4638,6 +4665,38 @@ public final class RMPenilaianBayiBaruLahir extends javax.swing.JDialog {
                 param.put("emailrs",akses.getemailrs());
                 param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
                 param.put("finger","#1A");
+                try {
+                    ps2=koneksi.prepareStatement("select riwayat_persalinan_pasien.tgl_thn,riwayat_persalinan_pasien.tempat_persalinan,riwayat_persalinan_pasien.usia_hamil,riwayat_persalinan_pasien.jenis_persalinan,riwayat_persalinan_pasien.penolong,riwayat_persalinan_pasien.penyulit,riwayat_persalinan_pasien.jk,riwayat_persalinan_pasien.bbpb,riwayat_persalinan_pasien.keadaan from riwayat_persalinan_pasien where riwayat_persalinan_pasien.no_rkm_medis=? order by riwayat_persalinan_pasien.tgl_thn");
+                    try {
+                        ps2.setString(1,tbObat.getValueAt(tbObat.getSelectedRow(),5).toString());
+                        rs2=ps2.executeQuery();
+                        i=1;
+                        while(rs2.next()){
+                            param.put("no"+i,i+"");
+                            param.put("tgl"+i,rs2.getString("tgl_thn"));
+                            param.put("tempatpersalinan"+i,rs2.getString("tempat_persalinan"));
+                            param.put("usiahamil"+i,rs2.getString("usia_hamil"));
+                            param.put("jenispersalinan"+i,rs2.getString("jenis_persalinan"));
+                            param.put("penolong"+i,rs2.getString("penolong"));
+                            param.put("penyulit"+i,rs2.getString("penyulit"));
+                            param.put("jk"+i,rs2.getString("jk"));
+                            param.put("bbpb"+i,rs2.getString("bbpb"));
+                            param.put("keadaan"+i,rs2.getString("keadaan"));
+                            i++;
+                        }
+                    } catch (Exception e) {
+                        System.out.println("Notif : "+e);
+                    } finally{
+                        if(rs2!=null){
+                            rs2.close();
+                        }
+                        if(ps2!=null){
+                            ps2.close();
+                        }
+                    }
+                } catch (Exception e) {
+                    System.out.println("Notif : "+e);
+                }
 
                 if(Valid.MyReportqryPDF2("rptCetakPenilaianBayiBaruLahirTTE.jasper","report","::[ Cetak Penilaian Bayi Baru Lahir ]::",
                     "select penilaian_bayi_baru_lahir.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,date_format(pasien.tgl_lahir,'%d-%m-%Y') as tgl_lahir,pasien.jk,"+
@@ -4777,6 +4836,38 @@ public final class RMPenilaianBayiBaruLahir extends javax.swing.JDialog {
                 param.put("emailrs",akses.getemailrs());
                 param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
                 param.put("finger","#");
+                try {
+                    ps2=koneksi.prepareStatement("select riwayat_persalinan_pasien.tgl_thn,riwayat_persalinan_pasien.tempat_persalinan,riwayat_persalinan_pasien.usia_hamil,riwayat_persalinan_pasien.jenis_persalinan,riwayat_persalinan_pasien.penolong,riwayat_persalinan_pasien.penyulit,riwayat_persalinan_pasien.jk,riwayat_persalinan_pasien.bbpb,riwayat_persalinan_pasien.keadaan from riwayat_persalinan_pasien where riwayat_persalinan_pasien.no_rkm_medis=? order by riwayat_persalinan_pasien.tgl_thn");
+                    try {
+                        ps2.setString(1,tbObat.getValueAt(tbObat.getSelectedRow(),5).toString());
+                        rs2=ps2.executeQuery();
+                        i=1;
+                        while(rs2.next()){
+                            param.put("no"+i,i+"");
+                            param.put("tgl"+i,rs2.getString("tgl_thn"));
+                            param.put("tempatpersalinan"+i,rs2.getString("tempat_persalinan"));
+                            param.put("usiahamil"+i,rs2.getString("usia_hamil"));
+                            param.put("jenispersalinan"+i,rs2.getString("jenis_persalinan"));
+                            param.put("penolong"+i,rs2.getString("penolong"));
+                            param.put("penyulit"+i,rs2.getString("penyulit"));
+                            param.put("jk"+i,rs2.getString("jk"));
+                            param.put("bbpb"+i,rs2.getString("bbpb"));
+                            param.put("keadaan"+i,rs2.getString("keadaan"));
+                            i++;
+                        }
+                    } catch (Exception e) {
+                        System.out.println("Notif : "+e);
+                    } finally{
+                        if(rs2!=null){
+                            rs2.close();
+                        }
+                        if(ps2!=null){
+                            ps2.close();
+                        }
+                    }
+                } catch (Exception e) {
+                    System.out.println("Notif : "+e);
+                }
 
                 if(Valid.MyReportqryPDF2("rptCetakPenilaianBayiBaruLahirTTE.jasper","report","::[ Cetak Penilaian Bayi Baru Lahir ]::",
                     "select penilaian_bayi_baru_lahir.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,date_format(pasien.tgl_lahir,'%d-%m-%Y') as tgl_lahir,pasien.jk,"+

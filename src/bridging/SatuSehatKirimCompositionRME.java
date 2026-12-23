@@ -203,7 +203,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         DlgPilihTab.setName("DlgPilihTab");
 
         widget.InternalFrame internalFramePilihTab=new widget.InternalFrame();
-        internalFramePilihTab.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "::[ Pilih Tab ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
+        internalFramePilihTab.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "::[ Pilih Tab Rekam Medis ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
         internalFramePilihTab.setName("internalFramePilihTab");
         internalFramePilihTab.setLayout(new java.awt.BorderLayout(1, 1));
 

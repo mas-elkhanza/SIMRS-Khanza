@@ -217,7 +217,7 @@ public final class akses {
             pembayaran_bank_mandiri=false,penilaian_ulang_nyeri=false,penilaian_terapi_wicara=false,bpjs_obat_23hari_apotek=false,pengkajian_restrain=false,
             bpjs_kunjungan_sep_apotek=false,bpjs_monitoring_klaim_apotek=false,bpjs_daftar_pelayanan_obat_apotek=false,penilaian_awal_medis_ralan_paru=false,
             catatan_keperawatan_ralan=false,catatan_persalinan=false,skor_aldrette_pasca_anestesi=false,skor_steward_pasca_anestesi=false,skor_bromage_pasca_anestesi=false,
-            penilaian_pre_induksi=false,hasil_usg_urologi=false,hasil_usg_gynecologi=false,hasil_pemeriksaan_ekg=false,hapus_edit_sep_bpjs=false,satu_sehat_kirim_diet=false,satu_sehat_kirim_nutritionorder=false,satu_sehat_mapping_diet=false,
+            penilaian_pre_induksi=false,hasil_usg_urologi=false,hasil_usg_gynecologi=false,hasil_pemeriksaan_ekg=false,hapus_edit_sep_bpjs=false,satu_sehat_kirim_diet=false,satu_sehat_kirim_nutritionorder=false,satu_sehat_kirim_account=false,satu_sehat_mapping_penjab=false,satu_sehat_mapping_diet=false,
             satu_sehat_mapping_obat=false,dapur_ringkasan_pembelian=false,satu_sehat_kirim_medication=false,satu_sehat_kirim_medicationrequest=false,
             penatalaksanaan_terapi_okupasi=false,satu_sehat_kirim_medicationdispense=false,hasil_usg_neonatus=false,hasil_endoskopi_faring_laring=false,
             satu_sehat_mapping_radiologi=false,satu_sehat_kirim_servicerequest_radiologi=false,hasil_endoskopi_hidung=false,satu_sehat_kirim_specimen_radiologi=false,
@@ -1300,6 +1300,8 @@ public final class akses {
                         akses.hapus_edit_sep_bpjs=true;
                         akses.satu_sehat_kirim_diet=true;
                         akses.satu_sehat_kirim_nutritionorder=true;
+                        akses.satu_sehat_kirim_account=true;
+                        akses.satu_sehat_mapping_penjab=true;
                         akses.satu_sehat_mapping_diet=true;
                         akses.satu_sehat_mapping_obat=true;
                         akses.dapur_ringkasan_pembelian=true;
@@ -2570,6 +2572,8 @@ public final class akses {
                         akses.hapus_edit_sep_bpjs=rs2.getBoolean("hapus_edit_sep_bpjs");
                         akses.satu_sehat_kirim_diet=rs2.getBoolean("satu_sehat_kirim_diet");
                         akses.satu_sehat_kirim_nutritionorder=rs2.getBoolean("satu_sehat_kirim_nutritionorder");
+                        akses.satu_sehat_kirim_account=rs2.getBoolean("satu_sehat_kirim_account");
+                        akses.satu_sehat_mapping_penjab=rs2.getBoolean("satu_sehat_mapping_penjab");
                         akses.satu_sehat_mapping_diet=rs2.getBoolean("satu_sehat_mapping_diet");
                         akses.satu_sehat_mapping_obat=rs2.getBoolean("satu_sehat_mapping_obat");
                         akses.dapur_ringkasan_pembelian=rs2.getBoolean("dapur_ringkasan_pembelian");
@@ -3862,6 +3866,8 @@ public final class akses {
         akses.hapus_edit_sep_bpjs=false;
         akses.satu_sehat_kirim_diet=false;
         akses.satu_sehat_kirim_nutritionorder=false;
+        akses.satu_sehat_kirim_account=false;
+        akses.satu_sehat_mapping_penjab=false;
         akses.satu_sehat_mapping_diet=false;
         akses.satu_sehat_mapping_obat=false;
         akses.dapur_ringkasan_pembelian=false;
@@ -5171,6 +5177,8 @@ public final class akses {
     public static boolean gethapus_edit_sep_bpjs(){return akses.hapus_edit_sep_bpjs;}
     public static boolean getsatu_sehat_kirim_diet(){return akses.satu_sehat_kirim_diet;}
     public static boolean getsatu_sehat_kirim_nutritionorder(){return akses.satu_sehat_kirim_nutritionorder;}
+    public static boolean getsatu_sehat_kirim_account(){return akses.satu_sehat_kirim_account;}
+    public static boolean getsatu_sehat_mapping_penjab(){return akses.satu_sehat_mapping_penjab;}
     public static boolean getsatu_sehat_mapping_diet(){return akses.satu_sehat_mapping_diet;}
     public static boolean getsatu_sehat_mapping_obat(){return akses.satu_sehat_mapping_obat;}
     public static boolean getdapur_ringkasan_pembelian(){return akses.dapur_ringkasan_pembelian;}

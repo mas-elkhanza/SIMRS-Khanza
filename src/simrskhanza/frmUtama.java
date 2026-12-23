@@ -485,8 +485,10 @@ import bridging.SatuSehatKirimDiagnosticReportLabPK;
 import bridging.SatuSehatKirimDiagnosticReportRadiologi;
 import bridging.SatuSehatKirimDiet;
 import bridging.SatuSehatKirimEncounter;
+import bridging.SatuSehatKirimAccount;
 import bridging.SatuSehatKirimNutritionOrder;
 import bridging.SatuSehatMapingDiet;
+import bridging.SatuSehatMapingPenjab;
 import bridging.SatuSehatKirimMedication;
 import bridging.SatuSehatKirimMedicationDispense;
 import bridging.SatuSehatKirimMedicationRequest;
@@ -21123,11 +21125,35 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
         this.setCursor(Cursor.getDefaultCursor());
     }
     
+    private void btnKirimAccountSatuSehatActionPerformed(java.awt.event.ActionEvent evt) {
+        isTutup();
+        DlgHome.dispose();
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        SatuSehatKirimAccount aplikasi=new SatuSehatKirimAccount(this,false);
+        aplikasi.isCek();
+        aplikasi.setSize(PanelUtama.getWidth(), PanelUtama.getHeight());
+        aplikasi.setLocationRelativeTo(PanelUtama);
+        aplikasi.setVisible(true);
+        this.setCursor(Cursor.getDefaultCursor());
+    }
+
     private void btnMappingDietSatuSehatActionPerformed(java.awt.event.ActionEvent evt) {
         isTutup();
         DlgHome.dispose();
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         SatuSehatMapingDiet aplikasi=new SatuSehatMapingDiet(this,false);
+        aplikasi.isCek();
+        aplikasi.setSize(PanelUtama.getWidth(), PanelUtama.getHeight());
+        aplikasi.setLocationRelativeTo(PanelUtama);
+        aplikasi.setVisible(true);
+        this.setCursor(Cursor.getDefaultCursor());
+    }
+
+    private void btnMappingPenjabSatuSehatActionPerformed(java.awt.event.ActionEvent evt) {
+        isTutup();
+        DlgHome.dispose();
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        SatuSehatMapingPenjab aplikasi=new SatuSehatMapingPenjab(this,false);
         aplikasi.isCek();
         aplikasi.setSize(PanelUtama.getWidth(), PanelUtama.getHeight());
         aplikasi.setLocationRelativeTo(PanelUtama);
@@ -25020,7 +25046,7 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
             btnLaporanMESO,btnPCRAICRAKelasKewaspadaan,btnPCRAICRAMatriksKelasKewaspadaan,btnPCRAICRAPengkajianRisikoInfeksi,btnPCRAICRAItemMonitoring,btnPCRAICRAMonitoring,btnPCRAICRAItemEvaluasi,
             btnPCRAICRAEvaluasiAkhir,btnPCRAICRAItemMonitoringKonstruksi,btnPCRAICRAMonitoringKonstruksi,btnPCRAICRAItemEvaluasiKonstruksi,btnPCRAICRAEvaluasiKonstruksi,btnPCRAICRARekapStatusProyek,
             btnPCRAICRAJadwalMonitoringKonstruksi,btnPCRAICRAJadwalMonitoringInfeksi,btnPCRAICRAPengingatMonitoringKonstruksi,btnPCRAICRAPengingatMonitoringInfeksi,btnPCRAICRAAnalisisTemuanKonstruksi,
-            btnPCRAICRAAnalisisTemuanInfeksi,btnPCRAICRARekapKinerjaKontraktor,btnPCRAICRARekapKepatuhanKonstruksi,btnPCRAICRARekapKepatuhanInfeksi,btnKirimNutritionOrderSatuSehat,btnMappingDietSatuSehat,
+            btnPCRAICRAAnalisisTemuanInfeksi,btnPCRAICRARekapKinerjaKontraktor,btnPCRAICRARekapKepatuhanKonstruksi,btnPCRAICRARekapKepatuhanInfeksi,btnKirimNutritionOrderSatuSehat,btnKirimAccountSatuSehat,btnMappingDietSatuSehat,btnMappingPenjabSatuSehat,
             btnPenilaianAwalFungsiKognitifMoCAINA;
     
     public void isWall(){
@@ -28509,9 +28535,19 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
                 Panelmenu.add(btnKirimNutritionOrderSatuSehat);
                 jmlmenu++;
             }
+
+            if(akses.getsatu_sehat_kirim_account()==true){
+                Panelmenu.add(btnKirimAccountSatuSehat);
+                jmlmenu++;
+            }
             
             if(akses.getsatu_sehat_mapping_diet()==true){
                 Panelmenu.add(btnMappingDietSatuSehat);
+                jmlmenu++;
+            }
+
+            if(akses.getsatu_sehat_mapping_penjab()==true){
+                Panelmenu.add(btnMappingPenjabSatuSehat);
                 jmlmenu++;
             }
             
@@ -34788,9 +34824,19 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
             Panelmenu.add(btnKirimNutritionOrderSatuSehat);
             jmlmenu++;
         }
+
+        if(akses.getsatu_sehat_kirim_account()==true){
+            Panelmenu.add(btnKirimAccountSatuSehat);
+            jmlmenu++;
+        }
         
         if(akses.getsatu_sehat_mapping_diet()==true){
             Panelmenu.add(btnMappingDietSatuSehat);
+            jmlmenu++;
+        }
+
+        if(akses.getsatu_sehat_mapping_penjab()==true){
+            Panelmenu.add(btnMappingPenjabSatuSehat);
             jmlmenu++;
         }
         
@@ -42388,12 +42434,26 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
             if(btnKirimNutritionOrderSatuSehat.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
                 Panelmenu.add(btnKirimNutritionOrderSatuSehat);
                 jmlmenu++;
+            }
+        }
+
+        if(akses.getsatu_sehat_kirim_account()==true){
+            if(btnKirimAccountSatuSehat.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
+                Panelmenu.add(btnKirimAccountSatuSehat);
+                jmlmenu++;
             }                
         }
         
         if(akses.getsatu_sehat_mapping_diet()==true){
             if(btnMappingDietSatuSehat.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
                 Panelmenu.add(btnMappingDietSatuSehat);
+                jmlmenu++;
+            }
+        }
+
+        if(akses.getsatu_sehat_mapping_penjab()==true){
+            if(btnMappingPenjabSatuSehat.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
+                Panelmenu.add(btnMappingPenjabSatuSehat);
                 jmlmenu++;
             }                
         }
@@ -52923,6 +52983,14 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
         btnKirimNutritionOrderSatuSehat.setPreferredSize(new java.awt.Dimension(200, 90));
         btnKirimNutritionOrderSatuSehat.addActionListener(this::btnKirimNutritionOrderSatuSehatActionPerformed);
 
+        btnKirimAccountSatuSehat = new widget.ButtonBig();
+        btnKirimAccountSatuSehat.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/satusehat.png")));
+        btnKirimAccountSatuSehat.setText("Kirim Account Satu Sehat");
+        btnKirimAccountSatuSehat.setIconTextGap(0);
+        btnKirimAccountSatuSehat.setName("btnKirimAccountSatuSehat");
+        btnKirimAccountSatuSehat.setPreferredSize(new java.awt.Dimension(200, 90));
+        btnKirimAccountSatuSehat.addActionListener(this::btnKirimAccountSatuSehatActionPerformed);
+
         btnMappingDietSatuSehat = new widget.ButtonBig();
         btnMappingDietSatuSehat.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/satusehat.png")));
         btnMappingDietSatuSehat.setText("Mapping Diet Satu Sehat");
@@ -52930,6 +52998,14 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
         btnMappingDietSatuSehat.setName("btnMappingDietSatuSehat");
         btnMappingDietSatuSehat.setPreferredSize(new java.awt.Dimension(200, 90));
         btnMappingDietSatuSehat.addActionListener(this::btnMappingDietSatuSehatActionPerformed);
+
+        btnMappingPenjabSatuSehat = new widget.ButtonBig();
+        btnMappingPenjabSatuSehat.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/satusehat.png")));
+        btnMappingPenjabSatuSehat.setText("Mapping Penjab Satu Sehat");
+        btnMappingPenjabSatuSehat.setIconTextGap(0);
+        btnMappingPenjabSatuSehat.setName("btnMappingPenjabSatuSehat");
+        btnMappingPenjabSatuSehat.setPreferredSize(new java.awt.Dimension(200, 90));
+        btnMappingPenjabSatuSehat.addActionListener(this::btnMappingPenjabSatuSehatActionPerformed);
 
         btnPenilaianAwalFungsiKognitifMoCAINA = new widget.ButtonBig();
         btnPenilaianAwalFungsiKognitifMoCAINA.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/fungsi_kognitif_moca_ina.png")));
