@@ -35667,6 +35667,7 @@ CREATE TABLE `satu_sehat_mapping_penjab` (
 
 LOCK TABLES `satu_sehat_mapping_penjab` WRITE;
 /*!40000 ALTER TABLE `satu_sehat_mapping_penjab` DISABLE KEYS */;
+INSERT INTO `satu_sehat_mapping_penjab` VALUES ('BPJ','100071505','BPJS-K','http://terminology.kemkes.go.id/CodeSystem/coverage-type','BPJS-K','BPJS Kesehatan');
 /*!40000 ALTER TABLE `satu_sehat_mapping_penjab` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -50078,4 +50079,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-23 11:34:39
+-- Dump completed on 2026-12-23 14:12:15

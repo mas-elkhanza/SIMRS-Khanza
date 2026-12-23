@@ -299,8 +299,7 @@ public class DlgUser extends javax.swing.JDialog {
                 "[R]Evaluasi Akhir Risiko Pra Konstruksi/PCRA","[R]Rekap Status Proyek PCRA/ICRA","[R]Jadwal Monitoring PCRA","[R]Jadwal Monitoring ICRA","[R]Pengingat Monitoring PCRA",
                 "[R]Pengingat Monitoring ICRA","[R]Analisis Temuan PCRA","[R]Analisis Temuan ICRA","[R]Rekap Kinerja Kontraktor PCRA/ICRA","[R]Rekap Kepatuhan Monitoring PCRA",
                 "[R]Rekap Kepatuhan Monitoring ICRA","[C]Rekap Kepatuhan Kebersihan Tangan","[C]Rekap Kepatuhan Petugas SKP","[C]Rekap Kepatuhan Bundle HAIs","[C]Rekap Kepatuhan Audit PPI",
-                "[J]Rekap Pasien Isolasi","[M]Pengkajian Awal Keperawatan Tindakan Invasif Non Bedah","[L]Kirim Permintaan Diet Satu Sehat","[L]Mapping Diet Satu Sehat","[M]Pengkajian Awal Fungsi Kognitif MoCA-INA",
-                "[L]Kirim Account Satu Sehat","[L]Mapping Jenis Bayar Satu Sehat"
+                "[J]Rekap Pasien Isolasi","[M]Pengkajian Awal Keperawatan Tindakan Invasif Non Bedah","[L]Kirim Permintaan Diet Satu Sehat","[L]Mapping Diet Satu Sehat","[M]Pengkajian Awal Fungsi Kognitif MoCA-INA","[L]Mapping Jenis Bayar Satu Sehat"
         };
         
         tabMode=new DefaultTableModel(null,row){
@@ -634,8 +633,7 @@ public class DlgUser extends javax.swing.JDialog {
                 java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class, 
                 java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class, 
                 java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class, 
-                java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class, 
-                java.lang.Boolean.class, java.lang.Boolean.class
+                java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class
              };
              @Override
              public Class getColumnClass(int columnIndex) {
@@ -649,7 +647,7 @@ public class DlgUser extends javax.swing.JDialog {
         tbUser.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbUser.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        for (i = 0; i < 1268;i++) {
+        for (i = 0; i < 1267;i++) {
             TableColumn column = tbUser.getColumnModel().getColumn(i);
             switch (i) {
                 case 0 -> column.setPreferredWidth(130);
@@ -1735,8 +1733,7 @@ public class DlgUser extends javax.swing.JDialog {
                 case 1263 -> column.setPreferredWidth(183);
                 case 1264 -> column.setPreferredWidth(140);
                 case 1265 -> column.setPreferredWidth(232);
-                case 1266 -> column.setPreferredWidth(143);
-                case 1267 -> column.setPreferredWidth(175);
+                case 1266 -> column.setPreferredWidth(175);
                 default -> column.setPreferredWidth(133);
             }
         }
@@ -2167,7 +2164,7 @@ public class DlgUser extends javax.swing.JDialog {
                     "'false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false',"+
                     "'false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false',"+
                     "'false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false',"+
-                    "'false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false'","User")==true){
+                    "'false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false'","User")==true){
                 tabMode.addRow(new Object[]{
                     TKd.getText(),TNmUser.getText(),Jabatan.getText(),TPass.getText(),false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,
                     false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,
@@ -2199,7 +2196,7 @@ public class DlgUser extends javax.swing.JDialog {
                     false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,
                     false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,
                     false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,
-                    false,false,false,false,false,false,false,false,false,false,false,false,false,false,false
+                    false,false,false,false,false,false,false,false,false,false,false,false,false,false
                 });
                 emptTeks();
                 LCount.setText(""+tabMode.getRowCount());
@@ -3513,8 +3510,7 @@ public class DlgUser extends javax.swing.JDialog {
                     "satu_sehat_kirim_nutritionorder='"+tbUser.getValueAt(i,1263).toString()+"',"+
                     "satu_sehat_mapping_diet='"+tbUser.getValueAt(i,1264).toString()+"',"+
                     "penilaian_awal_fungsi_kognitif_moca_ina='"+tbUser.getValueAt(i,1265).toString()+"',"+
-                    "satu_sehat_kirim_account='"+tbUser.getValueAt(i,1266).toString()+"',"+
-                    "satu_sehat_mapping_penjab='"+tbUser.getValueAt(i,1267).toString()+"'")==true){
+                    "satu_sehat_mapping_penjab='"+tbUser.getValueAt(i,1266).toString()+"'")==true){
                     emptTeks();
                 }
             }         
@@ -5065,8 +5061,7 @@ private void BtnPrintKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                                         "satu_sehat_kirim_nutritionorder='"+tbUser.getValueAt(barisdicopy,1263).toString()+"',"+
                                         "satu_sehat_mapping_diet='"+tbUser.getValueAt(barisdicopy,1264).toString()+"',"+
                                         "penilaian_awal_fungsi_kognitif_moca_ina='"+tbUser.getValueAt(barisdicopy,1265).toString()+"',"+
-                                        "satu_sehat_kirim_account='"+tbUser.getValueAt(barisdicopy,1266).toString()+"',"+
-                                        "satu_sehat_mapping_penjab='"+tbUser.getValueAt(barisdicopy,1267).toString()+"'");
+                                        "satu_sehat_mapping_penjab='"+tbUser.getValueAt(barisdicopy,1266).toString()+"'");
                                 }
                                 userdicopy="";
                                 copyhakakses="";
@@ -5416,8 +5411,7 @@ private void BtnPrintKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                             "user.pcra_icra_jadwal_monitoring_infeksi,user.pcra_icra_pengingat_monitoring_konstruksi,user.pcra_icra_pengingat_monitoring_infeksi,user.pcra_icra_analisis_temuan_konstruksi,"+
                             "user.pcra_icra_analisis_temuan_infeksi,user.pcra_icra_rekap_kinerja_kontraktor,user.pcra_icra_rekap_kepatuhan_konstruksi,user.pcra_icra_rekap_kepatuhan_infeksi,"+
                             "user.rekap_kepatuhan_kebersihan_tangan,user.skp_rekap_kepatuhan_petugas,user.rekap_kepatuhan_bundle_hais,user.rekap_kepatuhan_audit_ppi,user.rekap_pasien_isolasi,"+
-                            "user.penilaian_awal_keperawatan_invasif_non_bedah,user.satu_sehat_kirim_nutritionorder,user.satu_sehat_mapping_diet,user.penilaian_awal_fungsi_kognitif_moca_ina,"+
-                            "user.satu_sehat_kirim_account,user.satu_sehat_mapping_penjab from user order by AES_DECRYPT(user.id_user,'nur')");
+                            "user.penilaian_awal_keperawatan_invasif_non_bedah,user.satu_sehat_kirim_nutritionorder,user.satu_sehat_mapping_diet,user.penilaian_awal_fungsi_kognitif_moca_ina,user.satu_sehat_mapping_penjab from user order by AES_DECRYPT(user.id_user,'nur')");
                         try {
                             rs=ps.executeQuery();
                             i=0;
@@ -6698,7 +6692,6 @@ private void BtnPrintKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                                            rs.getBoolean("satu_sehat_kirim_nutritionorder"),
                                            rs.getBoolean("satu_sehat_mapping_diet"),
                                            rs.getBoolean("penilaian_awal_fungsi_kognitif_moca_ina"),
-                                           rs.getBoolean("satu_sehat_kirim_account"),
                                            rs.getBoolean("satu_sehat_mapping_penjab")
                                         });
                                     }   
@@ -7968,7 +7961,6 @@ private void BtnPrintKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                                        rs.getBoolean("satu_sehat_kirim_nutritionorder"),
                                        rs.getBoolean("satu_sehat_mapping_diet"),
                                        rs.getBoolean("penilaian_awal_fungsi_kognitif_moca_ina"),
-                                       rs.getBoolean("satu_sehat_kirim_account"),
                                        rs.getBoolean("satu_sehat_mapping_penjab")
                                     });
                                 }                                             

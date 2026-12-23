@@ -485,7 +485,6 @@ import bridging.SatuSehatKirimDiagnosticReportLabPK;
 import bridging.SatuSehatKirimDiagnosticReportRadiologi;
 import bridging.SatuSehatKirimDiet;
 import bridging.SatuSehatKirimEncounter;
-import bridging.SatuSehatKirimAccount;
 import bridging.SatuSehatKirimNutritionOrder;
 import bridging.SatuSehatMapingDiet;
 import bridging.SatuSehatMapingPenjab;
@@ -21125,18 +21124,6 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
         this.setCursor(Cursor.getDefaultCursor());
     }
     
-    private void btnKirimAccountSatuSehatActionPerformed(java.awt.event.ActionEvent evt) {
-        isTutup();
-        DlgHome.dispose();
-        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-        SatuSehatKirimAccount aplikasi=new SatuSehatKirimAccount(this,false);
-        aplikasi.isCek();
-        aplikasi.setSize(PanelUtama.getWidth(), PanelUtama.getHeight());
-        aplikasi.setLocationRelativeTo(PanelUtama);
-        aplikasi.setVisible(true);
-        this.setCursor(Cursor.getDefaultCursor());
-    }
-
     private void btnMappingDietSatuSehatActionPerformed(java.awt.event.ActionEvent evt) {
         isTutup();
         DlgHome.dispose();
@@ -25046,7 +25033,7 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
             btnLaporanMESO,btnPCRAICRAKelasKewaspadaan,btnPCRAICRAMatriksKelasKewaspadaan,btnPCRAICRAPengkajianRisikoInfeksi,btnPCRAICRAItemMonitoring,btnPCRAICRAMonitoring,btnPCRAICRAItemEvaluasi,
             btnPCRAICRAEvaluasiAkhir,btnPCRAICRAItemMonitoringKonstruksi,btnPCRAICRAMonitoringKonstruksi,btnPCRAICRAItemEvaluasiKonstruksi,btnPCRAICRAEvaluasiKonstruksi,btnPCRAICRARekapStatusProyek,
             btnPCRAICRAJadwalMonitoringKonstruksi,btnPCRAICRAJadwalMonitoringInfeksi,btnPCRAICRAPengingatMonitoringKonstruksi,btnPCRAICRAPengingatMonitoringInfeksi,btnPCRAICRAAnalisisTemuanKonstruksi,
-            btnPCRAICRAAnalisisTemuanInfeksi,btnPCRAICRARekapKinerjaKontraktor,btnPCRAICRARekapKepatuhanKonstruksi,btnPCRAICRARekapKepatuhanInfeksi,btnKirimNutritionOrderSatuSehat,btnKirimAccountSatuSehat,btnMappingDietSatuSehat,btnMappingPenjabSatuSehat,
+            btnPCRAICRAAnalisisTemuanInfeksi,btnPCRAICRARekapKinerjaKontraktor,btnPCRAICRARekapKepatuhanKonstruksi,btnPCRAICRARekapKepatuhanInfeksi,btnKirimNutritionOrderSatuSehat,btnMappingDietSatuSehat,btnMappingPenjabSatuSehat,
             btnPenilaianAwalFungsiKognitifMoCAINA;
     
     public void isWall(){
@@ -28533,11 +28520,6 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
             
             if(akses.getsatu_sehat_kirim_nutritionorder()==true){
                 Panelmenu.add(btnKirimNutritionOrderSatuSehat);
-                jmlmenu++;
-            }
-
-            if(akses.getsatu_sehat_kirim_account()==true){
-                Panelmenu.add(btnKirimAccountSatuSehat);
                 jmlmenu++;
             }
             
@@ -34822,11 +34804,6 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
         
         if(akses.getsatu_sehat_kirim_nutritionorder()==true){
             Panelmenu.add(btnKirimNutritionOrderSatuSehat);
-            jmlmenu++;
-        }
-
-        if(akses.getsatu_sehat_kirim_account()==true){
-            Panelmenu.add(btnKirimAccountSatuSehat);
             jmlmenu++;
         }
         
@@ -42433,13 +42410,6 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
         if(akses.getsatu_sehat_kirim_nutritionorder()==true){
             if(btnKirimNutritionOrderSatuSehat.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
                 Panelmenu.add(btnKirimNutritionOrderSatuSehat);
-                jmlmenu++;
-            }
-        }
-
-        if(akses.getsatu_sehat_kirim_account()==true){
-            if(btnKirimAccountSatuSehat.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
-                Panelmenu.add(btnKirimAccountSatuSehat);
                 jmlmenu++;
             }                
         }
@@ -52982,14 +52952,6 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
         btnKirimNutritionOrderSatuSehat.setName("btnKirimNutritionOrderSatuSehat");
         btnKirimNutritionOrderSatuSehat.setPreferredSize(new java.awt.Dimension(200, 90));
         btnKirimNutritionOrderSatuSehat.addActionListener(this::btnKirimNutritionOrderSatuSehatActionPerformed);
-
-        btnKirimAccountSatuSehat = new widget.ButtonBig();
-        btnKirimAccountSatuSehat.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/satusehat.png")));
-        btnKirimAccountSatuSehat.setText("Kirim Account Satu Sehat");
-        btnKirimAccountSatuSehat.setIconTextGap(0);
-        btnKirimAccountSatuSehat.setName("btnKirimAccountSatuSehat");
-        btnKirimAccountSatuSehat.setPreferredSize(new java.awt.Dimension(200, 90));
-        btnKirimAccountSatuSehat.addActionListener(this::btnKirimAccountSatuSehatActionPerformed);
 
         btnMappingDietSatuSehat = new widget.ButtonBig();
         btnMappingDietSatuSehat.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/satusehat.png")));
