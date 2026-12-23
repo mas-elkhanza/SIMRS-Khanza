@@ -90,7 +90,7 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
     private boolean[] pilih; 
-    private boolean ada=false;
+    private int skor=0;
     private String[] kode,masalah;
     private String teksmasalah="",teksrencana="",finger="",json="";
     private File file;
@@ -1432,6 +1432,7 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
         KetPendidikanPJ = new widget.TextBox();
         jLabel354 = new widget.Label();
         jLabel355 = new widget.Label();
+        jLabel900 = new widget.Label();
         InfoProsesPenyakit = new widget.ComboBox();
         jLabel356 = new widget.Label();
         InfoTerapiObat = new widget.ComboBox();
@@ -5362,6 +5363,11 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
         FormInput.add(jLabel355);
         jLabel355.setBounds(44, 2780, 146, 23);
 
+        jLabel900.setText("Proses Penyakit :");
+        jLabel900.setName("jLabel900"); // NOI18N
+        FormInput.add(jLabel900);
+        jLabel900.setBounds(200, 2780, 91, 23);
+
         InfoProsesPenyakit.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya" }));
         InfoProsesPenyakit.setName("InfoProsesPenyakit"); // NOI18N
         InfoProsesPenyakit.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -5370,12 +5376,12 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
             }
         });
         FormInput.add(InfoProsesPenyakit);
-        InfoProsesPenyakit.setBounds(200, 2780, 70, 23);
+        InfoProsesPenyakit.setBounds(295, 2780, 70, 23);
 
         jLabel356.setText("Terapi/Obat :");
         jLabel356.setName("jLabel356"); // NOI18N
         FormInput.add(jLabel356);
-        jLabel356.setBounds(274, 2780, 73, 23);
+        jLabel356.setBounds(369, 2780, 73, 23);
 
         InfoTerapiObat.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya" }));
         InfoTerapiObat.setName("InfoTerapiObat"); // NOI18N
@@ -5385,12 +5391,12 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
             }
         });
         FormInput.add(InfoTerapiObat);
-        InfoTerapiObat.setBounds(351, 2780, 70, 23);
+        InfoTerapiObat.setBounds(446, 2780, 70, 23);
 
         jLabel357.setText("Lain-lain :");
         jLabel357.setName("jLabel357"); // NOI18N
         FormInput.add(jLabel357);
-        jLabel357.setBounds(425, 2780, 56, 23);
+        jLabel357.setBounds(520, 2780, 56, 23);
 
         KetInfoLainnya.setFocusTraversalPolicyProvider(true);
         KetInfoLainnya.setName("KetInfoLainnya"); // NOI18N
@@ -5400,7 +5406,7 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
             }
         });
         FormInput.add(KetInfoLainnya);
-        KetInfoLainnya.setBounds(485, 2780, 369, 23);
+        KetInfoLainnya.setBounds(580, 2780, 274, 23);
 
         jSeparator11.setBackground(new java.awt.Color(239, 244, 234));
         jSeparator11.setForeground(new java.awt.Color(239, 244, 234));
@@ -12685,6 +12691,7 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
     private widget.Label jLabel6;
     private widget.Label jLabel7;
     private widget.Label jLabel8;
+    private widget.Label jLabel900;
     private javax.swing.JSeparator jSeparator1;
     private javax.swing.JSeparator jSeparator10;
     private javax.swing.JSeparator jSeparator11;
@@ -13703,24 +13710,19 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
                 });
             }
             
+            pilih=null;
+            kode=null;
+            masalah=null;
+            
             myObj = new FileReader("./cache/masalahkeperawatanintensif.iyem");
             root = mapper.readTree(myObj);
             response = root.path("masalahkeperawatanintensif");
             if(response.isArray()){
                 for(JsonNode list:response){
                     if(list.path("KodeMasalah").asText().toLowerCase().contains(TCariMasalah.getText().toLowerCase())||list.path("NamaMasalah").asText().toLowerCase().contains(TCariMasalah.getText().toLowerCase())){
-                        ada=false;
-                        for(index=0;index<jml;index++){
-                            if(kode[index].equals(list.path("KodeMasalah").asText())){
-                                ada=true;
-                                break;
-                            }
-                        }
-                        if(!ada){
-                            tabModeMasalah.addRow(new Object[]{
-                                false,list.path("KodeMasalah").asText(),list.path("NamaMasalah").asText()
-                            });
-                        }
+                        tabModeMasalah.addRow(new Object[]{
+                            false,list.path("KodeMasalah").asText(),list.path("NamaMasalah").asText()
+                        });                    
                     }
                 }
             }
@@ -13731,9 +13733,6 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
             if (myObj != null) try { myObj.close(); } catch (Exception e) {}
             response = null;
             root = null;
-            pilih=null;
-            kode=null;
-            masalah=null;
         }
     }
     
@@ -13806,6 +13805,10 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
                 });
             }
             
+            pilih=null;
+            kode=null;
+            masalah=null;
+
             myObj = new FileReader("./cache/rencanakeperawatanintensif.iyem");
             root = mapper.readTree(myObj);
             response = root.path("rencanakeperawatanintensif");
@@ -13815,18 +13818,9 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
                         for(JsonNode list:response){
                             if(list.path("KodeMasalah").asText().toLowerCase().equals(tbMasalahKeperawatan.getValueAt(i,1).toString())&&
                                     list.path("NamaRencana").asText().toLowerCase().contains(TCariRencana.getText().toLowerCase())){
-                                ada=false;
-                                for(index=0;index<jml;index++){
-                                    if(kode[index].equals(list.path("KodeRencana").asText())){
-                                        ada=true;
-                                        break;
-                                    }
-                                }
-                                if(!ada){
-                                    tabModeRencana.addRow(new Object[]{
-                                        false,list.path("KodeRencana").asText(),list.path("NamaRencana").asText()
-                                    });
-                                }
+                                tabModeRencana.addRow(new Object[]{
+                                    false,list.path("KodeRencana").asText(),list.path("NamaRencana").asText()
+                                });                    
                             }
                         }
                     }
@@ -13839,9 +13833,6 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
             if (myObj != null) try { myObj.close(); } catch (Exception e) {}
             response = null;
             root = null;
-            pilih=null;
-            kode=null;
-            masalah=null;
         }
     }
     
@@ -14504,147 +14495,167 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
     }
     
     private void hitungMorse() {
-        try {
-            if(SkalaMorse1.getSelectedIndex()==0){
-                NilaiMorse1.setText("0");
-            }else if(SkalaMorse1.getSelectedIndex()==1){
-                NilaiMorse1.setText("25");
-            }
-            if(SkalaMorse2.getSelectedIndex()==0){
-                NilaiMorse2.setText("0");
-            }else if(SkalaMorse2.getSelectedIndex()==1){
-                NilaiMorse2.setText("15");
-            }
-            if(SkalaMorse3.getSelectedIndex()==0){
-                NilaiMorse3.setText("0");
-            }else if(SkalaMorse3.getSelectedIndex()==1){
-                NilaiMorse3.setText("15");
-            }else if(SkalaMorse3.getSelectedIndex()==2){
-                NilaiMorse3.setText("30");
-            }
-            if(SkalaMorse4.getSelectedIndex()==0){
-                NilaiMorse4.setText("0");
-            }else if(SkalaMorse4.getSelectedIndex()==1){
-                NilaiMorse4.setText("20");
-            }
-            if(SkalaMorse5.getSelectedIndex()==0){
-                NilaiMorse5.setText("0");
-            }else if(SkalaMorse5.getSelectedIndex()==1){
-                NilaiMorse5.setText("10");
-            }else if(SkalaMorse5.getSelectedIndex()==2){
-                NilaiMorse5.setText("20");
-            }
-            if(SkalaMorse6.getSelectedIndex()==0){
-                NilaiMorse6.setText("0");
-            }else if(SkalaMorse6.getSelectedIndex()==1){
-                NilaiMorse6.setText("15");
-            }
-            TotalMorse.setText(""+(Integer.parseInt(NilaiMorse1.getText())+Integer.parseInt(NilaiMorse2.getText())+Integer.parseInt(NilaiMorse3.getText())+Integer.parseInt(NilaiMorse4.getText())+Integer.parseInt(NilaiMorse5.getText())+Integer.parseInt(NilaiMorse6.getText())));
-            if(Integer.parseInt(TotalMorse.getText())>=45){
-                KategoriMorse.setText("Risiko Tinggi");
-            }else if(Integer.parseInt(TotalMorse.getText())>=25){
-                KategoriMorse.setText("Risiko Rendah");
-            }else{
-                KategoriMorse.setText("Tidak Berisiko");
-            }
-        } catch (Exception e) {
-            KategoriMorse.setText("");
+        skor=0;
+        if(SkalaMorse1.getSelectedIndex()==0){
+            NilaiMorse1.setText("0");
+        }else if(SkalaMorse1.getSelectedIndex()==1){
+            NilaiMorse1.setText("25");
+            skor=skor+25;
+        }
+        if(SkalaMorse2.getSelectedIndex()==0){
+            NilaiMorse2.setText("0");
+        }else if(SkalaMorse2.getSelectedIndex()==1){
+            NilaiMorse2.setText("15");
+            skor=skor+15;
+        }
+        if(SkalaMorse3.getSelectedIndex()==0){
+            NilaiMorse3.setText("0");
+        }else if(SkalaMorse3.getSelectedIndex()==1){
+            NilaiMorse3.setText("15");
+            skor=skor+15;
+        }else if(SkalaMorse3.getSelectedIndex()==2){
+            NilaiMorse3.setText("30");
+            skor=skor+30;
+        }
+        if(SkalaMorse4.getSelectedIndex()==0){
+            NilaiMorse4.setText("0");
+        }else if(SkalaMorse4.getSelectedIndex()==1){
+            NilaiMorse4.setText("20");
+            skor=skor+20;
+        }
+        if(SkalaMorse5.getSelectedIndex()==0){
+            NilaiMorse5.setText("0");
+        }else if(SkalaMorse5.getSelectedIndex()==1){
+            NilaiMorse5.setText("10");
+            skor=skor+10;
+        }else if(SkalaMorse5.getSelectedIndex()==2){
+            NilaiMorse5.setText("20");
+            skor=skor+20;
+        }
+        if(SkalaMorse6.getSelectedIndex()==0){
+            NilaiMorse6.setText("0");
+        }else if(SkalaMorse6.getSelectedIndex()==1){
+            NilaiMorse6.setText("15");
+            skor=skor+15;
+        }
+        TotalMorse.setText(""+skor);
+        if(skor>=45){
+            KategoriMorse.setText("Risiko Tinggi");
+        }else if(skor>=25){
+            KategoriMorse.setText("Risiko Rendah");
+        }else{
+            KategoriMorse.setText("Tidak Berisiko");
         }
     }
 
     private void hitungMST() {
-        try {
-            if(SkalaMST1.getSelectedIndex()==0){
-                NilaiMST1.setText("0");
-            }else if(SkalaMST1.getSelectedIndex()==1){
-                NilaiMST1.setText("2");
-            }else if(SkalaMST1.getSelectedIndex()==2){
-                NilaiMST1.setText("1");
-            }else if(SkalaMST1.getSelectedIndex()==3){
-                NilaiMST1.setText("2");
-            }else if(SkalaMST1.getSelectedIndex()==4){
-                NilaiMST1.setText("3");
-            }else if(SkalaMST1.getSelectedIndex()==5){
-                NilaiMST1.setText("4");
-            }else if(SkalaMST1.getSelectedIndex()==6){
-                NilaiMST1.setText("2");
-            }
-            if(SkalaMST2.getSelectedIndex()==0){
-                NilaiMST2.setText("0");
-            }else if(SkalaMST2.getSelectedIndex()==1){
-                NilaiMST2.setText("1");
-            }
-            TotalMST.setText(""+(Integer.parseInt(NilaiMST1.getText())+Integer.parseInt(NilaiMST2.getText())));
-            if(Integer.parseInt(TotalMST.getText())>=2){
-                KategoriMST.setText("Berisiko Malnutrisi, Rujuk Ahli Gizi");
-            }else{
-                KategoriMST.setText("Tidak Berisiko Malnutrisi");
-            }
-        } catch (Exception e) {
-            KategoriMST.setText("");
+        skor=0;
+        if(SkalaMST1.getSelectedIndex()==0){
+            NilaiMST1.setText("0");
+        }else if(SkalaMST1.getSelectedIndex()==1){
+            NilaiMST1.setText("2");
+            skor=skor+2;
+        }else if(SkalaMST1.getSelectedIndex()==2){
+            NilaiMST1.setText("1");
+            skor=skor+1;
+        }else if(SkalaMST1.getSelectedIndex()==3){
+            NilaiMST1.setText("2");
+            skor=skor+2;
+        }else if(SkalaMST1.getSelectedIndex()==4){
+            NilaiMST1.setText("3");
+            skor=skor+3;
+        }else if(SkalaMST1.getSelectedIndex()==5){
+            NilaiMST1.setText("4");
+            skor=skor+4;
+        }else if(SkalaMST1.getSelectedIndex()==6){
+            NilaiMST1.setText("2");
+            skor=skor+2;
+        }
+        if(SkalaMST2.getSelectedIndex()==0){
+            NilaiMST2.setText("0");
+        }else if(SkalaMST2.getSelectedIndex()==1){
+            NilaiMST2.setText("1");
+            skor=skor+1;
+        }
+        TotalMST.setText(""+skor);
+        if(skor>=2){
+            KategoriMST.setText("Berisiko Malnutrisi, Rujuk Ahli Gizi");
+        }else{
+            KategoriMST.setText("Tidak Berisiko Malnutrisi");
         }
     }
 
     private void hitungMNA() {
-        try {
-            if(SkalaMNA1.getSelectedIndex()==0){
-                NilaiMNA1.setText("0");
-            }else if(SkalaMNA1.getSelectedIndex()==1){
-                NilaiMNA1.setText("1");
-            }else if(SkalaMNA1.getSelectedIndex()==2){
-                NilaiMNA1.setText("2");
-            }
-            if(SkalaMNA2.getSelectedIndex()==0){
-                NilaiMNA2.setText("0");
-            }else if(SkalaMNA2.getSelectedIndex()==1){
-                NilaiMNA2.setText("1");
-            }else if(SkalaMNA2.getSelectedIndex()==2){
-                NilaiMNA2.setText("2");
-            }else if(SkalaMNA2.getSelectedIndex()==3){
-                NilaiMNA2.setText("3");
-            }
-            if(SkalaMNA3.getSelectedIndex()==0){
-                NilaiMNA3.setText("0");
-            }else if(SkalaMNA3.getSelectedIndex()==1){
-                NilaiMNA3.setText("1");
-            }else if(SkalaMNA3.getSelectedIndex()==2){
-                NilaiMNA3.setText("2");
-            }
-            if(SkalaMNA4.getSelectedIndex()==0){
-                NilaiMNA4.setText("0");
-            }else if(SkalaMNA4.getSelectedIndex()==1){
-                NilaiMNA4.setText("2");
-            }
-            if(SkalaMNA5.getSelectedIndex()==0){
-                NilaiMNA5.setText("0");
-            }else if(SkalaMNA5.getSelectedIndex()==1){
-                NilaiMNA5.setText("1");
-            }else if(SkalaMNA5.getSelectedIndex()==2){
-                NilaiMNA5.setText("2");
-            }
-            if(SkalaMNA6.getSelectedIndex()==0){
-                NilaiMNA6.setText("0");
-            }else if(SkalaMNA6.getSelectedIndex()==1){
-                NilaiMNA6.setText("1");
-            }else if(SkalaMNA6.getSelectedIndex()==2){
-                NilaiMNA6.setText("2");
-            }else if(SkalaMNA6.getSelectedIndex()==3){
-                NilaiMNA6.setText("3");
-            }else if(SkalaMNA6.getSelectedIndex()==4){
-                NilaiMNA6.setText("0");
-            }else if(SkalaMNA6.getSelectedIndex()==5){
-                NilaiMNA6.setText("3");
-            }
-            TotalMNA.setText(""+(Integer.parseInt(NilaiMNA1.getText())+Integer.parseInt(NilaiMNA2.getText())+Integer.parseInt(NilaiMNA3.getText())+Integer.parseInt(NilaiMNA4.getText())+Integer.parseInt(NilaiMNA5.getText())+Integer.parseInt(NilaiMNA6.getText())));
-            if(Integer.parseInt(TotalMNA.getText())>=12){
-                KategoriMNA.setText("Status Gizi Normal");
-            }else if(Integer.parseInt(TotalMNA.getText())>=8){
-                KategoriMNA.setText("Berisiko Malnutrisi");
-            }else{
-                KategoriMNA.setText("Malnutrisi");
-            }
-        } catch (Exception e) {
-            KategoriMNA.setText("");
+        skor=0;
+        if(SkalaMNA1.getSelectedIndex()==0){
+            NilaiMNA1.setText("0");
+        }else if(SkalaMNA1.getSelectedIndex()==1){
+            NilaiMNA1.setText("1");
+            skor=skor+1;
+        }else if(SkalaMNA1.getSelectedIndex()==2){
+            NilaiMNA1.setText("2");
+            skor=skor+2;
+        }
+        if(SkalaMNA2.getSelectedIndex()==0){
+            NilaiMNA2.setText("0");
+        }else if(SkalaMNA2.getSelectedIndex()==1){
+            NilaiMNA2.setText("1");
+            skor=skor+1;
+        }else if(SkalaMNA2.getSelectedIndex()==2){
+            NilaiMNA2.setText("2");
+            skor=skor+2;
+        }else if(SkalaMNA2.getSelectedIndex()==3){
+            NilaiMNA2.setText("3");
+            skor=skor+3;
+        }
+        if(SkalaMNA3.getSelectedIndex()==0){
+            NilaiMNA3.setText("0");
+        }else if(SkalaMNA3.getSelectedIndex()==1){
+            NilaiMNA3.setText("1");
+            skor=skor+1;
+        }else if(SkalaMNA3.getSelectedIndex()==2){
+            NilaiMNA3.setText("2");
+            skor=skor+2;
+        }
+        if(SkalaMNA4.getSelectedIndex()==0){
+            NilaiMNA4.setText("0");
+        }else if(SkalaMNA4.getSelectedIndex()==1){
+            NilaiMNA4.setText("2");
+            skor=skor+2;
+        }
+        if(SkalaMNA5.getSelectedIndex()==0){
+            NilaiMNA5.setText("0");
+        }else if(SkalaMNA5.getSelectedIndex()==1){
+            NilaiMNA5.setText("1");
+            skor=skor+1;
+        }else if(SkalaMNA5.getSelectedIndex()==2){
+            NilaiMNA5.setText("2");
+            skor=skor+2;
+        }
+        if(SkalaMNA6.getSelectedIndex()==0){
+            NilaiMNA6.setText("0");
+        }else if(SkalaMNA6.getSelectedIndex()==1){
+            NilaiMNA6.setText("1");
+            skor=skor+1;
+        }else if(SkalaMNA6.getSelectedIndex()==2){
+            NilaiMNA6.setText("2");
+            skor=skor+2;
+        }else if(SkalaMNA6.getSelectedIndex()==3){
+            NilaiMNA6.setText("3");
+            skor=skor+3;
+        }else if(SkalaMNA6.getSelectedIndex()==4){
+            NilaiMNA6.setText("0");
+        }else if(SkalaMNA6.getSelectedIndex()==5){
+            NilaiMNA6.setText("3");
+            skor=skor+3;
+        }
+        TotalMNA.setText(""+skor);
+        if(skor>=12){
+            KategoriMNA.setText("Status Gizi Normal");
+        }else if(skor>=8){
+            KategoriMNA.setText("Berisiko Malnutrisi");
+        }else{
+            KategoriMNA.setText("Malnutrisi");
         }
     }
 
