@@ -931,6 +931,8 @@ import rekammedis.MasterMasalahKeperawatanAnak;
 import rekammedis.MasterMasalahKeperawatanGeriatri;
 import rekammedis.MasterMasalahKeperawatanGigi;
 import rekammedis.MasterMasalahKeperawatanIGD;
+import rekammedis.MasterMasalahKeperawatanIntensif;
+import rekammedis.MasterRencanaKeperawatanIntensif;
 import rekammedis.MasterMasalahKeperawatanMata;
 import rekammedis.MasterMasalahKeperawatanNeonatus;
 import rekammedis.MasterMasalahKeperawatanPsikiatri;
@@ -1042,6 +1044,7 @@ import rekammedis.RMPenilaianAwalKeperawatanRalanPsikiatri;
 import rekammedis.RMPenilaianAwalKeperawatanRanap;
 import rekammedis.RMPenilaianAwalKeperawatanRanapBayiAnak;
 import rekammedis.RMPenilaianAwalKeperawatanRanapNeonatus;
+import rekammedis.RMPenilaianAwalKeperawatanIntensifDewasa;
 import rekammedis.RMPenilaianAwalKeperawatanInvasifNonBedah;
 import rekammedis.RMPenilaianAwalFungsiKognitifMoCAINA;
 import rekammedis.RMPenilaianAwalMedisHemodialisa;
@@ -18655,6 +18658,30 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
         this.setCursor(Cursor.getDefaultCursor());
     }
     
+    private void btnMasterMasalahKeperawatanIntensifActionPerformed(java.awt.event.ActionEvent evt) {
+        isTutup();
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        MasterMasalahKeperawatanIntensif form=new MasterMasalahKeperawatanIntensif(this,false);
+        form.isCek();
+        form.setSize(PanelUtama.getWidth(),PanelUtama.getHeight());
+        form.setLocationRelativeTo(PanelUtama);
+        form.setVisible(true);
+        DlgHome.dispose();
+        this.setCursor(Cursor.getDefaultCursor());
+    }
+    
+    private void btnMasterRencanaKeperawatanIntensifActionPerformed(java.awt.event.ActionEvent evt) {
+        isTutup();
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        MasterRencanaKeperawatanIntensif form=new MasterRencanaKeperawatanIntensif(this,false);
+        form.isCek();
+        form.setSize(PanelUtama.getWidth(),PanelUtama.getHeight());
+        form.setLocationRelativeTo(PanelUtama);
+        form.setVisible(true);
+        DlgHome.dispose();
+        this.setCursor(Cursor.getDefaultCursor());
+    }
+    
     private void btnPenilaianAwalKeperawatanIGDActionPerformed(java.awt.event.ActionEvent evt) {
         isTutup();
         DlgHome.dispose();
@@ -21333,6 +21360,20 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
         form.setLocationRelativeTo(PanelUtama);
         form.setVisible(true);
         DlgHome.dispose();
+        this.setCursor(Cursor.getDefaultCursor());
+    }
+    
+    private void btnPenilaianAwalKeperawatanIntensifDewasaActionPerformed(java.awt.event.ActionEvent evt) {
+        isTutup();
+        DlgHome.dispose();
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        RMPenilaianAwalKeperawatanIntensifDewasa aplikasi=new RMPenilaianAwalKeperawatanIntensifDewasa(this,false);
+        aplikasi.isCek();
+        aplikasi.emptTeks();
+        aplikasi.setTampil();
+        aplikasi.setSize(PanelUtama.getWidth(), PanelUtama.getHeight());
+        aplikasi.setLocationRelativeTo(PanelUtama);
+        aplikasi.setVisible(true);
         this.setCursor(Cursor.getDefaultCursor());
     }
     
@@ -25005,7 +25046,7 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
             btnSkorBromagePascaAnestesi,btnPenilaianPreInduksi,btnHasilUSGUrologi,btnHasilUSGGynecologi,btnHasilPemeriksaanEKG,btnKirimDietSatuSehat,btnMappingObatSatuSehat,
             btnRingkasanPengadaanDapur,btnKirimMedicationSatuSehat,btnKirimMedicationRequestSatuSehat,btnPenatalaksanaanTerapiOkupasi,btnKirimMedicationDispenseSatuSehat,
             btnHasilUSGNeonatus,btnHasilEndoskopiFaringLaring,btnMappingRadiologiSatuSehat,btnKirimServiceRequestRadiologiSatuSehat,btnHasilEndoskopiHidung,btnKirimSpecimenRadiologiSatuSehat,
-            btnMasterMasalahKeperawatanNeonatus,btnMasterRencanaKeperawatanNeonatus,btnPenilaianAwalKeperawatanRanapNeonatus,btnPenilaianAwalKeperawatanInvasifNonBedah,btnKirimObservationRadiologiSatuSehat,
+            btnMasterMasalahKeperawatanNeonatus,btnMasterRencanaKeperawatanNeonatus,btnPenilaianAwalKeperawatanRanapNeonatus,btnPenilaianAwalKeperawatanIntensifDewasa,btnMasterMasalahKeperawatanIntensif,btnMasterRencanaKeperawatanIntensif,btnPenilaianAwalKeperawatanInvasifNonBedah,btnKirimObservationRadiologiSatuSehat,
             btnKirimDiagnosticReportSatuSehat,btnHasilEndoskopiTelinga,btnMappingLaboratSatuSehat,btnKirimServiceRequestLabPKSatuSehat,btnKirimServiceRequestLabMBSatuSehat,
             btnKirimSpecimenLabPKSatuSehat,btnKirimSpecimenLabMBSatuSehat,btnKirimObservationLabPKSatuSehat,btnKirimObservationLabMBSatuSehat,btnKirimDiagnosticReportLabPKSatuSehat,
             btnKirimDiagnosticReportLabMBSatuSehat,btnKepatuhanKelengkapanKeselamatanBedah,btnNilaiPiutangPerJenisBayarPerBulan,btnRingkasanPiutangPerJenisBayar,
@@ -29042,6 +29083,16 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
                 Panelmenu.add(btnMasterRencanaKeperawatanIGD);
                 jmlmenu++;
             }
+
+            if(akses.getmaster_masalah_keperawatan_intensif()==true){
+                Panelmenu.add(btnMasterMasalahKeperawatanIntensif);
+                jmlmenu++;
+            }
+
+            if(akses.getmaster_rencana_keperawatan_intensif()==true){
+                Panelmenu.add(btnMasterRencanaKeperawatanIntensif);
+                jmlmenu++;
+            }
             
             if(akses.getmaster_masalah_keperawatan_psikiatri()==true){
                 Panelmenu.add(btnMasterMasalahKeperawatanPsikiatri);
@@ -29130,6 +29181,11 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
             
             if(akses.getpenilaian_awal_keperawatan_ranap_neonatus()==true){
                 Panelmenu.add(btnPenilaianAwalKeperawatanRanapNeonatus);
+                jmlmenu++;
+            }
+
+            if(akses.getpenilaian_awal_keperawatan_intensif_dewasa()==true){
+                Panelmenu.add(btnPenilaianAwalKeperawatanIntensifDewasa);
                 jmlmenu++;
             }
             
@@ -35330,6 +35386,16 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
             Panelmenu.add(btnMasterRencanaKeperawatanIGD);
             jmlmenu++;
         }
+
+        if(akses.getmaster_masalah_keperawatan_intensif()==true){
+            Panelmenu.add(btnMasterMasalahKeperawatanIntensif);
+            jmlmenu++;
+        }
+
+        if(akses.getmaster_rencana_keperawatan_intensif()==true){
+            Panelmenu.add(btnMasterRencanaKeperawatanIntensif);
+            jmlmenu++;
+        }
         
         if(akses.getmaster_masalah_keperawatan_psikiatri()==true){
             Panelmenu.add(btnMasterMasalahKeperawatanPsikiatri);
@@ -35418,6 +35484,11 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
         
         if(akses.getpenilaian_awal_keperawatan_ranap_neonatus()==true){
             Panelmenu.add(btnPenilaianAwalKeperawatanRanapNeonatus);
+            jmlmenu++;
+        }
+
+        if(akses.getpenilaian_awal_keperawatan_intensif_dewasa()==true){
+            Panelmenu.add(btnPenilaianAwalKeperawatanIntensifDewasa);
             jmlmenu++;
         }
         
@@ -43149,6 +43220,20 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
                 jmlmenu++;
             }                
         }
+
+        if(akses.getmaster_masalah_keperawatan_intensif()==true){
+            if(btnMasterMasalahKeperawatanIntensif.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
+                Panelmenu.add(btnMasterMasalahKeperawatanIntensif);
+                jmlmenu++;
+            }                
+        }
+
+        if(akses.getmaster_rencana_keperawatan_intensif()==true){
+            if(btnMasterRencanaKeperawatanIntensif.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
+                Panelmenu.add(btnMasterRencanaKeperawatanIntensif);
+                jmlmenu++;
+            }                
+        }
         
         if(akses.getmaster_masalah_keperawatan_psikiatri()==true){
             if(btnMasterMasalahKeperawatanPsikiatri.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
@@ -43272,6 +43357,13 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
         if(akses.getpenilaian_awal_keperawatan_ranap_neonatus()==true){
             if(btnPenilaianAwalKeperawatanRanapNeonatus.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
                 Panelmenu.add(btnPenilaianAwalKeperawatanRanapNeonatus);
+                jmlmenu++;
+            }                
+        }
+
+        if(akses.getpenilaian_awal_keperawatan_intensif_dewasa()==true){
+            if(btnPenilaianAwalKeperawatanIntensifDewasa.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
+                Panelmenu.add(btnPenilaianAwalKeperawatanIntensifDewasa);
                 jmlmenu++;
             }                
         }
@@ -53014,5 +53106,29 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
         btnCoverageSatuSehat.setName("btnCoverageSatuSehat");
         btnCoverageSatuSehat.setPreferredSize(new java.awt.Dimension(200, 90));
         btnCoverageSatuSehat.addActionListener(this::btnCoverageSatuSehatActionPerformed);
+
+        btnPenilaianAwalKeperawatanIntensifDewasa = new widget.ButtonBig();
+        btnPenilaianAwalKeperawatanIntensifDewasa.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/pengkajian_awal_keperawatan_intensif.png")));
+        btnPenilaianAwalKeperawatanIntensifDewasa.setText("Awal Keperawatan Intensif Dewasa");
+        btnPenilaianAwalKeperawatanIntensifDewasa.setIconTextGap(0);
+        btnPenilaianAwalKeperawatanIntensifDewasa.setName("btnPenilaianAwalKeperawatanIntensifDewasa");
+        btnPenilaianAwalKeperawatanIntensifDewasa.setPreferredSize(new java.awt.Dimension(200, 90));
+        btnPenilaianAwalKeperawatanIntensifDewasa.addActionListener(this::btnPenilaianAwalKeperawatanIntensifDewasaActionPerformed);
+
+        btnMasterMasalahKeperawatanIntensif = new widget.ButtonBig();
+        btnMasterMasalahKeperawatanIntensif.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/master_masalah_keperawatan_intensif.png")));
+        btnMasterMasalahKeperawatanIntensif.setText("Master Masalah Keperawatan HCU/ICU");
+        btnMasterMasalahKeperawatanIntensif.setIconTextGap(0);
+        btnMasterMasalahKeperawatanIntensif.setName("btnMasterMasalahKeperawatanIntensif");
+        btnMasterMasalahKeperawatanIntensif.setPreferredSize(new java.awt.Dimension(200, 90));
+        btnMasterMasalahKeperawatanIntensif.addActionListener(this::btnMasterMasalahKeperawatanIntensifActionPerformed);
+
+        btnMasterRencanaKeperawatanIntensif = new widget.ButtonBig();
+        btnMasterRencanaKeperawatanIntensif.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/master_rencana_keperawatan_intensif.png")));
+        btnMasterRencanaKeperawatanIntensif.setText("Master Rencana Keperawatan HCU/ICU");
+        btnMasterRencanaKeperawatanIntensif.setIconTextGap(0);
+        btnMasterRencanaKeperawatanIntensif.setName("btnMasterRencanaKeperawatanIntensif");
+        btnMasterRencanaKeperawatanIntensif.setPreferredSize(new java.awt.Dimension(200, 90));
+        btnMasterRencanaKeperawatanIntensif.addActionListener(this::btnMasterRencanaKeperawatanIntensifActionPerformed);
     }
 }
