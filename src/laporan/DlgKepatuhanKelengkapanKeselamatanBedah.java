@@ -950,8 +950,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                 ketidaklengkapan=0;
                 ps.setString(1,"%"+kddokter.getText()+nmdokter.getText()+"%");
                 ps.setString(2,"%"+kdpenjab.getText()+nmpenjab.getText()+"%");
-                ps.setString(3,Valid.SetTgl(Tgl1.getSelectedItem()+""));
-                ps.setString(4,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                ps.setString(3,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
+                ps.setString(4,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
                 ps.setString(5,"%"+Status.getSelectedItem().toString().replaceAll("Semua","")+"%");
                 if(!TCari.getText().trim().equals("")){
                     ps.setString(6,"%"+TCari.getText().trim()+"%");
