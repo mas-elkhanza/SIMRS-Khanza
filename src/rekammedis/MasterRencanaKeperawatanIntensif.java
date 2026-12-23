@@ -762,8 +762,7 @@ public class MasterRencanaKeperawatanIntensif extends javax.swing.JDialog {
         kdrencana.setText("");
         namarencana.setText("");
         TCari.setText("");
-        kdrencana.requestFocus();
-        Valid.autoNomer(tabMode,"",3,kdrencana);
+        Valid.autoNomer3("select ifnull(max(convert(master_rencana_keperawatan_intensif.kode_rencana,signed)),0) from master_rencana_keperawatan_intensif","",3,kdrencana);
         kdrencana.requestFocus();
     }
 
@@ -814,6 +813,9 @@ public class MasterRencanaKeperawatanIntensif extends javax.swing.JDialog {
     
     @Override
     public void dispose() {
+        if(masalah!=null){
+            masalah.dispose();
+        }
         executor.shutdownNow();
         super.dispose();
     }

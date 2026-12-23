@@ -38991,7 +38991,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                                 append("<td width='33%' border='0'>Nadi (x/mnt) : ").append(rs2.getString("nadi")).append("</td>").
                                             append("</tr>").
                                             append("<tr>").
-                                                append("<td width='33%' border='0'>Suhu (°C) : ").append(rs2.getString("suhu")).append("</td>").
+                                                append("<td width='33%' border='0'>Suhu (Â°C) : ").append(rs2.getString("suhu")).append("</td>").
                                                 append("<td width='33%' border='0'>RR (x/mnt) : ").append(rs2.getString("rr")).append("</td>").
                                                 append("<td width='33%' border='0'>SpO2 (%) : ").append(rs2.getString("spo2")).append("</td>").
                                             append("</tr>").

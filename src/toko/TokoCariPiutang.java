@@ -689,12 +689,12 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
 
     private void kdmemKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_kdmemKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_PAGE_DOWN){
-            Sequel.cariIsi("select nm_member from member where no_member=?", nmmem,kdmem.getText());      
+            Sequel.cariIsi("select tokomember.nama from tokomember where tokomember.no_member=?", nmmem,kdmem.getText());      
         }else if(evt.getKeyCode()==KeyEvent.VK_PAGE_UP){
-            Sequel.cariIsi("select nm_member from member where no_member=?", nmmem,kdmem.getText());   
+            Sequel.cariIsi("select tokomember.nama from tokomember where tokomember.no_member=?", nmmem,kdmem.getText());   
             NoNota.requestFocus();
         }else if(evt.getKeyCode()==KeyEvent.VK_ENTER){
-            Sequel.cariIsi("select nm_member from member where no_member=?", nmmem,kdmem.getText());   
+            Sequel.cariIsi("select tokomember.nama from tokomember where tokomember.no_member=?", nmmem,kdmem.getText());   
             Tgl1.requestFocus();      
         }else if(evt.getKeyCode()==KeyEvent.VK_UP){
             btnPasienActionPerformed(null);

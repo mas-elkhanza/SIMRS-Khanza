@@ -1,5 +1,13 @@
 /*
- * Kontribusi dari Abdul Wahid, RSUD Cipayung Jakarta Timur
+  Dilarang keras memperjualbelikan/mengambil keuntungan dari Software 
+  ini dalam bentuk apapun tanpa seijin pembuat software
+  (Khanza.Soft Media). Bagi yang sengaja membajak softaware ini ta
+  npa ijin, kami sumpahi sial 1000 turunan, miskin sampai 500 turu
+  nan. Selalu mendapat kecelakaan sampai 400 turunan. Anak pertama
+  nya cacat tidak punya kaki sampai 300 turunan. Susah cari jodoh
+  sampai umur 50 tahun sampai 200 turunan. Ya Alloh maafkan kami 
+  karena telah berdoa buruk, semua ini kami lakukan karena kami ti
+  dak pernah rela karya kami dibajak tanpa ijin.
  */
 
 
@@ -82,6 +90,7 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
     private boolean[] pilih; 
+    private boolean ada=false;
     private String[] kode,masalah;
     private String teksmasalah="",teksrencana="",finger="",json="";
     private File file;
@@ -111,7 +120,7 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
             "Batang/Hari","Alkohol","Gelas/Hari","Obat Tidur/Narkoba","Olahraga","RPK Asma","RPK Hipertensi","RPK Jantung",
             "RPK Diabetes Melitus","RPK Lain-lain","Keluhan Utama","Lama Keluhan","Mulai Timbul Keluhan","Sifat Keluhan","Keluhan Nyeri","Keluhan Deformitas",
             "Keluhan Hilang Fungsi","Keluhan Kekakuan Sendi","Keluhan Bengkak/Hematoma","Keluhan Keterbatasan Gerak","Faktor Pencetus","Keterangan Faktor Pencetus","Perjalanan Penyakit","Pengobatan Yang Telah Dilakukan",
-            "Kesadaran","GCS E","GCS M","GCS V","TD (mmHg)","Nadi (x/mnt)","Suhu (캜)","RR (x/mnt)",
+            "Kesadaran","GCS E","GCS M","GCS V","TD (mmHg)","Nadi (x/mnt)","Suhu (째C)","RR (x/mnt)",
             "SpO2 (%)","BB (Kg)","TB (Cm)","Lingkar Kepala (Cm)","Penglihatan","Penciuman","Pendengaran","Kognitif",
             "Aktivitas Sehari-hari","Berjalan","Bentuk Dada","Suara Napas","Obstruksi Jalan Napas","Jenis Pernapasan","Irama Napas","Batuk",
             "Sekret","Retraksi Dada","Keterangan Retraksi Dada","Pernapasan Cuping Hidung","Alat Bantu Napas","Keterangan Alat Bantu Napas","Penggunaan Ventilator","WSD",
@@ -3244,7 +3253,7 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
         Suhu.setBounds(795, 1080, 35, 23);
 
         jLabel187.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel187.setText("캜");
+        jLabel187.setText("째C");
         jLabel187.setName("jLabel187"); // NOI18N
         FormInput.add(jLabel187);
         jLabel187.setBounds(834, 1080, 18, 23);
@@ -7437,7 +7446,7 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
                                                     append("<td width='40%' valign='top'>Nadi (x/mnt)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,77).toString()).append("</td>").
                                                 append("</tr>").
                                                 append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Suhu (캜)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,78).toString()).append("</td>").
+                                                    append("<td width='40%' valign='top'>Suhu (째C)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,78).toString()).append("</td>").
                                                 append("</tr>").
                                                 append("<tr class='isi2'>").
                                                     append("<td width='40%' valign='top'>RR (x/mnt)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,79).toString()).append("</td>").
@@ -8316,7 +8325,7 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
                                                     append("<td width='40%' valign='top'>Nadi (x/mnt)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,77).toString()).append("</td>").
                                                 append("</tr>").
                                                 append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Suhu (캜)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,78).toString()).append("</td>").
+                                                    append("<td width='40%' valign='top'>Suhu (째C)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,78).toString()).append("</td>").
                                                 append("</tr>").
                                                 append("<tr class='isi2'>").
                                                     append("<td width='40%' valign='top'>RR (x/mnt)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,79).toString()).append("</td>").
@@ -9195,7 +9204,7 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
                                                     append("<td width='40%' valign='top'>Nadi (x/mnt)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,77).toString()).append("</td>").
                                                 append("</tr>").
                                                 append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Suhu (캜)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,78).toString()).append("</td>").
+                                                    append("<td width='40%' valign='top'>Suhu (째C)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,78).toString()).append("</td>").
                                                 append("</tr>").
                                                 append("<tr class='isi2'>").
                                                     append("<td width='40%' valign='top'>RR (x/mnt)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,79).toString()).append("</td>").
@@ -9773,7 +9782,7 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
                         case "Laporan 4 (CSV)":
                             htmlContent = new StringBuilder();
                             htmlContent.append(
-                                "\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"Tgl.Lahir\";\"J.K.\";\"Agama\";\"Bahasa\";\"Pekerjaan\";\"Cara Bayar\";\"Tanggal\";\"NIP\";\"Nama Petugas\";\"Kode Dokter\";\"DPJP\";\"Kode Kamar\";\"Ruang\";\"Kelas\";\"Cara Masuk RS\";\"Keterangan Cara Masuk\";\"Pengkajian Diperoleh Dari\";\"Hubungan Informan\";\"Nama Informan\";\"Diagnosis Medis\";\"Kondisi Saat Tiba\";\"Keterangan Kondisi Tiba\";\"Macam Kasus Trauma\";\"Keterangan Kasus Trauma\";\"RPD Diabetes Melitus\";\"RPD Hepatitis\";\"RPD Stroke\";\"RPD Ginjal\";\"RPD Hipertensi\";\"RPD TBC\";\"RPD Jantung\";\"RPD Keganasan\";\"RPD Lain-lain\";\"Pernah Dirawat\";\"Dirawat Kapan\";\"Dirawat Dimana\";\"Dirawat Sakit Apa\";\"Riwayat Operasi\";\"Obat Yang Saat Ini Digunakan\";\"Komplementer Jamu/Herbal\";\"Komplementer Akupunktur\";\"Komplementer Pijat/Massage\";\"Komplementer Lain-lain\";\"Riwayat Alergi\";\"Merokok\";\"Batang/Hari\";\"Alkohol\";\"Gelas/Hari\";\"Obat Tidur/Narkoba\";\"Olahraga\";\"RPK Asma\";\"RPK Hipertensi\";\"RPK Jantung\";\"RPK Diabetes Melitus\";\"RPK Lain-lain\";\"Keluhan Utama\";\"Lama Keluhan\";\"Mulai Timbul Keluhan\";\"Sifat Keluhan\";\"Keluhan Nyeri\";\"Keluhan Deformitas\";\"Keluhan Hilang Fungsi\";\"Keluhan Kekakuan Sendi\";\"Keluhan Bengkak/Hematoma\";\"Keluhan Keterbatasan Gerak\";\"Faktor Pencetus\";\"Keterangan Faktor Pencetus\";\"Perjalanan Penyakit\";\"Pengobatan Yang Telah Dilakukan\";\"Kesadaran\";\"GCS E\";\"GCS M\";\"GCS V\";\"TD (mmHg)\";\"Nadi (x/mnt)\";\"Suhu (캜)\";\"RR (x/mnt)\";\"SpO2 (%)\";\"BB (Kg)\";\"TB (Cm)\";\"Lingkar Kepala (Cm)\";\"Penglihatan\";\"Penciuman\";\"Pendengaran\";\"Kognitif\";\"Aktivitas Sehari-hari\";\"Berjalan\";\"Bentuk Dada\";\"Suara Napas\";\"Obstruksi Jalan Napas\";\"Jenis Pernapasan\";\"Irama Napas\";\"Batuk\";\"Sekret\";\"Retraksi Dada\";\"Keterangan Retraksi Dada\";\"Pernapasan Cuping Hidung\";\"Alat Bantu Napas\";\"Keterangan Alat Bantu Napas\";\"Penggunaan Ventilator\";\"WSD\";\"Nadi Karotis\";\"Nadi Perifer\";\"Keluhan Nyeri Dada\";\"Irama Jantung\";\"Bunyi Jantung\";\"CRT (Detik)\";\"Akral\";\"JVP\";\"CVP\";\"Interpretasi EKG\";\"Refleks Fisiologis\";\"Refleks Patologis\";\"Keluhan Pusing\";\"Pupil\";\"Tanda PTIK\";\"Curiga Fraktur Cervikal\";\"Tekanan Intrakranial\";\"Kebersihan\";\"Keluhan Kencing\";\"Produksi Urin\";\"Intake Oral (cc/hari)\";\"Intake Parenteral (cc/hari)\";\"Alat Bantu Kateter\";\"Mukosa Mulut\";\"Tenggorokan\";\"Abdomen\";\"Nyeri Tekan\";\"Luka Operasi\";\"Jejas Abdomen\";\"Peristaltik\";\"BAB\";\"Konsistensi BAB\";\"Diet\";\"Porsi Makan\";\"Pergerakan Sendi\";\"Kekuatan Otot\";\"Kelainan Ekstremitas\";\"Kelainan Tulang Belakang\";\"Fraktur\";\"Traksi/Spalk/Gips\";\"Sindrom Kompartemen\";\"Kulit\";\"Dekubitus\";\"Luka\";\"Hipoglikemia\";\"Hiperglikemia\";\"Status Psikologis\";\"Keterangan Psikologis\";\"Hubungan Dengan Keluarga\";\"Tinggal Dengan\";\"Keterangan Tinggal Dengan\";\"Kebutuhan Spiritual/Ibadah\";\"Keterangan Kebutuhan Spiritual\";\"Nilai/Kepercayaan Terkait Perawatan\";\"Keterangan Nilai/Kepercayaan\";\"Kendala Biaya\";\"Keterangan Kendala Biaya\";\"Personal Hygiene\";\"Kebutuhan Tidur\";\"Laboratorium\";\"Radiologi\";\"Bicara\";\"Gangguan Bicara Sejak\";\"Bahasa Aktif/Pasif\";\"Perlu Penerjemah\";\"Bahasa Penerjemah\";\"Bahasa Isyarat\";\"Hambatan Bahasa\";\"Hambatan Cemas\";\"Hambatan Kognitif\";\"Hambatan Pendengaran\";\"Hambatan Penglihatan\";\"Hambatan Emosi\";\"Hambatan Hilang Memori\";\"Hambatan Motivasi Buruk\";\"Hambatan Kesulitan Bicara\";\"Hambatan Keterbatasan Fisik\";\"Hambatan Buta Huruf\";\"Hambatan Budaya/Spiritual/Agama\";\"Hambatan Lain-lain\";\"Belajar Menulis\";\"Belajar Diskusi\";\"Belajar Mendengar\";\"Belajar Demonstrasi\";\"Belajar Membaca\";\"Belajar Audio/Visual\";\"Pendidikan Penanggung Jawab\";\"Keterangan Pendidikan PJ\";\"Informasi Proses Penyakit\";\"Informasi Terapi/Obat\";\"Informasi Lain-lain\";\"Kategori Pasien\";\"Morse Riwayat Jatuh\";\"Nilai Morse 1\";\"Morse Diagnosis Sekunder (>= 2 Diagnosis Medis)\";\"Nilai Morse 2\";\"Morse Alat Bantu\";\"Nilai Morse 3\";\"Morse Terpasang Infus\";\"Nilai Morse 4\";\"Morse Gaya Berjalan\";\"Nilai Morse 5\";\"Morse Status Mental\";\"Nilai Morse 6\";\"Total Skor Morse\";\"MST Penurunan BB Yang Tidak Diinginkan 6 Bulan Terakhir\";\"Nilai MST 1\";\"MST Asupan Makan Berkurang Karena Nafsu Makan Turun\";\"Nilai MST 2\";\"Total Skor MST\";\"Pasien Dengan Diagnosis Khusus\";\"Keterangan Diagnosis Khusus\";\"MNA-SF Penurunan Asupan Makanan 3 Bulan Terakhir\";\"Nilai MNA-SF 1\";\"MNA-SF Penurunan Berat Badan 3 Bulan Terakhir\";\"Nilai MNA-SF 2\";\"MNA-SF Mobilitas\";\"Nilai MNA-SF 3\";\"MNA-SF Stres Psikologis/Penyakit Akut 3 Bulan Terakhir\";\"Nilai MNA-SF 4\";\"MNA-SF Gangguan Neuropsikologis\";\"Nilai MNA-SF 5\";\"MNA-SF IMT/Lingkar Betis\";\"Nilai MNA-SF 6\";\"Total Skor MNA-SF\";\"Diberitahukan Ke Gizi\";\"Jam Diberitahukan Ke Gizi\";\"Sudah Dibaca & Diketahui Ahli Gizi\";\"Jam Dibaca Ahli Gizi\";\"Keluhan Nyeri\";\"Alat Ukur Nyeri\";\"Skala Nyeri\";\"Kategori Nyeri\";\"Lokasi Nyeri\";\"Nyeri Berpindah\";\"Lama Nyeri\";\"Frekuensi Nyeri Setiap\";\"Durasi Nyeri\";\"Rasa Nyeri Tajam\";\"Rasa Nyeri Tumpul\";\"Rasa Nyeri Seperti Ditarik\";\"Rasa Nyeri Seperti Ditusuk\";\"Rasa Nyeri Seperti Dipukul\";\"Rasa Nyeri Seperti Dibakar\";\"Rasa Nyeri Seperti Berdenyut\";\"Rasa Nyeri Seperti Ditikam\";\"Rasa Nyeri Seperti Kram\";\"Peringan Nyeri Kompres Hangat/Dingin\";\"Peringan Nyeri Aktivitas Dikurangi/Ditambah\";\"Peringan Nyeri Minum Obat\";\"Peringan Nyeri Berubah Posisi/Tidur\";\"Peringan Nyeri Lain-lain\";\"Rencana Keperawatan Lainnya\"\n"
+                                "\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"Tgl.Lahir\";\"J.K.\";\"Agama\";\"Bahasa\";\"Pekerjaan\";\"Cara Bayar\";\"Tanggal\";\"NIP\";\"Nama Petugas\";\"Kode Dokter\";\"DPJP\";\"Kode Kamar\";\"Ruang\";\"Kelas\";\"Cara Masuk RS\";\"Keterangan Cara Masuk\";\"Pengkajian Diperoleh Dari\";\"Hubungan Informan\";\"Nama Informan\";\"Diagnosis Medis\";\"Kondisi Saat Tiba\";\"Keterangan Kondisi Tiba\";\"Macam Kasus Trauma\";\"Keterangan Kasus Trauma\";\"RPD Diabetes Melitus\";\"RPD Hepatitis\";\"RPD Stroke\";\"RPD Ginjal\";\"RPD Hipertensi\";\"RPD TBC\";\"RPD Jantung\";\"RPD Keganasan\";\"RPD Lain-lain\";\"Pernah Dirawat\";\"Dirawat Kapan\";\"Dirawat Dimana\";\"Dirawat Sakit Apa\";\"Riwayat Operasi\";\"Obat Yang Saat Ini Digunakan\";\"Komplementer Jamu/Herbal\";\"Komplementer Akupunktur\";\"Komplementer Pijat/Massage\";\"Komplementer Lain-lain\";\"Riwayat Alergi\";\"Merokok\";\"Batang/Hari\";\"Alkohol\";\"Gelas/Hari\";\"Obat Tidur/Narkoba\";\"Olahraga\";\"RPK Asma\";\"RPK Hipertensi\";\"RPK Jantung\";\"RPK Diabetes Melitus\";\"RPK Lain-lain\";\"Keluhan Utama\";\"Lama Keluhan\";\"Mulai Timbul Keluhan\";\"Sifat Keluhan\";\"Keluhan Nyeri\";\"Keluhan Deformitas\";\"Keluhan Hilang Fungsi\";\"Keluhan Kekakuan Sendi\";\"Keluhan Bengkak/Hematoma\";\"Keluhan Keterbatasan Gerak\";\"Faktor Pencetus\";\"Keterangan Faktor Pencetus\";\"Perjalanan Penyakit\";\"Pengobatan Yang Telah Dilakukan\";\"Kesadaran\";\"GCS E\";\"GCS M\";\"GCS V\";\"TD (mmHg)\";\"Nadi (x/mnt)\";\"Suhu (째C)\";\"RR (x/mnt)\";\"SpO2 (%)\";\"BB (Kg)\";\"TB (Cm)\";\"Lingkar Kepala (Cm)\";\"Penglihatan\";\"Penciuman\";\"Pendengaran\";\"Kognitif\";\"Aktivitas Sehari-hari\";\"Berjalan\";\"Bentuk Dada\";\"Suara Napas\";\"Obstruksi Jalan Napas\";\"Jenis Pernapasan\";\"Irama Napas\";\"Batuk\";\"Sekret\";\"Retraksi Dada\";\"Keterangan Retraksi Dada\";\"Pernapasan Cuping Hidung\";\"Alat Bantu Napas\";\"Keterangan Alat Bantu Napas\";\"Penggunaan Ventilator\";\"WSD\";\"Nadi Karotis\";\"Nadi Perifer\";\"Keluhan Nyeri Dada\";\"Irama Jantung\";\"Bunyi Jantung\";\"CRT (Detik)\";\"Akral\";\"JVP\";\"CVP\";\"Interpretasi EKG\";\"Refleks Fisiologis\";\"Refleks Patologis\";\"Keluhan Pusing\";\"Pupil\";\"Tanda PTIK\";\"Curiga Fraktur Cervikal\";\"Tekanan Intrakranial\";\"Kebersihan\";\"Keluhan Kencing\";\"Produksi Urin\";\"Intake Oral (cc/hari)\";\"Intake Parenteral (cc/hari)\";\"Alat Bantu Kateter\";\"Mukosa Mulut\";\"Tenggorokan\";\"Abdomen\";\"Nyeri Tekan\";\"Luka Operasi\";\"Jejas Abdomen\";\"Peristaltik\";\"BAB\";\"Konsistensi BAB\";\"Diet\";\"Porsi Makan\";\"Pergerakan Sendi\";\"Kekuatan Otot\";\"Kelainan Ekstremitas\";\"Kelainan Tulang Belakang\";\"Fraktur\";\"Traksi/Spalk/Gips\";\"Sindrom Kompartemen\";\"Kulit\";\"Dekubitus\";\"Luka\";\"Hipoglikemia\";\"Hiperglikemia\";\"Status Psikologis\";\"Keterangan Psikologis\";\"Hubungan Dengan Keluarga\";\"Tinggal Dengan\";\"Keterangan Tinggal Dengan\";\"Kebutuhan Spiritual/Ibadah\";\"Keterangan Kebutuhan Spiritual\";\"Nilai/Kepercayaan Terkait Perawatan\";\"Keterangan Nilai/Kepercayaan\";\"Kendala Biaya\";\"Keterangan Kendala Biaya\";\"Personal Hygiene\";\"Kebutuhan Tidur\";\"Laboratorium\";\"Radiologi\";\"Bicara\";\"Gangguan Bicara Sejak\";\"Bahasa Aktif/Pasif\";\"Perlu Penerjemah\";\"Bahasa Penerjemah\";\"Bahasa Isyarat\";\"Hambatan Bahasa\";\"Hambatan Cemas\";\"Hambatan Kognitif\";\"Hambatan Pendengaran\";\"Hambatan Penglihatan\";\"Hambatan Emosi\";\"Hambatan Hilang Memori\";\"Hambatan Motivasi Buruk\";\"Hambatan Kesulitan Bicara\";\"Hambatan Keterbatasan Fisik\";\"Hambatan Buta Huruf\";\"Hambatan Budaya/Spiritual/Agama\";\"Hambatan Lain-lain\";\"Belajar Menulis\";\"Belajar Diskusi\";\"Belajar Mendengar\";\"Belajar Demonstrasi\";\"Belajar Membaca\";\"Belajar Audio/Visual\";\"Pendidikan Penanggung Jawab\";\"Keterangan Pendidikan PJ\";\"Informasi Proses Penyakit\";\"Informasi Terapi/Obat\";\"Informasi Lain-lain\";\"Kategori Pasien\";\"Morse Riwayat Jatuh\";\"Nilai Morse 1\";\"Morse Diagnosis Sekunder (>= 2 Diagnosis Medis)\";\"Nilai Morse 2\";\"Morse Alat Bantu\";\"Nilai Morse 3\";\"Morse Terpasang Infus\";\"Nilai Morse 4\";\"Morse Gaya Berjalan\";\"Nilai Morse 5\";\"Morse Status Mental\";\"Nilai Morse 6\";\"Total Skor Morse\";\"MST Penurunan BB Yang Tidak Diinginkan 6 Bulan Terakhir\";\"Nilai MST 1\";\"MST Asupan Makan Berkurang Karena Nafsu Makan Turun\";\"Nilai MST 2\";\"Total Skor MST\";\"Pasien Dengan Diagnosis Khusus\";\"Keterangan Diagnosis Khusus\";\"MNA-SF Penurunan Asupan Makanan 3 Bulan Terakhir\";\"Nilai MNA-SF 1\";\"MNA-SF Penurunan Berat Badan 3 Bulan Terakhir\";\"Nilai MNA-SF 2\";\"MNA-SF Mobilitas\";\"Nilai MNA-SF 3\";\"MNA-SF Stres Psikologis/Penyakit Akut 3 Bulan Terakhir\";\"Nilai MNA-SF 4\";\"MNA-SF Gangguan Neuropsikologis\";\"Nilai MNA-SF 5\";\"MNA-SF IMT/Lingkar Betis\";\"Nilai MNA-SF 6\";\"Total Skor MNA-SF\";\"Diberitahukan Ke Gizi\";\"Jam Diberitahukan Ke Gizi\";\"Sudah Dibaca & Diketahui Ahli Gizi\";\"Jam Dibaca Ahli Gizi\";\"Keluhan Nyeri\";\"Alat Ukur Nyeri\";\"Skala Nyeri\";\"Kategori Nyeri\";\"Lokasi Nyeri\";\"Nyeri Berpindah\";\"Lama Nyeri\";\"Frekuensi Nyeri Setiap\";\"Durasi Nyeri\";\"Rasa Nyeri Tajam\";\"Rasa Nyeri Tumpul\";\"Rasa Nyeri Seperti Ditarik\";\"Rasa Nyeri Seperti Ditusuk\";\"Rasa Nyeri Seperti Dipukul\";\"Rasa Nyeri Seperti Dibakar\";\"Rasa Nyeri Seperti Berdenyut\";\"Rasa Nyeri Seperti Ditikam\";\"Rasa Nyeri Seperti Kram\";\"Peringan Nyeri Kompres Hangat/Dingin\";\"Peringan Nyeri Aktivitas Dikurangi/Ditambah\";\"Peringan Nyeri Minum Obat\";\"Peringan Nyeri Berubah Posisi/Tidur\";\"Peringan Nyeri Lain-lain\";\"Rencana Keperawatan Lainnya\"\n"
                             );
                             for(i=0;i<tabMode.getRowCount();i++){
                                 htmlContent.append("\"")
@@ -11157,14 +11166,16 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
     }//GEN-LAST:event_KategoriPasienItemStateChanged
 
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
-        try {
-            if(Valid.daysOld("./cache/masalahkeperawatanintensif.iyem")<30){
-                runBackground(() ->tampilMasalah2());
+        runBackground(() ->{
+            if(new File("./cache/masalahkeperawatanintensif.iyem").exists()&&(Valid.daysOld("./cache/masalahkeperawatanintensif.iyem")<30)){
+                tampilMasalah2();
             }else{
-                runBackground(() ->tampilMasalah());
+                tampilMasalah();
             }
-        } catch (Exception e) {
-        }
+            if(!(new File("./cache/rencanakeperawatanintensif.iyem").exists()&&(Valid.daysOld("./cache/rencanakeperawatanintensif.iyem")<30))){
+                tampilRencana();
+            }
+        });
         
         if(koneksiDB.CARICEPAT().equals("aktif")){
             TCari.getDocument().addDocumentListener(new javax.swing.event.DocumentListener(){
@@ -11383,7 +11394,7 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
                     param.put("kontakrs",akses.getkontakrs());
                     param.put("emailrs",akses.getemailrs());
                     param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-                        param.put("finger","#1A");
+                    param.put("finger","#1A");
                     try {
                         teksmasalah="";
                         ps2=koneksi.prepareStatement(
@@ -13529,6 +13540,9 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
                     if(rs.getString("kd_dokter")!=null){
                         KdDokter.setText(rs.getString("kd_dokter"));
                         NmDokter.setText(rs.getString("nm_dokter"));
+                    }else{
+                        KdDokter.setText("");
+                        NmDokter.setText("");
                     }
                     if(rs.getString("sttsumur").equals("Th")&&(rs.getInt("umurdaftar")>=60)){
                         KategoriPasien.setSelectedItem("Geriatri");
@@ -13561,6 +13575,10 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
                     KdKamar.setText(rs.getString("kd_kamar"));
                     NmRuang.setText(rs.getString("nm_bangsal"));
                     KelasKamar.setText(rs.getString("kelas"));
+                }else{
+                    KdKamar.setText("");
+                    NmRuang.setText("");
+                    KelasKamar.setText("");
                 }
             } catch (Exception e) {
                 System.out.println("Notif : "+e);
@@ -13621,7 +13639,7 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
             file.createNewFile();
             fileWriter = new FileWriter(file);
             StringBuilder iyembuilder = new StringBuilder();
-            ps=koneksi.prepareStatement("select * from master_masalah_keperawatan_intensif order by master_masalah_keperawatan_intensif.kode_masalah");
+            ps=koneksi.prepareStatement("select master_masalah_keperawatan_intensif.kode_masalah,master_masalah_keperawatan_intensif.nama_masalah from master_masalah_keperawatan_intensif order by master_masalah_keperawatan_intensif.kode_masalah");
             try {
                 rs=ps.executeQuery();
                 while(rs.next()){
@@ -13685,19 +13703,24 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
                 });
             }
             
-            pilih=null;
-            kode=null;
-            masalah=null;
-            
             myObj = new FileReader("./cache/masalahkeperawatanintensif.iyem");
             root = mapper.readTree(myObj);
             response = root.path("masalahkeperawatanintensif");
             if(response.isArray()){
                 for(JsonNode list:response){
                     if(list.path("KodeMasalah").asText().toLowerCase().contains(TCariMasalah.getText().toLowerCase())||list.path("NamaMasalah").asText().toLowerCase().contains(TCariMasalah.getText().toLowerCase())){
-                        tabModeMasalah.addRow(new Object[]{
-                            false,list.path("KodeMasalah").asText(),list.path("NamaMasalah").asText()
-                        });                    
+                        ada=false;
+                        for(index=0;index<jml;index++){
+                            if(kode[index].equals(list.path("KodeMasalah").asText())){
+                                ada=true;
+                                break;
+                            }
+                        }
+                        if(!ada){
+                            tabModeMasalah.addRow(new Object[]{
+                                false,list.path("KodeMasalah").asText(),list.path("NamaMasalah").asText()
+                            });
+                        }
                     }
                 }
             }
@@ -13708,6 +13731,9 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
             if (myObj != null) try { myObj.close(); } catch (Exception e) {}
             response = null;
             root = null;
+            pilih=null;
+            kode=null;
+            masalah=null;
         }
     }
     
@@ -13717,7 +13743,7 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
             file.createNewFile();
             fileWriter = new FileWriter(file);
             StringBuilder iyembuilder = new StringBuilder();
-            ps=koneksi.prepareStatement("select * from master_rencana_keperawatan_intensif order by master_rencana_keperawatan_intensif.kode_rencana");
+            ps=koneksi.prepareStatement("select master_rencana_keperawatan_intensif.kode_masalah,master_rencana_keperawatan_intensif.kode_rencana,master_rencana_keperawatan_intensif.rencana_keperawatan from master_rencana_keperawatan_intensif order by master_rencana_keperawatan_intensif.kode_rencana");
             try {
                 rs=ps.executeQuery();
                 while(rs.next()){
@@ -13780,10 +13806,6 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
                 });
             }
             
-            pilih=null;
-            kode=null;
-            masalah=null;
-
             myObj = new FileReader("./cache/rencanakeperawatanintensif.iyem");
             root = mapper.readTree(myObj);
             response = root.path("rencanakeperawatanintensif");
@@ -13793,9 +13815,18 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
                         for(JsonNode list:response){
                             if(list.path("KodeMasalah").asText().toLowerCase().equals(tbMasalahKeperawatan.getValueAt(i,1).toString())&&
                                     list.path("NamaRencana").asText().toLowerCase().contains(TCariRencana.getText().toLowerCase())){
-                                tabModeRencana.addRow(new Object[]{
-                                    false,list.path("KodeRencana").asText(),list.path("NamaRencana").asText()
-                                });                    
+                                ada=false;
+                                for(index=0;index<jml;index++){
+                                    if(kode[index].equals(list.path("KodeRencana").asText())){
+                                        ada=true;
+                                        break;
+                                    }
+                                }
+                                if(!ada){
+                                    tabModeRencana.addRow(new Object[]{
+                                        false,list.path("KodeRencana").asText(),list.path("NamaRencana").asText()
+                                    });
+                                }
                             }
                         }
                     }
@@ -13808,6 +13839,9 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
             if (myObj != null) try { myObj.close(); } catch (Exception e) {}
             response = null;
             root = null;
+            pilih=null;
+            kode=null;
+            masalah=null;
         }
     }
     

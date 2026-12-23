@@ -521,12 +521,12 @@ private void NoReturKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_N
 
 private void kdmemKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_kdmemKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_PAGE_DOWN){
-            Sequel.cariIsi("select tokomember.nama_member from tokomember where tokomember.kode_member=?", nmmem,kdmem.getText());           
+            Sequel.cariIsi("select tokomember.nama from tokomember where tokomember.no_member=?", nmmem,kdmem.getText());           
         }else if(evt.getKeyCode()==KeyEvent.VK_PAGE_UP){
-            Sequel.cariIsi("select tokomember.nama_member from tokomember where tokomember.kode_member=?", nmmem,kdmem.getText());
+            Sequel.cariIsi("select tokomember.nama from tokomember where tokomember.no_member=?", nmmem,kdmem.getText());
             NoRetur.requestFocus();
         }else if(evt.getKeyCode()==KeyEvent.VK_ENTER){
-            Sequel.cariIsi("select tokomember.nama_member from tokomember where tokomember.kode_member=?", nmmem,kdmem.getText());
+            Sequel.cariIsi("select tokomember.nama from tokomember where tokomember.no_member=?", nmmem,kdmem.getText());
             kdptg.requestFocus(); 
         }else if(evt.getKeyCode()==KeyEvent.VK_UP){
             btnMemberActionPerformed(null);

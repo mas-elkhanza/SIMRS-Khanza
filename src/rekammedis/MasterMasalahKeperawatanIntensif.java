@@ -634,8 +634,7 @@ public class MasterMasalahKeperawatanIntensif extends javax.swing.JDialog {
         TKd.setText("");
         TNm.setText("");
         TCari.setText("");
-        TKd.requestFocus();
-        Valid.autoNomer(tabMode,"",3,TKd);
+        Valid.autoNomer3("select ifnull(max(convert(master_masalah_keperawatan_intensif.kode_masalah,signed)),0) from master_masalah_keperawatan_intensif","",3,TKd);
         TKd.requestFocus();
     }
 

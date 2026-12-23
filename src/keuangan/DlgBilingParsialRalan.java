@@ -5031,11 +5031,11 @@ public class DlgBilingParsialRalan extends javax.swing.JDialog {
                     "template_laboratorium.bagian_rs,template_laboratorium.bhp,template_laboratorium.bagian_perujuk,"+
                     "template_laboratorium.bagian_dokter,template_laboratorium.bagian_laborat,"+
                     "template_laboratorium.kso,template_laboratorium.menejemen,permintaan_labmb.tgl_permintaan,"+
-                    "permintaan_labmb.jam_permintaan,permintaan_labmb.noorder,permintaan_detail_permintaan_labmbmb.kd_jenis_prw "+
-                    "from template_laboratorium inner join permintaan_labmb inner join permintaan_detail_permintaan_labmbmb "+
-                    "on template_laboratorium.id_template=permintaan_detail_permintaan_labmbmb.id_template and "+
-                    "permintaan_labmb.noorder=permintaan_detail_permintaan_labmbmb.noorder where "+
-                    "permintaan_labmb.no_rawat=? and permintaan_detail_permintaan_labmbmb.stts_bayar='Belum' order by template_laboratorium.urut");
+                    "permintaan_labmb.jam_permintaan,permintaan_labmb.noorder,permintaan_detail_permintaan_labmb.kd_jenis_prw "+
+                    "from template_laboratorium inner join permintaan_labmb inner join permintaan_detail_permintaan_labmb "+
+                    "on template_laboratorium.id_template=permintaan_detail_permintaan_labmb.id_template and "+
+                    "permintaan_labmb.noorder=permintaan_detail_permintaan_labmb.noorder where "+
+                    "permintaan_labmb.no_rawat=? and permintaan_detail_permintaan_labmb.stts_bayar='Belum' order by template_laboratorium.urut");
                 try {
                     pstindakan.setString(1,TNoRw.getText());
                     rstindakan=pstindakan.executeQuery();
