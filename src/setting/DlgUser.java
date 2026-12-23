@@ -84,9 +84,9 @@ public class DlgUser extends javax.swing.JDialog {
                 "[U]Set Embalase & Tuslah","[U]Tracer Login","[U]Display Antrian Registrasi & Poli","[U]Set Harga Obat","[U]Set Penggunaan Tarif","[U]Set Oto Ralan","[U]Biaya Harian Kamar",
                 "[U]Biaya Masuk Sekali","[U]Set RM","[A]Billing Ralan","[A]Billing Ranap","[I]Detail JM Dokter","[A]IGD","[B]Barcode Ralan","[B]Barcode Ranap",
                 "[U]Set Harga Obat Ralan","[U]Set Harga Obat Ranap","[J]Penyakit AFP & PD3I","[J]Surveilans AFP & PD3I","[J]Surveilans Ralan","[M]Diagnosa Pasien",
-                "[J]Surveilans Ranap","[J]Pny.Tdk Menular Ranap","[J]Pny.Tdk Menular Ralan","[J]Kunjungan Ralan","[J]RL 3.2 Rawat Darurat","[J]RL 3.3 Gigi dan Mulut","[J]RL 3.7 Radiologi","[J]RL 3.8 Laboratorium","[I]Harian Dokter Ralan",
-                "[C]SMS Gateway","[C]Sidik Jari","[C]Jam Presensi","[C]Jadwal Pegawai","[H]Barcode Parkir","[U]Set Billing","[A]DPJP Ranap","[D]Mutasi Obat/Alkes/BHP","[J]RL 3.4 Kebidanan","[J]RL 3.6 Pembedahan",
-                "[I]Fee Visit Dokter","[I]Fee Bacaan EKG","[I]Fee Rujukan Rontgen","[I]Fee Rujukan Ranap","[I]Fee Periksa Ralan","[K]Akun Bayar","[K]Bayar Pesan Obat",
+                "[J]Surveilans Ranap","[J]Pny.Tdk Menular Ranap","[J]Pny.Tdk Menular Ralan","[J]Kunjungan Ralan","[J]RL 3.2 Rawat Darurat","[J]RL 3.3 Gigi dan Mulut","[J]RL 3.7 Radiologi","[J]RL 3.8 Laboratorium",
+                "[I]Harian Dokter Ralan","[C]SMS Gateway","[C]Sidik Jari","[C]Jam Presensi","[C]Jadwal Pegawai","[H]Barcode Parkir","[U]Set Billing","[A]DPJP Ranap","[D]Mutasi Obat/Alkes/BHP","[J]RL 3.4 Kebidanan",
+                "[J]RL 3.6 Pembedahan","[I]Fee Visit Dokter","[I]Fee Bacaan EKG","[I]Fee Rujukan Rontgen","[I]Fee Rujukan Ranap","[I]Fee Periksa Ralan","[K]Akun Bayar","[K]Bayar Pesan Obat",
                 "[I]Obat Per Dokter Peresep","[E]Jenis Barang Non Medis","[K]Pemasukkan Lain-Lain","[K]Pengaturan Rekening","[U]Closing Kasir","[U]Set Keterlambatan Presensi",
                 "[U]Set Harga Kamar","[I]Rekap Per Shift","[L]Cek NIK","[L]Cek No.Kartu","[L]Riwayat Rujukan PCare di VClaim","[I]Obat Per Cara Bayar","[J]Kunjungan Ranap",
                 "[K]Bayar Piutang","[I]Payment Point","[L]Cek No.Rujukan PCare di VClaim","[J]ICD 9","[D]Darurat Stok","[M]Retensi Data R.M.","[C]Temporary Presensi",
@@ -299,7 +299,8 @@ public class DlgUser extends javax.swing.JDialog {
                 "[R]Evaluasi Akhir Risiko Pra Konstruksi/PCRA","[R]Rekap Status Proyek PCRA/ICRA","[R]Jadwal Monitoring PCRA","[R]Jadwal Monitoring ICRA","[R]Pengingat Monitoring PCRA",
                 "[R]Pengingat Monitoring ICRA","[R]Analisis Temuan PCRA","[R]Analisis Temuan ICRA","[R]Rekap Kinerja Kontraktor PCRA/ICRA","[R]Rekap Kepatuhan Monitoring PCRA",
                 "[R]Rekap Kepatuhan Monitoring ICRA","[C]Rekap Kepatuhan Kebersihan Tangan","[C]Rekap Kepatuhan Petugas SKP","[C]Rekap Kepatuhan Bundle HAIs","[C]Rekap Kepatuhan Audit PPI",
-                "[J]Rekap Pasien Isolasi","[M]Pengkajian Awal Keperawatan Tindakan Invasif Non Bedah","[L]Kirim Permintaan Diet Satu Sehat","[L]Mapping Diet Satu Sehat","[M]Pengkajian Awal Fungsi Kognitif MoCA-INA","[L]Kirim Account Satu Sehat","[L]Mapping Penjab Satu Sehat"
+                "[J]Rekap Pasien Isolasi","[M]Pengkajian Awal Keperawatan Tindakan Invasif Non Bedah","[L]Kirim Permintaan Diet Satu Sehat","[L]Mapping Diet Satu Sehat","[M]Pengkajian Awal Fungsi Kognitif MoCA-INA",
+                "[L]Kirim Account Satu Sehat","[L]Mapping Jenis Bayar Satu Sehat"
         };
         
         tabMode=new DefaultTableModel(null,row){
@@ -633,7 +634,8 @@ public class DlgUser extends javax.swing.JDialog {
                 java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class, 
                 java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class, 
                 java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class, 
-                java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class
+                java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class, 
+                java.lang.Boolean.class, java.lang.Boolean.class
              };
              @Override
              public Class getColumnClass(int columnIndex) {
@@ -1733,8 +1735,8 @@ public class DlgUser extends javax.swing.JDialog {
                 case 1263 -> column.setPreferredWidth(183);
                 case 1264 -> column.setPreferredWidth(140);
                 case 1265 -> column.setPreferredWidth(232);
-                case 1266 -> column.setPreferredWidth(165);
-                case 1267 -> column.setPreferredWidth(170);
+                case 1266 -> column.setPreferredWidth(143);
+                case 1267 -> column.setPreferredWidth(175);
                 default -> column.setPreferredWidth(133);
             }
         }
@@ -2165,7 +2167,7 @@ public class DlgUser extends javax.swing.JDialog {
                     "'false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false',"+
                     "'false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false',"+
                     "'false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false',"+
-                    "'false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false'","User")==true){
+                    "'false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false'","User")==true){
                 tabMode.addRow(new Object[]{
                     TKd.getText(),TNmUser.getText(),Jabatan.getText(),TPass.getText(),false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,
                     false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,
@@ -2197,7 +2199,7 @@ public class DlgUser extends javax.swing.JDialog {
                     false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,
                     false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,
                     false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,
-                    false,false,false,false,false,false,false,false,false,false,false,false,false
+                    false,false,false,false,false,false,false,false,false,false,false,false,false,false,false
                 });
                 emptTeks();
                 LCount.setText(""+tabMode.getRowCount());
@@ -5414,7 +5416,8 @@ private void BtnPrintKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                             "user.pcra_icra_jadwal_monitoring_infeksi,user.pcra_icra_pengingat_monitoring_konstruksi,user.pcra_icra_pengingat_monitoring_infeksi,user.pcra_icra_analisis_temuan_konstruksi,"+
                             "user.pcra_icra_analisis_temuan_infeksi,user.pcra_icra_rekap_kinerja_kontraktor,user.pcra_icra_rekap_kepatuhan_konstruksi,user.pcra_icra_rekap_kepatuhan_infeksi,"+
                             "user.rekap_kepatuhan_kebersihan_tangan,user.skp_rekap_kepatuhan_petugas,user.rekap_kepatuhan_bundle_hais,user.rekap_kepatuhan_audit_ppi,user.rekap_pasien_isolasi,"+
-                            "user.penilaian_awal_keperawatan_invasif_non_bedah,user.satu_sehat_kirim_nutritionorder,user.satu_sehat_mapping_diet,user.penilaian_awal_fungsi_kognitif_moca_ina,user.satu_sehat_kirim_account,user.satu_sehat_mapping_penjab from user order by AES_DECRYPT(user.id_user,'nur')");
+                            "user.penilaian_awal_keperawatan_invasif_non_bedah,user.satu_sehat_kirim_nutritionorder,user.satu_sehat_mapping_diet,user.penilaian_awal_fungsi_kognitif_moca_ina,"+
+                            "user.satu_sehat_kirim_account,user.satu_sehat_mapping_penjab from user order by AES_DECRYPT(user.id_user,'nur')");
                         try {
                             rs=ps.executeQuery();
                             i=0;

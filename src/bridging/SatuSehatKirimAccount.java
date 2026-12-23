@@ -73,7 +73,7 @@ public final class SatuSehatKirimAccount extends javax.swing.JDialog {
         setSize(628,674);
 
         tabMode=new DefaultTableModel(null,new String[]{
-                "P","Tanggal Registrasi","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter","No.SEP","No.Peserta","Kelas","Mulai (UTC)","Selesai (UTC)","ID Account","ID Organization Penjamin","Tipe Coverage","Nama Penjamin"
+                "P","Tanggal Registrasi","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter","No.SEP","No.Peserta","Kelas","Mulai (UTC)","Selesai (UTC)","ID Account","ID Organization Penjamin","Nama Penjamin","Tipe Code","Tipe System","Tipe Display"
             }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){
                 boolean a = false;
@@ -83,7 +83,7 @@ public final class SatuSehatKirimAccount extends javax.swing.JDialog {
                 return a;
              }
              Class[] types = new Class[] {
-                 java.lang.Boolean.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class
+                 java.lang.Boolean.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class
              };
              @Override
              public Class getColumnClass(int columnIndex) {
@@ -96,7 +96,7 @@ public final class SatuSehatKirimAccount extends javax.swing.JDialog {
         tbObat.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbObat.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        for (i = 0; i < 16; i++) {
+        for (i = 0; i < 18; i++) {
             TableColumn column = tbObat.getColumnModel().getColumn(i);
             if(i==0){
                 column.setPreferredWidth(20);
@@ -127,8 +127,12 @@ public final class SatuSehatKirimAccount extends javax.swing.JDialog {
             }else if(i==13){
                 column.setPreferredWidth(140);
             }else if(i==14){
-                column.setPreferredWidth(80);
+                column.setPreferredWidth(150);
             }else if(i==15){
+                column.setPreferredWidth(90);
+            }else if(i==16){
+                column.setPreferredWidth(260);
+            }else if(i==17){
                 column.setPreferredWidth(150);
             }
         }
@@ -470,7 +474,7 @@ public final class SatuSehatKirimAccount extends javax.swing.JDialog {
                     case "Laporan 1 (HTML)":
                         htmlContent = new StringBuilder();
                         htmlContent.append("<tr class='isi2'>").
-                                        append("<td valign='top' colspan='15' align='center'>").
+                                        append("<td valign='top' colspan='18' align='center'>").
                                             append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                             append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                             append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
@@ -491,8 +495,10 @@ public final class SatuSehatKirimAccount extends javax.swing.JDialog {
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Selesai (UTC)</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Account</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organization Penjamin</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tipe Coverage</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Penjamin</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tipe Code</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tipe System</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tipe Display</b></td>").
                                     append("</tr>");
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append("<tr class='isi'>").
@@ -511,6 +517,8 @@ public final class SatuSehatKirimAccount extends javax.swing.JDialog {
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,13).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,14).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,15).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbObat.getValueAt(i,16).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbObat.getValueAt(i,17).toString()).append("</td>").
                                         append("</tr>");
                         }
                         LoadHTML.setText(
@@ -534,7 +542,7 @@ public final class SatuSehatKirimAccount extends javax.swing.JDialog {
                     case "Laporan 2 (WPS)":
                         htmlContent = new StringBuilder();
                         htmlContent.append("<tr class='isi2'>").
-                                        append("<td valign='top' colspan='15' align='center'>").
+                                        append("<td valign='top' colspan='18' align='center'>").
                                             append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                             append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                             append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
@@ -555,8 +563,10 @@ public final class SatuSehatKirimAccount extends javax.swing.JDialog {
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Selesai (UTC)</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Account</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organization Penjamin</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tipe Coverage</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Penjamin</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tipe Code</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tipe System</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tipe Display</b></td>").
                                     append("</tr>");
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append("<tr class='isi'>").
@@ -575,6 +585,8 @@ public final class SatuSehatKirimAccount extends javax.swing.JDialog {
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,13).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,14).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,15).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbObat.getValueAt(i,16).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbObat.getValueAt(i,17).toString()).append("</td>").
                                         append("</tr>");
                         }
                         LoadHTML.setText(
@@ -598,7 +610,7 @@ public final class SatuSehatKirimAccount extends javax.swing.JDialog {
                     case "Laporan 3 (Excel)":
                         htmlContent = new StringBuilder();
                         htmlContent.append("<tr class='isi2'>").
-                                        append("<td valign='top' colspan='15' align='center'>").
+                                        append("<td valign='top' colspan='18' align='center'>").
                                             append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                             append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                             append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
@@ -619,8 +631,10 @@ public final class SatuSehatKirimAccount extends javax.swing.JDialog {
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Selesai (UTC)</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Account</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organization Penjamin</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tipe Coverage</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Penjamin</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tipe Code</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tipe System</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tipe Display</b></td>").
                                     append("</tr>");
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append("<tr class='isi'>").
@@ -639,6 +653,8 @@ public final class SatuSehatKirimAccount extends javax.swing.JDialog {
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,13).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,14).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,15).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbObat.getValueAt(i,16).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbObat.getValueAt(i,17).toString()).append("</td>").
                                         append("</tr>");
                         }
                         LoadHTML.setText(
@@ -662,10 +678,10 @@ public final class SatuSehatKirimAccount extends javax.swing.JDialog {
                     case "Laporan 4 (CSV)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
-                            "\"Tanggal Registrasi\";\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"No.KTP Pasien\";\"ID Encounter\";\"No.SEP\";\"No.Peserta\";\"Kelas\";\"Mulai (UTC)\";\"Selesai (UTC)\";\"ID Account\";\"ID Organization Penjamin\";\"Tipe Coverage\";\"Nama Penjamin\"\n"
+                            "\"Tanggal Registrasi\";\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"No.KTP Pasien\";\"ID Encounter\";\"No.SEP\";\"No.Peserta\";\"Kelas\";\"Mulai (UTC)\";\"Selesai (UTC)\";\"ID Account\";\"ID Organization Penjamin\";\"Nama Penjamin\";\"Tipe Code\";\"Tipe System\";\"Tipe Display\"\n"
                         );
                         for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append("\"").append(tbObat.getValueAt(i,1).toString()).append("\";\"").append(tbObat.getValueAt(i,2).toString()).append("\";\"").append(tbObat.getValueAt(i,3).toString()).append("\";\"").append(tbObat.getValueAt(i,4).toString()).append("\";\"").append(tbObat.getValueAt(i,5).toString()).append("\";\"").append(tbObat.getValueAt(i,6).toString()).append("\";\"").append(tbObat.getValueAt(i,7).toString()).append("\";\"").append(tbObat.getValueAt(i,8).toString()).append("\";\"").append(tbObat.getValueAt(i,9).toString()).append("\";\"").append(tbObat.getValueAt(i,10).toString()).append("\";\"").append(tbObat.getValueAt(i,11).toString()).append("\";\"").append(tbObat.getValueAt(i,12).toString()).append("\";\"").append(tbObat.getValueAt(i,13).toString()).append("\";\"").append(tbObat.getValueAt(i,14).toString()).append("\";\"").append(tbObat.getValueAt(i,15).toString()).append("\"\n");
+                            htmlContent.append("\"").append(tbObat.getValueAt(i,1).toString()).append("\";\"").append(tbObat.getValueAt(i,2).toString()).append("\";\"").append(tbObat.getValueAt(i,3).toString()).append("\";\"").append(tbObat.getValueAt(i,4).toString()).append("\";\"").append(tbObat.getValueAt(i,5).toString()).append("\";\"").append(tbObat.getValueAt(i,6).toString()).append("\";\"").append(tbObat.getValueAt(i,7).toString()).append("\";\"").append(tbObat.getValueAt(i,8).toString()).append("\";\"").append(tbObat.getValueAt(i,9).toString()).append("\";\"").append(tbObat.getValueAt(i,10).toString()).append("\";\"").append(tbObat.getValueAt(i,11).toString()).append("\";\"").append(tbObat.getValueAt(i,12).toString()).append("\";\"").append(tbObat.getValueAt(i,13).toString()).append("\";\"").append(tbObat.getValueAt(i,14).toString()).append("\";\"").append(tbObat.getValueAt(i,15).toString()).append("\";\"").append(tbObat.getValueAt(i,16).toString()).append("\";\"").append(tbObat.getValueAt(i,17).toString()).append("\"\n");
                         }
                         f = new File("DataSatuSehatAccount.csv");
                         bw = new BufferedWriter(new FileWriter(f));
@@ -734,8 +750,9 @@ public final class SatuSehatKirimAccount extends javax.swing.JDialog {
                                             "\"type\": {" +
                                                 "\"coding\": [" +
                                                     "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/v3-ActCode\"," +
-                                                        "\"code\": \""+tbObat.getValueAt(i,14).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                                        "\"system\": \""+tbObat.getValueAt(i,16).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
+                                                        "\"code\": \""+tbObat.getValueAt(i,15).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
+                                                        "\"display\": \""+tbObat.getValueAt(i,17).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                                     "}" +
                                                 "]" +
                                             "}," +
@@ -746,7 +763,7 @@ public final class SatuSehatKirimAccount extends javax.swing.JDialog {
                                             "\"payor\": [" +
                                                 "{" +
                                                     "\"reference\": \"Organization/"+tbObat.getValueAt(i,13).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
-                                                    "\"display\": \""+tbObat.getValueAt(i,15).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                                    "\"display\": \""+tbObat.getValueAt(i,14).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                                 "}" +
                                             "]" +
                                             (tbObat.getValueAt(i,9).toString().equals("")?"":",\"class\": [" +
@@ -888,8 +905,9 @@ public final class SatuSehatKirimAccount extends javax.swing.JDialog {
                                             "\"type\": {" +
                                                 "\"coding\": [" +
                                                     "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/v3-ActCode\"," +
-                                                        "\"code\": \""+tbObat.getValueAt(i,14).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                                        "\"system\": \""+tbObat.getValueAt(i,16).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
+                                                        "\"code\": \""+tbObat.getValueAt(i,15).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
+                                                        "\"display\": \""+tbObat.getValueAt(i,17).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                                     "}" +
                                                 "]" +
                                             "}," +
@@ -900,7 +918,7 @@ public final class SatuSehatKirimAccount extends javax.swing.JDialog {
                                             "\"payor\": [" +
                                                 "{" +
                                                     "\"reference\": \"Organization/"+tbObat.getValueAt(i,13).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
-                                                    "\"display\": \""+tbObat.getValueAt(i,15).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                                    "\"display\": \""+tbObat.getValueAt(i,14).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                                 "}" +
                                             "]" +
                                             (tbObat.getValueAt(i,9).toString().equals("")?"":",\"class\": [" +
@@ -1089,7 +1107,8 @@ public final class SatuSehatKirimAccount extends javax.swing.JDialog {
                "date_format(date_sub(kamar_inap_ringkas.masuk,interval 7 hour),'%Y-%m-%dT%H:%i:%s+00:00') as mulai,"+
                "if(kamar_inap_ringkas.masihdirawat=0,date_format(date_sub(kamar_inap_ringkas.keluar,interval 7 hour),'%Y-%m-%dT%H:%i:%s+00:00'),'') as selesai,"+
                "ifnull(satu_sehat_account.id_account,'') as id_account,ifnull(satu_sehat_mapping_penjab.id_organization,'') as id_organization,"+
-               "ifnull(satu_sehat_mapping_penjab.kode_tipe,'') as kode_tipe,ifnull(satu_sehat_mapping_penjab.display,'') as display "+
+               "ifnull(satu_sehat_mapping_penjab.nama_organization,'') as nama_organization,ifnull(satu_sehat_mapping_penjab.code,'') as code,"+
+               "ifnull(satu_sehat_mapping_penjab.system,'') as system,ifnull(satu_sehat_mapping_penjab.display,'') as display "+
                "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                "inner join satu_sehat_encounter on satu_sehat_encounter.no_rawat=reg_periksa.no_rawat "+
                "left join bridging_sep on bridging_sep.no_rawat=reg_periksa.no_rawat "+
@@ -1118,7 +1137,7 @@ public final class SatuSehatKirimAccount extends javax.swing.JDialog {
                     tabMode.addRow(new Object[]{
                         false,rs.getString("tgl_registrasi")+" "+rs.getString("jam_reg"),rs.getString("no_rawat"),rs.getString("no_rkm_medis"),rs.getString("nm_pasien"),
                         rs.getString("no_ktp"),rs.getString("id_encounter"),rs.getString("no_sep"),rs.getString("no_kartu"),rs.getString("klsrawat"),
-                        rs.getString("mulai"),rs.getString("selesai"),rs.getString("id_account"),rs.getString("id_organization"),rs.getString("kode_tipe"),rs.getString("display")
+                        rs.getString("mulai"),rs.getString("selesai"),rs.getString("id_account"),rs.getString("id_organization"),rs.getString("nama_organization"),rs.getString("code"),rs.getString("system"),rs.getString("display")
                     });
                 }
             } catch (Exception e) {

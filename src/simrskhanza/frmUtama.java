@@ -53001,7 +53001,7 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
 
         btnMappingPenjabSatuSehat = new widget.ButtonBig();
         btnMappingPenjabSatuSehat.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/satusehat.png")));
-        btnMappingPenjabSatuSehat.setText("Mapping Penjab Satu Sehat");
+        btnMappingPenjabSatuSehat.setText("Mapping Jenis Bayar Satu Sehat");
         btnMappingPenjabSatuSehat.setIconTextGap(0);
         btnMappingPenjabSatuSehat.setName("btnMappingPenjabSatuSehat");
         btnMappingPenjabSatuSehat.setPreferredSize(new java.awt.Dimension(200, 90));

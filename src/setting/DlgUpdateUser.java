@@ -1200,7 +1200,8 @@ public class DlgUpdateUser extends javax.swing.JDialog {
                 "user.pcra_icra_jadwal_monitoring_infeksi,user.pcra_icra_pengingat_monitoring_konstruksi,user.pcra_icra_pengingat_monitoring_infeksi,user.pcra_icra_analisis_temuan_konstruksi,"+
                 "user.pcra_icra_analisis_temuan_infeksi,user.pcra_icra_rekap_kinerja_kontraktor,user.pcra_icra_rekap_kepatuhan_konstruksi,user.pcra_icra_rekap_kepatuhan_infeksi,"+
                 "user.rekap_kepatuhan_kebersihan_tangan,user.skp_rekap_kepatuhan_petugas,user.rekap_kepatuhan_bundle_hais,user.rekap_kepatuhan_audit_ppi,user.rekap_pasien_isolasi,"+
-                "user.penilaian_awal_keperawatan_invasif_non_bedah,user.satu_sehat_mapping_diet,user.satu_sehat_mapping_obat,user.penilaian_awal_fungsi_kognitif_moca_ina,user.satu_sehat_kirim_account,user.satu_sehat_mapping_penjab from user where user.id_user=AES_ENCRYPT(?,'nur')");
+                "user.penilaian_awal_keperawatan_invasif_non_bedah,user.satu_sehat_mapping_diet,user.satu_sehat_mapping_obat,user.penilaian_awal_fungsi_kognitif_moca_ina,"+
+                "user.satu_sehat_kirim_account,user.satu_sehat_mapping_penjab from user where user.id_user=AES_ENCRYPT(?,'nur')");
             try {
                 ps.setString(1,user);
                 rs=ps.executeQuery();
@@ -6158,8 +6159,8 @@ public class DlgUpdateUser extends javax.swing.JDialog {
             tabMode.addRow(new Object[]{false,"[L]Kirim Account Satu Sehat",satu_sehat_kirim_account});
         }
 
-        if("[L]Mapping Penjab Satu Sehat".toLowerCase().contains(TCari.getText().toLowerCase())){
-            tabMode.addRow(new Object[]{false,"[L]Mapping Penjab Satu Sehat",satu_sehat_mapping_penjab});
+        if("[L]Mapping Jenis Bayar Satu Sehat".toLowerCase().contains(TCari.getText().toLowerCase())){
+            tabMode.addRow(new Object[]{false,"[L]Mapping Jenis Bayar Satu Sehat",satu_sehat_mapping_penjab});
         }
                 
         if("[S]Suplier Toko".toLowerCase().contains(TCari.getText().toLowerCase())){
@@ -11233,7 +11234,7 @@ public class DlgUpdateUser extends javax.swing.JDialog {
                 Sequel.mengedit("user","id_user=AES_ENCRYPT('"+TKd.getText()+"','nur')","satu_sehat_kirim_account='"+tbUser.getValueAt(i,2).toString()+"'");
             }
 
-            if("[L]Mapping Penjab Satu Sehat".equals(tbUser.getValueAt(i,1).toString())){
+            if("[L]Mapping Jenis Bayar Satu Sehat".equals(tbUser.getValueAt(i,1).toString())){
                 Sequel.mengedit("user","id_user=AES_ENCRYPT('"+TKd.getText()+"','nur')","satu_sehat_mapping_penjab='"+tbUser.getValueAt(i,2).toString()+"'");
             }
                     
