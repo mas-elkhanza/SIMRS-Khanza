@@ -501,16 +501,16 @@ public final class RMPenilaianAwalFungsiKognitifMoCAINA extends javax.swing.JDia
         jSeparator3 = new javax.swing.JSeparator();
         jLabel150 = new widget.Label();
         jLabel151 = new widget.Label();
-        jLabel152 = new widget.Label();
         Kesadaran = new widget.ComboBox();
+        jLabel152 = new widget.Label();
         KetKesadaran = new widget.TextBox();
         jLabel153 = new widget.Label();
         Kooperatif = new widget.ComboBox();
         jLabel154 = new widget.Label();
         Kontak = new widget.ComboBox();
         jLabel155 = new widget.Label();
-        jLabel156 = new widget.Label();
         Komunikasi = new widget.ComboBox();
+        jLabel156 = new widget.Label();
         KetKomunikasi = new widget.TextBox();
         jLabel157 = new widget.Label();
         SensorikMotorik = new widget.TextBox();
@@ -1719,12 +1719,6 @@ public final class RMPenilaianAwalFungsiKognitifMoCAINA extends javax.swing.JDia
         FormInput.add(jLabel151);
         jLabel151.setBounds(0, 580, 102, 23);
 
-        jLabel152.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel152.setText("Kesadaran");
-        jLabel152.setName("jLabel152"); // NOI18N
-        FormInput.add(jLabel152);
-        jLabel152.setBounds(44, 580, 146, 23);
-
         Kesadaran.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Compos Mentis", "Mengantuk", "Fluktuatif", "Lainnya" }));
         Kesadaran.setName("Kesadaran"); // NOI18N
         Kesadaran.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -1734,6 +1728,12 @@ public final class RMPenilaianAwalFungsiKognitifMoCAINA extends javax.swing.JDia
         });
         FormInput.add(Kesadaran);
         Kesadaran.setBounds(106, 580, 120, 23);
+
+        jLabel152.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel152.setText("Kesadaran");
+        jLabel152.setName("jLabel152"); // NOI18N
+        FormInput.add(jLabel152);
+        jLabel152.setBounds(44, 580, 80, 23);
 
         KetKesadaran.setFocusTraversalPolicyProvider(true);
         KetKesadaran.setName("KetKesadaran"); // NOI18N
@@ -1780,12 +1780,6 @@ public final class RMPenilaianAwalFungsiKognitifMoCAINA extends javax.swing.JDia
         FormInput.add(jLabel155);
         jLabel155.setBounds(0, 610, 106, 23);
 
-        jLabel156.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel156.setText("Komunikasi");
-        jLabel156.setName("jLabel156"); // NOI18N
-        FormInput.add(jLabel156);
-        jLabel156.setBounds(44, 610, 146, 23);
-
         Komunikasi.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Lancar", "Afasia Ekspresif", "Afasia Reseptif", "Disartria", "Lainnya" }));
         Komunikasi.setName("Komunikasi"); // NOI18N
         Komunikasi.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -1796,6 +1790,12 @@ public final class RMPenilaianAwalFungsiKognitifMoCAINA extends javax.swing.JDia
         FormInput.add(Komunikasi);
         Komunikasi.setBounds(110, 610, 120, 23);
 
+        jLabel156.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel156.setText("Komunikasi");
+        jLabel156.setName("jLabel156"); // NOI18N
+        FormInput.add(jLabel156);
+        jLabel156.setBounds(44, 610, 80, 23);
+
         KetKomunikasi.setFocusTraversalPolicyProvider(true);
         KetKomunikasi.setName("KetKomunikasi"); // NOI18N
         KetKomunikasi.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -1804,12 +1804,12 @@ public final class RMPenilaianAwalFungsiKognitifMoCAINA extends javax.swing.JDia
             }
         });
         FormInput.add(KetKomunikasi);
-        KetKomunikasi.setBounds(324, 610, 180, 23);
+        KetKomunikasi.setBounds(233, 610, 190, 23);
 
         jLabel157.setText("Sensorik/Motorik :");
         jLabel157.setName("jLabel157"); // NOI18N
         FormInput.add(jLabel157);
-        jLabel157.setBounds(508, 610, 108, 23);
+        jLabel157.setBounds(448, 610, 108, 23);
 
         SensorikMotorik.setFocusTraversalPolicyProvider(true);
         SensorikMotorik.setName("SensorikMotorik"); // NOI18N
@@ -1819,12 +1819,12 @@ public final class RMPenilaianAwalFungsiKognitifMoCAINA extends javax.swing.JDia
             }
         });
         FormInput.add(SensorikMotorik);
-        SensorikMotorik.setBounds(620, 610, 234, 23);
+        SensorikMotorik.setBounds(560, 610, 294, 23);
 
         jLabel158.setText(":");
         jLabel158.setName("jLabel158"); // NOI18N
         FormInput.add(jLabel158);
-        jLabel158.setBounds(0, 640, 196, 23);
+        jLabel158.setBounds(0, 640, 176, 23);
 
         jLabel159.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel159.setText("Keputusan Melakukan Tes");
@@ -1845,7 +1845,7 @@ public final class RMPenilaianAwalFungsiKognitifMoCAINA extends javax.swing.JDia
             }
         });
         FormInput.add(KeputusanTes);
-        KeputusanTes.setBounds(200, 640, 210, 23);
+        KeputusanTes.setBounds(180, 640, 195, 23);
 
         jLabel160.setText("Alasan :");
         jLabel160.setName("jLabel160"); // NOI18N
