@@ -968,7 +968,7 @@ private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
                 "and tanggal='"+tbKamar.getValueAt(tbKamar.getSelectedRow(),7).toString()+"' "+
                 "and jml='"+tbKamar.getValueAt(tbKamar.getSelectedRow(),2)+"'");           
             Sequel.menyimpan("utd_stok_medis","'"+tbKamar.getValueAt(tbKamar.getSelectedRow(),0)+"',"+
-                "'"+tbKamar.getValueAt(tbKamar.getSelectedRow(),2)+"'",
+                "'"+tbKamar.getValueAt(tbKamar.getSelectedRow(),2)+"','"+tbKamar.getValueAt(tbKamar.getSelectedRow(),3)+"'",
                 "stok=stok+"+tbKamar.getValueAt(tbKamar.getSelectedRow(),2),
                 "kode_brng='"+tbKamar.getValueAt(tbKamar.getSelectedRow(),0)+"'");
             
