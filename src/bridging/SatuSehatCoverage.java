@@ -67,7 +67,7 @@ public final class SatuSehatCoverage extends javax.swing.JDialog {
     private HttpHeaders headers;
     private HttpEntity requestEntity;
     private JsonNode root;
-    private String link="",json="";
+    private String link="",json="",idpasien="";
 
     /** Creates new form SatuSehatCoverage
      * @param parent
@@ -412,7 +412,7 @@ public final class SatuSehatCoverage extends javax.swing.JDialog {
 
         PanelInput.setName("PanelInput"); // NOI18N
         PanelInput.setOpaque(false);
-        PanelInput.setPreferredSize(new java.awt.Dimension(660, 95));
+        PanelInput.setPreferredSize(new java.awt.Dimension(660, 125));
         PanelInput.setLayout(new java.awt.BorderLayout(1, 1));
 
         ChkInput.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/143.png"))); // NOI18N
@@ -600,7 +600,7 @@ public final class SatuSehatCoverage extends javax.swing.JDialog {
                     if(pasien.getTable().getSelectedRow()!= -1){
                         NoRM.setText(pasien.getTable().getValueAt(pasien.getTable().getSelectedRow(),0).toString());
                         NmPasien.setText(pasien.getTable().getValueAt(pasien.getTable().getSelectedRow(),1).toString());
-                        NoKTP.setText(pasien.getTable().getValueAt(pasien.getTable().getSelectedRow(),2).toString());
+                        NoKTP.setText((String) pasien.getTable().getValueAt(pasien.getTable().getSelectedRow(),2));
                         kosongkanCoverage();
                     }
                     BtnPenjab.requestFocus();
@@ -678,7 +678,7 @@ public final class SatuSehatCoverage extends javax.swing.JDialog {
             JOptionPane.showMessageDialog(null,"Maaf, Jenis Bayar "+NmPj.getText()+" belum ada di Mapping Jenis Bayar Satu Sehat...!!!");
             BtnPenjab.requestFocus();
         }else{
-            runBackground(() ->cekCoverage());
+            runBackground(() ->cekCoverage(NoRM.getText(),NoKTP.getText().trim(),KdPj.getText(),IdOrg.getText().trim()));
         }
     }//GEN-LAST:event_BtnCekActionPerformed
 
@@ -733,14 +733,10 @@ public final class SatuSehatCoverage extends javax.swing.JDialog {
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
         if(tbCoverage.getSelectedRow()>-1){
-            if(Sequel.queryu2tf("delete from satu_sehat_coverage where no_rkm_medis=? and kd_pj=?",2,new String[]{
-                    tbCoverage.getValueAt(tbCoverage.getSelectedRow(),0).toString(),tbCoverage.getValueAt(tbCoverage.getSelectedRow(),3).toString()
-                })==true){
+            if(Sequel.meghapustf("satu_sehat_coverage","no_rkm_medis","kd_pj",tbCoverage.getValueAt(tbCoverage.getSelectedRow(),0).toString(),tbCoverage.getValueAt(tbCoverage.getSelectedRow(),3).toString())==true){
                 tabMode.removeRow(tbCoverage.getSelectedRow());
                 emptTeks();
                 LCount.setText(""+tabMode.getRowCount());
-            }else{
-                JOptionPane.showMessageDialog(null,"Gagal menghapus..!!");
             }
         }else{
             JOptionPane.showMessageDialog(null,"Maaf, Gagal menghapus. Pilih dulu data yang mau dihapus.\nKlik data pada table untuk memilih...!!!!");
@@ -1201,32 +1197,35 @@ public final class SatuSehatCoverage extends javax.swing.JDialog {
         LCount.setText(""+tabMode.getRowCount());
     }
 
-    private void cekCoverage() {
+    private void cekCoverage(String norm,String noktp,String kodepj,String idorganization) {
         kosongkanCoverage();
         try{
-            IdPasien.setText(cekViaSatuSehat.tampilIDPasien(NoKTP.getText().trim()));
-            if(IdPasien.getText().equals("")){
+            idpasien=cekViaSatuSehat.tampilIDPasien(noktp);
+            if(idpasien.equals("")){
                 JOptionPane.showMessageDialog(null,"Maaf, ID Pasien tidak ditemukan di server Satu Sehat. Silahkan cek No.KTP pasien...!!!");
             }else{
                 headers = new HttpHeaders();
                 headers.setContentType(MediaType.APPLICATION_JSON);
                 headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                 requestEntity = new HttpEntity(headers);
-                System.out.println("URL : "+link+"/Coverage?patient="+IdPasien.getText()+"&identifier=https://sys-ids.kemkes.go.id/insurance-subscriber/"+IdOrg.getText().trim()+"|");
-                json=api.getRest().exchange(link+"/Coverage?patient="+IdPasien.getText()+"&identifier=https://sys-ids.kemkes.go.id/insurance-subscriber/"+IdOrg.getText().trim()+"|", HttpMethod.GET, requestEntity, String.class).getBody();
+                System.out.println("URL : "+link+"/Coverage?patient="+idpasien+"&identifier=https://sys-ids.kemkes.go.id/insurance-subscriber/"+idorganization+"|");
+                json=api.getRest().exchange(link+"/Coverage?patient="+idpasien+"&identifier=https://sys-ids.kemkes.go.id/insurance-subscriber/"+idorganization+"|", HttpMethod.GET, requestEntity, String.class).getBody();
                 System.out.println("JSON : "+json);
                 root = mapper.readTree(json);
-                for(JsonNode list:root.path("entry")){
-                    if(list.path("resource").path("resourceType").asText().equals("Coverage")){
-                        IdCoverage.setText(list.path("resource").path("id").asText());
-                        NoPeserta.setText(list.path("resource").path("subscriberId").asText());
-                        if(list.path("resource").path("status").asText().equals("active")){
-                            break;
+                if(NoRM.getText().equals(norm)&&KdPj.getText().equals(kodepj)){
+                    IdPasien.setText(idpasien);
+                    for(JsonNode list:root.path("entry")){
+                        if(list.path("resource").path("resourceType").asText().equals("Coverage")){
+                            IdCoverage.setText(list.path("resource").path("id").asText());
+                            NoPeserta.setText(list.path("resource").path("subscriberId").asText());
+                            if(list.path("resource").path("status").asText().equals("active")){
+                                break;
+                            }
                         }
                     }
-                }
-                if(IdCoverage.getText().equals("")){
-                    JOptionPane.showMessageDialog(null,"Maaf, Coverage "+NmPj.getText()+" untuk pasien ini belum ada di server Satu Sehat...!!!");
+                    if(IdCoverage.getText().equals("")){
+                        JOptionPane.showMessageDialog(null,"Maaf, Coverage "+NmPj.getText()+" untuk pasien ini belum ada di server Satu Sehat...!!!");
+                    }
                 }
             }
         }catch(HttpClientErrorException e){
@@ -1261,7 +1260,7 @@ public final class SatuSehatCoverage extends javax.swing.JDialog {
 
     private void getData() {
         if(tbCoverage.getSelectedRow()!= -1){
-            IdPasien.setText("");
+            kosongkanCoverage();
             NoRM.setText(tbCoverage.getValueAt(tbCoverage.getSelectedRow(),0).toString());
             NmPasien.setText(tbCoverage.getValueAt(tbCoverage.getSelectedRow(),1).toString());
             NoKTP.setText(tbCoverage.getValueAt(tbCoverage.getSelectedRow(),2).toString());

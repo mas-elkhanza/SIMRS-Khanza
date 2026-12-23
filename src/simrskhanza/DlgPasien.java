@@ -3852,7 +3852,7 @@ private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                     });
                 }  
                 if(chkPolri.isSelected()==true){
-                    Sequel.menyimpan2("pasien_polri","?,?,?,?,?,?","Data",5,new String[]{
+                    Sequel.menyimpan2("pasien_polri","?,?,?,?,?","Data",5,new String[]{
                         TNo.getText(),kdgolonganpolri.getText(),kdpangkatpolri.getText(),
                         kdsatuanpolri.getText(),kdjabatanpolri.getText()
                     });
@@ -3883,7 +3883,7 @@ private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                         });
                     }  
                     if(chkPolri.isSelected()==true){
-                        Sequel.menyimpan2("pasien_polri","?,?,?,?,?,?","Data",5,new String[]{
+                        Sequel.menyimpan2("pasien_polri","?,?,?,?,?","Data",5,new String[]{
                             TNo.getText(),kdgolonganpolri.getText(),kdpangkatpolri.getText(),
                             kdsatuanpolri.getText(),kdjabatanpolri.getText()
                         });
@@ -3914,7 +3914,7 @@ private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                             });
                         }  
                         if(chkPolri.isSelected()==true){
-                            Sequel.menyimpan2("pasien_polri","?,?,?,?,?,?","Data",5,new String[]{
+                            Sequel.menyimpan2("pasien_polri","?,?,?,?,?","Data",5,new String[]{
                                 TNo.getText(),kdgolonganpolri.getText(),kdpangkatpolri.getText(),
                                 kdsatuanpolri.getText(),kdjabatanpolri.getText()
                             });
@@ -3945,7 +3945,7 @@ private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                                 });
                             }  
                             if(chkPolri.isSelected()==true){
-                                Sequel.menyimpan2("pasien_polri","?,?,?,?,?,?","Data",5,new String[]{
+                                Sequel.menyimpan2("pasien_polri","?,?,?,?,?","Data",5,new String[]{
                                     TNo.getText(),kdgolonganpolri.getText(),kdpangkatpolri.getText(),
                                     kdsatuanpolri.getText(),kdjabatanpolri.getText()
                                 });
@@ -3976,7 +3976,7 @@ private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                                     });
                                 }  
                                 if(chkPolri.isSelected()==true){
-                                    Sequel.menyimpan2("pasien_polri","?,?,?,?,?,?","Data",5,new String[]{
+                                    Sequel.menyimpan2("pasien_polri","?,?,?,?,?","Data",5,new String[]{
                                         TNo.getText(),kdgolonganpolri.getText(),kdpangkatpolri.getText(),
                                         kdsatuanpolri.getText(),kdjabatanpolri.getText()
                                     });

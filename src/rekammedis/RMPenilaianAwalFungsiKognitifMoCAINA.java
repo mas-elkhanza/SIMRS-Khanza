@@ -1717,13 +1717,13 @@ public final class RMPenilaianAwalFungsiKognitifMoCAINA extends javax.swing.JDia
         jLabel151.setText(":");
         jLabel151.setName("jLabel151"); // NOI18N
         FormInput.add(jLabel151);
-        jLabel151.setBounds(0, 650, 196, 23);
+        jLabel151.setBounds(0, 580, 196, 23);
 
         jLabel152.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel152.setText("Kesadaran");
         jLabel152.setName("jLabel152"); // NOI18N
         FormInput.add(jLabel152);
-        jLabel152.setBounds(44, 650, 146, 23);
+        jLabel152.setBounds(44, 580, 146, 23);
 
         Kesadaran.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Compos Mentis", "Mengantuk", "Fluktuatif", "Lainnya" }));
         Kesadaran.setName("Kesadaran"); // NOI18N
@@ -1733,7 +1733,7 @@ public final class RMPenilaianAwalFungsiKognitifMoCAINA extends javax.swing.JDia
             }
         });
         FormInput.add(Kesadaran);
-        Kesadaran.setBounds(200, 650, 120, 23);
+        Kesadaran.setBounds(200, 580, 120, 23);
 
         KetKesadaran.setFocusTraversalPolicyProvider(true);
         KetKesadaran.setName("KetKesadaran"); // NOI18N
@@ -1743,12 +1743,12 @@ public final class RMPenilaianAwalFungsiKognitifMoCAINA extends javax.swing.JDia
             }
         });
         FormInput.add(KetKesadaran);
-        KetKesadaran.setBounds(324, 650, 180, 23);
+        KetKesadaran.setBounds(324, 580, 180, 23);
 
         jLabel153.setText("Kooperatif :");
         jLabel153.setName("jLabel153"); // NOI18N
         FormInput.add(jLabel153);
-        jLabel153.setBounds(508, 650, 78, 23);
+        jLabel153.setBounds(508, 580, 78, 23);
 
         Kooperatif.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Baik", "Cukup", "Kurang" }));
         Kooperatif.setName("Kooperatif"); // NOI18N
@@ -1758,12 +1758,12 @@ public final class RMPenilaianAwalFungsiKognitifMoCAINA extends javax.swing.JDia
             }
         });
         FormInput.add(Kooperatif);
-        Kooperatif.setBounds(590, 650, 70, 23);
+        Kooperatif.setBounds(590, 580, 75, 23);
 
         jLabel154.setText("Kontak :");
         jLabel154.setName("jLabel154"); // NOI18N
         FormInput.add(jLabel154);
-        jLabel154.setBounds(664, 650, 116, 23);
+        jLabel154.setBounds(695, 580, 80, 23);
 
         Kontak.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Baik", "Kurang" }));
         Kontak.setName("Kontak"); // NOI18N
@@ -1773,7 +1773,7 @@ public final class RMPenilaianAwalFungsiKognitifMoCAINA extends javax.swing.JDia
             }
         });
         FormInput.add(Kontak);
-        Kontak.setBounds(784, 650, 70, 23);
+        Kontak.setBounds(779, 580, 75, 23);
 
         jLabel155.setText(":");
         jLabel155.setName("jLabel155"); // NOI18N

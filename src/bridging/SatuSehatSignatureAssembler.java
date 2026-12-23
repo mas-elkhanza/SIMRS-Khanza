@@ -29,7 +29,7 @@ import org.springframework.http.HttpMethod;
  *   - Surat Kontrol / Rencana Kontrol : satu_sehat_servicerequest_kontrol.id_servicerequest -> ServiceRequest (id lokal; sumber bridging_surat_kontrol_bpjs)
  *   - Surat Perintah Rawat Inap : satu_sehat_servicerequest_spri.id_servicerequest -> ServiceRequest (id lokal; signer = surat_perintah_rawat_inap.kd_dokter)
  *   - Laporan Operasi          : Composition LOINC 11504-8 (id DICARI ke server per encounter; signer = operasi.operator1)
- *   - Laporan Anestesi         : Composition LOINC 84062-9 (id DICARI ke server per encounter; signer = laporan_anestesi.kd_dokter_anastesi)
+ *   - Laporan Anestesi         : Composition LOINC 84062-9 (id DICARI ke server per encounter; signer = laporan_anestesi.dokter_anestesi)
  *   - Laporan Persalinan       : Composition LOINC 57057-2 (id server per encounter; signer = catatan_persalinan.kd_dokter / .nip bidan)
  *   - Laporan USG/EKG/ESWL     : Composition LOINC 28570-0 (id lokal satu_sehat_laporan_usg/ekg/eswl; signer = hasil_*.kd_dokter)
  *   - Laporan Tindakan Echo    : Composition LOINC 28570-0 (id server per encounter, cocok by TITLE; signer = hasil_pemeriksaan_echo.kd_dokter)
@@ -65,7 +65,7 @@ public class SatuSehatSignatureAssembler {
         public String namaRanap = "";
         public String idOperator = "";     // IHS operator bedah (operasi.operator1) -> Laporan Operasi.
         public String namaOperator = "";
-        public String idAnestesi = "";     // IHS dokter anestesi (laporan_anestesi.kd_dokter_anastesi) -> Laporan Anestesi.
+        public String idAnestesi = "";     // IHS dokter anestesi (laporan_anestesi.dokter_anestesi) -> Laporan Anestesi.
         public String namaAnestesi = "";
         public String idPersalinan = "";   // penolong (catatan_persalinan.kd_dokter/.nip) -> Laporan Persalinan.
         public String namaPersalinan = "";
@@ -317,7 +317,7 @@ public class SatuSehatSignatureAssembler {
                 d.signer = h.namaOperator;
                 d.signerIhs = h.idOperator;
             } else if (j.contains("anestesi")) {
-                // Laporan Anestesi -> dokter anestesi (laporan_anestesi.kd_dokter_anastesi).
+                // Laporan Anestesi -> dokter anestesi (laporan_anestesi.dokter_anestesi).
                 d.signer = h.namaAnestesi;
                 d.signerIhs = h.idAnestesi;
             } else if (j.contains("persalinan")) {
@@ -544,7 +544,7 @@ public class SatuSehatSignatureAssembler {
         }
     }
 
-    /** Dokter anestesi (laporan_anestesi.kd_dokter_anastesi) -> penanda-tangan Laporan Anestesi. */
+    /** Dokter anestesi (laporan_anestesi.dokter_anestesi) -> penanda-tangan Laporan Anestesi. */
     private void resolveAnestesi(String noRawat, Hasil h) {
         PreparedStatement p = null;
         ResultSet r = null;
@@ -631,7 +631,6 @@ public class SatuSehatSignatureAssembler {
         return out;
     }
 
-    /** Tambah dokumen Resume (Composition) dari tabel resume ranap/ralan bila id sudah ada. */
     /**
      * Tambah SEMUA Composition ESWL kunjungan sebagai berkas TTE terpisah — bisa &gt;1 tindakan per
      * kunjungan; masing-masing punya id_composition sendiri di satu_sehat_laporan_eswl (keyed no_rawat+mulai).
@@ -670,6 +669,7 @@ public class SatuSehatSignatureAssembler {
         }
     }
 
+    /** Tambah dokumen Resume (Composition) dari tabel resume ranap/ralan bila id sudah ada. */
     private void tambahResume(String noRawat, String tabel, String label, Hasil h) {
         PreparedStatement p = null;
         ResultSet r = null;

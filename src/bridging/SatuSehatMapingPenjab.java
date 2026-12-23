@@ -634,7 +634,7 @@ public final class SatuSehatMapingPenjab extends javax.swing.JDialog {
             Valid.textKosong(btnPj,"Penjab");
         }else{
             if(tbPj.getSelectedRow()>-1){
-                if(Valid.hapusTabletf(tabMode,KdPj,"satu_sehat_mapping_penjab","kd_pj")==true){
+                if(Sequel.meghapustf("satu_sehat_mapping_penjab","kd_pj",tbPj.getValueAt(tbPj.getSelectedRow(),0).toString())==true){
                     tabMode.removeRow(tbPj.getSelectedRow());
                     emptTeks();
                     LCount.setText(""+tabMode.getRowCount());
@@ -738,7 +738,7 @@ public final class SatuSehatMapingPenjab extends javax.swing.JDialog {
                                             append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                             append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                             append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                            append("<font size='2' face='Tahoma'>MAPPING PENJAB SATU SEHAT KEMENKES<br><br></font>").
+                                            append("<font size='2' face='Tahoma'>MAPPING JENIS BAYAR SATU SEHAT KEMENKES<br><br></font>").
                                         append("</td>").
                                     append("</tr>").
                                     append("<tr class='isi'>").
@@ -786,7 +786,7 @@ public final class SatuSehatMapingPenjab extends javax.swing.JDialog {
                                             append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                             append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                             append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                            append("<font size='2' face='Tahoma'>MAPPING PENJAB SATU SEHAT KEMENKES<br><br></font>").
+                                            append("<font size='2' face='Tahoma'>MAPPING JENIS BAYAR SATU SEHAT KEMENKES<br><br></font>").
                                         append("</td>").
                                     append("</tr>").
                                     append("<tr class='isi'>").
@@ -834,7 +834,7 @@ public final class SatuSehatMapingPenjab extends javax.swing.JDialog {
                                             append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                             append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                             append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                            append("<font size='2' face='Tahoma'>MAPPING PENJAB SATU SEHAT KEMENKES<br><br></font>").
+                                            append("<font size='2' face='Tahoma'>MAPPING JENIS BAYAR SATU SEHAT KEMENKES<br><br></font>").
                                         append("</td>").
                                     append("</tr>").
                                     append("<tr class='isi'>").
