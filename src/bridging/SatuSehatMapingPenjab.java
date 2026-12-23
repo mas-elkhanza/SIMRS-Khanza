@@ -602,7 +602,7 @@ public final class SatuSehatMapingPenjab extends javax.swing.JDialog {
             Valid.textKosong(TipeDisplay,"Tipe Display");
         }else{
             if(Sequel.menyimpantf("satu_sehat_mapping_penjab","?,?,?,?,?,?","Kode Penjab",6,new String[]{
-                    KdPj.getText(),IdOrg.getText().trim(),NmOrg.getText().trim(),TipeCode.getText().trim(),TipeSystem.getText().trim(),TipeDisplay.getText().trim()
+                    KdPj.getText(),IdOrg.getText().trim(),TipeCode.getText().trim(),TipeSystem.getText().trim(),TipeDisplay.getText().trim(),NmOrg.getText().trim()
                 })==true){
                 tabMode.addRow(new Object[]{
                     KdPj.getText(),NmPj.getText(),IdOrg.getText().trim(),NmOrg.getText().trim(),TipeCode.getText().trim(),TipeSystem.getText().trim(),TipeDisplay.getText().trim()

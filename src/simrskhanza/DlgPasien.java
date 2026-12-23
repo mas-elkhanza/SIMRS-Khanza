@@ -22,6 +22,7 @@ import bridging.DUKCAPILJakartaCekNik;
 import bridging.PCareNIK;
 import bridging.PCarePeserta;
 import bridging.SatuSehatCekNIK;
+import bridging.SatuSehatCoverage;
 import bridging.YaskiReferensiKabupaten;
 import bridging.YaskiReferensiKecamatan;
 import bridging.YaskiReferensiKelurahan;
@@ -668,6 +669,7 @@ public class DlgPasien extends javax.swing.JDialog {
         ppCatatanPasien = new widget.MenuItem();
         ppGabungRM = new widget.MenuItem();
         ppPasienCorona = new widget.MenuItem();
+        ppCoverageSatuSehat = new widget.MenuItem();
         buttonGroup1 = new javax.swing.ButtonGroup();
         Kd2 = new widget.TextBox();
         DlgDemografi = new javax.swing.JDialog();
@@ -1726,6 +1728,21 @@ public class DlgPasien extends javax.swing.JDialog {
             }
         });
         jPopupMenu1.add(ppPasienCorona);
+
+        ppCoverageSatuSehat.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        ppCoverageSatuSehat.setForeground(new java.awt.Color(50, 50, 50));
+        ppCoverageSatuSehat.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        ppCoverageSatuSehat.setText("Coverage/Kepesertaan Satu Sehat");
+        ppCoverageSatuSehat.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        ppCoverageSatuSehat.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        ppCoverageSatuSehat.setName("ppCoverageSatuSehat"); // NOI18N
+        ppCoverageSatuSehat.setPreferredSize(new java.awt.Dimension(220, 26));
+        ppCoverageSatuSehat.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ppCoverageSatuSehatBtnPrintActionPerformed(evt);
+            }
+        });
+        jPopupMenu1.add(ppCoverageSatuSehat);
 
         Kd2.setName("Kd2"); // NOI18N
         Kd2.setPreferredSize(new java.awt.Dimension(207, 23));
@@ -9609,6 +9626,25 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
         }
     }//GEN-LAST:event_ppPasienCoronaBtnPrintActionPerformed
 
+    private void ppCoverageSatuSehatBtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppCoverageSatuSehatBtnPrintActionPerformed
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data pasien sudah habis...!!!!");
+            TNo.requestFocus();
+        }else if(TNm.getText().trim().equals("")){
+            JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu data pasien dengan menklik data pada table...!!!");
+            tbPasien.requestFocus();
+        }else{
+            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            SatuSehatCoverage form=new SatuSehatCoverage(null,false);
+            form.isCek();
+            form.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            form.setLocationRelativeTo(internalFrame1);
+            form.setVisible(true);
+            form.setPasien(TNo.getText(),Kdpnj.getText());
+            this.setCursor(Cursor.getDefaultCursor());
+        }
+    }//GEN-LAST:event_ppCoverageSatuSehatBtnPrintActionPerformed
+
     private void ChkAccorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ChkAccorActionPerformed
         switch (TabRawat.getSelectedIndex()) {
             case 1:
@@ -10242,6 +10278,7 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
     private widget.MenuItem ppGrafikPerPekerjaan;
     private widget.MenuItem ppGrafikjkbayi;
     private widget.MenuItem ppKelahiranBayi;
+    private widget.MenuItem ppCoverageSatuSehat;
     private widget.MenuItem ppPasienCorona;
     private widget.MenuItem ppRegistrasi;
     private widget.MenuItem ppRegistrasi1;
@@ -11246,6 +11283,7 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
         ppRiwayat.setEnabled(akses.getresume_pasien());
         ppCatatanPasien.setEnabled(akses.getcatatan_pasien());
         ppPasienCorona.setEnabled(akses.getpasien_corona());
+        ppCoverageSatuSehat.setEnabled(akses.getsatu_sehat_coverage());
         asalform=akses.getform();
     }
 
