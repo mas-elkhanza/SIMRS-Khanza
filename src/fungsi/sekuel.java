@@ -1217,6 +1217,119 @@ public final class sekuel {
         }
     }
     
+    public String bentrokNoRawat(String norawatbaru,String norawatlama){
+        String hasil="";
+        try (
+            PreparedStatement pstabel=connect.prepareStatement(
+                "select relasi.table_name as namatabel,"+
+                "group_concat(if(kunci.column_name='no_rawat','',concat(' and baru.',kunci.column_name,'=lama.',kunci.column_name)) separator '') as syarat "+
+                "from information_schema.key_column_usage as relasi inner join information_schema.key_column_usage as kunci "+
+                "on kunci.table_schema=relasi.table_schema and kunci.table_name=relasi.table_name and kunci.constraint_name='PRIMARY' "+
+                "where relasi.table_schema=database() and relasi.referenced_table_name='reg_periksa' and relasi.referenced_column_name='no_rawat' and relasi.column_name='no_rawat' "+
+                "and relasi.table_name not like 'satu_sehat%' and relasi.table_name not like 'referensi_mobilejkn%' "+
+                "and relasi.table_name not in ('diagnosa_pasien','prosedur_pasien','dpjp_ranap','rujukan_internal_poli') "+
+                "group by relasi.table_name having sum(kunci.column_name='no_rawat')>0 order by relasi.table_name"
+            );
+            ResultSet rstabel=pstabel.executeQuery();
+            ){
+            while(rstabel.next()){
+                try (
+                    PreparedStatement pscek=connect.prepareStatement(
+                        "select count(*) from "+rstabel.getString("namatabel")+" as lama inner join "+rstabel.getString("namatabel")+" as baru "+
+                        "where lama.no_rawat=? and baru.no_rawat=?"+rstabel.getString("syarat")
+                    )
+                    ){
+                    pscek.setString(1,norawatlama);
+                    pscek.setString(2,norawatbaru);
+                    try (ResultSet rscek=pscek.executeQuery()){
+                        if(rscek.next()){
+                            if(rscek.getInt(1)>0){
+                                hasil=hasil+"- "+rstabel.getString("namatabel").replaceAll("_"," ")+"\n";
+                            }
+                        }
+                    }
+                }
+            }
+        } catch (Exception e) {
+            System.out.println("Notifikasi : "+e);
+            hasil="- Gagal memeriksa data, silahkan ulangi kembali\n";
+        }
+        return hasil;
+    }
+
+    public void gabungNoRawat(String norawatbaru,String norawatlama){
+        String[] tabel={
+            "admisi_skoring_tolac","bayar_piutang","booking_mcu_perusahaan_berhasil_registrasi","bukti_layanan_kedokteran_fisik_rehabilitasi","bukti_layanan_program_kfr",
+            "bukti_pelaksanaan_informasi_edukasi","perencanaan_pemulangan","bukti_perencanaan_pemulangan_saksikeluarga","bukti_persetujuan_transfer_pasien_antar_ruang",
+            "catatan_adime_gizi","catatan_anestesi_sedasi","catatan_cairan_hemodialisa","catatan_cek_gds","catatan_infus_ralan","catatan_keperawatan_ralan",
+            "catatan_keperawatan_ranap","catatan_keseimbangan_cairan","catatan_observasi_bayi","catatan_observasi_chbp","catatan_observasi_hemodialisa",
+            "catatan_observasi_igd","catatan_observasi_induksi_persalinan","catatan_observasi_ranap","catatan_observasi_ranap_kebidanan",
+            "catatan_observasi_ranap_postpartum","catatan_observasi_restrain_nonfarma","catatan_observasi_ruang_ok","catatan_observasi_ventilator",
+            "catatan_pengkajian_paska_operasi","catatan_persalinan","checklist_kesiapan_anestesi","checklist_kriteria_keluar_hcu","checklist_kriteria_keluar_icu",
+            "checklist_kriteria_keluar_isolasi","checklist_kriteria_keluar_nicu","checklist_kriteria_keluar_picu","checklist_kriteria_masuk_hcu",
+            "checklist_kriteria_masuk_icu","checklist_kriteria_masuk_isolasi","checklist_kriteria_masuk_nicu","checklist_kriteria_masuk_picu",
+            "checklist_pemberian_fibrinolitik","checklist_post_operasi","checklist_pre_operasi","edukasi_pasien_keluarga_rj","follow_up_dbd",
+            "hasil_endoskopi_faring_laring","hasil_endoskopi_faring_laring_gambar","hasil_endoskopi_hidung","hasil_endoskopi_hidung_gambar","hasil_endoskopi_telinga",
+            "hasil_endoskopi_telinga_gambar","hasil_pemeriksaan_echo","hasil_pemeriksaan_echo_gambar","hasil_pemeriksaan_echo_pediatrik",
+            "hasil_pemeriksaan_echo_pediatrik_gambar","hasil_pemeriksaan_ekg","hasil_pemeriksaan_ekg_gambar","hasil_pemeriksaan_oct","hasil_pemeriksaan_oct_gambar",
+            "hasil_pemeriksaan_slit_lamp","hasil_pemeriksaan_slit_lamp_gambar","hasil_pemeriksaan_spirometri","hasil_pemeriksaan_spirometri_gambar",
+            "hasil_pemeriksaan_treadmill","hasil_pemeriksaan_treadmill_gambar","hasil_pemeriksaan_usg","hasil_pemeriksaan_usg_abdomen",
+            "hasil_pemeriksaan_usg_abdomen_gambar","hasil_pemeriksaan_usg_gambar","hasil_pemeriksaan_usg_gynecologi","hasil_pemeriksaan_usg_gynecologi_gambar",
+            "hasil_pemeriksaan_usg_kepala","hasil_pemeriksaan_usg_kepala_gambar","hasil_pemeriksaan_usg_mammae","hasil_pemeriksaan_usg_mammae_gambar",
+            "hasil_pemeriksaan_usg_neonatus","hasil_pemeriksaan_usg_neonatus_gambar","hasil_pemeriksaan_usg_testis","hasil_pemeriksaan_usg_testis_gambar",
+            "hasil_pemeriksaan_usg_urologi","hasil_pemeriksaan_usg_urologi_gambar","hasil_persalinan_tolac","hasil_tindakan_eswl","intervensi_nyeri_farmakologi",
+            "intervensi_nyeri_nonfarmakologi","konseling_farmasi","konsultasi_medik","konsultasi_perawat","laporan_anestesi","laporan_meso","laporan_reaksi_transfusi",
+            "laporan_tindakan","layanan_kedokteran_fisik_rehabilitasi","layanan_program_kfr","monitoring_efek_samping_obat","monitoring_reaksi_tranfusi",
+            "monitoring_tolac","mpp_evaluasi","mpp_evaluasi_catatan","mpp_evaluasi_masalah","mpp_skrining","pcare_rujuk_internal","pcare_rujuk_khusus",
+            "pcare_rujuk_subspesialis","pelaksanaan_informasi_edukasi","pelayanan_informasi_obat","pemantauan_ews_neonatus","pemantauan_meows_obstetri",
+            "pemantauan_pews_anak","pemantauan_pews_dewasa","penatalaksanaan_terapi_okupasi","pengkajian_restrain","pengkajian_restrain_yang_menyetujui",
+            "penilaian_awal_fungsi_kognitif_moca_ina","penilaian_awal_keperawatan_intensif_anak","penilaian_awal_keperawatan_intensif_anak_masalah",
+            "penilaian_awal_keperawatan_intensif_anak_rencana","penilaian_awal_keperawatan_intensif_dewasa","penilaian_awal_keperawatan_intensif_dewasa_masalah",
+            "penilaian_awal_keperawatan_intensif_dewasa_rencana","penilaian_awal_keperawatan_intensif_neonatus","penilaian_awal_keperawatan_intensif_neonatus_masalah",
+            "penilaian_awal_keperawatan_intensif_neonatus_rencana","penilaian_awal_keperawatan_invasif_non_bedah","penilaian_awal_keperawatan_ralan_geriatri",
+            "penilaian_awal_keperawatan_ralan_masalah_geriatri","penilaian_awal_keperawatan_ralan_psikiatri","penilaian_awal_keperawatan_ralan_masalah_psikiatri",
+            "penilaian_awal_keperawatan_ralan_rencana_anak","penilaian_awal_keperawatan_ralan_rencana_geriatri","penilaian_awal_keperawatan_ralan_rencana_gigi",
+            "penilaian_awal_keperawatan_ralan_rencana_igd","penilaian_awal_keperawatan_ralan_rencana_psikiatri","penilaian_awal_keperawatan_ranap",
+            "penilaian_awal_keperawatan_ranap_bayi","penilaian_awal_keperawatan_ranap_bayi_masalah","penilaian_awal_keperawatan_ranap_bayi_rencana",
+            "penilaian_awal_keperawatan_ranap_masalah","penilaian_awal_keperawatan_ranap_neonatus","penilaian_awal_keperawatan_ranap_neonatus_masalah",
+            "penilaian_awal_keperawatan_ranap_neonatus_rencana","penilaian_awal_keperawatan_ranap_rencana","penilaian_awal_medis_gigi_mulut",
+            "penilaian_awal_medis_gigi_odontogram","penilaian_bayi_baru_lahir","penilaian_bishop_scor","penilaian_dehidrasi","penilaian_grace_scor",
+            "penilaian_korban_kekerasan","penilaian_lanjutan_resiko_jatuh_anak","penilaian_lanjutan_resiko_jatuh_dewasa","penilaian_lanjutan_resiko_jatuh_geriatri",
+            "penilaian_lanjutan_resiko_jatuh_lansia","penilaian_lanjutan_resiko_jatuh_psikiatri","penilaian_lanjutan_skrining_fungsional",
+            "penilaian_level_kecemasan_ranap_anak","penilaian_medis_hemodialisa","penilaian_medis_ralan_bedah","penilaian_medis_ralan_bedah_mulut",
+            "penilaian_medis_ralan_gawat_darurat_psikiatri","penilaian_medis_ralan_geriatri","penilaian_medis_ralan_jantung","penilaian_medis_ralan_kulitdankelamin",
+            "penilaian_medis_ralan_mata","penilaian_medis_ralan_neurologi","penilaian_medis_ralan_orthopedi","penilaian_medis_ralan_paru",
+            "penilaian_medis_ralan_penyakit_dalam","penilaian_medis_ralan_psikiatrik","penilaian_medis_ralan_rehab_medik","penilaian_medis_ralan_tht",
+            "penilaian_medis_ralan_urologi","penilaian_medis_ranap_jantung","penilaian_medis_ranap_neonatus","penilaian_medis_ranap_psikiatrik",
+            "penilaian_pasien_imunitas_rendah","penilaian_pasien_keracunan","penilaian_pasien_penyakit_menular","penilaian_pasien_terminal","penilaian_pre_anestesi",
+            "penilaian_pre_induksi","penilaian_pre_operasi","penilaian_psikologi","penilaian_psikologi_klinis","penilaian_risiko_dekubitus",
+            "penilaian_risiko_jatuh_neonatus","penilaian_tambahan_beresiko_melarikan_diri","penilaian_tambahan_bunuh_diri","penilaian_tambahan_geriatri",
+            "penilaian_tambahan_perilaku_kekerasan","penilaian_terapi_wicara","penilaian_ulang_nyeri","permintaan_binrohtal","permintaan_labmb",
+            "persetujuan_penolakan_tindakan","persetujuan_penundaan_pelayanan","profil_ringkas_rawat_jalan","referensi_mobilejkn_bpjs","rekonsiliasi_obat","rujuk",
+            "rujuk_masuk","satu_sehat_allergy_intolerance","satu_sehat_careplan","satu_sehat_clinicalimpression","satu_sehat_condition","satu_sehat_diet",
+            "satu_sehat_encounter","satu_sehat_episodeofcare","satu_sehat_immunization","satu_sehat_medicationdispense","satu_sehat_observationttvbb",
+            "satu_sehat_observationttvgcs","satu_sehat_observationttvkesadaran","satu_sehat_observationttvlp","satu_sehat_observationttvnadi",
+            "satu_sehat_observationttvrespirasi","satu_sehat_observationttvspo2","satu_sehat_observationttvsuhu","satu_sehat_observationttvtb",
+            "satu_sehat_observationttvtensi","satu_sehat_procedure","signin_sebelum_anestesi","signout_sebelum_menutup_luka","sisa_diet_pasien",
+            "skor_aldrette_pasca_anestesi","skor_bromage_pasca_anestesi","skor_steward_pasca_anestesi","skrining_adiksi_nikotin","skrining_anemia","skrining_curb65",
+            "skrining_diabetes_melitus","skrining_frailty_syndrome","skrining_gizi_kehamilan","skrining_hipertensi","skrining_indra_pendengaran",
+            "skrining_instrumen_acrs","skrining_instrumen_amt","skrining_instrumen_esat","skrining_instrumen_mental_emosional","skrining_instrumen_sdq",
+            "skrining_instrumen_srq","skrining_kanker_kolorektal","skrining_kekerasan_pada_perempuan","skrining_kesehatan_gigi_mulut_balita",
+            "skrining_kesehatan_gigi_mulut_dewasa","skrining_kesehatan_gigi_mulut_lansia","skrining_kesehatan_gigi_mulut_remaja","skrining_kesehatan_penglihatan",
+            "skrining_nutrisi_anak","skrining_nutrisi_dewasa","skrining_nutrisi_lansia","skrining_obesitas","skrining_perilaku_merokok_sekolah_remaja",
+            "skrining_pneumonia_severity_index","skrining_puma","skrining_risiko_kanker_paru","skrining_risiko_kanker_payudara","skrining_risiko_kanker_serviks",
+            "skrining_tbc","skrining_thalassemia","skrining_tolac","surat_kesediaan_menunggu_igd","surat_keterangan_berobat","surat_keterangan_layak_terbang",
+            "surat_pengajuan_cuti_pasien","surat_penolakan_anjuran_medis","surat_penolakan_resusitasi","surat_perlindungan_dari_kekerasan",
+            "surat_permintaan_second_opinion","surat_permohonan_privasi","surat_pernyataan_bersedia_dirujuk","surat_pernyataan_memilih_dpjp",
+            "surat_pernyataan_pasien_umum","surat_persetujuan_pemeriksaan_hiv","surat_persetujuan_rawat_inap","surat_persetujuan_umum",
+            "surat_pulang_atas_permintaan_sendiri","surat_serah_terima_barang_anggota_tubuh","tagihan_bpd_jabar","tagihan_bpd_jateng","tagihan_bpd_papua",
+            "tagihan_mandiri","timeout_sebelum_insisi","transfer_pasien_antar_ruang"
+        };
+        for(String namatabel:tabel){
+            queryu2("update "+namatabel+" set no_rawat=? where no_rawat=?",2,new String[]{norawatbaru,norawatlama});
+        }
+    }
+
     public void queryu2(String qry,int i,String[] a){
         try {
             try{            

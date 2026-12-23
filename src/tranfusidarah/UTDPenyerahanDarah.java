@@ -40,11 +40,11 @@ public class UTDPenyerahanDarah extends javax.swing.JDialog {
     private Jurnal jur=new Jurnal();
     private Connection koneksi=koneksiDB.condb();
     private SimpleDateFormat dateformat = new SimpleDateFormat("yyyy/MM/dd");
-    private double ttl=0,y=0,stokbarang=0,bayar=0,total2=0,ppn=0,besarppn=0,tagihanppn=0;;
+    private double ttl=0,y=0,bayar=0,total2=0,ppn=0,besarppn=0,tagihanppn=0;
     private int jml=0,i=0,index=0,row=0;
     private String verifikasi_penyerahan_darah_di_kasir="",status="Belum Dibayar",akunbayar="",Penyerahan_Darah=Sequel.cariIsi("select Penyerahan_Darah from set_akun");
-    private PreparedStatement ps,ps2,psstok,psdarah;
-    private ResultSet rs,rs2,rsstok,rsdarah;
+    private PreparedStatement ps,ps2,psdarah;
+    private ResultSet rs,rs2,rsdarah;
     private boolean[] pilihan;
     private String[] kodebarang,namabarang,satuan,jumlah,stokasal,hbeli,total,
             nokantung,komponen,gd,resus,aftap,kadaluarsa,asaldarah,satatus,js,bhp,kso,menejemen;
