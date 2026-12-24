@@ -5999,6 +5999,7 @@ public class DlgKamarInap extends javax.swing.JDialog {
                                 }
                             }
 
+                            kmr=kmr+SYARAT_KAMAR_TERAKHIR;
                             key=kmr+" "+terbitsep;
                             if(!TCari.getText().equals("")){
                                 key= kmr+"and (kamar_inap.no_rawat like '%"+TCari.getText().trim()+"%' or reg_periksa.no_rkm_medis like '%"+TCari.getText().trim()+"%' or pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or "+
@@ -21466,6 +21467,7 @@ public class DlgKamarInap extends javax.swing.JDialog {
                 }
             }
 
+            kmr=kmr+SYARAT_KAMAR_TERAKHIR;
             key=kmr+" "+terbitsep;
             if(!TCari.getText().equals("")){
                 key= kmr+"and (kamar_inap.no_rawat like '%"+TCari.getText().trim()+"%' or reg_periksa.no_rkm_medis like '%"+TCari.getText().trim()+"%' or pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or "+
@@ -22148,6 +22150,10 @@ public class DlgKamarInap extends javax.swing.JDialog {
     /** Potongan SQL (AND ...) untuk filter "Tgl.Masuk": pasien yang sudah pulang (tidak punya baris kamar dengan stts_pulang='-') tidak ditampilkan.
      *  Pasien pulang hanya tampil lewat filter "Pulang :". Baris pindah kamar milik pasien yang MASIH dirawat tetap tampil. Isinya konstanta, bukan input user. */
     private static final String SYARAT_BELUM_PULANG=" and exists (select 1 from kamar_inap kimasih where kimasih.no_rawat=kamar_inap.no_rawat and kimasih.stts_pulang='-') ";
+    /** Potongan SQL (AND ...) : satu pasien (no_rawat) hanya tampil satu baris, yaitu kamar TERAKHIR (tgl_masuk+jam_masuk paling akhir).
+     *  Riwayat kamar sebelumnya (Pindah Kamar) tidak ditampilkan di daftar ini. Berlaku untuk semua filter. Isinya konstanta, bukan input user. */
+    private static final String SYARAT_KAMAR_TERAKHIR=" and not exists (select 1 from kamar_inap kilanjut where kilanjut.no_rawat=kamar_inap.no_rawat and "+
+            "(kilanjut.tgl_masuk>kamar_inap.tgl_masuk or (kilanjut.tgl_masuk=kamar_inap.tgl_masuk and kilanjut.jam_masuk>kamar_inap.jam_masuk))) ";
     private static final boolean LOG_KELOMPOK=false;            // true : cetak status tombol ke console tiap klik (untuk menelusuri masalah)
     private static final int LEBAR_TOMBOL=78;                   // semua tombol (9 buah) berukuran sama ; tulisan lebih dari satu kata otomatis dibagi 2 baris (RANAP / ATAS)
     private static final int TINGGI_TOMBOL=32;
