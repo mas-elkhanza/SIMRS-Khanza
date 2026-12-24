@@ -17,6 +17,7 @@
     <link href="css/style2.css" rel="stylesheet">
     <link href="css/themes/all-themes.css" rel="stylesheet" />
     <link href="css/login.css" rel="stylesheet" type="text/css" />
+    <link href="css/login_tambahan.css" rel="stylesheet" type="text/css" />
     <script>
         function PopupCenter(pageURL, title,w,h) {
             var left = (screen.width/2)-(w/2);
@@ -47,6 +48,9 @@
                                 <input type="password" class="form-control" name="username" placeholder="Username" pattern="[a-zA-Z0-9, ./@_]{1,65}" title=" a-zA-Z0-9, ./@_ (Maksimal 65 karakter)" required onkeydown="setDefault(this, document.getElementById('MsgIsi1'));" id="TxtIsi1" autocomplete="off" autofocus>
                                 <span id="MsgIsi1" style="color:#CC0000; font-size:10px;"></span>
                             </div>
+                            <span class="input-group-addon dk-intip" role="button" tabindex="0" data-target="TxtIsi1" title="Tampilkan / sembunyikan username" aria-label="Tampilkan atau sembunyikan username">
+                                <i class="material-icons">visibility</i>
+                            </span>
                         </div>
                         <div class="input-group">
                             <span class="input-group-addon">
@@ -56,23 +60,25 @@
                                 <input type="password" class="form-control" name="password" placeholder="Password" pattern="[a-zA-Z0-9, ./@_]{1,65}" title=" a-zA-Z0-9, ./@_ (Maksimal 65 karakter)" required onkeydown="setDefault(this, document.getElementById('MsgIsi2'));" id="TxtIsi2" autocomplete="off">
                                 <span id="MsgIsi2" style="color:#CC0000; font-size:10px;"></span>
                             </div>
-                        </div>
-                        <div class="input-group">
-                            <span class="input-group-addon">
-                                <i class="material-icons">assignment</i>
+                            <span class="input-group-addon dk-intip" role="button" tabindex="0" data-target="TxtIsi2" title="Tampilkan / sembunyikan password" aria-label="Tampilkan atau sembunyikan password">
+                                <i class="material-icons">visibility</i>
                             </span>
-                            <div class="form-line">
-                                <table width="100%" border="0">
-                                    <tr>
-                                        <td width="50%" valign="top">
-                                            <img width="98%" height="45px" src="pages/captcha.php" alt="gambar" />
-                                        </td>
-                                        <td width="50%">
-                                            <input type="text" class="form-control" onkeydown="setDefault(this, document.getElementById('MsgIsi3'));" id="TxtIsi3" name="inputcaptcha" pattern="[0-9]{1,6}" title=" 0-9 (Maksimal 6 karakter)" required placeholder="Masukkan Captcha" autocomplete="off" />
-                                        </td>
-                                    </tr>
-                                </table>
-                                <span id="MsgIsi3" style="color:#CC0000; font-size:10px;"></span>
+                        </div>
+                        <div class="dk-captcha">
+                            <div class="dk-captcha-gambar">
+                                <img id="dkCaptchaImg" src="pages/captcha.php" width="220" height="64" alt="Kode captcha" />
+                                <button type="button" class="dk-captcha-ulang" id="dkCaptchaUlang" title="Ganti kode captcha" aria-label="Ganti kode captcha">
+                                    <i class="material-icons">refresh</i>
+                                </button>
+                            </div>
+                            <div class="input-group">
+                                <span class="input-group-addon">
+                                    <i class="material-icons">assignment</i>
+                                </span>
+                                <div class="form-line">
+                                    <input type="text" class="form-control dk-captcha-isi" onkeydown="setDefault(this, document.getElementById('MsgIsi3'));" id="TxtIsi3" name="inputcaptcha" pattern="[A-Za-z0-9]{5}" maxlength="5" title="5 karakter huruf/angka seperti pada gambar (huruf besar/kecil sama)" required placeholder="Ketik kode pada gambar" autocomplete="off" autocapitalize="characters" spellcheck="false" />
+                                    <span id="MsgIsi3" style="color:#CC0000; font-size:10px;"></span>
+                                </div>
                             </div>
                         </div>
                         <div class="row">
@@ -87,8 +93,13 @@
                     <?php 
                         $BtnLogin=isset($_POST['BtnLogin'])?$_POST['BtnLogin']:NULL;
                         if (isset($BtnLogin)) {
-                            if(@$_SESSION["Capcay"]==getOne2("select aes_encrypt(".validTeks4($_POST["inputcaptcha"],10).",'windi')")){
-                                unset($_SESSION['Capcay']);
+                            $kodeCaptcha = strtoupper(trim(isset($_POST["inputcaptcha"])?(string)$_POST["inputcaptcha"]:""));
+                            $captchaOk   = isset($_SESSION["Capcay"],$_SESSION["Capcay_exp"])
+                                           && $_SESSION["Capcay_exp"]>=time()
+                                           && preg_match('/^[A-Z0-9]{5}$/',$kodeCaptcha)
+                                           && hash_equals((string)$_SESSION["Capcay"],hash_hmac("sha256",$kodeCaptcha,session_id()));
+                            unset($_SESSION["Capcay"],$_SESSION["Capcay_exp"]);
+                            if($captchaOk){
                                 $username  = validTeks4($_POST['username'],20);
                                 $password  = validTeks4($_POST['password'],40);
                                 if(getOne2("select count(*) from user where user.id_user=AES_ENCRYPT('$username','nur') and user.password=AES_ENCRYPT('$password','windi')")>0){
@@ -96,13 +107,13 @@
                                        $_SESSION["ses_dokter"]= encrypt_decrypt($username,"e");
                                        exit(header("Location:index.php"));
                                     }else{
-                                       echo "Username/Password ada yang salah. Silahkan ulangi...!";
+                                       echo "<div class='alert alert-danger dk-alert'>Username/Password ada yang salah. Silahkan ulangi...!</div>";
                                     }  
                                 }else{
-                                    echo "Username/Password ada yang salah. Silahkan ulangi...!";
+                                    echo "<div class='alert alert-danger dk-alert'>Username/Password ada yang salah. Silahkan ulangi...!</div>";
                                 }
                             }else{
-                                echo "Captcha tidak sesuai, silahkan ulangi ...!";
+                                echo "<div class='alert alert-warning dk-alert'>Captcha tidak sesuai atau sudah kedaluwarsa, silahkan ulangi ...!</div>";
                             }
                         }
                     ?>
@@ -140,6 +151,49 @@
     <script src="js/pages/index.js"></script>
     <script src="js/demo.js"></script>
     <script src="conf/validator.js" type="text/javascript"></script>
+    <script type="text/javascript">
+        (function(){
+            var tombolIntip = document.querySelectorAll(".dk-intip");
+            for(var i=0;i<tombolIntip.length;i++){
+                (function(tombol){
+                    var kolom   = document.getElementById(tombol.getAttribute("data-target"));
+                    var ikon    = tombol.querySelector("i");
+                    var timer   = null;
+                    function sembunyi(){
+                        kolom.type      = "password";
+                        ikon.textContent= "visibility";
+                        tombol.classList.remove("aktif");
+                        if(timer){ clearTimeout(timer); timer=null; }
+                    }
+                    function ganti(){
+                        if(kolom.type==="password"){
+                            kolom.type      = "text";
+                            ikon.textContent= "visibility_off";
+                            tombol.classList.add("aktif");
+                            timer = setTimeout(sembunyi, 10000);
+                        }else{
+                            sembunyi();
+                        }
+                    }
+                    tombol.addEventListener("click", ganti);
+                    tombol.addEventListener("keydown", function(e){
+                        if(e.key==="Enter" || e.key===" "){ e.preventDefault(); ganti(); }
+                    });
+                    document.getElementById("sigin").addEventListener("submit", sembunyi);
+                })(tombolIntip[i]);
+            }
+            var gambar = document.getElementById("dkCaptchaImg");
+            var ulang  = document.getElementById("dkCaptchaUlang");
+            if(gambar && ulang){
+                ulang.addEventListener("click", function(){
+                    gambar.src = "pages/captcha.php?t=" + Date.now();
+                    var isi = document.getElementById("TxtIsi3");
+                    isi.value = "";
+                    isi.focus();
+                });
+            }
+        })();
+    </script>
 </body>
 
 </html>
