@@ -5988,9 +5988,9 @@ public class DlgKamarInap extends javax.swing.JDialog {
                                     kmr=" kamar_inap.stts_pulang='-' and bangsal.nm_bangsal='"+BangsalCari.getText()+"' and reg_periksa.status_bayar like '%"+cmbStatusBayar.getSelectedItem().toString().replaceAll("Semua","")+"%' ";
                                 }
                             }else if(R2.isSelected()==true){
-                                kmr=" kamar_inap.tgl_masuk between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+"' and reg_periksa.status_bayar like '%"+cmbStatusBayar.getSelectedItem().toString().replaceAll("Semua","")+"%' ";
+                                kmr=" kamar_inap.tgl_masuk between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+"' "+SYARAT_BELUM_PULANG+" and reg_periksa.status_bayar like '%"+cmbStatusBayar.getSelectedItem().toString().replaceAll("Semua","")+"%' ";
                                 if(!BangsalCari.getText().equals("")){
-                                    kmr=" kamar_inap.tgl_masuk between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+"' and bangsal.nm_bangsal='"+BangsalCari.getText()+"' and reg_periksa.status_bayar like '%"+cmbStatusBayar.getSelectedItem().toString().replaceAll("Semua","")+"%' ";
+                                    kmr=" kamar_inap.tgl_masuk between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+"' "+SYARAT_BELUM_PULANG+" and bangsal.nm_bangsal='"+BangsalCari.getText()+"' and reg_periksa.status_bayar like '%"+cmbStatusBayar.getSelectedItem().toString().replaceAll("Semua","")+"%' ";
                                 }
                             }else if(R3.isSelected()==true){
                                 kmr=" kamar_inap.tgl_keluar between '"+Valid.SetTgl(DTPCari3.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari4.getSelectedItem()+"")+"' and reg_periksa.status_bayar like '%"+cmbStatusBayar.getSelectedItem().toString().replaceAll("Semua","")+"%' ";           
@@ -21455,9 +21455,9 @@ public class DlgKamarInap extends javax.swing.JDialog {
                     kmr=" kamar_inap.stts_pulang='-' and bangsal.nm_bangsal='"+BangsalCari.getText()+"' and reg_periksa.status_bayar like '%"+cmbStatusBayar.getSelectedItem().toString().replaceAll("Semua","")+"%' ";
                 }
             }else if(R2.isSelected()==true){
-                kmr=" kamar_inap.tgl_masuk between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+"' and reg_periksa.status_bayar like '%"+cmbStatusBayar.getSelectedItem().toString().replaceAll("Semua","")+"%' ";
+                kmr=" kamar_inap.tgl_masuk between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+"' "+SYARAT_BELUM_PULANG+" and reg_periksa.status_bayar like '%"+cmbStatusBayar.getSelectedItem().toString().replaceAll("Semua","")+"%' ";
                 if(!BangsalCari.getText().equals("")){
-                    kmr=" kamar_inap.tgl_masuk between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+"' and bangsal.nm_bangsal='"+BangsalCari.getText()+"' and reg_periksa.status_bayar like '%"+cmbStatusBayar.getSelectedItem().toString().replaceAll("Semua","")+"%' ";
+                    kmr=" kamar_inap.tgl_masuk between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+"' "+SYARAT_BELUM_PULANG+" and bangsal.nm_bangsal='"+BangsalCari.getText()+"' and reg_periksa.status_bayar like '%"+cmbStatusBayar.getSelectedItem().toString().replaceAll("Semua","")+"%' ";
                 }
             }else if(R3.isSelected()==true){
                 kmr=" kamar_inap.tgl_keluar between '"+Valid.SetTgl(DTPCari3.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari4.getSelectedItem()+"")+"' and reg_periksa.status_bayar like '%"+cmbStatusBayar.getSelectedItem().toString().replaceAll("Semua","")+"%' ";           
@@ -22145,6 +22145,9 @@ public class DlgKamarInap extends javax.swing.JDialog {
     private static final boolean KELOMPOK_PILIH_BANYAK=false;   // false : hanya SATU tombol aktif, klik tombol lain memindahkan pilihan (tombol sebelumnya otomatis tidak hijau lagi) ; true : boleh klik beberapa kelompok sekaligus (digabung)
     private static final boolean INGAT_PILIHAN_KELOMPOK=true;   // true : pilihan tombol diingat saat jendela ditutup lalu dibuka lagi (seperti filter tanggal/keyword)
     private static final boolean HANYA_KAMAR_AKTIF=true;        // true : pasien di kamar NONAKTIF (Data Kamar : statusdata <> 1) tidak pernah ditampilkan, termasuk di SEMUA KAMAR ; false : semua kamar ikut
+    /** Potongan SQL (AND ...) untuk filter "Tgl.Masuk": pasien yang sudah pulang (tidak punya baris kamar dengan stts_pulang='-') tidak ditampilkan.
+     *  Pasien pulang hanya tampil lewat filter "Pulang :". Baris pindah kamar milik pasien yang MASIH dirawat tetap tampil. Isinya konstanta, bukan input user. */
+    private static final String SYARAT_BELUM_PULANG=" and exists (select 1 from kamar_inap kimasih where kimasih.no_rawat=kamar_inap.no_rawat and kimasih.stts_pulang='-') ";
     private static final boolean LOG_KELOMPOK=false;            // true : cetak status tombol ke console tiap klik (untuk menelusuri masalah)
     private static final int LEBAR_TOMBOL=78;                   // semua tombol (9 buah) berukuran sama ; tulisan lebih dari satu kata otomatis dibagi 2 baris (RANAP / ATAS)
     private static final int TINGGI_TOMBOL=32;
