@@ -6,3 +6,8 @@ ss_temp/
 build/
 dist/
 *.class
+
+# edokter: pengaturan lokal (jangan di-commit)
+edokter/conf/gambar_config.php
+edokter/conf/stt_config.php
+edokter/conf/bridging_config.php

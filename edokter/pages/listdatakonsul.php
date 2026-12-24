@@ -3,9 +3,8 @@
         require_once(__DIR__.'/../conf/conf.php');
     }
     
-    if(session_status() == PHP_SESSION_NONE){
-        session_start();
-    }
+    require_once(__DIR__.'/../conf/sesi.php');
+    dk_mulai_sesi();
     
     $halaman    = isset($_GET["act"])?$_GET["act"]:NULL;
     $kdDokter   = validTeks4(encrypt_decrypt($_SESSION["ses_dokter"], "d"), 20);

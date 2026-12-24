@@ -1,5 +1,6 @@
 <?php	
-     session_start();
+     require_once(__DIR__.'/../conf/sesi.php');
+     dk_mulai_sesi();
      $_SESSION["ses_dokter"]=null;
      unset($_SESSION["ses_dokter"]); 
      session_destroy();
