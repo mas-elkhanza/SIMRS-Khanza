@@ -26,7 +26,8 @@
 
     $katalog = array(
         "mobilejkn_fktp" => array("berkas"=>"mobilejkn_fktp.php", "fungsi"=>"br_job_mobilejkn_fktp", "nama"=>"Mobile JKN FKTP (antrean non-BPJS)", "interval"=>0),
-        "mobilejkn_erm"  => array("berkas"=>"mobilejkn_erm.php",  "fungsi"=>"br_job_mobilejkn_erm",  "nama"=>"Mobile JKN ERM (antrean JKN, task 1-7, batal)", "interval"=>300)
+        "mobilejkn_erm"  => array("berkas"=>"mobilejkn_erm.php",  "fungsi"=>"br_job_mobilejkn_erm",  "nama"=>"Mobile JKN ERM (antrean JKN, task 1-7, batal)", "interval"=>300),
+        "pcare"          => array("berkas"=>"pcare.php",          "fungsi"=>"br_job_pcare",          "nama"=>"PCare (pendaftaran, kunjungan, obat, tindakan)", "interval"=>600)
     );
     if($opsi["layanan"]!=="" && !isset($katalog[$opsi["layanan"]])){
         fwrite(STDERR, "Layanan tidak dikenal. Pilihan: ".implode(", ", array_keys($katalog))."\n");

@@ -15,7 +15,7 @@
      *   php bridging_worker.php            : berjalan terus; tiap layanan mengikuti jadwalnya sendiri
      *   php bridging_worker.php --sekali   : cek jadwal satu kali lalu selesai (untuk cron / Task Scheduler tiap menit)
      *   php bridging_worker.php --sekali --paksa : jalankan layanan aktif sekarang juga (untuk uji coba)
-     *   php bridging_worker.php --layanan=mobilejkn_fktp
+     *   php bridging_worker.php --layanan=mobilejkn_fktp   (juga: mobilejkn_erm, pcare)
      */
     return array(
         "mode"                => "kering",
@@ -38,6 +38,19 @@
                 "consid"   => "",
                 "secret"   => "",
                 "user_key" => ""
+            ),
+            // PCare (pendaftaran, kunjungan, obat, tindakan; jadwal bawaan 600 detik). Nilai disamakan dengan URLAPIPCARE,
+            // CONSIDAPIPCARE, SECRETKEYAPIPCARE, USERKEYAPIPCARE, USERPCARE dan PASSPCARE di Khanza.
+            // "kirim_tindakan" => false bila tindakan tidak ingin ikut dikirim (di Java bagian tindakan tidak pernah terkirim karena galat kolom).
+            "pcare" => array(
+                "aktif"          => false,
+                "url"            => "",
+                "consid"         => "",
+                "secret"         => "",
+                "user_key"       => "",
+                "user"           => "",
+                "pass"           => "",
+                "kirim_tindakan" => true
             ),
             "mobilejkn_fktp" => array(
                 "aktif"    => false,
