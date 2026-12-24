@@ -1,5 +1,6 @@
 <?php
-    session_start();
+    require_once(__DIR__."/../conf/sesi.php");
+    dk_mulai_sesi();
     header("Content-type: image/png");
     header("Cache-Control: no-store, no-cache, must-revalidate, max-age=0");
     header("Pragma: no-cache");

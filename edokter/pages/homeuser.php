@@ -29,6 +29,7 @@
     <link href="plugins/jquery-datatable/skin/bootstrap/css/dataTables.bootstrap.css" rel="stylesheet">
     <link href="css/style2.css" rel="stylesheet">
     <link href="css/themes/all-themes.css" rel="stylesheet" />
+    <link href="css/dokter_mobile.css" rel="stylesheet" type="text/css" />
 </head>
 <body class="theme-pink">
     <div class="overlay"></div>
@@ -79,6 +80,44 @@
                             <span>Daftar Pasien</span>
                         </a>
                     </li>
+                    <li <?=($halaman=="Kunjungan"||$halaman=="PasienDetail"||$halaman=="DkSOAP"||$halaman=="DkCatatan"||$halaman=="DkDiagnosa"||$halaman=="DkTindakan"||$halaman=="DkResume")?"class='active'":""?>>
+                        <a href="index.php?act=Kunjungan">
+                            <i class="material-icons">event_note</i>
+                            <span>Kunjungan Pasien</span>
+                        </a>
+                    </li>
+                    <li class="header">LAYANAN DOKTER</li>
+                    <li <?=$halaman=="DkResep"?"class='active'":""?>>
+                        <a href="index.php?act=DkResep">
+                            <i class="material-icons">local_pharmacy</i>
+                            <span>Resep Obat</span>
+                        </a>
+                    </li>
+                    <li <?=$halaman=="DkLab"?"class='active'":""?>>
+                        <a href="index.php?act=DkLab">
+                            <i class="material-icons">science</i>
+                            <span>Permintaan Laboratorium</span>
+                        </a>
+                    </li>
+                    <li <?=$halaman=="DkRad"?"class='active'":""?>>
+                        <a href="index.php?act=DkRad">
+                            <i class="material-icons">photo_camera</i>
+                            <span>Permintaan Radiologi</span>
+                        </a>
+                    </li>
+                    <li <?=$halaman=="DkSurat"?"class='active'":""?>>
+                        <a href="index.php?act=DkSurat">
+                            <i class="material-icons">mail</i>
+                            <span>Surat Sakit / Sehat</span>
+                        </a>
+                    </li>
+                    <li <?=$halaman=="DkOperasi"?"class='active'":""?>>
+                        <a href="index.php?act=DkOperasi">
+                            <i class="material-icons">airline_seat_flat</i>
+                            <span>Operasi</span>
+                        </a>
+                    </li>
+                    <li class="header">KONSULTASI</li>
                     <div id="datakonsul"></div>
                 </ul>
             </div>
@@ -127,6 +166,7 @@
     <script src="js/pages/index.js"></script>
     <script src="js/demo.js"></script>
     <script src="conf/validator.js" type="text/javascript"></script>
+    <script src="js/dokter.js" type="text/javascript"></script>
     <script type="text/javascript"> 
         function loadKonsul(withBell){
             fetch('pages/listdatakonsul.php?bell=' + (withBell ? '1' : '0'))

@@ -38,6 +38,12 @@
             </div>
             <div class="card">
                 <div class="body">
+                    <?php
+                        if(!empty($_SESSION["dk_info_sesi"])){
+                            echo "<div class='alert alert-info dk-alert'>".htmlspecialchars($_SESSION["dk_info_sesi"],ENT_QUOTES,"UTF-8")."</div>";
+                            unset($_SESSION["dk_info_sesi"]);
+                        }
+                    ?>
                     <form id="sigin" role="form" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
                         <div class="msg">Silahkan Login</div>
                         <div class="input-group">

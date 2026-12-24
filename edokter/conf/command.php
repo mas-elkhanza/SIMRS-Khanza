@@ -1,4 +1,6 @@
 <?php
+    require_once(__DIR__."/dokter_lib.php");
+
     function title(){
         $judul ="Aplikasi E-Dokter --)(*!!@#$%";
         $judul = preg_replace("[^A-Za-z0-9_\-\./,|]"," ",$judul);
@@ -34,7 +36,8 @@
         if (!cekSessiAdmin()) {
             $form = array (
                 'HomeUser','Pasien','KonsultasiDokter','KonsultasiPerawat','BalasKonsultasiDokter','BalasKonsultasiPerawat',
-                'HasilRadiologi','BacaanRadiologi'            
+                'HasilRadiologi','BacaanRadiologi',
+                'Kunjungan','PasienDetail','DkSOAP','DkCatatan','DkDiagnosa','DkTindakan','DkResep','DkLab','DkRad','DkResume','DkSurat','DkOperasi','DkEdukasi'
             );
             foreach ($form as $page) {
                 if ($aksi==$page) {
@@ -58,6 +61,19 @@
             case "BalasKonsultasiPerawat"   : include_once("pages/listbalaskonsultasiperawat.php"); break;
             case "HasilRadiologi"           : include_once("pages/listhasilradiologi.php"); break;
             case "BacaanRadiologi"          : include_once("pages/listbacaanradiologi.php"); break;
+            case "Kunjungan"                : include_once("pages/dk_kunjungan.php"); break;
+            case "PasienDetail"             : include_once("pages/dk_pasien.php"); break;
+            case "DkSOAP"                   : include_once("pages/dk_soap.php"); break;
+            case "DkCatatan"                : include_once("pages/dk_catatan.php"); break;
+            case "DkDiagnosa"               : include_once("pages/dk_diagnosa.php"); break;
+            case "DkTindakan"               : include_once("pages/dk_tindakan.php"); break;
+            case "DkResep"                  : include_once("pages/dk_resep.php"); break;
+            case "DkLab"                    : include_once("pages/dk_lab.php"); break;
+            case "DkRad"                    : include_once("pages/dk_rad.php"); break;
+            case "DkResume"                 : include_once("pages/dk_resume.php"); break;
+            case "DkSurat"                  : include_once("pages/dk_surat.php"); break;
+            case "DkOperasi"                : include_once("pages/dk_operasi.php"); break;
+            case "DkEdukasi"                : include_once("pages/dk_edukasi.php"); break;
             default                         : include_once("pages/listhome.php");
         }   
     }
