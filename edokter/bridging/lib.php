@@ -193,6 +193,18 @@
         );
     }
 
+    // Header API Mobile JKN (antrean RS): tanpa X-authorization (beda dengan antrean FKTP).
+    function br_header_apimobilejkn($lay){
+        $ts = (string)time();
+        return array(
+            "Content-Type" => "application/json",
+            "x-cons-id"    => $lay["consid"],
+            "x-timestamp"  => $ts,
+            "x-signature"  => base64_encode(hash_hmac("sha256", $lay["consid"]."&".$ts, $lay["secret"], true)),
+            "user_key"     => $lay["user_key"]
+        );
+    }
+
     function br_hari_khanza($tanggal){
         $nama = array("AKHAD","SENIN","SELASA","RABU","KAMIS","JUMAT","SABTU");
         return $nama[(int)date("w", strtotime($tanggal))];
