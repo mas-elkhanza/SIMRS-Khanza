@@ -3,7 +3,7 @@
      * Worker trigger bridging (pengganti service Java KhanzaHMSService...). Hanya untuk CLI.
      *   php bridging_worker.php [--sekali] [--paksa] [--layanan=nama] [--bawel]
      * Baca conf/bridging_config.php. Mode bawaan "kering": tidak mengirim dan tidak mengubah database.
-     * Tiap layanan punya jadwal sendiri (FKTP tiap "interval" detik = 60; ERM tiap 300 detik, bisa diubah dengan "interval" di
+     * Tiap layanan punya jadwal sendiri (FKTP tiap "interval" detik = 60; ERM tiap 300 detik, PCare 600, Satu Sehat 240, bisa diubah dengan "interval" di
      * pengaturan layanan). Jadwal mengikuti jam dinding. --paksa menjalankan layanan aktif sekarang juga, tanpa menunggu jadwal.
      * Satu worker saja yang boleh berjalan (kunci berkas), jadi aman dijalankan cron tiap menit dengan --sekali.
      */
@@ -27,7 +27,8 @@
     $katalog = array(
         "mobilejkn_fktp" => array("berkas"=>"mobilejkn_fktp.php", "fungsi"=>"br_job_mobilejkn_fktp", "nama"=>"Mobile JKN FKTP (antrean non-BPJS)", "interval"=>0),
         "mobilejkn_erm"  => array("berkas"=>"mobilejkn_erm.php",  "fungsi"=>"br_job_mobilejkn_erm",  "nama"=>"Mobile JKN ERM (antrean JKN, task 1-7, batal)", "interval"=>300),
-        "pcare"          => array("berkas"=>"pcare.php",          "fungsi"=>"br_job_pcare",          "nama"=>"PCare (pendaftaran, kunjungan, obat, tindakan)", "interval"=>600)
+        "pcare"          => array("berkas"=>"pcare.php",          "fungsi"=>"br_job_pcare",          "nama"=>"PCare (pendaftaran, kunjungan, obat, tindakan)", "interval"=>600),
+        "satusehat"      => array("berkas"=>"satusehat.php",      "fungsi"=>"br_job_satusehat",      "nama"=>"Satu Sehat (Encounter, Condition, Observation TTV)", "interval"=>240)
     );
     if($opsi["layanan"]!=="" && !isset($katalog[$opsi["layanan"]])){
         fwrite(STDERR, "Layanan tidak dikenal. Pilihan: ".implode(", ", array_keys($katalog))."\n");
@@ -78,7 +79,7 @@
             $hasil = null; $galat = "";
             try{
                 $db = br_db();
-                $hasil = call_user_func($info["fungsi"], array("db"=>$db, "lay"=>$lay, "cfg"=>$cfg));
+                $hasil = call_user_func($info["fungsi"], array("db"=>$db, "lay"=>$lay, "cfg"=>$cfg, "paksa"=>$opsi["paksa"]));
                 $db->close();
             }catch(Throwable $e){
                 $galat = $e->getMessage();

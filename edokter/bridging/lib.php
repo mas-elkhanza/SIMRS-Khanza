@@ -147,25 +147,33 @@
     /* ------------------------------------------------------------ HTTP */
 
     // Mengembalikan array(kode_http, isi_balasan, pesan_galat). kode_http=0 bila gagal terhubung.
-    function br_post($url, $header, $json, $cfg){
+    // $metode: GET, POST atau PUT. $badan = null untuk GET.
+    function br_http($metode, $url, $header, $badan, $cfg){
         if(!preg_match('#^https?://#i', $url)){ return array(0, "", "URL tidak valid"); }
         if(!function_exists("curl_init")){ return array(0, "", "Ekstensi PHP curl belum aktif"); }
         $h = array();
         foreach($header as $k => $v){ $h[] = $k.": ".$v; }
         $ch = curl_init($url);
-        curl_setopt_array($ch, array(
-            CURLOPT_POST => true, CURLOPT_POSTFIELDS => $json, CURLOPT_HTTPHEADER => $h,
+        $opsi = array(
+            CURLOPT_HTTPHEADER => $h,
             CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => (int)$cfg["timeout"], CURLOPT_CONNECTTIMEOUT => 10,
             CURLOPT_FOLLOWLOCATION => false,
             CURLOPT_SSL_VERIFYPEER => !empty($cfg["verifikasi_ssl"]),
             CURLOPT_SSL_VERIFYHOST => !empty($cfg["verifikasi_ssl"]) ? 2 : 0,
             CURLOPT_PROTOCOLS => CURLPROTO_HTTP | CURLPROTO_HTTPS
-        ));
+        );
+        if($metode==="POST"){ $opsi[CURLOPT_POST] = true; $opsi[CURLOPT_POSTFIELDS] = (string)$badan; }
+        elseif($metode==="PUT"){ $opsi[CURLOPT_CUSTOMREQUEST] = "PUT"; $opsi[CURLOPT_POSTFIELDS] = (string)$badan; }
+        curl_setopt_array($ch, $opsi);
         $isi  = curl_exec($ch);
         $kode = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
         $err  = curl_error($ch);
         curl_close($ch);
         return array($kode, $isi===false ? "" : (string)$isi, $err);
+    }
+
+    function br_post($url, $header, $json, $cfg){
+        return br_http("POST", $url, $header, $json, $cfg);
     }
 
     // metadata.code dan metadata.message dari balasan BPJS; code "" bila balasan tidak dikenali.

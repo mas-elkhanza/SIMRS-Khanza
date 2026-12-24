@@ -15,7 +15,7 @@
      *   php bridging_worker.php            : berjalan terus; tiap layanan mengikuti jadwalnya sendiri
      *   php bridging_worker.php --sekali   : cek jadwal satu kali lalu selesai (untuk cron / Task Scheduler tiap menit)
      *   php bridging_worker.php --sekali --paksa : jalankan layanan aktif sekarang juga (untuk uji coba)
-     *   php bridging_worker.php --layanan=mobilejkn_fktp   (juga: mobilejkn_erm, pcare)
+     *   php bridging_worker.php --layanan=mobilejkn_fktp   (juga: mobilejkn_erm, pcare, satusehat)
      */
     return array(
         "mode"                => "kering",
@@ -51,6 +51,21 @@
                 "user"           => "",
                 "pass"           => "",
                 "kirim_tindakan" => true
+            ),
+            // Satu Sehat (Kemenkes, FHIR) - TAHAP 1: Encounter, Condition dan Observation tanda vital. Jenis data lain
+            // (obat, lab, radiologi, vaksin, prosedur, dst.) masih dikirim service Java. Jadwal bawaan 240 detik:
+            // tiap siklus mengirim Encounter untuk permintaan radiologi; tiap "selang_jam" jam (jam 00, 04, 08, ...) mengirim
+            // Encounter, tanda vital dan diagnosa. Nilai disamakan dengan URLAUTHSATUSEHAT, URLFHIRSATUSEHAT,
+            // CLIENTIDSATUSEHAT, SECRETKEYSATUSEHAT dan IDSATUSEHAT (id organisasi) di Khanza. Alamat wajib https.
+            "satusehat" => array(
+                "aktif"         => false,
+                "url_auth"      => "",     // mis. https://api-satusehat.kemkes.go.id/oauth2/v1
+                "url_fhir"      => "",     // mis. https://api-satusehat.kemkes.go.id/fhir-r4/v1
+                "client_id"     => "",
+                "secret"        => "",
+                "id_organisasi" => "",
+                "selang_jam"    => 4,      // kelompok Encounter/tanda vital/diagnosa dijalankan pada jam kelipatan ini
+                "batas_detik"   => 600     // satu siklus berhenti setelah selama ini; sisanya dilanjutkan di siklus berikutnya
             ),
             "mobilejkn_fktp" => array(
                 "aktif"    => false,
