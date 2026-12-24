@@ -37,7 +37,7 @@
             $form = array (
                 'HomeUser','Pasien','KonsultasiDokter','KonsultasiPerawat','BalasKonsultasiDokter','BalasKonsultasiPerawat',
                 'HasilRadiologi','BacaanRadiologi',
-                'Kunjungan','PasienDetail','DkSOAP','DkCatatan','DkDiagnosa','DkTindakan','DkResep','DkLab','DkRad','DkResume','DkSurat','DkOperasi','DkEdukasi'
+                'Kunjungan','PasienDetail','DkSOAP','DkCatatan','DkDiagnosa','DkTindakan','DkResep','DkLab','DkRad','DkResume','DkSurat','DkOperasi','DkEdukasi','DkBridging'
             );
             foreach ($form as $page) {
                 if ($aksi==$page) {
@@ -74,6 +74,7 @@
             case "DkSurat"                  : include_once("pages/dk_surat.php"); break;
             case "DkOperasi"                : include_once("pages/dk_operasi.php"); break;
             case "DkEdukasi"                : include_once("pages/dk_edukasi.php"); break;
+            case "DkBridging"               : include_once("pages/dk_bridging.php"); break;
             default                         : include_once("pages/listhome.php");
         }   
     }

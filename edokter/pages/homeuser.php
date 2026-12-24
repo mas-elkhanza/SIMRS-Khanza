@@ -117,6 +117,12 @@
                             <span>Operasi</span>
                         </a>
                     </li>
+                    <li <?=$halaman=="DkBridging"?"class='active'":""?>>
+                        <a href="index.php?act=DkBridging">
+                            <i class="material-icons">sync</i>
+                            <span>Status Bridging</span>
+                        </a>
+                    </li>
                     <li class="header">KONSULTASI</li>
                     <div id="datakonsul"></div>
                 </ul>
