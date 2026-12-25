@@ -482,11 +482,11 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
             try{
                 htmlContent = new StringBuilder();
                 htmlContent.append("<tr class='isi2'>").
-                        append("<td valign='top' colspan='27' align='center'>").
+                        append("<td valign='top' colspan='28' align='center'>").
                             append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                             append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                             append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                            append("<font size='2' face='Tahoma'>DATA PENGIRIMAN SATU SEHAT IMUNISAS<br><br></font>").
+                            append("<font size='2' face='Tahoma'>DATA PENGIRIMAN SATU SEHAT IMUNISASI<br><br></font>").
                         append("</td>").
                     append("</tr>").
                     append("<tr class='isi'>").
@@ -517,6 +517,7 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dokter Penanggung Jawab</b></td>").
                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.KTP Praktisi</b></td>").
                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Imunisasi Satu Sehat</b></td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Faktur</b></td>").
                     append("</tr>");
                 for (i = 0; i < tabMode.getRowCount(); i++) {
                     htmlContent.append("<tr class='isi'>").
@@ -603,7 +604,7 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
                                                 "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                 akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                 akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>DATA PENGIRIMAN SATU SEHAT IMUNISAS<br><br></font>"+
+                                                "<font size='2' face='Tahoma'>DATA PENGIRIMAN SATU SEHAT IMUNISASI<br><br></font>"+
                                             "</td>"+
                                        "</tr>"+
                                     "</table>")
@@ -623,7 +624,7 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
                                                 "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                 akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                 akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>DATA PENGIRIMAN SATU SEHAT IMUNISAS<br><br></font>"+
+                                                "<font size='2' face='Tahoma'>DATA PENGIRIMAN SATU SEHAT IMUNISASI<br><br></font>"+
                                             "</td>"+
                                        "</tr>"+
                                     "</table>")

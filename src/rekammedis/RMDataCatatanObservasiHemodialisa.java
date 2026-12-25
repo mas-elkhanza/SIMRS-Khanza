@@ -1080,7 +1080,7 @@ public final class RMDataCatatanObservasiHemodialisa extends javax.swing.JDialog
                     case "Laporan 1 (HTML)":
                             htmlContent = new StringBuilder();
                             htmlContent.append("<tr class='isi2'>").
-                                    append("<td valign='top' colspan='22' align='center'>").
+                                    append("<td valign='top' colspan='23' align='center'>").
                                         append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                         append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                         append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
@@ -1108,6 +1108,7 @@ public final class RMDataCatatanObservasiHemodialisa extends javax.swing.JDialog
                                     append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>SpO2</b></td>").
                                     append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tindakan</b></td>").
                                     append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>UFG</b></td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Barcode HF</b></td>").
                                     append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIP</b></td>").
                                     append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Petugas</b></td>").
                                 append("</tr>");
@@ -1135,6 +1136,7 @@ public final class RMDataCatatanObservasiHemodialisa extends javax.swing.JDialog
                                         append("<td valign='top'>").append(tbObat.getValueAt(i,19).toString()).append("</td>").
                                         append("<td valign='top'>").append(tbObat.getValueAt(i,20).toString()).append("</td>").
                                         append("<td valign='top'>").append(tbObat.getValueAt(i,21).toString()).append("</td>").
+                                        append("<td valign='top'>").append(tbObat.getValueAt(i,22).toString()).append("</td>").
                                     append("</tr>");
                             }
                             LoadHTML.setText(
@@ -1158,7 +1160,7 @@ public final class RMDataCatatanObservasiHemodialisa extends javax.swing.JDialog
                     case "Laporan 2 (WPS)":
                             htmlContent = new StringBuilder();
                             htmlContent.append("<tr class='isi2'>").
-                                    append("<td valign='top' colspan='22' align='center'>").
+                                    append("<td valign='top' colspan='23' align='center'>").
                                         append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                         append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                         append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
@@ -1186,6 +1188,7 @@ public final class RMDataCatatanObservasiHemodialisa extends javax.swing.JDialog
                                     append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>SpO2</b></td>").
                                     append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tindakan</b></td>").
                                     append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>UFG</b></td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Barcode HF</b></td>").
                                     append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIP</b></td>").
                                     append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Petugas</b></td>").
                                 append("</tr>");
@@ -1213,6 +1216,7 @@ public final class RMDataCatatanObservasiHemodialisa extends javax.swing.JDialog
                                         append("<td valign='top'>").append(tbObat.getValueAt(i,19).toString()).append("</td>").
                                         append("<td valign='top'>").append(tbObat.getValueAt(i,20).toString()).append("</td>").
                                         append("<td valign='top'>").append(tbObat.getValueAt(i,21).toString()).append("</td>").
+                                        append("<td valign='top'>").append(tbObat.getValueAt(i,22).toString()).append("</td>").
                                     append("</tr>");
                             }
                             LoadHTML.setText(
@@ -1236,7 +1240,7 @@ public final class RMDataCatatanObservasiHemodialisa extends javax.swing.JDialog
                     case "Laporan 3 (Excel)":
                             htmlContent = new StringBuilder();
                             htmlContent.append("<tr class='isi2'>").
-                                    append("<td valign='top' colspan='22' align='center'>").
+                                    append("<td valign='top' colspan='23' align='center'>").
                                         append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                         append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                         append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
@@ -1264,6 +1268,7 @@ public final class RMDataCatatanObservasiHemodialisa extends javax.swing.JDialog
                                     append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>SpO2</b></td>").
                                     append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tindakan</b></td>").
                                     append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>UFG</b></td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Barcode HF</b></td>").
                                     append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIP</b></td>").
                                     append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Petugas</b></td>").
                                 append("</tr>");
@@ -1291,6 +1296,7 @@ public final class RMDataCatatanObservasiHemodialisa extends javax.swing.JDialog
                                         append("<td valign='top'>").append(tbObat.getValueAt(i,19).toString()).append("</td>").
                                         append("<td valign='top'>").append(tbObat.getValueAt(i,20).toString()).append("</td>").
                                         append("<td valign='top'>").append(tbObat.getValueAt(i,21).toString()).append("</td>").
+                                        append("<td valign='top'>").append(tbObat.getValueAt(i,22).toString()).append("</td>").
                                     append("</tr>");
                             }
                             LoadHTML.setText(
@@ -1314,10 +1320,10 @@ public final class RMDataCatatanObservasiHemodialisa extends javax.swing.JDialog
                     case "Laporan 4 (CSV)":
                             htmlContent = new StringBuilder();
                             htmlContent.append(
-                                "\"No.Rawat\";\"No.R.M.\";\"Nama Pasien\";\"Umur\";\"JK\";\"Tgl.Lahir\";\"Tgl.Obser\";\"Jam Obser\";\"QB\";\"QD\";\"Arteri\";\"Vena\";\"TMP\";\"UFR\";\"Tensi\";\"Nadi\";\"Suhu\";\"SpO2\";\"Tindakan\";\"UFG\";\"NIP\";\"Nama Petugas\"\n"
+                                "\"No.Rawat\";\"No.R.M.\";\"Nama Pasien\";\"Umur\";\"JK\";\"Tgl.Lahir\";\"Tgl.Obser\";\"Jam Obser\";\"QB\";\"QD\";\"Arteri\";\"Vena\";\"TMP\";\"UFR\";\"Tensi\";\"Nadi\";\"Suhu\";\"SpO2\";\"Tindakan\";\"UFG\";\"Barcode HF\";\"NIP\";\"Nama Petugas\"\n"
                             );
                             for (i = 0; i < tabMode.getRowCount(); i++) {
-                                htmlContent.append("\"").append(tbObat.getValueAt(i,0).toString()).append("\";\"").append(tbObat.getValueAt(i,1).toString()).append("\";\"").append(tbObat.getValueAt(i,2).toString()).append("\";\"").append(tbObat.getValueAt(i,3).toString()).append("\";\"").append(tbObat.getValueAt(i,4).toString()).append("\";\"").append(tbObat.getValueAt(i,5).toString()).append("\";\"").append(tbObat.getValueAt(i,6).toString()).append("\";\"").append(tbObat.getValueAt(i,7).toString()).append("\";\"").append(tbObat.getValueAt(i,8).toString()).append("\";\"").append(tbObat.getValueAt(i,9).toString()).append("\";\"").append(tbObat.getValueAt(i,10).toString()).append("\";\"").append(tbObat.getValueAt(i,11).toString()).append("\";\"").append(tbObat.getValueAt(i,12).toString()).append("\";\"").append(tbObat.getValueAt(i,13).toString()).append("\";\"").append(tbObat.getValueAt(i,14).toString()).append("\";\"").append(tbObat.getValueAt(i,15).toString()).append("\";\"").append(tbObat.getValueAt(i,16).toString()).append("\";\"").append(tbObat.getValueAt(i,17).toString()).append("\";\"").append(tbObat.getValueAt(i,18).toString()).append("\";\"").append(tbObat.getValueAt(i,19).toString()).append("\";\"").append(tbObat.getValueAt(i,20).toString()).append("\";\"").append(tbObat.getValueAt(i,21).toString()).append("\"\n");
+                                htmlContent.append("\"").append(tbObat.getValueAt(i,0).toString()).append("\";\"").append(tbObat.getValueAt(i,1).toString()).append("\";\"").append(tbObat.getValueAt(i,2).toString()).append("\";\"").append(tbObat.getValueAt(i,3).toString()).append("\";\"").append(tbObat.getValueAt(i,4).toString()).append("\";\"").append(tbObat.getValueAt(i,5).toString()).append("\";\"").append(tbObat.getValueAt(i,6).toString()).append("\";\"").append(tbObat.getValueAt(i,7).toString()).append("\";\"").append(tbObat.getValueAt(i,8).toString()).append("\";\"").append(tbObat.getValueAt(i,9).toString()).append("\";\"").append(tbObat.getValueAt(i,10).toString()).append("\";\"").append(tbObat.getValueAt(i,11).toString()).append("\";\"").append(tbObat.getValueAt(i,12).toString()).append("\";\"").append(tbObat.getValueAt(i,13).toString()).append("\";\"").append(tbObat.getValueAt(i,14).toString()).append("\";\"").append(tbObat.getValueAt(i,15).toString()).append("\";\"").append(tbObat.getValueAt(i,16).toString()).append("\";\"").append(tbObat.getValueAt(i,17).toString()).append("\";\"").append(tbObat.getValueAt(i,18).toString()).append("\";\"").append(tbObat.getValueAt(i,19).toString()).append("\";\"").append(tbObat.getValueAt(i,20).toString()).append("\";\"").append(tbObat.getValueAt(i,21).toString()).append("\";\"").append(tbObat.getValueAt(i,22).toString()).append("\"\n");
                             }
                             f = new File("DataCatatanObservasiHemodialisa.csv");
                             bw = new BufferedWriter(new FileWriter(f));

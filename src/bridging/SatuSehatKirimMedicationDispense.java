@@ -491,7 +491,7 @@ public final class SatuSehatKirimMedicationDispense extends javax.swing.JDialog 
             try{
                 htmlContent = new StringBuilder();
                 htmlContent.append("<tr class='isi2'>").
-                        append("<td valign='top' colspan='29' align='center'>").
+                        append("<td valign='top' colspan='30' align='center'>").
                             append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                             append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                             append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
@@ -527,6 +527,7 @@ public final class SatuSehatKirimMedicationDispense extends javax.swing.JDialog 
                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Medication Dispense</b></td>").
                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Batch</b></td>").
                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Faktur</b></td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Validasi</b></td>").
                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status</b></td>").
                     append("</tr>");
                 for (i = 0; i < tabMode.getRowCount(); i++) {
@@ -560,6 +561,7 @@ public final class SatuSehatKirimMedicationDispense extends javax.swing.JDialog 
                             append("<td valign='top'>").append(tbObat.getValueAt(i,27).toString()).append("</td>").
                             append("<td valign='top'>").append(tbObat.getValueAt(i,28).toString()).append("</td>").
                             append("<td valign='top'>").append(tbObat.getValueAt(i,29).toString()).append("</td>").
+                            append("<td valign='top'>").append(tbObat.getValueAt(i,30).toString()).append("</td>").
                         append("</tr>");
                 }
                 LoadHTML.setText(
