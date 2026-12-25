@@ -8260,7 +8260,10 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
         }else{
             String alergilama=Sequel.cariIsi("select alergi_pasien.alergi from alergi_pasien where alergi_pasien.no_rkm_medis=?",TNo.getText());
             String alergibaru=Sequel.cariIsi("select alergi_pasien.alergi from alergi_pasien where alergi_pasien.no_rkm_medis=?",NoRmTujuan.getText());
-            if(alergibaru.trim().equals("")){
+            if(alergilama.trim().equals("-")){
+                alergilama="";
+            }
+            if(alergibaru.trim().equals("")||(alergibaru.trim().equals("-")&&(!alergilama.trim().equals("")))){
                 alergibaru=alergilama;
             }else if((!alergilama.trim().equals(""))&&(!alergibaru.toLowerCase().contains(alergilama.trim().toLowerCase()))){
                 alergibaru=alergibaru+", "+alergilama;
