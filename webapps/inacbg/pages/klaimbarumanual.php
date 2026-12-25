@@ -366,7 +366,7 @@
 
                 echo "<meta http-equiv='refresh' content='1;URL=?act=KlaimBaruManual&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&codernik=$codernik&action=no&keyword=$keyword&statuskirim=$statuskirim'>";
             }else if($action=="KirimInternal") {
-                $_sql   = "select bridging_sep_internal.no_kartu,bridging_sep_internal.no_sep,bridging_sep_internal.nomr,bridging_sep_internal.nama_pasien,bridging_sep_internal.tanggal_lahir,bridging_sep_internal.jkel,bridging_sep_internal.tglpulang,bridging_sep_internal.jnspelayanan,bridging_sep_internal.klsrawat,bridging_sep_internal.no_rawat,bridging_sep_internal.asal_rujukan,bridging_sep_internal.klsnaik from bridging_sep_internal where bridging_sep_internal.no_sep='".$no_sep."'";
+                $_sql   = "select bridging_sep_internal.no_kartu,bridging_sep_internal.no_sep,bridging_sep_internal.nomr,bridging_sep_internal.nama_pasien,bridging_sep_internal.tanggal_lahir,bridging_sep_internal.jkel,bridging_sep_internal.tglsep,bridging_sep_internal.tglpulang,bridging_sep_internal.jnspelayanan,bridging_sep_internal.klsrawat,bridging_sep_internal.no_rawat,bridging_sep_internal.asal_rujukan,bridging_sep_internal.klsnaik from bridging_sep_internal where bridging_sep_internal.no_sep='".$no_sep."'";
                 $hasil  = bukaquery($_sql);
                 $baris  = mysqli_fetch_array($hasil);
                 $gender = "";

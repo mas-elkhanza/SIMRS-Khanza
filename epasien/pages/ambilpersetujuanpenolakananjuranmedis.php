@@ -15,10 +15,10 @@
     if (isset($iyem["nopersetujuan"])) {
         $nopersetujuan    = validTeks3($iyem["nopersetujuan"],20);
         $querypersetujuan = bukaquery(
-            "select surat_penolakan_anjuran_medis.tanggal,surat_penolakan_anjuran_medis.tanggal,surat_penolakan_anjuran_medis.hubungan,surat_penolakan_anjuran_medis.nama_pj,".
+            "select surat_penolakan_anjuran_medis.tanggal,surat_penolakan_anjuran_medis.hubungan,surat_penolakan_anjuran_medis.nama_pj,".
             "surat_penolakan_anjuran_medis.umur_pj,surat_penolakan_anjuran_medis.no_ktppj,surat_penolakan_anjuran_medis.jkpj,surat_penolakan_anjuran_medis.no_telp,".
-            "surat_penolakan_anjuran_medis.kode_penolakan,surat_penolakan_anjuran_medis.alasan_penolakan,surat_penolakan_anjuran_medis.informasi_risiko_penolakan ".
-            "from surat_penolakan_anjuran_medis where surat_penolakan_anjuran_medis.no_surat='".$nopersetujuan."'"
+            "surat_penolakan_anjuran_medis.kode_penolakan,master_menolak_anjuran_medis.nama_penolakan,surat_penolakan_anjuran_medis.alasan_penolakan,surat_penolakan_anjuran_medis.informasi_risiko_penolakan ".
+            "from surat_penolakan_anjuran_medis inner join master_menolak_anjuran_medis on master_menolak_anjuran_medis.kode_penolakan=surat_penolakan_anjuran_medis.kode_penolakan where surat_penolakan_anjuran_medis.no_surat='".$nopersetujuan."'"
         );
         if($rsquerypersetujuan= mysqli_fetch_array($querypersetujuan)){
             echo "<div class='row clearfix'>

@@ -320,6 +320,8 @@
                                 $hasil8   = bukaquery($_sql8);
                                 $baris8   = mysqli_fetch_row($hasil8);
                                 $ttltmb   = isset($baris8[0])?$baris8[0]:0;
+                                $ttln     = getOne("select count(rekap_presensi.id) from rekap_presensi where rekap_presensi.id='$baris[0]' and rekap_presensi.jam_datang like '%$tahun-$bulan%'")+$ttltmb;
+                                $tmbh     = $ttltmb;
 
                                 $_sql9    = "SELECT kasift.id,kasift.jmlks,kasift.bsr from kasift where kasift.id='$baris[0]'";
                                 $hasil9   = bukaquery($_sql9);

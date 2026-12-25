@@ -92,7 +92,7 @@
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
                     $id                 = validTeks(trim($_POST['id']));
-                    $tgl                = $tahun."-".$bulan."-".trim($_POST['TglPres']);
+                    $tgl                = $tahun."-".$bulan."-".validTeks(trim($_POST['TglPres']));
                     $lembur             = validangka(trim($_POST['lembur']));
                     $jns                = validTeks(trim($_POST['jns']));
                     if ((isset($id))&&(isset($tgl))&&(isset($jns))) {

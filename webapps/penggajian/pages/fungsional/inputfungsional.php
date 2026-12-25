@@ -64,7 +64,7 @@
                                 break;
                             case "UBAH":
                                 try {
-                                    Ubah(" fungsional "," nama='$TxtNama' WHERE kode='".$_GET['kode']."' ","jabatan fungsional");
+                                    Ubah(" fungsional "," nama='$TxtNama' WHERE kode='".validTeks($_GET['kode'])."' ","jabatan fungsional");
                                     echo"<html><head><title></title><meta http-equiv='refresh' content='2;URL=?act=ListFungsional'></head><body></body></html>";
                                 } catch(mysqli_sql_exception $e) {
                                     echo "<b style='color:red'>Gagal mengubah</b>";

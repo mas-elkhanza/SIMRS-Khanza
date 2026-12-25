@@ -126,7 +126,7 @@
                                 break;
                             case "UBAH":
                                 try {
-                                    Ubah(" rawatjalan ","jmlh='$jmlh',jm='$ttljm' WHERE id ='".valid($_GET['id'])."' and tgl ='".valid($_GET['tgl'])."' and tnd ='".valid($_GET['tnd'])."' "," rawat jalan ");
+                                    Ubah(" rawatjalan ","jmlh='$jmlh',jm='$ttljm' WHERE id ='".validTeks($_GET['id'])."' and tgl ='".validTeks($_GET['tgl'])."' and tnd ='".validTeks($_GET['tnd'])."' "," rawat jalan ");
                                     echo"<meta http-equiv='refresh' content='1;URL=?act=InputRj&action=TAMBAH&id=$id'>";
                                 } catch(mysqli_sql_exception $e) {
                                     echo "<b style='color:red'>Gagal mengubah</b>";

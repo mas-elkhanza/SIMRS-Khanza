@@ -48,7 +48,7 @@
                                         </tr>
                                         <tr>
                                             <td width='25%'>Nomor Telp/Nomor HP</td>
-                                            <td width='75%'>: ".$rsquerypersetujuan["no_telppj"]."</td>
+                                            <td width='75%'>: ".$rsquerypersetujuan["no_telp"]."</td>
                                         </tr>
                                         <tr>
                                             <td width='25%'>Nomor KTP</td>

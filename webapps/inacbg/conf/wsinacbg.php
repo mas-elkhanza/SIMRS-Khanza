@@ -5,12 +5,12 @@
     require_once('../conf/conf.php');
 
     function getKey() {
-       $keyRS = "d92beae9b03d8e36b2e95816242b8bc2818b8b10674095141c63525fcf84eb94";   
+       $keyRS = "b90e2ce71f832a7254c378ddb415b14bd46c5dbf4ff0463f9deae30d3fe911e0";   
        return $keyRS;
     }
 
     function getUrlWS() {
-        $UrlWS = "http://192.168.10.8/E-Klaim/ws.php";
+        $UrlWS = "http://192.168.128.247/E-Klaim/ws.php";
         return $UrlWS;
     }
     

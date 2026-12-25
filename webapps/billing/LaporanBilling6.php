@@ -18,7 +18,8 @@
                 $petugas        = validTeks4(str_replace("_"," ",$_GET['petugas']),20); 
                 $petugas        = validTeks4(str_replace("/","",$petugas),20); 
                 $norawat        = validTeks4(str_replace("_"," ",$_GET['norawat']),20); 
-                $deposit        = validTeks4(str_replace("_"," ",$_GET['deposit']),20);
+                $deposit        = validTeks4(str_replace("_"," ",$_GET['deposit']),20); 
+                $deposit        = validTeks4(str_replace(".","",$deposit),20);
                 $pasien         = validTeks4(str_replace("_"," ",$_GET['pasien']),70);
                 $PNG_TEMP_DIR   = dirname(__FILE__).DIRECTORY_SEPARATOR.'temp'.DIRECTORY_SEPARATOR;
                 $PNG_WEB_DIR    = 'temp/';
