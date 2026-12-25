@@ -734,7 +734,7 @@ public final class DapurBarang extends javax.swing.JDialog {
                                             append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,2).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,3).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,4).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,5).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,5).toString()))).append("</td>").
                                         append("</tr>");
                         }
                         LoadHTML.setText(
@@ -780,7 +780,7 @@ public final class DapurBarang extends javax.swing.JDialog {
                                             append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,2).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,3).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,4).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,5).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,5).toString()))).append("</td>").
                                         append("</tr>");
                         }
                         LoadHTML.setText(
@@ -826,7 +826,7 @@ public final class DapurBarang extends javax.swing.JDialog {
                                             append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,2).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,3).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,4).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,5).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,5).toString()))).append("</td>").
                                         append("</tr>");
                         }
                         LoadHTML.setText(
@@ -853,7 +853,7 @@ public final class DapurBarang extends javax.swing.JDialog {
                             "\"Kode Barang\";\"Nama Barang\";\"Satuan\";\"Jenis\";\"Stok\";\"Harga\"\n"
                         );
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
-                            htmlContent.append("\"").append(tbJnsPerawatan.getValueAt(i,0).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,1).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,2).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,3).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,4).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,5).toString()).append("\"\n");
+                            htmlContent.append("\"").append(tbJnsPerawatan.getValueAt(i,0).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,1).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,2).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,3).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,4).toString()).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,5).toString()))).append("\"\n");
                         }
                         f = new File("DataBarangDapurKeringBasah.csv");
                         bw = new BufferedWriter(new FileWriter(f));

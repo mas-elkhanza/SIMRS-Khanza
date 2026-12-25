@@ -946,15 +946,15 @@ public final class LabKeslingParameterPengujian extends javax.swing.JDialog {
                                             append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,2).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,3).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,4).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,5).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,6).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,7).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,8).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,9).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,10).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,11).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,12).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,13).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,5).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,6).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,7).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,8).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,9).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,10).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,11).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,12).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,13).toString()))).append("</td>").
                                         append("</tr>");
                         }
                         LoadHTML.setText(
@@ -1008,15 +1008,15 @@ public final class LabKeslingParameterPengujian extends javax.swing.JDialog {
                                             append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,2).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,3).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,4).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,5).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,6).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,7).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,8).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,9).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,10).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,11).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,12).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,13).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,5).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,6).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,7).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,8).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,9).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,10).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,11).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,12).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,13).toString()))).append("</td>").
                                         append("</tr>");
                         }
                         LoadHTML.setText(
@@ -1070,15 +1070,15 @@ public final class LabKeslingParameterPengujian extends javax.swing.JDialog {
                                             append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,2).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,3).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,4).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,5).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,6).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,7).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,8).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,9).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,10).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,11).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,12).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,13).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,5).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,6).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,7).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,8).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,9).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,10).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,11).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,12).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,13).toString()))).append("</td>").
                                         append("</tr>");
                         }
                         LoadHTML.setText(
@@ -1105,7 +1105,7 @@ public final class LabKeslingParameterPengujian extends javax.swing.JDialog {
                             "\"Kode\";\"Nama Parameter\";\"Metode Pengujian\";\"Satuan\";\"Kategori\";\"Jasa Sarana\";\"Paket BHP\";\"Jasa P.J.Lab\";\"Jasa P.J.Pengujian\";\"Jasa P.J.Verifikasi\";\"Jasa Petugas\";\"K.S.O.\";\"Manajemen\";\"Total Tarif\"\n"
                         );
                         for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append("\"").append(tbJnsPerawatan.getValueAt(i,0).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,1).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,2).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,3).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,4).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,5).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,6).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,7).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,8).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,9).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,10).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,11).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,12).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,13).toString()).append("\"\n");
+                            htmlContent.append("\"").append(tbJnsPerawatan.getValueAt(i,0).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,1).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,2).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,3).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,4).toString()).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,5).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,6).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,7).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,8).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,9).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,10).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,11).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,12).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,13).toString()))).append("\"\n");
                         }
                         f = new File("TarifParameterPengujianLaboratoriumKesehatanLingkungan.csv");
                         bw = new BufferedWriter(new FileWriter(f));

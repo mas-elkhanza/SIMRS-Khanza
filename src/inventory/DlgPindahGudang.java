@@ -1159,8 +1159,8 @@ private void BtnCetakActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                                                 append("<td valign='top'>").append(tbKamar.getValueAt(i,4).toString()).append("</td>").
                                                 append("<td valign='top'>").append(tbKamar.getValueAt(i,5).toString()).append("</td>").
                                                 append("<td valign='top'>").append(tbKamar.getValueAt(i,6).toString()).append("</td>").
-                                                append("<td valign='top'>").append(tbKamar.getValueAt(i,7).toString()).append("</td>").
-                                                append("<td valign='top'>").append(tbKamar.getValueAt(i,8).toString()).append("</td>").
+                                                append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbKamar.getValueAt(i,7).toString()))).append("</td>").
+                                                append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbKamar.getValueAt(i,8).toString()))).append("</td>").
                                                 append("<td valign='top'>").append(tbKamar.getValueAt(i,9).toString()).append("</td>").
                                                 append("<td valign='top'>").append(tbKamar.getValueAt(i,10).toString()).append("</td>").
                                                 append("<td valign='top'>").append(tbKamar.getValueAt(i,11).toString()).append("</td>").
@@ -1219,8 +1219,8 @@ private void BtnCetakActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                                                 append("<td valign='top'>").append(tbKamar.getValueAt(i,4).toString()).append("</td>").
                                                 append("<td valign='top'>").append(tbKamar.getValueAt(i,5).toString()).append("</td>").
                                                 append("<td valign='top'>").append(tbKamar.getValueAt(i,6).toString()).append("</td>").
-                                                append("<td valign='top'>").append(tbKamar.getValueAt(i,7).toString()).append("</td>").
-                                                append("<td valign='top'>").append(tbKamar.getValueAt(i,8).toString()).append("</td>").
+                                                append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbKamar.getValueAt(i,7).toString()))).append("</td>").
+                                                append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbKamar.getValueAt(i,8).toString()))).append("</td>").
                                                 append("<td valign='top'>").append(tbKamar.getValueAt(i,9).toString()).append("</td>").
                                                 append("<td valign='top'>").append(tbKamar.getValueAt(i,10).toString()).append("</td>").
                                                 append("<td valign='top'>").append(tbKamar.getValueAt(i,11).toString()).append("</td>").
@@ -1279,8 +1279,8 @@ private void BtnCetakActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                                                 append("<td valign='top'>").append(tbKamar.getValueAt(i,4).toString()).append("</td>").
                                                 append("<td valign='top'>").append(tbKamar.getValueAt(i,5).toString()).append("</td>").
                                                 append("<td valign='top'>").append(tbKamar.getValueAt(i,6).toString()).append("</td>").
-                                                append("<td valign='top'>").append(tbKamar.getValueAt(i,7).toString()).append("</td>").
-                                                append("<td valign='top'>").append(tbKamar.getValueAt(i,8).toString()).append("</td>").
+                                                append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbKamar.getValueAt(i,7).toString()))).append("</td>").
+                                                append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbKamar.getValueAt(i,8).toString()))).append("</td>").
                                                 append("<td valign='top'>").append(tbKamar.getValueAt(i,9).toString()).append("</td>").
                                                 append("<td valign='top'>").append(tbKamar.getValueAt(i,10).toString()).append("</td>").
                                                 append("<td valign='top'>").append(tbKamar.getValueAt(i,11).toString()).append("</td>").
@@ -1311,7 +1311,7 @@ private void BtnCetakActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                                 "\"Dari\";\"\";\"Ke\";\"\";\"Barang\";\"\";\"Jml\";\"Harga\";\"Total\";\"Tgl.Mutasi\";\"Keterangan\";\"No.Batch\";\"No.Faktur\"\n"
                             );
                             for (int i = 0; i < tabMode.getRowCount(); i++) {
-                                htmlContent.append("\"").append(tbKamar.getValueAt(i,0).toString()).append("\";\"").append(tbKamar.getValueAt(i,1).toString()).append("\";\"").append(tbKamar.getValueAt(i,2).toString()).append("\";\"").append(tbKamar.getValueAt(i,3).toString()).append("\";\"").append(tbKamar.getValueAt(i,4).toString()).append("\";\"").append(tbKamar.getValueAt(i,5).toString()).append("\";\"").append(tbKamar.getValueAt(i,6).toString()).append("\";\"").append(tbKamar.getValueAt(i,7).toString()).append("\";\"").append(tbKamar.getValueAt(i,8).toString()).append("\";\"").append(tbKamar.getValueAt(i,9).toString()).append("\";\"").append(tbKamar.getValueAt(i,10).toString()).append("\";\"").append(tbKamar.getValueAt(i,11).toString()).append("\";\"").append(tbKamar.getValueAt(i,12).toString()).append("\"\n");
+                                htmlContent.append("\"").append(tbKamar.getValueAt(i,0).toString()).append("\";\"").append(tbKamar.getValueAt(i,1).toString()).append("\";\"").append(tbKamar.getValueAt(i,2).toString()).append("\";\"").append(tbKamar.getValueAt(i,3).toString()).append("\";\"").append(tbKamar.getValueAt(i,4).toString()).append("\";\"").append(tbKamar.getValueAt(i,5).toString()).append("\";\"").append(tbKamar.getValueAt(i,6).toString()).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbKamar.getValueAt(i,7).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbKamar.getValueAt(i,8).toString()))).append("\";\"").append(tbKamar.getValueAt(i,9).toString()).append("\";\"").append(tbKamar.getValueAt(i,10).toString()).append("\";\"").append(tbKamar.getValueAt(i,11).toString()).append("\";\"").append(tbKamar.getValueAt(i,12).toString()).append("\"\n");
                             }
                             f = new File("TransaksiMutasiObatAlkesBHP.csv");
                             bw = new BufferedWriter(new FileWriter(f));

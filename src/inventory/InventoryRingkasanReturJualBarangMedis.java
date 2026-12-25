@@ -859,7 +859,7 @@ public class InventoryRingkasanReturJualBarangMedis extends javax.swing.JDialog 
                                             append("<td valign='top'>").append(tbRetur.getValueAt(i,2).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbRetur.getValueAt(i,3).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbRetur.getValueAt(i,4).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbRetur.getValueAt(i,5).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbRetur.getValueAt(i,5).toString()))).append("</td>").
                                             append("<td valign='top'>").append(tbRetur.getValueAt(i,6).toString()).append("</td>").
                                         append("</tr>");
                         }
@@ -907,7 +907,7 @@ public class InventoryRingkasanReturJualBarangMedis extends javax.swing.JDialog 
                                             append("<td valign='top'>").append(tbRetur.getValueAt(i,2).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbRetur.getValueAt(i,3).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbRetur.getValueAt(i,4).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbRetur.getValueAt(i,5).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbRetur.getValueAt(i,5).toString()))).append("</td>").
                                             append("<td valign='top'>").append(tbRetur.getValueAt(i,6).toString()).append("</td>").
                                         append("</tr>");
                         }
@@ -955,7 +955,7 @@ public class InventoryRingkasanReturJualBarangMedis extends javax.swing.JDialog 
                                             append("<td valign='top'>").append(tbRetur.getValueAt(i,2).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbRetur.getValueAt(i,3).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbRetur.getValueAt(i,4).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbRetur.getValueAt(i,5).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbRetur.getValueAt(i,5).toString()))).append("</td>").
                                             append("<td valign='top'>").append(tbRetur.getValueAt(i,6).toString()).append("</td>").
                                         append("</tr>");
                         }
@@ -983,7 +983,7 @@ public class InventoryRingkasanReturJualBarangMedis extends javax.swing.JDialog 
                             "\"Kode Barang\";\"Nama Barang\";\"Satuan\";\"Jenis\";\"Jumlah\";\"Total\";\"Kode Sat\"\n"
                         );
                         for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append("\"").append(tbRetur.getValueAt(i,0).toString()).append("\";\"").append(tbRetur.getValueAt(i,1).toString()).append("\";\"").append(tbRetur.getValueAt(i,2).toString()).append("\";\"").append(tbRetur.getValueAt(i,3).toString()).append("\";\"").append(tbRetur.getValueAt(i,4).toString()).append("\";\"").append(tbRetur.getValueAt(i,5).toString()).append("\";\"").append(tbRetur.getValueAt(i,6).toString()).append("\"\n");
+                            htmlContent.append("\"").append(tbRetur.getValueAt(i,0).toString()).append("\";\"").append(tbRetur.getValueAt(i,1).toString()).append("\";\"").append(tbRetur.getValueAt(i,2).toString()).append("\";\"").append(tbRetur.getValueAt(i,3).toString()).append("\";\"").append(tbRetur.getValueAt(i,4).toString()).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbRetur.getValueAt(i,5).toString()))).append("\";\"").append(tbRetur.getValueAt(i,6).toString()).append("\"\n");
                         }
                         f = new File("LaporanRingkasanReturDariPembeliObatAlkesBHPMedis.csv");
                         bw = new BufferedWriter(new FileWriter(f));

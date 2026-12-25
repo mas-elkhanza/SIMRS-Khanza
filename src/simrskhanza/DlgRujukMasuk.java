@@ -1163,7 +1163,7 @@ public final class DlgRujukMasuk extends javax.swing.JDialog {
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,8).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,9).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,10).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbObat.getValueAt(i,11).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbObat.getValueAt(i,11).toString()))).append("</td>").
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,12).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,13).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,14).toString()).append("</td>").
@@ -1239,7 +1239,7 @@ public final class DlgRujukMasuk extends javax.swing.JDialog {
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,8).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,9).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,10).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbObat.getValueAt(i,11).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbObat.getValueAt(i,11).toString()))).append("</td>").
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,12).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,13).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,14).toString()).append("</td>").
@@ -1315,7 +1315,7 @@ public final class DlgRujukMasuk extends javax.swing.JDialog {
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,8).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,9).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,10).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbObat.getValueAt(i,11).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbObat.getValueAt(i,11).toString()))).append("</td>").
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,12).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,13).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,14).toString()).append("</td>").
@@ -1352,7 +1352,7 @@ public final class DlgRujukMasuk extends javax.swing.JDialog {
                             "\"Perujuk/Rujukan\";\"Alamat Perujuk\";\"No.Rujuk\";\"No.Rawat\";\"No.R.M.\";\"Nama Pasien\";\"Alamat\";\"Umur\";\"Tgl.Masuk\";\"Tgl.Keluar\";\"JM.Perujuk\";\"Diagnosa Awal\";\"Diagnosa Akhir\";\"Status\";\"Dokter Perujuk\";\"Kategori Rujuk\";\"Poli Rujukan\";\"No.Balasan\";\"Keterangan\";\"Kode Penyakit\";\"Nama Penyakit\"\n"
                         );
                         for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append("\"").append(tbObat.getValueAt(i,1).toString()).append("\";\"").append(tbObat.getValueAt(i,2).toString()).append("\";\"").append(tbObat.getValueAt(i,3).toString()).append("\";\"").append(tbObat.getValueAt(i,4).toString()).append("\";\"").append(tbObat.getValueAt(i,5).toString()).append("\";\"").append(tbObat.getValueAt(i,6).toString()).append("\";\"").append(tbObat.getValueAt(i,7).toString()).append("\";\"").append(tbObat.getValueAt(i,8).toString()).append("\";\"").append(tbObat.getValueAt(i,9).toString()).append("\";\"").append(tbObat.getValueAt(i,10).toString()).append("\";\"").append(tbObat.getValueAt(i,11).toString()).append("\";\"").append(tbObat.getValueAt(i,12).toString()).append("\";\"").append(tbObat.getValueAt(i,13).toString()).append("\";\"").append(tbObat.getValueAt(i,14).toString()).append("\";\"").append(tbObat.getValueAt(i,15).toString()).append("\";\"").append(tbObat.getValueAt(i,16).toString()).append("\";\"").append(tbObat.getValueAt(i,17).toString()).append("\";\"").append(tbObat.getValueAt(i,18).toString()).append("\";\"").append(tbObat.getValueAt(i,19).toString()).append("\";\"").append(tbObat.getValueAt(i,20).toString()).append("\";\"").append(tbObat.getValueAt(i,21).toString()).append("\"\n");
+                            htmlContent.append("\"").append(tbObat.getValueAt(i,1).toString()).append("\";\"").append(tbObat.getValueAt(i,2).toString()).append("\";\"").append(tbObat.getValueAt(i,3).toString()).append("\";\"").append(tbObat.getValueAt(i,4).toString()).append("\";\"").append(tbObat.getValueAt(i,5).toString()).append("\";\"").append(tbObat.getValueAt(i,6).toString()).append("\";\"").append(tbObat.getValueAt(i,7).toString()).append("\";\"").append(tbObat.getValueAt(i,8).toString()).append("\";\"").append(tbObat.getValueAt(i,9).toString()).append("\";\"").append(tbObat.getValueAt(i,10).toString()).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbObat.getValueAt(i,11).toString()))).append("\";\"").append(tbObat.getValueAt(i,12).toString()).append("\";\"").append(tbObat.getValueAt(i,13).toString()).append("\";\"").append(tbObat.getValueAt(i,14).toString()).append("\";\"").append(tbObat.getValueAt(i,15).toString()).append("\";\"").append(tbObat.getValueAt(i,16).toString()).append("\";\"").append(tbObat.getValueAt(i,17).toString()).append("\";\"").append(tbObat.getValueAt(i,18).toString()).append("\";\"").append(tbObat.getValueAt(i,19).toString()).append("\";\"").append(tbObat.getValueAt(i,20).toString()).append("\";\"").append(tbObat.getValueAt(i,21).toString()).append("\"\n");
                         }
                         f = new File("DataRujukanYangMasuk.csv");
                         bw = new BufferedWriter(new FileWriter(f));

@@ -685,11 +685,11 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                             append("<td valign='top'>").append(Objects.toString(tbDokter.getValueAt(i,5),"")).append("</td>").
                                             append("<td valign='top'>").append(Objects.toString(tbDokter.getValueAt(i,6),"")).append("</td>").
                                             append("<td valign='top'>").append(Objects.toString(tbDokter.getValueAt(i,7),"")).append("</td>").
-                                            append("<td valign='top'>").append(Objects.toString(tbDokter.getValueAt(i,8),"")).append("</td>").
-                                            append("<td valign='top'>").append(Objects.toString(tbDokter.getValueAt(i,9),"")).append("</td>").
+                                            append("<td valign='top'>").append(Objects.toString(tbDokter.getValueAt(i,8),"").equals("")?"":Valid.SetAngka(Valid.SetAngka(Objects.toString(tbDokter.getValueAt(i,8),"")))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(Objects.toString(tbDokter.getValueAt(i,9),"")))).append("</td>").
                                             append("<td valign='top'>").append(Objects.toString(tbDokter.getValueAt(i,10),"")).append("</td>").
-                                            append("<td valign='top'>").append(Objects.toString(tbDokter.getValueAt(i,11),"")).append("</td>").
-                                            append("<td valign='top'>").append(Objects.toString(tbDokter.getValueAt(i,12),"")).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(Objects.toString(tbDokter.getValueAt(i,11),"")))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(Objects.toString(tbDokter.getValueAt(i,12),"")))).append("</td>").
                                         append("</tr>");
                         }
                         LoadHTML.setText(
@@ -745,11 +745,11 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                             append("<td valign='top'>").append(Objects.toString(tbDokter.getValueAt(i,5),"")).append("</td>").
                                             append("<td valign='top'>").append(Objects.toString(tbDokter.getValueAt(i,6),"")).append("</td>").
                                             append("<td valign='top'>").append(Objects.toString(tbDokter.getValueAt(i,7),"")).append("</td>").
-                                            append("<td valign='top'>").append(Objects.toString(tbDokter.getValueAt(i,8),"")).append("</td>").
-                                            append("<td valign='top'>").append(Objects.toString(tbDokter.getValueAt(i,9),"")).append("</td>").
+                                            append("<td valign='top'>").append(Objects.toString(tbDokter.getValueAt(i,8),"").equals("")?"":Valid.SetAngka(Valid.SetAngka(Objects.toString(tbDokter.getValueAt(i,8),"")))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(Objects.toString(tbDokter.getValueAt(i,9),"")))).append("</td>").
                                             append("<td valign='top'>").append(Objects.toString(tbDokter.getValueAt(i,10),"")).append("</td>").
-                                            append("<td valign='top'>").append(Objects.toString(tbDokter.getValueAt(i,11),"")).append("</td>").
-                                            append("<td valign='top'>").append(Objects.toString(tbDokter.getValueAt(i,12),"")).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(Objects.toString(tbDokter.getValueAt(i,11),"")))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(Objects.toString(tbDokter.getValueAt(i,12),"")))).append("</td>").
                                         append("</tr>");
                         }
                         LoadHTML.setText(
@@ -805,11 +805,11 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                             append("<td valign='top'>").append(Objects.toString(tbDokter.getValueAt(i,5),"")).append("</td>").
                                             append("<td valign='top'>").append(Objects.toString(tbDokter.getValueAt(i,6),"")).append("</td>").
                                             append("<td valign='top'>").append(Objects.toString(tbDokter.getValueAt(i,7),"")).append("</td>").
-                                            append("<td valign='top'>").append(Objects.toString(tbDokter.getValueAt(i,8),"")).append("</td>").
-                                            append("<td valign='top'>").append(Objects.toString(tbDokter.getValueAt(i,9),"")).append("</td>").
+                                            append("<td valign='top'>").append(Objects.toString(tbDokter.getValueAt(i,8),"").equals("")?"":Valid.SetAngka(Valid.SetAngka(Objects.toString(tbDokter.getValueAt(i,8),"")))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(Objects.toString(tbDokter.getValueAt(i,9),"")))).append("</td>").
                                             append("<td valign='top'>").append(Objects.toString(tbDokter.getValueAt(i,10),"")).append("</td>").
-                                            append("<td valign='top'>").append(Objects.toString(tbDokter.getValueAt(i,11),"")).append("</td>").
-                                            append("<td valign='top'>").append(Objects.toString(tbDokter.getValueAt(i,12),"")).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(Objects.toString(tbDokter.getValueAt(i,11),"")))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(Objects.toString(tbDokter.getValueAt(i,12),"")))).append("</td>").
                                         append("</tr>");
                         }
                         LoadHTML.setText(
@@ -836,7 +836,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                             "\"No.Faktur\";\"Suplier\";\"Petugas\";\"Tgl.Beli\";\"Kode Barang\";\"Barang\";\"Satuan\";\"Jml.Beli\";\"Harga Beli(Rp)\";\"SubTotal(Rp)\";\"Disk(%)\";\"Bsr.Disk(Rp)\";\"Total(Rp)\"\n"
                         );
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
-                            htmlContent.append("\"").append(Objects.toString(tbDokter.getValueAt(i,0),"")).append("\";\"").append(Objects.toString(tbDokter.getValueAt(i,1),"")).append("\";\"").append(Objects.toString(tbDokter.getValueAt(i,2),"")).append("\";\"").append(Objects.toString(tbDokter.getValueAt(i,3),"")).append("\";\"").append(Objects.toString(tbDokter.getValueAt(i,4),"")).append("\";\"").append(Objects.toString(tbDokter.getValueAt(i,5),"")).append("\";\"").append(Objects.toString(tbDokter.getValueAt(i,6),"")).append("\";\"").append(Objects.toString(tbDokter.getValueAt(i,7),"")).append("\";\"").append(Objects.toString(tbDokter.getValueAt(i,8),"")).append("\";\"").append(Objects.toString(tbDokter.getValueAt(i,9),"")).append("\";\"").append(Objects.toString(tbDokter.getValueAt(i,10),"")).append("\";\"").append(Objects.toString(tbDokter.getValueAt(i,11),"")).append("\";\"").append(Objects.toString(tbDokter.getValueAt(i,12),"")).append("\"\n");
+                            htmlContent.append("\"").append(Objects.toString(tbDokter.getValueAt(i,0),"")).append("\";\"").append(Objects.toString(tbDokter.getValueAt(i,1),"")).append("\";\"").append(Objects.toString(tbDokter.getValueAt(i,2),"")).append("\";\"").append(Objects.toString(tbDokter.getValueAt(i,3),"")).append("\";\"").append(Objects.toString(tbDokter.getValueAt(i,4),"")).append("\";\"").append(Objects.toString(tbDokter.getValueAt(i,5),"")).append("\";\"").append(Objects.toString(tbDokter.getValueAt(i,6),"")).append("\";\"").append(Objects.toString(tbDokter.getValueAt(i,7),"")).append("\";\"").append(Objects.toString(tbDokter.getValueAt(i,8),"").equals("")?"":Valid.SetAngka(Valid.SetAngka(Objects.toString(tbDokter.getValueAt(i,8),"")))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(Objects.toString(tbDokter.getValueAt(i,9),"")))).append("\";\"").append(Objects.toString(tbDokter.getValueAt(i,10),"")).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(Objects.toString(tbDokter.getValueAt(i,11),"")))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(Objects.toString(tbDokter.getValueAt(i,12),"")))).append("\"\n");
                         }
                         f = new File("RekapPengadaanBarangDapurKeringBasah.csv");
                         bw = new BufferedWriter(new FileWriter(f));

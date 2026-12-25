@@ -821,8 +821,9 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     } 
                         
                     psnonrujukmati=koneksi.prepareStatement(
-                        "select count(operasi.kode_paket) from operasi,reg_periksa,pasien_mati where operasi.no_rawat not in(select rujuk_masuk.no_rawat from rujuk_masuk) "+
-                        "and reg_periksa.no_rkm_medis=pasien_mati.no_rkm_medis and operasi.kode_paket=? and operasi.tgl_operasi between ? and ? "
+                        "select count(operasi.kode_paket) from operasi inner join reg_periksa on operasi.no_rawat=reg_periksa.no_rawat "+
+                        "inner join pasien_mati on reg_periksa.no_rkm_medis=pasien_mati.no_rkm_medis where operasi.no_rawat not in(select rujuk_masuk.no_rawat from rujuk_masuk) "+
+                        "and operasi.kode_paket=? and operasi.tgl_operasi between ? and ? "
                     );
                     try{
                         psnonrujukmati.setString(1,rs.getString("kode_paket"));

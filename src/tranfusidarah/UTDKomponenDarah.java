@@ -754,12 +754,12 @@ public class UTDKomponenDarah extends javax.swing.JDialog {
                                             append("<td valign='top'>").append(tbKomponen.getValueAt(i,0).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbKomponen.getValueAt(i,1).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbKomponen.getValueAt(i,2).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbKomponen.getValueAt(i,3).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbKomponen.getValueAt(i,4).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbKomponen.getValueAt(i,5).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbKomponen.getValueAt(i,6).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbKomponen.getValueAt(i,7).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbKomponen.getValueAt(i,8).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbKomponen.getValueAt(i,3).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbKomponen.getValueAt(i,4).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbKomponen.getValueAt(i,5).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbKomponen.getValueAt(i,6).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbKomponen.getValueAt(i,7).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbKomponen.getValueAt(i,8).toString()))).append("</td>").
                                         append("</tr>");
                         }
                         LoadHTML.setText(
@@ -806,12 +806,12 @@ public class UTDKomponenDarah extends javax.swing.JDialog {
                                             append("<td valign='top'>").append(tbKomponen.getValueAt(i,0).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbKomponen.getValueAt(i,1).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbKomponen.getValueAt(i,2).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbKomponen.getValueAt(i,3).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbKomponen.getValueAt(i,4).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbKomponen.getValueAt(i,5).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbKomponen.getValueAt(i,6).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbKomponen.getValueAt(i,7).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbKomponen.getValueAt(i,8).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbKomponen.getValueAt(i,3).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbKomponen.getValueAt(i,4).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbKomponen.getValueAt(i,5).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbKomponen.getValueAt(i,6).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbKomponen.getValueAt(i,7).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbKomponen.getValueAt(i,8).toString()))).append("</td>").
                                         append("</tr>");
                         }
                         LoadHTML.setText(
@@ -858,12 +858,12 @@ public class UTDKomponenDarah extends javax.swing.JDialog {
                                             append("<td valign='top'>").append(tbKomponen.getValueAt(i,0).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbKomponen.getValueAt(i,1).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbKomponen.getValueAt(i,2).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbKomponen.getValueAt(i,3).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbKomponen.getValueAt(i,4).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbKomponen.getValueAt(i,5).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbKomponen.getValueAt(i,6).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbKomponen.getValueAt(i,7).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbKomponen.getValueAt(i,8).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbKomponen.getValueAt(i,3).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbKomponen.getValueAt(i,4).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbKomponen.getValueAt(i,5).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbKomponen.getValueAt(i,6).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbKomponen.getValueAt(i,7).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbKomponen.getValueAt(i,8).toString()))).append("</td>").
                                         append("</tr>");
                         }
                         LoadHTML.setText(
@@ -890,7 +890,7 @@ public class UTDKomponenDarah extends javax.swing.JDialog {
                             "\"Kode\";\"Nama Komponen\";\"Lama(Hari)\";\"Jasa Sarana\";\"Paket BHP\";\"KSO\";\"Manajemen\";\"Total\";\"Pembatalan\"\n"
                         );
                         for(i=0;i<tabModeKomponen.getRowCount();i++){
-                            htmlContent.append("\"").append(tbKomponen.getValueAt(i,0).toString()).append("\";\"").append(tbKomponen.getValueAt(i,1).toString()).append("\";\"").append(tbKomponen.getValueAt(i,2).toString()).append("\";\"").append(tbKomponen.getValueAt(i,3).toString()).append("\";\"").append(tbKomponen.getValueAt(i,4).toString()).append("\";\"").append(tbKomponen.getValueAt(i,5).toString()).append("\";\"").append(tbKomponen.getValueAt(i,6).toString()).append("\";\"").append(tbKomponen.getValueAt(i,7).toString()).append("\";\"").append(tbKomponen.getValueAt(i,8).toString()).append("\"\n");
+                            htmlContent.append("\"").append(tbKomponen.getValueAt(i,0).toString()).append("\";\"").append(tbKomponen.getValueAt(i,1).toString()).append("\";\"").append(tbKomponen.getValueAt(i,2).toString()).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbKomponen.getValueAt(i,3).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbKomponen.getValueAt(i,4).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbKomponen.getValueAt(i,5).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbKomponen.getValueAt(i,6).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbKomponen.getValueAt(i,7).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbKomponen.getValueAt(i,8).toString()))).append("\"\n");
                         }
                         f = new File("DataKomponenDarah.csv");
                         bw = new BufferedWriter(new FileWriter(f));

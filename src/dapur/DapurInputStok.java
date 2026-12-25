@@ -1017,12 +1017,12 @@ private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
                                             append("<td valign='top'>").append(tbDokter.getValueAt(i,2).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbDokter.getValueAt(i,3).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbDokter.getValueAt(i,4).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbDokter.getValueAt(i,5).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,5).toString()))).append("</td>").
                                             append("<td valign='top'>").append(tbDokter.getValueAt(i,6).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbDokter.getValueAt(i,7).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbDokter.getValueAt(i,8).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,8).toString()))).append("</td>").
                                             append("<td valign='top'>").append(tbDokter.getValueAt(i,9).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbDokter.getValueAt(i,10).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,10).toString()))).append("</td>").
                                         append("</tr>");
                         }
                         LoadHTML.setText(
@@ -1073,12 +1073,12 @@ private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
                                             append("<td valign='top'>").append(tbDokter.getValueAt(i,2).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbDokter.getValueAt(i,3).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbDokter.getValueAt(i,4).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbDokter.getValueAt(i,5).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,5).toString()))).append("</td>").
                                             append("<td valign='top'>").append(tbDokter.getValueAt(i,6).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbDokter.getValueAt(i,7).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbDokter.getValueAt(i,8).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,8).toString()))).append("</td>").
                                             append("<td valign='top'>").append(tbDokter.getValueAt(i,9).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbDokter.getValueAt(i,10).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,10).toString()))).append("</td>").
                                         append("</tr>");
                         }
                         LoadHTML.setText(
@@ -1129,12 +1129,12 @@ private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
                                             append("<td valign='top'>").append(tbDokter.getValueAt(i,2).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbDokter.getValueAt(i,3).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbDokter.getValueAt(i,4).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbDokter.getValueAt(i,5).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,5).toString()))).append("</td>").
                                             append("<td valign='top'>").append(tbDokter.getValueAt(i,6).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbDokter.getValueAt(i,7).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbDokter.getValueAt(i,8).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,8).toString()))).append("</td>").
                                             append("<td valign='top'>").append(tbDokter.getValueAt(i,9).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbDokter.getValueAt(i,10).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,10).toString()))).append("</td>").
                                         append("</tr>");
                         }
                         LoadHTML.setText(
@@ -1161,7 +1161,7 @@ private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
                             "\"Real\";\"Kode Barang\";\"Nama Barang\";\"Kategori\";\"Satuan\";\"Harga\";\"Stok\";\"Selisih\";\"Nominal Hilang(Rp)\";\"Lebih\";\"Nominal Lebih(Rp)\"\n"
                         );
                         for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append("\"").append(tbDokter.getValueAt(i,0).toString()).append("\";\"").append(tbDokter.getValueAt(i,1).toString()).append("\";\"").append(tbDokter.getValueAt(i,2).toString()).append("\";\"").append(tbDokter.getValueAt(i,3).toString()).append("\";\"").append(tbDokter.getValueAt(i,4).toString()).append("\";\"").append(tbDokter.getValueAt(i,5).toString()).append("\";\"").append(tbDokter.getValueAt(i,6).toString()).append("\";\"").append(tbDokter.getValueAt(i,7).toString()).append("\";\"").append(tbDokter.getValueAt(i,8).toString()).append("\";\"").append(tbDokter.getValueAt(i,9).toString()).append("\";\"").append(tbDokter.getValueAt(i,10).toString()).append("\"\n");
+                            htmlContent.append("\"").append(tbDokter.getValueAt(i,0).toString()).append("\";\"").append(tbDokter.getValueAt(i,1).toString()).append("\";\"").append(tbDokter.getValueAt(i,2).toString()).append("\";\"").append(tbDokter.getValueAt(i,3).toString()).append("\";\"").append(tbDokter.getValueAt(i,4).toString()).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,5).toString()))).append("\";\"").append(tbDokter.getValueAt(i,6).toString()).append("\";\"").append(tbDokter.getValueAt(i,7).toString()).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,8).toString()))).append("\";\"").append(tbDokter.getValueAt(i,9).toString()).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,10).toString()))).append("\"\n");
                         }
                         f = new File("DataPersediaanStokBarangDapurKeringBasah.csv");
                         bw = new BufferedWriter(new FileWriter(f));

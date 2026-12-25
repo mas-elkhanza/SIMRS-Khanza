@@ -369,9 +369,9 @@ public final class TokoPenjualanHarian extends javax.swing.JDialog {
                                             append("<td valign='top'>").append(tbBangsal.getValueAt(i,3).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbBangsal.getValueAt(i,4).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbBangsal.getValueAt(i,5).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,6).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,7).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,8).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,6).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,7).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,8).toString()))).append("</td>").
                                             append("<td valign='top'>").append(tbBangsal.getValueAt(i,9).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbBangsal.getValueAt(i,10).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbBangsal.getValueAt(i,11).toString()).append("</td>").
@@ -427,9 +427,9 @@ public final class TokoPenjualanHarian extends javax.swing.JDialog {
                                             append("<td valign='top'>").append(tbBangsal.getValueAt(i,3).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbBangsal.getValueAt(i,4).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbBangsal.getValueAt(i,5).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,6).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,7).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,8).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,6).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,7).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,8).toString()))).append("</td>").
                                             append("<td valign='top'>").append(tbBangsal.getValueAt(i,9).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbBangsal.getValueAt(i,10).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbBangsal.getValueAt(i,11).toString()).append("</td>").
@@ -485,9 +485,9 @@ public final class TokoPenjualanHarian extends javax.swing.JDialog {
                                             append("<td valign='top'>").append(tbBangsal.getValueAt(i,3).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbBangsal.getValueAt(i,4).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbBangsal.getValueAt(i,5).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,6).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,7).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,8).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,6).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,7).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,8).toString()))).append("</td>").
                                             append("<td valign='top'>").append(tbBangsal.getValueAt(i,9).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbBangsal.getValueAt(i,10).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbBangsal.getValueAt(i,11).toString()).append("</td>").
@@ -517,7 +517,7 @@ public final class TokoPenjualanHarian extends javax.swing.JDialog {
                             "\"No.Nota\";\"Tanggal\";\"NIP\";\"Petugas\";\"No.Member\";\"Nama Member\";\"Ongkir\";\"PPN\";\"Total\";\"Jenis Jual\";\"Pembayaran\";\"Keterangan\"\n"
                         );
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
-                            htmlContent.append("\"").append(tbBangsal.getValueAt(i,0).toString()).append("\";\"").append(tbBangsal.getValueAt(i,1).toString()).append("\";\"").append(tbBangsal.getValueAt(i,2).toString()).append("\";\"").append(tbBangsal.getValueAt(i,3).toString()).append("\";\"").append(tbBangsal.getValueAt(i,4).toString()).append("\";\"").append(tbBangsal.getValueAt(i,5).toString()).append("\";\"").append(tbBangsal.getValueAt(i,6).toString()).append("\";\"").append(tbBangsal.getValueAt(i,7).toString()).append("\";\"").append(tbBangsal.getValueAt(i,8).toString()).append("\";\"").append(tbBangsal.getValueAt(i,9).toString()).append("\";\"").append(tbBangsal.getValueAt(i,10).toString()).append("\";\"").append(tbBangsal.getValueAt(i,11).toString()).append("\"\n");
+                            htmlContent.append("\"").append(tbBangsal.getValueAt(i,0).toString()).append("\";\"").append(tbBangsal.getValueAt(i,1).toString()).append("\";\"").append(tbBangsal.getValueAt(i,2).toString()).append("\";\"").append(tbBangsal.getValueAt(i,3).toString()).append("\";\"").append(tbBangsal.getValueAt(i,4).toString()).append("\";\"").append(tbBangsal.getValueAt(i,5).toString()).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,6).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,7).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,8).toString()))).append("\";\"").append(tbBangsal.getValueAt(i,9).toString()).append("\";\"").append(tbBangsal.getValueAt(i,10).toString()).append("\";\"").append(tbBangsal.getValueAt(i,11).toString()).append("\"\n");
                         }
                         f = new File("DataPenjualanHarianToko.csv");
                         bw = new BufferedWriter(new FileWriter(f));

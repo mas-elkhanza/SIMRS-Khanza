@@ -716,8 +716,8 @@ public final class DlgPoli extends javax.swing.JDialog {
                             htmlContent.append("<tr class='isi'>").
                                             append("<td valign='top'>").append(tbKamar.getValueAt(i,1).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbKamar.getValueAt(i,2).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbKamar.getValueAt(i,3).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbKamar.getValueAt(i,4).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbKamar.getValueAt(i,3).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbKamar.getValueAt(i,4).toString()))).append("</td>").
                                         append("</tr>");
                         }
                         LoadHTML.setText(
@@ -758,8 +758,8 @@ public final class DlgPoli extends javax.swing.JDialog {
                             htmlContent.append("<tr class='isi'>").
                                             append("<td valign='top'>").append(tbKamar.getValueAt(i,1).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbKamar.getValueAt(i,2).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbKamar.getValueAt(i,3).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbKamar.getValueAt(i,4).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbKamar.getValueAt(i,3).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbKamar.getValueAt(i,4).toString()))).append("</td>").
                                         append("</tr>");
                         }
                         LoadHTML.setText(
@@ -800,8 +800,8 @@ public final class DlgPoli extends javax.swing.JDialog {
                             htmlContent.append("<tr class='isi'>").
                                             append("<td valign='top'>").append(tbKamar.getValueAt(i,1).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbKamar.getValueAt(i,2).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbKamar.getValueAt(i,3).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbKamar.getValueAt(i,4).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbKamar.getValueAt(i,3).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbKamar.getValueAt(i,4).toString()))).append("</td>").
                                         append("</tr>");
                         }
                         LoadHTML.setText(
@@ -828,7 +828,7 @@ public final class DlgPoli extends javax.swing.JDialog {
                             "\"Kode Unit\";\"Nama Unit\";\"Registrasi Baru\";\"Registrasi Lama\"\n"
                         );
                         for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append("\"").append(tbKamar.getValueAt(i,1).toString()).append("\";\"").append(tbKamar.getValueAt(i,2).toString()).append("\";\"").append(tbKamar.getValueAt(i,3).toString()).append("\";\"").append(tbKamar.getValueAt(i,4).toString()).append("\"\n");
+                            htmlContent.append("\"").append(tbKamar.getValueAt(i,1).toString()).append("\";\"").append(tbKamar.getValueAt(i,2).toString()).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbKamar.getValueAt(i,3).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbKamar.getValueAt(i,4).toString()))).append("\"\n");
                         }
                         f = new File("DataUnit.csv");
                         bw = new BufferedWriter(new FileWriter(f));

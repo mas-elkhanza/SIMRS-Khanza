@@ -510,7 +510,7 @@ public class GrafikPengajuanAsetUrgensi extends javax.swing.JDialog {
                                             append("<td valign='top'>").append(tbBangsal.getValueAt(i,0).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbBangsal.getValueAt(i,1).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbBangsal.getValueAt(i,2).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,3).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,3).toString()))).append("</td>").
                                             append("<td valign='top'>").append(tbBangsal.getValueAt(i,4).toString()).append("</td>").
                                         append("</tr>");
                         }
@@ -554,7 +554,7 @@ public class GrafikPengajuanAsetUrgensi extends javax.swing.JDialog {
                                             append("<td valign='top'>").append(tbBangsal.getValueAt(i,0).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbBangsal.getValueAt(i,1).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbBangsal.getValueAt(i,2).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,3).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,3).toString()))).append("</td>").
                                             append("<td valign='top'>").append(tbBangsal.getValueAt(i,4).toString()).append("</td>").
                                         append("</tr>");
                         }
@@ -598,7 +598,7 @@ public class GrafikPengajuanAsetUrgensi extends javax.swing.JDialog {
                                             append("<td valign='top'>").append(tbBangsal.getValueAt(i,0).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbBangsal.getValueAt(i,1).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbBangsal.getValueAt(i,2).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,3).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,3).toString()))).append("</td>").
                                             append("<td valign='top'>").append(tbBangsal.getValueAt(i,4).toString()).append("</td>").
                                         append("</tr>");
                         }
@@ -626,7 +626,7 @@ public class GrafikPengajuanAsetUrgensi extends javax.swing.JDialog {
                             "\"Urgensi\";\"Jumlah Pengajuan\";\"Persentase Jumlah(%)\";\"Nilai Pengajuan\";\"Persentase Nilai(%)\"\n"
                         );
                         for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append("\"").append(tbBangsal.getValueAt(i,0).toString()).append("\";\"").append(tbBangsal.getValueAt(i,1).toString()).append("\";\"").append(tbBangsal.getValueAt(i,2).toString()).append("\";\"").append(tbBangsal.getValueAt(i,3).toString()).append("\";\"").append(tbBangsal.getValueAt(i,4).toString()).append("\"\n");
+                            htmlContent.append("\"").append(tbBangsal.getValueAt(i,0).toString()).append("\";\"").append(tbBangsal.getValueAt(i,1).toString()).append("\";\"").append(tbBangsal.getValueAt(i,2).toString()).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,3).toString()))).append("\";\"").append(tbBangsal.getValueAt(i,4).toString()).append("\"\n");
                         }
                         f = new File("LaporanPengajuanAsetInventarisPerUrgensi.csv");
                         bw = new BufferedWriter(new FileWriter(f));

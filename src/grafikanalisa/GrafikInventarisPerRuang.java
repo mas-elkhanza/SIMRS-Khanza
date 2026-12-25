@@ -488,7 +488,7 @@ public class GrafikInventarisPerRuang extends javax.swing.JDialog {
                                             append("<td valign='top'>").append(tbBangsal.getValueAt(i,0).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbBangsal.getValueAt(i,1).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbBangsal.getValueAt(i,2).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,3).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,3).toString()))).append("</td>").
                                             append("<td valign='top'>").append(tbBangsal.getValueAt(i,4).toString()).append("</td>").
                                         append("</tr>");
                         }
@@ -532,7 +532,7 @@ public class GrafikInventarisPerRuang extends javax.swing.JDialog {
                                             append("<td valign='top'>").append(tbBangsal.getValueAt(i,0).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbBangsal.getValueAt(i,1).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbBangsal.getValueAt(i,2).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,3).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,3).toString()))).append("</td>").
                                             append("<td valign='top'>").append(tbBangsal.getValueAt(i,4).toString()).append("</td>").
                                         append("</tr>");
                         }
@@ -576,7 +576,7 @@ public class GrafikInventarisPerRuang extends javax.swing.JDialog {
                                             append("<td valign='top'>").append(tbBangsal.getValueAt(i,0).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbBangsal.getValueAt(i,1).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbBangsal.getValueAt(i,2).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,3).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,3).toString()))).append("</td>").
                                             append("<td valign='top'>").append(tbBangsal.getValueAt(i,4).toString()).append("</td>").
                                         append("</tr>");
                         }
@@ -604,7 +604,7 @@ public class GrafikInventarisPerRuang extends javax.swing.JDialog {
                             "\"Nama Ruang\";\"Jumlah\";\"Persentase(%)\";\"Nilai Aset\";\"Nilai Aset(%)\"\n"
                         );
                         for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append("\"").append(tbBangsal.getValueAt(i,0).toString()).append("\";\"").append(tbBangsal.getValueAt(i,1).toString()).append("\";\"").append(tbBangsal.getValueAt(i,2).toString()).append("\";\"").append(tbBangsal.getValueAt(i,3).toString()).append("\";\"").append(tbBangsal.getValueAt(i,4).toString()).append("\"\n");
+                            htmlContent.append("\"").append(tbBangsal.getValueAt(i,0).toString()).append("\";\"").append(tbBangsal.getValueAt(i,1).toString()).append("\";\"").append(tbBangsal.getValueAt(i,2).toString()).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,3).toString()))).append("\";\"").append(tbBangsal.getValueAt(i,4).toString()).append("\"\n");
                         }
                         f = new File("LaporanJumlahInventarisPerRuangInventaris.csv");
                         bw = new BufferedWriter(new FileWriter(f));

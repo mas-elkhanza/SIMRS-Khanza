@@ -702,8 +702,8 @@ public final class DlgResepPulang extends javax.swing.JDialog {
                                             append("<td valign='top'>").append(tbResep.getValueAt(i,3).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbResep.getValueAt(i,4).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbResep.getValueAt(i,5).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbResep.getValueAt(i,6).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbResep.getValueAt(i,7).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbResep.getValueAt(i,6).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbResep.getValueAt(i,7).toString()))).append("</td>").
                                             append("<td valign='top'>").append(tbResep.getValueAt(i,8).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbResep.getValueAt(i,9).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbResep.getValueAt(i,10).toString()).append("</td>").
@@ -760,8 +760,8 @@ public final class DlgResepPulang extends javax.swing.JDialog {
                                             append("<td valign='top'>").append(tbResep.getValueAt(i,3).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbResep.getValueAt(i,4).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbResep.getValueAt(i,5).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbResep.getValueAt(i,6).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbResep.getValueAt(i,7).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbResep.getValueAt(i,6).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbResep.getValueAt(i,7).toString()))).append("</td>").
                                             append("<td valign='top'>").append(tbResep.getValueAt(i,8).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbResep.getValueAt(i,9).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbResep.getValueAt(i,10).toString()).append("</td>").
@@ -818,8 +818,8 @@ public final class DlgResepPulang extends javax.swing.JDialog {
                                             append("<td valign='top'>").append(tbResep.getValueAt(i,3).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbResep.getValueAt(i,4).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbResep.getValueAt(i,5).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbResep.getValueAt(i,6).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbResep.getValueAt(i,7).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbResep.getValueAt(i,6).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbResep.getValueAt(i,7).toString()))).append("</td>").
                                             append("<td valign='top'>").append(tbResep.getValueAt(i,8).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbResep.getValueAt(i,9).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbResep.getValueAt(i,10).toString()).append("</td>").
@@ -850,7 +850,7 @@ public final class DlgResepPulang extends javax.swing.JDialog {
                             "\"No.Rawat\";\"Tgl.Resep\";\"Jam\";\"Pasien\";\"Obat\";\"Jml\";\"Harga\";\"Total\";\"Dosis\";\"No.Batch\";\"No.Faktur\";\"Gudang\"\n"
                         );
                         for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append("\"").append(tbResep.getValueAt(i,0).toString()).append("\";\"").append(tbResep.getValueAt(i,1).toString()).append("\";\"").append(tbResep.getValueAt(i,2).toString()).append("\";\"").append(tbResep.getValueAt(i,3).toString()).append("\";\"").append(tbResep.getValueAt(i,4).toString()).append("\";\"").append(tbResep.getValueAt(i,5).toString()).append("\";\"").append(tbResep.getValueAt(i,6).toString()).append("\";\"").append(tbResep.getValueAt(i,7).toString()).append("\";\"").append(tbResep.getValueAt(i,8).toString()).append("\";\"").append(tbResep.getValueAt(i,9).toString()).append("\";\"").append(tbResep.getValueAt(i,10).toString()).append("\";\"").append(tbResep.getValueAt(i,11).toString()).append("\"\n");
+                            htmlContent.append("\"").append(tbResep.getValueAt(i,0).toString()).append("\";\"").append(tbResep.getValueAt(i,1).toString()).append("\";\"").append(tbResep.getValueAt(i,2).toString()).append("\";\"").append(tbResep.getValueAt(i,3).toString()).append("\";\"").append(tbResep.getValueAt(i,4).toString()).append("\";\"").append(tbResep.getValueAt(i,5).toString()).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbResep.getValueAt(i,6).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbResep.getValueAt(i,7).toString()))).append("\";\"").append(tbResep.getValueAt(i,8).toString()).append("\";\"").append(tbResep.getValueAt(i,9).toString()).append("\";\"").append(tbResep.getValueAt(i,10).toString()).append("\";\"").append(tbResep.getValueAt(i,11).toString()).append("\"\n");
                         }
                         f = new File("DataResepPulang.csv");
                         bw = new BufferedWriter(new FileWriter(f));

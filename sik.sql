@@ -51172,6 +51172,29 @@ INSERT INTO `zis_keterangan_kategori_phbs_penerima_dankes` VALUES ('001','Hijau'
 UNLOCK TABLES;
 
 --
+-- Table structure for table `zis_keterangan_kepemilikan_rumah_penerima_dankes`
+--
+
+DROP TABLE IF EXISTS `zis_keterangan_kepemilikan_rumah_penerima_dankes`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `zis_keterangan_kepemilikan_rumah_penerima_dankes` (
+  `kode` char(3) NOT NULL,
+  `keterangan` varchar(40) DEFAULT NULL,
+  PRIMARY KEY (`kode`)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `zis_keterangan_kepemilikan_rumah_penerima_dankes`
+--
+
+LOCK TABLES `zis_keterangan_kepemilikan_rumah_penerima_dankes` WRITE;
+/*!40000 ALTER TABLE `zis_keterangan_kepemilikan_rumah_penerima_dankes` DISABLE KEYS */;
+/*!40000 ALTER TABLE `zis_keterangan_kepemilikan_rumah_penerima_dankes` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `zis_keterangan_kursi_rumah_penerima_dankes`
 --
 
@@ -51347,4 +51370,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-25 21:09:52
+-- Dump completed on 2026-12-25 21:24:46

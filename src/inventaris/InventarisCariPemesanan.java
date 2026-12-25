@@ -1387,7 +1387,7 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                     " inner join petugas on inventaris_pemesanan.nip=petugas.nip "+
                     " inner join inventaris_detail_pesan on inventaris_pemesanan.no_faktur=inventaris_detail_pesan.no_faktur "+
                     " inner join inventaris_barang on inventaris_detail_pesan.kode_barang=inventaris_barang.kode_barang "+
-                    " inner join inventaris_jenis on inventaris_jenis.id_jenis=inventaris_jenis.id_jenis "+
+                    " inner join inventaris_jenis on inventaris_barang.id_jenis=inventaris_jenis.id_jenis "+
                     " inner join rekening as akunaset on akunaset.kd_rek=inventaris_pemesanan.kd_rek_aset "+
                     " where inventaris_pemesanan.tgl_pesan between ? and ? and inventaris_pemesanan.no_faktur like ? and inventaris_suplier.nama_suplier like ? and petugas.nama like ?  and inventaris_jenis.nama_jenis like ? and inventaris_barang.nama_barang like ? "+
                     (TCari.getText().trim().equals("")?"":"and (inventaris_pemesanan.no_faktur like ? or inventaris_pemesanan.kode_suplier like ? or inventaris_suplier.nama_suplier like ? or inventaris_pemesanan.nip like ? or petugas.nama like ? or "+

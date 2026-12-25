@@ -880,7 +880,7 @@ public final class TokoBayarPiutang extends javax.swing.JDialog {
                                             append("<td valign='top'>").append(tbKamar.getValueAt(i,0).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbKamar.getValueAt(i,1).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbKamar.getValueAt(i,2).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbKamar.getValueAt(i,3).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbKamar.getValueAt(i,3).toString()))).append("</td>").
                                             append("<td valign='top'>").append(tbKamar.getValueAt(i,4).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbKamar.getValueAt(i,5).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbKamar.getValueAt(i,6).toString()).append("</td>").
@@ -930,7 +930,7 @@ public final class TokoBayarPiutang extends javax.swing.JDialog {
                                             append("<td valign='top'>").append(tbKamar.getValueAt(i,0).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbKamar.getValueAt(i,1).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbKamar.getValueAt(i,2).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbKamar.getValueAt(i,3).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbKamar.getValueAt(i,3).toString()))).append("</td>").
                                             append("<td valign='top'>").append(tbKamar.getValueAt(i,4).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbKamar.getValueAt(i,5).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbKamar.getValueAt(i,6).toString()).append("</td>").
@@ -980,7 +980,7 @@ public final class TokoBayarPiutang extends javax.swing.JDialog {
                                             append("<td valign='top'>").append(tbKamar.getValueAt(i,0).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbKamar.getValueAt(i,1).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbKamar.getValueAt(i,2).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbKamar.getValueAt(i,3).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbKamar.getValueAt(i,3).toString()))).append("</td>").
                                             append("<td valign='top'>").append(tbKamar.getValueAt(i,4).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbKamar.getValueAt(i,5).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbKamar.getValueAt(i,6).toString()).append("</td>").
@@ -1011,7 +1011,7 @@ public final class TokoBayarPiutang extends javax.swing.JDialog {
                             "\"Tgl.Bayar\";\"No.Member\";\"Nama Member\";\"Cicilan(Rp)\";\"Keterangan\";\"No.Tagihan\";\"Kode Akun\";\"Kontra AKun\"\n"
                         );
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
-                            htmlContent.append("\"").append(tbKamar.getValueAt(i,0).toString()).append("\";\"").append(tbKamar.getValueAt(i,1).toString()).append("\";\"").append(tbKamar.getValueAt(i,2).toString()).append("\";\"").append(tbKamar.getValueAt(i,3).toString()).append("\";\"").append(tbKamar.getValueAt(i,4).toString()).append("\";\"").append(tbKamar.getValueAt(i,5).toString()).append("\";\"").append(tbKamar.getValueAt(i,6).toString()).append("\";\"").append(tbKamar.getValueAt(i,7).toString()).append("\"\n");
+                            htmlContent.append("\"").append(tbKamar.getValueAt(i,0).toString()).append("\";\"").append(tbKamar.getValueAt(i,1).toString()).append("\";\"").append(tbKamar.getValueAt(i,2).toString()).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbKamar.getValueAt(i,3).toString()))).append("\";\"").append(tbKamar.getValueAt(i,4).toString()).append("\";\"").append(tbKamar.getValueAt(i,5).toString()).append("\";\"").append(tbKamar.getValueAt(i,6).toString()).append("\";\"").append(tbKamar.getValueAt(i,7).toString()).append("\"\n");
                         }
                         f = new File("BayarPiutangToko.csv");
                         bw = new BufferedWriter(new FileWriter(f));

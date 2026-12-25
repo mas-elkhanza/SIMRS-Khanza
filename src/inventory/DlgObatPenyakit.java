@@ -746,7 +746,7 @@ public final class DlgObatPenyakit extends javax.swing.JDialog {
                                             append("<td valign='top'>").append(tbObatPenyakit.getValueAt(i,7).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbObatPenyakit.getValueAt(i,8).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbObatPenyakit.getValueAt(i,9).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbObatPenyakit.getValueAt(i,10).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbObatPenyakit.getValueAt(i,10).toString()))).append("</td>").
                                             append("<td valign='top'>").append(tbObatPenyakit.getValueAt(i,11).toString()).append("</td>").
                                         append("</tr>");
                         }
@@ -802,7 +802,7 @@ public final class DlgObatPenyakit extends javax.swing.JDialog {
                                             append("<td valign='top'>").append(tbObatPenyakit.getValueAt(i,7).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbObatPenyakit.getValueAt(i,8).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbObatPenyakit.getValueAt(i,9).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbObatPenyakit.getValueAt(i,10).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbObatPenyakit.getValueAt(i,10).toString()))).append("</td>").
                                             append("<td valign='top'>").append(tbObatPenyakit.getValueAt(i,11).toString()).append("</td>").
                                         append("</tr>");
                         }
@@ -858,7 +858,7 @@ public final class DlgObatPenyakit extends javax.swing.JDialog {
                                             append("<td valign='top'>").append(tbObatPenyakit.getValueAt(i,7).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbObatPenyakit.getValueAt(i,8).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbObatPenyakit.getValueAt(i,9).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbObatPenyakit.getValueAt(i,10).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbObatPenyakit.getValueAt(i,10).toString()))).append("</td>").
                                             append("<td valign='top'>").append(tbObatPenyakit.getValueAt(i,11).toString()).append("</td>").
                                         append("</tr>");
                         }
@@ -886,7 +886,7 @@ public final class DlgObatPenyakit extends javax.swing.JDialog {
                             "\"Kode Penyakit\";\"Nama Penyakit\";\"Ciri-ciri Penyakit\";\"Keterangan\";\"Kategori Penyakit\";\"Ciri-ciri Umum\";\"Kode Obat\";\"Nama Obat\";\"Jenis Obat\";\"Harga Beli\";\"Referensi\"\n"
                         );
                         for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append("\"").append(tbObatPenyakit.getValueAt(i,1).toString()).append("\";\"").append(tbObatPenyakit.getValueAt(i,2).toString()).append("\";\"").append(tbObatPenyakit.getValueAt(i,3).toString()).append("\";\"").append(tbObatPenyakit.getValueAt(i,4).toString()).append("\";\"").append(tbObatPenyakit.getValueAt(i,5).toString()).append("\";\"").append(tbObatPenyakit.getValueAt(i,6).toString()).append("\";\"").append(tbObatPenyakit.getValueAt(i,7).toString()).append("\";\"").append(tbObatPenyakit.getValueAt(i,8).toString()).append("\";\"").append(tbObatPenyakit.getValueAt(i,9).toString()).append("\";\"").append(tbObatPenyakit.getValueAt(i,10).toString()).append("\";\"").append(tbObatPenyakit.getValueAt(i,11).toString()).append("\"\n");
+                            htmlContent.append("\"").append(tbObatPenyakit.getValueAt(i,1).toString()).append("\";\"").append(tbObatPenyakit.getValueAt(i,2).toString()).append("\";\"").append(tbObatPenyakit.getValueAt(i,3).toString()).append("\";\"").append(tbObatPenyakit.getValueAt(i,4).toString()).append("\";\"").append(tbObatPenyakit.getValueAt(i,5).toString()).append("\";\"").append(tbObatPenyakit.getValueAt(i,6).toString()).append("\";\"").append(tbObatPenyakit.getValueAt(i,7).toString()).append("\";\"").append(tbObatPenyakit.getValueAt(i,8).toString()).append("\";\"").append(tbObatPenyakit.getValueAt(i,9).toString()).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbObatPenyakit.getValueAt(i,10).toString()))).append("\";\"").append(tbObatPenyakit.getValueAt(i,11).toString()).append("\"\n");
                         }
                         f = new File("DataObatPenyakit.csv");
                         bw = new BufferedWriter(new FileWriter(f));

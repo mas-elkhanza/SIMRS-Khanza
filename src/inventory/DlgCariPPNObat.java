@@ -625,9 +625,9 @@ public final class DlgCariPPNObat extends javax.swing.JDialog {
                                                     append("<td valign='top'>").append(tbPengadaan.getValueAt(i,1).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbPengadaan.getValueAt(i,2).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbPengadaan.getValueAt(i,3).toString()).append("</td>").
-                                                    append("<td valign='top'>").append(tbPengadaan.getValueAt(i,4).toString()).append("</td>").
-                                                    append("<td valign='top'>").append(tbPengadaan.getValueAt(i,5).toString()).append("</td>").
-                                                    append("<td valign='top'>").append(tbPengadaan.getValueAt(i,6).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbPengadaan.getValueAt(i,4).toString()))).append("</td>").
+                                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbPengadaan.getValueAt(i,5).toString()))).append("</td>").
+                                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbPengadaan.getValueAt(i,6).toString()))).append("</td>").
                                                 append("</tr>");
                                 }
                                 LoadHTML.setText(
@@ -673,9 +673,9 @@ public final class DlgCariPPNObat extends javax.swing.JDialog {
                                                     append("<td valign='top'>").append(tbPengadaan.getValueAt(i,1).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbPengadaan.getValueAt(i,2).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbPengadaan.getValueAt(i,3).toString()).append("</td>").
-                                                    append("<td valign='top'>").append(tbPengadaan.getValueAt(i,4).toString()).append("</td>").
-                                                    append("<td valign='top'>").append(tbPengadaan.getValueAt(i,5).toString()).append("</td>").
-                                                    append("<td valign='top'>").append(tbPengadaan.getValueAt(i,6).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbPengadaan.getValueAt(i,4).toString()))).append("</td>").
+                                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbPengadaan.getValueAt(i,5).toString()))).append("</td>").
+                                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbPengadaan.getValueAt(i,6).toString()))).append("</td>").
                                                 append("</tr>");
                                 }
                                 LoadHTML.setText(
@@ -721,9 +721,9 @@ public final class DlgCariPPNObat extends javax.swing.JDialog {
                                                     append("<td valign='top'>").append(tbPengadaan.getValueAt(i,1).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbPengadaan.getValueAt(i,2).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbPengadaan.getValueAt(i,3).toString()).append("</td>").
-                                                    append("<td valign='top'>").append(tbPengadaan.getValueAt(i,4).toString()).append("</td>").
-                                                    append("<td valign='top'>").append(tbPengadaan.getValueAt(i,5).toString()).append("</td>").
-                                                    append("<td valign='top'>").append(tbPengadaan.getValueAt(i,6).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbPengadaan.getValueAt(i,4).toString()))).append("</td>").
+                                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbPengadaan.getValueAt(i,5).toString()))).append("</td>").
+                                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbPengadaan.getValueAt(i,6).toString()))).append("</td>").
                                                 append("</tr>");
                                 }
                                 LoadHTML.setText(
@@ -750,7 +750,7 @@ public final class DlgCariPPNObat extends javax.swing.JDialog {
                                     "\"Tgl.Beli\";\"No.Faktur\";\"Suplier\";\"Petugas\";\"Total\";\"PPN\";\"Total+PPN\"\n"
                                 );
                                 for(i=0;i<tabMode.getRowCount();i++){
-                                    htmlContent.append("\"").append(tbPengadaan.getValueAt(i,0).toString()).append("\";\"").append(tbPengadaan.getValueAt(i,1).toString()).append("\";\"").append(tbPengadaan.getValueAt(i,2).toString()).append("\";\"").append(tbPengadaan.getValueAt(i,3).toString()).append("\";\"").append(tbPengadaan.getValueAt(i,4).toString()).append("\";\"").append(tbPengadaan.getValueAt(i,5).toString()).append("\";\"").append(tbPengadaan.getValueAt(i,6).toString()).append("\"\n");
+                                    htmlContent.append("\"").append(tbPengadaan.getValueAt(i,0).toString()).append("\";\"").append(tbPengadaan.getValueAt(i,1).toString()).append("\";\"").append(tbPengadaan.getValueAt(i,2).toString()).append("\";\"").append(tbPengadaan.getValueAt(i,3).toString()).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbPengadaan.getValueAt(i,4).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbPengadaan.getValueAt(i,5).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbPengadaan.getValueAt(i,6).toString()))).append("\"\n");
                                 }
                                 f = new File("PPNPengadaanBarang.csv");
                                 bw = new BufferedWriter(new FileWriter(f));
@@ -834,9 +834,9 @@ public final class DlgCariPPNObat extends javax.swing.JDialog {
                                                     append("<td valign='top'>").append(tbPembelian.getValueAt(i,1).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbPembelian.getValueAt(i,2).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbPembelian.getValueAt(i,3).toString()).append("</td>").
-                                                    append("<td valign='top'>").append(tbPembelian.getValueAt(i,4).toString()).append("</td>").
-                                                    append("<td valign='top'>").append(tbPembelian.getValueAt(i,5).toString()).append("</td>").
-                                                    append("<td valign='top'>").append(tbPembelian.getValueAt(i,6).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbPembelian.getValueAt(i,4).toString()))).append("</td>").
+                                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbPembelian.getValueAt(i,5).toString()))).append("</td>").
+                                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbPembelian.getValueAt(i,6).toString()))).append("</td>").
                                                 append("</tr>");
                                 }
                                 LoadHTML.setText(
@@ -882,9 +882,9 @@ public final class DlgCariPPNObat extends javax.swing.JDialog {
                                                     append("<td valign='top'>").append(tbPembelian.getValueAt(i,1).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbPembelian.getValueAt(i,2).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbPembelian.getValueAt(i,3).toString()).append("</td>").
-                                                    append("<td valign='top'>").append(tbPembelian.getValueAt(i,4).toString()).append("</td>").
-                                                    append("<td valign='top'>").append(tbPembelian.getValueAt(i,5).toString()).append("</td>").
-                                                    append("<td valign='top'>").append(tbPembelian.getValueAt(i,6).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbPembelian.getValueAt(i,4).toString()))).append("</td>").
+                                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbPembelian.getValueAt(i,5).toString()))).append("</td>").
+                                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbPembelian.getValueAt(i,6).toString()))).append("</td>").
                                                 append("</tr>");
                                 }
                                 LoadHTML.setText(
@@ -930,9 +930,9 @@ public final class DlgCariPPNObat extends javax.swing.JDialog {
                                                     append("<td valign='top'>").append(tbPembelian.getValueAt(i,1).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbPembelian.getValueAt(i,2).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbPembelian.getValueAt(i,3).toString()).append("</td>").
-                                                    append("<td valign='top'>").append(tbPembelian.getValueAt(i,4).toString()).append("</td>").
-                                                    append("<td valign='top'>").append(tbPembelian.getValueAt(i,5).toString()).append("</td>").
-                                                    append("<td valign='top'>").append(tbPembelian.getValueAt(i,6).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbPembelian.getValueAt(i,4).toString()))).append("</td>").
+                                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbPembelian.getValueAt(i,5).toString()))).append("</td>").
+                                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbPembelian.getValueAt(i,6).toString()))).append("</td>").
                                                 append("</tr>");
                                 }
                                 LoadHTML.setText(
@@ -959,7 +959,7 @@ public final class DlgCariPPNObat extends javax.swing.JDialog {
                                     "\"Tgl.Terima\";\"No.Faktur\";\"Suplier\";\"Petugas\";\"Total\";\"PPN\";\"Total+PPN\"\n"
                                 );
                                 for(i=0;i<tabMode2.getRowCount();i++){
-                                    htmlContent.append("\"").append(tbPembelian.getValueAt(i,0).toString()).append("\";\"").append(tbPembelian.getValueAt(i,1).toString()).append("\";\"").append(tbPembelian.getValueAt(i,2).toString()).append("\";\"").append(tbPembelian.getValueAt(i,3).toString()).append("\";\"").append(tbPembelian.getValueAt(i,4).toString()).append("\";\"").append(tbPembelian.getValueAt(i,5).toString()).append("\";\"").append(tbPembelian.getValueAt(i,6).toString()).append("\"\n");
+                                    htmlContent.append("\"").append(tbPembelian.getValueAt(i,0).toString()).append("\";\"").append(tbPembelian.getValueAt(i,1).toString()).append("\";\"").append(tbPembelian.getValueAt(i,2).toString()).append("\";\"").append(tbPembelian.getValueAt(i,3).toString()).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbPembelian.getValueAt(i,4).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbPembelian.getValueAt(i,5).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbPembelian.getValueAt(i,6).toString()))).append("\"\n");
                                 }
                                 f = new File("PPNPenerimaanBarang.csv");
                                 bw = new BufferedWriter(new FileWriter(f));
@@ -1040,9 +1040,9 @@ public final class DlgCariPPNObat extends javax.swing.JDialog {
                                                     append("<td valign='top'>").append(tbRawatJalan.getValueAt(i,0).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbRawatJalan.getValueAt(i,1).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbRawatJalan.getValueAt(i,2).toString()).append("</td>").
-                                                    append("<td valign='top'>").append(tbRawatJalan.getValueAt(i,3).toString()).append("</td>").
-                                                    append("<td valign='top'>").append(tbRawatJalan.getValueAt(i,4).toString()).append("</td>").
-                                                    append("<td valign='top'>").append(tbRawatJalan.getValueAt(i,5).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbRawatJalan.getValueAt(i,3).toString()))).append("</td>").
+                                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbRawatJalan.getValueAt(i,4).toString()))).append("</td>").
+                                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbRawatJalan.getValueAt(i,5).toString()))).append("</td>").
                                                 append("</tr>");
                                 }
                                 LoadHTML.setText(
@@ -1086,9 +1086,9 @@ public final class DlgCariPPNObat extends javax.swing.JDialog {
                                                     append("<td valign='top'>").append(tbRawatJalan.getValueAt(i,0).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbRawatJalan.getValueAt(i,1).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbRawatJalan.getValueAt(i,2).toString()).append("</td>").
-                                                    append("<td valign='top'>").append(tbRawatJalan.getValueAt(i,3).toString()).append("</td>").
-                                                    append("<td valign='top'>").append(tbRawatJalan.getValueAt(i,4).toString()).append("</td>").
-                                                    append("<td valign='top'>").append(tbRawatJalan.getValueAt(i,5).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbRawatJalan.getValueAt(i,3).toString()))).append("</td>").
+                                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbRawatJalan.getValueAt(i,4).toString()))).append("</td>").
+                                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbRawatJalan.getValueAt(i,5).toString()))).append("</td>").
                                                 append("</tr>");
                                 }
                                 LoadHTML.setText(
@@ -1132,9 +1132,9 @@ public final class DlgCariPPNObat extends javax.swing.JDialog {
                                                     append("<td valign='top'>").append(tbRawatJalan.getValueAt(i,0).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbRawatJalan.getValueAt(i,1).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbRawatJalan.getValueAt(i,2).toString()).append("</td>").
-                                                    append("<td valign='top'>").append(tbRawatJalan.getValueAt(i,3).toString()).append("</td>").
-                                                    append("<td valign='top'>").append(tbRawatJalan.getValueAt(i,4).toString()).append("</td>").
-                                                    append("<td valign='top'>").append(tbRawatJalan.getValueAt(i,5).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbRawatJalan.getValueAt(i,3).toString()))).append("</td>").
+                                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbRawatJalan.getValueAt(i,4).toString()))).append("</td>").
+                                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbRawatJalan.getValueAt(i,5).toString()))).append("</td>").
                                                 append("</tr>");
                                 }
                                 LoadHTML.setText(
@@ -1161,7 +1161,7 @@ public final class DlgCariPPNObat extends javax.swing.JDialog {
                                     "\"Tgl.Nota\";\"No.Nota\";\"Nama Pasien\";\"Total\";\"PPN\";\"Total+PPN\"\n"
                                 );
                                 for(i=0;i<tabMode3.getRowCount();i++){
-                                    htmlContent.append("\"").append(tbRawatJalan.getValueAt(i,0).toString()).append("\";\"").append(tbRawatJalan.getValueAt(i,1).toString()).append("\";\"").append(tbRawatJalan.getValueAt(i,2).toString()).append("\";\"").append(tbRawatJalan.getValueAt(i,3).toString()).append("\";\"").append(tbRawatJalan.getValueAt(i,4).toString()).append("\";\"").append(tbRawatJalan.getValueAt(i,5).toString()).append("\"\n");
+                                    htmlContent.append("\"").append(tbRawatJalan.getValueAt(i,0).toString()).append("\";\"").append(tbRawatJalan.getValueAt(i,1).toString()).append("\";\"").append(tbRawatJalan.getValueAt(i,2).toString()).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbRawatJalan.getValueAt(i,3).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbRawatJalan.getValueAt(i,4).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbRawatJalan.getValueAt(i,5).toString()))).append("\"\n");
                                 }
                                 f = new File("LaporanPPNObatRalan.csv");
                                 bw = new BufferedWriter(new FileWriter(f));
@@ -1245,9 +1245,9 @@ public final class DlgCariPPNObat extends javax.swing.JDialog {
                                                     append("<td valign='top'>").append(tbObatJualBebas.getValueAt(i,1).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbObatJualBebas.getValueAt(i,2).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbObatJualBebas.getValueAt(i,3).toString()).append("</td>").
-                                                    append("<td valign='top'>").append(tbObatJualBebas.getValueAt(i,4).toString()).append("</td>").
-                                                    append("<td valign='top'>").append(tbObatJualBebas.getValueAt(i,5).toString()).append("</td>").
-                                                    append("<td valign='top'>").append(tbObatJualBebas.getValueAt(i,6).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbObatJualBebas.getValueAt(i,4).toString()))).append("</td>").
+                                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbObatJualBebas.getValueAt(i,5).toString()))).append("</td>").
+                                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbObatJualBebas.getValueAt(i,6).toString()))).append("</td>").
                                                 append("</tr>");
                                 }
                                 LoadHTML.setText(
@@ -1293,9 +1293,9 @@ public final class DlgCariPPNObat extends javax.swing.JDialog {
                                                     append("<td valign='top'>").append(tbObatJualBebas.getValueAt(i,1).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbObatJualBebas.getValueAt(i,2).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbObatJualBebas.getValueAt(i,3).toString()).append("</td>").
-                                                    append("<td valign='top'>").append(tbObatJualBebas.getValueAt(i,4).toString()).append("</td>").
-                                                    append("<td valign='top'>").append(tbObatJualBebas.getValueAt(i,5).toString()).append("</td>").
-                                                    append("<td valign='top'>").append(tbObatJualBebas.getValueAt(i,6).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbObatJualBebas.getValueAt(i,4).toString()))).append("</td>").
+                                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbObatJualBebas.getValueAt(i,5).toString()))).append("</td>").
+                                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbObatJualBebas.getValueAt(i,6).toString()))).append("</td>").
                                                 append("</tr>");
                                 }
                                 LoadHTML.setText(
@@ -1341,9 +1341,9 @@ public final class DlgCariPPNObat extends javax.swing.JDialog {
                                                     append("<td valign='top'>").append(tbObatJualBebas.getValueAt(i,1).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbObatJualBebas.getValueAt(i,2).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbObatJualBebas.getValueAt(i,3).toString()).append("</td>").
-                                                    append("<td valign='top'>").append(tbObatJualBebas.getValueAt(i,4).toString()).append("</td>").
-                                                    append("<td valign='top'>").append(tbObatJualBebas.getValueAt(i,5).toString()).append("</td>").
-                                                    append("<td valign='top'>").append(tbObatJualBebas.getValueAt(i,6).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbObatJualBebas.getValueAt(i,4).toString()))).append("</td>").
+                                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbObatJualBebas.getValueAt(i,5).toString()))).append("</td>").
+                                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbObatJualBebas.getValueAt(i,6).toString()))).append("</td>").
                                                 append("</tr>");
                                 }
                                 LoadHTML.setText(
@@ -1370,7 +1370,7 @@ public final class DlgCariPPNObat extends javax.swing.JDialog {
                                     "\"Tgl.Jual\";\"No.Nota\";\"Pasien\";\"Petugas\";\"Total\";\"PPN\";\"Total+PPN\"\n"
                                 );
                                 for(i=0;i<tabMode4.getRowCount();i++){
-                                    htmlContent.append("\"").append(tbObatJualBebas.getValueAt(i,0).toString()).append("\";\"").append(tbObatJualBebas.getValueAt(i,1).toString()).append("\";\"").append(tbObatJualBebas.getValueAt(i,2).toString()).append("\";\"").append(tbObatJualBebas.getValueAt(i,3).toString()).append("\";\"").append(tbObatJualBebas.getValueAt(i,4).toString()).append("\";\"").append(tbObatJualBebas.getValueAt(i,5).toString()).append("\";\"").append(tbObatJualBebas.getValueAt(i,6).toString()).append("\"\n");
+                                    htmlContent.append("\"").append(tbObatJualBebas.getValueAt(i,0).toString()).append("\";\"").append(tbObatJualBebas.getValueAt(i,1).toString()).append("\";\"").append(tbObatJualBebas.getValueAt(i,2).toString()).append("\";\"").append(tbObatJualBebas.getValueAt(i,3).toString()).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbObatJualBebas.getValueAt(i,4).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbObatJualBebas.getValueAt(i,5).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbObatJualBebas.getValueAt(i,6).toString()))).append("\"\n");
                                 }
                                 f = new File("PPNObatJualBebas.csv");
                                 bw = new BufferedWriter(new FileWriter(f));
@@ -1452,9 +1452,9 @@ public final class DlgCariPPNObat extends javax.swing.JDialog {
                                                     append("<td valign='top'>").append(tbRawatInap.getValueAt(i,0).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbRawatInap.getValueAt(i,1).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbRawatInap.getValueAt(i,2).toString()).append("</td>").
-                                                    append("<td valign='top'>").append(tbRawatInap.getValueAt(i,3).toString()).append("</td>").
-                                                    append("<td valign='top'>").append(tbRawatInap.getValueAt(i,4).toString()).append("</td>").
-                                                    append("<td valign='top'>").append(tbRawatInap.getValueAt(i,5).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbRawatInap.getValueAt(i,3).toString()))).append("</td>").
+                                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbRawatInap.getValueAt(i,4).toString()))).append("</td>").
+                                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbRawatInap.getValueAt(i,5).toString()))).append("</td>").
                                                 append("</tr>");
                                 }
                                 LoadHTML.setText(
@@ -1498,9 +1498,9 @@ public final class DlgCariPPNObat extends javax.swing.JDialog {
                                                     append("<td valign='top'>").append(tbRawatInap.getValueAt(i,0).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbRawatInap.getValueAt(i,1).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbRawatInap.getValueAt(i,2).toString()).append("</td>").
-                                                    append("<td valign='top'>").append(tbRawatInap.getValueAt(i,3).toString()).append("</td>").
-                                                    append("<td valign='top'>").append(tbRawatInap.getValueAt(i,4).toString()).append("</td>").
-                                                    append("<td valign='top'>").append(tbRawatInap.getValueAt(i,5).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbRawatInap.getValueAt(i,3).toString()))).append("</td>").
+                                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbRawatInap.getValueAt(i,4).toString()))).append("</td>").
+                                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbRawatInap.getValueAt(i,5).toString()))).append("</td>").
                                                 append("</tr>");
                                 }
                                 LoadHTML.setText(
@@ -1544,9 +1544,9 @@ public final class DlgCariPPNObat extends javax.swing.JDialog {
                                                     append("<td valign='top'>").append(tbRawatInap.getValueAt(i,0).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbRawatInap.getValueAt(i,1).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbRawatInap.getValueAt(i,2).toString()).append("</td>").
-                                                    append("<td valign='top'>").append(tbRawatInap.getValueAt(i,3).toString()).append("</td>").
-                                                    append("<td valign='top'>").append(tbRawatInap.getValueAt(i,4).toString()).append("</td>").
-                                                    append("<td valign='top'>").append(tbRawatInap.getValueAt(i,5).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbRawatInap.getValueAt(i,3).toString()))).append("</td>").
+                                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbRawatInap.getValueAt(i,4).toString()))).append("</td>").
+                                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbRawatInap.getValueAt(i,5).toString()))).append("</td>").
                                                 append("</tr>");
                                 }
                                 LoadHTML.setText(
@@ -1573,7 +1573,7 @@ public final class DlgCariPPNObat extends javax.swing.JDialog {
                                     "\"Tgl.Nota\";\"No.Nota\";\"Nama Pasien\";\"Total\";\"PPN\";\"Total+PPN\"\n"
                                 );
                                 for(i=0;i<tabMode5.getRowCount();i++){
-                                    htmlContent.append("\"").append(tbRawatInap.getValueAt(i,0).toString()).append("\";\"").append(tbRawatInap.getValueAt(i,1).toString()).append("\";\"").append(tbRawatInap.getValueAt(i,2).toString()).append("\";\"").append(tbRawatInap.getValueAt(i,3).toString()).append("\";\"").append(tbRawatInap.getValueAt(i,4).toString()).append("\";\"").append(tbRawatInap.getValueAt(i,5).toString()).append("\"\n");
+                                    htmlContent.append("\"").append(tbRawatInap.getValueAt(i,0).toString()).append("\";\"").append(tbRawatInap.getValueAt(i,1).toString()).append("\";\"").append(tbRawatInap.getValueAt(i,2).toString()).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbRawatInap.getValueAt(i,3).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbRawatInap.getValueAt(i,4).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbRawatInap.getValueAt(i,5).toString()))).append("\"\n");
                                 }
                                 f = new File("LaporanPPNObatRanap.csv");
                                 bw = new BufferedWriter(new FileWriter(f));
@@ -1657,9 +1657,9 @@ public final class DlgCariPPNObat extends javax.swing.JDialog {
                                                     append("<td valign='top'>").append(tbPiutangObat.getValueAt(i,1).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbPiutangObat.getValueAt(i,2).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbPiutangObat.getValueAt(i,3).toString()).append("</td>").
-                                                    append("<td valign='top'>").append(tbPiutangObat.getValueAt(i,4).toString()).append("</td>").
-                                                    append("<td valign='top'>").append(tbPiutangObat.getValueAt(i,5).toString()).append("</td>").
-                                                    append("<td valign='top'>").append(tbPiutangObat.getValueAt(i,6).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbPiutangObat.getValueAt(i,4).toString()))).append("</td>").
+                                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbPiutangObat.getValueAt(i,5).toString()))).append("</td>").
+                                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbPiutangObat.getValueAt(i,6).toString()))).append("</td>").
                                                 append("</tr>");
                                 }
                                 LoadHTML.setText(
@@ -1705,9 +1705,9 @@ public final class DlgCariPPNObat extends javax.swing.JDialog {
                                                     append("<td valign='top'>").append(tbPiutangObat.getValueAt(i,1).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbPiutangObat.getValueAt(i,2).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbPiutangObat.getValueAt(i,3).toString()).append("</td>").
-                                                    append("<td valign='top'>").append(tbPiutangObat.getValueAt(i,4).toString()).append("</td>").
-                                                    append("<td valign='top'>").append(tbPiutangObat.getValueAt(i,5).toString()).append("</td>").
-                                                    append("<td valign='top'>").append(tbPiutangObat.getValueAt(i,6).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbPiutangObat.getValueAt(i,4).toString()))).append("</td>").
+                                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbPiutangObat.getValueAt(i,5).toString()))).append("</td>").
+                                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbPiutangObat.getValueAt(i,6).toString()))).append("</td>").
                                                 append("</tr>");
                                 }
                                 LoadHTML.setText(
@@ -1753,9 +1753,9 @@ public final class DlgCariPPNObat extends javax.swing.JDialog {
                                                     append("<td valign='top'>").append(tbPiutangObat.getValueAt(i,1).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbPiutangObat.getValueAt(i,2).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbPiutangObat.getValueAt(i,3).toString()).append("</td>").
-                                                    append("<td valign='top'>").append(tbPiutangObat.getValueAt(i,4).toString()).append("</td>").
-                                                    append("<td valign='top'>").append(tbPiutangObat.getValueAt(i,5).toString()).append("</td>").
-                                                    append("<td valign='top'>").append(tbPiutangObat.getValueAt(i,6).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbPiutangObat.getValueAt(i,4).toString()))).append("</td>").
+                                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbPiutangObat.getValueAt(i,5).toString()))).append("</td>").
+                                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbPiutangObat.getValueAt(i,6).toString()))).append("</td>").
                                                 append("</tr>");
                                 }
                                 LoadHTML.setText(
@@ -1782,7 +1782,7 @@ public final class DlgCariPPNObat extends javax.swing.JDialog {
                                     "\"Tgl.Jual\";\"No.Nota\";\"Pasien\";\"Petugas\";\"Total\";\"PPN\";\"Total+PPN\"\n"
                                 );
                                 for(i=0;i<tabMode6.getRowCount();i++){
-                                    htmlContent.append("\"").append(tbPiutangObat.getValueAt(i,0).toString()).append("\";\"").append(tbPiutangObat.getValueAt(i,1).toString()).append("\";\"").append(tbPiutangObat.getValueAt(i,2).toString()).append("\";\"").append(tbPiutangObat.getValueAt(i,3).toString()).append("\";\"").append(tbPiutangObat.getValueAt(i,4).toString()).append("\";\"").append(tbPiutangObat.getValueAt(i,5).toString()).append("\";\"").append(tbPiutangObat.getValueAt(i,6).toString()).append("\"\n");
+                                    htmlContent.append("\"").append(tbPiutangObat.getValueAt(i,0).toString()).append("\";\"").append(tbPiutangObat.getValueAt(i,1).toString()).append("\";\"").append(tbPiutangObat.getValueAt(i,2).toString()).append("\";\"").append(tbPiutangObat.getValueAt(i,3).toString()).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbPiutangObat.getValueAt(i,4).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbPiutangObat.getValueAt(i,5).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbPiutangObat.getValueAt(i,6).toString()))).append("\"\n");
                                 }
                                 f = new File("PPNPiutangObatBHP.csv");
                                 bw = new BufferedWriter(new FileWriter(f));

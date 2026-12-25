@@ -485,7 +485,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                                 append("<td valign='top'>").append(tabMode.getValueAt(i,0)).append("</td>").
                                                 append("<td valign='top'>").append(tabMode.getValueAt(i,1)).append("</td>").
                                                 append("<td valign='top'>").append(tabMode.getValueAt(i,2)).append("</td>").
-                                                append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,3)).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Valid.SetAngka(Valid.SetAngka(tabMode.getValueAt(i,3).toString()))).append("</td>").
                                             append("</tr>");
                             }
 
@@ -528,7 +528,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                                 append("<td valign='top'>").append(tabMode.getValueAt(i,0)).append("</td>").
                                                 append("<td valign='top'>").append(tabMode.getValueAt(i,1)).append("</td>").
                                                 append("<td valign='top'>").append(tabMode.getValueAt(i,2)).append("</td>").
-                                                append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,3)).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Valid.SetAngka(Valid.SetAngka(tabMode.getValueAt(i,3).toString()))).append("</td>").
                                             append("</tr>");
                             }
 
@@ -571,7 +571,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                                 append("<td valign='top'>").append(tabMode.getValueAt(i,0)).append("</td>").
                                                 append("<td valign='top'>").append(tabMode.getValueAt(i,1)).append("</td>").
                                                 append("<td valign='top'>").append(tabMode.getValueAt(i,2)).append("</td>").
-                                                append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,3)).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Valid.SetAngka(Valid.SetAngka(tabMode.getValueAt(i,3).toString()))).append("</td>").
                                             append("</tr>");
                             }
 
@@ -607,7 +607,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                 "\"No.\";\"Kode Dokter\";\"Nama Dokter\";\"Pendapatan Jasa\"\n"
                             );
                             for(i=0;i<tabMode.getRowCount();i++){
-                                htmlContent.append("\"").append(tabMode.getValueAt(i,0)).append("\";\"").append(tabMode.getValueAt(i,1)).append("\";\"").append(tabMode.getValueAt(i,2)).append("\";\"").append(tabMode.getValueAt(i,3)).append("\"\n");
+                                htmlContent.append("\"").append(tabMode.getValueAt(i,0)).append("\";\"").append(tabMode.getValueAt(i,1)).append("\";\"").append(tabMode.getValueAt(i,2)).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tabMode.getValueAt(i,3).toString()))).append("\"\n");
                             }
 
                             f = new File("RekapJasaDokter.csv");

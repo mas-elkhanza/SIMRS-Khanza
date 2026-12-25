@@ -4756,9 +4756,9 @@ public final class RMSkriningInstrumenSDQ extends javax.swing.JDialog {
                 Integer.parseInt(NilaiSDQ3.getText())+Integer.parseInt(NilaiSDQ8.getText())+Integer.parseInt(NilaiSDQ13.getText())+Integer.parseInt(NilaiSDQ16.getText())+Integer.parseInt(NilaiSDQ24.getText())
             ));
             
-            if(Integer.parseInt(NilaiKesimpulanSkorE.getText())>7){
+            if(Integer.parseInt(NilaiKesimpulanSkorE.getText())>=7){
                 KesimpulanSkorE.setText("Abnormal");
-            }else if(Integer.parseInt(NilaiKesimpulanSkorE.getText())>6){
+            }else if(Integer.parseInt(NilaiKesimpulanSkorE.getText())>=6){
                 KesimpulanSkorE.setText("Ambang/Boderline");
             }else{
                 KesimpulanSkorE.setText("Normal");
@@ -4775,9 +4775,9 @@ public final class RMSkriningInstrumenSDQ extends javax.swing.JDialog {
                 Integer.parseInt(NilaiSDQ5.getText())+Integer.parseInt(NilaiSDQ7.getText())+Integer.parseInt(NilaiSDQ12.getText())+Integer.parseInt(NilaiSDQ18.getText())+Integer.parseInt(NilaiSDQ22.getText())
             ));
             
-            if(Integer.parseInt(NilaiKesimpulanSkorC.getText())>6){
+            if(Integer.parseInt(NilaiKesimpulanSkorC.getText())>=5){
                 KesimpulanSkorC.setText("Abnormal");
-            }else if(Integer.parseInt(NilaiKesimpulanSkorC.getText())>4){
+            }else if(Integer.parseInt(NilaiKesimpulanSkorC.getText())>=4){
                 KesimpulanSkorC.setText("Ambang/Boderline");
             }else{
                 KesimpulanSkorC.setText("Normal");
@@ -4794,9 +4794,9 @@ public final class RMSkriningInstrumenSDQ extends javax.swing.JDialog {
                 Integer.parseInt(NilaiSDQ2.getText())+Integer.parseInt(NilaiSDQ10.getText())+Integer.parseInt(NilaiSDQ15.getText())+Integer.parseInt(NilaiSDQ21.getText())+Integer.parseInt(NilaiSDQ25.getText())
             ));
             
-            if(Integer.parseInt(NilaiKesimpulanSkorH.getText())>7){
+            if(Integer.parseInt(NilaiKesimpulanSkorH.getText())>=7){
                 KesimpulanSkorH.setText("Abnormal");
-            }else if(Integer.parseInt(NilaiKesimpulanSkorH.getText())>6){
+            }else if(Integer.parseInt(NilaiKesimpulanSkorH.getText())>=6){
                 KesimpulanSkorH.setText("Ambang/Boderline");
             }else{
                 KesimpulanSkorH.setText("Normal");
@@ -4813,9 +4813,9 @@ public final class RMSkriningInstrumenSDQ extends javax.swing.JDialog {
                     Integer.parseInt(NilaiSDQ6.getText())+Integer.parseInt(NilaiSDQ11.getText())+Integer.parseInt(NilaiSDQ14.getText())+Integer.parseInt(NilaiSDQ19.getText())+Integer.parseInt(NilaiSDQ23.getText())
             ));
             
-            if(Integer.parseInt(NilaiKesimpulanSkorP.getText())>6){
+            if(Integer.parseInt(NilaiKesimpulanSkorP.getText())>=6){
                 KesimpulanSkorP.setText("Abnormal");
-            }else if(Integer.parseInt(NilaiKesimpulanSkorP.getText())>4){
+            }else if(Integer.parseInt(NilaiKesimpulanSkorP.getText())>=4){
                 KesimpulanSkorP.setText("Ambang/Boderline");
             }else{
                 KesimpulanSkorP.setText("Normal");
@@ -4832,9 +4832,9 @@ public final class RMSkriningInstrumenSDQ extends javax.swing.JDialog {
                 Integer.parseInt(NilaiSDQ1.getText())+Integer.parseInt(NilaiSDQ4.getText())+Integer.parseInt(NilaiSDQ9.getText())+Integer.parseInt(NilaiSDQ17.getText())+Integer.parseInt(NilaiSDQ20.getText())
             ));
             
-            if(Integer.parseInt(NilaiKesimpulanSkorPr.getText())<4){
+            if(Integer.parseInt(NilaiKesimpulanSkorPr.getText())<=4){
                 KesimpulanSkorPr.setText("Abnormal");
-            }else if(Integer.parseInt(NilaiKesimpulanSkorPr.getText())<5){
+            }else if(Integer.parseInt(NilaiKesimpulanSkorPr.getText())<=5){
                 KesimpulanSkorPr.setText("Ambang/Boderline");
             }else{
                 KesimpulanSkorPr.setText("Normal");
@@ -4850,9 +4850,9 @@ public final class RMSkriningInstrumenSDQ extends javax.swing.JDialog {
                 Integer.parseInt(NilaiKesimpulanSkorE.getText())+Integer.parseInt(NilaiKesimpulanSkorC.getText())+Integer.parseInt(NilaiKesimpulanSkorH.getText())+Integer.parseInt(NilaiKesimpulanSkorP.getText())
             ));
             
-            if(Integer.parseInt(NilaiKesimpulanKesulitan.getText())>20){
+            if(Integer.parseInt(NilaiKesimpulanKesulitan.getText())>=20){
                 KesimpulanKesulitan.setText("Abnormal");
-            }else if(Integer.parseInt(NilaiKesimpulanKesulitan.getText())>16){
+            }else if(Integer.parseInt(NilaiKesimpulanKesulitan.getText())>=16){
                 KesimpulanKesulitan.setText("Ambang/Boderline");
             }else{
                 KesimpulanKesulitan.setText("Normal");

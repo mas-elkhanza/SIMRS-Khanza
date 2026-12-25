@@ -490,7 +490,7 @@ public class GrafikInventarisPerProdusen extends javax.swing.JDialog {
                                             append("<td valign='top'>").append(tbInventaris.getValueAt(i,0).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbInventaris.getValueAt(i,1).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbInventaris.getValueAt(i,2).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbInventaris.getValueAt(i,3).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbInventaris.getValueAt(i,3).toString()))).append("</td>").
                                             append("<td valign='top'>").append(tbInventaris.getValueAt(i,4).toString()).append("</td>").
                                         append("</tr>");
                         }
@@ -534,7 +534,7 @@ public class GrafikInventarisPerProdusen extends javax.swing.JDialog {
                                             append("<td valign='top'>").append(tbInventaris.getValueAt(i,0).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbInventaris.getValueAt(i,1).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbInventaris.getValueAt(i,2).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbInventaris.getValueAt(i,3).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbInventaris.getValueAt(i,3).toString()))).append("</td>").
                                             append("<td valign='top'>").append(tbInventaris.getValueAt(i,4).toString()).append("</td>").
                                         append("</tr>");
                         }
@@ -578,7 +578,7 @@ public class GrafikInventarisPerProdusen extends javax.swing.JDialog {
                                             append("<td valign='top'>").append(tbInventaris.getValueAt(i,0).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbInventaris.getValueAt(i,1).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbInventaris.getValueAt(i,2).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbInventaris.getValueAt(i,3).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbInventaris.getValueAt(i,3).toString()))).append("</td>").
                                             append("<td valign='top'>").append(tbInventaris.getValueAt(i,4).toString()).append("</td>").
                                         append("</tr>");
                         }
@@ -606,7 +606,7 @@ public class GrafikInventarisPerProdusen extends javax.swing.JDialog {
                             "\"Nama Produsen\";\"Jumlah\";\"Persentase(%)\";\"Nilai Aset\";\"Nilai Aset(%)\"\n"
                         );
                         for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append("\"").append(tbInventaris.getValueAt(i,0).toString()).append("\";\"").append(tbInventaris.getValueAt(i,1).toString()).append("\";\"").append(tbInventaris.getValueAt(i,2).toString()).append("\";\"").append(tbInventaris.getValueAt(i,3).toString()).append("\";\"").append(tbInventaris.getValueAt(i,4).toString()).append("\"\n");
+                            htmlContent.append("\"").append(tbInventaris.getValueAt(i,0).toString()).append("\";\"").append(tbInventaris.getValueAt(i,1).toString()).append("\";\"").append(tbInventaris.getValueAt(i,2).toString()).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbInventaris.getValueAt(i,3).toString()))).append("\";\"").append(tbInventaris.getValueAt(i,4).toString()).append("\"\n");
                         }
                         f = new File("LaporanJumlahInventarisPerProdusenInventaris.csv");
                         bw = new BufferedWriter(new FileWriter(f));
