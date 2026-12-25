@@ -1163,7 +1163,7 @@ public class SuratKontrol extends javax.swing.JDialog {
             Valid.textKosong(TNoRM,"pasien");
         }else if(NmDokter.getText().trim().equals("")||KdDokter.getText().trim().equals("")){
             Valid.textKosong(KdDokter,"Dokter");
-        }else if(NmPoli.getText().trim().equals("")||NmPoli.getText().trim().equals("")){
+        }else if(KdPoli.getText().trim().equals("")||NmPoli.getText().trim().equals("")){
             Valid.textKosong(KdPoli,"Poli");
         }else if(NoSurat.getText().trim().equals("")){
             Valid.textKosong(NoSurat,"No.Surat");
@@ -1740,7 +1740,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
             Valid.textKosong(TNoRM,"pasien");
         }else if(NmDokter.getText().trim().equals("")||KdDokter.getText().trim().equals("")){
             Valid.textKosong(KdDokter,"Dokter");
-        }else if(NmPoli.getText().trim().equals("")||NmPoli.getText().trim().equals("")){
+        }else if(KdPoli.getText().trim().equals("")||NmPoli.getText().trim().equals("")){
             Valid.textKosong(KdPoli,"Poli");
         }else if(NoSurat.getText().trim().equals("")){
             Valid.textKosong(NoSurat,"No.Surat");

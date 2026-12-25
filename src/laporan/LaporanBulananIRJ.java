@@ -1716,44 +1716,44 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                                 append("</tr>");
                     
                     htmlContent.append("<tr class='isi'>").
-                            append("<td valign='middle' align='center'></td>").
-                            append("<td valign='middle' align='left'>Lama</td>").
-                            append("<td valign='middle' align='center'>").append((tgl1-tglbaru1)).append("</td>").
-                            append("<td valign='middle' align='center'>").append((tgl2-tglbaru2)).append("</td>").
-                            append("<td valign='middle' align='center'>").append((tgl3-tglbaru3)).append("</td>").
-                            append("<td valign='middle' align='center'>").append((tgl4-tglbaru4)).append("</td>").
-                            append("<td valign='middle' align='center'>").append((tgl5-tglbaru5)).append("</td>").
-                            append("<td valign='middle' align='center'>").append((tgl6-tglbaru6)).append("</td>").
-                            append("<td valign='middle' align='center'>").append((tgl7-tglbaru7)).append("</td>").
-                            append("<td valign='middle' align='center'>").append((tgl8-tglbaru8)).append("</td>").
-                            append("<td valign='middle' align='center'>").append((tgl9-tglbaru9)).append("</td>").
-                            append("<td valign='middle' align='center'>").append((tgl10-tglbaru10)).append("</td>").
-                            append("<td valign='middle' align='center'>").append((tgl11-tglbaru11)).append("</td>").
-                            append("<td valign='middle' align='center'>").append((tgl12-tglbaru12)).append("</td>").
-                            append("<td valign='middle' align='center'>").append((tgl13-tglbaru13)).append("</td>").
-                            append("<td valign='middle' align='center'>").append((tgl14-tglbaru14)).append("</td>").
-                            append("<td valign='middle' align='center'>").append((tgl15-tglbaru15)).append("</td>").
-                            append("<td valign='middle' align='center'>").append((tgl16-tglbaru16)).append("</td>").
-                            append("<td valign='middle' align='center'>").append((tgl17-tglbaru17)).append("</td>").
-                            append("<td valign='middle' align='center'>").append((tgl18-tglbaru18)).append("</td>").
-                            append("<td valign='middle' align='center'>").append((tgl19-tglbaru19)).append("</td>").
-                            append("<td valign='middle' align='center'>").append((tgl20-tglbaru20)).append("</td>").
-                            append("<td valign='middle' align='center'>").append((tgl21-tglbaru21)).append("</td>").
-                            append("<td valign='middle' align='center'>").append((tgl22-tglbaru22)).append("</td>").
-                            append("<td valign='middle' align='center'>").append((tgl23-tglbaru23)).append("</td>").
-                            append("<td valign='middle' align='center'>").append((tgl24-tglbaru24)).append("</td>").
-                            append("<td valign='middle' align='center'>").append((tgl25-tglbaru25)).append("</td>").
-                            append("<td valign='middle' align='center'>").append((tgl26-tglbaru26)).append("</td>").
-                            append("<td valign='middle' align='center'>").append((tgl27-tglbaru27)).append("</td>").
-                            append("<td valign='middle' align='center'>").append((tgl28-tglbaru28)).append("</td>").
-                            append("<td valign='middle' align='center'>").append((tgl29-tglbaru29)).append("</td>").
-                            append("<td valign='middle' align='center'>").append((tgl30-tglbaru30)).append("</td>").
-                            append("<td valign='middle' align='center'>").append((tgl31-tglbaru31)).append("</td>").
-                            append("<td valign='middle' align='center'>").
-                                append(((tgl1+tgl2+tgl3+tgl4+tgl5+tgl6+tgl7+tgl8+tgl9+tgl10+tgl11+tgl12+tgl13+tgl14+tgl15+tgl16+tgl17+tgl18+tgl19+tgl20+tgl21+tgl22+tgl23+tgl24+tgl25+tgl26+tgl27+tgl28+tgl29+tgl30+tgl31)-
-                                (tglbaru1+tglbaru2+tglbaru3+tglbaru4+tglbaru5+tglbaru6+tglbaru7+tglbaru8+tglbaru9+tglbaru10+tglbaru11+tglbaru12+tglbaru13+tglbaru14+tglbaru15+tglbaru16+tglbaru17+tglbaru18+tglbaru19+tglbaru20+tglbaru21+tglbaru22+tglbaru23+tglbaru24+tglbaru25+tglbaru26+tglbaru27+tglbaru28+tglbaru29+tglbaru30+tglbaru31))).
-                            append("</td>").
-                        append("</tr>");
+                                    append("<td valign='middle' align='center'></td>").
+                                    append("<td valign='middle' align='left'>Lama</td>").
+                                    append("<td valign='middle' align='center'>").append((tgl1-tglbaru1)).append("</td>").
+                                    append("<td valign='middle' align='center'>").append((tgl2-tglbaru2)).append("</td>").
+                                    append("<td valign='middle' align='center'>").append((tgl3-tglbaru3)).append("</td>").
+                                    append("<td valign='middle' align='center'>").append((tgl4-tglbaru4)).append("</td>").
+                                    append("<td valign='middle' align='center'>").append((tgl5-tglbaru5)).append("</td>").
+                                    append("<td valign='middle' align='center'>").append((tgl6-tglbaru6)).append("</td>").
+                                    append("<td valign='middle' align='center'>").append((tgl7-tglbaru7)).append("</td>").
+                                    append("<td valign='middle' align='center'>").append((tgl8-tglbaru8)).append("</td>").
+                                    append("<td valign='middle' align='center'>").append((tgl9-tglbaru9)).append("</td>").
+                                    append("<td valign='middle' align='center'>").append((tgl10-tglbaru10)).append("</td>").
+                                    append("<td valign='middle' align='center'>").append((tgl11-tglbaru11)).append("</td>").
+                                    append("<td valign='middle' align='center'>").append((tgl12-tglbaru12)).append("</td>").
+                                    append("<td valign='middle' align='center'>").append((tgl13-tglbaru13)).append("</td>").
+                                    append("<td valign='middle' align='center'>").append((tgl14-tglbaru14)).append("</td>").
+                                    append("<td valign='middle' align='center'>").append((tgl15-tglbaru15)).append("</td>").
+                                    append("<td valign='middle' align='center'>").append((tgl16-tglbaru16)).append("</td>").
+                                    append("<td valign='middle' align='center'>").append((tgl17-tglbaru17)).append("</td>").
+                                    append("<td valign='middle' align='center'>").append((tgl18-tglbaru18)).append("</td>").
+                                    append("<td valign='middle' align='center'>").append((tgl19-tglbaru19)).append("</td>").
+                                    append("<td valign='middle' align='center'>").append((tgl20-tglbaru20)).append("</td>").
+                                    append("<td valign='middle' align='center'>").append((tgl21-tglbaru21)).append("</td>").
+                                    append("<td valign='middle' align='center'>").append((tgl22-tglbaru22)).append("</td>").
+                                    append("<td valign='middle' align='center'>").append((tgl23-tglbaru23)).append("</td>").
+                                    append("<td valign='middle' align='center'>").append((tgl24-tglbaru24)).append("</td>").
+                                    append("<td valign='middle' align='center'>").append((tgl25-tglbaru25)).append("</td>").
+                                    append("<td valign='middle' align='center'>").append((tgl26-tglbaru26)).append("</td>").
+                                    append("<td valign='middle' align='center'>").append((tgl27-tglbaru27)).append("</td>").
+                                    append("<td valign='middle' align='center'>").append((tgl28-tglbaru28)).append("</td>").
+                                    append("<td valign='middle' align='center'>").append((tgl29-tglbaru29)).append("</td>").
+                                    append("<td valign='middle' align='center'>").append((tgl30-tglbaru30)).append("</td>").
+                                    append("<td valign='middle' align='center'>").append((tgl31-tglbaru31)).append("</td>").
+                                    append("<td valign='middle' align='center'>").
+                                        append(((tgl1+tgl2+tgl3+tgl4+tgl5+tgl6+tgl7+tgl8+tgl9+tgl10+tgl11+tgl12+tgl13+tgl14+tgl15+tgl16+tgl17+tgl18+tgl19+tgl20+tgl21+tgl22+tgl23+tgl24+tgl25+tgl26+tgl27+tgl28+tgl29+tgl30+tgl31)-
+                                        (tglbaru1+tglbaru2+tglbaru3+tglbaru4+tglbaru5+tglbaru6+tglbaru7+tglbaru8+tglbaru9+tglbaru10+tglbaru11+tglbaru12+tglbaru13+tglbaru14+tglbaru15+tglbaru16+tglbaru17+tglbaru18+tglbaru19+tglbaru20+tglbaru21+tglbaru22+tglbaru23+tglbaru24+tglbaru25+tglbaru26+tglbaru27+tglbaru28+tglbaru29+tglbaru30+tglbaru31))).
+                                    append("</td>").
+                                append("</tr>");
                     
                     
                     i++;
@@ -1831,43 +1831,43 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                                     append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltglbaru1+ttltglbaru2+ttltglbaru3+ttltglbaru4+ttltglbaru5+ttltglbaru6+ttltglbaru7+ttltglbaru8+ttltglbaru9+ttltglbaru10+ttltglbaru11+ttltglbaru12+ttltglbaru13+ttltglbaru14+ttltglbaru15+ttltglbaru16+ttltglbaru17+ttltglbaru18+ttltglbaru19+ttltglbaru20+ttltglbaru21+ttltglbaru22+ttltglbaru23+ttltglbaru24+ttltglbaru25+ttltglbaru26+ttltglbaru27+ttltglbaru28+ttltglbaru29+ttltglbaru30+ttltglbaru31)).append("</td>").
                                 append("</tr>");
                     htmlContent.append("<tr class='isi'>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='right' colspan='2'>JUMLAH LAMA : </td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl1-ttltglbaru1)).append("</td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl2-ttltglbaru2)).append("</td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl3-ttltglbaru3)).append("</td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl4-ttltglbaru4)).append("</td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl5-ttltglbaru5)).append("</td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl6-ttltglbaru6)).append("</td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl7-ttltglbaru7)).append("</td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl8-ttltglbaru8)).append("</td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl9-ttltglbaru9)).append("</td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl10-ttltglbaru10)).append("</td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl11-ttltglbaru11)).append("</td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl12-ttltglbaru12)).append("</td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl13-ttltglbaru13)).append("</td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl14-ttltglbaru14)).append("</td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl15-ttltglbaru15)).append("</td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl16-ttltglbaru16)).append("</td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl17-ttltglbaru17)).append("</td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl18-ttltglbaru18)).append("</td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl19-ttltglbaru19)).append("</td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl20-ttltglbaru20)).append("</td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl21-ttltglbaru21)).append("</td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl22-ttltglbaru22)).append("</td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl23-ttltglbaru23)).append("</td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl24-ttltglbaru24)).append("</td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl25-ttltglbaru25)).append("</td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl26-ttltglbaru26)).append("</td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl27-ttltglbaru27)).append("</td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl28-ttltglbaru28)).append("</td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl29-ttltglbaru29)).append("</td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl30-ttltglbaru30)).append("</td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl31-ttltglbaru31)).append("</td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").
-                                append(((ttltgl1+ttltgl2+ttltgl3+ttltgl4+ttltgl5+ttltgl6+ttltgl7+ttltgl8+ttltgl9+ttltgl10+ttltgl11+ttltgl12+ttltgl13+ttltgl14+ttltgl15+ttltgl16+ttltgl17+ttltgl18+ttltgl19+ttltgl20+ttltgl21+ttltgl22+ttltgl23+ttltgl24+ttltgl25+ttltgl26+ttltgl27+ttltgl28+ttltgl29+ttltgl30+ttltgl31)-
-                                (ttltglbaru1+ttltglbaru2+ttltglbaru3+ttltglbaru4+ttltglbaru5+ttltglbaru6+ttltglbaru7+ttltglbaru8+ttltglbaru9+ttltglbaru10+ttltglbaru11+ttltglbaru12+ttltglbaru13+ttltglbaru14+ttltglbaru15+ttltglbaru16+ttltglbaru17+ttltglbaru18+ttltglbaru19+ttltglbaru20+ttltglbaru21+ttltglbaru22+ttltglbaru23+ttltglbaru24+ttltglbaru25+ttltglbaru26+ttltglbaru27+ttltglbaru28+ttltglbaru29+ttltglbaru30+ttltglbaru31))).
-                            append("</td>").
-                        append("</tr>");
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='right' colspan='2'>JUMLAH LAMA : </td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl1-ttltglbaru1)).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl2-ttltglbaru2)).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl3-ttltglbaru3)).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl4-ttltglbaru4)).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl5-ttltglbaru5)).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl6-ttltglbaru6)).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl7-ttltglbaru7)).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl8-ttltglbaru8)).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl9-ttltglbaru9)).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl10-ttltglbaru10)).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl11-ttltglbaru11)).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl12-ttltglbaru12)).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl13-ttltglbaru13)).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl14-ttltglbaru14)).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl15-ttltglbaru15)).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl16-ttltglbaru16)).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl17-ttltglbaru17)).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl18-ttltglbaru18)).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl19-ttltglbaru19)).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl20-ttltglbaru20)).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl21-ttltglbaru21)).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl22-ttltglbaru22)).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl23-ttltglbaru23)).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl24-ttltglbaru24)).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl25-ttltglbaru25)).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl26-ttltglbaru26)).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl27-ttltglbaru27)).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl28-ttltglbaru28)).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl29-ttltglbaru29)).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl30-ttltglbaru30)).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl31-ttltglbaru31)).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").
+                                        append(((ttltgl1+ttltgl2+ttltgl3+ttltgl4+ttltgl5+ttltgl6+ttltgl7+ttltgl8+ttltgl9+ttltgl10+ttltgl11+ttltgl12+ttltgl13+ttltgl14+ttltgl15+ttltgl16+ttltgl17+ttltgl18+ttltgl19+ttltgl20+ttltgl21+ttltgl22+ttltgl23+ttltgl24+ttltgl25+ttltgl26+ttltgl27+ttltgl28+ttltgl29+ttltgl30+ttltgl31)-
+                                        (ttltglbaru1+ttltglbaru2+ttltglbaru3+ttltglbaru4+ttltglbaru5+ttltglbaru6+ttltglbaru7+ttltglbaru8+ttltglbaru9+ttltglbaru10+ttltglbaru11+ttltglbaru12+ttltglbaru13+ttltglbaru14+ttltglbaru15+ttltglbaru16+ttltglbaru17+ttltglbaru18+ttltglbaru19+ttltglbaru20+ttltglbaru21+ttltglbaru22+ttltglbaru23+ttltglbaru24+ttltglbaru25+ttltglbaru26+ttltglbaru27+ttltglbaru28+ttltglbaru29+ttltglbaru30+ttltglbaru31))).
+                                    append("</td>").
+                                append("</tr>");
                 }
             } catch (Exception e) {
                 System.out.println("Notif : "+e);
@@ -2153,44 +2153,44 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                                 append("</tr>");
                     
                     htmlContent.append("<tr class='isi'>").
-                            append("<td valign='middle' align='center'></td>").
-                            append("<td valign='middle' align='left'>Perempuan</td>").
-                            append("<td valign='middle' align='center'>").append((tgl1-tglbaru1)).append("</td>").
-                            append("<td valign='middle' align='center'>").append((tgl2-tglbaru2)).append("</td>").
-                            append("<td valign='middle' align='center'>").append((tgl3-tglbaru3)).append("</td>").
-                            append("<td valign='middle' align='center'>").append((tgl4-tglbaru4)).append("</td>").
-                            append("<td valign='middle' align='center'>").append((tgl5-tglbaru5)).append("</td>").
-                            append("<td valign='middle' align='center'>").append((tgl6-tglbaru6)).append("</td>").
-                            append("<td valign='middle' align='center'>").append((tgl7-tglbaru7)).append("</td>").
-                            append("<td valign='middle' align='center'>").append((tgl8-tglbaru8)).append("</td>").
-                            append("<td valign='middle' align='center'>").append((tgl9-tglbaru9)).append("</td>").
-                            append("<td valign='middle' align='center'>").append((tgl10-tglbaru10)).append("</td>").
-                            append("<td valign='middle' align='center'>").append((tgl11-tglbaru11)).append("</td>").
-                            append("<td valign='middle' align='center'>").append((tgl12-tglbaru12)).append("</td>").
-                            append("<td valign='middle' align='center'>").append((tgl13-tglbaru13)).append("</td>").
-                            append("<td valign='middle' align='center'>").append((tgl14-tglbaru14)).append("</td>").
-                            append("<td valign='middle' align='center'>").append((tgl15-tglbaru15)).append("</td>").
-                            append("<td valign='middle' align='center'>").append((tgl16-tglbaru16)).append("</td>").
-                            append("<td valign='middle' align='center'>").append((tgl17-tglbaru17)).append("</td>").
-                            append("<td valign='middle' align='center'>").append((tgl18-tglbaru18)).append("</td>").
-                            append("<td valign='middle' align='center'>").append((tgl19-tglbaru19)).append("</td>").
-                            append("<td valign='middle' align='center'>").append((tgl20-tglbaru20)).append("</td>").
-                            append("<td valign='middle' align='center'>").append((tgl21-tglbaru21)).append("</td>").
-                            append("<td valign='middle' align='center'>").append((tgl22-tglbaru22)).append("</td>").
-                            append("<td valign='middle' align='center'>").append((tgl23-tglbaru23)).append("</td>").
-                            append("<td valign='middle' align='center'>").append((tgl24-tglbaru24)).append("</td>").
-                            append("<td valign='middle' align='center'>").append((tgl25-tglbaru25)).append("</td>").
-                            append("<td valign='middle' align='center'>").append((tgl26-tglbaru26)).append("</td>").
-                            append("<td valign='middle' align='center'>").append((tgl27-tglbaru27)).append("</td>").
-                            append("<td valign='middle' align='center'>").append((tgl28-tglbaru28)).append("</td>").
-                            append("<td valign='middle' align='center'>").append((tgl29-tglbaru29)).append("</td>").
-                            append("<td valign='middle' align='center'>").append((tgl30-tglbaru30)).append("</td>").
-                            append("<td valign='middle' align='center'>").append((tgl31-tglbaru31)).append("</td>").
-                            append("<td valign='middle' align='center'>").
-                                append(((tgl1+tgl2+tgl3+tgl4+tgl5+tgl6+tgl7+tgl8+tgl9+tgl10+tgl11+tgl12+tgl13+tgl14+tgl15+tgl16+tgl17+tgl18+tgl19+tgl20+tgl21+tgl22+tgl23+tgl24+tgl25+tgl26+tgl27+tgl28+tgl29+tgl30+tgl31)-
-                                (tglbaru1+tglbaru2+tglbaru3+tglbaru4+tglbaru5+tglbaru6+tglbaru7+tglbaru8+tglbaru9+tglbaru10+tglbaru11+tglbaru12+tglbaru13+tglbaru14+tglbaru15+tglbaru16+tglbaru17+tglbaru18+tglbaru19+tglbaru20+tglbaru21+tglbaru22+tglbaru23+tglbaru24+tglbaru25+tglbaru26+tglbaru27+tglbaru28+tglbaru29+tglbaru30+tglbaru31))).
-                            append("</td>").
-                        append("</tr>");
+                                    append("<td valign='middle' align='center'></td>").
+                                    append("<td valign='middle' align='left'>Perempuan</td>").
+                                    append("<td valign='middle' align='center'>").append((tgl1-tglbaru1)).append("</td>").
+                                    append("<td valign='middle' align='center'>").append((tgl2-tglbaru2)).append("</td>").
+                                    append("<td valign='middle' align='center'>").append((tgl3-tglbaru3)).append("</td>").
+                                    append("<td valign='middle' align='center'>").append((tgl4-tglbaru4)).append("</td>").
+                                    append("<td valign='middle' align='center'>").append((tgl5-tglbaru5)).append("</td>").
+                                    append("<td valign='middle' align='center'>").append((tgl6-tglbaru6)).append("</td>").
+                                    append("<td valign='middle' align='center'>").append((tgl7-tglbaru7)).append("</td>").
+                                    append("<td valign='middle' align='center'>").append((tgl8-tglbaru8)).append("</td>").
+                                    append("<td valign='middle' align='center'>").append((tgl9-tglbaru9)).append("</td>").
+                                    append("<td valign='middle' align='center'>").append((tgl10-tglbaru10)).append("</td>").
+                                    append("<td valign='middle' align='center'>").append((tgl11-tglbaru11)).append("</td>").
+                                    append("<td valign='middle' align='center'>").append((tgl12-tglbaru12)).append("</td>").
+                                    append("<td valign='middle' align='center'>").append((tgl13-tglbaru13)).append("</td>").
+                                    append("<td valign='middle' align='center'>").append((tgl14-tglbaru14)).append("</td>").
+                                    append("<td valign='middle' align='center'>").append((tgl15-tglbaru15)).append("</td>").
+                                    append("<td valign='middle' align='center'>").append((tgl16-tglbaru16)).append("</td>").
+                                    append("<td valign='middle' align='center'>").append((tgl17-tglbaru17)).append("</td>").
+                                    append("<td valign='middle' align='center'>").append((tgl18-tglbaru18)).append("</td>").
+                                    append("<td valign='middle' align='center'>").append((tgl19-tglbaru19)).append("</td>").
+                                    append("<td valign='middle' align='center'>").append((tgl20-tglbaru20)).append("</td>").
+                                    append("<td valign='middle' align='center'>").append((tgl21-tglbaru21)).append("</td>").
+                                    append("<td valign='middle' align='center'>").append((tgl22-tglbaru22)).append("</td>").
+                                    append("<td valign='middle' align='center'>").append((tgl23-tglbaru23)).append("</td>").
+                                    append("<td valign='middle' align='center'>").append((tgl24-tglbaru24)).append("</td>").
+                                    append("<td valign='middle' align='center'>").append((tgl25-tglbaru25)).append("</td>").
+                                    append("<td valign='middle' align='center'>").append((tgl26-tglbaru26)).append("</td>").
+                                    append("<td valign='middle' align='center'>").append((tgl27-tglbaru27)).append("</td>").
+                                    append("<td valign='middle' align='center'>").append((tgl28-tglbaru28)).append("</td>").
+                                    append("<td valign='middle' align='center'>").append((tgl29-tglbaru29)).append("</td>").
+                                    append("<td valign='middle' align='center'>").append((tgl30-tglbaru30)).append("</td>").
+                                    append("<td valign='middle' align='center'>").append((tgl31-tglbaru31)).append("</td>").
+                                    append("<td valign='middle' align='center'>").
+                                        append(((tgl1+tgl2+tgl3+tgl4+tgl5+tgl6+tgl7+tgl8+tgl9+tgl10+tgl11+tgl12+tgl13+tgl14+tgl15+tgl16+tgl17+tgl18+tgl19+tgl20+tgl21+tgl22+tgl23+tgl24+tgl25+tgl26+tgl27+tgl28+tgl29+tgl30+tgl31)-
+                                        (tglbaru1+tglbaru2+tglbaru3+tglbaru4+tglbaru5+tglbaru6+tglbaru7+tglbaru8+tglbaru9+tglbaru10+tglbaru11+tglbaru12+tglbaru13+tglbaru14+tglbaru15+tglbaru16+tglbaru17+tglbaru18+tglbaru19+tglbaru20+tglbaru21+tglbaru22+tglbaru23+tglbaru24+tglbaru25+tglbaru26+tglbaru27+tglbaru28+tglbaru29+tglbaru30+tglbaru31))).
+                                    append("</td>").
+                                append("</tr>");
                     
                     
                     i++;
@@ -2268,43 +2268,43 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                                     append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltglbaru1+ttltglbaru2+ttltglbaru3+ttltglbaru4+ttltglbaru5+ttltglbaru6+ttltglbaru7+ttltglbaru8+ttltglbaru9+ttltglbaru10+ttltglbaru11+ttltglbaru12+ttltglbaru13+ttltglbaru14+ttltglbaru15+ttltglbaru16+ttltglbaru17+ttltglbaru18+ttltglbaru19+ttltglbaru20+ttltglbaru21+ttltglbaru22+ttltglbaru23+ttltglbaru24+ttltglbaru25+ttltglbaru26+ttltglbaru27+ttltglbaru28+ttltglbaru29+ttltglbaru30+ttltglbaru31)).append("</td>").
                                 append("</tr>");
                     htmlContent.append("<tr class='isi'>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='right' colspan='2'>JUMLAH PEREMPUAN : </td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl1-ttltglbaru1)).append("</td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl2-ttltglbaru2)).append("</td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl3-ttltglbaru3)).append("</td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl4-ttltglbaru4)).append("</td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl5-ttltglbaru5)).append("</td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl6-ttltglbaru6)).append("</td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl7-ttltglbaru7)).append("</td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl8-ttltglbaru8)).append("</td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl9-ttltglbaru9)).append("</td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl10-ttltglbaru10)).append("</td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl11-ttltglbaru11)).append("</td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl12-ttltglbaru12)).append("</td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl13-ttltglbaru13)).append("</td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl14-ttltglbaru14)).append("</td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl15-ttltglbaru15)).append("</td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl16-ttltglbaru16)).append("</td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl17-ttltglbaru17)).append("</td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl18-ttltglbaru18)).append("</td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl19-ttltglbaru19)).append("</td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl20-ttltglbaru20)).append("</td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl21-ttltglbaru21)).append("</td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl22-ttltglbaru22)).append("</td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl23-ttltglbaru23)).append("</td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl24-ttltglbaru24)).append("</td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl25-ttltglbaru25)).append("</td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl26-ttltglbaru26)).append("</td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl27-ttltglbaru27)).append("</td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl28-ttltglbaru28)).append("</td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl29-ttltglbaru29)).append("</td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl30-ttltglbaru30)).append("</td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl31-ttltglbaru31)).append("</td>").
-                            append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").
-                                append(((ttltgl1+ttltgl2+ttltgl3+ttltgl4+ttltgl5+ttltgl6+ttltgl7+ttltgl8+ttltgl9+ttltgl10+ttltgl11+ttltgl12+ttltgl13+ttltgl14+ttltgl15+ttltgl16+ttltgl17+ttltgl18+ttltgl19+ttltgl20+ttltgl21+ttltgl22+ttltgl23+ttltgl24+ttltgl25+ttltgl26+ttltgl27+ttltgl28+ttltgl29+ttltgl30+ttltgl31)-
-                                (ttltglbaru1+ttltglbaru2+ttltglbaru3+ttltglbaru4+ttltglbaru5+ttltglbaru6+ttltglbaru7+ttltglbaru8+ttltglbaru9+ttltglbaru10+ttltglbaru11+ttltglbaru12+ttltglbaru13+ttltglbaru14+ttltglbaru15+ttltglbaru16+ttltglbaru17+ttltglbaru18+ttltglbaru19+ttltglbaru20+ttltglbaru21+ttltglbaru22+ttltglbaru23+ttltglbaru24+ttltglbaru25+ttltglbaru26+ttltglbaru27+ttltglbaru28+ttltglbaru29+ttltglbaru30+ttltglbaru31))).
-                            append("</td>").
-                        append("</tr>");
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='right' colspan='2'>JUMLAH PEREMPUAN : </td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl1-ttltglbaru1)).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl2-ttltglbaru2)).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl3-ttltglbaru3)).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl4-ttltglbaru4)).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl5-ttltglbaru5)).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl6-ttltglbaru6)).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl7-ttltglbaru7)).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl8-ttltglbaru8)).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl9-ttltglbaru9)).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl10-ttltglbaru10)).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl11-ttltglbaru11)).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl12-ttltglbaru12)).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl13-ttltglbaru13)).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl14-ttltglbaru14)).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl15-ttltglbaru15)).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl16-ttltglbaru16)).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl17-ttltglbaru17)).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl18-ttltglbaru18)).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl19-ttltglbaru19)).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl20-ttltglbaru20)).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl21-ttltglbaru21)).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl22-ttltglbaru22)).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl23-ttltglbaru23)).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl24-ttltglbaru24)).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl25-ttltglbaru25)).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl26-ttltglbaru26)).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl27-ttltglbaru27)).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl28-ttltglbaru28)).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl29-ttltglbaru29)).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl30-ttltglbaru30)).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((ttltgl31-ttltglbaru31)).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").
+                                        append(((ttltgl1+ttltgl2+ttltgl3+ttltgl4+ttltgl5+ttltgl6+ttltgl7+ttltgl8+ttltgl9+ttltgl10+ttltgl11+ttltgl12+ttltgl13+ttltgl14+ttltgl15+ttltgl16+ttltgl17+ttltgl18+ttltgl19+ttltgl20+ttltgl21+ttltgl22+ttltgl23+ttltgl24+ttltgl25+ttltgl26+ttltgl27+ttltgl28+ttltgl29+ttltgl30+ttltgl31)-
+                                        (ttltglbaru1+ttltglbaru2+ttltglbaru3+ttltglbaru4+ttltglbaru5+ttltglbaru6+ttltglbaru7+ttltglbaru8+ttltglbaru9+ttltglbaru10+ttltglbaru11+ttltglbaru12+ttltglbaru13+ttltglbaru14+ttltglbaru15+ttltglbaru16+ttltglbaru17+ttltglbaru18+ttltglbaru19+ttltglbaru20+ttltglbaru21+ttltglbaru22+ttltglbaru23+ttltglbaru24+ttltglbaru25+ttltglbaru26+ttltglbaru27+ttltglbaru28+ttltglbaru29+ttltglbaru30+ttltglbaru31))).
+                                    append("</td>").
+                                append("</tr>");
                 }
             } catch (Exception e) {
                 System.out.println("Notif : "+e);

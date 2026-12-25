@@ -1061,7 +1061,7 @@ private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
                 pasienbaru.addWindowListener(new WindowAdapter() {
                     @Override
                     public void windowClosed(WindowEvent e) {
-                        if(pasienbaru.status=="Selesai"){
+                        if(pasienbaru.status.equals("Selesai")){
                             runBackground(() ->tampil());
                         }
                         pasienbaru=null;

@@ -810,7 +810,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
             Valid.textKosong(NoNota,"No.Nota");
         }else if(nmmem.getText().trim().equals("")||kdmem.getText().trim().equals("")){
             Valid.textKosong(kdmem,"Member");
-        }else if(nmptg.getText().trim().equals("")||nmptg.getText().trim().equals("")){
+        }else if(kdptg.getText().trim().equals("")||nmptg.getText().trim().equals("")){
             Valid.textKosong(kdptg,"Petugas");
         }else if(AkunBayar.getSelectedItem().toString().trim().equals("")){
             Valid.textKosong(AkunBayar,"Akun Bayar");
@@ -911,7 +911,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
             Valid.textKosong(NoNota,"No.Nota");
         }else if(nmmem.getText().trim().equals("")||kdmem.getText().trim().equals("")){
             Valid.textKosong(kdmem,"Member");
-        }else if(nmptg.getText().trim().equals("")||nmptg.getText().trim().equals("")){
+        }else if(kdptg.getText().trim().equals("")||nmptg.getText().trim().equals("")){
             Valid.textKosong(kdptg,"Petugas");
         }else if(tabMode.getRowCount()==0){
             JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");

@@ -7126,23 +7126,23 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
                         case "Laporan 1 (HTML)":
                             htmlContent = new StringBuilder();
                             htmlContent.append("<tr class='isi2'>").
-                                    append("<td valign='top' colspan='8' align='center'>").
-                                        append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                                        append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                                        append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                        append("<font size='2' face='Tahoma'>DATA PENGKAJIAN AWAL KEPERAWATAN INTENSIF DEWASA (HCU/ICU)<br><br></font>").
-                                    append("</td>").
-                                append("</tr>").
-                                append("<tr class='isi'>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'><b>PASIEN & PETUGAS</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='15%'><b>I. RIWAYAT KESEHATAN</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='17%'><b>II. PEMERIKSAAN FISIK</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='13%'><b>III-IV. FUNGSIONAL & PSIKOSOSIAL</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='13%'><b>V-VI. PENUNJANG & EDUKASI</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='13%'><b>VII. RISIKO JATUH & SKRINING GIZI</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'><b>VIII. SKRINING NYERI</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'><b>IX. MASALAH & RENCANA KEPERAWATAN</b></td>").
-                                append("</tr>");
+                                            append("<td valign='top' colspan='8' align='center'>").
+                                                append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                                append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                                append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                                append("<font size='2' face='Tahoma'>DATA PENGKAJIAN AWAL KEPERAWATAN INTENSIF DEWASA (HCU/ICU)<br><br></font>").
+                                            append("</td>").
+                                        append("</tr>").
+                                        append("<tr class='isi'>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'><b>PASIEN & PETUGAS</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='15%'><b>I. RIWAYAT KESEHATAN</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='17%'><b>II. PEMERIKSAAN FISIK</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='13%'><b>III-IV. FUNGSIONAL & PSIKOSOSIAL</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='13%'><b>V-VI. PENUNJANG & EDUKASI</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='13%'><b>VII. RISIKO JATUH & SKRINING GIZI</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'><b>VIII. SKRINING NYERI</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'><b>IX. MASALAH & RENCANA KEPERAWATAN</b></td>").
+                                        append("</tr>");
                             for(i=0;i<tabMode.getRowCount();i++){
                                 teksmasalah="";
                                 ps2=koneksi.prepareStatement(
@@ -7185,792 +7185,792 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
                                     }
                                 }
                                 htmlContent.append("<tr class='isi'>").
-                                        append("<td valign='top' cellpadding='0' cellspacing='0'>").
-                                            append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>No.Rawat</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,0).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>No.RM</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,1).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Nama Pasien</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,2).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Tgl.Lahir</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,3).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>J.K.</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,4).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Agama</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,5).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Bahasa</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,6).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Pekerjaan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,7).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Cara Bayar</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,8).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Tanggal</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,9).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Kode Dokter</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,12).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>DPJP</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,13).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Petugas</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,10).toString()).append(" ").append(tbObat.getValueAt(i,11).toString()).append("</td>").
-                                                append("</tr>").
-                                            append("</table>").
-                                        append("</td>").
-                                        append("<td valign='top' cellpadding='0' cellspacing='0'>").
-                                            append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Cara Masuk</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,14).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keterangan Cara Masuk</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,15).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Anamnesis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,16).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keterangan Anamnesis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,17).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Diagnosis Medis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,18).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Kondisi Saat Tiba</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,19).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keterangan Kondisi Tiba</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,20).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Macam Kasus</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,21).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keterangan Kasus Trauma</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,22).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>RPD Diabetes Melitus</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,23).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>RPD Hepatitis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,24).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>RPD Stroke</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,25).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>RPD Ginjal</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,26).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>RPD Hipertensi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,27).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>RPD TBC</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,28).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>RPD Jantung</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,29).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>RPD Keganasan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,30).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>RPD Lain-lain</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,31).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Pernah Dirawat</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,32).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Dirawat Kapan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,33).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Dirawat Dimana</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,34).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Dirawat Sakit Apa</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,35).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Riwayat Operasi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,36).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Obat Yang Saat Ini Digunakan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,37).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Komplementer Jamu/Herbal</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,38).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Komplementer Akupunktur</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,39).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Komplementer Pijat/Massage</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,40).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Komplementer Lain-lain</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,41).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Riwayat Alergi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,42).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Merokok</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,43).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Batang/Hari</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,44).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Alkohol</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,45).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Gelas/Hari</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,46).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Obat Tidur/Narkoba</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,47).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Olahraga</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,48).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>RPK Asma</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,49).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>RPK Hipertensi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,50).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>RPK Jantung</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,51).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>RPK Diabetes Melitus</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,52).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>RPK Lain-lain</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,53).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keluhan Utama</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,54).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Lama Keluhan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,55).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Mulai Timbul Keluhan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,56).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Sifat Keluhan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,57).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keluhan Nyeri</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,58).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keluhan Deformitas</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,59).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keluhan Hilang Fungsi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,60).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keluhan Kekakuan Sendi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,61).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keluhan Bengkak/Hematoma</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,62).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keluhan Keterbatasan Gerak</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,63).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Faktor Pencetus</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,64).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keterangan Faktor Pencetus</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,65).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Prognosa/Perjalanan Penyakit</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,66).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Pengobatan Yang Telah Dilakukan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,67).toString()).append("</td>").
-                                                append("</tr>").
-                                            append("</table>").
-                                        append("</td>").
-                                        append("<td valign='top' cellpadding='0' cellspacing='0'>").
-                                            append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Kesadaran</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,68).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>GCS E</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,69).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>GCS M</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,70).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>GCS V</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,71).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>TD (mmHg)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,72).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Nadi (x/mnt)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,73).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Suhu (°C)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,74).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>RR (x/mnt)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,75).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>SpO2 (%)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,76).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>BB (Kg)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,77).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>TB (Cm)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,78).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Lingkar Kepala (Cm)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,79).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Bentuk Dada</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,86).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Suara Napas</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,87).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Obstruksi Jalan Napas</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,88).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Jenis Pernapasan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,89).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Irama Napas</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,90).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Batuk</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,91).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Sekret</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,92).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Retraksi Dada</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,93).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keterangan Retraksi Dada</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,94).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Pernapasan Cuping Hidung</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,95).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Alat Bantu Napas</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,96).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keterangan Alat Bantu Napas</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,97).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Penggunaan Ventilator</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,98).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>WSD</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,99).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Nadi Karotis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,100).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Nadi Perifer</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,101).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keluhan Nyeri Dada</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,102).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Irama Jantung</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,103).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Bunyi Jantung</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,104).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>CRT (Detik)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,105).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Akral</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,106).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>JVP</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,107).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>CVP</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,108).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Interpretasi EKG</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,109).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Refleks Fisiologis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,110).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Refleks Patologis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,111).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keluhan Pusing</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,112).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Pupil</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,113).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Tanda PTIK</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,114).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Curiga Fraktur Cervikal</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,115).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Tekanan Intrakranial</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,116).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Kebersihan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,117).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keluhan Kencing</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,118).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Produksi Urin</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,119).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Intake Oral (cc/hari)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,120).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Intake Parenteral (cc/hari)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,121).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Alat Bantu Kateter</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,122).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Mukosa Mulut</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,123).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Tenggorokan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,124).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Abdomen</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,125).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Nyeri Tekan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,126).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Luka Operasi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,127).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Jejas Abdomen</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,128).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Peristaltik</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,129).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>BAB</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,130).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Konsistensi BAB</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,131).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Diet</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,132).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Porsi Makan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,133).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Pergerakan Sendi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,134).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Kekuatan Otot</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,135).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Kelainan Ekstremitas</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,136).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Kelainan Tulang Belakang</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,137).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Fraktur</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,138).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Traksi/Spalk/Gips</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,139).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Sindrom Kompartemen</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,140).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Kulit</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,141).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Dekubitus</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,142).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Luka</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,143).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Hipoglikemia</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,144).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Hiperglikemia</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,145).toString()).append("</td>").
-                                                append("</tr>").
-                                            append("</table>").
-                                        append("</td>").
-                                        append("<td valign='top' cellpadding='0' cellspacing='0'>").
-                                            append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Penglihatan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,80).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Penciuman</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,81).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Pendengaran</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,82).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Kognitif</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,83).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Aktivitas Sehari-hari</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,84).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Berjalan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,85).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Status Psikologis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,146).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keterangan Psikologis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,147).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Hubungan Dengan Keluarga</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,148).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Tinggal Dengan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,149).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keterangan Tinggal Dengan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,150).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Kebutuhan Spiritual/Ibadah</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,151).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keterangan Kebutuhan Spiritual</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,152).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Nilai/Kepercayaan Terkait Perawatan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,153).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keterangan Nilai/Kepercayaan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,154).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Kendala Biaya</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,155).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keterangan Kendala Biaya</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,156).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Personal Hygiene</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,157).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Kebutuhan Tidur</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,158).toString()).append("</td>").
-                                                append("</tr>").
-                                            append("</table>").
-                                        append("</td>").
-                                        append("<td valign='top' cellpadding='0' cellspacing='0'>").
-                                            append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Laboratorium</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,159).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Radiologi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,160).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Bicara</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,161).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Gangguan Bicara Sejak</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,162).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Bahasa Aktif/Pasif</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,163).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Perlu Penerjemah</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,164).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Bahasa Penerjemah</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,165).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Bahasa Isyarat</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,166).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Hambatan Bahasa</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,167).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Hambatan Cemas</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,168).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Hambatan Kognitif</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,169).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Hambatan Pendengaran</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,170).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Hambatan Penglihatan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,171).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Hambatan Emosi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,172).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Hambatan Hilang Memori</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,173).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Hambatan Motivasi Buruk</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,174).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Hambatan Kesulitan Bicara</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,175).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Hambatan Keterbatasan Fisik</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,176).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Hambatan Buta Huruf</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,177).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Hambatan Budaya/Spiritual/Agama</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,178).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Hambatan Lain-lain</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,179).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Belajar Menulis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,180).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Belajar Diskusi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,181).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Belajar Mendengar</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,182).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Belajar Demonstrasi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,183).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Belajar Membaca</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,184).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Belajar Audio/Visual</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,185).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Pendidikan Penanggung Jawab</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,186).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keterangan Pendidikan PJ</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,187).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Informasi Proses Penyakit</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,188).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Informasi Terapi/Obat</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,189).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Informasi Lain-lain</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,190).toString()).append("</td>").
-                                                append("</tr>").
-                                            append("</table>").
-                                        append("</td>").
-                                        append("<td valign='top' cellpadding='0' cellspacing='0'>").
-                                            append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Kategori Pasien</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,191).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Morse Riwayat Jatuh</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,192).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Nilai Morse 1</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,193).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Morse Diagnosis Sekunder (>= 2 Diagnosis Medis)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,194).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Nilai Morse 2</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,195).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Morse Alat Bantu</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,196).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Nilai Morse 3</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,197).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Morse Terpasang Infus</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,198).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Nilai Morse 4</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,199).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Morse Gaya Berjalan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,200).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Nilai Morse 5</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,201).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Morse Status Mental</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,202).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Nilai Morse 6</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,203).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Total Skor Morse</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,204).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>MST Penurunan BB Yang Tidak Diinginkan 6 Bulan Terakhir</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,205).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Nilai MST 1</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,206).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>MST Asupan Makan Berkurang Karena Nafsu Makan Turun</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,207).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Nilai MST 2</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,208).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Total Skor MST</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,209).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Pasien Dengan Diagnosis Khusus</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,210).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keterangan Diagnosis Khusus</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,211).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>MNA-SF Penurunan Asupan Makanan 3 Bulan Terakhir</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,212).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Nilai MNA-SF 1</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,213).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>MNA-SF Penurunan Berat Badan 3 Bulan Terakhir</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,214).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Nilai MNA-SF 2</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,215).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>MNA-SF Mobilitas</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,216).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Nilai MNA-SF 3</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,217).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>MNA-SF Stres Psikologis/Penyakit Akut 3 Bulan Terakhir</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,218).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Nilai MNA-SF 4</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,219).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>MNA-SF Gangguan Neuropsikologis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,220).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Nilai MNA-SF 5</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,221).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>MNA-SF IMT/Lingkar Betis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,222).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Nilai MNA-SF 6</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,223).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Total Skor MNA-SF</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,224).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Diberitahukan Ke Gizi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,225).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Jam Diberitahukan Ke Gizi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,226).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Sudah Dibaca & Diketahui Ahli Gizi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,227).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Jam Dibaca Ahli Gizi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,228).toString()).append("</td>").
-                                                append("</tr>").
-                                            append("</table>").
-                                        append("</td>").
-                                        append("<td valign='top' cellpadding='0' cellspacing='0'>").
-                                            append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keluhan Nyeri</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,229).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Alat Ukur Nyeri</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,230).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Skala Nyeri</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,231).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Kategori Nyeri</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,232).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Lokasi Nyeri</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,233).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Nyeri Berpindah</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,234).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Lama Nyeri</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,235).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Frekuensi Nyeri Setiap</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,236).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Durasi Nyeri</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,237).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Rasa Nyeri Tajam</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,238).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Rasa Nyeri Tumpul</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,239).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Rasa Nyeri Seperti Ditarik</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,240).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Rasa Nyeri Seperti Ditusuk</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,241).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Rasa Nyeri Seperti Dipukul</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,242).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Rasa Nyeri Seperti Dibakar</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,243).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Rasa Nyeri Seperti Berdenyut</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,244).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Rasa Nyeri Seperti Ditikam</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,245).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Rasa Nyeri Seperti Kram</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,246).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Peringan Nyeri Kompres Hangat/Dingin</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,247).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Peringan Nyeri Aktivitas Dikurangi/Ditambah</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,248).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Peringan Nyeri Minum Obat</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,249).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Peringan Nyeri Berubah Posisi/Tidur</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,250).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Peringan Nyeri Lain-lain</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,251).toString()).append("</td>").
-                                                append("</tr>").
-                                            append("</table>").
-                                        append("</td>").
-                                        append("<td valign='top' cellpadding='0' cellspacing='0'>").
-                                            append("Masalah Keperawatan :<br>").append(teksmasalah).append("<br>").
-                                            append("Rencana Keperawatan :<br>").append(teksrencana).append(tbObat.getValueAt(i,252).toString()).
-                                        append("</td>").
-                                append("</tr>");
+                                                append("<td valign='top' cellpadding='0' cellspacing='0'>").
+                                                    append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>No.Rawat</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,0).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>No.RM</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,1).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Nama Pasien</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,2).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Tgl.Lahir</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,3).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>J.K.</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,4).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Agama</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,5).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Bahasa</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,6).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Pekerjaan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,7).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Cara Bayar</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,8).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Tanggal</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,9).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Kode Dokter</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,12).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>DPJP</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,13).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Petugas</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,10).toString()).append(" ").append(tbObat.getValueAt(i,11).toString()).append("</td>").
+                                                        append("</tr>").
+                                                    append("</table>").
+                                                append("</td>").
+                                                append("<td valign='top' cellpadding='0' cellspacing='0'>").
+                                                    append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Cara Masuk</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,14).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keterangan Cara Masuk</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,15).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Anamnesis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,16).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keterangan Anamnesis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,17).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Diagnosis Medis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,18).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Kondisi Saat Tiba</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,19).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keterangan Kondisi Tiba</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,20).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Macam Kasus</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,21).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keterangan Kasus Trauma</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,22).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>RPD Diabetes Melitus</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,23).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>RPD Hepatitis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,24).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>RPD Stroke</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,25).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>RPD Ginjal</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,26).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>RPD Hipertensi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,27).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>RPD TBC</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,28).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>RPD Jantung</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,29).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>RPD Keganasan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,30).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>RPD Lain-lain</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,31).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Pernah Dirawat</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,32).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Dirawat Kapan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,33).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Dirawat Dimana</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,34).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Dirawat Sakit Apa</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,35).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Riwayat Operasi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,36).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Obat Yang Saat Ini Digunakan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,37).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Komplementer Jamu/Herbal</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,38).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Komplementer Akupunktur</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,39).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Komplementer Pijat/Massage</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,40).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Komplementer Lain-lain</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,41).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Riwayat Alergi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,42).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Merokok</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,43).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Batang/Hari</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,44).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Alkohol</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,45).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Gelas/Hari</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,46).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Obat Tidur/Narkoba</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,47).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Olahraga</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,48).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>RPK Asma</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,49).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>RPK Hipertensi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,50).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>RPK Jantung</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,51).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>RPK Diabetes Melitus</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,52).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>RPK Lain-lain</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,53).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keluhan Utama</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,54).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Lama Keluhan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,55).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Mulai Timbul Keluhan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,56).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Sifat Keluhan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,57).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keluhan Nyeri</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,58).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keluhan Deformitas</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,59).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keluhan Hilang Fungsi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,60).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keluhan Kekakuan Sendi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,61).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keluhan Bengkak/Hematoma</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,62).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keluhan Keterbatasan Gerak</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,63).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Faktor Pencetus</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,64).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keterangan Faktor Pencetus</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,65).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Prognosa/Perjalanan Penyakit</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,66).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Pengobatan Yang Telah Dilakukan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,67).toString()).append("</td>").
+                                                        append("</tr>").
+                                                    append("</table>").
+                                                append("</td>").
+                                                append("<td valign='top' cellpadding='0' cellspacing='0'>").
+                                                    append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Kesadaran</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,68).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>GCS E</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,69).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>GCS M</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,70).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>GCS V</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,71).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>TD (mmHg)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,72).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Nadi (x/mnt)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,73).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Suhu (°C)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,74).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>RR (x/mnt)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,75).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>SpO2 (%)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,76).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>BB (Kg)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,77).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>TB (Cm)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,78).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Lingkar Kepala (Cm)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,79).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Bentuk Dada</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,86).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Suara Napas</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,87).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Obstruksi Jalan Napas</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,88).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Jenis Pernapasan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,89).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Irama Napas</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,90).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Batuk</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,91).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Sekret</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,92).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Retraksi Dada</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,93).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keterangan Retraksi Dada</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,94).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Pernapasan Cuping Hidung</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,95).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Alat Bantu Napas</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,96).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keterangan Alat Bantu Napas</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,97).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Penggunaan Ventilator</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,98).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>WSD</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,99).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Nadi Karotis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,100).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Nadi Perifer</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,101).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keluhan Nyeri Dada</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,102).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Irama Jantung</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,103).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Bunyi Jantung</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,104).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>CRT (Detik)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,105).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Akral</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,106).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>JVP</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,107).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>CVP</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,108).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Interpretasi EKG</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,109).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Refleks Fisiologis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,110).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Refleks Patologis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,111).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keluhan Pusing</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,112).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Pupil</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,113).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Tanda PTIK</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,114).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Curiga Fraktur Cervikal</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,115).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Tekanan Intrakranial</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,116).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Kebersihan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,117).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keluhan Kencing</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,118).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Produksi Urin</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,119).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Intake Oral (cc/hari)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,120).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Intake Parenteral (cc/hari)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,121).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Alat Bantu Kateter</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,122).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Mukosa Mulut</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,123).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Tenggorokan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,124).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Abdomen</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,125).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Nyeri Tekan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,126).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Luka Operasi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,127).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Jejas Abdomen</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,128).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Peristaltik</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,129).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>BAB</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,130).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Konsistensi BAB</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,131).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Diet</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,132).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Porsi Makan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,133).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Pergerakan Sendi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,134).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Kekuatan Otot</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,135).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Kelainan Ekstremitas</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,136).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Kelainan Tulang Belakang</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,137).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Fraktur</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,138).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Traksi/Spalk/Gips</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,139).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Sindrom Kompartemen</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,140).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Kulit</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,141).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Dekubitus</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,142).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Luka</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,143).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Hipoglikemia</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,144).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Hiperglikemia</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,145).toString()).append("</td>").
+                                                        append("</tr>").
+                                                    append("</table>").
+                                                append("</td>").
+                                                append("<td valign='top' cellpadding='0' cellspacing='0'>").
+                                                    append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Penglihatan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,80).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Penciuman</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,81).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Pendengaran</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,82).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Kognitif</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,83).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Aktivitas Sehari-hari</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,84).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Berjalan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,85).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Status Psikologis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,146).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keterangan Psikologis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,147).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Hubungan Dengan Keluarga</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,148).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Tinggal Dengan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,149).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keterangan Tinggal Dengan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,150).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Kebutuhan Spiritual/Ibadah</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,151).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keterangan Kebutuhan Spiritual</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,152).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Nilai/Kepercayaan Terkait Perawatan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,153).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keterangan Nilai/Kepercayaan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,154).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Kendala Biaya</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,155).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keterangan Kendala Biaya</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,156).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Personal Hygiene</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,157).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Kebutuhan Tidur</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,158).toString()).append("</td>").
+                                                        append("</tr>").
+                                                    append("</table>").
+                                                append("</td>").
+                                                append("<td valign='top' cellpadding='0' cellspacing='0'>").
+                                                    append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Laboratorium</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,159).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Radiologi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,160).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Bicara</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,161).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Gangguan Bicara Sejak</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,162).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Bahasa Aktif/Pasif</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,163).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Perlu Penerjemah</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,164).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Bahasa Penerjemah</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,165).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Bahasa Isyarat</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,166).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Hambatan Bahasa</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,167).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Hambatan Cemas</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,168).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Hambatan Kognitif</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,169).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Hambatan Pendengaran</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,170).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Hambatan Penglihatan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,171).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Hambatan Emosi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,172).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Hambatan Hilang Memori</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,173).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Hambatan Motivasi Buruk</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,174).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Hambatan Kesulitan Bicara</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,175).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Hambatan Keterbatasan Fisik</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,176).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Hambatan Buta Huruf</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,177).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Hambatan Budaya/Spiritual/Agama</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,178).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Hambatan Lain-lain</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,179).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Belajar Menulis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,180).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Belajar Diskusi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,181).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Belajar Mendengar</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,182).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Belajar Demonstrasi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,183).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Belajar Membaca</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,184).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Belajar Audio/Visual</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,185).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Pendidikan Penanggung Jawab</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,186).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keterangan Pendidikan PJ</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,187).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Informasi Proses Penyakit</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,188).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Informasi Terapi/Obat</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,189).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Informasi Lain-lain</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,190).toString()).append("</td>").
+                                                        append("</tr>").
+                                                    append("</table>").
+                                                append("</td>").
+                                                append("<td valign='top' cellpadding='0' cellspacing='0'>").
+                                                    append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Kategori Pasien</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,191).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Morse Riwayat Jatuh</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,192).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Nilai Morse 1</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,193).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Morse Diagnosis Sekunder (>= 2 Diagnosis Medis)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,194).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Nilai Morse 2</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,195).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Morse Alat Bantu</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,196).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Nilai Morse 3</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,197).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Morse Terpasang Infus</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,198).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Nilai Morse 4</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,199).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Morse Gaya Berjalan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,200).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Nilai Morse 5</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,201).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Morse Status Mental</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,202).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Nilai Morse 6</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,203).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Total Skor Morse</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,204).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>MST Penurunan BB Yang Tidak Diinginkan 6 Bulan Terakhir</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,205).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Nilai MST 1</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,206).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>MST Asupan Makan Berkurang Karena Nafsu Makan Turun</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,207).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Nilai MST 2</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,208).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Total Skor MST</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,209).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Pasien Dengan Diagnosis Khusus</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,210).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keterangan Diagnosis Khusus</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,211).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>MNA-SF Penurunan Asupan Makanan 3 Bulan Terakhir</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,212).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Nilai MNA-SF 1</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,213).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>MNA-SF Penurunan Berat Badan 3 Bulan Terakhir</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,214).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Nilai MNA-SF 2</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,215).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>MNA-SF Mobilitas</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,216).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Nilai MNA-SF 3</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,217).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>MNA-SF Stres Psikologis/Penyakit Akut 3 Bulan Terakhir</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,218).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Nilai MNA-SF 4</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,219).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>MNA-SF Gangguan Neuropsikologis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,220).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Nilai MNA-SF 5</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,221).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>MNA-SF IMT/Lingkar Betis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,222).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Nilai MNA-SF 6</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,223).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Total Skor MNA-SF</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,224).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Diberitahukan Ke Gizi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,225).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Jam Diberitahukan Ke Gizi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,226).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Sudah Dibaca & Diketahui Ahli Gizi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,227).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Jam Dibaca Ahli Gizi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,228).toString()).append("</td>").
+                                                        append("</tr>").
+                                                    append("</table>").
+                                                append("</td>").
+                                                append("<td valign='top' cellpadding='0' cellspacing='0'>").
+                                                    append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keluhan Nyeri</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,229).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Alat Ukur Nyeri</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,230).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Skala Nyeri</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,231).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Kategori Nyeri</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,232).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Lokasi Nyeri</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,233).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Nyeri Berpindah</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,234).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Lama Nyeri</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,235).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Frekuensi Nyeri Setiap</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,236).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Durasi Nyeri</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,237).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Rasa Nyeri Tajam</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,238).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Rasa Nyeri Tumpul</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,239).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Rasa Nyeri Seperti Ditarik</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,240).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Rasa Nyeri Seperti Ditusuk</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,241).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Rasa Nyeri Seperti Dipukul</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,242).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Rasa Nyeri Seperti Dibakar</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,243).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Rasa Nyeri Seperti Berdenyut</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,244).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Rasa Nyeri Seperti Ditikam</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,245).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Rasa Nyeri Seperti Kram</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,246).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Peringan Nyeri Kompres Hangat/Dingin</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,247).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Peringan Nyeri Aktivitas Dikurangi/Ditambah</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,248).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Peringan Nyeri Minum Obat</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,249).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Peringan Nyeri Berubah Posisi/Tidur</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,250).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Peringan Nyeri Lain-lain</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,251).toString()).append("</td>").
+                                                        append("</tr>").
+                                                    append("</table>").
+                                                append("</td>").
+                                                append("<td valign='top' cellpadding='0' cellspacing='0'>").
+                                                    append("Masalah Keperawatan :<br>").append(teksmasalah).append("<br>").
+                                                    append("Rencana Keperawatan :<br>").append(teksrencana).append(tbObat.getValueAt(i,252).toString()).
+                                                append("</td>").
+                                            append("</tr>");
                             }
                             LoadHTML.setText(
                                 "<html>"+
@@ -7993,23 +7993,23 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
                         case "Laporan 2 (WPS)":
                             htmlContent = new StringBuilder();
                             htmlContent.append("<tr class='isi2'>").
-                                    append("<td valign='top' colspan='8' align='center'>").
-                                        append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                                        append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                                        append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                        append("<font size='2' face='Tahoma'>DATA PENGKAJIAN AWAL KEPERAWATAN INTENSIF DEWASA (HCU/ICU)<br><br></font>").
-                                    append("</td>").
-                                append("</tr>").
-                                append("<tr class='isi'>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'><b>PASIEN & PETUGAS</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='15%'><b>I. RIWAYAT KESEHATAN</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='17%'><b>II. PEMERIKSAAN FISIK</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='13%'><b>III-IV. FUNGSIONAL & PSIKOSOSIAL</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='13%'><b>V-VI. PENUNJANG & EDUKASI</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='13%'><b>VII. RISIKO JATUH & SKRINING GIZI</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'><b>VIII. SKRINING NYERI</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'><b>IX. MASALAH & RENCANA KEPERAWATAN</b></td>").
-                                append("</tr>");
+                                            append("<td valign='top' colspan='8' align='center'>").
+                                                append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                                append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                                append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                                append("<font size='2' face='Tahoma'>DATA PENGKAJIAN AWAL KEPERAWATAN INTENSIF DEWASA (HCU/ICU)<br><br></font>").
+                                            append("</td>").
+                                        append("</tr>").
+                                        append("<tr class='isi'>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'><b>PASIEN & PETUGAS</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='15%'><b>I. RIWAYAT KESEHATAN</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='17%'><b>II. PEMERIKSAAN FISIK</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='13%'><b>III-IV. FUNGSIONAL & PSIKOSOSIAL</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='13%'><b>V-VI. PENUNJANG & EDUKASI</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='13%'><b>VII. RISIKO JATUH & SKRINING GIZI</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'><b>VIII. SKRINING NYERI</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'><b>IX. MASALAH & RENCANA KEPERAWATAN</b></td>").
+                                        append("</tr>");
                             for(i=0;i<tabMode.getRowCount();i++){
                                 teksmasalah="";
                                 ps2=koneksi.prepareStatement(
@@ -8052,792 +8052,792 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
                                     }
                                 }
                                 htmlContent.append("<tr class='isi'>").
-                                        append("<td valign='top' cellpadding='0' cellspacing='0'>").
-                                            append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>No.Rawat</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,0).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>No.RM</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,1).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Nama Pasien</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,2).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Tgl.Lahir</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,3).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>J.K.</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,4).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Agama</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,5).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Bahasa</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,6).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Pekerjaan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,7).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Cara Bayar</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,8).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Tanggal</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,9).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Kode Dokter</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,12).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>DPJP</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,13).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Petugas</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,10).toString()).append(" ").append(tbObat.getValueAt(i,11).toString()).append("</td>").
-                                                append("</tr>").
-                                            append("</table>").
-                                        append("</td>").
-                                        append("<td valign='top' cellpadding='0' cellspacing='0'>").
-                                            append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Cara Masuk</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,14).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keterangan Cara Masuk</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,15).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Anamnesis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,16).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keterangan Anamnesis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,17).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Diagnosis Medis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,18).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Kondisi Saat Tiba</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,19).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keterangan Kondisi Tiba</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,20).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Macam Kasus</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,21).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keterangan Kasus Trauma</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,22).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>RPD Diabetes Melitus</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,23).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>RPD Hepatitis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,24).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>RPD Stroke</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,25).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>RPD Ginjal</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,26).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>RPD Hipertensi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,27).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>RPD TBC</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,28).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>RPD Jantung</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,29).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>RPD Keganasan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,30).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>RPD Lain-lain</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,31).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Pernah Dirawat</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,32).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Dirawat Kapan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,33).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Dirawat Dimana</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,34).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Dirawat Sakit Apa</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,35).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Riwayat Operasi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,36).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Obat Yang Saat Ini Digunakan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,37).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Komplementer Jamu/Herbal</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,38).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Komplementer Akupunktur</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,39).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Komplementer Pijat/Massage</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,40).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Komplementer Lain-lain</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,41).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Riwayat Alergi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,42).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Merokok</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,43).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Batang/Hari</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,44).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Alkohol</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,45).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Gelas/Hari</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,46).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Obat Tidur/Narkoba</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,47).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Olahraga</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,48).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>RPK Asma</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,49).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>RPK Hipertensi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,50).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>RPK Jantung</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,51).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>RPK Diabetes Melitus</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,52).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>RPK Lain-lain</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,53).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keluhan Utama</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,54).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Lama Keluhan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,55).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Mulai Timbul Keluhan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,56).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Sifat Keluhan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,57).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keluhan Nyeri</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,58).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keluhan Deformitas</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,59).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keluhan Hilang Fungsi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,60).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keluhan Kekakuan Sendi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,61).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keluhan Bengkak/Hematoma</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,62).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keluhan Keterbatasan Gerak</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,63).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Faktor Pencetus</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,64).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keterangan Faktor Pencetus</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,65).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Prognosa/Perjalanan Penyakit</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,66).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Pengobatan Yang Telah Dilakukan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,67).toString()).append("</td>").
-                                                append("</tr>").
-                                            append("</table>").
-                                        append("</td>").
-                                        append("<td valign='top' cellpadding='0' cellspacing='0'>").
-                                            append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Kesadaran</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,68).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>GCS E</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,69).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>GCS M</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,70).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>GCS V</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,71).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>TD (mmHg)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,72).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Nadi (x/mnt)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,73).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Suhu (°C)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,74).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>RR (x/mnt)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,75).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>SpO2 (%)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,76).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>BB (Kg)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,77).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>TB (Cm)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,78).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Lingkar Kepala (Cm)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,79).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Bentuk Dada</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,86).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Suara Napas</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,87).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Obstruksi Jalan Napas</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,88).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Jenis Pernapasan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,89).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Irama Napas</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,90).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Batuk</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,91).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Sekret</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,92).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Retraksi Dada</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,93).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keterangan Retraksi Dada</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,94).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Pernapasan Cuping Hidung</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,95).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Alat Bantu Napas</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,96).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keterangan Alat Bantu Napas</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,97).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Penggunaan Ventilator</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,98).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>WSD</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,99).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Nadi Karotis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,100).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Nadi Perifer</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,101).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keluhan Nyeri Dada</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,102).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Irama Jantung</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,103).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Bunyi Jantung</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,104).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>CRT (Detik)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,105).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Akral</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,106).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>JVP</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,107).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>CVP</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,108).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Interpretasi EKG</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,109).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Refleks Fisiologis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,110).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Refleks Patologis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,111).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keluhan Pusing</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,112).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Pupil</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,113).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Tanda PTIK</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,114).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Curiga Fraktur Cervikal</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,115).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Tekanan Intrakranial</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,116).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Kebersihan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,117).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keluhan Kencing</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,118).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Produksi Urin</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,119).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Intake Oral (cc/hari)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,120).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Intake Parenteral (cc/hari)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,121).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Alat Bantu Kateter</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,122).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Mukosa Mulut</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,123).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Tenggorokan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,124).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Abdomen</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,125).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Nyeri Tekan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,126).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Luka Operasi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,127).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Jejas Abdomen</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,128).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Peristaltik</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,129).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>BAB</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,130).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Konsistensi BAB</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,131).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Diet</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,132).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Porsi Makan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,133).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Pergerakan Sendi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,134).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Kekuatan Otot</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,135).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Kelainan Ekstremitas</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,136).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Kelainan Tulang Belakang</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,137).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Fraktur</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,138).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Traksi/Spalk/Gips</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,139).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Sindrom Kompartemen</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,140).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Kulit</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,141).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Dekubitus</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,142).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Luka</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,143).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Hipoglikemia</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,144).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Hiperglikemia</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,145).toString()).append("</td>").
-                                                append("</tr>").
-                                            append("</table>").
-                                        append("</td>").
-                                        append("<td valign='top' cellpadding='0' cellspacing='0'>").
-                                            append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Penglihatan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,80).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Penciuman</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,81).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Pendengaran</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,82).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Kognitif</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,83).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Aktivitas Sehari-hari</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,84).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Berjalan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,85).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Status Psikologis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,146).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keterangan Psikologis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,147).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Hubungan Dengan Keluarga</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,148).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Tinggal Dengan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,149).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keterangan Tinggal Dengan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,150).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Kebutuhan Spiritual/Ibadah</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,151).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keterangan Kebutuhan Spiritual</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,152).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Nilai/Kepercayaan Terkait Perawatan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,153).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keterangan Nilai/Kepercayaan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,154).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Kendala Biaya</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,155).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keterangan Kendala Biaya</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,156).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Personal Hygiene</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,157).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Kebutuhan Tidur</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,158).toString()).append("</td>").
-                                                append("</tr>").
-                                            append("</table>").
-                                        append("</td>").
-                                        append("<td valign='top' cellpadding='0' cellspacing='0'>").
-                                            append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Laboratorium</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,159).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Radiologi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,160).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Bicara</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,161).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Gangguan Bicara Sejak</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,162).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Bahasa Aktif/Pasif</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,163).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Perlu Penerjemah</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,164).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Bahasa Penerjemah</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,165).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Bahasa Isyarat</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,166).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Hambatan Bahasa</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,167).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Hambatan Cemas</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,168).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Hambatan Kognitif</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,169).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Hambatan Pendengaran</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,170).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Hambatan Penglihatan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,171).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Hambatan Emosi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,172).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Hambatan Hilang Memori</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,173).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Hambatan Motivasi Buruk</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,174).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Hambatan Kesulitan Bicara</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,175).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Hambatan Keterbatasan Fisik</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,176).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Hambatan Buta Huruf</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,177).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Hambatan Budaya/Spiritual/Agama</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,178).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Hambatan Lain-lain</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,179).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Belajar Menulis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,180).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Belajar Diskusi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,181).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Belajar Mendengar</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,182).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Belajar Demonstrasi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,183).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Belajar Membaca</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,184).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Belajar Audio/Visual</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,185).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Pendidikan Penanggung Jawab</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,186).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keterangan Pendidikan PJ</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,187).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Informasi Proses Penyakit</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,188).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Informasi Terapi/Obat</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,189).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Informasi Lain-lain</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,190).toString()).append("</td>").
-                                                append("</tr>").
-                                            append("</table>").
-                                        append("</td>").
-                                        append("<td valign='top' cellpadding='0' cellspacing='0'>").
-                                            append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Kategori Pasien</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,191).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Morse Riwayat Jatuh</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,192).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Nilai Morse 1</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,193).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Morse Diagnosis Sekunder (>= 2 Diagnosis Medis)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,194).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Nilai Morse 2</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,195).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Morse Alat Bantu</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,196).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Nilai Morse 3</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,197).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Morse Terpasang Infus</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,198).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Nilai Morse 4</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,199).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Morse Gaya Berjalan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,200).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Nilai Morse 5</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,201).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Morse Status Mental</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,202).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Nilai Morse 6</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,203).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Total Skor Morse</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,204).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>MST Penurunan BB Yang Tidak Diinginkan 6 Bulan Terakhir</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,205).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Nilai MST 1</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,206).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>MST Asupan Makan Berkurang Karena Nafsu Makan Turun</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,207).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Nilai MST 2</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,208).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Total Skor MST</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,209).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Pasien Dengan Diagnosis Khusus</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,210).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keterangan Diagnosis Khusus</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,211).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>MNA-SF Penurunan Asupan Makanan 3 Bulan Terakhir</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,212).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Nilai MNA-SF 1</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,213).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>MNA-SF Penurunan Berat Badan 3 Bulan Terakhir</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,214).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Nilai MNA-SF 2</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,215).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>MNA-SF Mobilitas</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,216).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Nilai MNA-SF 3</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,217).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>MNA-SF Stres Psikologis/Penyakit Akut 3 Bulan Terakhir</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,218).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Nilai MNA-SF 4</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,219).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>MNA-SF Gangguan Neuropsikologis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,220).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Nilai MNA-SF 5</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,221).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>MNA-SF IMT/Lingkar Betis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,222).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Nilai MNA-SF 6</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,223).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Total Skor MNA-SF</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,224).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Diberitahukan Ke Gizi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,225).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Jam Diberitahukan Ke Gizi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,226).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Sudah Dibaca & Diketahui Ahli Gizi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,227).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Jam Dibaca Ahli Gizi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,228).toString()).append("</td>").
-                                                append("</tr>").
-                                            append("</table>").
-                                        append("</td>").
-                                        append("<td valign='top' cellpadding='0' cellspacing='0'>").
-                                            append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keluhan Nyeri</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,229).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Alat Ukur Nyeri</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,230).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Skala Nyeri</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,231).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Kategori Nyeri</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,232).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Lokasi Nyeri</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,233).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Nyeri Berpindah</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,234).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Lama Nyeri</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,235).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Frekuensi Nyeri Setiap</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,236).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Durasi Nyeri</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,237).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Rasa Nyeri Tajam</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,238).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Rasa Nyeri Tumpul</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,239).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Rasa Nyeri Seperti Ditarik</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,240).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Rasa Nyeri Seperti Ditusuk</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,241).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Rasa Nyeri Seperti Dipukul</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,242).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Rasa Nyeri Seperti Dibakar</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,243).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Rasa Nyeri Seperti Berdenyut</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,244).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Rasa Nyeri Seperti Ditikam</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,245).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Rasa Nyeri Seperti Kram</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,246).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Peringan Nyeri Kompres Hangat/Dingin</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,247).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Peringan Nyeri Aktivitas Dikurangi/Ditambah</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,248).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Peringan Nyeri Minum Obat</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,249).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Peringan Nyeri Berubah Posisi/Tidur</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,250).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Peringan Nyeri Lain-lain</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,251).toString()).append("</td>").
-                                                append("</tr>").
-                                            append("</table>").
-                                        append("</td>").
-                                        append("<td valign='top' cellpadding='0' cellspacing='0'>").
-                                            append("Masalah Keperawatan :<br>").append(teksmasalah).append("<br>").
-                                            append("Rencana Keperawatan :<br>").append(teksrencana).append(tbObat.getValueAt(i,252).toString()).
-                                        append("</td>").
-                                append("</tr>");
+                                                append("<td valign='top' cellpadding='0' cellspacing='0'>").
+                                                    append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>No.Rawat</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,0).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>No.RM</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,1).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Nama Pasien</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,2).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Tgl.Lahir</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,3).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>J.K.</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,4).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Agama</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,5).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Bahasa</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,6).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Pekerjaan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,7).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Cara Bayar</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,8).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Tanggal</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,9).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Kode Dokter</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,12).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>DPJP</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,13).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Petugas</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,10).toString()).append(" ").append(tbObat.getValueAt(i,11).toString()).append("</td>").
+                                                        append("</tr>").
+                                                    append("</table>").
+                                                append("</td>").
+                                                append("<td valign='top' cellpadding='0' cellspacing='0'>").
+                                                    append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Cara Masuk</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,14).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keterangan Cara Masuk</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,15).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Anamnesis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,16).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keterangan Anamnesis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,17).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Diagnosis Medis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,18).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Kondisi Saat Tiba</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,19).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keterangan Kondisi Tiba</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,20).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Macam Kasus</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,21).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keterangan Kasus Trauma</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,22).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>RPD Diabetes Melitus</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,23).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>RPD Hepatitis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,24).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>RPD Stroke</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,25).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>RPD Ginjal</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,26).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>RPD Hipertensi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,27).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>RPD TBC</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,28).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>RPD Jantung</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,29).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>RPD Keganasan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,30).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>RPD Lain-lain</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,31).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Pernah Dirawat</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,32).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Dirawat Kapan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,33).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Dirawat Dimana</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,34).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Dirawat Sakit Apa</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,35).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Riwayat Operasi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,36).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Obat Yang Saat Ini Digunakan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,37).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Komplementer Jamu/Herbal</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,38).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Komplementer Akupunktur</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,39).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Komplementer Pijat/Massage</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,40).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Komplementer Lain-lain</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,41).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Riwayat Alergi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,42).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Merokok</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,43).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Batang/Hari</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,44).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Alkohol</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,45).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Gelas/Hari</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,46).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Obat Tidur/Narkoba</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,47).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Olahraga</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,48).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>RPK Asma</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,49).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>RPK Hipertensi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,50).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>RPK Jantung</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,51).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>RPK Diabetes Melitus</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,52).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>RPK Lain-lain</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,53).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keluhan Utama</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,54).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Lama Keluhan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,55).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Mulai Timbul Keluhan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,56).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Sifat Keluhan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,57).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keluhan Nyeri</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,58).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keluhan Deformitas</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,59).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keluhan Hilang Fungsi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,60).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keluhan Kekakuan Sendi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,61).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keluhan Bengkak/Hematoma</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,62).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keluhan Keterbatasan Gerak</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,63).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Faktor Pencetus</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,64).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keterangan Faktor Pencetus</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,65).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Prognosa/Perjalanan Penyakit</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,66).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Pengobatan Yang Telah Dilakukan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,67).toString()).append("</td>").
+                                                        append("</tr>").
+                                                    append("</table>").
+                                                append("</td>").
+                                                append("<td valign='top' cellpadding='0' cellspacing='0'>").
+                                                    append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Kesadaran</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,68).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>GCS E</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,69).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>GCS M</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,70).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>GCS V</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,71).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>TD (mmHg)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,72).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Nadi (x/mnt)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,73).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Suhu (°C)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,74).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>RR (x/mnt)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,75).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>SpO2 (%)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,76).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>BB (Kg)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,77).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>TB (Cm)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,78).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Lingkar Kepala (Cm)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,79).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Bentuk Dada</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,86).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Suara Napas</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,87).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Obstruksi Jalan Napas</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,88).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Jenis Pernapasan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,89).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Irama Napas</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,90).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Batuk</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,91).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Sekret</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,92).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Retraksi Dada</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,93).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keterangan Retraksi Dada</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,94).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Pernapasan Cuping Hidung</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,95).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Alat Bantu Napas</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,96).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keterangan Alat Bantu Napas</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,97).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Penggunaan Ventilator</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,98).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>WSD</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,99).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Nadi Karotis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,100).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Nadi Perifer</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,101).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keluhan Nyeri Dada</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,102).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Irama Jantung</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,103).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Bunyi Jantung</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,104).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>CRT (Detik)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,105).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Akral</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,106).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>JVP</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,107).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>CVP</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,108).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Interpretasi EKG</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,109).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Refleks Fisiologis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,110).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Refleks Patologis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,111).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keluhan Pusing</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,112).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Pupil</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,113).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Tanda PTIK</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,114).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Curiga Fraktur Cervikal</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,115).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Tekanan Intrakranial</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,116).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Kebersihan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,117).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keluhan Kencing</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,118).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Produksi Urin</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,119).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Intake Oral (cc/hari)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,120).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Intake Parenteral (cc/hari)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,121).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Alat Bantu Kateter</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,122).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Mukosa Mulut</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,123).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Tenggorokan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,124).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Abdomen</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,125).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Nyeri Tekan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,126).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Luka Operasi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,127).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Jejas Abdomen</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,128).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Peristaltik</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,129).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>BAB</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,130).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Konsistensi BAB</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,131).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Diet</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,132).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Porsi Makan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,133).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Pergerakan Sendi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,134).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Kekuatan Otot</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,135).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Kelainan Ekstremitas</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,136).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Kelainan Tulang Belakang</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,137).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Fraktur</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,138).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Traksi/Spalk/Gips</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,139).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Sindrom Kompartemen</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,140).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Kulit</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,141).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Dekubitus</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,142).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Luka</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,143).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Hipoglikemia</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,144).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Hiperglikemia</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,145).toString()).append("</td>").
+                                                        append("</tr>").
+                                                    append("</table>").
+                                                append("</td>").
+                                                append("<td valign='top' cellpadding='0' cellspacing='0'>").
+                                                    append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Penglihatan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,80).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Penciuman</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,81).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Pendengaran</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,82).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Kognitif</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,83).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Aktivitas Sehari-hari</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,84).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Berjalan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,85).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Status Psikologis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,146).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keterangan Psikologis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,147).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Hubungan Dengan Keluarga</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,148).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Tinggal Dengan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,149).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keterangan Tinggal Dengan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,150).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Kebutuhan Spiritual/Ibadah</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,151).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keterangan Kebutuhan Spiritual</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,152).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Nilai/Kepercayaan Terkait Perawatan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,153).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keterangan Nilai/Kepercayaan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,154).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Kendala Biaya</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,155).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keterangan Kendala Biaya</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,156).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Personal Hygiene</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,157).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Kebutuhan Tidur</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,158).toString()).append("</td>").
+                                                        append("</tr>").
+                                                    append("</table>").
+                                                append("</td>").
+                                                append("<td valign='top' cellpadding='0' cellspacing='0'>").
+                                                    append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Laboratorium</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,159).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Radiologi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,160).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Bicara</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,161).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Gangguan Bicara Sejak</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,162).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Bahasa Aktif/Pasif</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,163).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Perlu Penerjemah</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,164).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Bahasa Penerjemah</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,165).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Bahasa Isyarat</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,166).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Hambatan Bahasa</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,167).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Hambatan Cemas</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,168).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Hambatan Kognitif</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,169).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Hambatan Pendengaran</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,170).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Hambatan Penglihatan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,171).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Hambatan Emosi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,172).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Hambatan Hilang Memori</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,173).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Hambatan Motivasi Buruk</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,174).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Hambatan Kesulitan Bicara</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,175).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Hambatan Keterbatasan Fisik</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,176).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Hambatan Buta Huruf</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,177).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Hambatan Budaya/Spiritual/Agama</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,178).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Hambatan Lain-lain</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,179).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Belajar Menulis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,180).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Belajar Diskusi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,181).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Belajar Mendengar</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,182).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Belajar Demonstrasi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,183).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Belajar Membaca</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,184).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Belajar Audio/Visual</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,185).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Pendidikan Penanggung Jawab</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,186).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keterangan Pendidikan PJ</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,187).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Informasi Proses Penyakit</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,188).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Informasi Terapi/Obat</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,189).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Informasi Lain-lain</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,190).toString()).append("</td>").
+                                                        append("</tr>").
+                                                    append("</table>").
+                                                append("</td>").
+                                                append("<td valign='top' cellpadding='0' cellspacing='0'>").
+                                                    append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Kategori Pasien</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,191).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Morse Riwayat Jatuh</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,192).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Nilai Morse 1</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,193).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Morse Diagnosis Sekunder (>= 2 Diagnosis Medis)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,194).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Nilai Morse 2</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,195).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Morse Alat Bantu</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,196).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Nilai Morse 3</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,197).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Morse Terpasang Infus</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,198).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Nilai Morse 4</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,199).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Morse Gaya Berjalan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,200).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Nilai Morse 5</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,201).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Morse Status Mental</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,202).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Nilai Morse 6</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,203).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Total Skor Morse</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,204).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>MST Penurunan BB Yang Tidak Diinginkan 6 Bulan Terakhir</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,205).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Nilai MST 1</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,206).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>MST Asupan Makan Berkurang Karena Nafsu Makan Turun</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,207).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Nilai MST 2</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,208).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Total Skor MST</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,209).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Pasien Dengan Diagnosis Khusus</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,210).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keterangan Diagnosis Khusus</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,211).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>MNA-SF Penurunan Asupan Makanan 3 Bulan Terakhir</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,212).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Nilai MNA-SF 1</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,213).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>MNA-SF Penurunan Berat Badan 3 Bulan Terakhir</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,214).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Nilai MNA-SF 2</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,215).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>MNA-SF Mobilitas</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,216).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Nilai MNA-SF 3</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,217).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>MNA-SF Stres Psikologis/Penyakit Akut 3 Bulan Terakhir</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,218).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Nilai MNA-SF 4</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,219).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>MNA-SF Gangguan Neuropsikologis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,220).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Nilai MNA-SF 5</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,221).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>MNA-SF IMT/Lingkar Betis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,222).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Nilai MNA-SF 6</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,223).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Total Skor MNA-SF</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,224).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Diberitahukan Ke Gizi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,225).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Jam Diberitahukan Ke Gizi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,226).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Sudah Dibaca & Diketahui Ahli Gizi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,227).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Jam Dibaca Ahli Gizi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,228).toString()).append("</td>").
+                                                        append("</tr>").
+                                                    append("</table>").
+                                                append("</td>").
+                                                append("<td valign='top' cellpadding='0' cellspacing='0'>").
+                                                    append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keluhan Nyeri</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,229).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Alat Ukur Nyeri</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,230).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Skala Nyeri</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,231).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Kategori Nyeri</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,232).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Lokasi Nyeri</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,233).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Nyeri Berpindah</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,234).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Lama Nyeri</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,235).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Frekuensi Nyeri Setiap</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,236).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Durasi Nyeri</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,237).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Rasa Nyeri Tajam</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,238).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Rasa Nyeri Tumpul</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,239).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Rasa Nyeri Seperti Ditarik</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,240).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Rasa Nyeri Seperti Ditusuk</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,241).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Rasa Nyeri Seperti Dipukul</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,242).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Rasa Nyeri Seperti Dibakar</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,243).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Rasa Nyeri Seperti Berdenyut</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,244).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Rasa Nyeri Seperti Ditikam</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,245).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Rasa Nyeri Seperti Kram</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,246).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Peringan Nyeri Kompres Hangat/Dingin</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,247).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Peringan Nyeri Aktivitas Dikurangi/Ditambah</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,248).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Peringan Nyeri Minum Obat</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,249).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Peringan Nyeri Berubah Posisi/Tidur</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,250).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Peringan Nyeri Lain-lain</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,251).toString()).append("</td>").
+                                                        append("</tr>").
+                                                    append("</table>").
+                                                append("</td>").
+                                                append("<td valign='top' cellpadding='0' cellspacing='0'>").
+                                                    append("Masalah Keperawatan :<br>").append(teksmasalah).append("<br>").
+                                                    append("Rencana Keperawatan :<br>").append(teksrencana).append(tbObat.getValueAt(i,252).toString()).
+                                                append("</td>").
+                                            append("</tr>");
                             }
                             LoadHTML.setText(
                                 "<html>"+
@@ -8860,23 +8860,23 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
                         case "Laporan 3 (Excel)":
                             htmlContent = new StringBuilder();
                             htmlContent.append("<tr class='isi2'>").
-                                    append("<td valign='top' colspan='8' align='center'>").
-                                        append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                                        append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                                        append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                        append("<font size='2' face='Tahoma'>DATA PENGKAJIAN AWAL KEPERAWATAN INTENSIF DEWASA (HCU/ICU)<br><br></font>").
-                                    append("</td>").
-                                append("</tr>").
-                                append("<tr class='isi'>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'><b>PASIEN & PETUGAS</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='15%'><b>I. RIWAYAT KESEHATAN</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='17%'><b>II. PEMERIKSAAN FISIK</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='13%'><b>III-IV. FUNGSIONAL & PSIKOSOSIAL</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='13%'><b>V-VI. PENUNJANG & EDUKASI</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='13%'><b>VII. RISIKO JATUH & SKRINING GIZI</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'><b>VIII. SKRINING NYERI</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'><b>IX. MASALAH & RENCANA KEPERAWATAN</b></td>").
-                                append("</tr>");
+                                            append("<td valign='top' colspan='8' align='center'>").
+                                                append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                                append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                                append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                                append("<font size='2' face='Tahoma'>DATA PENGKAJIAN AWAL KEPERAWATAN INTENSIF DEWASA (HCU/ICU)<br><br></font>").
+                                            append("</td>").
+                                        append("</tr>").
+                                        append("<tr class='isi'>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'><b>PASIEN & PETUGAS</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='15%'><b>I. RIWAYAT KESEHATAN</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='17%'><b>II. PEMERIKSAAN FISIK</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='13%'><b>III-IV. FUNGSIONAL & PSIKOSOSIAL</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='13%'><b>V-VI. PENUNJANG & EDUKASI</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='13%'><b>VII. RISIKO JATUH & SKRINING GIZI</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'><b>VIII. SKRINING NYERI</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'><b>IX. MASALAH & RENCANA KEPERAWATAN</b></td>").
+                                        append("</tr>");
                             for(i=0;i<tabMode.getRowCount();i++){
                                 teksmasalah="";
                                 ps2=koneksi.prepareStatement(
@@ -8919,792 +8919,792 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
                                     }
                                 }
                                 htmlContent.append("<tr class='isi'>").
-                                        append("<td valign='top' cellpadding='0' cellspacing='0'>").
-                                            append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>No.Rawat</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,0).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>No.RM</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,1).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Nama Pasien</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,2).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Tgl.Lahir</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,3).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>J.K.</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,4).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Agama</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,5).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Bahasa</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,6).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Pekerjaan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,7).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Cara Bayar</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,8).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Tanggal</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,9).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Kode Dokter</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,12).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>DPJP</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,13).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Petugas</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,10).toString()).append(" ").append(tbObat.getValueAt(i,11).toString()).append("</td>").
-                                                append("</tr>").
-                                            append("</table>").
-                                        append("</td>").
-                                        append("<td valign='top' cellpadding='0' cellspacing='0'>").
-                                            append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Cara Masuk</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,14).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keterangan Cara Masuk</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,15).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Anamnesis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,16).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keterangan Anamnesis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,17).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Diagnosis Medis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,18).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Kondisi Saat Tiba</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,19).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keterangan Kondisi Tiba</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,20).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Macam Kasus</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,21).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keterangan Kasus Trauma</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,22).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>RPD Diabetes Melitus</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,23).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>RPD Hepatitis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,24).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>RPD Stroke</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,25).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>RPD Ginjal</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,26).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>RPD Hipertensi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,27).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>RPD TBC</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,28).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>RPD Jantung</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,29).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>RPD Keganasan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,30).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>RPD Lain-lain</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,31).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Pernah Dirawat</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,32).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Dirawat Kapan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,33).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Dirawat Dimana</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,34).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Dirawat Sakit Apa</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,35).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Riwayat Operasi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,36).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Obat Yang Saat Ini Digunakan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,37).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Komplementer Jamu/Herbal</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,38).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Komplementer Akupunktur</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,39).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Komplementer Pijat/Massage</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,40).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Komplementer Lain-lain</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,41).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Riwayat Alergi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,42).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Merokok</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,43).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Batang/Hari</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,44).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Alkohol</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,45).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Gelas/Hari</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,46).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Obat Tidur/Narkoba</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,47).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Olahraga</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,48).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>RPK Asma</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,49).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>RPK Hipertensi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,50).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>RPK Jantung</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,51).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>RPK Diabetes Melitus</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,52).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>RPK Lain-lain</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,53).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keluhan Utama</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,54).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Lama Keluhan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,55).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Mulai Timbul Keluhan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,56).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Sifat Keluhan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,57).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keluhan Nyeri</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,58).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keluhan Deformitas</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,59).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keluhan Hilang Fungsi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,60).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keluhan Kekakuan Sendi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,61).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keluhan Bengkak/Hematoma</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,62).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keluhan Keterbatasan Gerak</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,63).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Faktor Pencetus</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,64).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keterangan Faktor Pencetus</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,65).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Prognosa/Perjalanan Penyakit</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,66).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Pengobatan Yang Telah Dilakukan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,67).toString()).append("</td>").
-                                                append("</tr>").
-                                            append("</table>").
-                                        append("</td>").
-                                        append("<td valign='top' cellpadding='0' cellspacing='0'>").
-                                            append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Kesadaran</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,68).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>GCS E</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,69).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>GCS M</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,70).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>GCS V</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,71).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>TD (mmHg)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,72).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Nadi (x/mnt)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,73).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Suhu (°C)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,74).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>RR (x/mnt)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,75).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>SpO2 (%)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,76).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>BB (Kg)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,77).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>TB (Cm)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,78).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Lingkar Kepala (Cm)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,79).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Bentuk Dada</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,86).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Suara Napas</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,87).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Obstruksi Jalan Napas</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,88).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Jenis Pernapasan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,89).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Irama Napas</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,90).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Batuk</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,91).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Sekret</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,92).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Retraksi Dada</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,93).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keterangan Retraksi Dada</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,94).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Pernapasan Cuping Hidung</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,95).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Alat Bantu Napas</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,96).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keterangan Alat Bantu Napas</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,97).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Penggunaan Ventilator</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,98).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>WSD</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,99).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Nadi Karotis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,100).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Nadi Perifer</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,101).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keluhan Nyeri Dada</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,102).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Irama Jantung</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,103).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Bunyi Jantung</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,104).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>CRT (Detik)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,105).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Akral</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,106).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>JVP</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,107).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>CVP</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,108).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Interpretasi EKG</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,109).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Refleks Fisiologis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,110).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Refleks Patologis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,111).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keluhan Pusing</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,112).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Pupil</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,113).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Tanda PTIK</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,114).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Curiga Fraktur Cervikal</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,115).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Tekanan Intrakranial</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,116).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Kebersihan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,117).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keluhan Kencing</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,118).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Produksi Urin</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,119).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Intake Oral (cc/hari)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,120).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Intake Parenteral (cc/hari)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,121).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Alat Bantu Kateter</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,122).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Mukosa Mulut</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,123).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Tenggorokan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,124).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Abdomen</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,125).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Nyeri Tekan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,126).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Luka Operasi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,127).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Jejas Abdomen</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,128).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Peristaltik</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,129).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>BAB</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,130).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Konsistensi BAB</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,131).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Diet</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,132).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Porsi Makan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,133).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Pergerakan Sendi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,134).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Kekuatan Otot</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,135).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Kelainan Ekstremitas</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,136).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Kelainan Tulang Belakang</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,137).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Fraktur</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,138).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Traksi/Spalk/Gips</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,139).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Sindrom Kompartemen</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,140).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Kulit</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,141).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Dekubitus</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,142).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Luka</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,143).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Hipoglikemia</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,144).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Hiperglikemia</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,145).toString()).append("</td>").
-                                                append("</tr>").
-                                            append("</table>").
-                                        append("</td>").
-                                        append("<td valign='top' cellpadding='0' cellspacing='0'>").
-                                            append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Penglihatan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,80).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Penciuman</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,81).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Pendengaran</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,82).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Kognitif</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,83).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Aktivitas Sehari-hari</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,84).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Berjalan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,85).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Status Psikologis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,146).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keterangan Psikologis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,147).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Hubungan Dengan Keluarga</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,148).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Tinggal Dengan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,149).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keterangan Tinggal Dengan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,150).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Kebutuhan Spiritual/Ibadah</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,151).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keterangan Kebutuhan Spiritual</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,152).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Nilai/Kepercayaan Terkait Perawatan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,153).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keterangan Nilai/Kepercayaan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,154).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Kendala Biaya</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,155).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keterangan Kendala Biaya</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,156).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Personal Hygiene</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,157).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Kebutuhan Tidur</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,158).toString()).append("</td>").
-                                                append("</tr>").
-                                            append("</table>").
-                                        append("</td>").
-                                        append("<td valign='top' cellpadding='0' cellspacing='0'>").
-                                            append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Laboratorium</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,159).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Radiologi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,160).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Bicara</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,161).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Gangguan Bicara Sejak</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,162).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Bahasa Aktif/Pasif</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,163).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Perlu Penerjemah</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,164).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Bahasa Penerjemah</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,165).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Bahasa Isyarat</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,166).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Hambatan Bahasa</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,167).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Hambatan Cemas</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,168).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Hambatan Kognitif</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,169).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Hambatan Pendengaran</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,170).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Hambatan Penglihatan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,171).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Hambatan Emosi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,172).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Hambatan Hilang Memori</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,173).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Hambatan Motivasi Buruk</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,174).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Hambatan Kesulitan Bicara</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,175).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Hambatan Keterbatasan Fisik</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,176).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Hambatan Buta Huruf</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,177).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Hambatan Budaya/Spiritual/Agama</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,178).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Hambatan Lain-lain</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,179).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Belajar Menulis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,180).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Belajar Diskusi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,181).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Belajar Mendengar</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,182).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Belajar Demonstrasi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,183).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Belajar Membaca</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,184).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Belajar Audio/Visual</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,185).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Pendidikan Penanggung Jawab</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,186).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keterangan Pendidikan PJ</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,187).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Informasi Proses Penyakit</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,188).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Informasi Terapi/Obat</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,189).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Informasi Lain-lain</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,190).toString()).append("</td>").
-                                                append("</tr>").
-                                            append("</table>").
-                                        append("</td>").
-                                        append("<td valign='top' cellpadding='0' cellspacing='0'>").
-                                            append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Kategori Pasien</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,191).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Morse Riwayat Jatuh</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,192).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Nilai Morse 1</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,193).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Morse Diagnosis Sekunder (>= 2 Diagnosis Medis)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,194).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Nilai Morse 2</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,195).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Morse Alat Bantu</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,196).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Nilai Morse 3</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,197).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Morse Terpasang Infus</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,198).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Nilai Morse 4</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,199).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Morse Gaya Berjalan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,200).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Nilai Morse 5</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,201).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Morse Status Mental</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,202).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Nilai Morse 6</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,203).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Total Skor Morse</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,204).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>MST Penurunan BB Yang Tidak Diinginkan 6 Bulan Terakhir</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,205).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Nilai MST 1</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,206).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>MST Asupan Makan Berkurang Karena Nafsu Makan Turun</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,207).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Nilai MST 2</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,208).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Total Skor MST</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,209).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Pasien Dengan Diagnosis Khusus</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,210).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keterangan Diagnosis Khusus</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,211).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>MNA-SF Penurunan Asupan Makanan 3 Bulan Terakhir</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,212).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Nilai MNA-SF 1</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,213).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>MNA-SF Penurunan Berat Badan 3 Bulan Terakhir</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,214).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Nilai MNA-SF 2</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,215).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>MNA-SF Mobilitas</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,216).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Nilai MNA-SF 3</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,217).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>MNA-SF Stres Psikologis/Penyakit Akut 3 Bulan Terakhir</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,218).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Nilai MNA-SF 4</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,219).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>MNA-SF Gangguan Neuropsikologis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,220).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Nilai MNA-SF 5</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,221).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>MNA-SF IMT/Lingkar Betis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,222).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Nilai MNA-SF 6</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,223).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Total Skor MNA-SF</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,224).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Diberitahukan Ke Gizi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,225).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Jam Diberitahukan Ke Gizi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,226).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Sudah Dibaca & Diketahui Ahli Gizi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,227).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Jam Dibaca Ahli Gizi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,228).toString()).append("</td>").
-                                                append("</tr>").
-                                            append("</table>").
-                                        append("</td>").
-                                        append("<td valign='top' cellpadding='0' cellspacing='0'>").
-                                            append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Keluhan Nyeri</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,229).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Alat Ukur Nyeri</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,230).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Skala Nyeri</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,231).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Kategori Nyeri</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,232).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Lokasi Nyeri</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,233).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Nyeri Berpindah</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,234).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Lama Nyeri</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,235).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Frekuensi Nyeri Setiap</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,236).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Durasi Nyeri</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,237).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Rasa Nyeri Tajam</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,238).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Rasa Nyeri Tumpul</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,239).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Rasa Nyeri Seperti Ditarik</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,240).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Rasa Nyeri Seperti Ditusuk</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,241).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Rasa Nyeri Seperti Dipukul</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,242).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Rasa Nyeri Seperti Dibakar</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,243).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Rasa Nyeri Seperti Berdenyut</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,244).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Rasa Nyeri Seperti Ditikam</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,245).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Rasa Nyeri Seperti Kram</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,246).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Peringan Nyeri Kompres Hangat/Dingin</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,247).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Peringan Nyeri Aktivitas Dikurangi/Ditambah</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,248).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Peringan Nyeri Minum Obat</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,249).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Peringan Nyeri Berubah Posisi/Tidur</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,250).toString()).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='40%' valign='top'>Peringan Nyeri Lain-lain</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,251).toString()).append("</td>").
-                                                append("</tr>").
-                                            append("</table>").
-                                        append("</td>").
-                                        append("<td valign='top' cellpadding='0' cellspacing='0'>").
-                                            append("Masalah Keperawatan :<br>").append(teksmasalah).append("<br>").
-                                            append("Rencana Keperawatan :<br>").append(teksrencana).append(tbObat.getValueAt(i,252).toString()).
-                                        append("</td>").
-                                append("</tr>");
+                                                append("<td valign='top' cellpadding='0' cellspacing='0'>").
+                                                    append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>No.Rawat</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,0).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>No.RM</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,1).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Nama Pasien</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,2).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Tgl.Lahir</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,3).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>J.K.</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,4).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Agama</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,5).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Bahasa</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,6).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Pekerjaan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,7).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Cara Bayar</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,8).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Tanggal</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,9).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Kode Dokter</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,12).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>DPJP</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,13).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Petugas</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,10).toString()).append(" ").append(tbObat.getValueAt(i,11).toString()).append("</td>").
+                                                        append("</tr>").
+                                                    append("</table>").
+                                                append("</td>").
+                                                append("<td valign='top' cellpadding='0' cellspacing='0'>").
+                                                    append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Cara Masuk</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,14).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keterangan Cara Masuk</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,15).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Anamnesis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,16).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keterangan Anamnesis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,17).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Diagnosis Medis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,18).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Kondisi Saat Tiba</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,19).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keterangan Kondisi Tiba</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,20).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Macam Kasus</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,21).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keterangan Kasus Trauma</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,22).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>RPD Diabetes Melitus</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,23).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>RPD Hepatitis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,24).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>RPD Stroke</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,25).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>RPD Ginjal</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,26).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>RPD Hipertensi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,27).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>RPD TBC</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,28).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>RPD Jantung</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,29).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>RPD Keganasan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,30).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>RPD Lain-lain</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,31).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Pernah Dirawat</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,32).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Dirawat Kapan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,33).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Dirawat Dimana</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,34).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Dirawat Sakit Apa</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,35).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Riwayat Operasi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,36).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Obat Yang Saat Ini Digunakan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,37).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Komplementer Jamu/Herbal</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,38).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Komplementer Akupunktur</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,39).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Komplementer Pijat/Massage</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,40).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Komplementer Lain-lain</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,41).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Riwayat Alergi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,42).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Merokok</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,43).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Batang/Hari</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,44).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Alkohol</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,45).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Gelas/Hari</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,46).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Obat Tidur/Narkoba</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,47).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Olahraga</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,48).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>RPK Asma</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,49).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>RPK Hipertensi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,50).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>RPK Jantung</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,51).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>RPK Diabetes Melitus</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,52).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>RPK Lain-lain</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,53).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keluhan Utama</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,54).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Lama Keluhan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,55).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Mulai Timbul Keluhan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,56).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Sifat Keluhan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,57).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keluhan Nyeri</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,58).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keluhan Deformitas</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,59).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keluhan Hilang Fungsi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,60).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keluhan Kekakuan Sendi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,61).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keluhan Bengkak/Hematoma</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,62).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keluhan Keterbatasan Gerak</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,63).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Faktor Pencetus</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,64).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keterangan Faktor Pencetus</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,65).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Prognosa/Perjalanan Penyakit</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,66).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Pengobatan Yang Telah Dilakukan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,67).toString()).append("</td>").
+                                                        append("</tr>").
+                                                    append("</table>").
+                                                append("</td>").
+                                                append("<td valign='top' cellpadding='0' cellspacing='0'>").
+                                                    append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Kesadaran</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,68).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>GCS E</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,69).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>GCS M</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,70).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>GCS V</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,71).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>TD (mmHg)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,72).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Nadi (x/mnt)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,73).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Suhu (°C)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,74).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>RR (x/mnt)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,75).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>SpO2 (%)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,76).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>BB (Kg)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,77).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>TB (Cm)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,78).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Lingkar Kepala (Cm)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,79).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Bentuk Dada</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,86).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Suara Napas</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,87).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Obstruksi Jalan Napas</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,88).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Jenis Pernapasan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,89).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Irama Napas</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,90).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Batuk</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,91).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Sekret</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,92).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Retraksi Dada</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,93).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keterangan Retraksi Dada</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,94).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Pernapasan Cuping Hidung</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,95).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Alat Bantu Napas</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,96).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keterangan Alat Bantu Napas</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,97).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Penggunaan Ventilator</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,98).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>WSD</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,99).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Nadi Karotis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,100).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Nadi Perifer</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,101).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keluhan Nyeri Dada</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,102).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Irama Jantung</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,103).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Bunyi Jantung</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,104).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>CRT (Detik)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,105).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Akral</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,106).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>JVP</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,107).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>CVP</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,108).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Interpretasi EKG</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,109).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Refleks Fisiologis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,110).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Refleks Patologis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,111).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keluhan Pusing</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,112).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Pupil</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,113).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Tanda PTIK</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,114).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Curiga Fraktur Cervikal</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,115).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Tekanan Intrakranial</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,116).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Kebersihan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,117).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keluhan Kencing</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,118).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Produksi Urin</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,119).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Intake Oral (cc/hari)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,120).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Intake Parenteral (cc/hari)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,121).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Alat Bantu Kateter</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,122).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Mukosa Mulut</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,123).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Tenggorokan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,124).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Abdomen</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,125).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Nyeri Tekan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,126).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Luka Operasi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,127).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Jejas Abdomen</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,128).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Peristaltik</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,129).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>BAB</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,130).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Konsistensi BAB</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,131).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Diet</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,132).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Porsi Makan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,133).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Pergerakan Sendi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,134).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Kekuatan Otot</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,135).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Kelainan Ekstremitas</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,136).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Kelainan Tulang Belakang</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,137).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Fraktur</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,138).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Traksi/Spalk/Gips</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,139).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Sindrom Kompartemen</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,140).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Kulit</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,141).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Dekubitus</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,142).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Luka</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,143).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Hipoglikemia</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,144).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Hiperglikemia</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,145).toString()).append("</td>").
+                                                        append("</tr>").
+                                                    append("</table>").
+                                                append("</td>").
+                                                append("<td valign='top' cellpadding='0' cellspacing='0'>").
+                                                    append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Penglihatan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,80).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Penciuman</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,81).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Pendengaran</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,82).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Kognitif</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,83).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Aktivitas Sehari-hari</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,84).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Berjalan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,85).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Status Psikologis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,146).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keterangan Psikologis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,147).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Hubungan Dengan Keluarga</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,148).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Tinggal Dengan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,149).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keterangan Tinggal Dengan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,150).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Kebutuhan Spiritual/Ibadah</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,151).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keterangan Kebutuhan Spiritual</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,152).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Nilai/Kepercayaan Terkait Perawatan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,153).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keterangan Nilai/Kepercayaan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,154).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Kendala Biaya</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,155).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keterangan Kendala Biaya</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,156).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Personal Hygiene</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,157).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Kebutuhan Tidur</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,158).toString()).append("</td>").
+                                                        append("</tr>").
+                                                    append("</table>").
+                                                append("</td>").
+                                                append("<td valign='top' cellpadding='0' cellspacing='0'>").
+                                                    append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Laboratorium</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,159).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Radiologi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,160).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Bicara</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,161).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Gangguan Bicara Sejak</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,162).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Bahasa Aktif/Pasif</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,163).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Perlu Penerjemah</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,164).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Bahasa Penerjemah</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,165).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Bahasa Isyarat</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,166).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Hambatan Bahasa</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,167).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Hambatan Cemas</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,168).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Hambatan Kognitif</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,169).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Hambatan Pendengaran</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,170).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Hambatan Penglihatan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,171).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Hambatan Emosi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,172).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Hambatan Hilang Memori</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,173).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Hambatan Motivasi Buruk</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,174).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Hambatan Kesulitan Bicara</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,175).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Hambatan Keterbatasan Fisik</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,176).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Hambatan Buta Huruf</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,177).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Hambatan Budaya/Spiritual/Agama</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,178).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Hambatan Lain-lain</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,179).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Belajar Menulis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,180).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Belajar Diskusi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,181).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Belajar Mendengar</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,182).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Belajar Demonstrasi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,183).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Belajar Membaca</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,184).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Belajar Audio/Visual</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,185).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Pendidikan Penanggung Jawab</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,186).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keterangan Pendidikan PJ</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,187).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Informasi Proses Penyakit</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,188).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Informasi Terapi/Obat</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,189).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Informasi Lain-lain</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,190).toString()).append("</td>").
+                                                        append("</tr>").
+                                                    append("</table>").
+                                                append("</td>").
+                                                append("<td valign='top' cellpadding='0' cellspacing='0'>").
+                                                    append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Kategori Pasien</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,191).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Morse Riwayat Jatuh</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,192).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Nilai Morse 1</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,193).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Morse Diagnosis Sekunder (>= 2 Diagnosis Medis)</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,194).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Nilai Morse 2</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,195).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Morse Alat Bantu</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,196).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Nilai Morse 3</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,197).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Morse Terpasang Infus</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,198).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Nilai Morse 4</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,199).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Morse Gaya Berjalan</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,200).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Nilai Morse 5</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,201).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Morse Status Mental</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,202).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Nilai Morse 6</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,203).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Total Skor Morse</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,204).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>MST Penurunan BB Yang Tidak Diinginkan 6 Bulan Terakhir</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,205).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Nilai MST 1</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,206).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>MST Asupan Makan Berkurang Karena Nafsu Makan Turun</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,207).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Nilai MST 2</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,208).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Total Skor MST</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,209).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Pasien Dengan Diagnosis Khusus</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,210).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keterangan Diagnosis Khusus</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,211).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>MNA-SF Penurunan Asupan Makanan 3 Bulan Terakhir</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,212).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Nilai MNA-SF 1</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,213).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>MNA-SF Penurunan Berat Badan 3 Bulan Terakhir</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,214).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Nilai MNA-SF 2</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,215).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>MNA-SF Mobilitas</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,216).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Nilai MNA-SF 3</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,217).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>MNA-SF Stres Psikologis/Penyakit Akut 3 Bulan Terakhir</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,218).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Nilai MNA-SF 4</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,219).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>MNA-SF Gangguan Neuropsikologis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,220).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Nilai MNA-SF 5</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,221).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>MNA-SF IMT/Lingkar Betis</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,222).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Nilai MNA-SF 6</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,223).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Total Skor MNA-SF</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,224).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Diberitahukan Ke Gizi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,225).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Jam Diberitahukan Ke Gizi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,226).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Sudah Dibaca & Diketahui Ahli Gizi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,227).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Jam Dibaca Ahli Gizi</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,228).toString()).append("</td>").
+                                                        append("</tr>").
+                                                    append("</table>").
+                                                append("</td>").
+                                                append("<td valign='top' cellpadding='0' cellspacing='0'>").
+                                                    append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Keluhan Nyeri</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,229).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Alat Ukur Nyeri</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,230).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Skala Nyeri</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,231).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Kategori Nyeri</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,232).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Lokasi Nyeri</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,233).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Nyeri Berpindah</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,234).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Lama Nyeri</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,235).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Frekuensi Nyeri Setiap</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,236).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Durasi Nyeri</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,237).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Rasa Nyeri Tajam</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,238).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Rasa Nyeri Tumpul</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,239).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Rasa Nyeri Seperti Ditarik</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,240).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Rasa Nyeri Seperti Ditusuk</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,241).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Rasa Nyeri Seperti Dipukul</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,242).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Rasa Nyeri Seperti Dibakar</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,243).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Rasa Nyeri Seperti Berdenyut</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,244).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Rasa Nyeri Seperti Ditikam</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,245).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Rasa Nyeri Seperti Kram</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,246).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Peringan Nyeri Kompres Hangat/Dingin</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,247).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Peringan Nyeri Aktivitas Dikurangi/Ditambah</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,248).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Peringan Nyeri Minum Obat</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,249).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Peringan Nyeri Berubah Posisi/Tidur</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,250).toString()).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='40%' valign='top'>Peringan Nyeri Lain-lain</td><td valign='top'>:&nbsp;</td><td width='59%' valign='top'>").append(tbObat.getValueAt(i,251).toString()).append("</td>").
+                                                        append("</tr>").
+                                                    append("</table>").
+                                                append("</td>").
+                                                append("<td valign='top' cellpadding='0' cellspacing='0'>").
+                                                    append("Masalah Keperawatan :<br>").append(teksmasalah).append("<br>").
+                                                    append("Rencana Keperawatan :<br>").append(teksrencana).append(tbObat.getValueAt(i,252).toString()).
+                                                append("</td>").
+                                            append("</tr>");
                             }
                             LoadHTML.setText(
                                 "<html>"+

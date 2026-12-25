@@ -6536,18 +6536,6 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
        TabRawat.setSelectedIndex(1);
     }
 
-    private void hapus() {
-        if(Sequel.queryu2tf("delete from penilaian_medis_ralan_anak where no_rawat=?",1,new String[]{
-            tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()
-        })==true){
-            tabMode.removeRow(tbObat.getSelectedRow());
-            LCount.setText(""+tabMode.getRowCount());
-            TabRawat.setSelectedIndex(1);
-        }else{
-            JOptionPane.showMessageDialog(null,"Gagal menghapus..!!");
-        }
-    }
-    
     private void calculateTotalNaranjo() {
     int totalNaranjo = 0;
 

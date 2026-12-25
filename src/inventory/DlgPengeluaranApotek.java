@@ -635,7 +635,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
         
         if(NoKeluar.getText().trim().equals("")){
             Valid.textKosong(NoKeluar,"No.Nota");
-        }else if(nmptg.getText().trim().equals("")||nmptg.getText().trim().equals("")){
+        }else if(kdptg.getText().trim().equals("")||nmptg.getText().trim().equals("")){
             Valid.textKosong(kdptg,"Petugas");
         }else if(nmgudang.getText().trim().equals("")||kdgudang.getText().trim().equals("")){
             Valid.textKosong(kdgudang,"Gudang");
