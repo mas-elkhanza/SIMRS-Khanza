@@ -701,42 +701,28 @@ public final class DlgBarcode extends javax.swing.JDialog {
                         Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 5 (Jasper)":
-                        if(TCari.getText().trim().equals("")){                
-                            Map<String, Object> param = new HashMap<>();
-                            param.put("parameter","%"+TCari.getText().trim()+"%");     
-                            param.put("namars",akses.getnamars());
-                            param.put("alamatrs",akses.getalamatrs());
-                            param.put("kotars",akses.getkabupatenrs());
-                            param.put("propinsirs",akses.getpropinsirs());
-                            param.put("kontakrs",akses.getkontakrs());
-                            param.put("emailrs",akses.getemailrs());   
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
-                            Valid.MyReport("rptBarcode.jasper","report","::[ Kartu Barcode ]::",param);
-                        }else if(! TCari.getText().trim().equals("")){                
-                            Map<String, Object> param = new HashMap<>();
-                            param.put("parameter","%"+TCari.getText().trim()+"%");     
-                            param.put("namars",akses.getnamars());
-                            param.put("alamatrs",akses.getalamatrs());
-                            param.put("kotars",akses.getkabupatenrs());
-                            param.put("propinsirs",akses.getpropinsirs());
-                            param.put("kontakrs",akses.getkontakrs());
-                            param.put("emailrs",akses.getemailrs());   
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
-                            Valid.MyReportqry("rptBarcode.jasper","report","::[ Kartu Barcode ]::","select pegawai.id, "+
-                                            "pegawai.nik,"+
-                                            "pegawai.nama,"+
-                                            "pegawai.jk,"+
-                                            "pegawai.jbtn,"+
-                                            "pegawai.jnj_jabatan,"+
-                                            "pegawai.departemen,"+
-                                            "pegawai.bidang,"+
-                                            "barcode.barcode "+
-                                            "from pegawai inner join jnj_jabatan on pegawai.jnj_jabatan=jnj_jabatan.kode "+
-                                            "inner join barcode ON pegawai.id = barcode.id where "+
-                               "pegawai.nik like '%"+TCari.getText().trim()+"%' "+
-                               "or pegawai.nama like '%"+TCari.getText().trim()+"%' "+
-                               "order by pegawai.nik",param);
-                        }
+                        Map<String, Object> param = new HashMap<>();
+                        param.put("parameter","%"+TCari.getText().trim()+"%");
+                        param.put("namars",akses.getnamars());
+                        param.put("alamatrs",akses.getalamatrs());
+                        param.put("kotars",akses.getkabupatenrs());
+                        param.put("propinsirs",akses.getpropinsirs());
+                        param.put("kontakrs",akses.getkontakrs());
+                        param.put("emailrs",akses.getemailrs());
+                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        Valid.MyReportqry("rptBarcode.jasper","report","::[ Kartu Barcode ]::","select pegawai.id, "+
+                                        "pegawai.nik,"+
+                                        "pegawai.nama,"+
+                                        "pegawai.jk,"+
+                                        "pegawai.jbtn,"+
+                                        "pegawai.jnj_jabatan,"+
+                                        "pegawai.departemen,"+
+                                        "pegawai.bidang,"+
+                                        "barcode.barcode "+
+                                        "from pegawai inner join jnj_jabatan on pegawai.jnj_jabatan=jnj_jabatan.kode "+
+                                        "inner join barcode on pegawai.id=barcode.id where pegawai.stts_aktif<>'KELUAR' and "+
+                                        "(pegawai.nik like '%"+TCari.getText().trim()+"%' or pegawai.nama like '%"+TCari.getText().trim()+"%' or barcode.barcode like '%"+TCari.getText().trim()+"%') "+
+                                        "order by pegawai.nik",param);
                         break;
                 }
             }catch(Exception e){

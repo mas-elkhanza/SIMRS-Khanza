@@ -1222,7 +1222,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     i++;
                 }
                 if(hari>0){
-                    kamar=Sequel.cariInteger("select count(*) from kamar where "+(Kamar.getText().equals("")?"":"kamar.kd_bangsal='"+TKd.getText()+"' and ")+" kamar.statusdata='1' ");
+                    kamar=Sequel.cariInteger("select count(*) from kamar where "+(Kamar.getText().equals("")?"":"kamar.kd_bangsal='"+TKd.getText()+"' and ")+"kamar.statusdata='1' "+filter);
                     jumlahhari=Sequel.cariInteger("select (to_days('"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"')-to_days('"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"'))")+1;
                     tabMode.addRow(new Object[]{"","","","Jumlah Hari Perawatan",":","","",hari,""});
                     tabMode.addRow(new Object[]{"","","","Jumlah Kamar",":","","",kamar,""});

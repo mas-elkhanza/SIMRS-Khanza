@@ -970,43 +970,13 @@ public final class DlgKamar extends javax.swing.JDialog {
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());
                             param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-                        if((TCari.getText().trim().equals(""))&&(panelCari.isVisible()==false)){
                             Valid.MyReportqry("rptKamar.jasper","report","::[ Data Nomor Kamar ]::",
-                                    "select kd_kamar,kamar.kd_bangsal,bangsal.nm_bangsal, "+
-                                           "kamar.kelas,trf_kamar,kamar.status "+
-                                           "from bangsal,kamar "+
-                                           "where kamar.statusdata='1' and kamar.kd_bangsal=bangsal.kd_bangsal "+
-                                           "order by kd_kamar",param);
-                        }else if((! TCari.getText().trim().equals(""))&&(panelCari.isVisible()==false)){
-                            String sql="kamar.statusdata='1' and kamar.kd_bangsal=bangsal.kd_bangsal ";
-                            Valid.MyReportqry("rptKamar.jasper","report","::[ Data Nomor Kamar ]::","select kd_kamar,kamar.kd_bangsal,bangsal.nm_bangsal, "+
-                                           "kamar.kelas,trf_kamar,kamar.status "+
-                                           "from bangsal,kamar where  "+
-                                           sql+"and kd_kamar like '%"+TCari.getText().trim()+"%' or "+
-                                           sql+"and kamar.kd_bangsal like '%"+TCari.getText().trim()+"%' or "+
-                                           sql+"and bangsal.nm_bangsal like '%"+TCari.getText().trim()+"%' or "+
-                                           sql+"and kamar.kelas like '%"+TCari.getText().trim()+"%' or "+
-                                           sql+"and trf_kamar like '%"+TCari.getText().trim()+"%' or "+
-                                           sql+"and kamar.status like '%"+TCari.getText().trim()+"%' "+
-                                           "order by kd_kamar ",param);
-                        }else if((TCari.getText().trim().equals(""))&&(panelCari.isVisible()==true)&&(CmbCrIsi.getItemCount()>0)){
-                            String key="and kamar.statusdata='1'";
-                            if(BangsalCari.getText().equals("")&&CmbCrIsi.getSelectedItem().toString().equals(" ")){
-                                 key="and kamar.statusdata='1'";
-                            }else if((! BangsalCari.getText().equals(""))&&CmbCrIsi.getSelectedItem().toString().equals(" ")){
-                                 key="and kamar.statusdata='1' and bangsal.nm_bangsal like '%"+BangsalCari.getText().trim()+"%' ";
-                            }else if((! BangsalCari.getText().equals(""))&&(! CmbCrIsi.getSelectedItem().toString().equals(" "))){
-                                 key="and kamar.statusdata='1' and bangsal.nm_bangsal like '%"+BangsalCari.getText().trim()+"%' "+
-                                     "and status like '%"+CmbCrIsi.getSelectedItem().toString().trim()+"%' ";
-                            }else if((BangsalCari.getText().equals(""))&&(! CmbCrIsi.getSelectedItem().toString().equals(" "))){
-                                 key="and kamar.statusdata='1' and kamar.status like '%"+CmbCrIsi.getSelectedItem().toString().trim()+"%' ";
-                            }
-                            Valid.MyReportqry("rptKamar.jasper","report","::[ Data Nomor Kamar ]::","select kd_kamar,kamar.kd_bangsal,bangsal.nm_bangsal, "+
-                                           "kamar.kelas,trf_kamar,kamar.status "+
-                                           "from bangsal,kamar "+
-                                           "where kamar.kd_bangsal=bangsal.kd_bangsal "+key+
-                                           " order by kd_kamar",param);
-                        }
+                                "select kamar.kd_kamar,kamar.kd_bangsal,bangsal.nm_bangsal,kamar.kelas,kamar.trf_kamar,kamar.status from bangsal inner join kamar on kamar.kd_bangsal=bangsal.kd_bangsal "+
+                                "where kamar.statusdata='1' "+(BangsalCari.getText().trim().equals("")?"":"and kamar.kd_bangsal='"+kdbangsalcari.getText().trim()+"' ")+
+                                (CmbCrIsi.getSelectedIndex()>0?"and kamar.status='"+CmbCrIsi.getSelectedItem().toString().trim()+"' ":"")+
+                                (TCari.getText().trim().equals("")?"":"and (kamar.kd_kamar like '%"+TCari.getText().trim()+"%' or kamar.kd_bangsal like '%"+TCari.getText().trim()+"%' or "+
+                                "bangsal.nm_bangsal like '%"+TCari.getText().trim()+"%' or kamar.kelas like '%"+TCari.getText().trim()+"%' or kamar.trf_kamar like '%"+TCari.getText().trim()+"%' or "+
+                                "kamar.status like '%"+TCari.getText().trim()+"%') ")+"order by bangsal.nm_bangsal",param);
                         break;
                 }
             }catch(Exception e){
