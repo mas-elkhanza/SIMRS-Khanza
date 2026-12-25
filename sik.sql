@@ -24114,26 +24114,6 @@ CREATE TABLE `penilaian_awal_keperawatan_intensif_dewasa` (
   `morse_skala6` enum('Sadar Akan Kemampuan Diri Sendiri','Sering Lupa Akan Keterbatasan Yang Dimiliki') NOT NULL,
   `morse_nilai6` tinyint(4) NOT NULL,
   `morse_total` tinyint(4) NOT NULL,
-  `mst_skala1` enum('Tidak','Tidak Yakin (Baju Lebih Longgar)','Ya, 1-5 Kg','Ya, 6-10 Kg','Ya, 11-15 Kg','Ya, > 15 Kg','Ya, Tidak Tahu Berapa Kg') NOT NULL,
-  `mst_nilai1` tinyint(4) NOT NULL,
-  `mst_skala2` enum('Tidak','Ya') NOT NULL,
-  `mst_nilai2` tinyint(4) NOT NULL,
-  `mst_total` tinyint(4) NOT NULL,
-  `diagnosis_khusus_gizi` enum('Tidak','Ya') NOT NULL,
-  `keterangan_diagnosis_khusus_gizi` varchar(100) NOT NULL,
-  `mna_skala1` enum('Penurunan Asupan Yang Besar','Penurunan Asupan Sedang','Tidak Ada Penurunan Asupan') NOT NULL,
-  `mna_nilai1` tinyint(4) NOT NULL,
-  `mna_skala2` enum('Penurunan BB > 3 Kg','Tidak Diketahui','Penurunan BB 1-3 Kg','Tidak Ada Penurunan BB') NOT NULL,
-  `mna_nilai2` tinyint(4) NOT NULL,
-  `mna_skala3` enum('Tidak Dapat Turun Dari Tempat Tidur/Kursi Roda','Dapat Turun, Tidak Dapat Berjalan Jauh','Dapat Berjalan Jauh') NOT NULL,
-  `mna_nilai3` tinyint(4) NOT NULL,
-  `mna_skala4` enum('Ya','Tidak') NOT NULL,
-  `mna_nilai4` tinyint(4) NOT NULL,
-  `mna_skala5` enum('Demensia Berat','Demensia Ringan','Tidak Ada Gangguan') NOT NULL,
-  `mna_nilai5` tinyint(4) NOT NULL,
-  `mna_skala6` enum('IMT < 19','IMT 19 - < 21','IMT 21 - < 23','IMT >= 23','Lingkar Betis < 31 Cm','Lingkar Betis >= 31 Cm') NOT NULL,
-  `mna_nilai6` tinyint(4) NOT NULL,
-  `mna_total` tinyint(4) NOT NULL,
   `diberitahukan_ke_gizi` enum('Tidak','Ya') NOT NULL,
   `jam_diberitahukan_ke_gizi` varchar(5) NOT NULL,
   `dibaca_ahli_gizi` enum('Tidak','Ya') NOT NULL,
@@ -24253,6 +24233,74 @@ CREATE TABLE `penilaian_awal_keperawatan_intensif_dewasa_masalah` (
 LOCK TABLES `penilaian_awal_keperawatan_intensif_dewasa_masalah` WRITE;
 /*!40000 ALTER TABLE `penilaian_awal_keperawatan_intensif_dewasa_masalah` DISABLE KEYS */;
 /*!40000 ALTER TABLE `penilaian_awal_keperawatan_intensif_dewasa_masalah` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `penilaian_awal_keperawatan_intensif_dewasa_mna`
+--
+
+DROP TABLE IF EXISTS `penilaian_awal_keperawatan_intensif_dewasa_mna`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `penilaian_awal_keperawatan_intensif_dewasa_mna` (
+  `no_rawat` varchar(17) NOT NULL,
+  `mna_skala1` enum('Penurunan Asupan Yang Besar','Penurunan Asupan Sedang','Tidak Ada Penurunan Asupan') NOT NULL,
+  `mna_nilai1` tinyint(4) NOT NULL,
+  `mna_skala2` enum('Penurunan BB > 3 Kg','Tidak Diketahui','Penurunan BB 1-3 Kg','Tidak Ada Penurunan BB') NOT NULL,
+  `mna_nilai2` tinyint(4) NOT NULL,
+  `mna_skala3` enum('Tidak Dapat Turun Dari Tempat Tidur/Kursi Roda','Dapat Turun, Tidak Dapat Berjalan Jauh','Dapat Berjalan Jauh') NOT NULL,
+  `mna_nilai3` tinyint(4) NOT NULL,
+  `mna_skala4` enum('Ya','Tidak') NOT NULL,
+  `mna_nilai4` tinyint(4) NOT NULL,
+  `mna_skala5` enum('Demensia Berat','Demensia Ringan','Tidak Ada Gangguan') NOT NULL,
+  `mna_nilai5` tinyint(4) NOT NULL,
+  `mna_skala6` enum('IMT < 19','IMT 19 - < 21','IMT 21 - < 23','IMT >= 23','Lingkar Betis < 31 Cm','Lingkar Betis >= 31 Cm') NOT NULL,
+  `mna_nilai6` tinyint(4) NOT NULL,
+  `mna_total` tinyint(4) NOT NULL,
+  `diagnosis_khusus_gizi` enum('Tidak','Ya') NOT NULL,
+  `keterangan_diagnosis_khusus_gizi` varchar(100) NOT NULL,
+  PRIMARY KEY (`no_rawat`),
+  CONSTRAINT `penilaian_awal_keperawatan_intensif_dewasa_mna_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `penilaian_awal_keperawatan_intensif_dewasa` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `penilaian_awal_keperawatan_intensif_dewasa_mna`
+--
+
+LOCK TABLES `penilaian_awal_keperawatan_intensif_dewasa_mna` WRITE;
+/*!40000 ALTER TABLE `penilaian_awal_keperawatan_intensif_dewasa_mna` DISABLE KEYS */;
+/*!40000 ALTER TABLE `penilaian_awal_keperawatan_intensif_dewasa_mna` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `penilaian_awal_keperawatan_intensif_dewasa_mst`
+--
+
+DROP TABLE IF EXISTS `penilaian_awal_keperawatan_intensif_dewasa_mst`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `penilaian_awal_keperawatan_intensif_dewasa_mst` (
+  `no_rawat` varchar(17) NOT NULL,
+  `mst_skala1` enum('Tidak','Tidak Yakin (Baju Lebih Longgar)','Ya, 1-5 Kg','Ya, 6-10 Kg','Ya, 11-15 Kg','Ya, > 15 Kg','Ya, Tidak Tahu Berapa Kg') NOT NULL,
+  `mst_nilai1` tinyint(4) NOT NULL,
+  `mst_skala2` enum('Tidak','Ya') NOT NULL,
+  `mst_nilai2` tinyint(4) NOT NULL,
+  `mst_total` tinyint(4) NOT NULL,
+  `diagnosis_khusus_gizi` enum('Tidak','Ya') NOT NULL,
+  `keterangan_diagnosis_khusus_gizi` varchar(100) NOT NULL,
+  PRIMARY KEY (`no_rawat`),
+  CONSTRAINT `penilaian_awal_keperawatan_intensif_dewasa_mst_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `penilaian_awal_keperawatan_intensif_dewasa` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `penilaian_awal_keperawatan_intensif_dewasa_mst`
+--
+
+LOCK TABLES `penilaian_awal_keperawatan_intensif_dewasa_mst` WRITE;
+/*!40000 ALTER TABLE `penilaian_awal_keperawatan_intensif_dewasa_mst` DISABLE KEYS */;
+/*!40000 ALTER TABLE `penilaian_awal_keperawatan_intensif_dewasa_mst` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
@@ -51307,4 +51355,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-25 16:00:26
+-- Dump completed on 2026-12-25 16:12:29

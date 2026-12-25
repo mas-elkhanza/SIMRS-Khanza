@@ -1436,18 +1436,10 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
         TotalMorse = new widget.TextBox();
         jLabel383 = new widget.Label();
         KategoriMorse = new widget.TextBox();
-        TabSkriningGizi = new widget.TabPane();
-        PanelMST = new widget.PanelBiasa();
-        ScrollMNA = new widget.ScrollPane();
-        PanelMNA = new widget.PanelBiasa();
-        jLabel901 = new widget.Label();
-        jLabel902 = new widget.Label();
-        DiagnosisKhususMNA = new widget.ComboBox();
-        KetDiagnosisKhususMNA = new widget.TextBox();
         jSeparator14 = new javax.swing.JSeparator();
         jLabel903 = new widget.Label();
-        jSeparator15 = new javax.swing.JSeparator();
-        PanelWall = new usu.widget.glass.PanelGlass();
+        TabSkriningGizi = new widget.TabPane();
+        PanelMST = new widget.PanelBiasa();
         jLabel385 = new widget.Label();
         jLabel386 = new widget.Label();
         SkalaMST1 = new widget.ComboBox();
@@ -1467,41 +1459,47 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
         jLabel395 = new widget.Label();
         DiagnosisKhusus = new widget.ComboBox();
         KetDiagnosisKhusus = new widget.TextBox();
+        ScrollMNA = new widget.ScrollPane();
+        PanelMNA = new widget.PanelBiasa();
         jLabel397 = new widget.Label();
         jLabel398 = new widget.Label();
-        SkalaMNA1 = new widget.ComboBox();
         jLabel399 = new widget.Label();
-        NilaiMNA1 = new widget.TextBox();
         jLabel400 = new widget.Label();
         jLabel401 = new widget.Label();
-        SkalaMNA2 = new widget.ComboBox();
         jLabel402 = new widget.Label();
-        NilaiMNA2 = new widget.TextBox();
         jLabel403 = new widget.Label();
         jLabel404 = new widget.Label();
-        SkalaMNA3 = new widget.ComboBox();
         jLabel405 = new widget.Label();
-        NilaiMNA3 = new widget.TextBox();
         jLabel406 = new widget.Label();
         jLabel407 = new widget.Label();
-        SkalaMNA4 = new widget.ComboBox();
         jLabel408 = new widget.Label();
-        NilaiMNA4 = new widget.TextBox();
         jLabel409 = new widget.Label();
         jLabel410 = new widget.Label();
-        SkalaMNA5 = new widget.ComboBox();
         jLabel411 = new widget.Label();
-        NilaiMNA5 = new widget.TextBox();
         jLabel412 = new widget.Label();
         jLabel413 = new widget.Label();
-        SkalaMNA6 = new widget.ComboBox();
         jLabel414 = new widget.Label();
-        NilaiMNA6 = new widget.TextBox();
         jLabel415 = new widget.Label();
         jLabel416 = new widget.Label();
-        TotalMNA = new widget.TextBox();
         jLabel417 = new widget.Label();
+        SkalaMNA1 = new widget.ComboBox();
+        SkalaMNA2 = new widget.ComboBox();
+        SkalaMNA3 = new widget.ComboBox();
+        SkalaMNA4 = new widget.ComboBox();
+        SkalaMNA5 = new widget.ComboBox();
+        SkalaMNA6 = new widget.ComboBox();
+        NilaiMNA1 = new widget.TextBox();
+        NilaiMNA2 = new widget.TextBox();
+        NilaiMNA3 = new widget.TextBox();
+        NilaiMNA4 = new widget.TextBox();
+        NilaiMNA5 = new widget.TextBox();
+        NilaiMNA6 = new widget.TextBox();
+        TotalMNA = new widget.TextBox();
         KategoriMNA = new widget.TextBox();
+        jLabel901 = new widget.Label();
+        jLabel902 = new widget.Label();
+        DiagnosisKhususMNA = new widget.ComboBox();
+        KetDiagnosisKhususMNA = new widget.TextBox();
         jLabel418 = new widget.Label();
         jLabel419 = new widget.Label();
         DiberitahukanGizi = new widget.ComboBox();
@@ -1514,6 +1512,8 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
         JamDibacaAhliGizi = new widget.TextBox();
         jSeparator12 = new javax.swing.JSeparator();
         jLabel424 = new widget.Label();
+        jSeparator15 = new javax.swing.JSeparator();
+        PanelWall = new usu.widget.glass.PanelGlass();
         jLabel425 = new widget.Label();
         jLabel426 = new widget.Label();
         KeluhanNyeri = new widget.ComboBox();
@@ -12002,6 +12002,7 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
     private widget.TextBox Dekubitus;
     private widget.TextArea DetailRencana;
     private widget.ComboBox DiagnosisKhusus;
+    private widget.ComboBox DiagnosisKhususMNA;
     private widget.TextBox DiagnosisMedis;
     private widget.ComboBox DibacaAhliGizi;
     private widget.ComboBox DiberitahukanGizi;
@@ -12075,6 +12076,7 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
     private widget.TextBox KetBicara;
     private widget.TextBox KetCaraMasuk;
     private widget.TextBox KetDiagnosisKhusus;
+    private widget.TextBox KetDiagnosisKhususMNA;
     private widget.TextBox KetFaktorPencetus;
     private widget.TextBox KetHambatan;
     private widget.TextBox KetInfoLainnya;
@@ -12137,6 +12139,9 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
     private widget.ComboBox Obstruksi;
     private widget.ComboBox Olahraga;
     private widget.PanelBiasa PanelAccor;
+    private widget.PanelBiasa PanelMNA;
+    private widget.PanelBiasa PanelMST;
+    private usu.widget.glass.PanelGlass PanelWall;
     private widget.TextBox Pekerjaan;
     private widget.ComboBox Penciuman;
     private widget.ComboBox Pendengaran;
@@ -12199,6 +12204,7 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
     private widget.ScrollPane Scroll7;
     private widget.ScrollPane Scroll8;
     private widget.ScrollPane Scroll9;
+    private widget.ScrollPane ScrollMNA;
     private widget.ComboBox Sekret;
     private widget.TextBox SifatKeluhan;
     private widget.TextBox SindromKompartemen;
@@ -12232,6 +12238,7 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
     private widget.TextBox TPasien1;
     private widget.TabPane TabRawat;
     private widget.TabPane TabRencanaKeperawatan;
+    private widget.TabPane TabSkriningGizi;
     private widget.TextBox TandaPTIK;
     private widget.TextBox TanggalRegistrasi;
     private widget.TextBox TekananIntrakranial;
@@ -12615,10 +12622,15 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
     private widget.Label jLabel7;
     private widget.Label jLabel8;
     private widget.Label jLabel900;
+    private widget.Label jLabel901;
+    private widget.Label jLabel902;
+    private widget.Label jLabel903;
     private javax.swing.JSeparator jSeparator10;
     private javax.swing.JSeparator jSeparator11;
     private javax.swing.JSeparator jSeparator12;
     private javax.swing.JSeparator jSeparator13;
+    private javax.swing.JSeparator jSeparator14;
+    private javax.swing.JSeparator jSeparator15;
     private javax.swing.JSeparator jSeparator2;
     private javax.swing.JSeparator jSeparator6;
     private javax.swing.JSeparator jSeparator7;
@@ -12645,18 +12657,6 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
     private widget.Table tbObat;
     private widget.Table tbRencanaDetail;
     private widget.Table tbRencanaKeperawatan;
-    private widget.Label jLabel901;
-    private widget.Label jLabel902;
-    private widget.ComboBox DiagnosisKhususMNA;
-    private widget.TextBox KetDiagnosisKhususMNA;
-    private widget.TabPane TabSkriningGizi;
-    private widget.PanelBiasa PanelMST;
-    private widget.ScrollPane ScrollMNA;
-    private widget.PanelBiasa PanelMNA;
-    private javax.swing.JSeparator jSeparator14;
-    private widget.Label jLabel903;
-    private javax.swing.JSeparator jSeparator15;
-    private usu.widget.glass.PanelGlass PanelWall;
     // End of variables declaration//GEN-END:variables
 
      private void tampil() {
@@ -13093,7 +13093,6 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
         InfoProsesPenyakit.setSelectedIndex(0);
         InfoTerapiObat.setSelectedIndex(0);
         KetInfoLainnya.setText("");
-        TabSkriningGizi.setSelectedIndex(0);
         SkalaMorse1.setSelectedIndex(0);
         NilaiMorse1.setText("0");
         SkalaMorse2.setSelectedIndex(0);
@@ -13394,7 +13393,6 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
                 SkalaMST2.setSelectedIndex(0);
                 DiagnosisKhusus.setSelectedIndex(0);
                 KetDiagnosisKhusus.setText("");
-                hitungMST();
             }else{
                 TabSkriningGizi.setSelectedIndex(0);
                 SkalaMST1.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),205).toString());
@@ -13412,7 +13410,6 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
                 SkalaMNA6.setSelectedIndex(0);
                 DiagnosisKhususMNA.setSelectedIndex(0);
                 KetDiagnosisKhususMNA.setText("");
-                hitungMNA();
             }
             DiberitahukanGizi.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),225).toString());
             JamDiberitahukanGizi.setText(tbObat.getValueAt(tbObat.getSelectedRow(),226).toString());
@@ -13824,34 +13821,44 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
     }
 
     private void ganti() {
-        if(Sequel.mengedittf("penilaian_awal_keperawatan_intensif_dewasa","no_rawat=?","no_rawat=?,tanggal=?,nip=?,kd_dokter=?,cara_masuk=?,keterangan_cara_masuk=?,informasi=?,ket_informasi=?,diagnosis_medis=?,kondisi_tiba=?,"+
-                "keterangan_kondisi_tiba=?,kasus_trauma=?,keterangan_kasus_trauma=?,rpd_diabetes=?,rpd_hepatitis=?,rpd_stroke=?,rpd_ginjal=?,rpd_hipertensi=?,"+
-                "rpd_tbc=?,rpd_jantung=?,rpd_keganasan=?,rpd_lainnya=?,pernah_dirawat=?,dirawat_kapan=?,dirawat_dimana=?,dirawat_sakit_apa=?,riwayat_operasi=?,"+
-                "obat_saat_ini=?,komplementer_jamu_herbal=?,komplementer_akupunktur=?,komplementer_pijat_massage=?,komplementer_lainnya=?,alergi=?,merokok=?,"+
-                "jumlah_rokok=?,alkohol=?,jumlah_alkohol=?,obat_tidur_narkoba=?,olahraga=?,rpk_asma=?,rpk_hipertensi=?,rpk_jantung=?,rpk_diabetes=?,rpk_lainnya=?,"+
-                "keluhan_utama=?,lama_keluhan=?,mulai_timbul_keluhan=?,sifat_keluhan=?,penyerta_nyeri=?,penyerta_deformitas=?,penyerta_hilang_fungsi=?,"+
-                "penyerta_kekakuan_sendi=?,penyerta_bengkak_hematoma=?,penyerta_keterbatasan_gerak=?,faktor_pencetus=?,keterangan_faktor_pencetus=?,"+
-                "perjalanan_penyakit=?,pengobatan_dilakukan=?,kesadaran=?,gcs_e=?,gcs_m=?,gcs_v=?,td=?,nadi=?,suhu=?,rr=?,spo2=?,bb=?,tb=?,lingkar_kepala=?,"+
-                "penglihatan=?,penciuman=?,pendengaran=?,kognitif=?,aktivitas_sehari_hari=?,berjalan=?,bentuk_dada=?,suara_napas=?,obstruksi_jalan_napas=?,"+
-                "jenis_napas=?,irama_napas=?,batuk=?,sekret=?,retraksi_dada=?,keterangan_retraksi_dada=?,pernapasan_cuping_hidung=?,alat_bantu_napas=?,"+
-                "keterangan_alat_bantu_napas=?,penggunaan_ventilator=?,wsd=?,nadi_karotis=?,nadi_perifer=?,nyeri_dada=?,irama_jantung=?,bunyi_jantung=?,crt=?,akral=?,"+
-                "jvp=?,cvp=?,interpretasi_ekg=?,refleks_fisiologis=?,refleks_patologis=?,keluhan_pusing=?,pupil=?,tanda_ptik=?,curiga_fraktur_cervikal=?,"+
-                "tekanan_intrakranial=?,kebersihan_genital=?,keluhan_kencing=?,produksi_urin=?,intake_oral=?,intake_parenteral=?,alat_bantu_kateter=?,mukosa_mulut=?,"+
-                "tenggorokan=?,abdomen=?,nyeri_tekan=?,luka_operasi=?,jejas_abdomen=?,peristaltik=?,bab=?,konsistensi_bab=?,diet=?,porsi_makan=?,pergerakan_sendi=?,"+
-                "kekuatan_otot=?,kelainan_ekstremitas=?,kelainan_tulang_belakang=?,fraktur=?,traksi_spalk_gips=?,sindrom_kompartemen=?,kulit=?,dekubitus=?,luka=?,"+
-                "hipoglikemia=?,hiperglikemia=?,status_psikologis=?,keterangan_psikologis=?,hubungan_keluarga=?,tinggal_dengan=?,keterangan_tinggal_dengan=?,"+
-                "kebutuhan_spiritual=?,keterangan_kebutuhan_spiritual=?,nilai_kepercayaan=?,keterangan_nilai_kepercayaan=?,kendala_biaya=?,keterangan_kendala_biaya=?,"+
-                "personal_hygiene=?,kebutuhan_tidur=?,laboratorium=?,radiologi=?,bicara=?,keterangan_bicara=?,bahasa_aktif_pasif=?,perlu_penerjemah=?,"+
-                "bahasa_penerjemah=?,bahasa_isyarat=?,hambatan_bahasa=?,hambatan_cemas=?,hambatan_kognitif=?,hambatan_pendengaran=?,hambatan_penglihatan=?,"+
+        if(Sequel.mengedittf("penilaian_awal_keperawatan_intensif_dewasa","no_rawat=?","no_rawat=?,tanggal=?,nip=?,kd_dokter=?,cara_masuk=?,keterangan_cara_masuk=?,"+
+                "informasi=?,ket_informasi=?,diagnosis_medis=?,kondisi_tiba=?,keterangan_kondisi_tiba=?,kasus_trauma=?,"+
+                "keterangan_kasus_trauma=?,rpd_diabetes=?,rpd_hepatitis=?,rpd_stroke=?,rpd_ginjal=?,rpd_hipertensi=?,"+
+                "rpd_tbc=?,rpd_jantung=?,rpd_keganasan=?,rpd_lainnya=?,pernah_dirawat=?,dirawat_kapan=?,"+
+                "dirawat_dimana=?,dirawat_sakit_apa=?,riwayat_operasi=?,obat_saat_ini=?,komplementer_jamu_herbal=?,komplementer_akupunktur=?,"+
+                "komplementer_pijat_massage=?,komplementer_lainnya=?,alergi=?,merokok=?,jumlah_rokok=?,alkohol=?,"+
+                "jumlah_alkohol=?,obat_tidur_narkoba=?,olahraga=?,rpk_asma=?,rpk_hipertensi=?,rpk_jantung=?,"+
+                "rpk_diabetes=?,rpk_lainnya=?,keluhan_utama=?,lama_keluhan=?,mulai_timbul_keluhan=?,sifat_keluhan=?,"+
+                "penyerta_nyeri=?,penyerta_deformitas=?,penyerta_hilang_fungsi=?,penyerta_kekakuan_sendi=?,penyerta_bengkak_hematoma=?,penyerta_keterbatasan_gerak=?,"+
+                "faktor_pencetus=?,keterangan_faktor_pencetus=?,perjalanan_penyakit=?,pengobatan_dilakukan=?,kesadaran=?,gcs_e=?,"+
+                "gcs_m=?,gcs_v=?,td=?,nadi=?,suhu=?,rr=?,"+
+                "spo2=?,bb=?,tb=?,lingkar_kepala=?,penglihatan=?,penciuman=?,"+
+                "pendengaran=?,kognitif=?,aktivitas_sehari_hari=?,berjalan=?,bentuk_dada=?,suara_napas=?,"+
+                "obstruksi_jalan_napas=?,jenis_napas=?,irama_napas=?,batuk=?,sekret=?,retraksi_dada=?,"+
+                "keterangan_retraksi_dada=?,pernapasan_cuping_hidung=?,alat_bantu_napas=?,keterangan_alat_bantu_napas=?,penggunaan_ventilator=?,wsd=?,"+
+                "nadi_karotis=?,nadi_perifer=?,nyeri_dada=?,irama_jantung=?,bunyi_jantung=?,crt=?,"+
+                "akral=?,jvp=?,cvp=?,interpretasi_ekg=?,refleks_fisiologis=?,refleks_patologis=?,"+
+                "keluhan_pusing=?,pupil=?,tanda_ptik=?,curiga_fraktur_cervikal=?,tekanan_intrakranial=?,kebersihan_genital=?,"+
+                "keluhan_kencing=?,produksi_urin=?,intake_oral=?,intake_parenteral=?,alat_bantu_kateter=?,mukosa_mulut=?,"+
+                "tenggorokan=?,abdomen=?,nyeri_tekan=?,luka_operasi=?,jejas_abdomen=?,peristaltik=?,"+
+                "bab=?,konsistensi_bab=?,diet=?,porsi_makan=?,pergerakan_sendi=?,kekuatan_otot=?,"+
+                "kelainan_ekstremitas=?,kelainan_tulang_belakang=?,fraktur=?,traksi_spalk_gips=?,sindrom_kompartemen=?,kulit=?,"+
+                "dekubitus=?,luka=?,hipoglikemia=?,hiperglikemia=?,status_psikologis=?,keterangan_psikologis=?,"+
+                "hubungan_keluarga=?,tinggal_dengan=?,keterangan_tinggal_dengan=?,kebutuhan_spiritual=?,keterangan_kebutuhan_spiritual=?,nilai_kepercayaan=?,"+
+                "keterangan_nilai_kepercayaan=?,kendala_biaya=?,keterangan_kendala_biaya=?,personal_hygiene=?,kebutuhan_tidur=?,laboratorium=?,"+
+                "radiologi=?,bicara=?,keterangan_bicara=?,bahasa_aktif_pasif=?,perlu_penerjemah=?,bahasa_penerjemah=?,"+
+                "bahasa_isyarat=?,hambatan_bahasa=?,hambatan_cemas=?,hambatan_kognitif=?,hambatan_pendengaran=?,hambatan_penglihatan=?,"+
                 "hambatan_emosi=?,hambatan_hilang_memori=?,hambatan_motivasi_buruk=?,hambatan_kesulitan_bicara=?,hambatan_keterbatasan_fisik=?,hambatan_buta_huruf=?,"+
-                "hambatan_budaya_spiritual_agama=?,hambatan_lainnya=?,belajar_menulis=?,belajar_diskusi=?,belajar_mendengar=?,belajar_demonstrasi=?,belajar_membaca=?,"+
-                "belajar_audio_visual=?,pendidikan_pj=?,keterangan_pendidikan_pj=?,info_proses_penyakit=?,info_terapi_obat=?,info_lainnya=?,kategori_pasien=?,"+
-                "morse_skala1=?,morse_nilai1=?,morse_skala2=?,morse_nilai2=?,morse_skala3=?,morse_nilai3=?,morse_skala4=?,morse_nilai4=?,morse_skala5=?,morse_nilai5=?,"+
-                "morse_skala6=?,morse_nilai6=?,morse_total=?,diberitahukan_ke_gizi=?,jam_diberitahukan_ke_gizi=?,dibaca_ahli_gizi=?,jam_dibaca_ahli_gizi=?,"+
-                "keluhan_nyeri=?,alat_ukur_nyeri=?,skala_nyeri=?,kategori_nyeri=?,lokasi_nyeri=?,nyeri_berpindah=?,lama_nyeri=?,frekuensi_nyeri=?,durasi_nyeri=?,"+
-                "rasa_nyeri_tajam=?,rasa_nyeri_tumpul=?,rasa_nyeri_ditarik=?,rasa_nyeri_ditusuk=?,rasa_nyeri_dipukul=?,rasa_nyeri_dibakar=?,rasa_nyeri_berdenyut=?,"+
-                "rasa_nyeri_ditikam=?,rasa_nyeri_kram=?,peringan_nyeri_kompres=?,peringan_nyeri_aktivitas=?,peringan_nyeri_minum_obat=?,"+
-                "peringan_nyeri_berubah_posisi=?,peringan_nyeri_lainnya=?,rencana=?",224,new String[]{
+                "hambatan_budaya_spiritual_agama=?,hambatan_lainnya=?,belajar_menulis=?,belajar_diskusi=?,belajar_mendengar=?,belajar_demonstrasi=?,"+
+                "belajar_membaca=?,belajar_audio_visual=?,pendidikan_pj=?,keterangan_pendidikan_pj=?,info_proses_penyakit=?,info_terapi_obat=?,"+
+                "info_lainnya=?,kategori_pasien=?,morse_skala1=?,morse_nilai1=?,morse_skala2=?,morse_nilai2=?,"+
+                "morse_skala3=?,morse_nilai3=?,morse_skala4=?,morse_nilai4=?,morse_skala5=?,morse_nilai5=?,"+
+                "morse_skala6=?,morse_nilai6=?,morse_total=?,diberitahukan_ke_gizi=?,jam_diberitahukan_ke_gizi=?,dibaca_ahli_gizi=?,"+
+                "jam_dibaca_ahli_gizi=?,keluhan_nyeri=?,alat_ukur_nyeri=?,skala_nyeri=?,kategori_nyeri=?,lokasi_nyeri=?,"+
+                "nyeri_berpindah=?,lama_nyeri=?,frekuensi_nyeri=?,durasi_nyeri=?,rasa_nyeri_tajam=?,rasa_nyeri_tumpul=?,"+
+                "rasa_nyeri_ditarik=?,rasa_nyeri_ditusuk=?,rasa_nyeri_dipukul=?,rasa_nyeri_dibakar=?,rasa_nyeri_berdenyut=?,rasa_nyeri_ditikam=?,"+
+                "rasa_nyeri_kram=?,peringan_nyeri_kompres=?,peringan_nyeri_aktivitas=?,peringan_nyeri_minum_obat=?,peringan_nyeri_berubah_posisi=?,peringan_nyeri_lainnya=?,"+
+                "rencana=?",224,new String[]{
                 TNoRw.getText(),Valid.SetTgl(TglAsuhan.getSelectedItem()+"")+" "+TglAsuhan.getSelectedItem().toString().substring(11,19),KdPetugas.getText(),KdDokter.getText(),
                 CaraMasuk.getSelectedItem().toString(),KetCaraMasuk.getText(),Informasi.getSelectedItem().toString(),KetAnamnesis.getText(),
                 DiagnosisMedis.getText(),KondisiTiba.getSelectedItem().toString(),KetKondisiTiba.getText(),KasusTrauma.getSelectedItem().toString(),
@@ -14140,26 +14147,49 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
                 tbObat.setValueAt(SkalaMorse6.getSelectedItem().toString(),tbObat.getSelectedRow(),202);
                 tbObat.setValueAt(NilaiMorse6.getText(),tbObat.getSelectedRow(),203);
                 tbObat.setValueAt(TotalMorse.getText(),tbObat.getSelectedRow(),204);
-                tbObat.setValueAt((TabSkriningGizi.getSelectedIndex()==0?SkalaMST1.getSelectedItem().toString():""),tbObat.getSelectedRow(),205);
-                tbObat.setValueAt((TabSkriningGizi.getSelectedIndex()==0?NilaiMST1.getText():"0"),tbObat.getSelectedRow(),206);
-                tbObat.setValueAt((TabSkriningGizi.getSelectedIndex()==0?SkalaMST2.getSelectedItem().toString():""),tbObat.getSelectedRow(),207);
-                tbObat.setValueAt((TabSkriningGizi.getSelectedIndex()==0?NilaiMST2.getText():"0"),tbObat.getSelectedRow(),208);
-                tbObat.setValueAt((TabSkriningGizi.getSelectedIndex()==0?TotalMST.getText():"0"),tbObat.getSelectedRow(),209);
-                tbObat.setValueAt((TabSkriningGizi.getSelectedIndex()==0?DiagnosisKhusus.getSelectedItem().toString():DiagnosisKhususMNA.getSelectedItem().toString()),tbObat.getSelectedRow(),210);
-                tbObat.setValueAt((TabSkriningGizi.getSelectedIndex()==0?KetDiagnosisKhusus.getText():KetDiagnosisKhususMNA.getText()),tbObat.getSelectedRow(),211);
-                tbObat.setValueAt((TabSkriningGizi.getSelectedIndex()==1?SkalaMNA1.getSelectedItem().toString():""),tbObat.getSelectedRow(),212);
-                tbObat.setValueAt((TabSkriningGizi.getSelectedIndex()==1?NilaiMNA1.getText():"0"),tbObat.getSelectedRow(),213);
-                tbObat.setValueAt((TabSkriningGizi.getSelectedIndex()==1?SkalaMNA2.getSelectedItem().toString():""),tbObat.getSelectedRow(),214);
-                tbObat.setValueAt((TabSkriningGizi.getSelectedIndex()==1?NilaiMNA2.getText():"0"),tbObat.getSelectedRow(),215);
-                tbObat.setValueAt((TabSkriningGizi.getSelectedIndex()==1?SkalaMNA3.getSelectedItem().toString():""),tbObat.getSelectedRow(),216);
-                tbObat.setValueAt((TabSkriningGizi.getSelectedIndex()==1?NilaiMNA3.getText():"0"),tbObat.getSelectedRow(),217);
-                tbObat.setValueAt((TabSkriningGizi.getSelectedIndex()==1?SkalaMNA4.getSelectedItem().toString():""),tbObat.getSelectedRow(),218);
-                tbObat.setValueAt((TabSkriningGizi.getSelectedIndex()==1?NilaiMNA4.getText():"0"),tbObat.getSelectedRow(),219);
-                tbObat.setValueAt((TabSkriningGizi.getSelectedIndex()==1?SkalaMNA5.getSelectedItem().toString():""),tbObat.getSelectedRow(),220);
-                tbObat.setValueAt((TabSkriningGizi.getSelectedIndex()==1?NilaiMNA5.getText():"0"),tbObat.getSelectedRow(),221);
-                tbObat.setValueAt((TabSkriningGizi.getSelectedIndex()==1?SkalaMNA6.getSelectedItem().toString():""),tbObat.getSelectedRow(),222);
-                tbObat.setValueAt((TabSkriningGizi.getSelectedIndex()==1?NilaiMNA6.getText():"0"),tbObat.getSelectedRow(),223);
-                tbObat.setValueAt((TabSkriningGizi.getSelectedIndex()==1?TotalMNA.getText():"0"),tbObat.getSelectedRow(),224);
+                if(TabSkriningGizi.getSelectedIndex()==0){
+                    tbObat.setValueAt(SkalaMST1.getSelectedItem().toString(),tbObat.getSelectedRow(),205);
+                    tbObat.setValueAt(NilaiMST1.getText(),tbObat.getSelectedRow(),206);
+                    tbObat.setValueAt(SkalaMST2.getSelectedItem().toString(),tbObat.getSelectedRow(),207);
+                    tbObat.setValueAt(NilaiMST2.getText(),tbObat.getSelectedRow(),208);
+                    tbObat.setValueAt(TotalMST.getText(),tbObat.getSelectedRow(),209);
+                    tbObat.setValueAt(DiagnosisKhusus.getSelectedItem().toString(),tbObat.getSelectedRow(),210);
+                    tbObat.setValueAt(KetDiagnosisKhusus.getText(),tbObat.getSelectedRow(),211);
+                    tbObat.setValueAt("",tbObat.getSelectedRow(),212);
+                    tbObat.setValueAt("0",tbObat.getSelectedRow(),213);
+                    tbObat.setValueAt("",tbObat.getSelectedRow(),214);
+                    tbObat.setValueAt("0",tbObat.getSelectedRow(),215);
+                    tbObat.setValueAt("",tbObat.getSelectedRow(),216);
+                    tbObat.setValueAt("0",tbObat.getSelectedRow(),217);
+                    tbObat.setValueAt("",tbObat.getSelectedRow(),218);
+                    tbObat.setValueAt("0",tbObat.getSelectedRow(),219);
+                    tbObat.setValueAt("",tbObat.getSelectedRow(),220);
+                    tbObat.setValueAt("0",tbObat.getSelectedRow(),221);
+                    tbObat.setValueAt("",tbObat.getSelectedRow(),222);
+                    tbObat.setValueAt("0",tbObat.getSelectedRow(),223);
+                    tbObat.setValueAt("0",tbObat.getSelectedRow(),224);
+                }else{
+                    tbObat.setValueAt("",tbObat.getSelectedRow(),205);
+                    tbObat.setValueAt("0",tbObat.getSelectedRow(),206);
+                    tbObat.setValueAt("",tbObat.getSelectedRow(),207);
+                    tbObat.setValueAt("0",tbObat.getSelectedRow(),208);
+                    tbObat.setValueAt("0",tbObat.getSelectedRow(),209);
+                    tbObat.setValueAt(DiagnosisKhususMNA.getSelectedItem().toString(),tbObat.getSelectedRow(),210);
+                    tbObat.setValueAt(KetDiagnosisKhususMNA.getText(),tbObat.getSelectedRow(),211);
+                    tbObat.setValueAt(SkalaMNA1.getSelectedItem().toString(),tbObat.getSelectedRow(),212);
+                    tbObat.setValueAt(NilaiMNA1.getText(),tbObat.getSelectedRow(),213);
+                    tbObat.setValueAt(SkalaMNA2.getSelectedItem().toString(),tbObat.getSelectedRow(),214);
+                    tbObat.setValueAt(NilaiMNA2.getText(),tbObat.getSelectedRow(),215);
+                    tbObat.setValueAt(SkalaMNA3.getSelectedItem().toString(),tbObat.getSelectedRow(),216);
+                    tbObat.setValueAt(NilaiMNA3.getText(),tbObat.getSelectedRow(),217);
+                    tbObat.setValueAt(SkalaMNA4.getSelectedItem().toString(),tbObat.getSelectedRow(),218);
+                    tbObat.setValueAt(NilaiMNA4.getText(),tbObat.getSelectedRow(),219);
+                    tbObat.setValueAt(SkalaMNA5.getSelectedItem().toString(),tbObat.getSelectedRow(),220);
+                    tbObat.setValueAt(NilaiMNA5.getText(),tbObat.getSelectedRow(),221);
+                    tbObat.setValueAt(SkalaMNA6.getSelectedItem().toString(),tbObat.getSelectedRow(),222);
+                    tbObat.setValueAt(NilaiMNA6.getText(),tbObat.getSelectedRow(),223);
+                    tbObat.setValueAt(TotalMNA.getText(),tbObat.getSelectedRow(),224);
+                }
                 tbObat.setValueAt(DiberitahukanGizi.getSelectedItem().toString(),tbObat.getSelectedRow(),225);
                 tbObat.setValueAt(JamDiberitahukanGizi.getText(),tbObat.getSelectedRow(),226);
                 tbObat.setValueAt(DibacaAhliGizi.getSelectedItem().toString(),tbObat.getSelectedRow(),227);

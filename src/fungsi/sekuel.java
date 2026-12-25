@@ -1322,7 +1322,7 @@ public final class sekuel {
             "pcare_rujuk_subspesialis","pelaksanaan_informasi_edukasi","pelayanan_informasi_obat","pemantauan_ews_neonatus","pemantauan_meows_obstetri",
             "pemantauan_pews_anak","pemantauan_pews_dewasa","penatalaksanaan_terapi_okupasi","pengkajian_restrain","pengkajian_restrain_yang_menyetujui",
             "penilaian_awal_fungsi_kognitif_moca_ina","penilaian_awal_keperawatan_intensif_anak","penilaian_awal_keperawatan_intensif_anak_masalah",
-            "penilaian_awal_keperawatan_intensif_anak_rencana","penilaian_awal_keperawatan_intensif_dewasa","penilaian_awal_keperawatan_intensif_dewasa_masalah",
+            "penilaian_awal_keperawatan_intensif_anak_rencana","penilaian_awal_keperawatan_intensif_dewasa","penilaian_awal_keperawatan_intensif_dewasa_masalah","penilaian_awal_keperawatan_intensif_dewasa_mna","penilaian_awal_keperawatan_intensif_dewasa_mst",
             "penilaian_awal_keperawatan_intensif_dewasa_rencana","penilaian_awal_keperawatan_intensif_neonatus","penilaian_awal_keperawatan_intensif_neonatus_masalah",
             "penilaian_awal_keperawatan_intensif_neonatus_rencana","penilaian_awal_keperawatan_invasif_non_bedah","penilaian_awal_keperawatan_ralan_geriatri",
             "penilaian_awal_keperawatan_ralan_masalah_geriatri","penilaian_awal_keperawatan_ralan_psikiatri","penilaian_awal_keperawatan_ralan_masalah_psikiatri",
