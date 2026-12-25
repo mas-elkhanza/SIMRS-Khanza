@@ -13806,7 +13806,7 @@ public final class RMPenilaianAwalKeperawatanIntensifNeonatus extends javax.swin
                         "penilaian_awal_keperawatan_intensif_neonatus.npass_nilai4,penilaian_awal_keperawatan_intensif_neonatus.npass_skala5,penilaian_awal_keperawatan_intensif_neonatus.npass_nilai5,penilaian_awal_keperawatan_intensif_neonatus.npass_skala6,"+
                         "penilaian_awal_keperawatan_intensif_neonatus.npass_nilai6,penilaian_awal_keperawatan_intensif_neonatus.npass_nyeri_total,penilaian_awal_keperawatan_intensif_neonatus.npass_sedasi_total,penilaian_awal_keperawatan_intensif_neonatus.lokasi_nyeri,"+
                         "penilaian_awal_keperawatan_intensif_neonatus.tindakan_nyeri,penilaian_awal_keperawatan_intensif_neonatus.rencana "+
-"from reg_periksa "+
+                        "from reg_periksa "+
                         "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                         "inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien "+
                         "inner join penjab on penjab.kd_pj=reg_periksa.kd_pj "+
@@ -13885,7 +13885,7 @@ public final class RMPenilaianAwalKeperawatanIntensifNeonatus extends javax.swin
                         "penilaian_awal_keperawatan_intensif_neonatus.npass_nilai4,penilaian_awal_keperawatan_intensif_neonatus.npass_skala5,penilaian_awal_keperawatan_intensif_neonatus.npass_nilai5,penilaian_awal_keperawatan_intensif_neonatus.npass_skala6,"+
                         "penilaian_awal_keperawatan_intensif_neonatus.npass_nilai6,penilaian_awal_keperawatan_intensif_neonatus.npass_nyeri_total,penilaian_awal_keperawatan_intensif_neonatus.npass_sedasi_total,penilaian_awal_keperawatan_intensif_neonatus.lokasi_nyeri,"+
                         "penilaian_awal_keperawatan_intensif_neonatus.tindakan_nyeri,penilaian_awal_keperawatan_intensif_neonatus.rencana "+
-"from reg_periksa "+
+                        "from reg_periksa "+
                         "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                         "inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien "+
                         "inner join penjab on penjab.kd_pj=reg_periksa.kd_pj "+
@@ -14270,7 +14270,7 @@ public final class RMPenilaianAwalKeperawatanIntensifNeonatus extends javax.swin
         }
         Valid.tabelKosong(tabModeRencana);
         TabRawat.setSelectedIndex(0);
-        AsalPasien.requestFocus();
+        Informasi.requestFocus();
     } 
 
     private void getData() {

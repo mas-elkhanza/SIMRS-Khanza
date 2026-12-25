@@ -84096,7 +84096,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanKandungan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanKandungan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+(tbAwalKeperawatanKandungan.getValueAt(i,33).toString().equals("")?"-":tbAwalKeperawatanKandungan.getValueAt(i,33).toString())+(tbAwalKeperawatanKandungan.getValueAt(i,34).toString().equals("")?"":", "+tbAwalKeperawatanKandungan.getValueAt(i,34).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+(tbAwalKeperawatanKandungan.getValueAt(i,33).toString().equals("")?"-":tbAwalKeperawatanKandungan.getValueAt(i,33).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " "))+(tbAwalKeperawatanKandungan.getValueAt(i,34).toString().equals("")?"":", "+tbAwalKeperawatanKandungan.getValueAt(i,34).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -87220,7 +87220,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanKandungan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanKandungan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+(tbAwalKeperawatanKandungan.getValueAt(i,33).toString().equals("")?"-":tbAwalKeperawatanKandungan.getValueAt(i,33).toString())+(tbAwalKeperawatanKandungan.getValueAt(i,34).toString().equals("")?"":", "+tbAwalKeperawatanKandungan.getValueAt(i,34).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+(tbAwalKeperawatanKandungan.getValueAt(i,33).toString().equals("")?"-":tbAwalKeperawatanKandungan.getValueAt(i,33).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " "))+(tbAwalKeperawatanKandungan.getValueAt(i,34).toString().equals("")?"":", "+tbAwalKeperawatanKandungan.getValueAt(i,34).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanKandungan.getValueAt(i,35).toString()+"");
                             System.out.println("Request JSON : "+json);
@@ -116644,7 +116644,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"payload\": [" +
                                             "{" +
-                                                "\"contentString\": \""+(tbMedisIGDPsikiatri.getValueAt(i,112).toString().equals("")?"-":tbMedisIGDPsikiatri.getValueAt(i,112).toString())+"\"" +
+                                                "\"contentString\": \""+(tbMedisIGDPsikiatri.getValueAt(i,112).toString().equals("")?"-":tbMedisIGDPsikiatri.getValueAt(i,112).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " "))+"\"" +
                                             "}" +
                                         "]" +
                                    "}";
@@ -118744,7 +118744,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"payload\": [" +
                                             "{" +
-                                                "\"contentString\": \""+(tbMedisIGDPsikiatri.getValueAt(i,112).toString().equals("")?"-":tbMedisIGDPsikiatri.getValueAt(i,112).toString())+"\"" +
+                                                "\"contentString\": \""+(tbMedisIGDPsikiatri.getValueAt(i,112).toString().equals("")?"-":tbMedisIGDPsikiatri.getValueAt(i,112).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " "))+"\"" +
                                             "}" +
                                         "]" +
                                    "}";

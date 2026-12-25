@@ -2053,7 +2053,7 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
         jLabel11.setBounds(740, 10, 30, 23);
 
         TglAsuhan.setForeground(new java.awt.Color(50, 70, 50));
-        TglAsuhan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "25-12-2026 13:19:30" }));
+        TglAsuhan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "25-12-2026 16:09:32" }));
         TglAsuhan.setDisplayFormat("dd-MM-yyyy HH:mm:ss");
         TglAsuhan.setName("TglAsuhan"); // NOI18N
         TglAsuhan.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -3794,12 +3794,12 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
             }
         });
         FormInput.add(KeluhanPusing);
-        KeluhanPusing.setBounds(185, 1110, 250, 23);
+        KeluhanPusing.setBounds(185, 1110, 300, 23);
 
         jLabel249.setText("Pupil :");
         jLabel249.setName("jLabel249"); // NOI18N
         FormInput.add(jLabel249);
-        jLabel249.setBounds(439, 1110, 39, 23);
+        jLabel249.setBounds(511, 1110, 39, 23);
 
         Pupil.setFocusTraversalPolicyProvider(true);
         Pupil.setName("Pupil"); // NOI18N
@@ -3809,7 +3809,7 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
             }
         });
         FormInput.add(Pupil);
-        Pupil.setBounds(482, 1110, 372, 23);
+        Pupil.setBounds(554, 1110, 300, 23);
 
         jLabel250.setText(":");
         jLabel250.setName("jLabel250"); // NOI18N
@@ -3830,12 +3830,12 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
             }
         });
         FormInput.add(TandaPTIK);
-        TandaPTIK.setBounds(168, 1140, 250, 23);
+        TandaPTIK.setBounds(168, 1140, 262, 23);
 
         jLabel252.setText("Curiga Fraktur Cervikal :");
         jLabel252.setName("jLabel252"); // NOI18N
         FormInput.add(jLabel252);
-        jLabel252.setBounds(422, 1140, 126, 23);
+        jLabel252.setBounds(462, 1140, 126, 23);
 
         CurigaFrakturCervikal.setFocusTraversalPolicyProvider(true);
         CurigaFrakturCervikal.setName("CurigaFrakturCervikal"); // NOI18N
@@ -3845,7 +3845,7 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
             }
         });
         FormInput.add(CurigaFrakturCervikal);
-        CurigaFrakturCervikal.setBounds(552, 1140, 302, 23);
+        CurigaFrakturCervikal.setBounds(592, 1140, 262, 23);
 
         jLabel253.setText(":");
         jLabel253.setName("jLabel253"); // NOI18N
@@ -3866,7 +3866,7 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
             }
         });
         FormInput.add(TekananIntrakranial);
-        TekananIntrakranial.setBounds(212, 1170, 642, 23);
+        TekananIntrakranial.setBounds(212, 1170, 280, 23);
 
         jLabel255.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel255.setText("Sistem Perkemihan :");
@@ -12729,7 +12729,7 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
                         "penilaian_awal_keperawatan_intensif_dewasa.rasa_nyeri_berdenyut,penilaian_awal_keperawatan_intensif_dewasa.rasa_nyeri_ditikam,penilaian_awal_keperawatan_intensif_dewasa.rasa_nyeri_kram,penilaian_awal_keperawatan_intensif_dewasa.peringan_nyeri_kompres,"+
                         "penilaian_awal_keperawatan_intensif_dewasa.peringan_nyeri_aktivitas,penilaian_awal_keperawatan_intensif_dewasa.peringan_nyeri_minum_obat,penilaian_awal_keperawatan_intensif_dewasa.peringan_nyeri_berubah_posisi,penilaian_awal_keperawatan_intensif_dewasa.peringan_nyeri_lainnya,"+
                         "penilaian_awal_keperawatan_intensif_dewasa.rencana "+
-"from reg_periksa "+
+                        "from reg_periksa "+
                         "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                         "inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien "+
                         "inner join penjab on penjab.kd_pj=reg_periksa.kd_pj "+
@@ -12804,7 +12804,7 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
                         "penilaian_awal_keperawatan_intensif_dewasa.rasa_nyeri_berdenyut,penilaian_awal_keperawatan_intensif_dewasa.rasa_nyeri_ditikam,penilaian_awal_keperawatan_intensif_dewasa.rasa_nyeri_kram,penilaian_awal_keperawatan_intensif_dewasa.peringan_nyeri_kompres,"+
                         "penilaian_awal_keperawatan_intensif_dewasa.peringan_nyeri_aktivitas,penilaian_awal_keperawatan_intensif_dewasa.peringan_nyeri_minum_obat,penilaian_awal_keperawatan_intensif_dewasa.peringan_nyeri_berubah_posisi,penilaian_awal_keperawatan_intensif_dewasa.peringan_nyeri_lainnya,"+
                         "penilaian_awal_keperawatan_intensif_dewasa.rencana "+
-"from reg_periksa "+
+                        "from reg_periksa "+
                         "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                         "inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien "+
                         "inner join penjab on penjab.kd_pj=reg_periksa.kd_pj "+
@@ -13164,7 +13164,7 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
         }
         Valid.tabelKosong(tabModeRencana);
         TabRawat.setSelectedIndex(0);
-        CaraMasuk.requestFocus();
+        Informasi.requestFocus();
     } 
 
     private void getData() {
