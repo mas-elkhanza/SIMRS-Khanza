@@ -807,7 +807,7 @@ public final class DlgReturObatPasien extends javax.swing.JDialog {
                 while(rstampil.next()){              
                     tabMode.addRow(new Object[]{
                         rstampil.getString("tanggal"),rstampil.getString("no_rawat"),rstampil.getString("pasien"),rstampil.getString("barang"),rstampil.getString("jml"),rstampil.getString("kode_brng"),
-                        Sequel.cariIsi("select stok_obat_pasien.kd_bangsal from stok_obat_pasien where stok_obat_pasien.kode_brng='"+rstampil.getString("kode_brng")+"' and stok_obat_pasien.no_batch='"+rstampil.getString("no_batch")+"' and stok_obat_pasien.no_faktur='"+rstampil.getString("no_faktur")+"'"),
+                        Sequel.cariIsi("select stok_obat_pasien.kd_bangsal from stok_obat_pasien where stok_obat_pasien.no_rawat='"+rstampil.getString("no_rawat")+"' and stok_obat_pasien.kode_brng='"+rstampil.getString("kode_brng")+"' and stok_obat_pasien.no_batch='"+rstampil.getString("no_batch")+"' and stok_obat_pasien.no_faktur='"+rstampil.getString("no_faktur")+"'"),
                         rstampil.getString("no_batch"),rstampil.getString("no_faktur")
                     });
                 }
