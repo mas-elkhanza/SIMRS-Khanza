@@ -1178,11 +1178,10 @@ public final class Dlg10ObatTerbanyakPoli extends javax.swing.JDialog {
                                                         append("<td>").append(rsobat.getString("kode_sat")).append("</td>").
                                                         append("<td align='right'>").append(rsobat.getString("jml")).append("</td>").
                                                         append("<td align='right'>").append(Sequel.cariIsiAngka(
-                                                                "select count(resep_obat.no_resep) from resep_obat inner join detail_pemberian_obat inner join reg_periksa on detail_pemberian_obat.tgl_perawatan=resep_obat.tgl_perawatan "+
+                                                                "select count(distinct resep_obat.no_resep) from resep_obat inner join detail_pemberian_obat inner join reg_periksa on detail_pemberian_obat.tgl_perawatan=resep_obat.tgl_perawatan "+
                                                                 "and detail_pemberian_obat.jam=resep_obat.jam and detail_pemberian_obat.no_rawat=resep_obat.no_rawat and resep_obat.no_rawat=reg_periksa.no_rawat "+
                                                                 "where detail_pemberian_obat.kode_brng='"+rsobat.getString("kode_brng")+"' and detail_pemberian_obat.status='Ralan' and reg_periksa.kd_pj='"+rspenjab.getString("kd_pj")+"' "+
-                                                                "and reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and reg_periksa.kd_poli='"+rspoli.getString("kd_poli")+"' "+
-                                                                "group by resep_obat.no_resep")).append("</td>").
+                                                                "and reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and reg_periksa.kd_poli='"+rspoli.getString("kd_poli")+"'")).append("</td>").
                                                         append("<td align='right'>").append(Valid.SetAngka(rsobat.getDouble("biaya"))).append("</td>").
                                                     append("</tr>");
                                         a++;
@@ -1319,11 +1318,10 @@ public final class Dlg10ObatTerbanyakPoli extends javax.swing.JDialog {
                                                         append("<td>").append(rsobat.getString("kode_sat")).append("</td>").
                                                         append("<td align='right'>").append(rsobat.getString("jml")).append("</td>").
                                                         append("<td align='right'>").append(Sequel.cariIsiAngka(
-                                                                "select count(resep_obat.no_resep) from resep_obat inner join detail_pemberian_obat inner join reg_periksa on detail_pemberian_obat.tgl_perawatan=resep_obat.tgl_perawatan "+
+                                                                "select count(distinct resep_obat.no_resep) from resep_obat inner join detail_pemberian_obat inner join reg_periksa on detail_pemberian_obat.tgl_perawatan=resep_obat.tgl_perawatan "+
                                                                 "and detail_pemberian_obat.jam=resep_obat.jam and detail_pemberian_obat.no_rawat=resep_obat.no_rawat and resep_obat.no_rawat=reg_periksa.no_rawat "+
                                                                 "where detail_pemberian_obat.kode_brng='"+rsobat.getString("kode_brng")+"' and detail_pemberian_obat.status='Ralan' and reg_periksa.kd_pj='"+rspenjab.getString("kd_pj")+"' "+
-                                                                "and reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and reg_periksa.kd_poli='"+rspoli.getString("kd_poli")+"' "+
-                                                                "group by resep_obat.no_resep")).append("</td>").
+                                                                "and reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and reg_periksa.kd_poli='"+rspoli.getString("kd_poli")+"'")).append("</td>").
                                                         append("<td align='right'>").append(Valid.SetAngka(rsobat.getDouble("biaya"))).append("</td>").
                                                     append("</tr>");
                                         a++;

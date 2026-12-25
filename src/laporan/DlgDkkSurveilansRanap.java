@@ -1186,7 +1186,7 @@ private void BtnCari1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                             meninggal=meninggal+Sequel.cariInteger("select ifnull(count(pasien_mati.no_rkm_medis),0) from pasien_mati where pasien_mati.no_rkm_medis=?",rs2.getString("no_rkm_medis"));
                             ttl=ttl+1;
                             jmltotal=jmltotal+1;
-                            if(Sequel.cariInteger("select count(diagnosa_pasien.no_rawat) from reg_periksa inner join diagnosa_pasien "+
+                            if(Sequel.cariInteger("select count(distinct diagnosa_pasien.no_rawat) from reg_periksa inner join diagnosa_pasien "+
                                 "on reg_periksa.no_rawat=diagnosa_pasien.no_rawat where "+
                                 "diagnosa_pasien.status='Ranap' and reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and "+
                                 "'"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and diagnosa_pasien.kd_penyakit='"+rs.getString("kd_penyakit")+"' "+
@@ -1292,7 +1292,7 @@ private void BtnCari1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                             meninggal=meninggal+Sequel.cariInteger("select ifnull(count(pasien_mati.no_rkm_medis),0) from pasien_mati where pasien_mati.no_rkm_medis=?",rs2.getString("no_rkm_medis"));
                             ttl=ttl+1;
                             jmltotal=jmltotal+1;
-                            if(Sequel.cariInteger("select count(diagnosa_pasien.no_rawat) from reg_periksa inner join diagnosa_pasien inner join kamar_inap "+
+                            if(Sequel.cariInteger("select count(distinct diagnosa_pasien.no_rawat) from reg_periksa inner join diagnosa_pasien inner join kamar_inap "+
                                 "on reg_periksa.no_rawat=diagnosa_pasien.no_rawat and kamar_inap.no_rawat=reg_periksa.no_rawat where "+
                                 "diagnosa_pasien.status='Ranap' and kamar_inap.tgl_keluar between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and "+
                                 "'"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and diagnosa_pasien.kd_penyakit='"+rs.getString("kd_penyakit")+"' "+

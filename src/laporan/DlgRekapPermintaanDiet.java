@@ -405,8 +405,8 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                 jumlah=0;
                 for(i=0;i<kolom;i++){
                     stringk1="";stringk2="";stringk3="";stringutama="";stringvip="";stringvvip="";
-                    k1=Sequel.cariInteger("select count(detail_beri_diet.no_rawat) from detail_beri_diet inner join reg_periksa inner join kamar_inap inner join kamar on "+
-                         "detail_beri_diet.no_rawat=reg_periksa.no_rawat and reg_periksa.no_rawat=kamar_inap.no_rawat and kamar_inap.kd_kamar=kamar.kd_kamar where "+
+                    k1=Sequel.cariInteger("select count(detail_beri_diet.no_rawat) from detail_beri_diet inner join reg_periksa inner join kamar on "+
+                         "detail_beri_diet.no_rawat=reg_periksa.no_rawat and detail_beri_diet.kd_kamar=kamar.kd_kamar where "+
                          "detail_beri_diet.tanggal='"+ThnCari.getSelectedItem()+"-"+BlnCari.getSelectedItem()+"-"+tanggal+"' and kamar.kelas='Kelas 1' and reg_periksa.kd_pj='"+kodebayar[i]+"'");
                     jumlah=jumlah+k1;
                     totalk1[i]=totalk1[i]+k1;
@@ -414,8 +414,8 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         stringk1=""+k1;
                     }
                     
-                    k2=Sequel.cariInteger("select count(detail_beri_diet.no_rawat) from detail_beri_diet inner join reg_periksa inner join kamar_inap inner join kamar on "+
-                         "detail_beri_diet.no_rawat=reg_periksa.no_rawat and reg_periksa.no_rawat=kamar_inap.no_rawat and kamar_inap.kd_kamar=kamar.kd_kamar where "+
+                    k2=Sequel.cariInteger("select count(detail_beri_diet.no_rawat) from detail_beri_diet inner join reg_periksa inner join kamar on "+
+                         "detail_beri_diet.no_rawat=reg_periksa.no_rawat and detail_beri_diet.kd_kamar=kamar.kd_kamar where "+
                          "detail_beri_diet.tanggal='"+ThnCari.getSelectedItem()+"-"+BlnCari.getSelectedItem()+"-"+tanggal+"' and kamar.kelas='Kelas 2' and reg_periksa.kd_pj='"+kodebayar[i]+"'");
                     jumlah=jumlah+k2;
                     totalk2[i]=totalk2[i]+k2;
@@ -423,8 +423,8 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         stringk2=""+k2;
                     }
                     
-                    k3=Sequel.cariInteger("select count(detail_beri_diet.no_rawat) from detail_beri_diet inner join reg_periksa inner join kamar_inap inner join kamar on "+
-                         "detail_beri_diet.no_rawat=reg_periksa.no_rawat and reg_periksa.no_rawat=kamar_inap.no_rawat and kamar_inap.kd_kamar=kamar.kd_kamar where "+
+                    k3=Sequel.cariInteger("select count(detail_beri_diet.no_rawat) from detail_beri_diet inner join reg_periksa inner join kamar on "+
+                         "detail_beri_diet.no_rawat=reg_periksa.no_rawat and detail_beri_diet.kd_kamar=kamar.kd_kamar where "+
                          "detail_beri_diet.tanggal='"+ThnCari.getSelectedItem()+"-"+BlnCari.getSelectedItem()+"-"+tanggal+"' and kamar.kelas='Kelas 3' and reg_periksa.kd_pj='"+kodebayar[i]+"'");
                     jumlah=jumlah+k3;
                     totalk3[i]=totalk3[i]+k3;
@@ -432,8 +432,8 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         stringk3=""+k3;
                     }
                     
-                    utama=Sequel.cariInteger("select count(detail_beri_diet.no_rawat) from detail_beri_diet inner join reg_periksa inner join kamar_inap inner join kamar on "+
-                         "detail_beri_diet.no_rawat=reg_periksa.no_rawat and reg_periksa.no_rawat=kamar_inap.no_rawat and kamar_inap.kd_kamar=kamar.kd_kamar where "+
+                    utama=Sequel.cariInteger("select count(detail_beri_diet.no_rawat) from detail_beri_diet inner join reg_periksa inner join kamar on "+
+                         "detail_beri_diet.no_rawat=reg_periksa.no_rawat and detail_beri_diet.kd_kamar=kamar.kd_kamar where "+
                          "detail_beri_diet.tanggal='"+ThnCari.getSelectedItem()+"-"+BlnCari.getSelectedItem()+"-"+tanggal+"' and kamar.kelas='Kelas Utama' and reg_periksa.kd_pj='"+kodebayar[i]+"'");
                     jumlah=jumlah+utama;
                     totalutama[i]=totalutama[i]+utama;
@@ -441,8 +441,8 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         stringutama=""+utama;
                     }
                     
-                    vip=Sequel.cariInteger("select count(detail_beri_diet.no_rawat) from detail_beri_diet inner join reg_periksa inner join kamar_inap inner join kamar on "+
-                         "detail_beri_diet.no_rawat=reg_periksa.no_rawat and reg_periksa.no_rawat=kamar_inap.no_rawat and kamar_inap.kd_kamar=kamar.kd_kamar where "+
+                    vip=Sequel.cariInteger("select count(detail_beri_diet.no_rawat) from detail_beri_diet inner join reg_periksa inner join kamar on "+
+                         "detail_beri_diet.no_rawat=reg_periksa.no_rawat and detail_beri_diet.kd_kamar=kamar.kd_kamar where "+
                          "detail_beri_diet.tanggal='"+ThnCari.getSelectedItem()+"-"+BlnCari.getSelectedItem()+"-"+tanggal+"' and kamar.kelas='Kelas VIP' and reg_periksa.kd_pj='"+kodebayar[i]+"'");
                     jumlah=jumlah+vip;
                     totalvip[i]=totalvip[i]+vip;
@@ -450,8 +450,8 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         stringvip=""+vip;
                     }
                     
-                    vvip=Sequel.cariInteger("select count(detail_beri_diet.no_rawat) from detail_beri_diet inner join reg_periksa inner join kamar_inap inner join kamar on "+
-                         "detail_beri_diet.no_rawat=reg_periksa.no_rawat and reg_periksa.no_rawat=kamar_inap.no_rawat and kamar_inap.kd_kamar=kamar.kd_kamar where "+
+                    vvip=Sequel.cariInteger("select count(detail_beri_diet.no_rawat) from detail_beri_diet inner join reg_periksa inner join kamar on "+
+                         "detail_beri_diet.no_rawat=reg_periksa.no_rawat and detail_beri_diet.kd_kamar=kamar.kd_kamar where "+
                          "detail_beri_diet.tanggal='"+ThnCari.getSelectedItem()+"-"+BlnCari.getSelectedItem()+"-"+tanggal+"' and kamar.kelas='Kelas VVIP' and reg_periksa.kd_pj='"+kodebayar[i]+"'");
                     jumlah=jumlah+vvip;
                     totalvvip[i]=totalvvip[i]+vvip;

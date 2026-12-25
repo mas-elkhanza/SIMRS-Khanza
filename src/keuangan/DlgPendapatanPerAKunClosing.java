@@ -847,7 +847,7 @@ public final class DlgPendapatanPerAKunClosing extends javax.swing.JDialog {
             
             ps=koneksi.prepareStatement(
                 "select piutang.nota_piutang,piutang.tgl_piutang,piutang.nm_pasien,piutang.sisapiutang from piutang "+
-                "where piutang.tgl_piutang between ? and ? "+(!TCari.getText().trim().equals("")?" and (piutang.nota_piutang like ? or pasien.nm_pasien like ?) ":"")+
+                "where piutang.tgl_piutang between ? and ? "+(!TCari.getText().trim().equals("")?" and (piutang.nota_piutang like ? or piutang.nm_pasien like ?) ":"")+
                 "order by piutang.tgl_piutang,piutang.nota_piutang");
             try {
                 ps.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+""));
@@ -1260,7 +1260,7 @@ public final class DlgPendapatanPerAKunClosing extends javax.swing.JDialog {
             
             ps=koneksi.prepareStatement(
                 "select piutang.nota_piutang,piutang.tgl_piutang,piutang.nm_pasien,piutang.sisapiutang from piutang "+
-                "where piutang.tgl_piutang between ? and ? "+(!TCari.getText().trim().equals("")?" and (piutang.nota_piutang like ? or pasien.nm_pasien like ?) ":"")+
+                "where piutang.tgl_piutang between ? and ? "+(!TCari.getText().trim().equals("")?" and (piutang.nota_piutang like ? or piutang.nm_pasien like ?) ":"")+
                 "order by piutang.tgl_piutang,piutang.nota_piutang");
             try {
                 ps.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+""));

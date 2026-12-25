@@ -1228,7 +1228,10 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     i++;
                 }
                 if(hari>0){
-                    pasien=Sequel.cariIntegerCount("select count(kamar_inap.no_rawat) from kamar_inap where "+(Kamar.getText().equals("")?"":"kamar.kd_bangsal='"+TKd.getText()+"' and ")+"kamar_inap.tgl_masuk between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' group by no_rawat");
+                    pasien=Sequel.cariInteger(
+                        "select count(distinct kamar_inap.no_rawat) from kamar_inap inner join kamar on kamar_inap.kd_kamar=kamar.kd_kamar inner join bangsal on kamar.kd_bangsal=bangsal.kd_bangsal "+
+                        "where kamar_inap.tgl_masuk between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+filter+
+                        (Kamar.getText().equals("")?"":"and bangsal.nm_bangsal='"+Kamar.getText().trim()+"'"));
                     tabMode.addRow(new Object[]{"","","","Jumlah Lama Dirawat",":","","",hari,""});
                     tabMode.addRow(new Object[]{"","","","Jumlah Pasien Keluar(Hidup+Mati)",":","","",pasien,""});
                     tabMode.addRow(new Object[]{"","","","Perhitungan ALOS ",": "+hari+"/"+pasien,"","",Valid.SetAngka4((hari/pasien)),""});
@@ -1282,7 +1285,10 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     i++;
                 }
                 if(hari>0){
-                    pasien=Sequel.cariIntegerCount("select count(kamar_inap.no_rawat) from kamar_inap where "+(Kamar.getText().equals("")?"":"kamar.kd_bangsal='"+TKd.getText()+"' and ")+"kamar_inap.tgl_keluar between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' group by no_rawat");
+                    pasien=Sequel.cariInteger(
+                        "select count(distinct kamar_inap.no_rawat) from kamar_inap inner join kamar on kamar_inap.kd_kamar=kamar.kd_kamar inner join bangsal on kamar.kd_bangsal=bangsal.kd_bangsal "+
+                        "where kamar_inap.tgl_keluar between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+filter+
+                        (Kamar.getText().equals("")?"":"and bangsal.nm_bangsal='"+Kamar.getText().trim()+"'"));
                     tabMode2.addRow(new Object[]{"","","","Jumlah Lama Dirawat",":","","",hari,""});
                     tabMode2.addRow(new Object[]{"","","","Jumlah Pasien Keluar(Hidup+Mati)",":","","",pasien,""});
                     tabMode2.addRow(new Object[]{"","","","Perhitungan ALOS ",": "+hari+"/"+pasien,"","",Valid.SetAngka4((hari/pasien)),""});
