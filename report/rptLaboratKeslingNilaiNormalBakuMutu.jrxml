@@ -29,61 +29,61 @@
 	<parameter name="logo" class="java.io.InputStream"/>
 	<queryString>
 		<![CDATA[
-select laborat_kesling_parameter_pengujian.kode_parameter,laborat_kesling_parameter_pengujian.nama_parameter,laborat_kesling_parameter_pengujian.metode_pengujian,laborat_kesling_parameter_pengujian.satuan,
-                    laborat_kesling_nilai_normal_baku_mutu.nilai_normal,laborat_kesling_master_sampel.kode_sampel,laborat_kesling_master_sampel.nama_sampel,laborat_kesling_master_sampel.baku_mutu from laborat_kesling_nilai_normal_baku_mutu 
-                    inner join laborat_kesling_parameter_pengujian on laborat_kesling_parameter_pengujian.kode_parameter=laborat_kesling_nilai_normal_baku_mutu.kode_parameter 
-                    inner join laborat_kesling_master_sampel on laborat_kesling_master_sampel.kode_sampel=laborat_kesling_nilai_normal_baku_mutu.kode_sampel 
-                    where laborat_kesling_parameter_pengujian.kode_parameter like $P{parameter} or laborat_kesling_parameter_pengujian.nama_parameter like $P{parameter} or 
-                    laborat_kesling_parameter_pengujian.metode_pengujian like $P{parameter} or laborat_kesling_master_sampel.kode_sampel like $P{parameter} or laborat_kesling_master_sampel.nama_sampel like $P{parameter} or 
-                    laborat_kesling_master_sampel.baku_mutu like $P{parameter} order by laborat_kesling_parameter_pengujian.kode_parameter,laborat_kesling_master_sampel.kode_sampel
+select labkesling_parameter_pengujian.kode_parameter,labkesling_parameter_pengujian.nama_parameter,labkesling_parameter_pengujian.metode_pengujian,labkesling_parameter_pengujian.satuan,
+                    labkesling_nilai_normal_baku_mutu.nilai_normal,labkesling_master_sampel.kode_sampel,labkesling_master_sampel.nama_sampel,labkesling_master_sampel.baku_mutu from labkesling_nilai_normal_baku_mutu 
+                    inner join labkesling_parameter_pengujian on labkesling_parameter_pengujian.kode_parameter=labkesling_nilai_normal_baku_mutu.kode_parameter 
+                    inner join labkesling_master_sampel on labkesling_master_sampel.kode_sampel=labkesling_nilai_normal_baku_mutu.kode_sampel 
+                    where labkesling_parameter_pengujian.kode_parameter like $P{parameter} or labkesling_parameter_pengujian.nama_parameter like $P{parameter} or 
+                    labkesling_parameter_pengujian.metode_pengujian like $P{parameter} or labkesling_master_sampel.kode_sampel like $P{parameter} or labkesling_master_sampel.nama_sampel like $P{parameter} or 
+                    labkesling_master_sampel.baku_mutu like $P{parameter} order by labkesling_parameter_pengujian.kode_parameter,labkesling_master_sampel.kode_sampel
   ]]>
 	</queryString>
 	<field name="kode_parameter" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="kode_parameter"/>
 		<property name="com.jaspersoft.studio.field.label" value="kode_parameter"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="laborat_kesling_parameter_pengujian"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="labkesling_parameter_pengujian"/>
 		<fieldDescription><![CDATA[]]></fieldDescription>
 	</field>
 	<field name="nama_parameter" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="nama_parameter"/>
 		<property name="com.jaspersoft.studio.field.label" value="nama_parameter"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="laborat_kesling_parameter_pengujian"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="labkesling_parameter_pengujian"/>
 		<fieldDescription><![CDATA[]]></fieldDescription>
 	</field>
 	<field name="metode_pengujian" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="metode_pengujian"/>
 		<property name="com.jaspersoft.studio.field.label" value="metode_pengujian"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="laborat_kesling_parameter_pengujian"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="labkesling_parameter_pengujian"/>
 		<fieldDescription><![CDATA[]]></fieldDescription>
 	</field>
 	<field name="satuan" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="satuan"/>
 		<property name="com.jaspersoft.studio.field.label" value="satuan"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="laborat_kesling_parameter_pengujian"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="labkesling_parameter_pengujian"/>
 		<fieldDescription><![CDATA[]]></fieldDescription>
 	</field>
 	<field name="nilai_normal" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="nilai_normal"/>
 		<property name="com.jaspersoft.studio.field.label" value="nilai_normal"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="laborat_kesling_nilai_normal_baku_mutu"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="labkesling_nilai_normal_baku_mutu"/>
 		<fieldDescription><![CDATA[]]></fieldDescription>
 	</field>
 	<field name="kode_sampel" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="kode_sampel"/>
 		<property name="com.jaspersoft.studio.field.label" value="kode_sampel"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="laborat_kesling_master_sampel"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="labkesling_master_sampel"/>
 		<fieldDescription><![CDATA[]]></fieldDescription>
 	</field>
 	<field name="nama_sampel" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="nama_sampel"/>
 		<property name="com.jaspersoft.studio.field.label" value="nama_sampel"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="laborat_kesling_master_sampel"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="labkesling_master_sampel"/>
 		<fieldDescription><![CDATA[]]></fieldDescription>
 	</field>
 	<field name="baku_mutu" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="baku_mutu"/>
 		<property name="com.jaspersoft.studio.field.label" value="baku_mutu"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="laborat_kesling_master_sampel"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="labkesling_master_sampel"/>
 		<fieldDescription><![CDATA[]]></fieldDescription>
 	</field>
 	<background>

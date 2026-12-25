@@ -2508,9 +2508,9 @@ public final class RMHasilPemeriksaanUSGAbdomen extends javax.swing.JDialog {
     }
     
     public void isCek(){
-        BtnSimpan.setEnabled(akses.gethasil_usg_gynecologi());
-        BtnHapus.setEnabled(akses.gethasil_usg_gynecologi());
-        BtnEdit.setEnabled(akses.gethasil_usg_gynecologi());
+        BtnSimpan.setEnabled(akses.gethasil_pemeriksaan_usg_abdomen());
+        BtnHapus.setEnabled(akses.gethasil_pemeriksaan_usg_abdomen());
+        BtnEdit.setEnabled(akses.gethasil_pemeriksaan_usg_abdomen());
         if(akses.getjml2()>=1){
             KdDokter.setEditable(false);
             BtnDokter.setEnabled(false);

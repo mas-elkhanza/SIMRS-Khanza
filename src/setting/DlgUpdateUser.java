@@ -2217,7 +2217,7 @@ public class DlgUpdateUser extends javax.swing.JDialog {
         }
 
         if("[E]Sirkulasi Non Medis 2".toLowerCase().contains(TCari.getText().toLowerCase())){
-            tabMode.addRow(new Object[]{false,"[E]Sirkulasi Non Medis 2",sirkulasi_non_medis});
+            tabMode.addRow(new Object[]{false,"[E]Sirkulasi Non Medis 2",sirkulasi_non_medis2});
         }
 
         if("[E]Retur Ke Suplier Non Medis".toLowerCase().contains(TCari.getText().toLowerCase())){

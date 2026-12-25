@@ -836,7 +836,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
     }
     
     public void isCek(){
-         BtnPrint.setEnabled(akses.getkeuntungan_beri_obat());
+         BtnPrint.setEnabled(akses.getkeuntungan_beri_obat_nonpiutang());
     }
      
     private void runBackground(Runnable task) {

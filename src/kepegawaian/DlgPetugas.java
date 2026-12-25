@@ -1665,8 +1665,8 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
     }
 
     public void load() {
-        CmbCrGd.setSelectedItem("");
-        CmbCrStts.setSelectedItem("");
+        CmbCrGd.setSelectedItem(" ");
+        CmbCrStts.setSelectedItem(" ");
         cmbCrJk.setSelectedItem("");
     }
 

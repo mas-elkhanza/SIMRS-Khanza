@@ -1007,9 +1007,9 @@ public final class SatuSehatKirimAllergyIntolerance extends javax.swing.JDialog 
     }
 
     public void isCek(){
-        BtnKirim.setEnabled(akses.getsatu_sehat_kirim_careplan());
-        BtnUpdate.setEnabled(akses.getsatu_sehat_kirim_careplan());
-        BtnPrint.setEnabled(akses.getsatu_sehat_kirim_careplan());
+        BtnKirim.setEnabled(akses.getsatu_sehat_kirim_allergy_intolerance());
+        BtnUpdate.setEnabled(akses.getsatu_sehat_kirim_allergy_intolerance());
+        BtnPrint.setEnabled(akses.getsatu_sehat_kirim_allergy_intolerance());
     }
     
     public JTable getTable(){

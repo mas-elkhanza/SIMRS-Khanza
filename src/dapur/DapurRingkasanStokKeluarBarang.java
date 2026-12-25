@@ -1303,7 +1303,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
     
     public void isCek(){
         TCari.requestFocus();
-        BtnPrint.setEnabled(akses.getringkasan_pengajuan_dapur());
+        BtnPrint.setEnabled(akses.getringkasan_stokkeluar_dapur());
     }
     
     private void runBackground(Runnable task) {

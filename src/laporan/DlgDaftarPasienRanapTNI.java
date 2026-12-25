@@ -1059,7 +1059,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
     }
     
     public void isCek(){
-        BtnPrint.setEnabled(akses.getdaftar_pasien_ranap());
+        BtnPrint.setEnabled(akses.getdaftar_pasien_ranaptni());
     }
     
     private void isForm(){

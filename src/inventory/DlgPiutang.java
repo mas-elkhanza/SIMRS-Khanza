@@ -2068,7 +2068,7 @@ private void BtnGudangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                             HrgJual.setText(rs.getString("kelas2"));
                         }else if(Jenisjual.getSelectedItem().equals("Kelas 3")){
                             HrgJual.setText(rs.getString("kelas3"));
-                        }else if(Jenisjual.getSelectedItem().equals("Utama/BPJS")){
+                        }else if(Jenisjual.getSelectedItem().equals("Utama")){
                             HrgJual.setText(rs.getString("utama"));
                         }else if(Jenisjual.getSelectedItem().equals("VIP")){
                             HrgJual.setText(rs.getString("vip"));
@@ -2119,7 +2119,7 @@ private void BtnGudangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                             HrgJual.setText(rs.getString("kelas2"));
                         }else if(Jenisjual.getSelectedItem().equals("Kelas 3")){
                             HrgJual.setText(rs.getString("kelas3"));
-                        }else if(Jenisjual.getSelectedItem().equals("Utama/BPJS")){
+                        }else if(Jenisjual.getSelectedItem().equals("Utama")){
                             HrgJual.setText(rs.getString("utama"));
                         }else if(Jenisjual.getSelectedItem().equals("VIP")){
                             HrgJual.setText(rs.getString("vip"));

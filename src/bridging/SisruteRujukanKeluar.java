@@ -3304,6 +3304,8 @@ public final class SisruteRujukanKeluar extends javax.swing.JDialog {
             param.put("emailrs",akses.getemailrs());
             param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
             param.put("no_rawat",TNoRw.getText());
+            String finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),20).toString());
+            param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),21).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),20).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),12).toString());
             Valid.MyReport("rptSuratRujukan.jasper","report","::[ Surat Rujukan ]::",param);
             this.setCursor(Cursor.getDefaultCursor());
         }

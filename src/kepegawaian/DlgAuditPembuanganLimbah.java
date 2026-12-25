@@ -1527,6 +1527,9 @@ public final class DlgAuditPembuanganLimbah extends javax.swing.JDialog {
                 KotakSampahDalamKondisiBersih.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),8).toString());
                 PembersihanTempatSampahDenganDesinfekten.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),9).toString());
                 PembersihanPenampunganSementaraDenganDesinfekten.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),10).toString());
+                Jam.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().substring(11,13));
+                Menit.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().substring(14,16));
+                Detik.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().substring(17,19));
                 Valid.SetTgl(Tanggal,tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
             }
         }

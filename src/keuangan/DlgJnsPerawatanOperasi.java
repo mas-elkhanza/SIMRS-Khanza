@@ -1196,9 +1196,9 @@ public final class DlgJnsPerawatanOperasi extends javax.swing.JDialog {
         }else if(TAsisOperator2.getText().trim().equals("")){
             Valid.textKosong(TAsisOperator2,"Asisten Operator 2");
         }else if(TAsisOperator3.getText().trim().equals("")){
-            Valid.textKosong(TAsisOperator3,"Asisten Operator 2");
+            Valid.textKosong(TAsisOperator3,"Asisten Operator 3");
         }else if(TInstrumen.getText().trim().equals("")){
-            Valid.textKosong(TAsisOperator1,"Asisten Operator 3");
+            Valid.textKosong(TInstrumen,"Instrumen");
         }else if(TAlat.getText().trim().equals("")){
             Valid.textKosong(TAlat,"Alat OK");
         }else if(TAnastesi.getText().trim().equals("")){
@@ -1310,9 +1310,9 @@ public final class DlgJnsPerawatanOperasi extends javax.swing.JDialog {
         }else if(TAsisOperator2.getText().trim().equals("")){
             Valid.textKosong(TAsisOperator2,"Asisten Operator 2");
         }else if(TAsisOperator3.getText().trim().equals("")){
-            Valid.textKosong(TAsisOperator3,"Asisten Operator 2");
+            Valid.textKosong(TAsisOperator3,"Asisten Operator 3");
         }else if(TInstrumen.getText().trim().equals("")){
-            Valid.textKosong(TAsisOperator1,"Asisten Operator 3");
+            Valid.textKosong(TInstrumen,"Instrumen");
         }else if(TAlat.getText().trim().equals("")){
             Valid.textKosong(TAlat,"Alat OK");
         }else if(TAnastesi.getText().trim().equals("")){

@@ -736,7 +736,7 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
     }
     
     public void isCek(){
-        BtnPrint.setEnabled(akses.getrl4asebab());
+        BtnPrint.setEnabled(akses.getrl4a());
     }
     
     private void runBackground(Runnable task) {

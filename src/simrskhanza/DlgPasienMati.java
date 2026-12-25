@@ -2346,7 +2346,7 @@ private void MnCetakSuratMatiActionPerformed(java.awt.event.ActionEvent evt) {//
         TNoRM.setText("");
         TPasien.setText("");
         TKtg.setText("");
-        tmptmeninggal.setSelectedItem("");
+        tmptmeninggal.setSelectedIndex(0);
         icd1.setText("");
         icd2.setText("");
         icd3.setText("");

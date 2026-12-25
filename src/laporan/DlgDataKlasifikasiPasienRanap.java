@@ -1216,7 +1216,7 @@ public final class DlgDataKlasifikasiPasienRanap extends javax.swing.JDialog {
             TNoRw.setText(tbObat.getValueAt(tbObat.getSelectedRow(),1).toString());
             TNoRM.setText(tbObat.getValueAt(tbObat.getSelectedRow(),2).toString());
             TPasien.setText(tbObat.getValueAt(tbObat.getSelectedRow(),3).toString());
-            Total.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),4).toString());
+            Minimal.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),4).toString());
             Partial.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),5).toString());
             Total.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),6).toString());
             Kamar.setText(tbObat.getValueAt(tbObat.getSelectedRow(),8).toString());

@@ -1001,10 +1001,10 @@ private void btnPoliBPJSActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
     
     
     public void isCek(){
-        BtnSimpan.setEnabled(akses.getpcare_mapping_tindakan());
-        BtnHapus.setEnabled(akses.getpcare_mapping_tindakan());
-        BtnEdit.setEnabled(akses.getpcare_mapping_tindakan());
-        BtnPrint.setEnabled(akses.getpcare_mapping_tindakan());
+        BtnSimpan.setEnabled(akses.getpcare_mapping_tindakan_ranap());
+        BtnHapus.setEnabled(akses.getpcare_mapping_tindakan_ranap());
+        BtnEdit.setEnabled(akses.getpcare_mapping_tindakan_ranap());
+        BtnPrint.setEnabled(akses.getpcare_mapping_tindakan_ranap());
     }
     
     public JTable getTable(){

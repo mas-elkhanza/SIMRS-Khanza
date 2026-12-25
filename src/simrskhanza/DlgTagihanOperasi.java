@@ -4018,8 +4018,10 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
         }else if(status.equals("Ralan")){
             kelas="Rawat Jalan";
         }
-        runBackground(() ->tampil());
-        runBackground(() ->tampil2());
+        runBackground(() ->{
+            tampil();
+            tampil2();
+        });
     }
     
     public void setNoRm(String norm,String nama,String posisi,String KodeOperator,String NamaOperator){
@@ -4044,8 +4046,10 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
         }else if(status.equals("Ralan")){
             kelas="Rawat Jalan";
         }
-        runBackground(() ->tampil());
-        runBackground(() ->tampil2());
+        runBackground(() ->{
+            tampil();
+            tampil2();
+        });
         kdoperator1.setText(KodeOperator);
         nmoperator1.setText(NamaOperator);
     }

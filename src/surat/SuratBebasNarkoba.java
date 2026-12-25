@@ -2798,7 +2798,7 @@ public final class SuratBebasNarkoba extends javax.swing.JDialog {
         TPasien.setText("");
         NoSurat.setText("");
         TanggalSurat.setDate(new Date());
-        Kategori.setSelectedItem("-");
+        Kategori.setSelectedIndex(0);
         KdDokter.setText("");
         NmDokter.setText("");
         Keperluan.setText("");

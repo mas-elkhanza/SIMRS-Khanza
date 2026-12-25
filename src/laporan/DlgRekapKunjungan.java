@@ -362,7 +362,7 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
     }
     
     public void isCek(){
-        BtnPrint.setEnabled(akses.getrl4bsebab());
+        BtnPrint.setEnabled(akses.getrekap_kunjungan());
     }
     
     private void runBackground(Runnable task) {

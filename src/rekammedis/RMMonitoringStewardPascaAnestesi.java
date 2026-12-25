@@ -2503,9 +2503,9 @@ public final class RMMonitoringStewardPascaAnestesi extends javax.swing.JDialog 
             Instruksi.setText(tbObat.getValueAt(tbObat.getSelectedRow(),14).toString());
             KdDokter.setText(tbObat.getValueAt(tbObat.getSelectedRow(),15).toString());
             NmDokter.setText(tbObat.getValueAt(tbObat.getSelectedRow(),16).toString());
-            Jam.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),5).toString().substring(9,11));
-            Menit.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),5).toString().substring(12,14));
-            Detik.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),5).toString().substring(15,17));
+            Jam.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),5).toString().substring(11,13));
+            Menit.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),5).toString().substring(14,16));
+            Detik.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),5).toString().substring(17,19));
             Valid.SetTgl(Tanggal,tbObat.getValueAt(tbObat.getSelectedRow(),5).toString());
         }
     }

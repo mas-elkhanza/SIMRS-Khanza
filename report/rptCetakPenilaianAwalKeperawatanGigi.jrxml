@@ -1133,7 +1133,6 @@
 			</staticText>
 			<textField>
 				<reportElement x="436" y="396" width="118" height="28" uuid="5556891b-87c9-4c54-819f-4918f5e88a54">
-					<printWhenExpression><![CDATA[]]></printWhenExpression>
 				</reportElement>
 				<textElement verticalAlignment="Top">
 					<font fontName="Tahoma" size="8" isBold="false"/>
@@ -1238,7 +1237,6 @@
 			</textField>
 			<textField>
 				<reportElement x="436" y="426" width="118" height="28" uuid="9a836300-6720-4c03-a913-799b89df38cf">
-					<printWhenExpression><![CDATA[]]></printWhenExpression>
 				</reportElement>
 				<textElement verticalAlignment="Top">
 					<font fontName="Tahoma" size="8" isBold="false"/>

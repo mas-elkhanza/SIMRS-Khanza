@@ -1054,9 +1054,9 @@ public final class SatuSehatKirimDiagnosticReportLabMB extends javax.swing.JDial
     }
 
     public void isCek(){
-        BtnKirim.setEnabled(akses.getsatu_sehat_kirim_diagnosticreport_lab());
-        BtnUpdate.setEnabled(akses.getsatu_sehat_kirim_diagnosticreport_lab());
-        BtnPrint.setEnabled(akses.getsatu_sehat_kirim_diagnosticreport_lab());
+        BtnKirim.setEnabled(akses.getsatu_sehat_kirim_diagnosticreport_labmb());
+        BtnUpdate.setEnabled(akses.getsatu_sehat_kirim_diagnosticreport_labmb());
+        BtnPrint.setEnabled(akses.getsatu_sehat_kirim_diagnosticreport_labmb());
     }
     
     public JTable getTable(){

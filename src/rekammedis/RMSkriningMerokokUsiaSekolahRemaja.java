@@ -3063,7 +3063,7 @@ public final class RMSkriningMerokokUsiaSekolahRemaja extends javax.swing.JDialo
             KdAsalSekolah.setText(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString());
             NmAsalSekolah.setText(tbObat.getValueAt(tbObat.getSelectedRow(),8).toString());
             Jam.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),11).toString().substring(11,13));
-            Menit.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),11).toString().substring(14,15));
+            Menit.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),11).toString().substring(14,16));
             Detik.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),11).toString().substring(17,19));
             ApakahAndaMerokok.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),12).toString());
             JumlahRokok.setText(tbObat.getValueAt(tbObat.getSelectedRow(),13).toString());

@@ -2194,7 +2194,7 @@ public final class RMSkriningKankerKolorektal extends javax.swing.JDialog {
             Kesimpulan.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),16).toString());
             KeteranganKesimpulan.setText(tbObat.getValueAt(tbObat.getSelectedRow(),17).toString());
             Jam.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString().substring(11,13));
-            Menit.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString().substring(14,15));
+            Menit.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString().substring(14,16));
             Detik.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString().substring(17,19));
             Valid.SetTgl(Tanggal,tbObat.getValueAt(tbObat.getSelectedRow(),7).toString());  
         }

@@ -1321,6 +1321,9 @@ public final class DlgAuditBundleIDO extends javax.swing.JDialog {
                 Antibiotik.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),4).toString());
                 SuhuPasien.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),5).toString());
                 GulaDarah.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),6).toString());
+                Jam.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().substring(11,13));
+                Menit.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().substring(14,16));
+                Detik.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().substring(17,19));
                 Valid.SetTgl(Tanggal,tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
             }
         }

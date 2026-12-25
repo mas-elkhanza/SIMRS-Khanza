@@ -523,8 +523,10 @@ public final class DlgBarcodeRalan extends javax.swing.JDialog {
     private void NoRawatKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_NoRawatKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_ENTER){
             setNoRm(NoRawat.getText());
-            runBackground(() ->tampiltindakan());
-            runBackground(() ->tampilobat());
+            runBackground(() ->{
+                tampiltindakan();
+                tampilobat();
+            });
         }
     }//GEN-LAST:event_NoRawatKeyPressed
 

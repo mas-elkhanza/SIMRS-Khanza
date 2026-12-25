@@ -2377,7 +2377,7 @@ public final class RMChecklistKriteriaKeluarPICU extends javax.swing.JDialog {
         TindakLanjut2.setSelectedItem("Tidak");
         TindakLanjut3.setSelectedItem("Tidak");
         TindakLanjut4.setSelectedItem("Tidak");
-        Keputusan.setSelectedItem("Tidak");
+        Keputusan.setSelectedIndex(1);
         Keterangan.setText("");
         Tanggal.setDate(new Date());
         KondisiKlinis1.requestFocus();

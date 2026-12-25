@@ -1431,7 +1431,7 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
     public void isCek(){
         BtnPrint.setEnabled(akses.gettoko_surat_pemesanan());
         ppHapus.setEnabled(akses.gettoko_surat_pemesanan());
-        ppDatang.setEnabled(akses.gettoko_surat_pemesanan());
+        ppDatang.setEnabled(akses.gettoko_penerimaan_barang());
         ppProses.setEnabled(akses.gettoko_surat_pemesanan());
     }
     

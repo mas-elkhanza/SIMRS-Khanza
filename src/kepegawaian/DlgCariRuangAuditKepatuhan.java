@@ -428,7 +428,7 @@ public final class DlgCariRuangAuditKepatuhan extends javax.swing.JDialog {
     }
     
     public void isCek(){        
-       BtnTambah.setEnabled(akses.getkamar());
+       BtnTambah.setEnabled(akses.getruang_audit_kepatuhan());
     }
     
     private void tampil2() {

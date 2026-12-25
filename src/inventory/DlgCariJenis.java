@@ -471,7 +471,7 @@ public final class DlgCariJenis extends javax.swing.JDialog {
     }
     
     public void isCek(){        
-        BtnTambah.setEnabled(akses.getobat());
+        BtnTambah.setEnabled(akses.getjenis_barang());
     }
     
     private void runBackground(Runnable task) {

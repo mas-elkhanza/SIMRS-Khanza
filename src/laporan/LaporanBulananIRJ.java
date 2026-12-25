@@ -1452,7 +1452,7 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
     
     
     public void isCek(){
-        BtnPrint.setEnabled(akses.getlaporan_tahunan_irj());
+        BtnPrint.setEnabled(akses.getlaporan_bulanan_irj());
     }
 
     private void prosesCari3() {

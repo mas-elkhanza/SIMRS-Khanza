@@ -4730,7 +4730,7 @@ public final class RMSkriningInstrumenSDQ extends javax.swing.JDialog {
 
     private void hapus() {
         if(Sequel.queryu2tf("delete from skrining_instrumen_sdq where tanggal=? and no_rawat=?",2,new String[]{
-            tbObat.getValueAt(tbObat.getSelectedRow(),5).toString(),tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()
+            tbObat.getValueAt(tbObat.getSelectedRow(),7).toString(),tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()
         })==true){
             tabMode.removeRow(tbObat.getSelectedRow());
             emptTeks();

@@ -2002,14 +2002,14 @@ private void BtnPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FI
     }
     
     public void isCek(){
-        BtnSimpan.setEnabled(akses.getbayar_pesan_non_medis());
-        BtnHapus.setEnabled(akses.getbayar_pesan_non_medis());
-        BtnPrint.setEnabled(akses.getbayar_pesan_non_medis());
+        BtnSimpan.setEnabled(akses.getbayar_pemesanan_iventaris());
+        BtnHapus.setEnabled(akses.getbayar_pemesanan_iventaris());
+        BtnPrint.setEnabled(akses.getbayar_pemesanan_iventaris());
         if(akses.getjml2()>=1){
             nip.setEditable(false);
             BtnPetugas.setEnabled(false);
             nip.setText(akses.getkode());
-            BtnSimpan.setEnabled(akses.getbayar_pesan_non_medis());
+            BtnSimpan.setEnabled(akses.getbayar_pemesanan_iventaris());
             nama_petugas.setText(Sequel.CariPetugas(nip.getText()));
         }else if(akses.getjml1()>=1){
             nip.setEditable(true);

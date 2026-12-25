@@ -2408,7 +2408,7 @@ public final class RMChecklistKriteriaKeluarNICU extends javax.swing.JDialog {
         Infeksi1.setSelectedItem("Tidak");
         Infeksi2.setSelectedItem("Tidak");
         Infeksi3.setSelectedItem("Tidak");
-        Keputusan.setSelectedItem("Tidak");
+        Keputusan.setSelectedIndex(2);
         Keterangan.setText("");
         Tanggal.setDate(new Date());
         Respirasi1.requestFocus();

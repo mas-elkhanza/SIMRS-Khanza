@@ -1240,7 +1240,7 @@ private void TanggalKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_T
         }else if(kelas.getText().equals("Kelas 3")){
             Jeniskelas.setSelectedItem("Kelas 3");
         }else if(kelas.getText().equals("Kelas Utama")){
-            Jeniskelas.setSelectedItem("Utama");
+            Jeniskelas.setSelectedItem("Utama/BPJS");
         }else if(kelas.getText().equals("Kelas VIP")){
             Jeniskelas.setSelectedItem("VIP");
         }else if(kelas.getText().equals("Kelas VVIP")){

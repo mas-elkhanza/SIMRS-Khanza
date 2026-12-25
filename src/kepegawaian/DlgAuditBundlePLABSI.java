@@ -1597,6 +1597,9 @@ if(KdRuang.getText().trim().equals("")||NmRuang.getText().trim().equals("")){
                 SpoitDisposable.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),10).toString());
                 PemberianTanggal.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),11).toString());
                 SetInfus.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),12).toString());
+                Jam.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().substring(11,13));
+                Menit.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().substring(14,16));
+                Detik.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().substring(17,19));
                 Valid.SetTgl(Tanggal,tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
             }
         }

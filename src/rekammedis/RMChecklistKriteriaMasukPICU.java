@@ -2671,7 +2671,7 @@ public final class RMChecklistKriteriaMasukPICU extends javax.swing.JDialog {
         Lainlain1.setSelectedItem("Tidak");
         Lainlain2.setSelectedItem("Tidak");
         Lainlain3.setSelectedItem("Tidak");
-        Keputusan.setSelectedItem("Tidak");
+        Keputusan.setSelectedIndex(1);
         Keterangan.setText("");
         Tanggal.setDate(new Date());
         KriteriaUmum1.requestFocus();

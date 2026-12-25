@@ -932,8 +932,10 @@ public final class TokoKeuntunganBarang extends javax.swing.JDialog {
 }//GEN-LAST:event_BtnKeluarKeyPressed
 
 private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCariActionPerformed
-        runBackground(() ->tampil());
-        runBackground(() ->tampil2());
+        runBackground(() ->{
+            tampil();
+            tampil2();
+        });
 }//GEN-LAST:event_BtnCariActionPerformed
 
 private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnCariKeyPressed
@@ -958,8 +960,10 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
 
     private void BtnAllActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnAllActionPerformed
            TCari.setText("");
-           runBackground(() ->tampil());
-           runBackground(() ->tampil2());
+           runBackground(() ->{
+               tampil();
+               tampil2();
+           });
     }//GEN-LAST:event_BtnAllActionPerformed
 
     private void BtnAllKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnAllKeyPressed
@@ -976,22 +980,28 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                 @Override
                 public void insertUpdate(DocumentEvent e) {
                     if(TCari.getText().length()>2){
-                        runBackground(() ->tampil());
-                        runBackground(() ->tampil2());
+                        runBackground(() ->{
+                            tampil();
+                            tampil2();
+                        });
                     }
                 }
                 @Override
                 public void removeUpdate(DocumentEvent e) {
                     if(TCari.getText().length()>2){
-                        runBackground(() ->tampil());
-                        runBackground(() ->tampil2());
+                        runBackground(() ->{
+                            tampil();
+                            tampil2();
+                        });
                     }
                 }
                 @Override
                 public void changedUpdate(DocumentEvent e) {
                     if(TCari.getText().length()>2){
-                        runBackground(() ->tampil());
-                        runBackground(() ->tampil2());
+                        runBackground(() ->{
+                            tampil();
+                            tampil2();
+                        });
                     }
                 }
             });

@@ -1017,7 +1017,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
     }
     
     public void isCek(){
-         BtnPrint.setEnabled(akses.getsirkulasi_dapur());
+         BtnPrint.setEnabled(akses.getsirkulasi_dapur2());
     }
     
     private void runBackground(Runnable task) {

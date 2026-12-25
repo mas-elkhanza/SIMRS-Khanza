@@ -2305,7 +2305,7 @@ public final class RMSkriningRisikoKankerServiks extends javax.swing.JDialog {
             HasilSkrining.setText(tbObat.getValueAt(tbObat.getSelectedRow(),18).toString());
             Keterangan.setText(tbObat.getValueAt(tbObat.getSelectedRow(),19).toString());
             Jam.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString().substring(11,13));
-            Menit.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString().substring(14,15));
+            Menit.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString().substring(14,16));
             Detik.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString().substring(17,19));
             Valid.SetTgl(Tanggal,tbObat.getValueAt(tbObat.getSelectedRow(),7).toString());  
         }

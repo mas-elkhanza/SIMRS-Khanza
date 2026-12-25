@@ -347,7 +347,7 @@ public final class InhealthCekMappingPoli extends javax.swing.JDialog {
     }
     
     public void isCek(){
-        BtnTambah.setEnabled(akses.getmapping_poli_bpjs());
+        BtnTambah.setEnabled(akses.getinhealth_mapping_poli());
     }
     
     private void runBackground(Runnable task) {
