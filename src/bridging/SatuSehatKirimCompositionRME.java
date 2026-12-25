@@ -32579,7 +32579,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     private void siapkanTabelAwalKeperawatanIntensifDewasa() {
         tabModeAwalKeperawatanIntensifDewasa=new DefaultTableModel(null,new String[]{
                 "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter","Petugas","No.KTP Praktisi","Tanggal","Cara Masuk","Keterangan Cara Masuk","Kondisi Tiba","Keterangan Kondisi Tiba","Kasus Trauma","Keterangan Kasus Trauma","ID Observation Cara Masuk",
-                "Informasi","Hubungan Informan","Nama Informan","ID Observation Informasi","Diagnosis Medis","ID Condition Diagnosis Medis","Riwayat Diabetes","Riwayat Hepatitis","Riwayat Stroke","Riwayat Ginjal","Riwayat Hipertensi","Riwayat TBC","Riwayat Jantung",
+                "Anamnesis","Keterangan Anamnesis","ID Observation Informasi","Diagnosis Medis","ID Condition Diagnosis Medis","Riwayat Diabetes","Riwayat Hepatitis","Riwayat Stroke","Riwayat Ginjal","Riwayat Hipertensi","Riwayat TBC","Riwayat Jantung",
                 "Riwayat Keganasan","Riwayat Lainnya","ID Observation Riwayat","Pernah Dirawat","Dirawat Kapan","Dirawat Dimana","Dirawat Sakit Apa","Riwayat Operasi","ID Observation Riwayat Dirawat","Obat Saat Ini","Komplementer Jamu Herbal","Komplementer Akupunktur",
                 "Komplementer Pijat Massage","Komplementer Lainnya","ID Observation Obat","Alergi","ID Observation Alergi","Merokok","Jumlah Rokok","Alkohol","Jumlah Alkohol","Obat Tidur Narkoba","Olahraga","ID Observation Kebiasaan","Riwayat Keluarga Asma",
                 "Riwayat Keluarga Hipertensi","Riwayat Keluarga Jantung","Riwayat Keluarga Diabetes","Riwayat Keluarga Lainnya","ID Observation Riwayat Keluarga","Keluhan Utama","ID Observation Keluhan Utama","Lama Keluhan","Mulai Timbul Keluhan","Sifat Keluhan",
@@ -32683,8 +32683,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                  java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
                  java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
                  java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
-                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
-                 java.lang.String.class
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class
              };
              @Override
              public Class getColumnClass(int columnIndex) {
@@ -32695,7 +32694,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         tbAwalKeperawatanIntensifDewasa.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbAwalKeperawatanIntensifDewasa.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        for (i = 0; i < 297; i++) {
+        for (i = 0; i < 296; i++) {
             TableColumn column = tbAwalKeperawatanIntensifDewasa.getColumnModel().getColumn(i);
             if(i==0){
                 column.setPreferredWidth(20);
@@ -32734,13 +32733,13 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             }else if(i==17){
                 column.setPreferredWidth(180);
             }else if(i==18){
-                column.setPreferredWidth(180);
+                column.setPreferredWidth(215);
             }else if(i==19){
-                column.setPreferredWidth(215);
-            }else if(i==20){
                 column.setPreferredWidth(180);
-            }else if(i==21){
+            }else if(i==20){
                 column.setPreferredWidth(215);
+            }else if(i==21){
+                column.setPreferredWidth(180);
             }else if(i==22){
                 column.setPreferredWidth(180);
             }else if(i==23){
@@ -32758,9 +32757,9 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             }else if(i==29){
                 column.setPreferredWidth(180);
             }else if(i==30){
-                column.setPreferredWidth(180);
-            }else if(i==31){
                 column.setPreferredWidth(215);
+            }else if(i==31){
+                column.setPreferredWidth(180);
             }else if(i==32){
                 column.setPreferredWidth(180);
             }else if(i==33){
@@ -32770,9 +32769,9 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             }else if(i==35){
                 column.setPreferredWidth(180);
             }else if(i==36){
-                column.setPreferredWidth(180);
-            }else if(i==37){
                 column.setPreferredWidth(215);
+            }else if(i==37){
+                column.setPreferredWidth(180);
             }else if(i==38){
                 column.setPreferredWidth(180);
             }else if(i==39){
@@ -32782,13 +32781,13 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             }else if(i==41){
                 column.setPreferredWidth(180);
             }else if(i==42){
-                column.setPreferredWidth(180);
+                column.setPreferredWidth(215);
             }else if(i==43){
-                column.setPreferredWidth(215);
-            }else if(i==44){
                 column.setPreferredWidth(180);
-            }else if(i==45){
+            }else if(i==44){
                 column.setPreferredWidth(215);
+            }else if(i==45){
+                column.setPreferredWidth(180);
             }else if(i==46){
                 column.setPreferredWidth(180);
             }else if(i==47){
@@ -32800,9 +32799,9 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             }else if(i==50){
                 column.setPreferredWidth(180);
             }else if(i==51){
-                column.setPreferredWidth(180);
-            }else if(i==52){
                 column.setPreferredWidth(215);
+            }else if(i==52){
+                column.setPreferredWidth(180);
             }else if(i==53){
                 column.setPreferredWidth(180);
             }else if(i==54){
@@ -32812,13 +32811,13 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             }else if(i==56){
                 column.setPreferredWidth(180);
             }else if(i==57){
-                column.setPreferredWidth(180);
+                column.setPreferredWidth(215);
             }else if(i==58){
-                column.setPreferredWidth(215);
-            }else if(i==59){
                 column.setPreferredWidth(180);
-            }else if(i==60){
+            }else if(i==59){
                 column.setPreferredWidth(215);
+            }else if(i==60){
+                column.setPreferredWidth(180);
             }else if(i==61){
                 column.setPreferredWidth(180);
             }else if(i==62){
@@ -32844,9 +32843,9 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             }else if(i==72){
                 column.setPreferredWidth(180);
             }else if(i==73){
-                column.setPreferredWidth(180);
-            }else if(i==74){
                 column.setPreferredWidth(215);
+            }else if(i==74){
+                column.setPreferredWidth(180);
             }else if(i==75){
                 column.setPreferredWidth(180);
             }else if(i==76){
@@ -32854,53 +32853,53 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             }else if(i==77){
                 column.setPreferredWidth(180);
             }else if(i==78){
-                column.setPreferredWidth(180);
+                column.setPreferredWidth(215);
             }else if(i==79){
-                column.setPreferredWidth(215);
+                column.setPreferredWidth(180);
             }else if(i==80){
-                column.setPreferredWidth(180);
+                column.setPreferredWidth(215);
             }else if(i==81){
-                column.setPreferredWidth(215);
+                column.setPreferredWidth(180);
             }else if(i==82){
-                column.setPreferredWidth(180);
+                column.setPreferredWidth(215);
             }else if(i==83){
-                column.setPreferredWidth(215);
+                column.setPreferredWidth(180);
             }else if(i==84){
-                column.setPreferredWidth(180);
+                column.setPreferredWidth(215);
             }else if(i==85){
-                column.setPreferredWidth(215);
+                column.setPreferredWidth(180);
             }else if(i==86){
-                column.setPreferredWidth(180);
+                column.setPreferredWidth(215);
             }else if(i==87){
-                column.setPreferredWidth(215);
+                column.setPreferredWidth(180);
             }else if(i==88){
-                column.setPreferredWidth(180);
+                column.setPreferredWidth(215);
             }else if(i==89){
-                column.setPreferredWidth(215);
+                column.setPreferredWidth(180);
             }else if(i==90){
-                column.setPreferredWidth(180);
+                column.setPreferredWidth(215);
             }else if(i==91){
-                column.setPreferredWidth(215);
+                column.setPreferredWidth(180);
             }else if(i==92){
-                column.setPreferredWidth(180);
+                column.setPreferredWidth(215);
             }else if(i==93){
-                column.setPreferredWidth(215);
-            }else if(i==94){
                 column.setPreferredWidth(180);
-            }else if(i==95){
+            }else if(i==94){
                 column.setPreferredWidth(215);
+            }else if(i==95){
+                column.setPreferredWidth(180);
             }else if(i==96){
                 column.setPreferredWidth(180);
             }else if(i==97){
                 column.setPreferredWidth(180);
             }else if(i==98){
-                column.setPreferredWidth(180);
+                column.setPreferredWidth(215);
             }else if(i==99){
-                column.setPreferredWidth(215);
-            }else if(i==100){
                 column.setPreferredWidth(180);
-            }else if(i==101){
+            }else if(i==100){
                 column.setPreferredWidth(215);
+            }else if(i==101){
+                column.setPreferredWidth(180);
             }else if(i==102){
                 column.setPreferredWidth(180);
             }else if(i==103){
@@ -32908,9 +32907,9 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             }else if(i==104){
                 column.setPreferredWidth(180);
             }else if(i==105){
-                column.setPreferredWidth(180);
-            }else if(i==106){
                 column.setPreferredWidth(215);
+            }else if(i==106){
+                column.setPreferredWidth(180);
             }else if(i==107){
                 column.setPreferredWidth(180);
             }else if(i==108){
@@ -32938,9 +32937,9 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             }else if(i==119){
                 column.setPreferredWidth(180);
             }else if(i==120){
-                column.setPreferredWidth(180);
-            }else if(i==121){
                 column.setPreferredWidth(215);
+            }else if(i==121){
+                column.setPreferredWidth(180);
             }else if(i==122){
                 column.setPreferredWidth(180);
             }else if(i==123){
@@ -32958,13 +32957,13 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             }else if(i==129){
                 column.setPreferredWidth(180);
             }else if(i==130){
-                column.setPreferredWidth(180);
+                column.setPreferredWidth(215);
             }else if(i==131){
-                column.setPreferredWidth(215);
-            }else if(i==132){
                 column.setPreferredWidth(180);
-            }else if(i==133){
+            }else if(i==132){
                 column.setPreferredWidth(215);
+            }else if(i==133){
+                column.setPreferredWidth(180);
             }else if(i==134){
                 column.setPreferredWidth(180);
             }else if(i==135){
@@ -32978,9 +32977,9 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             }else if(i==139){
                 column.setPreferredWidth(180);
             }else if(i==140){
-                column.setPreferredWidth(180);
-            }else if(i==141){
                 column.setPreferredWidth(215);
+            }else if(i==141){
+                column.setPreferredWidth(180);
             }else if(i==142){
                 column.setPreferredWidth(180);
             }else if(i==143){
@@ -32992,9 +32991,9 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             }else if(i==146){
                 column.setPreferredWidth(180);
             }else if(i==147){
-                column.setPreferredWidth(180);
-            }else if(i==148){
                 column.setPreferredWidth(215);
+            }else if(i==148){
+                column.setPreferredWidth(180);
             }else if(i==149){
                 column.setPreferredWidth(180);
             }else if(i==150){
@@ -33012,15 +33011,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             }else if(i==156){
                 column.setPreferredWidth(180);
             }else if(i==157){
-                column.setPreferredWidth(180);
-            }else if(i==158){
                 column.setPreferredWidth(215);
+            }else if(i==158){
+                column.setPreferredWidth(180);
             }else if(i==159){
                 column.setPreferredWidth(180);
             }else if(i==160){
-                column.setPreferredWidth(180);
-            }else if(i==161){
                 column.setPreferredWidth(215);
+            }else if(i==161){
+                column.setPreferredWidth(180);
             }else if(i==162){
                 column.setPreferredWidth(180);
             }else if(i==163){
@@ -33034,37 +33033,37 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             }else if(i==167){
                 column.setPreferredWidth(180);
             }else if(i==168){
-                column.setPreferredWidth(180);
-            }else if(i==169){
                 column.setPreferredWidth(215);
+            }else if(i==169){
+                column.setPreferredWidth(180);
             }else if(i==170){
                 column.setPreferredWidth(180);
             }else if(i==171){
                 column.setPreferredWidth(180);
             }else if(i==172){
-                column.setPreferredWidth(180);
-            }else if(i==173){
                 column.setPreferredWidth(215);
+            }else if(i==173){
+                column.setPreferredWidth(180);
             }else if(i==174){
                 column.setPreferredWidth(180);
             }else if(i==175){
-                column.setPreferredWidth(180);
-            }else if(i==176){
                 column.setPreferredWidth(215);
+            }else if(i==176){
+                column.setPreferredWidth(180);
             }else if(i==177){
                 column.setPreferredWidth(180);
             }else if(i==178){
-                column.setPreferredWidth(180);
-            }else if(i==179){
                 column.setPreferredWidth(215);
+            }else if(i==179){
+                column.setPreferredWidth(180);
             }else if(i==180){
                 column.setPreferredWidth(180);
             }else if(i==181){
                 column.setPreferredWidth(180);
             }else if(i==182){
-                column.setPreferredWidth(180);
-            }else if(i==183){
                 column.setPreferredWidth(215);
+            }else if(i==183){
+                column.setPreferredWidth(180);
             }else if(i==184){
                 column.setPreferredWidth(180);
             }else if(i==185){
@@ -33072,23 +33071,23 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             }else if(i==186){
                 column.setPreferredWidth(180);
             }else if(i==187){
-                column.setPreferredWidth(180);
-            }else if(i==188){
                 column.setPreferredWidth(215);
+            }else if(i==188){
+                column.setPreferredWidth(180);
             }else if(i==189){
                 column.setPreferredWidth(180);
             }else if(i==190){
-                column.setPreferredWidth(180);
+                column.setPreferredWidth(215);
             }else if(i==191){
-                column.setPreferredWidth(215);
+                column.setPreferredWidth(180);
             }else if(i==192){
-                column.setPreferredWidth(180);
+                column.setPreferredWidth(215);
             }else if(i==193){
-                column.setPreferredWidth(215);
-            }else if(i==194){
                 column.setPreferredWidth(180);
-            }else if(i==195){
+            }else if(i==194){
                 column.setPreferredWidth(215);
+            }else if(i==195){
+                column.setPreferredWidth(180);
             }else if(i==196){
                 column.setPreferredWidth(180);
             }else if(i==197){
@@ -33100,9 +33099,9 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             }else if(i==200){
                 column.setPreferredWidth(180);
             }else if(i==201){
-                column.setPreferredWidth(180);
-            }else if(i==202){
                 column.setPreferredWidth(215);
+            }else if(i==202){
+                column.setPreferredWidth(180);
             }else if(i==203){
                 column.setPreferredWidth(180);
             }else if(i==204){
@@ -33140,23 +33139,23 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             }else if(i==220){
                 column.setPreferredWidth(180);
             }else if(i==221){
-                column.setPreferredWidth(180);
-            }else if(i==222){
                 column.setPreferredWidth(215);
+            }else if(i==222){
+                column.setPreferredWidth(180);
             }else if(i==223){
                 column.setPreferredWidth(180);
             }else if(i==224){
-                column.setPreferredWidth(180);
-            }else if(i==225){
                 column.setPreferredWidth(215);
+            }else if(i==225){
+                column.setPreferredWidth(180);
             }else if(i==226){
                 column.setPreferredWidth(180);
             }else if(i==227){
                 column.setPreferredWidth(180);
             }else if(i==228){
-                column.setPreferredWidth(180);
-            }else if(i==229){
                 column.setPreferredWidth(215);
+            }else if(i==229){
+                column.setPreferredWidth(180);
             }else if(i==230){
                 column.setPreferredWidth(180);
             }else if(i==231){
@@ -33182,9 +33181,9 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             }else if(i==241){
                 column.setPreferredWidth(180);
             }else if(i==242){
-                column.setPreferredWidth(180);
-            }else if(i==243){
                 column.setPreferredWidth(215);
+            }else if(i==243){
+                column.setPreferredWidth(180);
             }else if(i==244){
                 column.setPreferredWidth(180);
             }else if(i==245){
@@ -33234,9 +33233,9 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             }else if(i==267){
                 column.setPreferredWidth(180);
             }else if(i==268){
-                column.setPreferredWidth(180);
-            }else if(i==269){
                 column.setPreferredWidth(215);
+            }else if(i==269){
+                column.setPreferredWidth(180);
             }else if(i==270){
                 column.setPreferredWidth(180);
             }else if(i==271){
@@ -33282,14 +33281,12 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             }else if(i==291){
                 column.setPreferredWidth(180);
             }else if(i==292){
-                column.setPreferredWidth(180);
+                column.setPreferredWidth(215);
             }else if(i==293){
-                column.setPreferredWidth(215);
-            }else if(i==294){
                 column.setPreferredWidth(180);
-            }else if(i==295){
+            }else if(i==294){
                 column.setPreferredWidth(215);
-            }else if(i==296){
+            }else if(i==295){
                 column.setPreferredWidth(215);
             }
         }
@@ -59544,8 +59541,8 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                "select reg_periksa.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.no_ktp,satu_sehat_encounter.id_encounter,pegawai.nama,pegawai.no_ktp as ktppraktisi,penilaian_awal_keperawatan_intensif_dewasa.tanggal,"+
                "penilaian_awal_keperawatan_intensif_dewasa.cara_masuk,penilaian_awal_keperawatan_intensif_dewasa.keterangan_cara_masuk,penilaian_awal_keperawatan_intensif_dewasa.kondisi_tiba,"+
                "penilaian_awal_keperawatan_intensif_dewasa.keterangan_kondisi_tiba,penilaian_awal_keperawatan_intensif_dewasa.kasus_trauma,penilaian_awal_keperawatan_intensif_dewasa.keterangan_kasus_trauma,"+
-               "penilaian_awal_keperawatan_intensif_dewasa.id_observation_cara_masuk,penilaian_awal_keperawatan_intensif_dewasa.informasi,penilaian_awal_keperawatan_intensif_dewasa.hubungan_informan,"+
-               "penilaian_awal_keperawatan_intensif_dewasa.nama_informan,penilaian_awal_keperawatan_intensif_dewasa.id_observation_informasi,penilaian_awal_keperawatan_intensif_dewasa.diagnosis_medis,"+
+               "penilaian_awal_keperawatan_intensif_dewasa.id_observation_cara_masuk,penilaian_awal_keperawatan_intensif_dewasa.informasi,penilaian_awal_keperawatan_intensif_dewasa.ket_informasi,"+
+               "penilaian_awal_keperawatan_intensif_dewasa.id_observation_informasi,penilaian_awal_keperawatan_intensif_dewasa.diagnosis_medis,"+
                "penilaian_awal_keperawatan_intensif_dewasa.id_condition_diagnosis_medis,penilaian_awal_keperawatan_intensif_dewasa.rpd_diabetes,penilaian_awal_keperawatan_intensif_dewasa.rpd_hepatitis,"+
                "penilaian_awal_keperawatan_intensif_dewasa.rpd_stroke,penilaian_awal_keperawatan_intensif_dewasa.rpd_ginjal,penilaian_awal_keperawatan_intensif_dewasa.rpd_hipertensi,"+
                "penilaian_awal_keperawatan_intensif_dewasa.rpd_tbc,penilaian_awal_keperawatan_intensif_dewasa.rpd_jantung,penilaian_awal_keperawatan_intensif_dewasa.rpd_keganasan,"+
@@ -59667,7 +59664,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                         false,rs.getString("no_rawat"),rs.getString("no_rkm_medis"),rs.getString("nm_pasien"),rs.getString("no_ktp"),rs.getString("id_encounter"),rs.getString("nama"),
                         rs.getString("ktppraktisi"),rs.getString("tanggal"),rs.getString("cara_masuk"),rs.getString("keterangan_cara_masuk"),rs.getString("kondisi_tiba"),
                         rs.getString("keterangan_kondisi_tiba"),rs.getString("kasus_trauma"),rs.getString("keterangan_kasus_trauma"),rs.getString("id_observation_cara_masuk"),
-                        rs.getString("informasi"),rs.getString("hubungan_informan"),rs.getString("nama_informan"),rs.getString("id_observation_informasi"),rs.getString("diagnosis_medis"),
+                        rs.getString("informasi"),rs.getString("ket_informasi"),rs.getString("id_observation_informasi"),rs.getString("diagnosis_medis"),
                         rs.getString("id_condition_diagnosis_medis"),rs.getString("rpd_diabetes"),rs.getString("rpd_hepatitis"),rs.getString("rpd_stroke"),rs.getString("rpd_ginjal"),
                         rs.getString("rpd_hipertensi"),rs.getString("rpd_tbc"),rs.getString("rpd_jantung"),rs.getString("rpd_keganasan"),rs.getString("rpd_lainnya"),rs.getString("id_observation_rpd"),
                         rs.getString("pernah_dirawat"),rs.getString("dirawat_kapan"),rs.getString("dirawat_dimana"),rs.getString("dirawat_sakit_apa"),rs.getString("riwayat_operasi"),
@@ -527179,7 +527176,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Informasi
-                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,19).toString().equals("")){
+                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,18).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -527221,7 +527218,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Informasi Dari : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,16).toString()+"; Hubungan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,17).toString()+"; Nama : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,18).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Anamnesis : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,16).toString()+"; Keterangan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,17).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -527234,7 +527231,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                 if(Sequel.mengedittf("penilaian_awal_keperawatan_intensif_dewasa","no_rawat=?","id_observation_informasi=?",2,new String[]{
                                         response.asText(),tbAwalKeperawatanIntensifDewasa.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,19);
+                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,18);
                                 }
                             }
                         }catch(Exception e){
@@ -527243,7 +527240,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Riwayat Penyakit Dahulu
-                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,31).toString().equals("")){
+                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,30).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -527285,7 +527282,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Diabetes Melitus : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,22).toString()+"; Hepatitis : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,23).toString()+"; Stroke : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,24).toString()+"; Ginjal : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,25).toString()+"; Hipertensi : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,26).toString()+"; TBC : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,27).toString()+"; Jantung : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,28).toString()+"; Keganasan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,29).toString()+"; Lainnya : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,30).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Diabetes Melitus : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,21).toString()+"; Hepatitis : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,22).toString()+"; Stroke : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,23).toString()+"; Ginjal : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,24).toString()+"; Hipertensi : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,25).toString()+"; TBC : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,26).toString()+"; Jantung : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,27).toString()+"; Keganasan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,28).toString()+"; Lainnya : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,29).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -527298,7 +527295,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                 if(Sequel.mengedittf("penilaian_awal_keperawatan_intensif_dewasa","no_rawat=?","id_observation_rpd=?",2,new String[]{
                                         response.asText(),tbAwalKeperawatanIntensifDewasa.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,31);
+                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,30);
                                 }
                             }
                         }catch(Exception e){
@@ -527307,7 +527304,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Riwayat Dirawat dan Operasi
-                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,37).toString().equals("")){
+                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,36).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -527349,7 +527346,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Pernah Dirawat : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,32).toString()+"; Kapan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,33).toString()+"; Dimana : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,34).toString()+"; Sakit Apa : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,35).toString()+"; Riwayat Operasi : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,36).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Pernah Dirawat : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,31).toString()+"; Kapan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,32).toString()+"; Dimana : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,33).toString()+"; Sakit Apa : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,34).toString()+"; Riwayat Operasi : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,35).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -527362,7 +527359,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                 if(Sequel.mengedittf("penilaian_awal_keperawatan_intensif_dewasa","no_rawat=?","id_observation_riwayat_dirawat=?",2,new String[]{
                                         response.asText(),tbAwalKeperawatanIntensifDewasa.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,37);
+                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,36);
                                 }
                             }
                         }catch(Exception e){
@@ -527371,7 +527368,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Riwayat Pengobatan
-                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,43).toString().equals("")){
+                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,42).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -527413,7 +527410,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Obat Saat Ini : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,38).toString()+"; Jamu/Herbal : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,39).toString()+"; Akupunktur : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,40).toString()+"; Pijat/Massage : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,41).toString()+"; Terapi Komplementer Lainnya : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,42).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Obat Saat Ini : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,37).toString()+"; Jamu/Herbal : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,38).toString()+"; Akupunktur : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,39).toString()+"; Pijat/Massage : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,40).toString()+"; Terapi Komplementer Lainnya : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,41).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -527426,7 +527423,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                 if(Sequel.mengedittf("penilaian_awal_keperawatan_intensif_dewasa","no_rawat=?","id_observation_obat=?",2,new String[]{
                                         response.asText(),tbAwalKeperawatanIntensifDewasa.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,43);
+                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,42);
                                 }
                             }
                         }catch(Exception e){
@@ -527435,7 +527432,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Alergi
-                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,45).toString().equals("")){
+                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,44).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -527477,7 +527474,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tbAwalKeperawatanIntensifDewasa.getValueAt(i,44).toString().equals("")?"-":tbAwalKeperawatanIntensifDewasa.getValueAt(i,44).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+((tbAwalKeperawatanIntensifDewasa.getValueAt(i,43).toString().equals("")?"-":tbAwalKeperawatanIntensifDewasa.getValueAt(i,43).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -527490,7 +527487,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                 if(Sequel.mengedittf("penilaian_awal_keperawatan_intensif_dewasa","no_rawat=?","id_observation_alergi=?",2,new String[]{
                                         response.asText(),tbAwalKeperawatanIntensifDewasa.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,45);
+                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,44);
                                 }
                             }
                         }catch(Exception e){
@@ -527499,7 +527496,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Kebiasaan
-                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,52).toString().equals("")){
+                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,51).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -527541,7 +527538,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Merokok : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,46).toString()+"; Batang/Hari : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,47).toString()+"; Alkohol : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,48).toString()+"; Gelas/Hari : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,49).toString()+"; Obat Tidur/Narkoba : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,50).toString()+"; Olahraga : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,51).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Merokok : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,45).toString()+"; Batang/Hari : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,46).toString()+"; Alkohol : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,47).toString()+"; Gelas/Hari : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,48).toString()+"; Obat Tidur/Narkoba : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,49).toString()+"; Olahraga : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,50).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -527554,7 +527551,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                 if(Sequel.mengedittf("penilaian_awal_keperawatan_intensif_dewasa","no_rawat=?","id_observation_kebiasaan=?",2,new String[]{
                                         response.asText(),tbAwalKeperawatanIntensifDewasa.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,52);
+                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,51);
                                 }
                             }
                         }catch(Exception e){
@@ -527563,7 +527560,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Riwayat Penyakit Keluarga
-                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,58).toString().equals("")){
+                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,57).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -527605,7 +527602,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Asma : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,53).toString()+"; Hipertensi : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,54).toString()+"; Jantung : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,55).toString()+"; Diabetes Melitus : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,56).toString()+"; Lainnya : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,57).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Asma : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,52).toString()+"; Hipertensi : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,53).toString()+"; Jantung : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,54).toString()+"; Diabetes Melitus : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,55).toString()+"; Lainnya : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,56).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -527618,7 +527615,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                 if(Sequel.mengedittf("penilaian_awal_keperawatan_intensif_dewasa","no_rawat=?","id_observation_rpk=?",2,new String[]{
                                         response.asText(),tbAwalKeperawatanIntensifDewasa.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,58);
+                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,57);
                                 }
                             }
                         }catch(Exception e){
@@ -527627,7 +527624,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Keluhan Utama
-                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,60).toString().equals("")){
+                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,59).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -527669,7 +527666,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tbAwalKeperawatanIntensifDewasa.getValueAt(i,59).toString().equals("")?"-":tbAwalKeperawatanIntensifDewasa.getValueAt(i,59).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+((tbAwalKeperawatanIntensifDewasa.getValueAt(i,58).toString().equals("")?"-":tbAwalKeperawatanIntensifDewasa.getValueAt(i,58).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -527682,7 +527679,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                 if(Sequel.mengedittf("penilaian_awal_keperawatan_intensif_dewasa","no_rawat=?","id_observation_keluhan_utama=?",2,new String[]{
                                         response.asText(),tbAwalKeperawatanIntensifDewasa.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,60);
+                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,59);
                                 }
                             }
                         }catch(Exception e){
@@ -527691,7 +527688,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Riwayat Kesehatan Sekarang
-                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,74).toString().equals("")){
+                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,73).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -527733,7 +527730,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Lama Keluhan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,61).toString()+"; Mulai Timbul Keluhan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,62).toString()+"; Sifat Keluhan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,63).toString()+"; Nyeri : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,64).toString()+"; Deformitas : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,65).toString()+"; Hilang Fungsi : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,66).toString()+"; Kekakuan Sendi : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,67).toString()+"; Bengkak/Hematoma : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,68).toString()+"; Keterbatasan Gerak : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,69).toString()+"; Faktor Pencetus : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,70).toString()+"; Keterangan Faktor Pencetus : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,71).toString()+"; Perjalanan Penyakit : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,72).toString()+"; Pengobatan Yang Dilakukan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,73).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Lama Keluhan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,60).toString()+"; Mulai Timbul Keluhan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,61).toString()+"; Sifat Keluhan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,62).toString()+"; Nyeri : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,63).toString()+"; Deformitas : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,64).toString()+"; Hilang Fungsi : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,65).toString()+"; Kekakuan Sendi : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,66).toString()+"; Bengkak/Hematoma : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,67).toString()+"; Keterbatasan Gerak : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,68).toString()+"; Faktor Pencetus : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,69).toString()+"; Keterangan Faktor Pencetus : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,70).toString()+"; Perjalanan Penyakit : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,71).toString()+"; Pengobatan Yang Dilakukan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,72).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -527746,7 +527743,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                 if(Sequel.mengedittf("penilaian_awal_keperawatan_intensif_dewasa","no_rawat=?","id_observation_rps=?",2,new String[]{
                                         response.asText(),tbAwalKeperawatanIntensifDewasa.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,74);
+                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,73);
                                 }
                             }
                         }catch(Exception e){
@@ -527755,7 +527752,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Kesadaran
-                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,79).toString().equals("")){
+                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,78).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -527797,7 +527794,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Kesadaran : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,75).toString()+"; GCS E : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,76).toString()+"; GCS M : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,77).toString()+"; GCS V : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,78).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Kesadaran : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,74).toString()+"; GCS E : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,75).toString()+"; GCS M : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,76).toString()+"; GCS V : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,77).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -527810,7 +527807,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                 if(Sequel.mengedittf("penilaian_awal_keperawatan_intensif_dewasa","no_rawat=?","id_observation_kesadaran=?",2,new String[]{
                                         response.asText(),tbAwalKeperawatanIntensifDewasa.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,79);
+                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,78);
                                 }
                             }
                         }catch(Exception e){
@@ -527819,8 +527816,8 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Tekanan Darah
-                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,81).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,80).toString().replaceAll("[^0-9]","").equals("")){
-                        arrSplit = tbAwalKeperawatanIntensifDewasa.getValueAt(i,80).toString().split("/");
+                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,80).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,79).toString().replaceAll("[^0-9]","").equals("")){
+                        arrSplit = tbAwalKeperawatanIntensifDewasa.getValueAt(i,79).toString().split("/");
                         sistole="0";
                         try {
                             if(!arrSplit[0].equals("")){
@@ -527926,7 +527923,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                 if(Sequel.mengedittf("penilaian_awal_keperawatan_intensif_dewasa","no_rawat=?","id_observation_td=?",2,new String[]{
                                         response.asText(),tbAwalKeperawatanIntensifDewasa.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,81);
+                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,80);
                                 }
                             }
                         }catch(Exception e){
@@ -527935,7 +527932,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Nadi
-                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,83).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,82).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
+                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,82).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,81).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -527978,7 +527975,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanIntensifDewasa.getValueAt(i,82).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + tbAwalKeperawatanIntensifDewasa.getValueAt(i,81).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
                                             "\"unit\": \"/min\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"/min\"" +
@@ -527995,7 +527992,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                 if(Sequel.mengedittf("penilaian_awal_keperawatan_intensif_dewasa","no_rawat=?","id_observation_nadi=?",2,new String[]{
                                         response.asText(),tbAwalKeperawatanIntensifDewasa.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,83);
+                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,82);
                                 }
                             }
                         }catch(Exception e){
@@ -528004,7 +528001,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Suhu
-                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,85).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,84).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
+                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,84).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,83).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -528047,7 +528044,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanIntensifDewasa.getValueAt(i,84).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + tbAwalKeperawatanIntensifDewasa.getValueAt(i,83).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
                                             "\"unit\": \"degree Celsius\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"Cel\"" +
@@ -528064,7 +528061,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                 if(Sequel.mengedittf("penilaian_awal_keperawatan_intensif_dewasa","no_rawat=?","id_observation_suhu=?",2,new String[]{
                                         response.asText(),tbAwalKeperawatanIntensifDewasa.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,85);
+                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,84);
                                 }
                             }
                         }catch(Exception e){
@@ -528073,7 +528070,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Respirasi
-                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,87).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,86).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
+                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,86).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,85).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -528116,7 +528113,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanIntensifDewasa.getValueAt(i,86).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + tbAwalKeperawatanIntensifDewasa.getValueAt(i,85).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
                                             "\"unit\": \"/min\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"/min\"" +
@@ -528133,7 +528130,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                 if(Sequel.mengedittf("penilaian_awal_keperawatan_intensif_dewasa","no_rawat=?","id_observation_rr=?",2,new String[]{
                                         response.asText(),tbAwalKeperawatanIntensifDewasa.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,87);
+                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,86);
                                 }
                             }
                         }catch(Exception e){
@@ -528142,7 +528139,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Saturasi Oksigen
-                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,89).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,88).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
+                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,88).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,87).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -528185,7 +528182,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanIntensifDewasa.getValueAt(i,88).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + tbAwalKeperawatanIntensifDewasa.getValueAt(i,87).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
                                             "\"unit\": \"%\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"%\"" +
@@ -528202,7 +528199,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                 if(Sequel.mengedittf("penilaian_awal_keperawatan_intensif_dewasa","no_rawat=?","id_observation_spo2=?",2,new String[]{
                                         response.asText(),tbAwalKeperawatanIntensifDewasa.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,89);
+                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,88);
                                 }
                             }
                         }catch(Exception e){
@@ -528211,7 +528208,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Berat Badan
-                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,91).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,90).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
+                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,90).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,89).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -528254,7 +528251,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanIntensifDewasa.getValueAt(i,90).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + tbAwalKeperawatanIntensifDewasa.getValueAt(i,89).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
                                             "\"unit\": \"kg\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"kg\"" +
@@ -528271,7 +528268,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                 if(Sequel.mengedittf("penilaian_awal_keperawatan_intensif_dewasa","no_rawat=?","id_observation_bb=?",2,new String[]{
                                         response.asText(),tbAwalKeperawatanIntensifDewasa.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,91);
+                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,90);
                                 }
                             }
                         }catch(Exception e){
@@ -528280,7 +528277,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Tinggi Badan
-                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,93).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,92).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
+                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,92).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,91).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -528323,7 +528320,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanIntensifDewasa.getValueAt(i,92).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + tbAwalKeperawatanIntensifDewasa.getValueAt(i,91).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
                                             "\"unit\": \"cm\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"cm\"" +
@@ -528340,7 +528337,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                 if(Sequel.mengedittf("penilaian_awal_keperawatan_intensif_dewasa","no_rawat=?","id_observation_tb=?",2,new String[]{
                                         response.asText(),tbAwalKeperawatanIntensifDewasa.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,93);
+                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,92);
                                 }
                             }
                         }catch(Exception e){
@@ -528349,7 +528346,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Lingkar Kepala
-                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,95).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,94).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
+                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,94).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,93).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -528392,7 +528389,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanIntensifDewasa.getValueAt(i,94).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + tbAwalKeperawatanIntensifDewasa.getValueAt(i,93).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
                                             "\"unit\": \"cm\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"cm\"" +
@@ -528409,7 +528406,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                 if(Sequel.mengedittf("penilaian_awal_keperawatan_intensif_dewasa","no_rawat=?","id_observation_lingkar_kepala=?",2,new String[]{
                                         response.asText(),tbAwalKeperawatanIntensifDewasa.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,95);
+                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,94);
                                 }
                             }
                         }catch(Exception e){
@@ -528418,7 +528415,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Fungsi Sensorik
-                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,99).toString().equals("")){
+                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,98).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -528460,7 +528457,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Penglihatan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,96).toString()+"; Penciuman : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,97).toString()+"; Pendengaran : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,98).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Penglihatan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,95).toString()+"; Penciuman : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,96).toString()+"; Pendengaran : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,97).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -528473,7 +528470,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                 if(Sequel.mengedittf("penilaian_awal_keperawatan_intensif_dewasa","no_rawat=?","id_observation_sensorik=?",2,new String[]{
                                         response.asText(),tbAwalKeperawatanIntensifDewasa.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,99);
+                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,98);
                                 }
                             }
                         }catch(Exception e){
@@ -528482,7 +528479,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Fungsi Kognitif
-                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,101).toString().equals("")){
+                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,100).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -528524,7 +528521,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tbAwalKeperawatanIntensifDewasa.getValueAt(i,100).toString().equals("")?"-":tbAwalKeperawatanIntensifDewasa.getValueAt(i,100).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+((tbAwalKeperawatanIntensifDewasa.getValueAt(i,99).toString().equals("")?"-":tbAwalKeperawatanIntensifDewasa.getValueAt(i,99).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -528537,7 +528534,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                 if(Sequel.mengedittf("penilaian_awal_keperawatan_intensif_dewasa","no_rawat=?","id_observation_kognitif=?",2,new String[]{
                                         response.asText(),tbAwalKeperawatanIntensifDewasa.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,101);
+                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,100);
                                 }
                             }
                         }catch(Exception e){
@@ -528546,7 +528543,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Status Fungsional
-                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,106).toString().equals("")){
+                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,105).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -528588,7 +528585,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Aktivitas Sehari-hari : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,102).toString()+"; Berjalan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,103).toString()+"; Personal Hygiene : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,104).toString()+"; Kebutuhan Tidur : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,105).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Aktivitas Sehari-hari : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,101).toString()+"; Berjalan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,102).toString()+"; Personal Hygiene : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,103).toString()+"; Kebutuhan Tidur : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,104).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -528601,7 +528598,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                 if(Sequel.mengedittf("penilaian_awal_keperawatan_intensif_dewasa","no_rawat=?","id_observation_status_fungsional=?",2,new String[]{
                                         response.asText(),tbAwalKeperawatanIntensifDewasa.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,106);
+                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,105);
                                 }
                             }
                         }catch(Exception e){
@@ -528610,7 +528607,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Sistem Pernapasan
-                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,121).toString().equals("")){
+                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,120).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -528652,7 +528649,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Bentuk Dada : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,107).toString()+"; Suara Napas : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,108).toString()+"; Obstruksi Jalan Napas : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,109).toString()+"; Jenis Napas : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,110).toString()+"; Irama Napas : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,111).toString()+"; Batuk : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,112).toString()+"; Sekret : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,113).toString()+"; Retraksi Dada : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,114).toString()+"; Keterangan Retraksi Dada : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,115).toString()+"; Pernapasan Cuping Hidung : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,116).toString()+"; Alat Bantu Napas : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,117).toString()+"; Keterangan Alat Bantu Napas : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,118).toString()+"; Penggunaan Ventilator : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,119).toString()+"; WSD : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,120).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Bentuk Dada : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,106).toString()+"; Suara Napas : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,107).toString()+"; Obstruksi Jalan Napas : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,108).toString()+"; Jenis Napas : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,109).toString()+"; Irama Napas : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,110).toString()+"; Batuk : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,111).toString()+"; Sekret : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,112).toString()+"; Retraksi Dada : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,113).toString()+"; Keterangan Retraksi Dada : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,114).toString()+"; Pernapasan Cuping Hidung : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,115).toString()+"; Alat Bantu Napas : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,116).toString()+"; Keterangan Alat Bantu Napas : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,117).toString()+"; Penggunaan Ventilator : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,118).toString()+"; WSD : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,119).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -528665,7 +528662,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                 if(Sequel.mengedittf("penilaian_awal_keperawatan_intensif_dewasa","no_rawat=?","id_observation_pernapasan=?",2,new String[]{
                                         response.asText(),tbAwalKeperawatanIntensifDewasa.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,121);
+                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,120);
                                 }
                             }
                         }catch(Exception e){
@@ -528674,7 +528671,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Sistem Kardiovaskuler
-                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,131).toString().equals("")){
+                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,130).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -528716,7 +528713,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Nadi Karotis : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,122).toString()+"; Nadi Perifer : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,123).toString()+"; Nyeri Dada : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,124).toString()+"; Irama Jantung : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,125).toString()+"; Bunyi Jantung : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,126).toString()+"; CRT (Detik) : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,127).toString()+"; Akral : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,128).toString()+"; JVP : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,129).toString()+"; CVP : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,130).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Nadi Karotis : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,121).toString()+"; Nadi Perifer : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,122).toString()+"; Nyeri Dada : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,123).toString()+"; Irama Jantung : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,124).toString()+"; Bunyi Jantung : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,125).toString()+"; CRT (Detik) : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,126).toString()+"; Akral : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,127).toString()+"; JVP : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,128).toString()+"; CVP : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,129).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -528729,7 +528726,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                 if(Sequel.mengedittf("penilaian_awal_keperawatan_intensif_dewasa","no_rawat=?","id_observation_kardiovaskuler=?",2,new String[]{
                                         response.asText(),tbAwalKeperawatanIntensifDewasa.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,131);
+                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,130);
                                 }
                             }
                         }catch(Exception e){
@@ -528738,7 +528735,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Interpretasi EKG
-                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,133).toString().equals("")){
+                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,132).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -528780,7 +528777,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tbAwalKeperawatanIntensifDewasa.getValueAt(i,132).toString().equals("")?"-":tbAwalKeperawatanIntensifDewasa.getValueAt(i,132).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+((tbAwalKeperawatanIntensifDewasa.getValueAt(i,131).toString().equals("")?"-":tbAwalKeperawatanIntensifDewasa.getValueAt(i,131).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -528793,7 +528790,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                 if(Sequel.mengedittf("penilaian_awal_keperawatan_intensif_dewasa","no_rawat=?","id_observation_ekg=?",2,new String[]{
                                         response.asText(),tbAwalKeperawatanIntensifDewasa.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,133);
+                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,132);
                                 }
                             }
                         }catch(Exception e){
@@ -528802,7 +528799,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Sistem Persyarafan
-                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,141).toString().equals("")){
+                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,140).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -528844,7 +528841,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Refleks Fisiologis : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,134).toString()+"; Refleks Patologis : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,135).toString()+"; Keluhan Pusing : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,136).toString()+"; Pupil : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,137).toString()+"; Tanda PTIK : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,138).toString()+"; Curiga Fraktur Cervikal : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,139).toString()+"; Tekanan Intrakranial : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,140).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Refleks Fisiologis : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,133).toString()+"; Refleks Patologis : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,134).toString()+"; Keluhan Pusing : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,135).toString()+"; Pupil : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,136).toString()+"; Tanda PTIK : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,137).toString()+"; Curiga Fraktur Cervikal : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,138).toString()+"; Tekanan Intrakranial : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,139).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -528857,7 +528854,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                 if(Sequel.mengedittf("penilaian_awal_keperawatan_intensif_dewasa","no_rawat=?","id_observation_persyarafan=?",2,new String[]{
                                         response.asText(),tbAwalKeperawatanIntensifDewasa.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,141);
+                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,140);
                                 }
                             }
                         }catch(Exception e){
@@ -528866,7 +528863,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Sistem Perkemihan
-                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,148).toString().equals("")){
+                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,147).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -528908,7 +528905,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Kebersihan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,142).toString()+"; Keluhan Kencing : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,143).toString()+"; Produksi Urin : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,144).toString()+"; Intake Oral (cc/hari) : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,145).toString()+"; Intake Parenteral (cc/hari) : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,146).toString()+"; Kateter : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,147).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Kebersihan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,141).toString()+"; Keluhan Kencing : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,142).toString()+"; Produksi Urin : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,143).toString()+"; Intake Oral (cc/hari) : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,144).toString()+"; Intake Parenteral (cc/hari) : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,145).toString()+"; Kateter : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,146).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -528921,7 +528918,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                 if(Sequel.mengedittf("penilaian_awal_keperawatan_intensif_dewasa","no_rawat=?","id_observation_perkemihan=?",2,new String[]{
                                         response.asText(),tbAwalKeperawatanIntensifDewasa.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,148);
+                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,147);
                                 }
                             }
                         }catch(Exception e){
@@ -528930,7 +528927,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Sistem Pencernaan
-                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,158).toString().equals("")){
+                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,157).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -528972,7 +528969,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Mukosa Mulut : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,149).toString()+"; Tenggorokan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,150).toString()+"; Abdomen : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,151).toString()+"; Nyeri Tekan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,152).toString()+"; Luka Operasi : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,153).toString()+"; Jejas Abdomen : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,154).toString()+"; Peristaltik : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,155).toString()+"; BAB : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,156).toString()+"; Konsistensi BAB : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,157).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Mukosa Mulut : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,148).toString()+"; Tenggorokan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,149).toString()+"; Abdomen : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,150).toString()+"; Nyeri Tekan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,151).toString()+"; Luka Operasi : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,152).toString()+"; Jejas Abdomen : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,153).toString()+"; Peristaltik : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,154).toString()+"; BAB : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,155).toString()+"; Konsistensi BAB : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,156).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -528985,7 +528982,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                 if(Sequel.mengedittf("penilaian_awal_keperawatan_intensif_dewasa","no_rawat=?","id_observation_pencernaan=?",2,new String[]{
                                         response.asText(),tbAwalKeperawatanIntensifDewasa.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,158);
+                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,157);
                                 }
                             }
                         }catch(Exception e){
@@ -528994,7 +528991,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Diet
-                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,161).toString().equals("")){
+                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,160).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -529036,7 +529033,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Diet : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,159).toString()+"; Porsi Makan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,160).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Diet : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,158).toString()+"; Porsi Makan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,159).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -529049,7 +529046,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                 if(Sequel.mengedittf("penilaian_awal_keperawatan_intensif_dewasa","no_rawat=?","id_observation_diet=?",2,new String[]{
                                         response.asText(),tbAwalKeperawatanIntensifDewasa.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,161);
+                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,160);
                                 }
                             }
                         }catch(Exception e){
@@ -529058,7 +529055,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Sistem Muskuloskeletal
-                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,169).toString().equals("")){
+                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,168).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -529100,7 +529097,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Pergerakan Sendi : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,162).toString()+"; Kekuatan Otot : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,163).toString()+"; Kelainan Ekstremitas : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,164).toString()+"; Kelainan Tulang Belakang : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,165).toString()+"; Fraktur : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,166).toString()+"; Traksi/Spalk/Gips : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,167).toString()+"; Sindrom Kompartemen : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,168).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Pergerakan Sendi : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,161).toString()+"; Kekuatan Otot : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,162).toString()+"; Kelainan Ekstremitas : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,163).toString()+"; Kelainan Tulang Belakang : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,164).toString()+"; Fraktur : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,165).toString()+"; Traksi/Spalk/Gips : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,166).toString()+"; Sindrom Kompartemen : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,167).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -529113,7 +529110,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                 if(Sequel.mengedittf("penilaian_awal_keperawatan_intensif_dewasa","no_rawat=?","id_observation_muskuloskeletal=?",2,new String[]{
                                         response.asText(),tbAwalKeperawatanIntensifDewasa.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,169);
+                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,168);
                                 }
                             }
                         }catch(Exception e){
@@ -529122,7 +529119,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Sistem Integumen
-                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,173).toString().equals("")){
+                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,172).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -529164,7 +529161,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Kulit : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,170).toString()+"; Dekubitus : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,171).toString()+"; Luka : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,172).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Kulit : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,169).toString()+"; Dekubitus : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,170).toString()+"; Luka : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,171).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -529177,7 +529174,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                 if(Sequel.mengedittf("penilaian_awal_keperawatan_intensif_dewasa","no_rawat=?","id_observation_integumen=?",2,new String[]{
                                         response.asText(),tbAwalKeperawatanIntensifDewasa.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,173);
+                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,172);
                                 }
                             }
                         }catch(Exception e){
@@ -529186,7 +529183,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Sistem Endokrin
-                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,176).toString().equals("")){
+                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,175).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -529228,7 +529225,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Hipoglikemia : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,174).toString()+"; Hiperglikemia : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,175).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Hipoglikemia : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,173).toString()+"; Hiperglikemia : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,174).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -529241,7 +529238,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                 if(Sequel.mengedittf("penilaian_awal_keperawatan_intensif_dewasa","no_rawat=?","id_observation_endokrin=?",2,new String[]{
                                         response.asText(),tbAwalKeperawatanIntensifDewasa.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,176);
+                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,175);
                                 }
                             }
                         }catch(Exception e){
@@ -529250,7 +529247,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Status Psikologis
-                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,179).toString().equals("")){
+                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,178).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -529292,7 +529289,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Status Psikologis : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,177).toString()+"; Keterangan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,178).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Status Psikologis : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,176).toString()+"; Keterangan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,177).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -529305,7 +529302,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                 if(Sequel.mengedittf("penilaian_awal_keperawatan_intensif_dewasa","no_rawat=?","id_observation_psikologis=?",2,new String[]{
                                         response.asText(),tbAwalKeperawatanIntensifDewasa.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,179);
+                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,178);
                                 }
                             }
                         }catch(Exception e){
@@ -529314,7 +529311,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Hubungan Keluarga dan Tempat Tinggal
-                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,183).toString().equals("")){
+                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,182).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -529356,7 +529353,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Hubungan Keluarga : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,180).toString()+"; Tinggal Dengan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,181).toString()+"; Keterangan Tinggal Dengan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,182).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Hubungan Keluarga : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,179).toString()+"; Tinggal Dengan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,180).toString()+"; Keterangan Tinggal Dengan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,181).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -529369,7 +529366,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                 if(Sequel.mengedittf("penilaian_awal_keperawatan_intensif_dewasa","no_rawat=?","id_observation_hubungan=?",2,new String[]{
                                         response.asText(),tbAwalKeperawatanIntensifDewasa.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,183);
+                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,182);
                                 }
                             }
                         }catch(Exception e){
@@ -529378,7 +529375,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Spiritual dan Nilai Kepercayaan
-                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,188).toString().equals("")){
+                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,187).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -529420,7 +529417,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Kebutuhan Spiritual : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,184).toString()+"; Keterangan Kebutuhan Spiritual : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,185).toString()+"; Nilai Kepercayaan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,186).toString()+"; Keterangan Nilai Kepercayaan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,187).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Kebutuhan Spiritual : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,183).toString()+"; Keterangan Kebutuhan Spiritual : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,184).toString()+"; Nilai Kepercayaan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,185).toString()+"; Keterangan Nilai Kepercayaan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,186).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -529433,7 +529430,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                 if(Sequel.mengedittf("penilaian_awal_keperawatan_intensif_dewasa","no_rawat=?","id_observation_spiritual=?",2,new String[]{
                                         response.asText(),tbAwalKeperawatanIntensifDewasa.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,188);
+                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,187);
                                 }
                             }
                         }catch(Exception e){
@@ -529442,7 +529439,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Kendala Biaya
-                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,191).toString().equals("")){
+                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,190).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -529484,7 +529481,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Kendala Biaya : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,189).toString()+"; Keterangan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,190).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Kendala Biaya : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,188).toString()+"; Keterangan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,189).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -529497,7 +529494,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                 if(Sequel.mengedittf("penilaian_awal_keperawatan_intensif_dewasa","no_rawat=?","id_observation_biaya=?",2,new String[]{
                                         response.asText(),tbAwalKeperawatanIntensifDewasa.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,191);
+                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,190);
                                 }
                             }
                         }catch(Exception e){
@@ -529506,7 +529503,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Laboratorium
-                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,193).toString().equals("")){
+                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,192).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -529548,7 +529545,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tbAwalKeperawatanIntensifDewasa.getValueAt(i,192).toString().equals("")?"-":tbAwalKeperawatanIntensifDewasa.getValueAt(i,192).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+((tbAwalKeperawatanIntensifDewasa.getValueAt(i,191).toString().equals("")?"-":tbAwalKeperawatanIntensifDewasa.getValueAt(i,191).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -529561,7 +529558,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                 if(Sequel.mengedittf("penilaian_awal_keperawatan_intensif_dewasa","no_rawat=?","id_observation_laboratorium=?",2,new String[]{
                                         response.asText(),tbAwalKeperawatanIntensifDewasa.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,193);
+                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,192);
                                 }
                             }
                         }catch(Exception e){
@@ -529570,7 +529567,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Radiologi
-                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,195).toString().equals("")){
+                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,194).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -529612,7 +529609,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tbAwalKeperawatanIntensifDewasa.getValueAt(i,194).toString().equals("")?"-":tbAwalKeperawatanIntensifDewasa.getValueAt(i,194).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+((tbAwalKeperawatanIntensifDewasa.getValueAt(i,193).toString().equals("")?"-":tbAwalKeperawatanIntensifDewasa.getValueAt(i,193).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -529625,7 +529622,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                 if(Sequel.mengedittf("penilaian_awal_keperawatan_intensif_dewasa","no_rawat=?","id_observation_radiologi=?",2,new String[]{
                                         response.asText(),tbAwalKeperawatanIntensifDewasa.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,195);
+                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,194);
                                 }
                             }
                         }catch(Exception e){
@@ -529634,7 +529631,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Komunikasi
-                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,202).toString().equals("")){
+                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,201).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -529676,7 +529673,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Bicara : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,196).toString()+"; Keterangan Bicara : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,197).toString()+"; Bahasa Aktif/Pasif : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,198).toString()+"; Perlu Penerjemah : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,199).toString()+"; Bahasa Penerjemah : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,200).toString()+"; Bahasa Isyarat : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,201).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Bicara : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,195).toString()+"; Keterangan Bicara : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,196).toString()+"; Bahasa Aktif/Pasif : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,197).toString()+"; Perlu Penerjemah : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,198).toString()+"; Bahasa Penerjemah : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,199).toString()+"; Bahasa Isyarat : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,200).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -529689,7 +529686,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                 if(Sequel.mengedittf("penilaian_awal_keperawatan_intensif_dewasa","no_rawat=?","id_observation_komunikasi=?",2,new String[]{
                                         response.asText(),tbAwalKeperawatanIntensifDewasa.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,202);
+                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,201);
                                 }
                             }
                         }catch(Exception e){
@@ -529698,7 +529695,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Hambatan dan Cara Belajar
-                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,222).toString().equals("")){
+                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,221).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -529740,7 +529737,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Hambatan Bahasa : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,203).toString()+"; Cemas : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,204).toString()+"; Kognitif : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,205).toString()+"; Pendengaran : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,206).toString()+"; Penglihatan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,207).toString()+"; Emosi : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,208).toString()+"; Hilang Memori : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,209).toString()+"; Motivasi Buruk : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,210).toString()+"; Kesulitan Bicara : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,211).toString()+"; Keterbatasan Fisik : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,212).toString()+"; Buta Huruf : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,213).toString()+"; Budaya/Spiritual/Agama : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,214).toString()+"; Hambatan Lainnya : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,215).toString()+"; Cara Belajar Menulis : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,216).toString()+"; Diskusi : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,217).toString()+"; Mendengar : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,218).toString()+"; Demonstrasi : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,219).toString()+"; Membaca : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,220).toString()+"; Audio/Visual : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,221).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Hambatan Bahasa : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,202).toString()+"; Cemas : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,203).toString()+"; Kognitif : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,204).toString()+"; Pendengaran : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,205).toString()+"; Penglihatan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,206).toString()+"; Emosi : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,207).toString()+"; Hilang Memori : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,208).toString()+"; Motivasi Buruk : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,209).toString()+"; Kesulitan Bicara : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,210).toString()+"; Keterbatasan Fisik : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,211).toString()+"; Buta Huruf : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,212).toString()+"; Budaya/Spiritual/Agama : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,213).toString()+"; Hambatan Lainnya : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,214).toString()+"; Cara Belajar Menulis : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,215).toString()+"; Diskusi : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,216).toString()+"; Mendengar : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,217).toString()+"; Demonstrasi : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,218).toString()+"; Membaca : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,219).toString()+"; Audio/Visual : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,220).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -529753,7 +529750,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                 if(Sequel.mengedittf("penilaian_awal_keperawatan_intensif_dewasa","no_rawat=?","id_observation_hambatan_belajar=?",2,new String[]{
                                         response.asText(),tbAwalKeperawatanIntensifDewasa.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,222);
+                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,221);
                                 }
                             }
                         }catch(Exception e){
@@ -529762,7 +529759,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Pendidikan Penanggung Jawab
-                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,225).toString().equals("")){
+                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,224).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -529804,7 +529801,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Pendidikan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,223).toString()+"; Keterangan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,224).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Pendidikan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,222).toString()+"; Keterangan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,223).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -529817,7 +529814,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                 if(Sequel.mengedittf("penilaian_awal_keperawatan_intensif_dewasa","no_rawat=?","id_observation_pendidikan_pj=?",2,new String[]{
                                         response.asText(),tbAwalKeperawatanIntensifDewasa.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,225);
+                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,224);
                                 }
                             }
                         }catch(Exception e){
@@ -529826,7 +529823,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Informasi Yang Diinginkan
-                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,229).toString().equals("")){
+                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,228).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -529868,7 +529865,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Proses Penyakit : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,226).toString()+"; Terapi/Obat : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,227).toString()+"; Lainnya : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,228).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Proses Penyakit : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,225).toString()+"; Terapi/Obat : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,226).toString()+"; Lainnya : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,227).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -529881,7 +529878,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                 if(Sequel.mengedittf("penilaian_awal_keperawatan_intensif_dewasa","no_rawat=?","id_observation_edukasi=?",2,new String[]{
                                         response.asText(),tbAwalKeperawatanIntensifDewasa.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,229);
+                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,228);
                                 }
                             }
                         }catch(Exception e){
@@ -529890,7 +529887,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Risiko Jatuh Morse
-                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,243).toString().equals("")){
+                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,242).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -529932,7 +529929,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Riwayat Jatuh : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,230).toString()+"; Nilai Riwayat Jatuh : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,231).toString()+"; Diagnosis Sekunder : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,232).toString()+"; Nilai Diagnosis Sekunder : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,233).toString()+"; Alat Bantu : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,234).toString()+"; Nilai Alat Bantu : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,235).toString()+"; Terpasang Infus : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,236).toString()+"; Nilai Terpasang Infus : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,237).toString()+"; Gaya Berjalan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,238).toString()+"; Nilai Gaya Berjalan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,239).toString()+"; Status Mental : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,240).toString()+"; Nilai Status Mental : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,241).toString()+"; Total Skor Morse : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,242).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Riwayat Jatuh : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,229).toString()+"; Nilai Riwayat Jatuh : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,230).toString()+"; Diagnosis Sekunder : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,231).toString()+"; Nilai Diagnosis Sekunder : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,232).toString()+"; Alat Bantu : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,233).toString()+"; Nilai Alat Bantu : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,234).toString()+"; Terpasang Infus : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,235).toString()+"; Nilai Terpasang Infus : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,236).toString()+"; Gaya Berjalan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,237).toString()+"; Nilai Gaya Berjalan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,238).toString()+"; Status Mental : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,239).toString()+"; Nilai Status Mental : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,240).toString()+"; Total Skor Morse : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,241).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -529945,7 +529942,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                 if(Sequel.mengedittf("penilaian_awal_keperawatan_intensif_dewasa","no_rawat=?","id_observation_risiko_jatuh=?",2,new String[]{
                                         response.asText(),tbAwalKeperawatanIntensifDewasa.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,243);
+                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,242);
                                 }
                             }
                         }catch(Exception e){
@@ -529954,7 +529951,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Skrining Gizi
-                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,269).toString().equals("")){
+                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,268).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -529996,7 +529993,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Kategori Pasien : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,244).toString()+(tbAwalKeperawatanIntensifDewasa.getValueAt(i,244).toString().equals("Geriatri")?"; MNA-SF Penurunan Asupan Makanan 3 Bulan Terakhir : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,252).toString()+"; Nilai Penurunan Asupan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,253).toString()+"; Penurunan Berat Badan 3 Bulan Terakhir : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,254).toString()+"; Nilai Penurunan Berat Badan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,255).toString()+"; Mobilitas : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,256).toString()+"; Nilai Mobilitas : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,257).toString()+"; Stres Psikologis/Penyakit Akut 3 Bulan Terakhir : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,258).toString()+"; Nilai Stres Psikologis/Penyakit Akut : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,259).toString()+"; Gangguan Neuropsikologis : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,260).toString()+"; Nilai Gangguan Neuropsikologis : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,261).toString()+"; IMT/Lingkar Betis : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,262).toString()+"; Nilai IMT/Lingkar Betis : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,263).toString()+"; Total Skor MNA-SF : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,264).toString():"; MST Penurunan BB 6 Bulan Terakhir : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,245).toString()+"; Nilai Penurunan BB : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,246).toString()+"; MST Asupan Makan Berkurang : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,247).toString()+"; Nilai Asupan Makan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,248).toString()+"; Total Skor MST : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,249).toString())+"; Diagnosis Khusus : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,250).toString()+"; Keterangan Diagnosis Khusus : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,251).toString()+"; Diberitahukan Ke Gizi : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,265).toString()+"; Jam Diberitahukan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,266).toString()+"; Dibaca Ahli Gizi : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,267).toString()+"; Jam Dibaca : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,268).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Kategori Pasien : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,243).toString()+(tbAwalKeperawatanIntensifDewasa.getValueAt(i,243).toString().equals("Geriatri")?"; MNA-SF Penurunan Asupan Makanan 3 Bulan Terakhir : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,251).toString()+"; Nilai Penurunan Asupan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,252).toString()+"; Penurunan Berat Badan 3 Bulan Terakhir : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,253).toString()+"; Nilai Penurunan Berat Badan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,254).toString()+"; Mobilitas : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,255).toString()+"; Nilai Mobilitas : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,256).toString()+"; Stres Psikologis/Penyakit Akut 3 Bulan Terakhir : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,257).toString()+"; Nilai Stres Psikologis/Penyakit Akut : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,258).toString()+"; Gangguan Neuropsikologis : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,259).toString()+"; Nilai Gangguan Neuropsikologis : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,260).toString()+"; IMT/Lingkar Betis : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,261).toString()+"; Nilai IMT/Lingkar Betis : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,262).toString()+"; Total Skor MNA-SF : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,263).toString():"; MST Penurunan BB 6 Bulan Terakhir : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,244).toString()+"; Nilai Penurunan BB : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,245).toString()+"; MST Asupan Makan Berkurang : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,246).toString()+"; Nilai Asupan Makan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,247).toString()+"; Total Skor MST : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,248).toString())+"; Diagnosis Khusus : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,249).toString()+"; Keterangan Diagnosis Khusus : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,250).toString()+"; Diberitahukan Ke Gizi : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,264).toString()+"; Jam Diberitahukan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,265).toString()+"; Dibaca Ahli Gizi : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,266).toString()+"; Jam Dibaca : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,267).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -530009,7 +530006,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                 if(Sequel.mengedittf("penilaian_awal_keperawatan_intensif_dewasa","no_rawat=?","id_observation_skrining_gizi=?",2,new String[]{
                                         response.asText(),tbAwalKeperawatanIntensifDewasa.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,269);
+                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,268);
                                 }
                             }
                         }catch(Exception e){
@@ -530018,7 +530015,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Skrining Nyeri
-                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,293).toString().equals("")){
+                    if(tbAwalKeperawatanIntensifDewasa.getValueAt(i,292).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -530060,7 +530057,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Keluhan Nyeri : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,270).toString()+"; Alat Ukur : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,271).toString()+"; Skala : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,272).toString()+"; Kategori : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,273).toString()+(tbAwalKeperawatanIntensifDewasa.getValueAt(i,270).toString().equals("Ya")?"; Lokasi : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,274).toString()+"; Berpindah : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,275).toString()+"; Lama : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,276).toString()+"; Frekuensi Setiap : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,277).toString()+"; Durasi : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,278).toString()+"; Rasa Tajam : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,279).toString()+"; Rasa Tumpul : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,280).toString()+"; Rasa Seperti Ditarik : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,281).toString()+"; Rasa Seperti Ditusuk : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,282).toString()+"; Rasa Seperti Dipukul : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,283).toString()+"; Rasa Seperti Dibakar : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,284).toString()+"; Rasa Berdenyut : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,285).toString()+"; Rasa Seperti Ditikam : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,286).toString()+"; Rasa Seperti Kram : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,287).toString()+"; Memperingan/Memperberat Dengan Kompres : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,288).toString()+"; Aktivitas : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,289).toString()+"; Minum Obat : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,290).toString()+"; Berubah Posisi/Tidur : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,291).toString()+"; Lainnya : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,292).toString():"")).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Keluhan Nyeri : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,269).toString()+"; Alat Ukur : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,270).toString()+"; Skala : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,271).toString()+"; Kategori : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,272).toString()+(tbAwalKeperawatanIntensifDewasa.getValueAt(i,269).toString().equals("Ya")?"; Lokasi : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,273).toString()+"; Berpindah : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,274).toString()+"; Lama : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,275).toString()+"; Frekuensi Setiap : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,276).toString()+"; Durasi : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,277).toString()+"; Rasa Tajam : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,278).toString()+"; Rasa Tumpul : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,279).toString()+"; Rasa Seperti Ditarik : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,280).toString()+"; Rasa Seperti Ditusuk : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,281).toString()+"; Rasa Seperti Dipukul : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,282).toString()+"; Rasa Seperti Dibakar : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,283).toString()+"; Rasa Berdenyut : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,284).toString()+"; Rasa Seperti Ditikam : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,285).toString()+"; Rasa Seperti Kram : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,286).toString()+"; Memperingan/Memperberat Dengan Kompres : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,287).toString()+"; Aktivitas : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,288).toString()+"; Minum Obat : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,289).toString()+"; Berubah Posisi/Tidur : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,290).toString()+"; Lainnya : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,291).toString():"")).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -530073,7 +530070,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                 if(Sequel.mengedittf("penilaian_awal_keperawatan_intensif_dewasa","no_rawat=?","id_observation_nyeri=?",2,new String[]{
                                         response.asText(),tbAwalKeperawatanIntensifDewasa.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,293);
+                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,292);
                                 }
                             }
                         }catch(Exception e){
@@ -530082,7 +530079,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Rencana Keperawatan Lainnya
-                    if((tbAwalKeperawatanIntensifDewasa.getValueAt(i,295).toString().equals("")||tbAwalKeperawatanIntensifDewasa.getValueAt(i,295).toString().equals("-"))&&(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,294).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,294).toString().equals("-"))){
+                    if((tbAwalKeperawatanIntensifDewasa.getValueAt(i,294).toString().equals("")||tbAwalKeperawatanIntensifDewasa.getValueAt(i,294).toString().equals("-"))&&(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,293).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,293).toString().equals("-"))){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -530092,7 +530089,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "\"status\": \"active\"," +
                                         "\"intent\": \"plan\"," +
                                         "\"title\": \"Rencana Keperawatan Lainnya\"," +
-                                        "\"description\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,294).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
+                                        "\"description\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,293).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
                                         "\"subject\": {"+
                                             "\"reference\": \"Patient/" + idpasien + "\""+
                                         "}," +
@@ -530128,7 +530125,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                 if(Sequel.mengedittf("penilaian_awal_keperawatan_intensif_dewasa","no_rawat=?","id_careplan_rencana=?",2,new String[]{
                                         response.asText(),tbAwalKeperawatanIntensifDewasa.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,295);
+                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,294);
                                 }
                             }
                         }catch(Exception e){
@@ -530137,7 +530134,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Diagnosis Medis
-                    if((tbAwalKeperawatanIntensifDewasa.getValueAt(i,21).toString().equals("")||tbAwalKeperawatanIntensifDewasa.getValueAt(i,21).toString().equals("-"))&&(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,20).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,20).toString().equals("-"))){
+                    if((tbAwalKeperawatanIntensifDewasa.getValueAt(i,20).toString().equals("")||tbAwalKeperawatanIntensifDewasa.getValueAt(i,20).toString().equals("-"))&&(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,19).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,19).toString().equals("-"))){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -530165,7 +530162,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                             "}" +
                                         "]," +
                                         "\"code\": {" +
-                                            "\"text\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,20).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                            "\"text\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,19).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                         "}," +
                                         "\"subject\": {" +
                                             "\"reference\": \"Patient/"+idpasien+"\"" +
@@ -530189,15 +530186,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                 if(Sequel.mengedittf("penilaian_awal_keperawatan_intensif_dewasa","no_rawat=?","id_condition_diagnosis_medis=?",2,new String[]{
                                         response.asText(),tbAwalKeperawatanIntensifDewasa.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,21);
+                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(), i,20);
                                 }
                             }
                         }catch(Exception e){
                             System.out.println("Notifikasi Diagnosis Medis : "+e);
                         }
                     }
-                    if((!tbAwalKeperawatanIntensifDewasa.getValueAt(i,20).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,20).toString().equals("-"))&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,21).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,21).toString().equals("-")){
-                        masalahbuilder.append("{\"reference\": \"Condition/").append(tbAwalKeperawatanIntensifDewasa.getValueAt(i,21).toString()).append("\"},");
+                    if((!tbAwalKeperawatanIntensifDewasa.getValueAt(i,19).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,19).toString().equals("-"))&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,20).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,20).toString().equals("-")){
+                        masalahbuilder.append("{\"reference\": \"Condition/").append(tbAwalKeperawatanIntensifDewasa.getValueAt(i,20).toString()).append("\"},");
                     }
 
                     //Masalah Keperawatan
@@ -530360,40 +530357,40 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Composition Pengkajian Awal Keperawatan Intensif Dewasa
-                    if((!(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,20).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,20).toString().equals("-"))||(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,21).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,21).toString().equals("-")))&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,15).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,19).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,31).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,37).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,43).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,45).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,52).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,58).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,60).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,74).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,79).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,99).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,101).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,106).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,121).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,131).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,133).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,141).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,148).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,158).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,161).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,169).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,173).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,176).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,179).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,183).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,188).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,191).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,193).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,195).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,202).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,222).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,225).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,229).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,243).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,269).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,293).toString().equals("")&&(!(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,294).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,294).toString().equals("-"))||(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,295).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,295).toString().equals("-")))&&tbAwalKeperawatanIntensifDewasa.getValueAt(i,296).toString().equals("")){
+                    if((!(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,19).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,19).toString().equals("-"))||(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,20).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,20).toString().equals("-")))&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,15).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,18).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,30).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,36).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,42).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,44).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,51).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,57).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,59).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,73).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,78).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,98).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,100).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,105).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,120).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,130).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,132).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,140).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,147).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,157).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,160).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,168).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,172).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,175).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,178).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,182).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,187).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,190).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,192).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,194).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,201).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,221).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,224).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,228).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,242).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,268).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,292).toString().equals("")&&(!(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,293).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,293).toString().equals("-"))||(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,294).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,294).toString().equals("-")))&&tbAwalKeperawatanIntensifDewasa.getValueAt(i,295).toString().equals("")){
                         try{
                             StringBuilder iyembuilder = new StringBuilder();
-                            if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,81).toString().equals("")){
-                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanIntensifDewasa.getValueAt(i,81).toString()).append("\"},");
+                            if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,80).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanIntensifDewasa.getValueAt(i,80).toString()).append("\"},");
                             }
-                            if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,83).toString().equals("")){
-                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanIntensifDewasa.getValueAt(i,83).toString()).append("\"},");
+                            if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,82).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanIntensifDewasa.getValueAt(i,82).toString()).append("\"},");
                             }
-                            if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,85).toString().equals("")){
-                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanIntensifDewasa.getValueAt(i,85).toString()).append("\"},");
+                            if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,84).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanIntensifDewasa.getValueAt(i,84).toString()).append("\"},");
                             }
-                            if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,87).toString().equals("")){
-                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanIntensifDewasa.getValueAt(i,87).toString()).append("\"},");
+                            if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,86).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanIntensifDewasa.getValueAt(i,86).toString()).append("\"},");
                             }
-                            if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,89).toString().equals("")){
-                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanIntensifDewasa.getValueAt(i,89).toString()).append("\"},");
+                            if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,88).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanIntensifDewasa.getValueAt(i,88).toString()).append("\"},");
                             }
-                            if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,91).toString().equals("")){
-                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanIntensifDewasa.getValueAt(i,91).toString()).append("\"},");
+                            if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,90).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanIntensifDewasa.getValueAt(i,90).toString()).append("\"},");
                             }
-                            if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,93).toString().equals("")){
-                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanIntensifDewasa.getValueAt(i,93).toString()).append("\"},");
+                            if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,92).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanIntensifDewasa.getValueAt(i,92).toString()).append("\"},");
                             }
-                            if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,95).toString().equals("")){
-                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanIntensifDewasa.getValueAt(i,95).toString()).append("\"},");
+                            if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,94).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanIntensifDewasa.getValueAt(i,94).toString()).append("\"},");
                             }
                             if(iyembuilder.length()>0){
                                 iyembuilder.setLength(iyembuilder.length()-1);
                                 iyembuilder.insert(0,"{\"title\": \"Tanda Vital\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"8716-3\",\"display\": \"Vital signs note\"}]},\"entry\": [").append("]},");
                             }
                             StringBuilder iyembuilder2 = new StringBuilder();
-                            if((!tbAwalKeperawatanIntensifDewasa.getValueAt(i,294).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,294).toString().equals("-"))&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,295).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,295).toString().equals("-")){
-                                rencanabuilder.append("{\"reference\": \"CarePlan/").append(tbAwalKeperawatanIntensifDewasa.getValueAt(i,295).toString()).append("\"},");
+                            if((!tbAwalKeperawatanIntensifDewasa.getValueAt(i,293).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,293).toString().equals("-"))&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,294).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,294).toString().equals("-")){
+                                rencanabuilder.append("{\"reference\": \"CarePlan/").append(tbAwalKeperawatanIntensifDewasa.getValueAt(i,294).toString()).append("\"},");
                             }
                             if(rencanabuilder.length()>0){
                                 rencanabuilder.setLength(rencanabuilder.length()-1);
@@ -530437,83 +530434,83 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                 "\"title\": \"Anamnesa & Riwayat\"," +
                                                 "\"entry\": [" +
                                                     "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,15).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,19).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,60).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,74).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,31).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,37).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,43).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,45).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,52).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,58).toString()+"\"}" +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,18).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,59).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,73).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,30).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,36).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,42).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,44).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,51).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,57).toString()+"\"}" +
                                                 "]" +
                                             "}" + "," +
                                             iyembuilder.toString()+
                                             "{" +
                                                 "\"title\": \"Asesmen Fungsional\"," +
                                                 "\"entry\": [" +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,99).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,101).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,106).toString()+"\"}" +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,98).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,100).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,105).toString()+"\"}" +
                                                 "]" +
                                             "}" + "," +
                                             "{" +
                                                 "\"title\": \"Pemeriksaan Fisik\"," +
                                                 "\"entry\": [" +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,79).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,121).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,131).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,133).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,141).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,148).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,158).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,161).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,169).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,173).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,176).toString()+"\"}" +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,78).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,120).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,130).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,132).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,140).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,147).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,157).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,160).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,168).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,172).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,175).toString()+"\"}" +
                                                 "]" +
                                             "}" + "," +
                                             "{" +
                                                 "\"title\": \"Psikososial, Spiritual & Ekonomi\"," +
                                                 "\"entry\": [" +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,179).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,183).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,188).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,191).toString()+"\"}" +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,178).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,182).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,187).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,190).toString()+"\"}" +
                                                 "]" +
                                             "}" + "," +
                                             "{" +
                                                 "\"title\": \"Pemeriksaan Penunjang\"," +
                                                 "\"entry\": [" +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,193).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,195).toString()+"\"}" +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,192).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,194).toString()+"\"}" +
                                                 "]" +
                                             "}" + "," +
                                             "{" +
                                                 "\"title\": \"Kebutuhan Edukasi & Komunikasi\"," +
                                                 "\"entry\": [" +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,202).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,222).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,225).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,229).toString()+"\"}" +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,201).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,221).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,224).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,228).toString()+"\"}" +
                                                 "]" +
                                             "}" + "," +
                                             "{" +
                                                 "\"title\": \"Risiko Jatuh\"," +
                                                 "\"entry\": [" +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,243).toString()+"\"}" +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,242).toString()+"\"}" +
                                                 "]" +
                                             "}" + "," +
                                             "{" +
                                                 "\"title\": \"Skrining Gizi\"," +
                                                 "\"entry\": [" +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,269).toString()+"\"}" +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,268).toString()+"\"}" +
                                                 "]" +
                                             "}" + "," +
                                             "{" +
                                                 "\"title\": \"Skrining Nyeri\"," +
                                                 "\"entry\": [" +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,293).toString()+"\"}" +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,292).toString()+"\"}" +
                                                 "]" +
                                             "}"+
                                             (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
@@ -530531,7 +530528,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                 if(Sequel.mengedittf("penilaian_awal_keperawatan_intensif_dewasa","no_rawat=?","id_composition=?",2,new String[]{
                                     response.asText(),tbAwalKeperawatanIntensifDewasa.getValueAt(i,1).toString()
                                 })==true){
-                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(),i,296);
+                                    tbAwalKeperawatanIntensifDewasa.setValueAt(response.asText(),i,295);
                                     tbAwalKeperawatanIntensifDewasa.setValueAt(false,i,0);
                                 }
                             }
@@ -530617,14 +530614,14 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Informasi
-                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,19).toString().equals("")){
+                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,18).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,19).toString()+"\"," +
+                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,18).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"category\": [" +
                                             "{" +
@@ -530660,12 +530657,12 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Informasi Dari : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,16).toString()+"; Hubungan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,17).toString()+"; Nama : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,18).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Anamnesis : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,16).toString()+"; Keterangan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,17).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,19).toString()+"");
+                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,18).toString()+"");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,19).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,18).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Informasi : "+e);
@@ -530673,14 +530670,14 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Riwayat Penyakit Dahulu
-                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,31).toString().equals("")){
+                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,30).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,31).toString()+"\"," +
+                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,30).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"category\": [" +
                                             "{" +
@@ -530716,12 +530713,12 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Diabetes Melitus : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,22).toString()+"; Hepatitis : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,23).toString()+"; Stroke : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,24).toString()+"; Ginjal : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,25).toString()+"; Hipertensi : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,26).toString()+"; TBC : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,27).toString()+"; Jantung : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,28).toString()+"; Keganasan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,29).toString()+"; Lainnya : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,30).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Diabetes Melitus : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,21).toString()+"; Hepatitis : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,22).toString()+"; Stroke : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,23).toString()+"; Ginjal : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,24).toString()+"; Hipertensi : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,25).toString()+"; TBC : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,26).toString()+"; Jantung : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,27).toString()+"; Keganasan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,28).toString()+"; Lainnya : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,29).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,31).toString()+"");
+                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,30).toString()+"");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,31).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,30).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Riwayat Penyakit Dahulu : "+e);
@@ -530729,14 +530726,14 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Riwayat Dirawat dan Operasi
-                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,37).toString().equals("")){
+                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,36).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,37).toString()+"\"," +
+                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,36).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"category\": [" +
                                             "{" +
@@ -530772,12 +530769,12 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Pernah Dirawat : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,32).toString()+"; Kapan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,33).toString()+"; Dimana : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,34).toString()+"; Sakit Apa : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,35).toString()+"; Riwayat Operasi : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,36).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Pernah Dirawat : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,31).toString()+"; Kapan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,32).toString()+"; Dimana : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,33).toString()+"; Sakit Apa : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,34).toString()+"; Riwayat Operasi : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,35).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,37).toString()+"");
+                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,36).toString()+"");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,37).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,36).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Riwayat Dirawat dan Operasi : "+e);
@@ -530785,14 +530782,14 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Riwayat Pengobatan
-                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,43).toString().equals("")){
+                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,42).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,43).toString()+"\"," +
+                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,42).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"category\": [" +
                                             "{" +
@@ -530828,12 +530825,12 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Obat Saat Ini : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,38).toString()+"; Jamu/Herbal : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,39).toString()+"; Akupunktur : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,40).toString()+"; Pijat/Massage : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,41).toString()+"; Terapi Komplementer Lainnya : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,42).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Obat Saat Ini : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,37).toString()+"; Jamu/Herbal : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,38).toString()+"; Akupunktur : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,39).toString()+"; Pijat/Massage : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,40).toString()+"; Terapi Komplementer Lainnya : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,41).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,43).toString()+"");
+                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,42).toString()+"");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,43).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,42).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Riwayat Pengobatan : "+e);
@@ -530841,14 +530838,14 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Alergi
-                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,45).toString().equals("")){
+                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,44).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,45).toString()+"\"," +
+                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,44).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"category\": [" +
                                             "{" +
@@ -530884,12 +530881,12 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tbAwalKeperawatanIntensifDewasa.getValueAt(i,44).toString().equals("")?"-":tbAwalKeperawatanIntensifDewasa.getValueAt(i,44).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+((tbAwalKeperawatanIntensifDewasa.getValueAt(i,43).toString().equals("")?"-":tbAwalKeperawatanIntensifDewasa.getValueAt(i,43).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,45).toString()+"");
+                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,44).toString()+"");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,45).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,44).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Alergi : "+e);
@@ -530897,14 +530894,14 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Kebiasaan
-                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,52).toString().equals("")){
+                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,51).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,52).toString()+"\"," +
+                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,51).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"category\": [" +
                                             "{" +
@@ -530940,12 +530937,12 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Merokok : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,46).toString()+"; Batang/Hari : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,47).toString()+"; Alkohol : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,48).toString()+"; Gelas/Hari : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,49).toString()+"; Obat Tidur/Narkoba : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,50).toString()+"; Olahraga : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,51).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Merokok : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,45).toString()+"; Batang/Hari : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,46).toString()+"; Alkohol : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,47).toString()+"; Gelas/Hari : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,48).toString()+"; Obat Tidur/Narkoba : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,49).toString()+"; Olahraga : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,50).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,52).toString()+"");
+                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,51).toString()+"");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,52).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,51).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Kebiasaan : "+e);
@@ -530953,14 +530950,14 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Riwayat Penyakit Keluarga
-                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,58).toString().equals("")){
+                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,57).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,58).toString()+"\"," +
+                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,57).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"category\": [" +
                                             "{" +
@@ -530996,12 +530993,12 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Asma : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,53).toString()+"; Hipertensi : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,54).toString()+"; Jantung : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,55).toString()+"; Diabetes Melitus : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,56).toString()+"; Lainnya : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,57).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Asma : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,52).toString()+"; Hipertensi : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,53).toString()+"; Jantung : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,54).toString()+"; Diabetes Melitus : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,55).toString()+"; Lainnya : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,56).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,58).toString()+"");
+                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,57).toString()+"");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,58).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,57).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Riwayat Penyakit Keluarga : "+e);
@@ -531009,14 +531006,14 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Keluhan Utama
-                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,60).toString().equals("")){
+                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,59).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,60).toString()+"\"," +
+                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,59).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"category\": [" +
                                             "{" +
@@ -531052,12 +531049,12 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tbAwalKeperawatanIntensifDewasa.getValueAt(i,59).toString().equals("")?"-":tbAwalKeperawatanIntensifDewasa.getValueAt(i,59).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+((tbAwalKeperawatanIntensifDewasa.getValueAt(i,58).toString().equals("")?"-":tbAwalKeperawatanIntensifDewasa.getValueAt(i,58).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,60).toString()+"");
+                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,59).toString()+"");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,60).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,59).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Keluhan Utama : "+e);
@@ -531065,14 +531062,14 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Riwayat Kesehatan Sekarang
-                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,74).toString().equals("")){
+                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,73).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,74).toString()+"\"," +
+                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,73).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"category\": [" +
                                             "{" +
@@ -531108,12 +531105,12 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Lama Keluhan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,61).toString()+"; Mulai Timbul Keluhan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,62).toString()+"; Sifat Keluhan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,63).toString()+"; Nyeri : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,64).toString()+"; Deformitas : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,65).toString()+"; Hilang Fungsi : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,66).toString()+"; Kekakuan Sendi : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,67).toString()+"; Bengkak/Hematoma : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,68).toString()+"; Keterbatasan Gerak : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,69).toString()+"; Faktor Pencetus : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,70).toString()+"; Keterangan Faktor Pencetus : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,71).toString()+"; Perjalanan Penyakit : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,72).toString()+"; Pengobatan Yang Dilakukan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,73).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Lama Keluhan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,60).toString()+"; Mulai Timbul Keluhan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,61).toString()+"; Sifat Keluhan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,62).toString()+"; Nyeri : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,63).toString()+"; Deformitas : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,64).toString()+"; Hilang Fungsi : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,65).toString()+"; Kekakuan Sendi : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,66).toString()+"; Bengkak/Hematoma : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,67).toString()+"; Keterbatasan Gerak : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,68).toString()+"; Faktor Pencetus : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,69).toString()+"; Keterangan Faktor Pencetus : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,70).toString()+"; Perjalanan Penyakit : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,71).toString()+"; Pengobatan Yang Dilakukan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,72).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,74).toString()+"");
+                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,73).toString()+"");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,74).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,73).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Riwayat Kesehatan Sekarang : "+e);
@@ -531121,14 +531118,14 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Kesadaran
-                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,79).toString().equals("")){
+                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,78).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,79).toString()+"\"," +
+                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,78).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"category\": [" +
                                             "{" +
@@ -531164,12 +531161,12 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Kesadaran : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,75).toString()+"; GCS E : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,76).toString()+"; GCS M : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,77).toString()+"; GCS V : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,78).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Kesadaran : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,74).toString()+"; GCS E : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,75).toString()+"; GCS M : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,76).toString()+"; GCS V : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,77).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,79).toString()+"");
+                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,78).toString()+"");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,79).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,78).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Kesadaran : "+e);
@@ -531177,8 +531174,8 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Tekanan Darah
-                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,81).toString().equals("")){
-                        arrSplit = tbAwalKeperawatanIntensifDewasa.getValueAt(i,80).toString().split("/");
+                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,80).toString().equals("")){
+                        arrSplit = tbAwalKeperawatanIntensifDewasa.getValueAt(i,79).toString().split("/");
                         sistole="0";
                         try {
                             if(!arrSplit[0].equals("")){
@@ -531201,7 +531198,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,81).toString()+"\"," +
+                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,80).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"category\": [" +
                                             "{" +
@@ -531274,10 +531271,10 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                             "}"+
                                         "]" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,81).toString()+"");
+                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,80).toString()+"");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,81).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,80).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Tekanan Darah : "+e);
@@ -531285,14 +531282,14 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Nadi
-                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,83).toString().equals("")){
+                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,82).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,83).toString()+"\"," +
+                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,82).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"category\": [" +
                                             "{" +
@@ -531329,16 +531326,16 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanIntensifDewasa.getValueAt(i,82).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + tbAwalKeperawatanIntensifDewasa.getValueAt(i,81).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
                                             "\"unit\": \"/min\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"/min\"" +
                                         "}" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,83).toString()+"");
+                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,82).toString()+"");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,83).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,82).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Nadi : "+e);
@@ -531346,14 +531343,14 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Suhu
-                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,85).toString().equals("")){
+                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,84).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,85).toString()+"\"," +
+                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,84).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"category\": [" +
                                             "{" +
@@ -531390,16 +531387,16 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanIntensifDewasa.getValueAt(i,84).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + tbAwalKeperawatanIntensifDewasa.getValueAt(i,83).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
                                             "\"unit\": \"degree Celsius\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"Cel\"" +
                                         "}" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,85).toString()+"");
+                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,84).toString()+"");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,85).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,84).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Suhu : "+e);
@@ -531407,14 +531404,14 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Respirasi
-                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,87).toString().equals("")){
+                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,86).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,87).toString()+"\"," +
+                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,86).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"category\": [" +
                                             "{" +
@@ -531451,16 +531448,16 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanIntensifDewasa.getValueAt(i,86).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + tbAwalKeperawatanIntensifDewasa.getValueAt(i,85).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
                                             "\"unit\": \"/min\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"/min\"" +
                                         "}" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,87).toString()+"");
+                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,86).toString()+"");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,87).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,86).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Respirasi : "+e);
@@ -531468,14 +531465,14 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Saturasi Oksigen
-                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,89).toString().equals("")){
+                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,88).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,89).toString()+"\"," +
+                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,88).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"category\": [" +
                                             "{" +
@@ -531512,16 +531509,16 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanIntensifDewasa.getValueAt(i,88).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + tbAwalKeperawatanIntensifDewasa.getValueAt(i,87).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
                                             "\"unit\": \"%\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"%\"" +
                                         "}" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,89).toString()+"");
+                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,88).toString()+"");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,89).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,88).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Saturasi Oksigen : "+e);
@@ -531529,14 +531526,14 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Berat Badan
-                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,91).toString().equals("")){
+                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,90).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,91).toString()+"\"," +
+                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,90).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"category\": [" +
                                             "{" +
@@ -531573,16 +531570,16 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanIntensifDewasa.getValueAt(i,90).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + tbAwalKeperawatanIntensifDewasa.getValueAt(i,89).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
                                             "\"unit\": \"kg\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"kg\"" +
                                         "}" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,91).toString()+"");
+                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,90).toString()+"");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,91).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,90).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Berat Badan : "+e);
@@ -531590,14 +531587,14 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Tinggi Badan
-                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,93).toString().equals("")){
+                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,92).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,93).toString()+"\"," +
+                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,92).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"category\": [" +
                                             "{" +
@@ -531634,16 +531631,16 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanIntensifDewasa.getValueAt(i,92).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + tbAwalKeperawatanIntensifDewasa.getValueAt(i,91).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
                                             "\"unit\": \"cm\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"cm\"" +
                                         "}" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,93).toString()+"");
+                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,92).toString()+"");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,93).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,92).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Tinggi Badan : "+e);
@@ -531651,14 +531648,14 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Lingkar Kepala
-                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,95).toString().equals("")){
+                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,94).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,95).toString()+"\"," +
+                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,94).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"category\": [" +
                                             "{" +
@@ -531695,16 +531692,16 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanIntensifDewasa.getValueAt(i,94).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + tbAwalKeperawatanIntensifDewasa.getValueAt(i,93).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
                                             "\"unit\": \"cm\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"cm\"" +
                                         "}" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,95).toString()+"");
+                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,94).toString()+"");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,95).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,94).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Lingkar Kepala : "+e);
@@ -531712,14 +531709,14 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Fungsi Sensorik
-                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,99).toString().equals("")){
+                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,98).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,99).toString()+"\"," +
+                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,98).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"category\": [" +
                                             "{" +
@@ -531755,12 +531752,12 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Penglihatan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,96).toString()+"; Penciuman : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,97).toString()+"; Pendengaran : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,98).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Penglihatan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,95).toString()+"; Penciuman : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,96).toString()+"; Pendengaran : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,97).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,99).toString()+"");
+                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,98).toString()+"");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,99).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,98).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Fungsi Sensorik : "+e);
@@ -531768,14 +531765,14 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Fungsi Kognitif
-                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,101).toString().equals("")){
+                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,100).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,101).toString()+"\"," +
+                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,100).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"category\": [" +
                                             "{" +
@@ -531811,12 +531808,12 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tbAwalKeperawatanIntensifDewasa.getValueAt(i,100).toString().equals("")?"-":tbAwalKeperawatanIntensifDewasa.getValueAt(i,100).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+((tbAwalKeperawatanIntensifDewasa.getValueAt(i,99).toString().equals("")?"-":tbAwalKeperawatanIntensifDewasa.getValueAt(i,99).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,101).toString()+"");
+                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,100).toString()+"");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,101).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,100).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Fungsi Kognitif : "+e);
@@ -531824,14 +531821,14 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Status Fungsional
-                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,106).toString().equals("")){
+                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,105).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,106).toString()+"\"," +
+                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,105).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"category\": [" +
                                             "{" +
@@ -531867,12 +531864,12 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Aktivitas Sehari-hari : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,102).toString()+"; Berjalan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,103).toString()+"; Personal Hygiene : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,104).toString()+"; Kebutuhan Tidur : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,105).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Aktivitas Sehari-hari : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,101).toString()+"; Berjalan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,102).toString()+"; Personal Hygiene : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,103).toString()+"; Kebutuhan Tidur : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,104).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,106).toString()+"");
+                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,105).toString()+"");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,106).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,105).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Status Fungsional : "+e);
@@ -531880,14 +531877,14 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Sistem Pernapasan
-                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,121).toString().equals("")){
+                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,120).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,121).toString()+"\"," +
+                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,120).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"category\": [" +
                                             "{" +
@@ -531923,12 +531920,12 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Bentuk Dada : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,107).toString()+"; Suara Napas : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,108).toString()+"; Obstruksi Jalan Napas : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,109).toString()+"; Jenis Napas : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,110).toString()+"; Irama Napas : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,111).toString()+"; Batuk : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,112).toString()+"; Sekret : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,113).toString()+"; Retraksi Dada : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,114).toString()+"; Keterangan Retraksi Dada : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,115).toString()+"; Pernapasan Cuping Hidung : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,116).toString()+"; Alat Bantu Napas : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,117).toString()+"; Keterangan Alat Bantu Napas : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,118).toString()+"; Penggunaan Ventilator : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,119).toString()+"; WSD : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,120).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Bentuk Dada : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,106).toString()+"; Suara Napas : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,107).toString()+"; Obstruksi Jalan Napas : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,108).toString()+"; Jenis Napas : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,109).toString()+"; Irama Napas : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,110).toString()+"; Batuk : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,111).toString()+"; Sekret : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,112).toString()+"; Retraksi Dada : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,113).toString()+"; Keterangan Retraksi Dada : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,114).toString()+"; Pernapasan Cuping Hidung : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,115).toString()+"; Alat Bantu Napas : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,116).toString()+"; Keterangan Alat Bantu Napas : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,117).toString()+"; Penggunaan Ventilator : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,118).toString()+"; WSD : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,119).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,121).toString()+"");
+                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,120).toString()+"");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,121).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,120).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Sistem Pernapasan : "+e);
@@ -531936,14 +531933,14 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Sistem Kardiovaskuler
-                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,131).toString().equals("")){
+                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,130).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,131).toString()+"\"," +
+                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,130).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"category\": [" +
                                             "{" +
@@ -531979,12 +531976,12 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Nadi Karotis : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,122).toString()+"; Nadi Perifer : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,123).toString()+"; Nyeri Dada : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,124).toString()+"; Irama Jantung : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,125).toString()+"; Bunyi Jantung : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,126).toString()+"; CRT (Detik) : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,127).toString()+"; Akral : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,128).toString()+"; JVP : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,129).toString()+"; CVP : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,130).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Nadi Karotis : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,121).toString()+"; Nadi Perifer : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,122).toString()+"; Nyeri Dada : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,123).toString()+"; Irama Jantung : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,124).toString()+"; Bunyi Jantung : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,125).toString()+"; CRT (Detik) : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,126).toString()+"; Akral : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,127).toString()+"; JVP : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,128).toString()+"; CVP : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,129).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,131).toString()+"");
+                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,130).toString()+"");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,131).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,130).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Sistem Kardiovaskuler : "+e);
@@ -531992,14 +531989,14 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Interpretasi EKG
-                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,133).toString().equals("")){
+                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,132).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,133).toString()+"\"," +
+                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,132).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"category\": [" +
                                             "{" +
@@ -532035,12 +532032,12 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tbAwalKeperawatanIntensifDewasa.getValueAt(i,132).toString().equals("")?"-":tbAwalKeperawatanIntensifDewasa.getValueAt(i,132).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+((tbAwalKeperawatanIntensifDewasa.getValueAt(i,131).toString().equals("")?"-":tbAwalKeperawatanIntensifDewasa.getValueAt(i,131).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,133).toString()+"");
+                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,132).toString()+"");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,133).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,132).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Interpretasi EKG : "+e);
@@ -532048,14 +532045,14 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Sistem Persyarafan
-                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,141).toString().equals("")){
+                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,140).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,141).toString()+"\"," +
+                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,140).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"category\": [" +
                                             "{" +
@@ -532091,12 +532088,12 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Refleks Fisiologis : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,134).toString()+"; Refleks Patologis : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,135).toString()+"; Keluhan Pusing : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,136).toString()+"; Pupil : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,137).toString()+"; Tanda PTIK : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,138).toString()+"; Curiga Fraktur Cervikal : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,139).toString()+"; Tekanan Intrakranial : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,140).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Refleks Fisiologis : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,133).toString()+"; Refleks Patologis : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,134).toString()+"; Keluhan Pusing : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,135).toString()+"; Pupil : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,136).toString()+"; Tanda PTIK : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,137).toString()+"; Curiga Fraktur Cervikal : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,138).toString()+"; Tekanan Intrakranial : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,139).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,141).toString()+"");
+                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,140).toString()+"");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,141).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,140).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Sistem Persyarafan : "+e);
@@ -532104,14 +532101,14 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Sistem Perkemihan
-                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,148).toString().equals("")){
+                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,147).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,148).toString()+"\"," +
+                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,147).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"category\": [" +
                                             "{" +
@@ -532147,12 +532144,12 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Kebersihan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,142).toString()+"; Keluhan Kencing : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,143).toString()+"; Produksi Urin : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,144).toString()+"; Intake Oral (cc/hari) : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,145).toString()+"; Intake Parenteral (cc/hari) : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,146).toString()+"; Kateter : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,147).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Kebersihan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,141).toString()+"; Keluhan Kencing : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,142).toString()+"; Produksi Urin : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,143).toString()+"; Intake Oral (cc/hari) : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,144).toString()+"; Intake Parenteral (cc/hari) : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,145).toString()+"; Kateter : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,146).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,148).toString()+"");
+                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,147).toString()+"");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,148).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,147).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Sistem Perkemihan : "+e);
@@ -532160,14 +532157,14 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Sistem Pencernaan
-                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,158).toString().equals("")){
+                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,157).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,158).toString()+"\"," +
+                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,157).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"category\": [" +
                                             "{" +
@@ -532203,12 +532200,12 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Mukosa Mulut : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,149).toString()+"; Tenggorokan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,150).toString()+"; Abdomen : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,151).toString()+"; Nyeri Tekan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,152).toString()+"; Luka Operasi : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,153).toString()+"; Jejas Abdomen : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,154).toString()+"; Peristaltik : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,155).toString()+"; BAB : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,156).toString()+"; Konsistensi BAB : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,157).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Mukosa Mulut : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,148).toString()+"; Tenggorokan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,149).toString()+"; Abdomen : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,150).toString()+"; Nyeri Tekan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,151).toString()+"; Luka Operasi : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,152).toString()+"; Jejas Abdomen : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,153).toString()+"; Peristaltik : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,154).toString()+"; BAB : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,155).toString()+"; Konsistensi BAB : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,156).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,158).toString()+"");
+                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,157).toString()+"");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,158).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,157).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Sistem Pencernaan : "+e);
@@ -532216,14 +532213,14 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Diet
-                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,161).toString().equals("")){
+                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,160).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,161).toString()+"\"," +
+                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,160).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"category\": [" +
                                             "{" +
@@ -532259,12 +532256,12 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Diet : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,159).toString()+"; Porsi Makan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,160).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Diet : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,158).toString()+"; Porsi Makan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,159).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,161).toString()+"");
+                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,160).toString()+"");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,161).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,160).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Diet : "+e);
@@ -532272,14 +532269,14 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Sistem Muskuloskeletal
-                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,169).toString().equals("")){
+                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,168).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,169).toString()+"\"," +
+                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,168).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"category\": [" +
                                             "{" +
@@ -532315,12 +532312,12 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Pergerakan Sendi : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,162).toString()+"; Kekuatan Otot : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,163).toString()+"; Kelainan Ekstremitas : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,164).toString()+"; Kelainan Tulang Belakang : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,165).toString()+"; Fraktur : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,166).toString()+"; Traksi/Spalk/Gips : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,167).toString()+"; Sindrom Kompartemen : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,168).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Pergerakan Sendi : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,161).toString()+"; Kekuatan Otot : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,162).toString()+"; Kelainan Ekstremitas : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,163).toString()+"; Kelainan Tulang Belakang : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,164).toString()+"; Fraktur : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,165).toString()+"; Traksi/Spalk/Gips : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,166).toString()+"; Sindrom Kompartemen : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,167).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,169).toString()+"");
+                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,168).toString()+"");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,169).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,168).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Sistem Muskuloskeletal : "+e);
@@ -532328,14 +532325,14 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Sistem Integumen
-                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,173).toString().equals("")){
+                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,172).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,173).toString()+"\"," +
+                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,172).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"category\": [" +
                                             "{" +
@@ -532371,12 +532368,12 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Kulit : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,170).toString()+"; Dekubitus : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,171).toString()+"; Luka : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,172).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Kulit : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,169).toString()+"; Dekubitus : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,170).toString()+"; Luka : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,171).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,173).toString()+"");
+                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,172).toString()+"");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,173).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,172).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Sistem Integumen : "+e);
@@ -532384,14 +532381,14 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Sistem Endokrin
-                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,176).toString().equals("")){
+                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,175).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,176).toString()+"\"," +
+                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,175).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"category\": [" +
                                             "{" +
@@ -532427,12 +532424,12 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Hipoglikemia : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,174).toString()+"; Hiperglikemia : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,175).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Hipoglikemia : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,173).toString()+"; Hiperglikemia : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,174).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,176).toString()+"");
+                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,175).toString()+"");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,176).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,175).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Sistem Endokrin : "+e);
@@ -532440,14 +532437,14 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Status Psikologis
-                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,179).toString().equals("")){
+                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,178).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,179).toString()+"\"," +
+                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,178).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"category\": [" +
                                             "{" +
@@ -532483,12 +532480,12 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Status Psikologis : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,177).toString()+"; Keterangan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,178).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Status Psikologis : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,176).toString()+"; Keterangan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,177).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,179).toString()+"");
+                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,178).toString()+"");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,179).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,178).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Status Psikologis : "+e);
@@ -532496,14 +532493,14 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Hubungan Keluarga dan Tempat Tinggal
-                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,183).toString().equals("")){
+                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,182).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,183).toString()+"\"," +
+                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,182).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"category\": [" +
                                             "{" +
@@ -532539,12 +532536,12 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Hubungan Keluarga : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,180).toString()+"; Tinggal Dengan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,181).toString()+"; Keterangan Tinggal Dengan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,182).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Hubungan Keluarga : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,179).toString()+"; Tinggal Dengan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,180).toString()+"; Keterangan Tinggal Dengan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,181).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,183).toString()+"");
+                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,182).toString()+"");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,183).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,182).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Hubungan Keluarga dan Tempat Tinggal : "+e);
@@ -532552,14 +532549,14 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Spiritual dan Nilai Kepercayaan
-                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,188).toString().equals("")){
+                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,187).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,188).toString()+"\"," +
+                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,187).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"category\": [" +
                                             "{" +
@@ -532595,12 +532592,12 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Kebutuhan Spiritual : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,184).toString()+"; Keterangan Kebutuhan Spiritual : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,185).toString()+"; Nilai Kepercayaan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,186).toString()+"; Keterangan Nilai Kepercayaan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,187).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Kebutuhan Spiritual : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,183).toString()+"; Keterangan Kebutuhan Spiritual : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,184).toString()+"; Nilai Kepercayaan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,185).toString()+"; Keterangan Nilai Kepercayaan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,186).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,188).toString()+"");
+                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,187).toString()+"");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,188).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,187).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Spiritual dan Nilai Kepercayaan : "+e);
@@ -532608,14 +532605,14 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Kendala Biaya
-                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,191).toString().equals("")){
+                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,190).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,191).toString()+"\"," +
+                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,190).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"category\": [" +
                                             "{" +
@@ -532651,12 +532648,12 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Kendala Biaya : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,189).toString()+"; Keterangan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,190).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Kendala Biaya : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,188).toString()+"; Keterangan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,189).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,191).toString()+"");
+                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,190).toString()+"");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,191).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,190).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Kendala Biaya : "+e);
@@ -532664,14 +532661,14 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Laboratorium
-                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,193).toString().equals("")){
+                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,192).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,193).toString()+"\"," +
+                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,192).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"category\": [" +
                                             "{" +
@@ -532707,12 +532704,12 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tbAwalKeperawatanIntensifDewasa.getValueAt(i,192).toString().equals("")?"-":tbAwalKeperawatanIntensifDewasa.getValueAt(i,192).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+((tbAwalKeperawatanIntensifDewasa.getValueAt(i,191).toString().equals("")?"-":tbAwalKeperawatanIntensifDewasa.getValueAt(i,191).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,193).toString()+"");
+                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,192).toString()+"");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,193).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,192).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Laboratorium : "+e);
@@ -532720,14 +532717,14 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Radiologi
-                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,195).toString().equals("")){
+                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,194).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,195).toString()+"\"," +
+                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,194).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"category\": [" +
                                             "{" +
@@ -532763,12 +532760,12 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tbAwalKeperawatanIntensifDewasa.getValueAt(i,194).toString().equals("")?"-":tbAwalKeperawatanIntensifDewasa.getValueAt(i,194).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+((tbAwalKeperawatanIntensifDewasa.getValueAt(i,193).toString().equals("")?"-":tbAwalKeperawatanIntensifDewasa.getValueAt(i,193).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,195).toString()+"");
+                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,194).toString()+"");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,195).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,194).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Radiologi : "+e);
@@ -532776,14 +532773,14 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Komunikasi
-                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,202).toString().equals("")){
+                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,201).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,202).toString()+"\"," +
+                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,201).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"category\": [" +
                                             "{" +
@@ -532819,12 +532816,12 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Bicara : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,196).toString()+"; Keterangan Bicara : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,197).toString()+"; Bahasa Aktif/Pasif : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,198).toString()+"; Perlu Penerjemah : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,199).toString()+"; Bahasa Penerjemah : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,200).toString()+"; Bahasa Isyarat : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,201).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Bicara : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,195).toString()+"; Keterangan Bicara : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,196).toString()+"; Bahasa Aktif/Pasif : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,197).toString()+"; Perlu Penerjemah : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,198).toString()+"; Bahasa Penerjemah : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,199).toString()+"; Bahasa Isyarat : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,200).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,202).toString()+"");
+                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,201).toString()+"");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,202).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,201).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Komunikasi : "+e);
@@ -532832,14 +532829,14 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Hambatan dan Cara Belajar
-                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,222).toString().equals("")){
+                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,221).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,222).toString()+"\"," +
+                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,221).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"category\": [" +
                                             "{" +
@@ -532875,12 +532872,12 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Hambatan Bahasa : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,203).toString()+"; Cemas : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,204).toString()+"; Kognitif : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,205).toString()+"; Pendengaran : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,206).toString()+"; Penglihatan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,207).toString()+"; Emosi : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,208).toString()+"; Hilang Memori : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,209).toString()+"; Motivasi Buruk : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,210).toString()+"; Kesulitan Bicara : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,211).toString()+"; Keterbatasan Fisik : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,212).toString()+"; Buta Huruf : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,213).toString()+"; Budaya/Spiritual/Agama : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,214).toString()+"; Hambatan Lainnya : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,215).toString()+"; Cara Belajar Menulis : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,216).toString()+"; Diskusi : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,217).toString()+"; Mendengar : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,218).toString()+"; Demonstrasi : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,219).toString()+"; Membaca : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,220).toString()+"; Audio/Visual : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,221).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Hambatan Bahasa : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,202).toString()+"; Cemas : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,203).toString()+"; Kognitif : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,204).toString()+"; Pendengaran : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,205).toString()+"; Penglihatan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,206).toString()+"; Emosi : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,207).toString()+"; Hilang Memori : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,208).toString()+"; Motivasi Buruk : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,209).toString()+"; Kesulitan Bicara : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,210).toString()+"; Keterbatasan Fisik : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,211).toString()+"; Buta Huruf : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,212).toString()+"; Budaya/Spiritual/Agama : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,213).toString()+"; Hambatan Lainnya : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,214).toString()+"; Cara Belajar Menulis : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,215).toString()+"; Diskusi : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,216).toString()+"; Mendengar : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,217).toString()+"; Demonstrasi : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,218).toString()+"; Membaca : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,219).toString()+"; Audio/Visual : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,220).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,222).toString()+"");
+                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,221).toString()+"");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,222).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,221).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Hambatan dan Cara Belajar : "+e);
@@ -532888,14 +532885,14 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Pendidikan Penanggung Jawab
-                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,225).toString().equals("")){
+                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,224).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,225).toString()+"\"," +
+                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,224).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"category\": [" +
                                             "{" +
@@ -532931,12 +532928,12 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Pendidikan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,223).toString()+"; Keterangan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,224).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Pendidikan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,222).toString()+"; Keterangan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,223).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,225).toString()+"");
+                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,224).toString()+"");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,225).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,224).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Pendidikan Penanggung Jawab : "+e);
@@ -532944,14 +532941,14 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Informasi Yang Diinginkan
-                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,229).toString().equals("")){
+                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,228).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,229).toString()+"\"," +
+                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,228).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"category\": [" +
                                             "{" +
@@ -532987,12 +532984,12 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Proses Penyakit : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,226).toString()+"; Terapi/Obat : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,227).toString()+"; Lainnya : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,228).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Proses Penyakit : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,225).toString()+"; Terapi/Obat : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,226).toString()+"; Lainnya : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,227).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,229).toString()+"");
+                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,228).toString()+"");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,229).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,228).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Informasi Yang Diinginkan : "+e);
@@ -533000,14 +532997,14 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Risiko Jatuh Morse
-                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,243).toString().equals("")){
+                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,242).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,243).toString()+"\"," +
+                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,242).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"category\": [" +
                                             "{" +
@@ -533043,12 +533040,12 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Riwayat Jatuh : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,230).toString()+"; Nilai Riwayat Jatuh : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,231).toString()+"; Diagnosis Sekunder : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,232).toString()+"; Nilai Diagnosis Sekunder : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,233).toString()+"; Alat Bantu : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,234).toString()+"; Nilai Alat Bantu : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,235).toString()+"; Terpasang Infus : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,236).toString()+"; Nilai Terpasang Infus : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,237).toString()+"; Gaya Berjalan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,238).toString()+"; Nilai Gaya Berjalan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,239).toString()+"; Status Mental : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,240).toString()+"; Nilai Status Mental : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,241).toString()+"; Total Skor Morse : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,242).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Riwayat Jatuh : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,229).toString()+"; Nilai Riwayat Jatuh : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,230).toString()+"; Diagnosis Sekunder : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,231).toString()+"; Nilai Diagnosis Sekunder : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,232).toString()+"; Alat Bantu : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,233).toString()+"; Nilai Alat Bantu : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,234).toString()+"; Terpasang Infus : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,235).toString()+"; Nilai Terpasang Infus : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,236).toString()+"; Gaya Berjalan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,237).toString()+"; Nilai Gaya Berjalan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,238).toString()+"; Status Mental : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,239).toString()+"; Nilai Status Mental : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,240).toString()+"; Total Skor Morse : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,241).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,243).toString()+"");
+                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,242).toString()+"");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,243).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,242).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Risiko Jatuh Morse : "+e);
@@ -533056,14 +533053,14 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Skrining Gizi
-                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,269).toString().equals("")){
+                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,268).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,269).toString()+"\"," +
+                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,268).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"category\": [" +
                                             "{" +
@@ -533099,12 +533096,12 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Kategori Pasien : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,244).toString()+(tbAwalKeperawatanIntensifDewasa.getValueAt(i,244).toString().equals("Geriatri")?"; MNA-SF Penurunan Asupan Makanan 3 Bulan Terakhir : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,252).toString()+"; Nilai Penurunan Asupan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,253).toString()+"; Penurunan Berat Badan 3 Bulan Terakhir : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,254).toString()+"; Nilai Penurunan Berat Badan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,255).toString()+"; Mobilitas : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,256).toString()+"; Nilai Mobilitas : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,257).toString()+"; Stres Psikologis/Penyakit Akut 3 Bulan Terakhir : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,258).toString()+"; Nilai Stres Psikologis/Penyakit Akut : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,259).toString()+"; Gangguan Neuropsikologis : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,260).toString()+"; Nilai Gangguan Neuropsikologis : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,261).toString()+"; IMT/Lingkar Betis : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,262).toString()+"; Nilai IMT/Lingkar Betis : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,263).toString()+"; Total Skor MNA-SF : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,264).toString():"; MST Penurunan BB 6 Bulan Terakhir : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,245).toString()+"; Nilai Penurunan BB : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,246).toString()+"; MST Asupan Makan Berkurang : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,247).toString()+"; Nilai Asupan Makan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,248).toString()+"; Total Skor MST : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,249).toString())+"; Diagnosis Khusus : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,250).toString()+"; Keterangan Diagnosis Khusus : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,251).toString()+"; Diberitahukan Ke Gizi : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,265).toString()+"; Jam Diberitahukan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,266).toString()+"; Dibaca Ahli Gizi : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,267).toString()+"; Jam Dibaca : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,268).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Kategori Pasien : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,243).toString()+(tbAwalKeperawatanIntensifDewasa.getValueAt(i,243).toString().equals("Geriatri")?"; MNA-SF Penurunan Asupan Makanan 3 Bulan Terakhir : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,251).toString()+"; Nilai Penurunan Asupan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,252).toString()+"; Penurunan Berat Badan 3 Bulan Terakhir : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,253).toString()+"; Nilai Penurunan Berat Badan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,254).toString()+"; Mobilitas : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,255).toString()+"; Nilai Mobilitas : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,256).toString()+"; Stres Psikologis/Penyakit Akut 3 Bulan Terakhir : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,257).toString()+"; Nilai Stres Psikologis/Penyakit Akut : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,258).toString()+"; Gangguan Neuropsikologis : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,259).toString()+"; Nilai Gangguan Neuropsikologis : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,260).toString()+"; IMT/Lingkar Betis : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,261).toString()+"; Nilai IMT/Lingkar Betis : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,262).toString()+"; Total Skor MNA-SF : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,263).toString():"; MST Penurunan BB 6 Bulan Terakhir : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,244).toString()+"; Nilai Penurunan BB : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,245).toString()+"; MST Asupan Makan Berkurang : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,246).toString()+"; Nilai Asupan Makan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,247).toString()+"; Total Skor MST : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,248).toString())+"; Diagnosis Khusus : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,249).toString()+"; Keterangan Diagnosis Khusus : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,250).toString()+"; Diberitahukan Ke Gizi : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,264).toString()+"; Jam Diberitahukan : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,265).toString()+"; Dibaca Ahli Gizi : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,266).toString()+"; Jam Dibaca : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,267).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,269).toString()+"");
+                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,268).toString()+"");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,269).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,268).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Skrining Gizi : "+e);
@@ -533112,14 +533109,14 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Skrining Nyeri
-                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,293).toString().equals("")){
+                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,292).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,293).toString()+"\"," +
+                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,292).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"category\": [" +
                                             "{" +
@@ -533155,12 +533152,12 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Keluhan Nyeri : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,270).toString()+"; Alat Ukur : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,271).toString()+"; Skala : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,272).toString()+"; Kategori : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,273).toString()+(tbAwalKeperawatanIntensifDewasa.getValueAt(i,270).toString().equals("Ya")?"; Lokasi : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,274).toString()+"; Berpindah : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,275).toString()+"; Lama : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,276).toString()+"; Frekuensi Setiap : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,277).toString()+"; Durasi : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,278).toString()+"; Rasa Tajam : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,279).toString()+"; Rasa Tumpul : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,280).toString()+"; Rasa Seperti Ditarik : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,281).toString()+"; Rasa Seperti Ditusuk : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,282).toString()+"; Rasa Seperti Dipukul : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,283).toString()+"; Rasa Seperti Dibakar : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,284).toString()+"; Rasa Berdenyut : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,285).toString()+"; Rasa Seperti Ditikam : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,286).toString()+"; Rasa Seperti Kram : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,287).toString()+"; Memperingan/Memperberat Dengan Kompres : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,288).toString()+"; Aktivitas : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,289).toString()+"; Minum Obat : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,290).toString()+"; Berubah Posisi/Tidur : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,291).toString()+"; Lainnya : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,292).toString():"")).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Keluhan Nyeri : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,269).toString()+"; Alat Ukur : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,270).toString()+"; Skala : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,271).toString()+"; Kategori : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,272).toString()+(tbAwalKeperawatanIntensifDewasa.getValueAt(i,269).toString().equals("Ya")?"; Lokasi : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,273).toString()+"; Berpindah : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,274).toString()+"; Lama : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,275).toString()+"; Frekuensi Setiap : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,276).toString()+"; Durasi : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,277).toString()+"; Rasa Tajam : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,278).toString()+"; Rasa Tumpul : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,279).toString()+"; Rasa Seperti Ditarik : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,280).toString()+"; Rasa Seperti Ditusuk : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,281).toString()+"; Rasa Seperti Dipukul : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,282).toString()+"; Rasa Seperti Dibakar : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,283).toString()+"; Rasa Berdenyut : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,284).toString()+"; Rasa Seperti Ditikam : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,285).toString()+"; Rasa Seperti Kram : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,286).toString()+"; Memperingan/Memperberat Dengan Kompres : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,287).toString()+"; Aktivitas : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,288).toString()+"; Minum Obat : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,289).toString()+"; Berubah Posisi/Tidur : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,290).toString()+"; Lainnya : "+tbAwalKeperawatanIntensifDewasa.getValueAt(i,291).toString():"")).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,293).toString()+"");
+                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,292).toString()+"");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,293).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,292).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Skrining Nyeri : "+e);
@@ -533168,18 +533165,18 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Rencana Keperawatan Lainnya
-                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,295).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,295).toString().equals("-")&&(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,294).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,294).toString().equals("-"))){
+                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,294).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,294).toString().equals("-")&&(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,293).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,293).toString().equals("-"))){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"CarePlan\"," +
-                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,295).toString()+"\"," +
+                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,294).toString()+"\"," +
                                         "\"status\": \"active\"," +
                                         "\"intent\": \"plan\"," +
                                         "\"title\": \"Rencana Keperawatan Lainnya\"," +
-                                        "\"description\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,294).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
+                                        "\"description\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,293).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
                                         "\"subject\": {"+
                                             "\"reference\": \"Patient/" + idpasien + "\""+
                                         "}," +
@@ -533204,10 +533201,10 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                             "\"start\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\""+
                                         "}" +
                                    "}";
-                            System.out.println("URL : "+link+"/CarePlan/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,295).toString());
+                            System.out.println("URL : "+link+"/CarePlan/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,294).toString());
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/CarePlan/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,295).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/CarePlan/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,294).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Rencana Keperawatan : "+e);
@@ -533215,14 +533212,14 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Diagnosis Medis
-                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,21).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,21).toString().equals("-")&&(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,20).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,20).toString().equals("-"))){
+                    if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,20).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,20).toString().equals("-")&&(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,19).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,19).toString().equals("-"))){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Condition\"," +
-                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,21).toString()+"\"," +
+                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,20).toString()+"\"," +
                                         "\"clinicalStatus\": {" +
                                             "\"coding\": [" +
                                                 "{" +
@@ -533244,7 +533241,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                             "}" +
                                         "]," +
                                         "\"code\": {" +
-                                            "\"text\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,20).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                            "\"text\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,19).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                         "}," +
                                         "\"subject\": {" +
                                             "\"reference\": \"Patient/"+idpasien+"\"" +
@@ -533257,17 +533254,17 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                             "\"reference\": \"Practitioner/"+iddokter+"\"" +
                                         "}" +
                                    "}";
-                            System.out.println("URL : "+link+"/Condition/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,21).toString());
+                            System.out.println("URL : "+link+"/Condition/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,20).toString());
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Condition/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,21).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Condition/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,20).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Diagnosis Medis : "+e);
                         }
                     }
-                    if((!tbAwalKeperawatanIntensifDewasa.getValueAt(i,20).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,20).toString().equals("-"))&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,21).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,21).toString().equals("-")){
-                        masalahbuilder.append("{\"reference\": \"Condition/").append(tbAwalKeperawatanIntensifDewasa.getValueAt(i,21).toString()).append("\"},");
+                    if((!tbAwalKeperawatanIntensifDewasa.getValueAt(i,19).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,19).toString().equals("-"))&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,20).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,20).toString().equals("-")){
+                        masalahbuilder.append("{\"reference\": \"Condition/").append(tbAwalKeperawatanIntensifDewasa.getValueAt(i,20).toString()).append("\"},");
                     }
 
                     //Masalah Keperawatan
@@ -533414,40 +533411,40 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Composition Pengkajian Awal Keperawatan Intensif Dewasa
-                    if((!(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,20).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,20).toString().equals("-"))||(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,21).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,21).toString().equals("-")))&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,15).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,19).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,31).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,37).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,43).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,45).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,52).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,58).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,60).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,74).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,79).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,99).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,101).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,106).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,121).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,131).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,133).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,141).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,148).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,158).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,161).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,169).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,173).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,176).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,179).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,183).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,188).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,191).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,193).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,195).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,202).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,222).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,225).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,229).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,243).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,269).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,293).toString().equals("")&&(!(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,294).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,294).toString().equals("-"))||(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,295).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,295).toString().equals("-")))&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,296).toString().equals("")){
+                    if((!(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,19).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,19).toString().equals("-"))||(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,20).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,20).toString().equals("-")))&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,15).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,18).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,30).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,36).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,42).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,44).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,51).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,57).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,59).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,73).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,78).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,98).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,100).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,105).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,120).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,130).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,132).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,140).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,147).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,157).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,160).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,168).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,172).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,175).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,178).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,182).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,187).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,190).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,192).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,194).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,201).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,221).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,224).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,228).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,242).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,268).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,292).toString().equals("")&&(!(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,293).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,293).toString().equals("-"))||(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,294).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,294).toString().equals("-")))&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,295).toString().equals("")){
                         try{
                             StringBuilder iyembuilder = new StringBuilder();
-                            if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,81).toString().equals("")){
-                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanIntensifDewasa.getValueAt(i,81).toString()).append("\"},");
+                            if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,80).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanIntensifDewasa.getValueAt(i,80).toString()).append("\"},");
                             }
-                            if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,83).toString().equals("")){
-                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanIntensifDewasa.getValueAt(i,83).toString()).append("\"},");
+                            if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,82).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanIntensifDewasa.getValueAt(i,82).toString()).append("\"},");
                             }
-                            if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,85).toString().equals("")){
-                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanIntensifDewasa.getValueAt(i,85).toString()).append("\"},");
+                            if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,84).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanIntensifDewasa.getValueAt(i,84).toString()).append("\"},");
                             }
-                            if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,87).toString().equals("")){
-                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanIntensifDewasa.getValueAt(i,87).toString()).append("\"},");
+                            if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,86).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanIntensifDewasa.getValueAt(i,86).toString()).append("\"},");
                             }
-                            if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,89).toString().equals("")){
-                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanIntensifDewasa.getValueAt(i,89).toString()).append("\"},");
+                            if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,88).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanIntensifDewasa.getValueAt(i,88).toString()).append("\"},");
                             }
-                            if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,91).toString().equals("")){
-                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanIntensifDewasa.getValueAt(i,91).toString()).append("\"},");
+                            if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,90).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanIntensifDewasa.getValueAt(i,90).toString()).append("\"},");
                             }
-                            if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,93).toString().equals("")){
-                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanIntensifDewasa.getValueAt(i,93).toString()).append("\"},");
+                            if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,92).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanIntensifDewasa.getValueAt(i,92).toString()).append("\"},");
                             }
-                            if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,95).toString().equals("")){
-                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanIntensifDewasa.getValueAt(i,95).toString()).append("\"},");
+                            if(!tbAwalKeperawatanIntensifDewasa.getValueAt(i,94).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanIntensifDewasa.getValueAt(i,94).toString()).append("\"},");
                             }
                             if(iyembuilder.length()>0){
                                 iyembuilder.setLength(iyembuilder.length()-1);
                                 iyembuilder.insert(0,"{\"title\": \"Tanda Vital\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"8716-3\",\"display\": \"Vital signs note\"}]},\"entry\": [").append("]},");
                             }
                             StringBuilder iyembuilder2 = new StringBuilder();
-                            if((!tbAwalKeperawatanIntensifDewasa.getValueAt(i,294).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,294).toString().equals("-"))&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,295).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,295).toString().equals("-")){
-                                rencanabuilder.append("{\"reference\": \"CarePlan/").append(tbAwalKeperawatanIntensifDewasa.getValueAt(i,295).toString()).append("\"},");
+                            if((!tbAwalKeperawatanIntensifDewasa.getValueAt(i,293).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,293).toString().equals("-"))&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,294).toString().equals("")&&!tbAwalKeperawatanIntensifDewasa.getValueAt(i,294).toString().equals("-")){
+                                rencanabuilder.append("{\"reference\": \"CarePlan/").append(tbAwalKeperawatanIntensifDewasa.getValueAt(i,294).toString()).append("\"},");
                             }
                             if(rencanabuilder.length()>0){
                                 rencanabuilder.setLength(rencanabuilder.length()-1);
@@ -533463,7 +533460,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Composition\"," +
-                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,296).toString()+"\"," +
+                                        "\"id\": \""+tbAwalKeperawatanIntensifDewasa.getValueAt(i,295).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"type\": {" +
                                             "\"coding\": [" +
@@ -533492,93 +533489,93 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                 "\"title\": \"Anamnesa & Riwayat\"," +
                                                 "\"entry\": [" +
                                                     "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,15).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,19).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,60).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,74).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,31).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,37).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,43).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,45).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,52).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,58).toString()+"\"}" +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,18).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,59).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,73).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,30).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,36).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,42).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,44).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,51).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,57).toString()+"\"}" +
                                                 "]" +
                                             "}" + "," +
                                             iyembuilder.toString()+
                                             "{" +
                                                 "\"title\": \"Asesmen Fungsional\"," +
                                                 "\"entry\": [" +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,99).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,101).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,106).toString()+"\"}" +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,98).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,100).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,105).toString()+"\"}" +
                                                 "]" +
                                             "}" + "," +
                                             "{" +
                                                 "\"title\": \"Pemeriksaan Fisik\"," +
                                                 "\"entry\": [" +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,79).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,121).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,131).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,133).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,141).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,148).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,158).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,161).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,169).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,173).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,176).toString()+"\"}" +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,78).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,120).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,130).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,132).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,140).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,147).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,157).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,160).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,168).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,172).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,175).toString()+"\"}" +
                                                 "]" +
                                             "}" + "," +
                                             "{" +
                                                 "\"title\": \"Psikososial, Spiritual & Ekonomi\"," +
                                                 "\"entry\": [" +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,179).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,183).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,188).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,191).toString()+"\"}" +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,178).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,182).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,187).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,190).toString()+"\"}" +
                                                 "]" +
                                             "}" + "," +
                                             "{" +
                                                 "\"title\": \"Pemeriksaan Penunjang\"," +
                                                 "\"entry\": [" +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,193).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,195).toString()+"\"}" +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,192).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,194).toString()+"\"}" +
                                                 "]" +
                                             "}" + "," +
                                             "{" +
                                                 "\"title\": \"Kebutuhan Edukasi & Komunikasi\"," +
                                                 "\"entry\": [" +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,202).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,222).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,225).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,229).toString()+"\"}" +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,201).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,221).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,224).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,228).toString()+"\"}" +
                                                 "]" +
                                             "}" + "," +
                                             "{" +
                                                 "\"title\": \"Risiko Jatuh\"," +
                                                 "\"entry\": [" +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,243).toString()+"\"}" +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,242).toString()+"\"}" +
                                                 "]" +
                                             "}" + "," +
                                             "{" +
                                                 "\"title\": \"Skrining Gizi\"," +
                                                 "\"entry\": [" +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,269).toString()+"\"}" +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,268).toString()+"\"}" +
                                                 "]" +
                                             "}" + "," +
                                             "{" +
                                                 "\"title\": \"Skrining Nyeri\"," +
                                                 "\"entry\": [" +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,293).toString()+"\"}" +
+                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,292).toString()+"\"}" +
                                                 "]" +
                                             "}"+
                                             (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
                                             (iyembuilder2.length()>0?","+iyembuilder2.toString():"")+
                                         "]" +
                                    "}";
-                            System.out.println("URL : "+link+"/Composition/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,296).toString());
+                            System.out.println("URL : "+link+"/Composition/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,295).toString());
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Composition/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,296).toString(),HttpMethod.PUT,requestEntity,String.class).getBody();
+                            json=api.getRest().exchange(link+"/Composition/"+tbAwalKeperawatanIntensifDewasa.getValueAt(i,295).toString(),HttpMethod.PUT,requestEntity,String.class).getBody();
                             System.out.println("Result JSON : "+json);
                             tbAwalKeperawatanIntensifDewasa.setValueAt(false,i,0);
                             iyembuilder=null;

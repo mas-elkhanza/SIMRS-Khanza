@@ -54,8 +54,7 @@ public class MasterMasalahKeperawatanIntensif extends javax.swing.JDialog {
         initComponents();
 
 
-        Object[] row={"Kode","Masalah Keperawatan"};
-        tabMode=new DefaultTableModel(null,row){
+        tabMode=new DefaultTableModel(null,new Object[]{"Kode","Masalah Keperawatan"}){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
 

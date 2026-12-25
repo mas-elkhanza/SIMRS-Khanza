@@ -2458,7 +2458,7 @@ private void PemeriksaanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:eve
 
 private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
    try{
-       for(i=0;i<tbDetailPK.getRowCount();i++){ 
+       for(i=tbDetailPK.getRowCount()-1;i>=0;i--){
           if(tbDetailPK.getValueAt(i,0).toString().equals("true")){
               tabMode.removeRow(i);
           }
@@ -2466,7 +2466,7 @@ private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
    }catch(Exception ex){
    }
    try{
-       for(i=0;i<tbDetailMB.getRowCount();i++){ 
+       for(i=tbDetailMB.getRowCount()-1;i>=0;i--){
           if(tbDetailMB.getValueAt(i,0).toString().equals("true")){
               tabModeDetailMB.removeRow(i);
           }

@@ -4858,7 +4858,7 @@ public final class InhealthCekEligibilitas extends javax.swing.JDialog {
                     ps.setString(1,root.path("NOKAPST").asText());
                     rs=ps.executeQuery();
                     if(rs.next()){
-                        statuspasien="lama";                        
+                        statuspasien="Lama";                        
                         TNo.setText(rs.getString("no_rkm_medis"));
                         TNm.setText(rs.getString("nm_pasien"));
                         CMbGd.setSelectedItem(rs.getString("gol_darah"));
@@ -4981,7 +4981,7 @@ public final class InhealthCekEligibilitas extends javax.swing.JDialog {
                             }
                         }
                     }else{
-                        statuspasien="baru";
+                        statuspasien="Baru";
                         autoNomor();
                     }
                 } catch (Exception e) {
@@ -5454,7 +5454,7 @@ public final class InhealthCekEligibilitas extends javax.swing.JDialog {
         Sequel.queryu4("insert into penjab values(?,?,'-','-','-','-','1')",2,new String[]{Kdpnj.getText(),nmpnj.getText()});
         Sequel.queryu4("insert ignore into propinsi values(?,?)",2,new String[]{"0",Propinsi.getText()});
         
-        if(statuspasien.equals("baru")){
+        if(statuspasien.equals("Baru")){
             autoNomor();
             if(Sequel.menyimpantf2("pasien","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","No.Rekam Medis Pasien",36,new String[]{
                     TNo.getText(),TNm.getText(),TKtp.getText(),CmbJk.getSelectedItem().toString().substring(0,1),TTmp.getText(),
@@ -5488,7 +5488,7 @@ public final class InhealthCekEligibilitas extends javax.swing.JDialog {
             }else{
                 autoNomor();                    
             }
-        }else if(statuspasien.equals("lama")){
+        }else if(statuspasien.equals("Lama")){
             Sequel.mengedit("pasien","no_rkm_medis=?","no_rkm_medis=?,nm_pasien=?,no_ktp=?,jk=?,tmp_lahir=?,"+
                 "tgl_lahir=?,alamat=?,gol_darah=?,pekerjaan=?,stts_nikah=?,agama=?,tgl_daftar=?,no_tlp=?,umur=?"+
                 ",pnd=?,keluarga=?,namakeluarga=?,kd_pj=?,no_peserta=?,kd_kel=?,kd_kec=?,kd_kab=?,nm_ibu=?,pekerjaanpj=?,"+

@@ -31377,7 +31377,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                                     append("<tr>").
                                                         append("<td valign='top' width='14%' border='0'>Pembiayaan</td>").
                                                         append("<td valign='top' width='1%' border='0'>:</td>").
-                                                        append("<td valign='top' width='35%' border='0'>").append(rs2.getString("pembiayaan").replaceAll("1","1. Pribadi").replaceAll("2","2. Pemberi Kerja").replaceAll("2","3. Asuransi Lain")).append("</td>").
+                                                        append("<td valign='top' width='35%' border='0'>").append(rs2.getString("pembiayaan").replaceAll("1","1. Pribadi").replaceAll("2","2. Pemberi Kerja").replaceAll("3","3. Asuransi Lain")).append("</td>").
                                                         append("<td valign='top' width='14%' border='0'>P.J.Naik Kelas</td>").
                                                         append("<td valign='top' width='1%' border='0'>:</td>").
                                                         append("<td valign='top' width='35%' border='0'>").append(rs2.getString("pjnaikkelas")).append("</td>").
@@ -38508,19 +38508,18 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
             if(chkPenilaianAwalFungsiKognitifMoCAINA.isSelected()==true){
                 try {
                     rs2=koneksi.prepareStatement(
-                        "select penilaian_awal_fungsi_kognitif_moca_ina.tanggal,penilaian_awal_fungsi_kognitif_moca_ina.nip,petugas.nama,penilaian_awal_fungsi_kognitif_moca_ina.kd_dokter,dokter.nm_dokter,"+
-                        "penilaian_awal_fungsi_kognitif_moca_ina.lama_sekolah,penilaian_awal_fungsi_kognitif_moca_ina.dominan_tangan,penilaian_awal_fungsi_kognitif_moca_ina.informan,penilaian_awal_fungsi_kognitif_moca_ina.hubungan_informan,penilaian_awal_fungsi_kognitif_moca_ina.diagnosis_stroke_iskemik,"+
-                        "penilaian_awal_fungsi_kognitif_moca_ina.diagnosis_stroke_hemoragik,penilaian_awal_fungsi_kognitif_moca_ina.diagnosis_demensia,penilaian_awal_fungsi_kognitif_moca_ina.diagnosis_lainnya,penilaian_awal_fungsi_kognitif_moca_ina.onset_perjalanan_keluhan,penilaian_awal_fungsi_kognitif_moca_ina.tanggal_kejadian_stroke,"+
-                        "penilaian_awal_fungsi_kognitif_moca_ina.fase_stroke,penilaian_awal_fungsi_kognitif_moca_ina.keluhan_lupa,penilaian_awal_fungsi_kognitif_moca_ina.keluhan_sulit_perhatian,penilaian_awal_fungsi_kognitif_moca_ina.keluhan_bingung_orientasi,penilaian_awal_fungsi_kognitif_moca_ina.keluhan_sulit_bicara,"+
-                        "penilaian_awal_fungsi_kognitif_moca_ina.keluhan_perubahan_perilaku,penilaian_awal_fungsi_kognitif_moca_ina.keluhan_kognitif_lainnya,penilaian_awal_fungsi_kognitif_moca_ina.faktor_nyeri,penilaian_awal_fungsi_kognitif_moca_ina.faktor_lelah_mengantuk,penilaian_awal_fungsi_kognitif_moca_ina.faktor_delirium_akut,"+
-                        "penilaian_awal_fungsi_kognitif_moca_ina.faktor_gangguan_tidur,penilaian_awal_fungsi_kognitif_moca_ina.faktor_depresi_cemas,penilaian_awal_fungsi_kognitif_moca_ina.faktor_obat_sedatif,penilaian_awal_fungsi_kognitif_moca_ina.hambatan_afasia,penilaian_awal_fungsi_kognitif_moca_ina.hambatan_disartria,"+
-                        "penilaian_awal_fungsi_kognitif_moca_ina.hambatan_hemiparesis,penilaian_awal_fungsi_kognitif_moca_ina.hambatan_gangguan_penglihatan_pendengaran,penilaian_awal_fungsi_kognitif_moca_ina.catatan_kondisi,penilaian_awal_fungsi_kognitif_moca_ina.kesadaran,penilaian_awal_fungsi_kognitif_moca_ina.keterangan_kesadaran,"+
-                        "penilaian_awal_fungsi_kognitif_moca_ina.kooperatif,penilaian_awal_fungsi_kognitif_moca_ina.kontak,penilaian_awal_fungsi_kognitif_moca_ina.komunikasi,penilaian_awal_fungsi_kognitif_moca_ina.keterangan_komunikasi,penilaian_awal_fungsi_kognitif_moca_ina.sensorik_motorik,"+
-                        "penilaian_awal_fungsi_kognitif_moca_ina.keputusan_tes,penilaian_awal_fungsi_kognitif_moca_ina.alasan_keputusan_tes,penilaian_awal_fungsi_kognitif_moca_ina.skor_visuospasial_eksekutif,penilaian_awal_fungsi_kognitif_moca_ina.catatan_visuospasial_eksekutif,penilaian_awal_fungsi_kognitif_moca_ina.skor_penamaan,"+
-                        "penilaian_awal_fungsi_kognitif_moca_ina.catatan_penamaan,penilaian_awal_fungsi_kognitif_moca_ina.skor_atensi,penilaian_awal_fungsi_kognitif_moca_ina.catatan_atensi,penilaian_awal_fungsi_kognitif_moca_ina.skor_bahasa,penilaian_awal_fungsi_kognitif_moca_ina.catatan_bahasa,"+
+                        "select penilaian_awal_fungsi_kognitif_moca_ina.tanggal,penilaian_awal_fungsi_kognitif_moca_ina.nip,petugas.nama,penilaian_awal_fungsi_kognitif_moca_ina.kd_dokter,dokter.nm_dokter,penilaian_awal_fungsi_kognitif_moca_ina.lama_sekolah,penilaian_awal_fungsi_kognitif_moca_ina.dominan_tangan,penilaian_awal_fungsi_kognitif_moca_ina.informan,"+
+                        "penilaian_awal_fungsi_kognitif_moca_ina.hubungan_informan,penilaian_awal_fungsi_kognitif_moca_ina.diagnosis_stroke_iskemik,penilaian_awal_fungsi_kognitif_moca_ina.diagnosis_stroke_hemoragik,penilaian_awal_fungsi_kognitif_moca_ina.diagnosis_demensia,penilaian_awal_fungsi_kognitif_moca_ina.diagnosis_lainnya,"+
+                        "penilaian_awal_fungsi_kognitif_moca_ina.onset_perjalanan_keluhan,penilaian_awal_fungsi_kognitif_moca_ina.tanggal_kejadian_stroke,penilaian_awal_fungsi_kognitif_moca_ina.fase_stroke,penilaian_awal_fungsi_kognitif_moca_ina.keluhan_lupa,penilaian_awal_fungsi_kognitif_moca_ina.keluhan_sulit_perhatian,"+
+                        "penilaian_awal_fungsi_kognitif_moca_ina.keluhan_bingung_orientasi,penilaian_awal_fungsi_kognitif_moca_ina.keluhan_sulit_bicara,penilaian_awal_fungsi_kognitif_moca_ina.keluhan_perubahan_perilaku,penilaian_awal_fungsi_kognitif_moca_ina.keluhan_kognitif_lainnya,penilaian_awal_fungsi_kognitif_moca_ina.faktor_nyeri,"+
+                        "penilaian_awal_fungsi_kognitif_moca_ina.faktor_lelah_mengantuk,penilaian_awal_fungsi_kognitif_moca_ina.faktor_delirium_akut,penilaian_awal_fungsi_kognitif_moca_ina.faktor_gangguan_tidur,penilaian_awal_fungsi_kognitif_moca_ina.faktor_depresi_cemas,penilaian_awal_fungsi_kognitif_moca_ina.faktor_obat_sedatif,"+
+                        "penilaian_awal_fungsi_kognitif_moca_ina.hambatan_afasia,penilaian_awal_fungsi_kognitif_moca_ina.hambatan_disartria,penilaian_awal_fungsi_kognitif_moca_ina.hambatan_hemiparesis,penilaian_awal_fungsi_kognitif_moca_ina.hambatan_gangguan_penglihatan_pendengaran,penilaian_awal_fungsi_kognitif_moca_ina.catatan_kondisi,"+
+                        "penilaian_awal_fungsi_kognitif_moca_ina.kesadaran,penilaian_awal_fungsi_kognitif_moca_ina.keterangan_kesadaran,penilaian_awal_fungsi_kognitif_moca_ina.kooperatif,penilaian_awal_fungsi_kognitif_moca_ina.kontak,penilaian_awal_fungsi_kognitif_moca_ina.komunikasi,penilaian_awal_fungsi_kognitif_moca_ina.keterangan_komunikasi,"+
+                        "penilaian_awal_fungsi_kognitif_moca_ina.sensorik_motorik,penilaian_awal_fungsi_kognitif_moca_ina.keputusan_tes,penilaian_awal_fungsi_kognitif_moca_ina.alasan_keputusan_tes,penilaian_awal_fungsi_kognitif_moca_ina.skor_visuospasial_eksekutif,penilaian_awal_fungsi_kognitif_moca_ina.catatan_visuospasial_eksekutif,"+
+                        "penilaian_awal_fungsi_kognitif_moca_ina.skor_penamaan,penilaian_awal_fungsi_kognitif_moca_ina.catatan_penamaan,penilaian_awal_fungsi_kognitif_moca_ina.skor_atensi,penilaian_awal_fungsi_kognitif_moca_ina.catatan_atensi,penilaian_awal_fungsi_kognitif_moca_ina.skor_bahasa,penilaian_awal_fungsi_kognitif_moca_ina.catatan_bahasa,"+
                         "penilaian_awal_fungsi_kognitif_moca_ina.skor_abstraksi,penilaian_awal_fungsi_kognitif_moca_ina.catatan_abstraksi,penilaian_awal_fungsi_kognitif_moca_ina.skor_memori_tertunda,penilaian_awal_fungsi_kognitif_moca_ina.catatan_memori_tertunda,penilaian_awal_fungsi_kognitif_moca_ina.skor_orientasi,"+
-                        "penilaian_awal_fungsi_kognitif_moca_ina.catatan_orientasi,penilaian_awal_fungsi_kognitif_moca_ina.total_skor_mentah,penilaian_awal_fungsi_kognitif_moca_ina.tambahan_pendidikan,penilaian_awal_fungsi_kognitif_moca_ina.skor_akhir,penilaian_awal_fungsi_kognitif_moca_ina.cut_off,"+
-                        "penilaian_awal_fungsi_kognitif_moca_ina.acuan_cut_off,penilaian_awal_fungsi_kognitif_moca_ina.hasil_skrining,penilaian_awal_fungsi_kognitif_moca_ina.ranah_memori,penilaian_awal_fungsi_kognitif_moca_ina.ranah_atensi,penilaian_awal_fungsi_kognitif_moca_ina.ranah_eksekutif,"+
+                        "penilaian_awal_fungsi_kognitif_moca_ina.catatan_orientasi,penilaian_awal_fungsi_kognitif_moca_ina.total_skor_mentah,penilaian_awal_fungsi_kognitif_moca_ina.tambahan_pendidikan,penilaian_awal_fungsi_kognitif_moca_ina.skor_akhir,penilaian_awal_fungsi_kognitif_moca_ina.cut_off,penilaian_awal_fungsi_kognitif_moca_ina.acuan_cut_off,"+
+                        "penilaian_awal_fungsi_kognitif_moca_ina.hasil_skrining,penilaian_awal_fungsi_kognitif_moca_ina.ranah_memori,penilaian_awal_fungsi_kognitif_moca_ina.ranah_atensi,penilaian_awal_fungsi_kognitif_moca_ina.ranah_eksekutif,"+
                         "penilaian_awal_fungsi_kognitif_moca_ina.ranah_visuospasial,penilaian_awal_fungsi_kognitif_moca_ina.ranah_bahasa,penilaian_awal_fungsi_kognitif_moca_ina.ranah_orientasi,penilaian_awal_fungsi_kognitif_moca_ina.ranah_abstraksi,penilaian_awal_fungsi_kognitif_moca_ina.dampak_aktivitas_harian,"+
                         "penilaian_awal_fungsi_kognitif_moca_ina.contoh_dampak,penilaian_awal_fungsi_kognitif_moca_ina.informasi_keluarga,penilaian_awal_fungsi_kognitif_moca_ina.interpretasi_pemeriksa,penilaian_awal_fungsi_kognitif_moca_ina.kesimpulan,penilaian_awal_fungsi_kognitif_moca_ina.rencana_evaluasi_dokter,"+
                         "penilaian_awal_fungsi_kognitif_moca_ina.rencana_pemeriksaan_neuropsikologi,penilaian_awal_fungsi_kognitif_moca_ina.rencana_rehabilitasi_kognitif,penilaian_awal_fungsi_kognitif_moca_ina.rencana_evaluasi_penyebab_reversibel,penilaian_awal_fungsi_kognitif_moca_ina.rencana_edukasi_keluarga,penilaian_awal_fungsi_kognitif_moca_ina.waktu_evaluasi_ulang,"+
@@ -38583,7 +38582,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                                         append("<td width='100%' colspan='2' border='0'>Onset & Perjalanan Keluhan : ").append(rs2.getString("onset_perjalanan_keluhan").replaceAll("(\r\n|\r|\n|\n\r)","<br>")).append("</td>").
                                                     append("</tr>").
                                                     append("<tr>").
-                                                        append("<td width='50%' border='0'>Tanggal Kejadian Stroke : ").append(rs2.getString("tanggal_kejadian_stroke")).append("</td>").
+                                                        append("<td width='50%' border='0'>Tanggal/Waktu Kejadian Stroke : ").append(rs2.getString("tanggal_kejadian_stroke")).append("</td>").
                                                         append("<td width='50%' border='0'>Fase Stroke : ").append(rs2.getString("fase_stroke")).append("</td>").
                                                     append("</tr>").
                                                     append("<tr>").
@@ -38592,12 +38591,12 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                                             append("<table width='99%' border='0' align='right' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                                 append("<tr>").
                                                                     append("<td width='33%' border='0'>Lupa : ").append(rs2.getString("keluhan_lupa")).append("</td>").
+                                                                    append("<td width='33%' border='0'>Perubahan Perilaku : ").append(rs2.getString("keluhan_perubahan_perilaku")).append("</td>").
                                                                     append("<td width='33%' border='0'>Sulit Perhatian : ").append(rs2.getString("keluhan_sulit_perhatian")).append("</td>").
-                                                                    append("<td width='33%' border='0'>Bingung/Orientasi : ").append(rs2.getString("keluhan_bingung_orientasi")).append("</td>").
                                                                 append("</tr>").
                                                                 append("<tr>").
+                                                                    append("<td width='33%' border='0'>Bingung/Orientasi : ").append(rs2.getString("keluhan_bingung_orientasi")).append("</td>").
                                                                     append("<td width='33%' border='0'>Sulit Bicara : ").append(rs2.getString("keluhan_sulit_bicara")).append("</td>").
-                                                                    append("<td width='33%' border='0'>Perubahan Perilaku : ").append(rs2.getString("keluhan_perubahan_perilaku")).append("</td>").
                                                                     append("<td width='33%' border='0'>Lain-lain : ").append(rs2.getString("keluhan_kognitif_lainnya")).append("</td>").
                                                                 append("</tr>").
                                                             append("</table>").
@@ -38609,12 +38608,12 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                                             append("<table width='99%' border='0' align='right' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                                 append("<tr>").
                                                                     append("<td width='33%' border='0'>Nyeri : ").append(rs2.getString("faktor_nyeri")).append("</td>").
+                                                                    append("<td width='33%' border='0'>Depresi/Cemas : ").append(rs2.getString("faktor_depresi_cemas")).append("</td>").
                                                                     append("<td width='33%' border='0'>Lelah/Mengantuk : ").append(rs2.getString("faktor_lelah_mengantuk")).append("</td>").
-                                                                    append("<td width='33%' border='0'>Delirium Akut : ").append(rs2.getString("faktor_delirium_akut")).append("</td>").
                                                                 append("</tr>").
                                                                 append("<tr>").
+                                                                    append("<td width='33%' border='0'>Delirium Akut : ").append(rs2.getString("faktor_delirium_akut")).append("</td>").
                                                                     append("<td width='33%' border='0'>Gangguan Tidur : ").append(rs2.getString("faktor_gangguan_tidur")).append("</td>").
-                                                                    append("<td width='33%' border='0'>Depresi/Cemas : ").append(rs2.getString("faktor_depresi_cemas")).append("</td>").
                                                                     append("<td width='33%' border='0'>Obat Sedatif : ").append(rs2.getString("faktor_obat_sedatif")).append("</td>").
                                                                 append("</tr>").
                                                             append("</table>").
@@ -38626,11 +38625,11 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                                             append("<table width='99%' border='0' align='right' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                                 append("<tr>").
                                                                     append("<td width='33%' border='0'>Afasia : ").append(rs2.getString("hambatan_afasia")).append("</td>").
-                                                                    append("<td width='33%' border='0'>Disartria : ").append(rs2.getString("hambatan_disartria")).append("</td>").
-                                                                    append("<td width='33%' border='0'>Hemiparesis/Kelemahan Tangan : ").append(rs2.getString("hambatan_hemiparesis")).append("</td>").
+                                                                    append("<td width='66%' colspan='2' border='0'>Gangguan Penglihatan/Pendengaran : ").append(rs2.getString("hambatan_gangguan_penglihatan_pendengaran")).append("</td>").
                                                                 append("</tr>").
                                                                 append("<tr>").
-                                                                    append("<td width='100%' colspan='3' border='0'>Gangguan Penglihatan/Pendengaran : ").append(rs2.getString("hambatan_gangguan_penglihatan_pendengaran")).append("</td>").
+                                                                    append("<td width='33%' border='0'>Disartria : ").append(rs2.getString("hambatan_disartria")).append("</td>").
+                                                                    append("<td width='66%' colspan='2' border='0'>Hemiparesis : ").append(rs2.getString("hambatan_hemiparesis")).append("</td>").
                                                                 append("</tr>").
                                                             append("</table>").
                                                         append("</td>").
@@ -38725,13 +38724,13 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                                             append("<table width='99%' border='0' align='right' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                                 append("<tr>").
                                                                     append("<td width='33%' border='0'>Memori : ").append(rs2.getString("ranah_memori")).append("</td>").
+                                                                    append("<td width='33%' border='0'>Bahasa : ").append(rs2.getString("ranah_bahasa")).append("</td>").
                                                                     append("<td width='33%' border='0'>Atensi : ").append(rs2.getString("ranah_atensi")).append("</td>").
-                                                                    append("<td width='33%' border='0'>Eksekutif : ").append(rs2.getString("ranah_eksekutif")).append("</td>").
                                                                 append("</tr>").
                                                                 append("<tr>").
-                                                                    append("<td width='33%' border='0'>Visuospasial : ").append(rs2.getString("ranah_visuospasial")).append("</td>").
-                                                                    append("<td width='33%' border='0'>Bahasa : ").append(rs2.getString("ranah_bahasa")).append("</td>").
                                                                     append("<td width='33%' border='0'>Orientasi : ").append(rs2.getString("ranah_orientasi")).append("</td>").
+                                                                    append("<td width='33%' border='0'>Eksekutif : ").append(rs2.getString("ranah_eksekutif")).append("</td>").
+                                                                    append("<td width='33%' border='0'>Visuospasial : ").append(rs2.getString("ranah_visuospasial")).append("</td>").
                                                                 append("</tr>").
                                                                 append("<tr>").
                                                                     append("<td width='100%' colspan='3' border='0'>Abstraksi : ").append(rs2.getString("ranah_abstraksi")).append("</td>").
@@ -38744,7 +38743,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                                         append("<td width='50%' border='0'>Contoh : ").append(rs2.getString("contoh_dampak")).append("</td>").
                                                     append("</tr>").
                                                     append("<tr>").
-                                                        append("<td width='100%' colspan='2' border='0'>Informasi Keluarga/Pendamping : ").append(rs2.getString("informasi_keluarga").replaceAll("(\r\n|\r|\n|\n\r)","<br>")).append("</td>").
+                                                        append("<td width='100%' colspan='2' border='0'>Informasi Keluarga : ").append(rs2.getString("informasi_keluarga").replaceAll("(\r\n|\r|\n|\n\r)","<br>")).append("</td>").
                                                     append("</tr>").
                                                     append("<tr>").
                                                         append("<td width='100%' colspan='2' border='0'>Interpretasi Pemeriksa : ").append(rs2.getString("interpretasi_pemeriksa").replaceAll("(\r\n|\r|\n|\n\r)","<br>")).append("</td>").
@@ -38760,24 +38759,26 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                                         append("<td width='100%' colspan='2' border='0'>Kesimpulan : ").append(rs2.getString("kesimpulan")).append("</td>").
                                                     append("</tr>").
                                                     append("<tr>").
+                                                        append("<td width='100%' colspan='2' border='0'>Evaluasi Ulang : ").append(rs2.getString("waktu_evaluasi_ulang")).append("</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td width='100%' colspan='2' border='0'>Alasan Evaluasi : ").append(rs2.getString("alasan_evaluasi_ulang").replaceAll("(\r\n|\r|\n|\n\r)","<br>")).append("</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
                                                         append("<td width='100%' colspan='2' border='0'>").
                                                             append("Rencana Tindak Lanjut :").
                                                             append("<table width='99%' border='0' align='right' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                                 append("<tr>").
                                                                     append("<td width='33%' border='0'>Evaluasi Dokter/Sp.N : ").append(rs2.getString("rencana_evaluasi_dokter")).append("</td>").
-                                                                    append("<td width='33%' border='0'>Pemeriksaan Neuropsikologi : ").append(rs2.getString("rencana_pemeriksaan_neuropsikologi")).append("</td>").
                                                                     append("<td width='33%' border='0'>Rehabilitasi Kognitif : ").append(rs2.getString("rencana_rehabilitasi_kognitif")).append("</td>").
+                                                                    append("<td width='33%' border='0'>Edukasi Keluarga : ").append(rs2.getString("rencana_edukasi_keluarga")).append("</td>").
                                                                 append("</tr>").
                                                                 append("<tr>").
-                                                                    append("<td width='33%' border='0'>Evaluasi Penyebab Reversibel : ").append(rs2.getString("rencana_evaluasi_penyebab_reversibel")).append("</td>").
-                                                                    append("<td width='66%' colspan='2' border='0'>Edukasi Keluarga : ").append(rs2.getString("rencana_edukasi_keluarga")).append("</td>").
+                                                                    append("<td width='33%' border='0'>Pemeriksaan Neuropsikologi : ").append(rs2.getString("rencana_pemeriksaan_neuropsikologi")).append("</td>").
+                                                                    append("<td width='66%' colspan='2' border='0'>Evaluasi Penyebab Reversibel : ").append(rs2.getString("rencana_evaluasi_penyebab_reversibel")).append("</td>").
                                                                 append("</tr>").
                                                             append("</table>").
                                                         append("</td>").
-                                                    append("</tr>").
-                                                    append("<tr>").
-                                                        append("<td width='50%' border='0'>Evaluasi Ulang : ").append(rs2.getString("waktu_evaluasi_ulang")).append("</td>").
-                                                        append("<td width='50%' border='0'>Alasan : ").append(rs2.getString("alasan_evaluasi_ulang")).append("</td>").
                                                     append("</tr>").
                                                     append("<tr>").
                                                         append("<td width='100%' colspan='2' border='0'>Catatan/Instruksi : ").append(rs2.getString("catatan_instruksi").replaceAll("(\r\n|\r|\n|\n\r)","<br>")).append("</td>").
@@ -38809,57 +38810,55 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                 try {
                     rs2=koneksi.prepareStatement(
                         "select penilaian_awal_keperawatan_intensif_dewasa.tanggal,penilaian_awal_keperawatan_intensif_dewasa.nip,petugas.nama,penilaian_awal_keperawatan_intensif_dewasa.kd_dokter,dokter.nm_dokter,"+
-                        "bangsal.nm_bangsal,kamar.kelas,penilaian_awal_keperawatan_intensif_dewasa.cara_masuk,penilaian_awal_keperawatan_intensif_dewasa.keterangan_cara_masuk,penilaian_awal_keperawatan_intensif_dewasa.informasi,"+
-                        "penilaian_awal_keperawatan_intensif_dewasa.hubungan_informan,penilaian_awal_keperawatan_intensif_dewasa.nama_informan,penilaian_awal_keperawatan_intensif_dewasa.diagnosis_medis,penilaian_awal_keperawatan_intensif_dewasa.kondisi_tiba,penilaian_awal_keperawatan_intensif_dewasa.keterangan_kondisi_tiba,"+
-                        "penilaian_awal_keperawatan_intensif_dewasa.kasus_trauma,penilaian_awal_keperawatan_intensif_dewasa.keterangan_kasus_trauma,penilaian_awal_keperawatan_intensif_dewasa.rpd_diabetes,penilaian_awal_keperawatan_intensif_dewasa.rpd_hepatitis,penilaian_awal_keperawatan_intensif_dewasa.rpd_stroke,"+
-                        "penilaian_awal_keperawatan_intensif_dewasa.rpd_ginjal,penilaian_awal_keperawatan_intensif_dewasa.rpd_hipertensi,penilaian_awal_keperawatan_intensif_dewasa.rpd_tbc,penilaian_awal_keperawatan_intensif_dewasa.rpd_jantung,penilaian_awal_keperawatan_intensif_dewasa.rpd_keganasan,"+
-                        "penilaian_awal_keperawatan_intensif_dewasa.rpd_lainnya,penilaian_awal_keperawatan_intensif_dewasa.pernah_dirawat,penilaian_awal_keperawatan_intensif_dewasa.dirawat_kapan,penilaian_awal_keperawatan_intensif_dewasa.dirawat_dimana,penilaian_awal_keperawatan_intensif_dewasa.dirawat_sakit_apa,"+
-                        "penilaian_awal_keperawatan_intensif_dewasa.riwayat_operasi,penilaian_awal_keperawatan_intensif_dewasa.obat_saat_ini,penilaian_awal_keperawatan_intensif_dewasa.komplementer_jamu_herbal,penilaian_awal_keperawatan_intensif_dewasa.komplementer_akupunktur,penilaian_awal_keperawatan_intensif_dewasa.komplementer_pijat_massage,"+
-                        "penilaian_awal_keperawatan_intensif_dewasa.komplementer_lainnya,penilaian_awal_keperawatan_intensif_dewasa.alergi,penilaian_awal_keperawatan_intensif_dewasa.merokok,penilaian_awal_keperawatan_intensif_dewasa.jumlah_rokok,penilaian_awal_keperawatan_intensif_dewasa.alkohol,"+
-                        "penilaian_awal_keperawatan_intensif_dewasa.jumlah_alkohol,penilaian_awal_keperawatan_intensif_dewasa.obat_tidur_narkoba,penilaian_awal_keperawatan_intensif_dewasa.olahraga,penilaian_awal_keperawatan_intensif_dewasa.rpk_asma,penilaian_awal_keperawatan_intensif_dewasa.rpk_hipertensi,"+
-                        "penilaian_awal_keperawatan_intensif_dewasa.rpk_jantung,penilaian_awal_keperawatan_intensif_dewasa.rpk_diabetes,penilaian_awal_keperawatan_intensif_dewasa.rpk_lainnya,penilaian_awal_keperawatan_intensif_dewasa.keluhan_utama,penilaian_awal_keperawatan_intensif_dewasa.lama_keluhan,"+
-                        "penilaian_awal_keperawatan_intensif_dewasa.mulai_timbul_keluhan,penilaian_awal_keperawatan_intensif_dewasa.sifat_keluhan,penilaian_awal_keperawatan_intensif_dewasa.penyerta_nyeri,penilaian_awal_keperawatan_intensif_dewasa.penyerta_deformitas,penilaian_awal_keperawatan_intensif_dewasa.penyerta_hilang_fungsi,"+
-                        "penilaian_awal_keperawatan_intensif_dewasa.penyerta_kekakuan_sendi,penilaian_awal_keperawatan_intensif_dewasa.penyerta_bengkak_hematoma,penilaian_awal_keperawatan_intensif_dewasa.penyerta_keterbatasan_gerak,penilaian_awal_keperawatan_intensif_dewasa.faktor_pencetus,penilaian_awal_keperawatan_intensif_dewasa.keterangan_faktor_pencetus,"+
-                        "penilaian_awal_keperawatan_intensif_dewasa.perjalanan_penyakit,penilaian_awal_keperawatan_intensif_dewasa.pengobatan_dilakukan,penilaian_awal_keperawatan_intensif_dewasa.kesadaran,penilaian_awal_keperawatan_intensif_dewasa.gcs_e,penilaian_awal_keperawatan_intensif_dewasa.gcs_m,"+
-                        "penilaian_awal_keperawatan_intensif_dewasa.gcs_v,penilaian_awal_keperawatan_intensif_dewasa.td,penilaian_awal_keperawatan_intensif_dewasa.nadi,penilaian_awal_keperawatan_intensif_dewasa.suhu,penilaian_awal_keperawatan_intensif_dewasa.rr,"+
-                        "penilaian_awal_keperawatan_intensif_dewasa.spo2,penilaian_awal_keperawatan_intensif_dewasa.bb,penilaian_awal_keperawatan_intensif_dewasa.tb,penilaian_awal_keperawatan_intensif_dewasa.lingkar_kepala,penilaian_awal_keperawatan_intensif_dewasa.penglihatan,"+
-                        "penilaian_awal_keperawatan_intensif_dewasa.penciuman,penilaian_awal_keperawatan_intensif_dewasa.pendengaran,penilaian_awal_keperawatan_intensif_dewasa.kognitif,penilaian_awal_keperawatan_intensif_dewasa.aktivitas_sehari_hari,penilaian_awal_keperawatan_intensif_dewasa.berjalan,"+
-                        "penilaian_awal_keperawatan_intensif_dewasa.bentuk_dada,penilaian_awal_keperawatan_intensif_dewasa.suara_napas,penilaian_awal_keperawatan_intensif_dewasa.obstruksi_jalan_napas,penilaian_awal_keperawatan_intensif_dewasa.jenis_napas,penilaian_awal_keperawatan_intensif_dewasa.irama_napas,"+
-                        "penilaian_awal_keperawatan_intensif_dewasa.batuk,penilaian_awal_keperawatan_intensif_dewasa.sekret,penilaian_awal_keperawatan_intensif_dewasa.retraksi_dada,penilaian_awal_keperawatan_intensif_dewasa.keterangan_retraksi_dada,penilaian_awal_keperawatan_intensif_dewasa.pernapasan_cuping_hidung,"+
-                        "penilaian_awal_keperawatan_intensif_dewasa.alat_bantu_napas,penilaian_awal_keperawatan_intensif_dewasa.keterangan_alat_bantu_napas,penilaian_awal_keperawatan_intensif_dewasa.penggunaan_ventilator,penilaian_awal_keperawatan_intensif_dewasa.wsd,penilaian_awal_keperawatan_intensif_dewasa.nadi_karotis,"+
-                        "penilaian_awal_keperawatan_intensif_dewasa.nadi_perifer,penilaian_awal_keperawatan_intensif_dewasa.nyeri_dada,penilaian_awal_keperawatan_intensif_dewasa.irama_jantung,penilaian_awal_keperawatan_intensif_dewasa.bunyi_jantung,penilaian_awal_keperawatan_intensif_dewasa.crt,"+
-                        "penilaian_awal_keperawatan_intensif_dewasa.akral,penilaian_awal_keperawatan_intensif_dewasa.jvp,penilaian_awal_keperawatan_intensif_dewasa.cvp,penilaian_awal_keperawatan_intensif_dewasa.interpretasi_ekg,penilaian_awal_keperawatan_intensif_dewasa.refleks_fisiologis,"+
-                        "penilaian_awal_keperawatan_intensif_dewasa.refleks_patologis,penilaian_awal_keperawatan_intensif_dewasa.keluhan_pusing,penilaian_awal_keperawatan_intensif_dewasa.pupil,penilaian_awal_keperawatan_intensif_dewasa.tanda_ptik,penilaian_awal_keperawatan_intensif_dewasa.curiga_fraktur_cervikal,"+
-                        "penilaian_awal_keperawatan_intensif_dewasa.tekanan_intrakranial,penilaian_awal_keperawatan_intensif_dewasa.kebersihan_genital,penilaian_awal_keperawatan_intensif_dewasa.keluhan_kencing,penilaian_awal_keperawatan_intensif_dewasa.produksi_urin,penilaian_awal_keperawatan_intensif_dewasa.intake_oral,"+
-                        "penilaian_awal_keperawatan_intensif_dewasa.intake_parenteral,penilaian_awal_keperawatan_intensif_dewasa.alat_bantu_kateter,penilaian_awal_keperawatan_intensif_dewasa.mukosa_mulut,penilaian_awal_keperawatan_intensif_dewasa.tenggorokan,penilaian_awal_keperawatan_intensif_dewasa.abdomen,"+
-                        "penilaian_awal_keperawatan_intensif_dewasa.nyeri_tekan,penilaian_awal_keperawatan_intensif_dewasa.luka_operasi,penilaian_awal_keperawatan_intensif_dewasa.jejas_abdomen,penilaian_awal_keperawatan_intensif_dewasa.peristaltik,penilaian_awal_keperawatan_intensif_dewasa.bab,"+
-                        "penilaian_awal_keperawatan_intensif_dewasa.konsistensi_bab,penilaian_awal_keperawatan_intensif_dewasa.diet,penilaian_awal_keperawatan_intensif_dewasa.porsi_makan,penilaian_awal_keperawatan_intensif_dewasa.pergerakan_sendi,penilaian_awal_keperawatan_intensif_dewasa.kekuatan_otot,"+
-                        "penilaian_awal_keperawatan_intensif_dewasa.kelainan_ekstremitas,penilaian_awal_keperawatan_intensif_dewasa.kelainan_tulang_belakang,penilaian_awal_keperawatan_intensif_dewasa.fraktur,penilaian_awal_keperawatan_intensif_dewasa.traksi_spalk_gips,penilaian_awal_keperawatan_intensif_dewasa.sindrom_kompartemen,"+
-                        "penilaian_awal_keperawatan_intensif_dewasa.kulit,penilaian_awal_keperawatan_intensif_dewasa.dekubitus,penilaian_awal_keperawatan_intensif_dewasa.luka,penilaian_awal_keperawatan_intensif_dewasa.hipoglikemia,penilaian_awal_keperawatan_intensif_dewasa.hiperglikemia,"+
-                        "penilaian_awal_keperawatan_intensif_dewasa.status_psikologis,penilaian_awal_keperawatan_intensif_dewasa.keterangan_psikologis,penilaian_awal_keperawatan_intensif_dewasa.hubungan_keluarga,penilaian_awal_keperawatan_intensif_dewasa.tinggal_dengan,penilaian_awal_keperawatan_intensif_dewasa.keterangan_tinggal_dengan,"+
-                        "penilaian_awal_keperawatan_intensif_dewasa.kebutuhan_spiritual,penilaian_awal_keperawatan_intensif_dewasa.keterangan_kebutuhan_spiritual,penilaian_awal_keperawatan_intensif_dewasa.nilai_kepercayaan,penilaian_awal_keperawatan_intensif_dewasa.keterangan_nilai_kepercayaan,penilaian_awal_keperawatan_intensif_dewasa.kendala_biaya,"+
-                        "penilaian_awal_keperawatan_intensif_dewasa.keterangan_kendala_biaya,penilaian_awal_keperawatan_intensif_dewasa.personal_hygiene,penilaian_awal_keperawatan_intensif_dewasa.kebutuhan_tidur,penilaian_awal_keperawatan_intensif_dewasa.laboratorium,penilaian_awal_keperawatan_intensif_dewasa.radiologi,"+
-                        "penilaian_awal_keperawatan_intensif_dewasa.bicara,penilaian_awal_keperawatan_intensif_dewasa.keterangan_bicara,penilaian_awal_keperawatan_intensif_dewasa.bahasa_aktif_pasif,penilaian_awal_keperawatan_intensif_dewasa.perlu_penerjemah,penilaian_awal_keperawatan_intensif_dewasa.bahasa_penerjemah,"+
-                        "penilaian_awal_keperawatan_intensif_dewasa.bahasa_isyarat,penilaian_awal_keperawatan_intensif_dewasa.hambatan_bahasa,penilaian_awal_keperawatan_intensif_dewasa.hambatan_cemas,penilaian_awal_keperawatan_intensif_dewasa.hambatan_kognitif,penilaian_awal_keperawatan_intensif_dewasa.hambatan_pendengaran,"+
-                        "penilaian_awal_keperawatan_intensif_dewasa.hambatan_penglihatan,penilaian_awal_keperawatan_intensif_dewasa.hambatan_emosi,penilaian_awal_keperawatan_intensif_dewasa.hambatan_hilang_memori,penilaian_awal_keperawatan_intensif_dewasa.hambatan_motivasi_buruk,penilaian_awal_keperawatan_intensif_dewasa.hambatan_kesulitan_bicara,"+
-                        "penilaian_awal_keperawatan_intensif_dewasa.hambatan_keterbatasan_fisik,penilaian_awal_keperawatan_intensif_dewasa.hambatan_buta_huruf,penilaian_awal_keperawatan_intensif_dewasa.hambatan_budaya_spiritual_agama,penilaian_awal_keperawatan_intensif_dewasa.hambatan_lainnya,penilaian_awal_keperawatan_intensif_dewasa.belajar_menulis,"+
-                        "penilaian_awal_keperawatan_intensif_dewasa.belajar_diskusi,penilaian_awal_keperawatan_intensif_dewasa.belajar_mendengar,penilaian_awal_keperawatan_intensif_dewasa.belajar_demonstrasi,penilaian_awal_keperawatan_intensif_dewasa.belajar_membaca,penilaian_awal_keperawatan_intensif_dewasa.belajar_audio_visual,"+
-                        "penilaian_awal_keperawatan_intensif_dewasa.pendidikan_pj,penilaian_awal_keperawatan_intensif_dewasa.keterangan_pendidikan_pj,penilaian_awal_keperawatan_intensif_dewasa.info_proses_penyakit,penilaian_awal_keperawatan_intensif_dewasa.info_terapi_obat,penilaian_awal_keperawatan_intensif_dewasa.info_lainnya,"+
-                        "penilaian_awal_keperawatan_intensif_dewasa.kategori_pasien,penilaian_awal_keperawatan_intensif_dewasa.morse_skala1,penilaian_awal_keperawatan_intensif_dewasa.morse_nilai1,penilaian_awal_keperawatan_intensif_dewasa.morse_skala2,penilaian_awal_keperawatan_intensif_dewasa.morse_nilai2,"+
-                        "penilaian_awal_keperawatan_intensif_dewasa.morse_skala3,penilaian_awal_keperawatan_intensif_dewasa.morse_nilai3,penilaian_awal_keperawatan_intensif_dewasa.morse_skala4,penilaian_awal_keperawatan_intensif_dewasa.morse_nilai4,penilaian_awal_keperawatan_intensif_dewasa.morse_skala5,"+
-                        "penilaian_awal_keperawatan_intensif_dewasa.morse_nilai5,penilaian_awal_keperawatan_intensif_dewasa.morse_skala6,penilaian_awal_keperawatan_intensif_dewasa.morse_nilai6,penilaian_awal_keperawatan_intensif_dewasa.morse_total,penilaian_awal_keperawatan_intensif_dewasa.mst_skala1,"+
-                        "penilaian_awal_keperawatan_intensif_dewasa.mst_nilai1,penilaian_awal_keperawatan_intensif_dewasa.mst_skala2,penilaian_awal_keperawatan_intensif_dewasa.mst_nilai2,penilaian_awal_keperawatan_intensif_dewasa.mst_total,penilaian_awal_keperawatan_intensif_dewasa.diagnosis_khusus_gizi,"+
-                        "penilaian_awal_keperawatan_intensif_dewasa.keterangan_diagnosis_khusus_gizi,penilaian_awal_keperawatan_intensif_dewasa.mna_skala1,penilaian_awal_keperawatan_intensif_dewasa.mna_nilai1,penilaian_awal_keperawatan_intensif_dewasa.mna_skala2,penilaian_awal_keperawatan_intensif_dewasa.mna_nilai2,"+
-                        "penilaian_awal_keperawatan_intensif_dewasa.mna_skala3,penilaian_awal_keperawatan_intensif_dewasa.mna_nilai3,penilaian_awal_keperawatan_intensif_dewasa.mna_skala4,penilaian_awal_keperawatan_intensif_dewasa.mna_nilai4,penilaian_awal_keperawatan_intensif_dewasa.mna_skala5,"+
-                        "penilaian_awal_keperawatan_intensif_dewasa.mna_nilai5,penilaian_awal_keperawatan_intensif_dewasa.mna_skala6,penilaian_awal_keperawatan_intensif_dewasa.mna_nilai6,penilaian_awal_keperawatan_intensif_dewasa.mna_total,penilaian_awal_keperawatan_intensif_dewasa.diberitahukan_ke_gizi,"+
-                        "penilaian_awal_keperawatan_intensif_dewasa.jam_diberitahukan_ke_gizi,penilaian_awal_keperawatan_intensif_dewasa.dibaca_ahli_gizi,penilaian_awal_keperawatan_intensif_dewasa.jam_dibaca_ahli_gizi,penilaian_awal_keperawatan_intensif_dewasa.keluhan_nyeri,penilaian_awal_keperawatan_intensif_dewasa.alat_ukur_nyeri,"+
-                        "penilaian_awal_keperawatan_intensif_dewasa.skala_nyeri,penilaian_awal_keperawatan_intensif_dewasa.kategori_nyeri,penilaian_awal_keperawatan_intensif_dewasa.lokasi_nyeri,penilaian_awal_keperawatan_intensif_dewasa.nyeri_berpindah,penilaian_awal_keperawatan_intensif_dewasa.lama_nyeri,"+
-                        "penilaian_awal_keperawatan_intensif_dewasa.frekuensi_nyeri,penilaian_awal_keperawatan_intensif_dewasa.durasi_nyeri,penilaian_awal_keperawatan_intensif_dewasa.rasa_nyeri_tajam,penilaian_awal_keperawatan_intensif_dewasa.rasa_nyeri_tumpul,penilaian_awal_keperawatan_intensif_dewasa.rasa_nyeri_ditarik,"+
-                        "penilaian_awal_keperawatan_intensif_dewasa.rasa_nyeri_ditusuk,penilaian_awal_keperawatan_intensif_dewasa.rasa_nyeri_dipukul,penilaian_awal_keperawatan_intensif_dewasa.rasa_nyeri_dibakar,penilaian_awal_keperawatan_intensif_dewasa.rasa_nyeri_berdenyut,penilaian_awal_keperawatan_intensif_dewasa.rasa_nyeri_ditikam,"+
-                        "penilaian_awal_keperawatan_intensif_dewasa.rasa_nyeri_kram,penilaian_awal_keperawatan_intensif_dewasa.peringan_nyeri_kompres,penilaian_awal_keperawatan_intensif_dewasa.peringan_nyeri_aktivitas,penilaian_awal_keperawatan_intensif_dewasa.peringan_nyeri_minum_obat,penilaian_awal_keperawatan_intensif_dewasa.peringan_nyeri_berubah_posisi,"+
-                        "penilaian_awal_keperawatan_intensif_dewasa.peringan_nyeri_lainnya,penilaian_awal_keperawatan_intensif_dewasa.rencana "+
+                        "penilaian_awal_keperawatan_intensif_dewasa.cara_masuk,penilaian_awal_keperawatan_intensif_dewasa.keterangan_cara_masuk,penilaian_awal_keperawatan_intensif_dewasa.informasi,penilaian_awal_keperawatan_intensif_dewasa.ket_informasi,penilaian_awal_keperawatan_intensif_dewasa.diagnosis_medis,"+
+                        "penilaian_awal_keperawatan_intensif_dewasa.kondisi_tiba,penilaian_awal_keperawatan_intensif_dewasa.keterangan_kondisi_tiba,penilaian_awal_keperawatan_intensif_dewasa.kasus_trauma,penilaian_awal_keperawatan_intensif_dewasa.keterangan_kasus_trauma,penilaian_awal_keperawatan_intensif_dewasa.rpd_diabetes,"+
+                        "penilaian_awal_keperawatan_intensif_dewasa.rpd_hepatitis,penilaian_awal_keperawatan_intensif_dewasa.rpd_stroke,penilaian_awal_keperawatan_intensif_dewasa.rpd_ginjal,penilaian_awal_keperawatan_intensif_dewasa.rpd_hipertensi,penilaian_awal_keperawatan_intensif_dewasa.rpd_tbc,"+
+                        "penilaian_awal_keperawatan_intensif_dewasa.rpd_jantung,penilaian_awal_keperawatan_intensif_dewasa.rpd_keganasan,penilaian_awal_keperawatan_intensif_dewasa.rpd_lainnya,penilaian_awal_keperawatan_intensif_dewasa.pernah_dirawat,penilaian_awal_keperawatan_intensif_dewasa.dirawat_kapan,"+
+                        "penilaian_awal_keperawatan_intensif_dewasa.dirawat_dimana,penilaian_awal_keperawatan_intensif_dewasa.dirawat_sakit_apa,penilaian_awal_keperawatan_intensif_dewasa.riwayat_operasi,penilaian_awal_keperawatan_intensif_dewasa.obat_saat_ini,penilaian_awal_keperawatan_intensif_dewasa.komplementer_jamu_herbal,"+
+                        "penilaian_awal_keperawatan_intensif_dewasa.komplementer_akupunktur,penilaian_awal_keperawatan_intensif_dewasa.komplementer_pijat_massage,penilaian_awal_keperawatan_intensif_dewasa.komplementer_lainnya,penilaian_awal_keperawatan_intensif_dewasa.alergi,penilaian_awal_keperawatan_intensif_dewasa.merokok,"+
+                        "penilaian_awal_keperawatan_intensif_dewasa.jumlah_rokok,penilaian_awal_keperawatan_intensif_dewasa.alkohol,penilaian_awal_keperawatan_intensif_dewasa.jumlah_alkohol,penilaian_awal_keperawatan_intensif_dewasa.obat_tidur_narkoba,penilaian_awal_keperawatan_intensif_dewasa.olahraga,"+
+                        "penilaian_awal_keperawatan_intensif_dewasa.rpk_asma,penilaian_awal_keperawatan_intensif_dewasa.rpk_hipertensi,penilaian_awal_keperawatan_intensif_dewasa.rpk_jantung,penilaian_awal_keperawatan_intensif_dewasa.rpk_diabetes,penilaian_awal_keperawatan_intensif_dewasa.rpk_lainnya,"+
+                        "penilaian_awal_keperawatan_intensif_dewasa.keluhan_utama,penilaian_awal_keperawatan_intensif_dewasa.lama_keluhan,penilaian_awal_keperawatan_intensif_dewasa.mulai_timbul_keluhan,penilaian_awal_keperawatan_intensif_dewasa.sifat_keluhan,penilaian_awal_keperawatan_intensif_dewasa.penyerta_nyeri,"+
+                        "penilaian_awal_keperawatan_intensif_dewasa.penyerta_deformitas,penilaian_awal_keperawatan_intensif_dewasa.penyerta_hilang_fungsi,penilaian_awal_keperawatan_intensif_dewasa.penyerta_kekakuan_sendi,penilaian_awal_keperawatan_intensif_dewasa.penyerta_bengkak_hematoma,penilaian_awal_keperawatan_intensif_dewasa.penyerta_keterbatasan_gerak,"+
+                        "penilaian_awal_keperawatan_intensif_dewasa.faktor_pencetus,penilaian_awal_keperawatan_intensif_dewasa.keterangan_faktor_pencetus,penilaian_awal_keperawatan_intensif_dewasa.perjalanan_penyakit,penilaian_awal_keperawatan_intensif_dewasa.pengobatan_dilakukan,penilaian_awal_keperawatan_intensif_dewasa.kesadaran,"+
+                        "penilaian_awal_keperawatan_intensif_dewasa.gcs_e,penilaian_awal_keperawatan_intensif_dewasa.gcs_m,penilaian_awal_keperawatan_intensif_dewasa.gcs_v,penilaian_awal_keperawatan_intensif_dewasa.td,penilaian_awal_keperawatan_intensif_dewasa.nadi,"+
+                        "penilaian_awal_keperawatan_intensif_dewasa.suhu,penilaian_awal_keperawatan_intensif_dewasa.rr,penilaian_awal_keperawatan_intensif_dewasa.spo2,penilaian_awal_keperawatan_intensif_dewasa.bb,penilaian_awal_keperawatan_intensif_dewasa.tb,"+
+                        "penilaian_awal_keperawatan_intensif_dewasa.lingkar_kepala,penilaian_awal_keperawatan_intensif_dewasa.penglihatan,penilaian_awal_keperawatan_intensif_dewasa.penciuman,penilaian_awal_keperawatan_intensif_dewasa.pendengaran,penilaian_awal_keperawatan_intensif_dewasa.kognitif,"+
+                        "penilaian_awal_keperawatan_intensif_dewasa.aktivitas_sehari_hari,penilaian_awal_keperawatan_intensif_dewasa.berjalan,penilaian_awal_keperawatan_intensif_dewasa.bentuk_dada,penilaian_awal_keperawatan_intensif_dewasa.suara_napas,penilaian_awal_keperawatan_intensif_dewasa.obstruksi_jalan_napas,"+
+                        "penilaian_awal_keperawatan_intensif_dewasa.jenis_napas,penilaian_awal_keperawatan_intensif_dewasa.irama_napas,penilaian_awal_keperawatan_intensif_dewasa.batuk,penilaian_awal_keperawatan_intensif_dewasa.sekret,penilaian_awal_keperawatan_intensif_dewasa.retraksi_dada,"+
+                        "penilaian_awal_keperawatan_intensif_dewasa.keterangan_retraksi_dada,penilaian_awal_keperawatan_intensif_dewasa.pernapasan_cuping_hidung,penilaian_awal_keperawatan_intensif_dewasa.alat_bantu_napas,penilaian_awal_keperawatan_intensif_dewasa.keterangan_alat_bantu_napas,penilaian_awal_keperawatan_intensif_dewasa.penggunaan_ventilator,"+
+                        "penilaian_awal_keperawatan_intensif_dewasa.wsd,penilaian_awal_keperawatan_intensif_dewasa.nadi_karotis,penilaian_awal_keperawatan_intensif_dewasa.nadi_perifer,penilaian_awal_keperawatan_intensif_dewasa.nyeri_dada,penilaian_awal_keperawatan_intensif_dewasa.irama_jantung,"+
+                        "penilaian_awal_keperawatan_intensif_dewasa.bunyi_jantung,penilaian_awal_keperawatan_intensif_dewasa.crt,penilaian_awal_keperawatan_intensif_dewasa.akral,penilaian_awal_keperawatan_intensif_dewasa.jvp,penilaian_awal_keperawatan_intensif_dewasa.cvp,"+
+                        "penilaian_awal_keperawatan_intensif_dewasa.interpretasi_ekg,penilaian_awal_keperawatan_intensif_dewasa.refleks_fisiologis,penilaian_awal_keperawatan_intensif_dewasa.refleks_patologis,penilaian_awal_keperawatan_intensif_dewasa.keluhan_pusing,penilaian_awal_keperawatan_intensif_dewasa.pupil,"+
+                        "penilaian_awal_keperawatan_intensif_dewasa.tanda_ptik,penilaian_awal_keperawatan_intensif_dewasa.curiga_fraktur_cervikal,penilaian_awal_keperawatan_intensif_dewasa.tekanan_intrakranial,penilaian_awal_keperawatan_intensif_dewasa.kebersihan_genital,penilaian_awal_keperawatan_intensif_dewasa.keluhan_kencing,"+
+                        "penilaian_awal_keperawatan_intensif_dewasa.produksi_urin,penilaian_awal_keperawatan_intensif_dewasa.intake_oral,penilaian_awal_keperawatan_intensif_dewasa.intake_parenteral,penilaian_awal_keperawatan_intensif_dewasa.alat_bantu_kateter,penilaian_awal_keperawatan_intensif_dewasa.mukosa_mulut,"+
+                        "penilaian_awal_keperawatan_intensif_dewasa.tenggorokan,penilaian_awal_keperawatan_intensif_dewasa.abdomen,penilaian_awal_keperawatan_intensif_dewasa.nyeri_tekan,penilaian_awal_keperawatan_intensif_dewasa.luka_operasi,penilaian_awal_keperawatan_intensif_dewasa.jejas_abdomen,"+
+                        "penilaian_awal_keperawatan_intensif_dewasa.peristaltik,penilaian_awal_keperawatan_intensif_dewasa.bab,penilaian_awal_keperawatan_intensif_dewasa.konsistensi_bab,penilaian_awal_keperawatan_intensif_dewasa.diet,penilaian_awal_keperawatan_intensif_dewasa.porsi_makan,"+
+                        "penilaian_awal_keperawatan_intensif_dewasa.pergerakan_sendi,penilaian_awal_keperawatan_intensif_dewasa.kekuatan_otot,penilaian_awal_keperawatan_intensif_dewasa.kelainan_ekstremitas,penilaian_awal_keperawatan_intensif_dewasa.kelainan_tulang_belakang,penilaian_awal_keperawatan_intensif_dewasa.fraktur,"+
+                        "penilaian_awal_keperawatan_intensif_dewasa.traksi_spalk_gips,penilaian_awal_keperawatan_intensif_dewasa.sindrom_kompartemen,penilaian_awal_keperawatan_intensif_dewasa.kulit,penilaian_awal_keperawatan_intensif_dewasa.dekubitus,penilaian_awal_keperawatan_intensif_dewasa.luka,"+
+                        "penilaian_awal_keperawatan_intensif_dewasa.hipoglikemia,penilaian_awal_keperawatan_intensif_dewasa.hiperglikemia,penilaian_awal_keperawatan_intensif_dewasa.status_psikologis,penilaian_awal_keperawatan_intensif_dewasa.keterangan_psikologis,penilaian_awal_keperawatan_intensif_dewasa.hubungan_keluarga,"+
+                        "penilaian_awal_keperawatan_intensif_dewasa.tinggal_dengan,penilaian_awal_keperawatan_intensif_dewasa.keterangan_tinggal_dengan,penilaian_awal_keperawatan_intensif_dewasa.kebutuhan_spiritual,penilaian_awal_keperawatan_intensif_dewasa.keterangan_kebutuhan_spiritual,penilaian_awal_keperawatan_intensif_dewasa.nilai_kepercayaan,"+
+                        "penilaian_awal_keperawatan_intensif_dewasa.keterangan_nilai_kepercayaan,penilaian_awal_keperawatan_intensif_dewasa.kendala_biaya,penilaian_awal_keperawatan_intensif_dewasa.keterangan_kendala_biaya,penilaian_awal_keperawatan_intensif_dewasa.personal_hygiene,penilaian_awal_keperawatan_intensif_dewasa.kebutuhan_tidur,"+
+                        "penilaian_awal_keperawatan_intensif_dewasa.laboratorium,penilaian_awal_keperawatan_intensif_dewasa.radiologi,penilaian_awal_keperawatan_intensif_dewasa.bicara,penilaian_awal_keperawatan_intensif_dewasa.keterangan_bicara,penilaian_awal_keperawatan_intensif_dewasa.bahasa_aktif_pasif,"+
+                        "penilaian_awal_keperawatan_intensif_dewasa.perlu_penerjemah,penilaian_awal_keperawatan_intensif_dewasa.bahasa_penerjemah,penilaian_awal_keperawatan_intensif_dewasa.bahasa_isyarat,penilaian_awal_keperawatan_intensif_dewasa.hambatan_bahasa,penilaian_awal_keperawatan_intensif_dewasa.hambatan_cemas,"+
+                        "penilaian_awal_keperawatan_intensif_dewasa.hambatan_kognitif,penilaian_awal_keperawatan_intensif_dewasa.hambatan_pendengaran,penilaian_awal_keperawatan_intensif_dewasa.hambatan_penglihatan,penilaian_awal_keperawatan_intensif_dewasa.hambatan_emosi,penilaian_awal_keperawatan_intensif_dewasa.hambatan_hilang_memori,"+
+                        "penilaian_awal_keperawatan_intensif_dewasa.hambatan_motivasi_buruk,penilaian_awal_keperawatan_intensif_dewasa.hambatan_kesulitan_bicara,penilaian_awal_keperawatan_intensif_dewasa.hambatan_keterbatasan_fisik,penilaian_awal_keperawatan_intensif_dewasa.hambatan_buta_huruf,penilaian_awal_keperawatan_intensif_dewasa.hambatan_budaya_spiritual_agama,"+
+                        "penilaian_awal_keperawatan_intensif_dewasa.hambatan_lainnya,penilaian_awal_keperawatan_intensif_dewasa.belajar_menulis,penilaian_awal_keperawatan_intensif_dewasa.belajar_diskusi,penilaian_awal_keperawatan_intensif_dewasa.belajar_mendengar,penilaian_awal_keperawatan_intensif_dewasa.belajar_demonstrasi,"+
+                        "penilaian_awal_keperawatan_intensif_dewasa.belajar_membaca,penilaian_awal_keperawatan_intensif_dewasa.belajar_audio_visual,penilaian_awal_keperawatan_intensif_dewasa.pendidikan_pj,penilaian_awal_keperawatan_intensif_dewasa.keterangan_pendidikan_pj,penilaian_awal_keperawatan_intensif_dewasa.info_proses_penyakit,"+
+                        "penilaian_awal_keperawatan_intensif_dewasa.info_terapi_obat,penilaian_awal_keperawatan_intensif_dewasa.info_lainnya,penilaian_awal_keperawatan_intensif_dewasa.kategori_pasien,penilaian_awal_keperawatan_intensif_dewasa.morse_skala1,penilaian_awal_keperawatan_intensif_dewasa.morse_nilai1,"+
+                        "penilaian_awal_keperawatan_intensif_dewasa.morse_skala2,penilaian_awal_keperawatan_intensif_dewasa.morse_nilai2,penilaian_awal_keperawatan_intensif_dewasa.morse_skala3,penilaian_awal_keperawatan_intensif_dewasa.morse_nilai3,penilaian_awal_keperawatan_intensif_dewasa.morse_skala4,"+
+                        "penilaian_awal_keperawatan_intensif_dewasa.morse_nilai4,penilaian_awal_keperawatan_intensif_dewasa.morse_skala5,penilaian_awal_keperawatan_intensif_dewasa.morse_nilai5,penilaian_awal_keperawatan_intensif_dewasa.morse_skala6,penilaian_awal_keperawatan_intensif_dewasa.morse_nilai6,"+
+                        "penilaian_awal_keperawatan_intensif_dewasa.morse_total,penilaian_awal_keperawatan_intensif_dewasa.mst_skala1,penilaian_awal_keperawatan_intensif_dewasa.mst_nilai1,penilaian_awal_keperawatan_intensif_dewasa.mst_skala2,penilaian_awal_keperawatan_intensif_dewasa.mst_nilai2,"+
+                        "penilaian_awal_keperawatan_intensif_dewasa.mst_total,penilaian_awal_keperawatan_intensif_dewasa.diagnosis_khusus_gizi,penilaian_awal_keperawatan_intensif_dewasa.keterangan_diagnosis_khusus_gizi,penilaian_awal_keperawatan_intensif_dewasa.mna_skala1,penilaian_awal_keperawatan_intensif_dewasa.mna_nilai1,"+
+                        "penilaian_awal_keperawatan_intensif_dewasa.mna_skala2,penilaian_awal_keperawatan_intensif_dewasa.mna_nilai2,penilaian_awal_keperawatan_intensif_dewasa.mna_skala3,penilaian_awal_keperawatan_intensif_dewasa.mna_nilai3,penilaian_awal_keperawatan_intensif_dewasa.mna_skala4,"+
+                        "penilaian_awal_keperawatan_intensif_dewasa.mna_nilai4,penilaian_awal_keperawatan_intensif_dewasa.mna_skala5,penilaian_awal_keperawatan_intensif_dewasa.mna_nilai5,penilaian_awal_keperawatan_intensif_dewasa.mna_skala6,penilaian_awal_keperawatan_intensif_dewasa.mna_nilai6,"+
+                        "penilaian_awal_keperawatan_intensif_dewasa.mna_total,penilaian_awal_keperawatan_intensif_dewasa.diberitahukan_ke_gizi,penilaian_awal_keperawatan_intensif_dewasa.jam_diberitahukan_ke_gizi,penilaian_awal_keperawatan_intensif_dewasa.dibaca_ahli_gizi,penilaian_awal_keperawatan_intensif_dewasa.jam_dibaca_ahli_gizi,"+
+                        "penilaian_awal_keperawatan_intensif_dewasa.keluhan_nyeri,penilaian_awal_keperawatan_intensif_dewasa.alat_ukur_nyeri,penilaian_awal_keperawatan_intensif_dewasa.skala_nyeri,penilaian_awal_keperawatan_intensif_dewasa.kategori_nyeri,penilaian_awal_keperawatan_intensif_dewasa.lokasi_nyeri,"+
+                        "penilaian_awal_keperawatan_intensif_dewasa.nyeri_berpindah,penilaian_awal_keperawatan_intensif_dewasa.lama_nyeri,penilaian_awal_keperawatan_intensif_dewasa.frekuensi_nyeri,penilaian_awal_keperawatan_intensif_dewasa.durasi_nyeri,penilaian_awal_keperawatan_intensif_dewasa.rasa_nyeri_tajam,"+
+                        "penilaian_awal_keperawatan_intensif_dewasa.rasa_nyeri_tumpul,penilaian_awal_keperawatan_intensif_dewasa.rasa_nyeri_ditarik,penilaian_awal_keperawatan_intensif_dewasa.rasa_nyeri_ditusuk,penilaian_awal_keperawatan_intensif_dewasa.rasa_nyeri_dipukul,penilaian_awal_keperawatan_intensif_dewasa.rasa_nyeri_dibakar,"+
+                        "penilaian_awal_keperawatan_intensif_dewasa.rasa_nyeri_berdenyut,penilaian_awal_keperawatan_intensif_dewasa.rasa_nyeri_ditikam,penilaian_awal_keperawatan_intensif_dewasa.rasa_nyeri_kram,penilaian_awal_keperawatan_intensif_dewasa.peringan_nyeri_kompres,penilaian_awal_keperawatan_intensif_dewasa.peringan_nyeri_aktivitas,"+
+                        "penilaian_awal_keperawatan_intensif_dewasa.peringan_nyeri_minum_obat,penilaian_awal_keperawatan_intensif_dewasa.peringan_nyeri_berubah_posisi,penilaian_awal_keperawatan_intensif_dewasa.peringan_nyeri_lainnya,penilaian_awal_keperawatan_intensif_dewasa.rencana "+
                         "from penilaian_awal_keperawatan_intensif_dewasa inner join petugas on penilaian_awal_keperawatan_intensif_dewasa.nip=petugas.nip inner join dokter on penilaian_awal_keperawatan_intensif_dewasa.kd_dokter=dokter.kd_dokter "+
-                        "inner join kamar on penilaian_awal_keperawatan_intensif_dewasa.kd_kamar=kamar.kd_kamar inner join bangsal on kamar.kd_bangsal=bangsal.kd_bangsal "+
                         "where penilaian_awal_keperawatan_intensif_dewasa.no_rawat='"+norawat+"'"
                     ).executeQuery();
                     if(rs2.next()){
@@ -38875,45 +38874,37 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                                 append("YANG MELAKUKAN PENGKAJIAN").
                                                 append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                     append("<tr>").
-                                                        append("<td width='25%' border='0'>Tanggal : ").append(rs2.getString("tanggal")).append("</td>").
-                                                        append("<td width='25%' border='0'>Petugas : ").append(rs2.getString("nip")).append(" ").append(rs2.getString("nama")).append("</td>").
-                                                        append("<td width='25%' border='0'>DPJP : ").append(rs2.getString("kd_dokter")).append(" ").append(rs2.getString("nm_dokter")).append("</td>").
-                                                        append("<td width='25%' border='0'>Ruang : ").append(rs2.getString("nm_bangsal")).append(" / ").append(rs2.getString("kelas")).append("</td>").
+                                                        append("<td width='33%' border='0'>Tanggal : ").append(rs2.getString("tanggal")).append("</td>").
+                                                        append("<td width='33%' border='0'>Petugas : ").append(rs2.getString("nip")).append(" ").append(rs2.getString("nama")).append("</td>").
+                                                        append("<td width='34%' border='0'>DPJP : ").append(rs2.getString("kd_dokter")).append(" ").append(rs2.getString("nm_dokter")).append("</td>").
                                                     append("</tr>").
                                                 append("</table>").
                                             append("</td>").
                                         append("</tr>").
                                 append("<tr>").
                                     append("<td valign='top'>").
-                                        append("I. PENGKAJIAN KEPERAWATAN").
+                                        append("I. RIWAYAT KESEHATAN").
                                         append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                             append("<tr>").
-                                                append("<td width='33%' border='0'>Cara Masuk RS : ").append(rs2.getString("cara_masuk")).append(rs2.getString("keterangan_cara_masuk").equals("")?"":", "+rs2.getString("keterangan_cara_masuk")).append("</td>").
-                                                append("<td width='33%' border='0'>Pengkajian Diperoleh Dari : ").append(rs2.getString("informasi")).append(rs2.getString("nama_informan").equals("")?"":", "+rs2.getString("nama_informan")+" ("+rs2.getString("hubungan_informan")+")").append("</td>").
+                                                append("<td width='33%' border='0'>Anamnesis : ").append(rs2.getString("informasi")).append(rs2.getString("ket_informasi").equals("")?"":", "+rs2.getString("ket_informasi")).append("</td>").
+                                                append("<td width='33%' border='0'>Cara Masuk : ").append(rs2.getString("cara_masuk")).append(rs2.getString("keterangan_cara_masuk").equals("")?"":", "+rs2.getString("keterangan_cara_masuk")).append("</td>").
+                                                append("<td width='33%' border='0'>Kondisi Saat Tiba : ").append(rs2.getString("kondisi_tiba")).append(rs2.getString("keterangan_kondisi_tiba").equals("")?"":", "+rs2.getString("keterangan_kondisi_tiba")).append("</td>").
+                                            append("</tr>").
+                                            append("<tr>").
+                                                append("<td width='33%' border='0'>Macam Kasus : ").append(rs2.getString("kasus_trauma")).append(rs2.getString("keterangan_kasus_trauma").equals("")?"":", "+rs2.getString("keterangan_kasus_trauma")).append("</td>").
                                             append("</tr>").
                                             append("<tr>").
                                                 append("<td width='100%' colspan='3' border='0'>Diagnosis Medis : ").append(rs2.getString("diagnosis_medis")).append("</td>").
                                             append("</tr>").
                                             append("<tr>").
-                                                append("<td width='33%' border='0'>Kondisi Saat Tiba : ").append(rs2.getString("kondisi_tiba")).append(rs2.getString("keterangan_kondisi_tiba").equals("")?"":", "+rs2.getString("keterangan_kondisi_tiba")).append("</td>").
-                                                append("<td width='33%' border='0'>Macam Kasus Trauma : ").append(rs2.getString("kasus_trauma")).append(rs2.getString("keterangan_kasus_trauma").equals("")?"":", "+rs2.getString("keterangan_kasus_trauma")).append("</td>").
-                                            append("</tr>").
-                                        append("</table>").
-                                    append("</td>").
-                                append("</tr>").
-                                append("<tr>").
-                                    append("<td valign='top'>").
-                                        append("II. DATA KESEHATAN PASIEN").
-                                        append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>RPD Diabetes Melitus : ").append(rs2.getString("rpd_diabetes")).append("</td>").
-                                                append("<td width='33%' border='0'>RPD Hepatitis : ").append(rs2.getString("rpd_hepatitis")).append("</td>").
-                                                append("<td width='33%' border='0'>RPD Stroke : ").append(rs2.getString("rpd_stroke")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
                                                 append("<td width='33%' border='0'>RPD Ginjal : ").append(rs2.getString("rpd_ginjal")).append("</td>").
+                                                append("<td width='33%' border='0'>RPD Hepatitis : ").append(rs2.getString("rpd_hepatitis")).append("</td>").
+                                                append("<td width='33%' border='0'>RPD Diabetes Melitus : ").append(rs2.getString("rpd_diabetes")).append("</td>").
+                                            append("</tr>").
+                                            append("<tr>").
                                                 append("<td width='33%' border='0'>RPD Hipertensi : ").append(rs2.getString("rpd_hipertensi")).append("</td>").
                                                 append("<td width='33%' border='0'>RPD TBC : ").append(rs2.getString("rpd_tbc")).append("</td>").
+                                                append("<td width='33%' border='0'>RPD Stroke : ").append(rs2.getString("rpd_stroke")).append("</td>").
                                             append("</tr>").
                                             append("<tr>").
                                                 append("<td width='33%' border='0'>RPD Jantung : ").append(rs2.getString("rpd_jantung")).append("</td>").
@@ -38949,13 +38940,6 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                                 append("<td width='33%' border='0'>Obat Tidur/Narkoba : ").append(rs2.getString("obat_tidur_narkoba")).append("</td>").
                                                 append("<td width='33%' border='0'>Olahraga : ").append(rs2.getString("olahraga")).append("</td>").
                                             append("</tr>").
-                                        append("</table>").
-                                    append("</td>").
-                                append("</tr>").
-                                append("<tr>").
-                                    append("<td valign='top'>").
-                                        append("III. RIWAYAT PENYAKIT KELUARGA").
-                                        append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                             append("<tr>").
                                                 append("<td width='33%' border='0'>RPK Asma : ").append(rs2.getString("rpk_asma")).append("</td>").
                                                 append("<td width='33%' border='0'>RPK Hipertensi : ").append(rs2.getString("rpk_hipertensi")).append("</td>").
@@ -38965,13 +38949,6 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                                 append("<td width='33%' border='0'>RPK Diabetes Melitus : ").append(rs2.getString("rpk_diabetes")).append("</td>").
                                                 append("<td width='33%' border='0'>RPK Lain-lain : ").append(rs2.getString("rpk_lainnya")).append("</td>").
                                             append("</tr>").
-                                        append("</table>").
-                                    append("</td>").
-                                append("</tr>").
-                                append("<tr>").
-                                    append("<td valign='top'>").
-                                        append("IV. RIWAYAT KESEHATAN SEKARANG").
-                                        append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                             append("<tr>").
                                                 append("<td width='100%' colspan='3' border='0'>Keluhan Utama : ").append(rs2.getString("keluhan_utama")).append("</td>").
                                             append("</tr>").
@@ -38981,18 +38958,18 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                                 append("<td width='33%' border='0'>Sifat Keluhan : ").append(rs2.getString("sifat_keluhan")).append("</td>").
                                             append("</tr>").
                                             append("<tr>").
-                                                append("<td width='33%' border='0'>Keluhan Nyeri : ").append(rs2.getString("penyerta_nyeri")).append("</td>").
+                                                append("<td width='33%' border='0'>Keluhan Bengkak/Hematoma : ").append(rs2.getString("penyerta_bengkak_hematoma")).append("</td>").
                                                 append("<td width='33%' border='0'>Keluhan Deformitas : ").append(rs2.getString("penyerta_deformitas")).append("</td>").
                                                 append("<td width='33%' border='0'>Keluhan Hilang Fungsi : ").append(rs2.getString("penyerta_hilang_fungsi")).append("</td>").
                                             append("</tr>").
                                             append("<tr>").
-                                                append("<td width='33%' border='0'>Keluhan Kekakuan Sendi : ").append(rs2.getString("penyerta_kekakuan_sendi")).append("</td>").
-                                                append("<td width='33%' border='0'>Keluhan Bengkak/Hematoma : ").append(rs2.getString("penyerta_bengkak_hematoma")).append("</td>").
                                                 append("<td width='33%' border='0'>Keluhan Keterbatasan Gerak : ").append(rs2.getString("penyerta_keterbatasan_gerak")).append("</td>").
+                                                append("<td width='33%' border='0'>Keluhan Kekakuan Sendi : ").append(rs2.getString("penyerta_kekakuan_sendi")).append("</td>").
+                                                append("<td width='33%' border='0'>Keluhan Nyeri : ").append(rs2.getString("penyerta_nyeri")).append("</td>").
                                             append("</tr>").
                                             append("<tr>").
                                                 append("<td width='33%' border='0'>Faktor Pencetus : ").append(rs2.getString("faktor_pencetus")).append(rs2.getString("keterangan_faktor_pencetus").equals("")?"":", "+rs2.getString("keterangan_faktor_pencetus")).append("</td>").
-                                                append("<td width='33%' border='0'>Perjalanan Penyakit : ").append(rs2.getString("perjalanan_penyakit")).append("</td>").
+                                                append("<td width='33%' border='0'>Prognosa/Perjalanan Penyakit : ").append(rs2.getString("perjalanan_penyakit")).append("</td>").
                                             append("</tr>").
                                             append("<tr>").
                                                 append("<td width='100%' colspan='3' border='0'>Pengobatan Yang Telah Dilakukan : ").append(rs2.getString("pengobatan_dilakukan").replaceAll("(\r\n|\r|\n|\n\r)","<br>")).append("</td>").
@@ -39002,15 +38979,15 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                 append("</tr>").
                                 append("<tr>").
                                     append("<td valign='top'>").
-                                        append("V. KEADAAN UMUM").
+                                        append("II. PEMERIKSAAN FISIK").
                                         append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                             append("<tr>").
                                                 append("<td width='33%' border='0'>Kesadaran : ").append(rs2.getString("kesadaran")).append("</td>").
                                                 append("<td width='33%' border='0'>GCS E : ").append(rs2.getString("gcs_e")).append("</td>").
-                                                append("<td width='33%' border='0'>GCS M : ").append(rs2.getString("gcs_m")).append("</td>").
+                                                append("<td width='33%' border='0'>GCS V : ").append(rs2.getString("gcs_v")).append("</td>").
                                             append("</tr>").
                                             append("<tr>").
-                                                append("<td width='33%' border='0'>GCS V : ").append(rs2.getString("gcs_v")).append("</td>").
+                                                append("<td width='33%' border='0'>GCS M : ").append(rs2.getString("gcs_m")).append("</td>").
                                                 append("<td width='33%' border='0'>TD (mmHg) : ").append(rs2.getString("td")).append("</td>").
                                                 append("<td width='33%' border='0'>Nadi (x/mnt) : ").append(rs2.getString("nadi")).append("</td>").
                                             append("</tr>").
@@ -39024,30 +39001,6 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                                 append("<td width='33%' border='0'>TB (Cm) : ").append(rs2.getString("tb")).append("</td>").
                                                 append("<td width='33%' border='0'>Lingkar Kepala (Cm) : ").append(rs2.getString("lingkar_kepala")).append("</td>").
                                             append("</tr>").
-                                        append("</table>").
-                                    append("</td>").
-                                append("</tr>").
-                                append("<tr>").
-                                    append("<td valign='top'>").
-                                        append("VI. ASESMEN FUNGSIONAL").
-                                        append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>Penglihatan : ").append(rs2.getString("penglihatan")).append("</td>").
-                                                append("<td width='33%' border='0'>Penciuman : ").append(rs2.getString("penciuman")).append("</td>").
-                                                append("<td width='33%' border='0'>Pendengaran : ").append(rs2.getString("pendengaran")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>Kognitif : ").append(rs2.getString("kognitif")).append("</td>").
-                                                append("<td width='33%' border='0'>Aktivitas Sehari-hari : ").append(rs2.getString("aktivitas_sehari_hari")).append("</td>").
-                                                append("<td width='33%' border='0'>Berjalan : ").append(rs2.getString("berjalan")).append("</td>").
-                                            append("</tr>").
-                                        append("</table>").
-                                    append("</td>").
-                                append("</tr>").
-                                append("<tr>").
-                                    append("<td valign='top'>").
-                                        append("VII. PEMERIKSAAN FISIK").
-                                        append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                             append("<tr>").
                                                 append("<td width='33%' border='0'>Bentuk Dada : ").append(rs2.getString("bentuk_dada")).append("</td>").
                                                 append("<td width='33%' border='0'>Suara Napas : ").append(rs2.getString("suara_napas")).append("</td>").
@@ -39060,8 +39013,8 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                             append("</tr>").
                                             append("<tr>").
                                                 append("<td width='33%' border='0'>Sekret : ").append(rs2.getString("sekret")).append("</td>").
-                                                append("<td width='33%' border='0'>Retraksi Dada : ").append(rs2.getString("retraksi_dada")).append(rs2.getString("keterangan_retraksi_dada").equals("")?"":", "+rs2.getString("keterangan_retraksi_dada")).append("</td>").
                                                 append("<td width='33%' border='0'>Pernapasan Cuping Hidung : ").append(rs2.getString("pernapasan_cuping_hidung")).append("</td>").
+                                                append("<td width='33%' border='0'>Retraksi Dada : ").append(rs2.getString("retraksi_dada")).append(rs2.getString("keterangan_retraksi_dada").equals("")?"":", "+rs2.getString("keterangan_retraksi_dada")).append("</td>").
                                             append("</tr>").
                                             append("<tr>").
                                                 append("<td width='33%' border='0'>Alat Bantu Napas : ").append(rs2.getString("alat_bantu_napas")).append(rs2.getString("keterangan_alat_bantu_napas").equals("")?"":", "+rs2.getString("keterangan_alat_bantu_napas")).append("</td>").
@@ -39151,7 +39104,24 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                 append("</tr>").
                                 append("<tr>").
                                     append("<td valign='top'>").
-                                        append("VIII. PSIKOLOGIS, SOSIAL, SPIRITUAL DAN EKONOMI").
+                                        append("III. ASESMEN FUNGSIONAL").
+                                        append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
+                                            append("<tr>").
+                                                append("<td width='33%' border='0'>Penglihatan : ").append(rs2.getString("penglihatan")).append("</td>").
+                                                append("<td width='33%' border='0'>Penciuman : ").append(rs2.getString("penciuman")).append("</td>").
+                                                append("<td width='33%' border='0'>Pendengaran : ").append(rs2.getString("pendengaran")).append("</td>").
+                                            append("</tr>").
+                                            append("<tr>").
+                                                append("<td width='33%' border='0'>Kognitif : ").append(rs2.getString("kognitif")).append("</td>").
+                                                append("<td width='33%' border='0'>Aktivitas Sehari-hari : ").append(rs2.getString("aktivitas_sehari_hari")).append("</td>").
+                                                append("<td width='33%' border='0'>Berjalan : ").append(rs2.getString("berjalan")).append("</td>").
+                                            append("</tr>").
+                                        append("</table>").
+                                    append("</td>").
+                                append("</tr>").
+                                append("<tr>").
+                                    append("<td valign='top'>").
+                                        append("IV. PSIKOLOGIS, SOSIAL, SPIRITUAL DAN EKONOMI").
                                         append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                             append("<tr>").
                                                 append("<td width='33%' border='0'>Status Psikologis : ").append(rs2.getString("status_psikologis")).append("</td>").
@@ -39173,7 +39143,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                 append("</tr>").
                                 append("<tr>").
                                     append("<td valign='top'>").
-                                        append("IX. PEMERIKSAAN PENUNJANG").
+                                        append("V. PEMERIKSAAN PENUNJANG").
                                         append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                             append("<tr>").
                                                 append("<td width='100%' colspan='3' border='0'>Laboratorium : ").append(rs2.getString("laboratorium").replaceAll("(\r\n|\r|\n|\n\r)","<br>")).append("</td>").
@@ -39186,7 +39156,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                 append("</tr>").
                                 append("<tr>").
                                     append("<td valign='top'>").
-                                        append("X. KEBUTUHAN EDUKASI DAN KOMUNIKASI").
+                                        append("VI. KEBUTUHAN EDUKASI DAN KOMUNIKASI").
                                         append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                             append("<tr>").
                                                 append("<td width='33%' border='0'>Bicara : ").append(rs2.getString("bicara")).append(rs2.getString("keterangan_bicara").equals("")?"":", "+rs2.getString("keterangan_bicara")).append("</td>").
@@ -39238,7 +39208,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                 append("</tr>").
                                 append("<tr>").
                                     append("<td valign='top'>").
-                                        append("XI. RISIKO JATUH DAN SKRINING GIZI").
+                                        append("VII. RISIKO JATUH DAN SKRINING GIZI").
                                         append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                             append("<tr>").
                                                 append("<td width='33%' border='0'>Kategori Pasien : ").append(rs2.getString("kategori_pasien")).append("</td>").
@@ -39285,7 +39255,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                 append("</tr>").
                                 append("<tr>").
                                     append("<td valign='top'>").
-                                        append("XII. SKRINING NYERI").
+                                        append("VIII. SKRINING NYERI").
                                         append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                             append("<tr>").
                                                 append("<td width='33%' border='0'>Keluhan Nyeri : ").append(rs2.getString("keluhan_nyeri")).append("</td>").
@@ -39331,7 +39301,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                 append("</tr>").
                                         append("<tr>").
                                             append("<td valign='top'>").
-                                                append("XIII. DIAGNOSIS DAN RENCANA KEPERAWATAN").
+                                                append("IX. DIAGNOSIS DAN RENCANA KEPERAWATAN").
                                                 append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                     append("<tr>").
                                                         append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='50%'>MASALAH KEPERAWATAN :</td>").

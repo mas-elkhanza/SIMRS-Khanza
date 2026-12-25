@@ -299,7 +299,10 @@ public class DlgUser extends javax.swing.JDialog {
                 "[R]Evaluasi Akhir Risiko Pra Konstruksi/PCRA","[R]Rekap Status Proyek PCRA/ICRA","[R]Jadwal Monitoring PCRA","[R]Jadwal Monitoring ICRA","[R]Pengingat Monitoring PCRA",
                 "[R]Pengingat Monitoring ICRA","[R]Analisis Temuan PCRA","[R]Analisis Temuan ICRA","[R]Rekap Kinerja Kontraktor PCRA/ICRA","[R]Rekap Kepatuhan Monitoring PCRA",
                 "[R]Rekap Kepatuhan Monitoring ICRA","[C]Rekap Kepatuhan Kebersihan Tangan","[C]Rekap Kepatuhan Petugas SKP","[C]Rekap Kepatuhan Bundle HAIs","[C]Rekap Kepatuhan Audit PPI",
-                "[J]Rekap Pasien Isolasi","[M]Pengkajian Awal Keperawatan Tindakan Invasif Non Bedah","[L]Kirim Permintaan Diet Satu Sehat","[L]Mapping Diet Satu Sehat","[M]Pengkajian Awal Fungsi Kognitif MoCA-INA","[L]Mapping Jenis Bayar Satu Sehat","[L]Coverage/Kepesertaan Pasien Satu Sehat","[M]Pengkajian Awal Keperawatan Intensif Dewasa","[M]Master Masalah Keperawatan HCU/ICU","[M]Master Rencana Keperawatan HCU/ICU","[M]Pengkajian Awal Keperawatan Intensif Anak","[M]Master Masalah Keperawatan PICU","[M]Master Rencana Keperawatan PICU","[M]Pengkajian Awal Keperawatan Intensif Neonatus","[M]Master Masalah Keperawatan NICU","[M]Master Rencana Keperawatan NICU"
+                "[J]Rekap Pasien Isolasi","[M]Pengkajian Awal Keperawatan Tindakan Invasif Non Bedah","[L]Kirim Permintaan Diet Satu Sehat","[L]Mapping Diet Satu Sehat",
+                "[M]Pengkajian Awal Fungsi Kognitif MoCA-INA","[L]Mapping Jenis Bayar Satu Sehat","[L]Coverage/Kepesertaan Pasien Satu Sehat","[M]Pengkajian Awal Keperawatan Intensif Dewasa",
+                "[M]Master Masalah Keperawatan HCU/ICU","[M]Master Rencana Keperawatan HCU/ICU","[M]Pengkajian Awal Keperawatan Intensif Anak","[M]Master Masalah Keperawatan PICU",
+                "[M]Master Rencana Keperawatan PICU","[M]Pengkajian Awal Keperawatan Intensif Neonatus","[M]Master Masalah Keperawatan NICU","[M]Master Rencana Keperawatan NICU"
         };
         
         tabMode=new DefaultTableModel(null,row){
@@ -633,7 +636,8 @@ public class DlgUser extends javax.swing.JDialog {
                 java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class, 
                 java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class, 
                 java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class, 
-                java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class
+                java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class, 
+                java.lang.Boolean.class
              };
              @Override
              public Class getColumnClass(int columnIndex) {
@@ -5441,7 +5445,10 @@ private void BtnPrintKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                             "user.pcra_icra_jadwal_monitoring_infeksi,user.pcra_icra_pengingat_monitoring_konstruksi,user.pcra_icra_pengingat_monitoring_infeksi,user.pcra_icra_analisis_temuan_konstruksi,"+
                             "user.pcra_icra_analisis_temuan_infeksi,user.pcra_icra_rekap_kinerja_kontraktor,user.pcra_icra_rekap_kepatuhan_konstruksi,user.pcra_icra_rekap_kepatuhan_infeksi,"+
                             "user.rekap_kepatuhan_kebersihan_tangan,user.skp_rekap_kepatuhan_petugas,user.rekap_kepatuhan_bundle_hais,user.rekap_kepatuhan_audit_ppi,user.rekap_pasien_isolasi,"+
-                            "user.penilaian_awal_keperawatan_invasif_non_bedah,user.satu_sehat_kirim_nutritionorder,user.satu_sehat_mapping_diet,user.penilaian_awal_fungsi_kognitif_moca_ina,user.satu_sehat_mapping_penjab,user.satu_sehat_coverage,user.penilaian_awal_keperawatan_intensif_dewasa,user.master_masalah_keperawatan_intensif,user.master_rencana_keperawatan_intensif,user.penilaian_awal_keperawatan_intensif_anak,user.master_masalah_keperawatan_intensif_anak,user.master_rencana_keperawatan_intensif_anak,user.penilaian_awal_keperawatan_intensif_neonatus,user.master_masalah_keperawatan_intensif_neonatus,user.master_rencana_keperawatan_intensif_neonatus from user order by AES_DECRYPT(user.id_user,'nur')");
+                            "user.penilaian_awal_keperawatan_invasif_non_bedah,user.satu_sehat_kirim_nutritionorder,user.satu_sehat_mapping_diet,user.penilaian_awal_fungsi_kognitif_moca_ina,"+
+                            "user.satu_sehat_mapping_penjab,user.satu_sehat_coverage,user.penilaian_awal_keperawatan_intensif_dewasa,user.master_masalah_keperawatan_intensif,user.master_rencana_keperawatan_intensif,"+
+                            "user.penilaian_awal_keperawatan_intensif_anak,user.master_masalah_keperawatan_intensif_anak,user.master_rencana_keperawatan_intensif_anak,user.penilaian_awal_keperawatan_intensif_neonatus,"+
+                            "user.master_masalah_keperawatan_intensif_neonatus,user.master_rencana_keperawatan_intensif_neonatus from user order by AES_DECRYPT(user.id_user,'nur')");
                         try {
                             rs=ps.executeQuery();
                             i=0;

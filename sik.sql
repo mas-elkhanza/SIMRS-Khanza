@@ -23256,6 +23256,7 @@ CREATE TABLE `penilaian_awal_fungsi_kognitif_moca_ina` (
 
 LOCK TABLES `penilaian_awal_fungsi_kognitif_moca_ina` WRITE;
 /*!40000 ALTER TABLE `penilaian_awal_fungsi_kognitif_moca_ina` DISABLE KEYS */;
+INSERT INTO `penilaian_awal_fungsi_kognitif_moca_ina` VALUES ('2026/04/07/000001','2026-12-24 17:55:54','12/09/1988/001','D0000004','','Kanan','1','2','Tidak','Tidak','Tidak','3','4	','5','Fase Pemulihan','Tidak','Tidak','Tidak','Tidak','Tidak','6','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','7','Compos Mentis','8','Kurang','Kurang','Afasia Ekspresif','9','10','Dapat Dilakukan Lengkap','11',5,'12',0,'13',0,'14',3,'15',1,'16',0,'17',0,'18',9,0,9,26,'19','Di Bawah Cut-off','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak Tampak','20','21	','22\n	','Skrining Tidak Menunjukkan Penurunan Bermakna','Tidak','Tidak','Tidak','Tidak','Tidak','23','24	','25','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','');
 /*!40000 ALTER TABLE `penilaian_awal_fungsi_kognitif_moca_ina` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -23922,12 +23923,10 @@ CREATE TABLE `penilaian_awal_keperawatan_intensif_dewasa` (
   `tanggal` datetime NOT NULL,
   `nip` varchar(20) NOT NULL,
   `kd_dokter` varchar(20) NOT NULL,
-  `kd_kamar` varchar(15) NOT NULL,
   `cara_masuk` enum('IGD','IRJ','Lainnya') NOT NULL,
   `keterangan_cara_masuk` varchar(50) NOT NULL,
-  `informasi` enum('Pasien','Lainnya') NOT NULL,
-  `hubungan_informan` varchar(30) NOT NULL,
-  `nama_informan` varchar(50) NOT NULL,
+  `informasi` enum('Autoanamnesis','Alloanamnesis') NOT NULL,
+  `ket_informasi` varchar(30) NOT NULL,
   `diagnosis_medis` varchar(150) NOT NULL,
   `kondisi_tiba` enum('Jalan','Dipapah','Kursi Roda','Tempat Tidur','Lainnya') NOT NULL,
   `keterangan_kondisi_tiba` varchar(50) NOT NULL,
@@ -24214,11 +24213,9 @@ CREATE TABLE `penilaian_awal_keperawatan_intensif_dewasa` (
   PRIMARY KEY (`no_rawat`),
   KEY `nip` (`nip`),
   KEY `kd_dokter` (`kd_dokter`),
-  KEY `kd_kamar` (`kd_kamar`),
   CONSTRAINT `penilaian_awal_keperawatan_intensif_dewasa_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `reg_periksa` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
   CONSTRAINT `penilaian_awal_keperawatan_intensif_dewasa_ibfk_2` FOREIGN KEY (`nip`) REFERENCES `petugas` (`nip`) ON UPDATE CASCADE,
-  CONSTRAINT `penilaian_awal_keperawatan_intensif_dewasa_ibfk_3` FOREIGN KEY (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON UPDATE CASCADE,
-  CONSTRAINT `penilaian_awal_keperawatan_intensif_dewasa_ibfk_4` FOREIGN KEY (`kd_kamar`) REFERENCES `kamar` (`kd_kamar`) ON UPDATE CASCADE
+  CONSTRAINT `penilaian_awal_keperawatan_intensif_dewasa_ibfk_3` FOREIGN KEY (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -51310,4 +51307,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-24  0:09:51
+-- Dump completed on 2026-12-25 14:07:53

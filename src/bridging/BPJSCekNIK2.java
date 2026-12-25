@@ -3773,8 +3773,8 @@ public final class BPJSCekNIK2 extends javax.swing.JDialog {
                 @Override
                 public void windowClosed(WindowEvent e) {
                     if(kel.getTable().getSelectedRow()!= -1){
-                        KelurahanPj.setText(kel.getTable().getValueAt(kel.getTable().getSelectedRow(),0).toString());
-                        KelurahanPj.requestFocus();
+                        Kelurahan.setText(kel.getTable().getValueAt(kel.getTable().getSelectedRow(),0).toString());
+                        Kelurahan.requestFocus();
                     } 
                     kel=null;
                 }

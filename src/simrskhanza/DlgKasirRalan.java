@@ -7531,7 +7531,7 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
                                 Sequel.gabungNoRawat(tbKasirRalan.getValueAt(tbKasirRalan.getSelectedRow(),11).toString(),norawatdipilih);
                                 if(Sequel.queryu2tf("delete from reg_periksa where no_rawat=?",1,new String[]{norawatdipilih})==true){
                                     for(i=0;i<tbKasirRalan.getRowCount();i++){
-                                        if(tbKasirRalan.getValueAt(tbKasirRalan.getSelectedRow(),11).toString().equals(norawatdipilih)){
+                                        if(tbKasirRalan.getValueAt(i,11).toString().equals(norawatdipilih)){
                                             tabModekasir.removeRow(i);
                                         }
                                     }

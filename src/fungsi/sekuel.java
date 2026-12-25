@@ -113,10 +113,13 @@ public final class sekuel {
     public boolean menyimpantf(String table,String value,String sama){
         try {
             ps=connect.prepareStatement("insert into "+table+" values("+value+")");
-            ps.executeUpdate();
-            if(ps != null){
-                ps.close();
-            }  
+            try{
+                ps.executeUpdate();
+            }finally{
+                if(ps != null){
+                    ps.close();
+                }
+            }
             
             SimpanTrack("insert into "+table+" values("+value+")");
             return true;           
@@ -130,10 +133,13 @@ public final class sekuel {
     public boolean menyimpantf2(String table,String value,String sama){
         try {
             ps=connect.prepareStatement("insert into "+table+" values("+value+")");
-            ps.executeUpdate();
-            if(ps != null){
-                ps.close();
-            }  
+            try{
+                ps.executeUpdate();
+            }finally{
+                if(ps != null){
+                    ps.close();
+                }
+            }
             
             SimpanTrack("insert into "+table+" values("+value+")");
             return true;           
@@ -147,14 +153,16 @@ public final class sekuel {
         bool=false;
         try{ 
             ps=connect.prepareStatement("insert into "+table+" values("+value+")");
-            for(angka=1;angka<=i;angka++){
-                ps.setString(angka,a[angka-1]);
-            }            
-            ps.executeUpdate();
-            
-            if(ps != null){
-                ps.close();
-            } 
+            try{
+                for(angka=1;angka<=i;angka++){
+                    ps.setString(angka,a[angka-1]);
+                }
+                ps.executeUpdate();
+            }finally{
+                if(ps != null){
+                    ps.close();
+                }
+            }
             
             if(AKTIFKANTRACKSQL.equals("yes")){
                 dicari="";
@@ -167,18 +175,20 @@ public final class sekuel {
         }catch(Exception e){
             try {
                 ps=connect.prepareStatement("update "+table+" set "+update+" where "+acuan_field);
-                for(angka=1;angka<=j;angka++){
-                    ps.setString(angka,b[angka-1]);
-                } 
-                ps.executeUpdate();   
-                
-                if(ps != null){
-                    ps.close();
-                } 
+                try{
+                    for(angka=1;angka<=j;angka++){
+                        ps.setString(angka,b[angka-1]);
+                    }
+                    ps.executeUpdate();
+                }finally{
+                    if(ps != null){
+                        ps.close();
+                    }
+                }
                 
                 if(AKTIFKANTRACKSQL.equals("yes")){
                     dicari="";
-                    for(angka=1;angka<=i;angka++){
+                    for(angka=1;angka<=j;angka++){
                         dicari=dicari+"|"+b[angka-1];
                     }
                 }
@@ -281,13 +291,15 @@ public final class sekuel {
     public boolean menyimpantf(String table,String value,String sama,int i,String[] a){        
         try{             
             ps=connect.prepareStatement("insert into "+table+" values("+value+")");
-            for(angka=1;angka<=i;angka++){
-                ps.setString(angka,a[angka-1]);
-            }            
-            ps.executeUpdate();
-            
-            if(ps != null){
-                ps.close();
+            try{
+                for(angka=1;angka<=i;angka++){
+                    ps.setString(angka,a[angka-1]);
+                }
+                ps.executeUpdate();
+            }finally{
+                if(ps != null){
+                    ps.close();
+                }
             }
             
             if(AKTIFKANTRACKSQL.equals("yes")){
@@ -456,14 +468,16 @@ public final class sekuel {
     public void menyimpan(String table,String value,int i,String[] a,String acuan_field,String update,int j,String[] b){
         try{ 
             ps=connect.prepareStatement("insert into "+table+" values("+value+")");
-            for(angka=1;angka<=i;angka++){
-                ps.setString(angka,a[angka-1]);
-            }            
-            ps.executeUpdate();
-            
-            if(ps != null){
-                ps.close();
-            } 
+            try{
+                for(angka=1;angka<=i;angka++){
+                    ps.setString(angka,a[angka-1]);
+                }
+                ps.executeUpdate();
+            }finally{
+                if(ps != null){
+                    ps.close();
+                }
+            }
             
             if(AKTIFKANTRACKSQL.equals("yes")){
                 dicari="";
@@ -475,18 +489,20 @@ public final class sekuel {
         }catch(Exception e){
             try {
                 ps=connect.prepareStatement("update "+table+" set "+update+" where "+acuan_field);
-                for(angka=1;angka<=j;angka++){
-                    ps.setString(angka,b[angka-1]);
-                } 
-                ps.executeUpdate();   
-                
-                if(ps != null){
-                    ps.close();
-                } 
+                try{
+                    for(angka=1;angka<=j;angka++){
+                        ps.setString(angka,b[angka-1]);
+                    }
+                    ps.executeUpdate();
+                }finally{
+                    if(ps != null){
+                        ps.close();
+                    }
+                }
                 
                 if(AKTIFKANTRACKSQL.equals("yes")){
                     dicari="";
-                    for(angka=1;angka<=i;angka++){
+                    for(angka=1;angka<=j;angka++){
                         dicari=dicari+"|"+b[angka-1];
                     }
                 }
@@ -501,15 +517,17 @@ public final class sekuel {
         try{ 
             dicari="";
             ps=connect.prepareStatement("insert into "+table+" values("+value+")");
-            for(angka=1;angka<=i;angka++){
-                dicari=dicari+", "+a[angka-1];
-                ps.setString(angka,a[angka-1]);
-            }            
-            ps.executeUpdate();
-            
-            if(ps != null){
-                  ps.close();
-            } 
+            try{
+                for(angka=1;angka<=i;angka++){
+                    dicari=dicari+", "+a[angka-1];
+                    ps.setString(angka,a[angka-1]);
+                }
+                ps.executeUpdate();
+            }finally{
+                if(ps != null){
+                    ps.close();
+                }
+            }
             
             if(AKTIFKANTRACKSQL.equals("yes")){
                 dicari="";
@@ -521,18 +539,20 @@ public final class sekuel {
         }catch(Exception e){
             try {
                 ps=connect.prepareStatement("update "+table+" set "+update+" where "+acuan_field);
-                for(angka=1;angka<=j;angka++){
-                    ps.setString(angka,b[angka-1]);
-                } 
-                ps.executeUpdate(); 
-                
-                if(ps != null){
-                    ps.close();
-                } 
+                try{
+                    for(angka=1;angka<=j;angka++){
+                        ps.setString(angka,b[angka-1]);
+                    }
+                    ps.executeUpdate();
+                }finally{
+                    if(ps != null){
+                        ps.close();
+                    }
+                }
                 
                 if(AKTIFKANTRACKSQL.equals("yes")){
                     dicari="";
-                    for(angka=1;angka<=i;angka++){
+                    for(angka=1;angka<=j;angka++){
                         dicari=dicari+"|"+b[angka-1];
                     }
                 }
@@ -546,15 +566,18 @@ public final class sekuel {
     public void menyimpan3(String table,String value,int i,String[] a,String acuan_field,String update,int j,String[] b){
         try{ 
             ps=connect.prepareStatement("insert into "+table+" values("+value+")");
-            for(angka=1;angka<=i;angka++){
-                ps.setString(angka,a[angka-1]);
-            }            
-            ps.executeUpdate();
-            
-            JOptionPane.showMessageDialog(null,"Proses simpan berhasil..!!");
-            if(ps != null){
-                ps.close();
-            } 
+            try{
+                for(angka=1;angka<=i;angka++){
+                    ps.setString(angka,a[angka-1]);
+                }
+                ps.executeUpdate();
+
+                JOptionPane.showMessageDialog(null,"Proses simpan berhasil..!!");
+            }finally{
+                if(ps != null){
+                    ps.close();
+                }
+            }
             
             if(AKTIFKANTRACKSQL.equals("yes")){
                 dicari="";
@@ -566,18 +589,21 @@ public final class sekuel {
         }catch(Exception e){
             try {
                 ps=connect.prepareStatement("update "+table+" set "+update+" where "+acuan_field);
-                for(angka=1;angka<=j;angka++){
-                    ps.setString(angka,b[angka-1]);
-                } 
-                ps.executeUpdate();   
-                
-                JOptionPane.showMessageDialog(null,"Proses simpan berhasil..!!");
-                if(ps != null){
-                    ps.close();
-                } 
+                try{
+                    for(angka=1;angka<=j;angka++){
+                        ps.setString(angka,b[angka-1]);
+                    }
+                    ps.executeUpdate();
+
+                    JOptionPane.showMessageDialog(null,"Proses simpan berhasil..!!");
+                }finally{
+                    if(ps != null){
+                        ps.close();
+                    }
+                }
                 if(AKTIFKANTRACKSQL.equals("yes")){
                     dicari="";
-                    for(angka=1;angka<=i;angka++){
+                    for(angka=1;angka<=j;angka++){
                         dicari=dicari+"|"+b[angka-1];
                     }
                 }
@@ -627,18 +653,24 @@ public final class sekuel {
     public void menyimpan(String table,String isisimpan,String isiedit,String acuan_field){
         try{            
             ps=connect.prepareStatement("insert into "+table+" values("+isisimpan+")");
-            ps.executeUpdate();   
-            if(ps != null){
-                ps.close();
-            }  
+            try{
+                ps.executeUpdate();
+            }finally{
+                if(ps != null){
+                    ps.close();
+                }
+            }
             SimpanTrack("insert into "+table+" values("+isisimpan+")");
         }catch(Exception e){
             try {
                 ps=connect.prepareStatement("update "+table+" set "+isiedit+" where "+acuan_field);
-                ps.executeUpdate();
-                if(ps != null){
-                    ps.close();
-                }  
+                try{
+                    ps.executeUpdate();
+                }finally{
+                    if(ps != null){
+                        ps.close();
+                    }
+                }
                 SimpanTrack("update "+table+" set "+isiedit+" where "+acuan_field);
             } catch (Exception ex) {
                 System.out.println("Notifikasi Edit : "+ex);
@@ -650,20 +682,26 @@ public final class sekuel {
         bool=true;
         try{            
             ps=connect.prepareStatement("insert into "+table+" values("+isisimpan+")");
-            ps.executeUpdate();   
-            if(ps != null){
-                ps.close();
-            }  
+            try{
+                ps.executeUpdate();
+            }finally{
+                if(ps != null){
+                    ps.close();
+                }
+            }
             SimpanTrack("insert into "+table+" values("+isisimpan+")");
             bool=true;
         }catch(Exception e){
             if(e.toString().toLowerCase().contains("duplicate")){
                 try {
                     ps=connect.prepareStatement("update "+table+" set "+isiedit+" where "+acuan_field);
-                    ps.executeUpdate();
-                    if(ps != null){
-                        ps.close();
-                    }  
+                    try{
+                        ps.executeUpdate();
+                    }finally{
+                        if(ps != null){
+                            ps.close();
+                        }
+                    }
                     SimpanTrack("update "+table+" set "+isiedit+" where "+acuan_field);
                     bool=true;
                 } catch (Exception ex) {
@@ -1305,8 +1343,8 @@ public final class sekuel {
             "penilaian_pre_induksi","penilaian_pre_operasi","penilaian_psikologi","penilaian_psikologi_klinis","penilaian_risiko_dekubitus",
             "penilaian_risiko_jatuh_neonatus","penilaian_tambahan_beresiko_melarikan_diri","penilaian_tambahan_bunuh_diri","penilaian_tambahan_geriatri",
             "penilaian_tambahan_perilaku_kekerasan","penilaian_terapi_wicara","penilaian_ulang_nyeri","permintaan_binrohtal","permintaan_labmb",
-            "persetujuan_penolakan_tindakan","persetujuan_penundaan_pelayanan","profil_ringkas_rawat_jalan","referensi_mobilejkn_bpjs","rekonsiliasi_obat","rujuk",
-            "rujuk_masuk","satu_sehat_allergy_intolerance","satu_sehat_careplan","satu_sehat_clinicalimpression","satu_sehat_condition","satu_sehat_diet",
+            "persetujuan_penolakan_tindakan","persetujuan_penundaan_pelayanan","profil_ringkas_rawat_jalan","referensi_mobilejkn_bpjs","rekonsiliasi_obat",
+            "satu_sehat_allergy_intolerance","satu_sehat_careplan","satu_sehat_clinicalimpression","satu_sehat_condition","satu_sehat_diet",
             "satu_sehat_encounter","satu_sehat_episodeofcare","satu_sehat_immunization","satu_sehat_medicationdispense","satu_sehat_observationttvbb",
             "satu_sehat_observationttvgcs","satu_sehat_observationttvkesadaran","satu_sehat_observationttvlp","satu_sehat_observationttvnadi",
             "satu_sehat_observationttvrespirasi","satu_sehat_observationttvspo2","satu_sehat_observationttvsuhu","satu_sehat_observationttvtb",
