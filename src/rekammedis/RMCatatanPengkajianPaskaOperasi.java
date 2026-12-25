@@ -2190,7 +2190,6 @@ public final class RMCatatanPengkajianPaskaOperasi extends javax.swing.JDialog {
         BtnSimpan.setEnabled(akses.getcatatan_pengkajian_paska_operasi());
         BtnHapus.setEnabled(akses.getcatatan_pengkajian_paska_operasi());
         BtnEdit.setEnabled(akses.getcatatan_pengkajian_paska_operasi());
-        BtnEdit.setEnabled(akses.getcatatan_pengkajian_paska_operasi());
         if(akses.getjml2()>=1){
             KdDokter.setEditable(false);
             BtnDokter.setEnabled(false);

@@ -3337,7 +3337,6 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
         BtnSimpan.setEnabled(akses.getpersetujuan_penolakan_tindakan());
         BtnHapus.setEnabled(akses.getpersetujuan_penolakan_tindakan());
         BtnEdit.setEnabled(akses.getpersetujuan_penolakan_tindakan());
-        BtnEdit.setEnabled(akses.getpersetujuan_penolakan_tindakan());
         if(akses.getjml2()>=1){
             KdDokter.setEditable(false);
             BtnDokter.setEnabled(false);

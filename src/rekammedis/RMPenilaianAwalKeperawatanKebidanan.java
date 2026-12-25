@@ -7304,7 +7304,6 @@ public final class RMPenilaianAwalKeperawatanKebidanan extends javax.swing.JDial
     public void isCek(){
         BtnSimpan.setEnabled(akses.getpenilaian_awal_keperawatan_kebidanan());
         BtnHapus.setEnabled(akses.getpenilaian_awal_keperawatan_kebidanan());
-        BtnEdit.setEnabled(akses.getpenilaian_awal_keperawatan_kebidanan());
         BtnEdit.setEnabled(akses.getpenilaian_awal_keperawatan_kebidanan()); 
         if(akses.getjml2()>=1){
             KdPetugas.setEditable(false);

@@ -2406,7 +2406,6 @@ public final class RMPenatalaksanaanTerapiOkupasi extends javax.swing.JDialog {
         BtnSimpan.setEnabled(akses.getpenatalaksanaan_terapi_okupasi());
         BtnHapus.setEnabled(akses.getpenatalaksanaan_terapi_okupasi());
         BtnEdit.setEnabled(akses.getpenatalaksanaan_terapi_okupasi());
-        BtnEdit.setEnabled(akses.getpenatalaksanaan_terapi_okupasi());
         if(akses.getjml2()>=1){
             KdPetugas.setEditable(false);
             BtnPetugas.setEnabled(false);

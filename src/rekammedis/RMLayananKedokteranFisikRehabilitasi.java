@@ -2552,7 +2552,6 @@ public final class RMLayananKedokteranFisikRehabilitasi extends javax.swing.JDia
         BtnSimpan.setEnabled(akses.getlayanan_kedokteran_fisik_rehabilitasi());
         BtnHapus.setEnabled(akses.getlayanan_kedokteran_fisik_rehabilitasi());
         BtnEdit.setEnabled(akses.getlayanan_kedokteran_fisik_rehabilitasi());
-        BtnEdit.setEnabled(akses.getlayanan_kedokteran_fisik_rehabilitasi());
         if(akses.getjml2()>=1){
             KdDokter.setEditable(false);
             BtnDokter.setEnabled(false);

@@ -579,7 +579,7 @@ public class GrafikHemodialisaPerTahun extends javax.swing.JDialog {
                                                 tabMode.getValueAt(r,2).toString()+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","Rekap Nota Pembayaran");
                         }
                
-                        Valid.MyReport("rptHemodialisaPerTahun.jasper","report","::[ Laporan Jumlah Hemodialisa Per Tahun ]::",param);
+                        Valid.MyReport("rptHemodialisaPertahun.jasper","report","::[ Laporan Jumlah Hemodialisa Per Tahun ]::",param);
                         break;
                 }
             }catch(Exception e){

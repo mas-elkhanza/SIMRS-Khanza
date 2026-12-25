@@ -3645,6 +3645,7 @@ public final class RMDataResumePasien extends javax.swing.JDialog {
         KodeProsedurSekunder1.setText("");
         KodeProsedurSekunder2.setText("");
         KodeProsedurSekunder3.setText("");
+        Kondisi.setSelectedIndex(0);
         Kondisi.requestFocus();
     } 
 

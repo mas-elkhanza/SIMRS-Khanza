@@ -1985,7 +1985,6 @@ public final class RMPenilaianPreOperasi extends javax.swing.JDialog {
         BtnSimpan.setEnabled(akses.getpenilaian_pre_operasi());
         BtnHapus.setEnabled(akses.getpenilaian_pre_operasi());
         BtnEdit.setEnabled(akses.getpenilaian_pre_operasi());
-        BtnEdit.setEnabled(akses.getpenilaian_pre_operasi());
         if(akses.getjml2()>=1){
             KdDokter.setEditable(false);
             BtnDokter.setEnabled(false);

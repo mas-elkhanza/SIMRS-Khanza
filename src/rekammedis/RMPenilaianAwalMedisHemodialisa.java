@@ -4998,7 +4998,6 @@ public final class RMPenilaianAwalMedisHemodialisa extends javax.swing.JDialog {
         BtnSimpan.setEnabled(akses.getpenilaian_medis_ralan_hemodialisa());
         BtnHapus.setEnabled(akses.getpenilaian_medis_ralan_hemodialisa());
         BtnEdit.setEnabled(akses.getpenilaian_medis_ralan_hemodialisa());
-        BtnEdit.setEnabled(akses.getpenilaian_medis_ralan_hemodialisa());
         if(akses.getjml2()>=1){
             KdDokter.setEditable(false);
             BtnDokter.setEnabled(false);

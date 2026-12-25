@@ -2369,6 +2369,7 @@ public final class RMSkriningInstrumenESAT extends javax.swing.JDialog {
         ESAT9.setSelectedIndex(0);
         ESAT10.setSelectedIndex(0);
         Kesimpulan.setText("Normal");
+        Catatan.setText("");
         Tanggal.setDate(new Date());
         ESAT1.requestFocus();
     } 

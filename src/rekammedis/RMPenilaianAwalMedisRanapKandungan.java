@@ -3444,6 +3444,7 @@ public final class RMPenilaianAwalMedisRanapKandungan extends javax.swing.JDialo
         Nadi.setText("");
         RR.setText("");
         Suhu.setText("");
+        SPO.setText("");
         BB.setText("");
         TB.setText("");
         Kepala.setSelectedIndex(0);

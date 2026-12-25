@@ -3560,7 +3560,6 @@ public final class RMCatatanPersalinan extends javax.swing.JDialog {
         BtnSimpan.setEnabled(akses.getcatatan_persalinan());
         BtnHapus.setEnabled(akses.getcatatan_persalinan());
         BtnEdit.setEnabled(akses.getcatatan_persalinan());
-        BtnEdit.setEnabled(akses.getcatatan_persalinan());
         if(akses.getjml2()>=1){
             KdPetugas.setEditable(false);
             BtnPetugas.setEnabled(false);

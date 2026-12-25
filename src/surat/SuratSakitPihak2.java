@@ -2051,6 +2051,9 @@ public final class SuratSakitPihak2 extends javax.swing.JDialog {
         TUmurBl.setText("0");
         TUmurHr.setText("0");
         AlamatPj.setText("");
+        cmbJk.setSelectedIndex(0);
+        cmbHubungan.setSelectedIndex(0);
+        cmbPekerjaan.setSelectedIndex(0);
         Instansi.setText("");
         bln_angka = "";
         bln_romawi = "";

@@ -70,7 +70,6 @@ public class DlgSOAPRalanAggotaTNI extends javax.swing.JDialog {
         );
         Document doc = kit.createDefaultDocument();
         LoadHTML.setDocument(doc);
-        LoadHTML.setDocument(doc);
         
         ChkInput.setSelected(false);
         isForm();

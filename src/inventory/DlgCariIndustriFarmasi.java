@@ -86,7 +86,6 @@ public final class DlgCariIndustriFarmasi extends javax.swing.JDialog {
         }
         tbKamar.setDefaultRenderer(Object.class, new WarnaTable());
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));
-        TCari.setDocument(new batasInput((byte)100).getKata(TCari));
     }    
 
 

@@ -579,7 +579,7 @@ public class GrafikPorsiDietPerTahun extends javax.swing.JDialog {
                                                 tabMode.getValueAt(r,2).toString()+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","Rekap Nota Pembayaran");
                         }
                
-                        Valid.MyReport("rptPorsiDietPerTahun.jasper","report","::[ Laporan Jumlah Porsi Diet Per Tahun ]::",param);
+                        Valid.MyReport("rptPorsiDietPertahun.jasper","report","::[ Laporan Jumlah Porsi Diet Per Tahun ]::",param);
                         break;
                 }
             }catch(Exception e){

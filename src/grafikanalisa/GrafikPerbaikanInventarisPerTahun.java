@@ -579,7 +579,7 @@ public class GrafikPerbaikanInventarisPerTahun extends javax.swing.JDialog {
                                                 tabMode.getValueAt(r,2).toString()+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","Rekap Nota Pembayaran");
                         }
                
-                        Valid.MyReport("rptPerbaikanInventarisPerTahun.jasper","report","::[ Laporan Jumlah Perbaikan Inventaris Per Tahun ]::",param);
+                        Valid.MyReport("rptPerbaikanInventarisPertahun.jasper","report","::[ Laporan Jumlah Perbaikan Inventaris Per Tahun ]::",param);
                         break;
                 }
             }catch(Exception e){

@@ -2137,7 +2137,6 @@ public final class RMHasilPemeriksaanOCT extends javax.swing.JDialog {
         BtnSimpan.setEnabled(akses.gethasil_pemeriksaan_oct());
         BtnHapus.setEnabled(akses.gethasil_pemeriksaan_oct());
         BtnEdit.setEnabled(akses.gethasil_pemeriksaan_oct());
-        BtnEdit.setEnabled(akses.gethasil_pemeriksaan_oct());
         if(akses.getjml2()>=1){
             KdDokter.setEditable(false);
             BtnDokter.setEnabled(false);

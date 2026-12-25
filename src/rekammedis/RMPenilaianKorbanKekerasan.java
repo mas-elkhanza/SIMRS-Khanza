@@ -2662,7 +2662,6 @@ public final class RMPenilaianKorbanKekerasan extends javax.swing.JDialog {
         BtnSimpan.setEnabled(akses.getpenilaian_korban_kekerasan());
         BtnHapus.setEnabled(akses.getpenilaian_korban_kekerasan());
         BtnEdit.setEnabled(akses.getpenilaian_korban_kekerasan());
-        BtnEdit.setEnabled(akses.getpenilaian_korban_kekerasan());
         if(akses.getjml2()>=1){
             KdDokter.setEditable(false);
             BtnDokter.setEnabled(false);

@@ -95,6 +95,7 @@ public final class DlgPermintaanRadiologi extends javax.swing.JDialog {
     private FileReader myObj;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+    private boolean sukses=true;
 
     /** Creates new form DlgPerawatan
      * @param parent
@@ -1873,7 +1874,7 @@ private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
             ChkJln.setSelected(false);
             try {                    
                 Sequel.AutoComitFalse();
-                //autoNomor();
+                sukses=true;
                 if(Sequel.menyimpantf2("permintaan_radiologi","?,?,?,?,?,?,?,?,?,?,?,?","No.Permintaan",12,new String[]{
                         TNoPermintaan.getText(),TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+""),
                         CmbJam.getSelectedItem()+":"+CmbMenit.getSelectedItem()+":"+CmbDetik.getSelectedItem(), 
@@ -1906,10 +1907,16 @@ private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                         } 
                         isReset();
                         emptTeks();
+                    }else{
+                        sukses=false;
                     }
                 }
                 Sequel.AutoComitTrue();
-                JOptionPane.showMessageDialog(null,"Proses simpan selesai...!");
+                if(sukses==true){
+                    JOptionPane.showMessageDialog(null,"Proses simpan selesai...!");
+                }else{
+                    JOptionPane.showMessageDialog(null,"Proses simpan gagal...!");
+                }
             } catch (Exception e) {
                 System.out.println(e);
             }    

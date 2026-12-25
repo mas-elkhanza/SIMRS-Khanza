@@ -6109,7 +6109,6 @@ public final class RMPenilaianAwalKeperawatanRalanGeriatri extends javax.swing.J
         BtnSimpan.setEnabled(akses.getpenilaian_awal_keperawatan_ralan_geriatri());
         BtnHapus.setEnabled(akses.getpenilaian_awal_keperawatan_ralan_geriatri());
         BtnEdit.setEnabled(akses.getpenilaian_awal_keperawatan_ralan_geriatri());
-        BtnEdit.setEnabled(akses.getpenilaian_awal_keperawatan_ralan_geriatri());
         BtnTambahMasalah.setEnabled(akses.getmaster_masalah_keperawatan_geriatri());  
         BtnTambahRencana.setEnabled(akses.getmaster_rencana_keperawatan_geriatri());  
         if(akses.getjml2()>=1){

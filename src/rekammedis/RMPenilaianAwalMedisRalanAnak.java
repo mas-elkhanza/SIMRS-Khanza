@@ -3009,6 +3009,7 @@ public final class RMPenilaianAwalMedisRalanAnak extends javax.swing.JDialog {
         Nadi.setText("");
         RR.setText("");
         Suhu.setText("");
+        SPO.setText("");
         BB.setText("");
         TB.setText("");
         Kepala.setSelectedIndex(0);
@@ -3022,7 +3023,6 @@ public final class RMPenilaianAwalMedisRalanAnak extends javax.swing.JDialog {
         Kulit.setSelectedIndex(0);
         KetFisik.setText("");
         KetLokalis.setText("");
-        Penunjang.setText("");
         Penunjang.setText("");
         Diagnosis.setText("");
         Tatalaksana.setText("");

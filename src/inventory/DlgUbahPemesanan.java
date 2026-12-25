@@ -915,7 +915,7 @@ private void BtnCari1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
 
 private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppBersihkanActionPerformed
             for(i=0;i<tbDokter.getRowCount();i++){ 
-                tbDokter.setValueAt(null,i,0);
+                tbDokter.setValueAt("",i,0);
                 tbDokter.setValueAt(0,i,8);
                 tbDokter.setValueAt(0,i,9);
                 tbDokter.setValueAt(0,i,10);
@@ -923,6 +923,7 @@ private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
                 tbDokter.setValueAt(0,i,12);
                 tbDokter.setValueAt(0,i,13);
             }
+            getData();
 }//GEN-LAST:event_ppBersihkanActionPerformed
 
 private void NoFakturKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_NoFakturKeyPressed
@@ -1061,7 +1062,8 @@ private void kdgudangKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                 case KeyEvent.VK_DELETE:
                     try {
                         if(tbDokter.getSelectedColumn()==0){
-                            tbDokter.setValueAt(null, tbDokter.getSelectedRow(),0);
+                            tbDokter.setValueAt("", tbDokter.getSelectedRow(),0);
+                            getData();
                         }else if(tbDokter.getSelectedColumn()==7){
                             tbDokter.setValueAt("", tbDokter.getSelectedRow(),7);
                         }else if(tbDokter.getSelectedColumn()==9){

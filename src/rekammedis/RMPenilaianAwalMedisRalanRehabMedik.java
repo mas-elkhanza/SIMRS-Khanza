@@ -3411,6 +3411,7 @@ public final class RMPenilaianAwalMedisRalanRehabMedik extends javax.swing.JDial
         Wicara.setText("");
         Akupuntur.setText("");
         Tatalainnya.setText("");
+        Frekuensiterapi.setText("");
         ChkFisioterapi.setSelected(false);
         ChkOkupasi.setSelected(false);
         ChkWicara.setSelected(false);
@@ -3552,7 +3553,6 @@ public final class RMPenilaianAwalMedisRalanRehabMedik extends javax.swing.JDial
     public void isCek(){
         BtnSimpan.setEnabled(akses.getpenilaian_medis_ralan_rehab_medik());
         BtnHapus.setEnabled(akses.getpenilaian_medis_ralan_rehab_medik());
-        BtnEdit.setEnabled(akses.getpenilaian_medis_ralan_rehab_medik());
         BtnEdit.setEnabled(akses.getpenilaian_medis_ralan_rehab_medik());
         if(akses.getjml2()>=1){
             KdDokter.setEditable(false);

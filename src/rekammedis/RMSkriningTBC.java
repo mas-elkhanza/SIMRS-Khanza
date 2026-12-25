@@ -3431,8 +3431,6 @@ public final class RMSkriningTBC extends javax.swing.JDialog {
                         KesimpulanHasilSkrining.setText("Terduga TBC");
                     }else if((BBTurun.getSelectedItem().toString().equals("Ya"))){
                         KesimpulanHasilSkrining.setText("Terduga TBC");
-                    }else if((BBTurun.getSelectedItem().toString().equals("Ya"))){
-                        KesimpulanHasilSkrining.setText("Terduga TBC");
                     }else if((Demam.getSelectedItem().toString().equals("Ya"))){
                         KesimpulanHasilSkrining.setText("Terduga TBC");
                     }else if((BerkeringatMalam.getSelectedItem().toString().equals("Ya"))){
@@ -3442,8 +3440,6 @@ public final class RMSkriningTBC extends javax.swing.JDialog {
                     }
                 }else if(RiwayatKontakTBC.getSelectedItem().toString().equals("Ya")){
                     if((Batuk.getSelectedItem().toString().equals("Tidak"))){
-                        KesimpulanHasilSkrining.setText("Kontak Erat");
-                    }else if((BBTurun.getSelectedItem().toString().equals("Tidak"))){
                         KesimpulanHasilSkrining.setText("Kontak Erat");
                     }else if((BBTurun.getSelectedItem().toString().equals("Tidak"))){
                         KesimpulanHasilSkrining.setText("Kontak Erat");

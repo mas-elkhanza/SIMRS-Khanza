@@ -5422,6 +5422,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         TPemeriksaan.setText("");
         TPenilaian.setText("");
         TAlergi.setText("");
+        LingkarPerut.setText("");
         TBerat.setText("");
         TTinggi.setText("");
         TNadi.setText("");

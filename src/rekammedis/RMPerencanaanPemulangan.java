@@ -2907,7 +2907,6 @@ public final class RMPerencanaanPemulangan extends javax.swing.JDialog {
         BtnSimpan.setEnabled(akses.getperencanaan_pemulangan());
         BtnHapus.setEnabled(akses.getperencanaan_pemulangan());
         BtnEdit.setEnabled(akses.getperencanaan_pemulangan());
-        BtnEdit.setEnabled(akses.getperencanaan_pemulangan());
         if(akses.getjml2()>=1){
             KdPetugas.setEditable(false);
             BtnPetugas.setEnabled(false);

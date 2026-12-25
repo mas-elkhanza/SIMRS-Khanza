@@ -2413,7 +2413,6 @@ public final class RMHasilPemeriksaanEKG extends javax.swing.JDialog {
         BtnSimpan.setEnabled(akses.gethasil_pemeriksaan_ekg());
         BtnHapus.setEnabled(akses.gethasil_pemeriksaan_ekg());
         BtnEdit.setEnabled(akses.gethasil_pemeriksaan_ekg());
-        BtnEdit.setEnabled(akses.gethasil_pemeriksaan_ekg());
         if(akses.getjml2()>=1){
             KdDokter.setEditable(false);
             BtnDokter.setEnabled(false);

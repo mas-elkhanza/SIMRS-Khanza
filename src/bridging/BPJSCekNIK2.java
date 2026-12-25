@@ -3250,7 +3250,6 @@ public final class BPJSCekNIK2 extends javax.swing.JDialog {
             ChkCari.setSelected(true);
             chkPolri.setSelected(false);
             chkTNI.setSelected(false);
-            chkTNI.setSelected(false);
             chkPolri.setSelected(false);     
             BtnGolonganPolri.setEnabled(false);
             BtnSatuanPolri.setEnabled(false);
@@ -6614,7 +6613,6 @@ public final class BPJSCekNIK2 extends javax.swing.JDialog {
             peserta="";      
             cekViaBPJS.tampil(nomorpeserta);
             if(cekViaBPJS.informasi.equals("OK")){
-                Valid.tabelKosong(tabMode);
                 Valid.tabelKosong(tabMode);             
                 tabMode.addRow(new Object[]{
                     "Nama",": "+cekViaBPJS.nama

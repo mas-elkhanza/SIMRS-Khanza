@@ -2421,6 +2421,7 @@ public final class RMSkriningKesehatanPenglihatan extends javax.swing.JDialog {
         RefraksiKiri.setSelectedIndex(0);
         RefraksiKanan.setSelectedIndex(0);
         RujukRefraksi.setSelectedIndex(0);
+        Kacamata.setSelectedIndex(0);
         KatarakKiri.setSelectedIndex(0);
         KatarakKanan.setSelectedIndex(0);
         RujukKatarak.setSelectedIndex(0);

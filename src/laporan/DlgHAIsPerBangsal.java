@@ -56,7 +56,6 @@ public class DlgHAIsPerBangsal extends javax.swing.JDialog {
                 ".isi4 td{font: 11px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"
         );
         Document doc = kit.createDefaultDocument();
-        LoadHTML.setDocument(doc);
         LoadHTML.setDocument(doc);        
     }
 

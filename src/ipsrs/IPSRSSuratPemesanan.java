@@ -1042,7 +1042,8 @@ private void btnPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FI
             }else if(evt.getKeyCode()==KeyEvent.VK_DELETE){
                 try {
                     if(tbDokter.getSelectedColumn()==0){
-                        tbDokter.setValueAt(null, tbDokter.getSelectedRow(),0);
+                        tbDokter.setValueAt("", tbDokter.getSelectedRow(),0);
+                        getData();
                     }else if(tbDokter.getSelectedColumn()==4){
                         tbDokter.setValueAt(0, tbDokter.getSelectedRow(),4);
                     }else if(tbDokter.getSelectedColumn()==6){
@@ -1056,7 +1057,8 @@ private void btnPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FI
                 try {
                     if(tbDokter.getSelectedColumn()==0){
                         if(tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString().equals("0")||tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString().equals("0.0")||tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString().equals("0,0")){
-                            tbDokter.setValueAt(null, tbDokter.getSelectedRow(),0);
+                            tbDokter.setValueAt("", tbDokter.getSelectedRow(),0);
+                            getData();
                         }
                     }else if(tbDokter.getSelectedColumn()==4){
                         if(tbDokter.getValueAt(tbDokter.getSelectedRow(),4).toString().equals("0")||tbDokter.getValueAt(tbDokter.getSelectedRow(),4).toString().equals("0.0")||tbDokter.getValueAt(tbDokter.getSelectedRow(),4).toString().equals("0,0")){

@@ -8340,6 +8340,7 @@ public final class RMPenilaianAwalKeperawatanKebidananRanap extends javax.swing.
         P.setText("");
         A.setText("");
         Hidup.setText("");
+        UsiaKehamilan.setText("");
         HPHT.setDate(new Date());
         UsiaHamil.setText("");
         TP.setDate(new Date());
@@ -8356,7 +8357,7 @@ public final class RMPenilaianAwalKeperawatanKebidananRanap extends javax.swing.
         BerhentiKB.setText("");
         AlasanBerhentiKB.setText("");
         RiwayatGenekologi.setSelectedIndex(0);
-        KebiasaanObat.setSelectedItem(0);
+        KebiasaanObat.setSelectedIndex(0);
         KebiasaanObatDiminum.setText("");
         KebiasaanMerokok.setSelectedIndex(0);
         KebiasaanJumlahRokok.setText("");
@@ -8715,7 +8716,6 @@ public final class RMPenilaianAwalKeperawatanKebidananRanap extends javax.swing.
     public void isCek(){
         BtnSimpan.setEnabled(akses.getpenilaian_awal_keperawatan_ranapkebidanan());
         BtnHapus.setEnabled(akses.getpenilaian_awal_keperawatan_ranapkebidanan());
-        BtnEdit.setEnabled(akses.getpenilaian_awal_keperawatan_ranapkebidanan());
         BtnEdit.setEnabled(akses.getpenilaian_awal_keperawatan_ranapkebidanan()); 
         if(akses.getjml2()>=1){
             KdPetugas.setEditable(false);

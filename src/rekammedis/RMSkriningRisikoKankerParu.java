@@ -2441,6 +2441,7 @@ public final class RMSkriningRisikoKankerParu extends javax.swing.JDialog {
         NilaiPernahParu.setText("1");
         TotalHasil.setText("9");
         HasilSkrining.setText("Risiko Ringan");
+        Keterangan.setText("");
         JenisKelamin.requestFocus();
     } 
 

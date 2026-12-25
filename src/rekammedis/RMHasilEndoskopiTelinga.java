@@ -3100,7 +3100,6 @@ public final class RMHasilEndoskopiTelinga extends javax.swing.JDialog {
         BtnSimpan.setEnabled(akses.gethasil_endoskopi_telinga());
         BtnHapus.setEnabled(akses.gethasil_endoskopi_telinga());
         BtnEdit.setEnabled(akses.gethasil_endoskopi_telinga());
-        BtnEdit.setEnabled(akses.gethasil_endoskopi_telinga());
         if(akses.getjml2()>=1){
             KdDokter.setEditable(false);
             BtnDokter.setEnabled(false);

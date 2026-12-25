@@ -2335,7 +2335,6 @@ public final class RMHasilTindakanESWL extends javax.swing.JDialog {
         BtnSimpan.setEnabled(akses.gethasil_tindakan_eswl());
         BtnHapus.setEnabled(akses.gethasil_tindakan_eswl());
         BtnEdit.setEnabled(akses.gethasil_tindakan_eswl());
-        BtnEdit.setEnabled(akses.gethasil_tindakan_eswl());
         if(akses.getjml2()>=1){
             KdDokter.setEditable(false);
             BtnDokter.setEnabled(false);

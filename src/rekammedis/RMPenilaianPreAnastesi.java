@@ -1712,8 +1712,6 @@ public final class RMPenilaianPreAnastesi extends javax.swing.JDialog {
             Valid.textKosong(Diagnosa,"Diagnosa");
         }else if(RencanaTindakan.getText().trim().equals("")){
             Valid.textKosong(RencanaTindakan,"Rencana Tindakan");
-        }else if(RencanaTindakan.getText().trim().equals("")){
-            Valid.textKosong(RencanaTindakan,"Rencana Tindakan");
         }else{
             if(akses.getkode().equals("Admin Utama")){
                 simpan();
@@ -1785,8 +1783,6 @@ public final class RMPenilaianPreAnastesi extends javax.swing.JDialog {
             Valid.textKosong(BtnDokter,"Dokter");
         }else if(Diagnosa.getText().trim().equals("")){
             Valid.textKosong(Diagnosa,"Diagnosa");
-        }else if(RencanaTindakan.getText().trim().equals("")){
-            Valid.textKosong(RencanaTindakan,"Rencana Tindakan");
         }else if(RencanaTindakan.getText().trim().equals("")){
             Valid.textKosong(RencanaTindakan,"Rencana Tindakan");
         }else{
@@ -3200,7 +3196,6 @@ public final class RMPenilaianPreAnastesi extends javax.swing.JDialog {
     public void isCek(){
         BtnSimpan.setEnabled(akses.getpenilaian_pre_anestesi());
         BtnHapus.setEnabled(akses.getpenilaian_pre_anestesi());
-        BtnEdit.setEnabled(akses.getpenilaian_pre_anestesi());
         BtnEdit.setEnabled(akses.getpenilaian_pre_anestesi());
         if(akses.getjml2()>=1){
             KdDokter.setEditable(false);

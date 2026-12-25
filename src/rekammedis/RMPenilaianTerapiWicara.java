@@ -3968,6 +3968,7 @@ public final class RMPenilaianTerapiWicara extends javax.swing.JDialog {
         MandibulaFisiologis.setText("");
         MaxillaFisiologis.setText("");
         DentalFisiologis.setText("");
+        FaringFisiologis.setText("");
         Menghisap.setText("");
         Mengunyah.setText("");
         Meniup.setText("");
@@ -3975,7 +3976,7 @@ public final class RMPenilaianTerapiWicara extends javax.swing.JDialog {
         Omisi.setText("");
         Distorsi.setText("");
         Adisi.setText("");
-        Resonasi.setSelectedItem(0);
+        Resonasi.setSelectedIndex(0);
         Nada.setSelectedIndex(0);
         Kualitas.setSelectedIndex(0);
         Kenyaringan.setSelectedIndex(0);
@@ -4108,7 +4109,6 @@ public final class RMPenilaianTerapiWicara extends javax.swing.JDialog {
     public void isCek(){
         BtnSimpan.setEnabled(akses.getpenilaian_terapi_wicara());
         BtnHapus.setEnabled(akses.getpenilaian_terapi_wicara());
-        BtnEdit.setEnabled(akses.getpenilaian_terapi_wicara());
         BtnEdit.setEnabled(akses.getpenilaian_terapi_wicara());
         if(akses.getjml2()>=1){
             KdPetugas.setEditable(false);

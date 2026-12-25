@@ -2703,7 +2703,6 @@ public final class RMPenilaianTambahanGeriatri extends javax.swing.JDialog {
         BtnSimpan.setEnabled(akses.getpenilaian_tambahan_pasien_geriatri());
         BtnHapus.setEnabled(akses.getpenilaian_tambahan_pasien_geriatri());
         BtnEdit.setEnabled(akses.getpenilaian_tambahan_pasien_geriatri());
-        BtnEdit.setEnabled(akses.getpenilaian_tambahan_pasien_geriatri());
         if(akses.getjml2()>=1){
             BtnPetugas.setEnabled(false);
             KdPetugas.setText(akses.getkode());

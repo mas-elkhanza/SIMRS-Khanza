@@ -2432,8 +2432,6 @@ public final class RMCatatanAnastesiSedasi extends javax.swing.JDialog {
             Valid.textKosong(DiagnosaPreBedah,"Diagnosa");
         }else if(Tindakan.getText().trim().equals("")){
             Valid.textKosong(Tindakan,"Rencana Tindakan");
-        }else if(Tindakan.getText().trim().equals("")){
-            Valid.textKosong(Tindakan,"Rencana Tindakan");
         }else{
             if(tbObat.getSelectedRow()>-1){
                 if(akses.getkode().equals("Admin Utama")){
@@ -4437,7 +4435,6 @@ public final class RMCatatanAnastesiSedasi extends javax.swing.JDialog {
     public void isCek(){
         BtnSimpan.setEnabled(akses.getcatatan_anestesi_sedasi());
         BtnHapus.setEnabled(akses.getcatatan_anestesi_sedasi());
-        BtnEdit.setEnabled(akses.getcatatan_anestesi_sedasi());
         BtnEdit.setEnabled(akses.getcatatan_anestesi_sedasi());
         if(akses.getjml2()>=1){
             KdDokterAnestesi.setEditable(false);

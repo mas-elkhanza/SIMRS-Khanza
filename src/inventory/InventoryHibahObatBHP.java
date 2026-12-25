@@ -1019,7 +1019,8 @@ private void btnGudangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                 case KeyEvent.VK_DELETE:
                     try {
                         if(tbDokter.getSelectedColumn()==0){
-                            tbDokter.setValueAt(null, tbDokter.getSelectedRow(),0);
+                            tbDokter.setValueAt("", tbDokter.getSelectedRow(),0);
+                            getData();
                         }else if(tbDokter.getSelectedColumn()==6){
                             tbDokter.setValueAt("", tbDokter.getSelectedRow(),6);
                         }else if(tbDokter.getSelectedColumn()==8){

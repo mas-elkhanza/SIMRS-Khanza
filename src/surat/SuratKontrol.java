@@ -2547,6 +2547,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
         Rtl2.setText("");
         Terapi.setText("");
         Diagnosa.setText("");
+        Status.setSelectedIndex(0);
         TanggalSurat.setDate(new Date());
         TanggalSurat.requestFocus();
         isNomer();

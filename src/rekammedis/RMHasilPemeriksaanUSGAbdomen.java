@@ -2432,9 +2432,14 @@ public final class RMHasilPemeriksaanUSGAbdomen extends javax.swing.JDialog {
         KirimanDari.setText("");
         DiagnosaKlinis.setText("");
         Esofagus.setText("");
-        Colon.setText("");
+        Gaster.setText("");
         Colon.setText("");
         Hepar.setText("");
+        GallBlader.setText("");
+        Lien.setText("");
+        Pancreas.setText("");
+        GinjalDextra.setText("");
+        GinjalSinistra.setText("");
         Kesimpulan.setText("");
         Tanggal.setDate(new Date());
         TabRawat.setSelectedIndex(0);
@@ -2505,7 +2510,6 @@ public final class RMHasilPemeriksaanUSGAbdomen extends javax.swing.JDialog {
     public void isCek(){
         BtnSimpan.setEnabled(akses.gethasil_usg_gynecologi());
         BtnHapus.setEnabled(akses.gethasil_usg_gynecologi());
-        BtnEdit.setEnabled(akses.gethasil_usg_gynecologi());
         BtnEdit.setEnabled(akses.gethasil_usg_gynecologi());
         if(akses.getjml2()>=1){
             KdDokter.setEditable(false);

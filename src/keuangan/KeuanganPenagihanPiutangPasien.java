@@ -2665,9 +2665,9 @@ private void MnDetailPiutangActionPerformed(java.awt.event.ActionEvent evt) {//G
 
     private void BtnAllActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnAllActionPerformed
         TCari.setText("");
-        cmbStatus.setSelectedItem(0);
         kdpenjab.setText("");
         nmpenjab.setText("");
+        cmbStatus.setSelectedIndex(0);
         TabRawatMouseClicked(null);
     }//GEN-LAST:event_BtnAllActionPerformed
 

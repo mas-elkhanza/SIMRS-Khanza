@@ -2353,7 +2353,6 @@ public final class RMPenilaianPasienPenyakitMenular extends javax.swing.JDialog 
         BtnSimpan.setEnabled(akses.getpenilaian_pasien_penyakit_menular());
         BtnHapus.setEnabled(akses.getpenilaian_pasien_penyakit_menular());
         BtnEdit.setEnabled(akses.getpenilaian_pasien_penyakit_menular());
-        BtnEdit.setEnabled(akses.getpenilaian_pasien_penyakit_menular());
         if(akses.getjml2()>=1){
             KdDokter.setEditable(false);
             BtnDokter.setEnabled(false);

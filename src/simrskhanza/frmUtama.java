@@ -8374,7 +8374,6 @@ public class frmUtama extends javax.swing.JFrame {
                 MnGantiPassword.setEnabled(false);
                 MnPengajuanCutiPegawai.setEnabled(false);        
                 akses.setpenjualan_obatfalse();
-                akses.setpenjualan_obatfalse();
                 akses.setutd_penyerahan_darahfalse();
                 akses.setresep_dokterfalse();
                 akses.setresep_obatfalse();

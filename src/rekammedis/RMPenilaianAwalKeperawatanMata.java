@@ -5304,6 +5304,10 @@ public final class RMPenilaianAwalKeperawatanMata extends javax.swing.JDialog {
         Nilai1.setSelectedIndex(0);
         SG2.setSelectedIndex(0);
         Nilai2.setSelectedIndex(0);
+        SG3.setSelectedIndex(0);
+        Nilai3.setSelectedIndex(0);
+        SG4.setSelectedIndex(0);
+        Nilai4.setSelectedIndex(0);
         TotalHasil.setText("0");
         Nyeri.setSelectedIndex(0);
         Provokes.setSelectedIndex(0);
@@ -5523,7 +5527,6 @@ public final class RMPenilaianAwalKeperawatanMata extends javax.swing.JDialog {
     public void isCek(){
         BtnSimpan.setEnabled(akses.getpenilaian_awal_keperawatan_mata());
         BtnHapus.setEnabled(akses.getpenilaian_awal_keperawatan_mata());
-        BtnEdit.setEnabled(akses.getpenilaian_awal_keperawatan_mata());
         BtnEdit.setEnabled(akses.getpenilaian_awal_keperawatan_mata());
         BtnTambahMasalah.setEnabled(akses.getmaster_masalah_keperawatan_mata());  
         if(akses.getjml2()>=1){

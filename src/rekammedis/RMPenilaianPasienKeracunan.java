@@ -2914,7 +2914,6 @@ public final class RMPenilaianPasienKeracunan extends javax.swing.JDialog {
         BtnSimpan.setEnabled(akses.getpenilaian_pasien_keracunan());
         BtnHapus.setEnabled(akses.getpenilaian_pasien_keracunan());
         BtnEdit.setEnabled(akses.getpenilaian_pasien_keracunan());
-        BtnEdit.setEnabled(akses.getpenilaian_pasien_keracunan());
         if(akses.getjml2()>=1){
             KdDokter.setEditable(false);
             BtnDokter.setEnabled(false);

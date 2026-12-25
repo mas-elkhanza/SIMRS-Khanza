@@ -10094,7 +10094,6 @@ public final class RMPenilaianAwalKeperawatanRanapBayiAnak extends javax.swing.J
     public void isCek(){
         BtnSimpan.setEnabled(akses.getpenilaian_awal_keperawatan_ranap_bayi());
         BtnHapus.setEnabled(akses.getpenilaian_awal_keperawatan_ranap_bayi());
-        BtnEdit.setEnabled(akses.getpenilaian_awal_keperawatan_ranap_bayi());
         BtnEdit.setEnabled(akses.getpenilaian_awal_keperawatan_ranap_bayi()); 
         BtnTambahMasalah.setEnabled(akses.getmaster_masalah_keperawatan_anak()); 
         BtnTambahRencana.setEnabled(akses.getmaster_rencana_keperawatan_anak()); 

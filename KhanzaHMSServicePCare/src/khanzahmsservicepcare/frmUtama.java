@@ -484,7 +484,7 @@ public class frmUtama extends javax.swing.JFrame {
                                     if(nameNode.path("code").asText().equals("201")){
                                         response = mapper.readTree(api.Decrypt(root.path("response").asText(),utc)).path("message");   
                                         if(Sequel.cariInteger("select count(no_rawat) from pemeriksaan_ralan where no_rawat=?",rs.getString("no_rawat"))<=0){
-                                            Sequel.menyimpan2("pemeriksaan_ralan","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?",21,new String[]{
+                                            Sequel.menyimpan2("pemeriksaan_ralan","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','',''",21,new String[]{
                                                 rs.getString("no_rawat"),rs.getString("tglDaftar"),Sequel.cariIsi("select current_time()"),
                                                 "",rs.getString("sistole")+"/"+rs.getString("diastole"),rs.getString("heartRate"),rs.getString("respRate"),
                                                 rs.getString("tinggiBadan"),rs.getString("beratBadan"),"","","Compos Mentis", rs.getString("keluhan"),"","",rs.getString("lingkar_perut"),

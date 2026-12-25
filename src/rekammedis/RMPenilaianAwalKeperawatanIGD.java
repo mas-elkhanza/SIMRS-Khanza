@@ -5493,7 +5493,6 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
         BtnSimpan.setEnabled(akses.getpenilaian_awal_keperawatan_igd());
         BtnHapus.setEnabled(akses.getpenilaian_awal_keperawatan_igd());
         BtnEdit.setEnabled(akses.getpenilaian_awal_keperawatan_igd());
-        BtnEdit.setEnabled(akses.getpenilaian_awal_keperawatan_igd());
         BtnTambahMasalah.setEnabled(akses.getmaster_masalah_keperawatan_igd());  
         BtnTambahRencana.setEnabled(akses.getmaster_rencana_keperawatan_igd()); 
         if(akses.getjml2()>=1){

@@ -536,7 +536,7 @@ public final class LaporanRekapKunjunganRuangPerTahun extends javax.swing.JDialo
                             }
                         }
 
-                        Valid.MyReportqry("rptRekapKunjunganRuangPerTahun.jasper","report","::[ Laporan Rekap Kunjungan Ruang Per Tahun ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
+                        Valid.MyReportqry("rptRekapKunjunganRuangPertahun.jasper","report","::[ Laporan Rekap Kunjungan Ruang Per Tahun ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
                         break;
                 }
             }catch(Exception e){

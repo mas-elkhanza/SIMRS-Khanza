@@ -2304,6 +2304,9 @@ public final class SuratPermintaanBinrohtal extends javax.swing.JDialog {
         Tanggal.setDate(new Date());
         KodeDokter.setText("");
         NamaDokter.setText("");
+        cmbJnsPelayanan.setSelectedIndex(0);
+        cmbJnsPermintaan.setSelectedIndex(0);
+        PelayananLainnya.setText("");
         ResponLainnya.setText("");
         cmbRespon.setSelectedIndex(0);
         Keterangan.setText("");

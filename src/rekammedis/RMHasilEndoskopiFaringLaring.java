@@ -2637,7 +2637,6 @@ public final class RMHasilEndoskopiFaringLaring extends javax.swing.JDialog {
         BtnSimpan.setEnabled(akses.gethasil_endoskopi_faring_laring());
         BtnHapus.setEnabled(akses.gethasil_endoskopi_faring_laring());
         BtnEdit.setEnabled(akses.gethasil_endoskopi_faring_laring());
-        BtnEdit.setEnabled(akses.gethasil_endoskopi_faring_laring());
         if(akses.getjml2()>=1){
             KdDokter.setEditable(false);
             BtnDokter.setEnabled(false);

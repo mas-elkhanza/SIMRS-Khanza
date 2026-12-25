@@ -579,7 +579,7 @@ public class GrafikPeristiwaK3PerBulan extends javax.swing.JDialog {
                                                 tabMode.getValueAt(r,2).toString()+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","Rekap Nota Pembayaran");
                         }
                
-                        Valid.MyReport("rptPeristiwaK3PerBulan.jasper","report","::[ Laporan Jumlah Peristiwa K3 Per Bulan ]::",param);
+                        Valid.MyReport("rptPeristiwaK3Perbulan.jasper","report","::[ Laporan Jumlah Peristiwa K3 Per Bulan ]::",param);
                         break;
                 }
             }catch(Exception e){

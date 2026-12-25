@@ -2105,6 +2105,8 @@ public final class RMSkriningKesehatanGigiMulutLansia extends javax.swing.JDialo
         PolaMakan.setSelectedIndex(0);
         SikatGigi.setSelectedIndex(0);
         GigiPalsu.setSelectedIndex(0);
+        GigiBerfungsi.setSelectedIndex(0);
+        MukosaMulut.setSelectedIndex(0);
         HasilSkrining.setText("");
         Keterangan.setText("");
         Tanggal.setDate(new Date());

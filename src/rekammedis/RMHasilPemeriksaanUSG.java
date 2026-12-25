@@ -2653,7 +2653,6 @@ public final class RMHasilPemeriksaanUSG extends javax.swing.JDialog {
         BtnSimpan.setEnabled(akses.gethasil_pemeriksaan_usg());
         BtnHapus.setEnabled(akses.gethasil_pemeriksaan_usg());
         BtnEdit.setEnabled(akses.gethasil_pemeriksaan_usg());
-        BtnEdit.setEnabled(akses.gethasil_pemeriksaan_usg());
         if(akses.getjml2()>=1){
             KdDokter.setEditable(false);
             BtnDokter.setEnabled(false);

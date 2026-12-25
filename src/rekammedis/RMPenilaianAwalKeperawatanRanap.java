@@ -10082,7 +10082,6 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
     public void isCek(){
         BtnSimpan.setEnabled(akses.getpenilaian_awal_keperawatan_ranap());
         BtnHapus.setEnabled(akses.getpenilaian_awal_keperawatan_ranap());
-        BtnEdit.setEnabled(akses.getpenilaian_awal_keperawatan_ranap());
         BtnEdit.setEnabled(akses.getpenilaian_awal_keperawatan_ranap()); 
         BtnTambahMasalah.setEnabled(akses.getmaster_masalah_keperawatan()); 
         BtnTambahRencana.setEnabled(akses.getmaster_rencana_keperawatan()); 

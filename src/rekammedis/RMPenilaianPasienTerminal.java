@@ -1280,8 +1280,6 @@ public final class RMPenilaianPasienTerminal extends javax.swing.JDialog {
             Valid.textKosong(Suhu,"Suhu");
         }else if(SPO.getText().trim().equals("")){
             Valid.textKosong(SPO,"SpO2");
-        }else if(Suhu.getText().trim().equals("")){
-            Valid.textKosong(Suhu,"Suhu");
         }else{
             if(Sequel.menyimpantf("penilaian_pasien_terminal","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','',''","Data",17,new String[]{
                 TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),
@@ -1366,8 +1364,6 @@ public final class RMPenilaianPasienTerminal extends javax.swing.JDialog {
             Valid.textKosong(Suhu,"Suhu");
         }else if(SPO.getText().trim().equals("")){
             Valid.textKosong(SPO,"SpO2");
-        }else if(Suhu.getText().trim().equals("")){
-            Valid.textKosong(Suhu,"Suhu");
         }else{
             if(tbObat.getSelectedRow()>-1){
                 if(akses.getkode().equals("Admin Utama")){
@@ -2340,7 +2336,7 @@ public final class RMPenilaianPasienTerminal extends javax.swing.JDialog {
         RPS.setText("");
         RPD.setText("");
         KeadaanUmum.setSelectedIndex(0);
-        Kesadaran.setSelectedItem(0);
+        Kesadaran.setSelectedIndex(0);
         TD.setText("");
         Nadi.setText("");
         Suhu.setText("");

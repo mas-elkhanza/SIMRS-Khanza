@@ -132,7 +132,6 @@ public final class DlgJnsPerawatanRadiologi extends javax.swing.JDialog {
         BagianRs.setDocument(new batasInput((int)15).getOnlyAngka(BagianRs));
         JMPerujuk.setDocument(new batasInput((int)15).getOnlyAngka(JMPerujuk));
         Bhp.setDocument(new batasInput((int)15).getOnlyAngka(Bhp));
-        Bhp.setDocument(new batasInput((int)15).getOnlyAngka(Bhp));
         KSO.setDocument(new batasInput((int)15).getOnlyAngka(KSO));      
         JMDokter.setDocument(new batasInput((int)15).getOnlyAngka(JMDokter));
         JMLaborat.setDocument(new batasInput((int)15).getOnlyAngka(JMLaborat));

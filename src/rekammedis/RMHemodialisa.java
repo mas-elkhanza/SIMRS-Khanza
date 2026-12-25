@@ -1034,9 +1034,7 @@ public final class RMHemodialisa extends javax.swing.JDialog {
         }else if(THb.getText().trim().equals("")){
             Valid.textKosong(THb,"Hb");
         }else if(THbsag.getText().trim().equals("")){
-            Valid.textKosong(THbsag,"Hbasg");
-        }else if(THb.getText().trim().equals("")){
-            Valid.textKosong(THb,"Hb");
+            Valid.textKosong(THbsag,"Hbsag");
         }else if(TCreatinin.getText().trim().equals("")){
             Valid.textKosong(TCreatinin,"Creatinin");
         }else if(THIV.getText().trim().equals("")){
@@ -1132,9 +1130,7 @@ public final class RMHemodialisa extends javax.swing.JDialog {
         }else if(THb.getText().trim().equals("")){
             Valid.textKosong(THb,"Hb");
         }else if(THbsag.getText().trim().equals("")){
-            Valid.textKosong(THbsag,"Hbasg");
-        }else if(THb.getText().trim().equals("")){
-            Valid.textKosong(THb,"Hb");
+            Valid.textKosong(THbsag,"Hbsag");
         }else if(TCreatinin.getText().trim().equals("")){
             Valid.textKosong(TCreatinin,"Creatinin");
         }else if(THIV.getText().trim().equals("")){

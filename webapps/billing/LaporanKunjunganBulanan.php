@@ -34,7 +34,7 @@
                      while($baris = mysqli_fetch_array($hasil)) { 
                                        $lama=$lama+getOne("select count(reg_periksa.no_rawat) from reg_periksa where reg_periksa.tgl_registrasi like '%$baris[0]%' and reg_periksa.stts_daftar='Lama'");
                                        $baru=$baru+getOne("select count(reg_periksa.no_rawat) from reg_periksa where reg_periksa.tgl_registrasi like '%$baris[0]%' and reg_periksa.stts_daftar='Baru'");
-                                       $total=$total+getOne("select count(reg_periksa.no_rawat) from reg_periksa where treg_periksa.gl_registrasi like '%$baris[0]%'");
+                                       $total=$total+getOne("select count(reg_periksa.no_rawat) from reg_periksa where reg_periksa.tgl_registrasi like '%$baris[0]%'");
                        echo "<tr class='isi15'>
                                <td>$i &nbsp;</td>
                                <td>".konversiBulan(substr($baris[0],5,2))."&nbsp;</td>

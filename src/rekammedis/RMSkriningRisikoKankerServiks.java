@@ -2273,6 +2273,9 @@ public final class RMSkriningRisikoKankerServiks extends javax.swing.JDialog {
         Anamnesis5.setSelectedIndex(0);
         Anamnesis6.setSelectedIndex(0);
         Anamnesis7.setSelectedIndex(0);
+        RiwayatPenyakitKeluarga.setSelectedIndex(0);
+        RiwayatPenyakitSendiri.setSelectedIndex(0);
+        HasilPemeriksaanIVA.setSelectedIndex(0);
         HasilSkrining.setText("");
         Keterangan.setText("");
         Tanggal.setDate(new Date());

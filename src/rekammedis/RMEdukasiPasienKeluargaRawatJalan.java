@@ -2698,7 +2698,7 @@ public final class RMEdukasiPasienKeluargaRawatJalan extends javax.swing.JDialog
         KeteranganPenerjemah.setText("");
         BahasaIsyarat.setSelectedIndex(0);
         KeteranganBahasa.setText("");
-        CaraBelajar.setSelectedItem(0);
+        CaraBelajar.setSelectedIndex(0);
         HambatanBelajar.setSelectedIndex(0);
         KeteranganHambatanBelajar.setText("");
         KemampuanBelajar.setSelectedIndex(0);

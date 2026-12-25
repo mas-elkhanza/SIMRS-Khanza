@@ -11232,7 +11232,6 @@ public final class RMPenilaianAwalKeperawatanRanapNeonatus extends javax.swing.J
     public void isCek(){
         BtnSimpan.setEnabled(akses.getpenilaian_awal_keperawatan_ranap_neonatus());
         BtnHapus.setEnabled(akses.getpenilaian_awal_keperawatan_ranap_neonatus());
-        BtnEdit.setEnabled(akses.getpenilaian_awal_keperawatan_ranap_neonatus());
         BtnEdit.setEnabled(akses.getpenilaian_awal_keperawatan_ranap_neonatus()); 
         BtnTambahMasalah.setEnabled(akses.getmaster_masalah_keperawatan_neonatus()); 
         BtnTambahRencana.setEnabled(akses.getmaster_rencana_keperawatan_neonatus()); 

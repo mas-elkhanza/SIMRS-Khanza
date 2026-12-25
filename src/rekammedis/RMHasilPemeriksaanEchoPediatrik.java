@@ -3033,6 +3033,8 @@ public final class RMHasilPemeriksaanEchoPediatrik extends javax.swing.JDialog {
         IVSS.setText("");
         LVPWdextra.setText("");
         LVPWsinistra.setText("");
+        EjectionFraction.setText("");
+        FractionShotening.setText("");
         LVIDdextra.setText("");
         LVIDsinistra.setText("");
         Dopler.setText("");
@@ -3119,7 +3121,6 @@ public final class RMHasilPemeriksaanEchoPediatrik extends javax.swing.JDialog {
     public void isCek(){
         BtnSimpan.setEnabled(akses.gethasil_pemeriksaan_echo_pediatrik());
         BtnHapus.setEnabled(akses.gethasil_pemeriksaan_echo_pediatrik());
-        BtnEdit.setEnabled(akses.gethasil_pemeriksaan_echo_pediatrik());
         BtnEdit.setEnabled(akses.gethasil_pemeriksaan_echo_pediatrik());
         if(akses.getjml2()>=1){
             KdDokter.setEditable(false);

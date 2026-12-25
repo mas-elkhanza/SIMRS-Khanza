@@ -1337,14 +1337,12 @@ public final class RMSkriningMPPFormA extends javax.swing.JDialog {
             Valid.textKosong(TDiagnosis,"Diagnosis");
         }else if(TKelompok.getText().trim().equals("")){
             Valid.textKosong(TKelompok,"Kelompok Resiko");
-        }else if(Perencanaan.getText().trim().equals("")){
-            Valid.textKosong(Perencanaan,"Riwayat Penyakit Dahulu");
         }else if(Assemen.getText().trim().equals("")){
-            Valid.textKosong(Assemen,"Riwayat Penyakit Keluarga");
+            Valid.textKosong(Assemen,"Assesmen");
         }else if(Identifikasi.getText().trim().equals("")){
-            Valid.textKosong(Identifikasi,"Riwayat Pengobatan");
+            Valid.textKosong(Identifikasi,"Identifikasi");
         }else if(Perencanaan.getText().trim().equals("")){
-            Valid.textKosong(Perencanaan,"Lokasi");
+            Valid.textKosong(Perencanaan,"Perencanaan");
         }else if(NmPetugas.getText().trim().equals("")){
             Valid.textKosong(BtnPetugas,"Petugas");
         }else if(TDokter1.getText().trim().equals("")){
@@ -1417,14 +1415,12 @@ public final class RMSkriningMPPFormA extends javax.swing.JDialog {
             Valid.textKosong(TDiagnosis,"Diagnosis");
         }else if(TKelompok.getText().trim().equals("")){
             Valid.textKosong(TKelompok,"Kelompok Resiko");
-        }else if(Perencanaan.getText().trim().equals("")){
-            Valid.textKosong(Perencanaan,"Riwayat Penyakit Dahulu");
         }else if(Assemen.getText().trim().equals("")){
-            Valid.textKosong(Assemen,"Riwayat Penyakit Keluarga");
+            Valid.textKosong(Assemen,"Assesmen");
         }else if(Identifikasi.getText().trim().equals("")){
-            Valid.textKosong(Identifikasi,"Riwayat Pengobatan");
+            Valid.textKosong(Identifikasi,"Identifikasi");
         }else if(Perencanaan.getText().trim().equals("")){
-            Valid.textKosong(Perencanaan,"Lokasi");
+            Valid.textKosong(Perencanaan,"Perencanaan");
         }else if(NmPetugas.getText().trim().equals("")){
             Valid.textKosong(BtnPetugas,"Petugas");
         }else if(TDokter1.getText().trim().equals("")){

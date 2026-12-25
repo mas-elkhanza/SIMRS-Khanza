@@ -1652,6 +1652,7 @@ public final class SuratBebasTato extends javax.swing.JDialog {
         TNoRM.setText("");
         TPasien.setText("");
         NoSurat.setText("");
+        HasilPeriksa.setSelectedIndex(0);
         Keperluan.setText("");
         TanggalPeriksa.setDate(new Date());
         Valid.autoNomer3("select ifnull(MAX(CONVERT(RIGHT(surat_bebas_tato.no_surat,3),signed)),0) from surat_bebas_tato where surat_bebas_tato.tanggalperiksa='"+Valid.SetTgl(TanggalPeriksa.getSelectedItem()+"")+"' ",

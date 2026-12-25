@@ -2327,7 +2327,6 @@ public final class RMHasilPemeriksaanEcho extends javax.swing.JDialog {
         BtnSimpan.setEnabled(akses.gethasil_pemeriksaan_echo());
         BtnHapus.setEnabled(akses.gethasil_pemeriksaan_echo());
         BtnEdit.setEnabled(akses.gethasil_pemeriksaan_echo());
-        BtnEdit.setEnabled(akses.gethasil_pemeriksaan_echo());
         if(akses.getjml2()>=1){
             KdDokter.setEditable(false);
             BtnDokter.setEnabled(false);

@@ -3836,6 +3836,7 @@ public final class K3RSPeristiwa extends javax.swing.JDialog {
         Usia.setText("");
         Jabatan.setText("");
         LT.setText("0");
+        Kategori.setSelectedIndex(0);
         KdJenisCidera.setText("");
         NmJenisCidera.setText("");
         KdJenisLuka.setText("");
@@ -3853,7 +3854,7 @@ public final class K3RSPeristiwa extends javax.swing.JDialog {
         BidangPelapor.setText("");
         DepartemenPelapor.setText("");
         BarangBukti.setSelectedIndex(0);
-        JenisTindakan.setSelectedItem(0);
+        JenisTindakan.setSelectedIndex(0);
         Rencana.setText("");
         Wewenang.setText("");
         Catatan.setText("");

@@ -573,7 +573,7 @@ public class PanelDiagnosa extends widget.panelisi {
             if(akses.getpenyakit()==true){
                 btnTambahPenyakitActionPerformed(null);
             }
-        }else if(evt.getKeyCode()==KeyEvent.VK_UP){
+        }else if(evt.getKeyCode()==KeyEvent.VK_DOWN){
             tbDiagnosa.requestFocus();
         }
     }//GEN-LAST:event_DiagnosaKeyPressed
@@ -600,7 +600,7 @@ public class PanelDiagnosa extends widget.panelisi {
             if(akses.geticd9()==true){
                 btnTambahProsedurActionPerformed(null);
             }
-        }else if(evt.getKeyCode()==KeyEvent.VK_UP){
+        }else if(evt.getKeyCode()==KeyEvent.VK_DOWN){
             tbProsedur.requestFocus();
         }
     }//GEN-LAST:event_ProsedurKeyPressed

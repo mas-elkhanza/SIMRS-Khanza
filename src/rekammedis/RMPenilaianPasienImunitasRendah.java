@@ -2178,7 +2178,6 @@ public final class RMPenilaianPasienImunitasRendah extends javax.swing.JDialog {
         BtnSimpan.setEnabled(akses.getpenilaian_pasien_imunitas_rendah());
         BtnHapus.setEnabled(akses.getpenilaian_pasien_imunitas_rendah());
         BtnEdit.setEnabled(akses.getpenilaian_pasien_imunitas_rendah());
-        BtnEdit.setEnabled(akses.getpenilaian_pasien_imunitas_rendah());
         if(akses.getjml2()>=1){
             KdDokter.setEditable(false);
             BtnDokter.setEnabled(false);

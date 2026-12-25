@@ -2538,6 +2538,8 @@ public final class RMSkriningNutrisiAnak extends javax.swing.JDialog {
         Nilai4.setText("0");
         TotalHasil.setText("0");
         LabelSkrining.setText("Risiko Rendah");
+        Lapor.setSelectedIndex(0);
+        KetLapor.setText("");
         BB.requestFocus();
     } 
 

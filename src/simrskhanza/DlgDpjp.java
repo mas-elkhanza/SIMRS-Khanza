@@ -1087,7 +1087,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
             if(akses.getdokter()==true){
                 btnTarifActionPerformed(null);
             }
-        }else if(evt.getKeyCode()==KeyEvent.VK_UP){
+        }else if(evt.getKeyCode()==KeyEvent.VK_DOWN){
             tbDiagnosa.requestFocus();
         }else if(evt.getKeyCode()==KeyEvent.VK_PAGE_DOWN){
             BtnSimpan.requestFocus();

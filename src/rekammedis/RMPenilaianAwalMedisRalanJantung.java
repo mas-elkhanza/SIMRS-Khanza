@@ -3073,6 +3073,7 @@ public final class RMPenilaianAwalMedisRalanJantung extends javax.swing.JDialog 
         Nyeri.setText("");
         StatusNutrisi.setText("");
         TB.setText("");
+        Keadaan.setSelectedIndex(0);
         Jantung.setSelectedIndex(2);
         Paru.setSelectedIndex(2);
         Ekstrimitas.setSelectedIndex(2);

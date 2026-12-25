@@ -579,7 +579,7 @@ public class GrafikMeninggalPerBulan extends javax.swing.JDialog {
                                                 tabMode.getValueAt(r,2).toString()+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","Rekap Nota Pembayaran");
                         }
                
-                        Valid.MyReport("rptMeninggalPerBulan.jasper","report","::[ Laporan Jumlah Pasien Meninggal Per Bulan ]::",param);
+                        Valid.MyReport("rptMeninggalPerbulan.jasper","report","::[ Laporan Jumlah Pasien Meninggal Per Bulan ]::",param);
                         break;
                 }
             }catch(Exception e){

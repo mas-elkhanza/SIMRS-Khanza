@@ -132,9 +132,10 @@
                     $i++;
                 }
                 
-                if($i==0){
-                    $resepnonracikan=bukaquery("select databarang.nama_brng,detailpiutang.aturan_pakai,detailpiutang.jml,kodesatuan.satuan
-                            from detailpiutang inner join bridging_resep_apotek_bpjs on bridging_resep_apotek_bpjs.no_sep_apotek=detailpiutang.nota_piutang  
+                if($i==1){
+                    $resepnonracikan=bukaquery("select databarang.nama_brng,detailpiutang.aturan_pakai,detailpiutang.jumlah as jml,kodesatuan.satuan
+                            from detailpiutang inner join bridging_resep_apotek_bpjs on bridging_resep_apotek_bpjs.no_sep_apotek=detailpiutang.nota_piutang
+                            inner join databarang on databarang.kode_brng=detailpiutang.kode_brng inner join kodesatuan on kodesatuan.kode_sat=detailpiutang.kode_sat
                             where bridging_resep_apotek_bpjs.no_resep='$noresep'");
                     while($barisresepnonracikan = mysqli_fetch_array($resepnonracikan)) {
                         echo "<tr class='text-dark'>

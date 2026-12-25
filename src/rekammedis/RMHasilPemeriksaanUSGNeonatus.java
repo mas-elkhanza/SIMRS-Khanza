@@ -2324,7 +2324,6 @@ public final class RMHasilPemeriksaanUSGNeonatus extends javax.swing.JDialog {
         BtnSimpan.setEnabled(akses.gethasil_usg_neonatus());
         BtnHapus.setEnabled(akses.gethasil_usg_neonatus());
         BtnEdit.setEnabled(akses.gethasil_usg_neonatus());
-        BtnEdit.setEnabled(akses.gethasil_usg_neonatus());
         if(akses.getjml2()>=1){
             KdDokter.setEditable(false);
             BtnDokter.setEnabled(false);

@@ -5123,7 +5123,6 @@ public final class RMPenilaianAwalKeperawatanGigi extends javax.swing.JDialog {
         BtnSimpan.setEnabled(akses.getpenilaian_awal_keperawatan_gigi());
         BtnHapus.setEnabled(akses.getpenilaian_awal_keperawatan_gigi());
         BtnEdit.setEnabled(akses.getpenilaian_awal_keperawatan_gigi());
-        BtnEdit.setEnabled(akses.getpenilaian_awal_keperawatan_gigi());
         BtnTambahMasalah.setEnabled(akses.getmaster_masalah_keperawatan_gigi());  
         BtnTambahRencana.setEnabled(akses.getmaster_rencana_keperawatan_gigi()); 
         if(akses.getjml2()>=1){

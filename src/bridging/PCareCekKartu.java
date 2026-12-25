@@ -3313,7 +3313,6 @@ public final class PCareCekKartu extends javax.swing.JDialog {
             ChkCari.setSelected(true);
             chkPolri.setSelected(false);
             chkTNI.setSelected(false);
-            chkTNI.setSelected(false);
             chkPolri.setSelected(false);     
             BtnGolonganPolri.setEnabled(false);
             BtnSatuanPolri.setEnabled(false);

@@ -2366,7 +2366,6 @@ public final class SuratPernyataanMemilihDPJP extends javax.swing.JDialog {
         BtnSimpan.setEnabled(akses.getsurat_pernyataan_memilih_dpjp());
         BtnHapus.setEnabled(akses.getsurat_pernyataan_memilih_dpjp());
         BtnEdit.setEnabled(akses.getsurat_pernyataan_memilih_dpjp());
-        BtnEdit.setEnabled(akses.getsurat_pernyataan_memilih_dpjp());
         if(akses.getjml2()>=1){
             KdPerawat.setEditable(false);
             BtnPerawat.setEnabled(false);

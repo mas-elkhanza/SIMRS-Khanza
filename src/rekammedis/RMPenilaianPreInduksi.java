@@ -3493,7 +3493,6 @@ public final class RMPenilaianPreInduksi extends javax.swing.JDialog {
         BtnSimpan.setEnabled(akses.getpenilaian_pre_induksi());
         BtnHapus.setEnabled(akses.getpenilaian_pre_induksi());
         BtnEdit.setEnabled(akses.getpenilaian_pre_induksi());
-        BtnEdit.setEnabled(akses.getpenilaian_pre_induksi());
         if(akses.getjml2()>=1){
             KdDokter.setEditable(false);
             BtnDokter.setEnabled(false);

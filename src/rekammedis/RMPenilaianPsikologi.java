@@ -2419,7 +2419,6 @@ public final class RMPenilaianPsikologi extends javax.swing.JDialog {
         BtnSimpan.setEnabled(akses.getpenilaian_psikologi());
         BtnHapus.setEnabled(akses.getpenilaian_psikologi());
         BtnEdit.setEnabled(akses.getpenilaian_psikologi());
-        BtnEdit.setEnabled(akses.getpenilaian_psikologi());
         if(akses.getjml2()>=1){
             KdPetugas.setEditable(false);
             BtnPetugas.setEnabled(false);

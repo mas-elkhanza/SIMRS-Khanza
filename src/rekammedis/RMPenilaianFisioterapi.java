@@ -3271,6 +3271,8 @@ public final class RMPenilaianFisioterapi extends javax.swing.JDialog {
         KetBantu.setText("");
         Deformitas.setSelectedIndex(0);
         KetDeformitas.setText("");
+        ResikoJatuh.setSelectedIndex(0);
+        KetResikoJatuh.setText("");
         Prothesa.setSelectedIndex(0);
         KetProthesa.setText("");
         ADL.setSelectedIndex(0);
@@ -3383,7 +3385,6 @@ public final class RMPenilaianFisioterapi extends javax.swing.JDialog {
     public void isCek(){
         BtnSimpan.setEnabled(akses.getpenilaian_fisioterapi());
         BtnHapus.setEnabled(akses.getpenilaian_fisioterapi());
-        BtnEdit.setEnabled(akses.getpenilaian_fisioterapi());
         BtnEdit.setEnabled(akses.getpenilaian_fisioterapi());
         if(akses.getjml2()>=1){
             KdPetugas.setEditable(false);

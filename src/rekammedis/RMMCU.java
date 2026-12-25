@@ -5943,7 +5943,7 @@ public final class RMMCU extends javax.swing.JDialog {
         KetExtremitasBawah.setText("");
         AreaGenitalia.setSelectedIndex(0);
         KeteranganAreaGenitalia.setText("");
-        Anus.getSelectedItem().toString();
+        Anus.setSelectedIndex(0);
         KeteranganAnus.setText("");
         PemeriksaanLaboratorium.setText("");
         RongsenThorax.setText("");

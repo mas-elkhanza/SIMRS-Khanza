@@ -93,6 +93,7 @@ public final class LabKeslingPermintaanPengujianSampel extends javax.swing.JDial
     private DlgCariPetugas petugas;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+    private boolean sukses=true;
     private LabKeslingPelanggan pelanggan;
     private LabKeslingCariMasterSampelBakuMutu sampel;
 
@@ -1169,6 +1170,7 @@ private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                 ChkJln.setSelected(false);
                 try {                    
                     Sequel.AutoComitFalse();
+                    sukses=true;
                     if(Sequel.menyimpantf2("labkesling_permintaan_pengujian_sampel","?,?,?,?,?,?,?,?,?,?,?,?,?,?,'Permintaan Baru'","No.Permintaan",14,new String[]{
                             TNoPermintaan.getText(),KodePelanggan.getText(),KdPetugas.getText(),Valid.SetTgl(WaktuSampling.getSelectedItem()+"")+" "+WaktuSampling.getSelectedItem().toString().substring(11,19),
                             Valid.SetTgl(WaktuDiterima.getSelectedItem()+"")+" "+CmbJam.getSelectedItem()+":"+CmbMenit.getSelectedItem()+":"+CmbDetik.getSelectedItem(),LokasiSampling.getText(),DeskripsiSampling.getText(),
@@ -1231,12 +1233,18 @@ private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                                     } 
                                     isReset();
                                     emptTeks();
+                                }else{
+                                    sukses=false;
                                 }
                             } 
                         } 
                     }   
                     Sequel.AutoComitTrue();                   
-                    JOptionPane.showMessageDialog(null,"Proses simpan selesai...!");
+                    if(sukses==true){
+                        JOptionPane.showMessageDialog(null,"Proses simpan selesai...!");
+                    }else{
+                        JOptionPane.showMessageDialog(null,"Proses simpan gagal...!");
+                    }
                 } catch (Exception e) {
                     System.out.println(e);
                 }    

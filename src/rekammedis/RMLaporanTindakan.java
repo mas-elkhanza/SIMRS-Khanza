@@ -2149,7 +2149,6 @@ public final class RMLaporanTindakan extends javax.swing.JDialog {
         BtnSimpan.setEnabled(akses.getlaporan_tindakan());
         BtnHapus.setEnabled(akses.getlaporan_tindakan());
         BtnEdit.setEnabled(akses.getlaporan_tindakan());
-        BtnEdit.setEnabled(akses.getlaporan_tindakan());
         if(akses.getjml2()>=1){
             KdDokter.setEditable(false);
             BtnDokter.setEnabled(false);

@@ -2289,7 +2289,6 @@ public final class RMHasilPemeriksaanUSGGynecologi extends javax.swing.JDialog {
         BtnSimpan.setEnabled(akses.gethasil_usg_gynecologi());
         BtnHapus.setEnabled(akses.gethasil_usg_gynecologi());
         BtnEdit.setEnabled(akses.gethasil_usg_gynecologi());
-        BtnEdit.setEnabled(akses.gethasil_usg_gynecologi());
         if(akses.getjml2()>=1){
             KdDokter.setEditable(false);
             BtnDokter.setEnabled(false);

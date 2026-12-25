@@ -2530,7 +2530,6 @@ public final class RMHasilPemeriksaanTreadmill extends javax.swing.JDialog {
         BtnSimpan.setEnabled(akses.gethasil_pemeriksaan_treadmill());
         BtnHapus.setEnabled(akses.gethasil_pemeriksaan_treadmill());
         BtnEdit.setEnabled(akses.gethasil_pemeriksaan_treadmill());
-        BtnEdit.setEnabled(akses.gethasil_pemeriksaan_treadmill());
         if(akses.getjml2()>=1){
             KdDokter.setEditable(false);
             BtnDokter.setEnabled(false);

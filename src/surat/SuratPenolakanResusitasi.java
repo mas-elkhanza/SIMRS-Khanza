@@ -2311,7 +2311,6 @@ public final class SuratPenolakanResusitasi extends javax.swing.JDialog {
         BtnSimpan.setEnabled(akses.getsurat_penolakan_resusitasi());
         BtnHapus.setEnabled(akses.getsurat_penolakan_resusitasi());
         BtnEdit.setEnabled(akses.getsurat_penolakan_resusitasi());
-        BtnEdit.setEnabled(akses.getsurat_penolakan_resusitasi());
         if(akses.getjml2()>=1){
             KdPerawat.setEditable(false);
             BtnPerawat.setEnabled(false);

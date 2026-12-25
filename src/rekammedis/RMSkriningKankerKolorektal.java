@@ -2169,7 +2169,7 @@ public final class RMSkriningKankerKolorektal extends javax.swing.JDialog {
         Reseksi.setSelectedIndex(0);
         KolorektalKeluaga.setSelectedIndex(0);
         DarahSamar.setSelectedIndex(0);
-        KolorektalKeluaga.setSelectedIndex(0);
+        ColokDubur.setSelectedIndex(0);
         Rujuk.setSelectedIndex(0);
         Kesimpulan.setSelectedIndex(0);
         KeteranganKesimpulan.setText("Tidak dicurigai kanker kolorektal");

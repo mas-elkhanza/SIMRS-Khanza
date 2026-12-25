@@ -2643,7 +2643,6 @@ public final class RMHasilEndoskopiHidung extends javax.swing.JDialog {
         BtnSimpan.setEnabled(akses.gethasil_endoskopi_hidung());
         BtnHapus.setEnabled(akses.gethasil_endoskopi_hidung());
         BtnEdit.setEnabled(akses.gethasil_endoskopi_hidung());
-        BtnEdit.setEnabled(akses.gethasil_endoskopi_hidung());
         if(akses.getjml2()>=1){
             KdDokter.setEditable(false);
             BtnDokter.setEnabled(false);

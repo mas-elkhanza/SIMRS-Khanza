@@ -2250,7 +2250,6 @@ public final class RMHasilPemeriksaanUSGUrologi extends javax.swing.JDialog {
         BtnSimpan.setEnabled(akses.gethasil_usg_urologi());
         BtnHapus.setEnabled(akses.gethasil_usg_urologi());
         BtnEdit.setEnabled(akses.gethasil_usg_urologi());
-        BtnEdit.setEnabled(akses.gethasil_usg_urologi());
         if(akses.getjml2()>=1){
             KdDokter.setEditable(false);
             BtnDokter.setEnabled(false);
