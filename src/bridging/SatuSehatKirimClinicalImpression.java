@@ -895,6 +895,9 @@ public final class SatuSehatKirimClinicalImpression extends javax.swing.JDialog 
                    "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                    "inner join satu_sehat_encounter on satu_sehat_encounter.no_rawat=reg_periksa.no_rawat "+
                    "inner join satu_sehat_condition on satu_sehat_condition.no_rawat=reg_periksa.no_rawat and satu_sehat_condition.status='Ralan' "+
+                   "and satu_sehat_condition.kd_penyakit=(select diagnosa_pasien.kd_penyakit from diagnosa_pasien inner join satu_sehat_condition as kondisi "+
+                   "on kondisi.no_rawat=diagnosa_pasien.no_rawat and kondisi.kd_penyakit=diagnosa_pasien.kd_penyakit and kondisi.status=diagnosa_pasien.status "+
+                   "where diagnosa_pasien.no_rawat=reg_periksa.no_rawat and diagnosa_pasien.status='Ralan' order by diagnosa_pasien.prioritas limit 1) "+
                    "inner join penyakit on penyakit.kd_penyakit=satu_sehat_condition.kd_penyakit "+
                    "inner join pemeriksaan_ralan on pemeriksaan_ralan.no_rawat=reg_periksa.no_rawat "+
                    "inner join pegawai on pemeriksaan_ralan.nip=pegawai.nik "+
@@ -948,6 +951,9 @@ public final class SatuSehatKirimClinicalImpression extends javax.swing.JDialog 
                    "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                    "inner join satu_sehat_encounter on satu_sehat_encounter.no_rawat=reg_periksa.no_rawat "+
                    "inner join satu_sehat_condition on satu_sehat_condition.no_rawat=reg_periksa.no_rawat and satu_sehat_condition.status='Ranap' "+
+                   "and satu_sehat_condition.kd_penyakit=(select diagnosa_pasien.kd_penyakit from diagnosa_pasien inner join satu_sehat_condition as kondisi "+
+                   "on kondisi.no_rawat=diagnosa_pasien.no_rawat and kondisi.kd_penyakit=diagnosa_pasien.kd_penyakit and kondisi.status=diagnosa_pasien.status "+
+                   "where diagnosa_pasien.no_rawat=reg_periksa.no_rawat and diagnosa_pasien.status='Ranap' order by diagnosa_pasien.prioritas limit 1) "+
                    "inner join penyakit on penyakit.kd_penyakit=satu_sehat_condition.kd_penyakit "+
                    "inner join pemeriksaan_ranap on pemeriksaan_ranap.no_rawat=reg_periksa.no_rawat "+
                    "inner join pegawai on pemeriksaan_ranap.nip=pegawai.nik "+

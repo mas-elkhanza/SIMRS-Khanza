@@ -144,6 +144,7 @@ public class ApiCareStream {
                     "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                     "inner join dokter on permintaan_radiologi.dokter_perujuk=dokter.kd_dokter "+
                     "inner join kamar_inap on reg_periksa.no_rawat=kamar_inap.no_rawat "+
+                    "and concat(kamar_inap.tgl_masuk,' ',kamar_inap.jam_masuk)=(select max(concat(terakhir.tgl_masuk,' ',terakhir.jam_masuk)) from kamar_inap as terakhir where terakhir.no_rawat=reg_periksa.no_rawat) "+
                     "inner join kamar on kamar_inap.kd_kamar=kamar.kd_kamar "+
                     "inner join bangsal on kamar.kd_bangsal=bangsal.kd_bangsal "+
                     "inner join penjab on reg_periksa.kd_pj=penjab.kd_pj "+
