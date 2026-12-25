@@ -23564,12 +23564,10 @@ CREATE TABLE `penilaian_awal_keperawatan_intensif_anak` (
   `tanggal` datetime NOT NULL,
   `nip` varchar(20) NOT NULL,
   `kd_dokter` varchar(20) NOT NULL,
-  `kd_kamar` varchar(15) NOT NULL,
   `cara_masuk` enum('IGD','IRJ','Rujukan','Lainnya') NOT NULL,
   `keterangan_cara_masuk` varchar(50) NOT NULL,
-  `informasi` enum('Pasien','Orang Tua','Keluarga Lain') NOT NULL,
-  `hubungan_informan` varchar(30) NOT NULL,
-  `nama_informan` varchar(50) NOT NULL,
+  `informasi` enum('Autoanamnesis','Alloanamnesis') NOT NULL,
+  `ket_informasi` varchar(30) NOT NULL,
   `diagnosis_medis` varchar(150) NOT NULL,
   `kondisi_tiba` enum('Jalan','Digendong','Kursi Roda','Tempat Tidur/Brankar','Lainnya') NOT NULL,
   `keterangan_kondisi_tiba` varchar(50) NOT NULL,
@@ -23840,11 +23838,9 @@ CREATE TABLE `penilaian_awal_keperawatan_intensif_anak` (
   PRIMARY KEY (`no_rawat`),
   KEY `nip` (`nip`),
   KEY `kd_dokter` (`kd_dokter`),
-  KEY `kd_kamar` (`kd_kamar`),
   CONSTRAINT `penilaian_awal_keperawatan_intensif_anak_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `reg_periksa` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
   CONSTRAINT `penilaian_awal_keperawatan_intensif_anak_ibfk_2` FOREIGN KEY (`nip`) REFERENCES `petugas` (`nip`) ON UPDATE CASCADE,
-  CONSTRAINT `penilaian_awal_keperawatan_intensif_anak_ibfk_3` FOREIGN KEY (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON UPDATE CASCADE,
-  CONSTRAINT `penilaian_awal_keperawatan_intensif_anak_ibfk_4` FOREIGN KEY (`kd_kamar`) REFERENCES `kamar` (`kd_kamar`) ON UPDATE CASCADE
+  CONSTRAINT `penilaian_awal_keperawatan_intensif_anak_ibfk_3` FOREIGN KEY (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -24342,13 +24338,11 @@ CREATE TABLE `penilaian_awal_keperawatan_intensif_neonatus` (
   `tanggal` datetime NOT NULL,
   `nip` varchar(20) NOT NULL,
   `kd_dokter` varchar(20) NOT NULL,
-  `kd_kamar` varchar(15) NOT NULL,
   `asal_pasien` enum('Kamar Bersalin','Kamar Operasi','IGD','Perinatologi','Rujukan Luar','Lainnya') NOT NULL,
   `keterangan_asal_pasien` varchar(50) NOT NULL,
   `cara_masuk` enum('Inkubator Transport','Baby Box','Digendong','Lainnya') NOT NULL,
   `informasi` enum('Ibu','Ayah','Keluarga Lain','Petugas/Rekam Medis Rujukan') NOT NULL,
-  `hubungan_informan` varchar(30) NOT NULL,
-  `nama_informan` varchar(50) NOT NULL,
+  `ket_informasi` varchar(30) NOT NULL,
   `diagnosis_medis` varchar(150) NOT NULL,
   `alasan_masuk` varchar(150) NOT NULL,
   `alergi` varchar(80) NOT NULL,
@@ -24603,11 +24597,9 @@ CREATE TABLE `penilaian_awal_keperawatan_intensif_neonatus` (
   PRIMARY KEY (`no_rawat`),
   KEY `nip` (`nip`),
   KEY `kd_dokter` (`kd_dokter`),
-  KEY `kd_kamar` (`kd_kamar`),
   CONSTRAINT `penilaian_awal_keperawatan_intensif_neonatus_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `reg_periksa` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
   CONSTRAINT `penilaian_awal_keperawatan_intensif_neonatus_ibfk_2` FOREIGN KEY (`nip`) REFERENCES `petugas` (`nip`) ON UPDATE CASCADE,
-  CONSTRAINT `penilaian_awal_keperawatan_intensif_neonatus_ibfk_3` FOREIGN KEY (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON UPDATE CASCADE,
-  CONSTRAINT `penilaian_awal_keperawatan_intensif_neonatus_ibfk_4` FOREIGN KEY (`kd_kamar`) REFERENCES `kamar` (`kd_kamar`) ON UPDATE CASCADE
+  CONSTRAINT `penilaian_awal_keperawatan_intensif_neonatus_ibfk_3` FOREIGN KEY (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -51355,4 +51347,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-25 16:33:27
+-- Dump completed on 2026-12-25 17:00:10
