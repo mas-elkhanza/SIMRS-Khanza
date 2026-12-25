@@ -2834,7 +2834,7 @@ private void NotaRalanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
             }
             if(tbAdmin2.getValueAt(14,1).toString().equals("Yes")){
                 chkRegistrasi.setSelected(true);
-            }else if(tbAdmin2.getValueAt(14,11).toString().equals("No")){
+            }else if(tbAdmin2.getValueAt(14,1).toString().equals("No")){
                 chkRegistrasi.setSelected(false);
             }
             if(tbAdmin2.getValueAt(15,1).toString().equals("Yes")){
@@ -2917,7 +2917,7 @@ private void NotaRalanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
             }
             if(tbAdmin3.getValueAt(14,1).toString().equals("Yes")){
                 chkRegistrasi1.setSelected(true);
-            }else if(tbAdmin3.getValueAt(14,11).toString().equals("No")){
+            }else if(tbAdmin3.getValueAt(14,1).toString().equals("No")){
                 chkRegistrasi1.setSelected(false);
             }
             if(tbAdmin3.getValueAt(15,1).toString().equals("Yes")){

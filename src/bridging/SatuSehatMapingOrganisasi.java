@@ -808,7 +808,7 @@ public final class SatuSehatMapingOrganisasi extends javax.swing.JDialog {
                             })==true){
                             tabMode.setValueAt(KodeDepartemen.getText(),tbJnsPerawatan.getSelectedRow(),0);
                             tabMode.setValueAt(NamaDepartemen.getText(),tbJnsPerawatan.getSelectedRow(),1);
-                            tabMode.setValueAt(response.asText(),tbJnsPerawatan.getSelectedRow(),3);
+                            tabMode.setValueAt(response.asText(),tbJnsPerawatan.getSelectedRow(),2);
                             emptTeks();
                         }
                     }else{

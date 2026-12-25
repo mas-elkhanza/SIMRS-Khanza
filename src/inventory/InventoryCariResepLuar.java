@@ -1134,7 +1134,7 @@ public final class InventoryCariResepLuar extends javax.swing.JDialog {
         if(tbTambahan.getRowCount()!=0){
             if(evt.getKeyCode()==KeyEvent.VK_RIGHT){
                 i=tbTambahan.getSelectedColumn();
-                if(i==5){
+                if(i==3){
                     pilihan=1;
                     if (aturanpakai == null || !aturanpakai.isDisplayable()) {
                         aturanpakai=new DlgCariAturanPakai(null,false);
@@ -1144,10 +1144,10 @@ public final class InventoryCariResepLuar extends javax.swing.JDialog {
                             public void windowClosed(WindowEvent e) {
                                 if(aturanpakai.getTable().getSelectedRow()!= -1){
                                     if(pilihan==1){
-                                        tbTambahan.setValueAt(aturanpakai.getTable().getValueAt(aturanpakai.getTable().getSelectedRow(),0).toString(),tbTambahan.getSelectedRow(),5);
+                                        tbTambahan.setValueAt(aturanpakai.getTable().getValueAt(aturanpakai.getTable().getSelectedRow(),0).toString(),tbTambahan.getSelectedRow(),3);
                                         tbTambahan.requestFocus();
                                     }else if(pilihan==2){
-                                        tbTambahan1.setValueAt(aturanpakai.getTable().getValueAt(aturanpakai.getTable().getSelectedRow(),0).toString(),tbTambahan1.getSelectedRow(),5);
+                                        tbTambahan1.setValueAt(aturanpakai.getTable().getValueAt(aturanpakai.getTable().getSelectedRow(),0).toString(),tbTambahan1.getSelectedRow(),2);
                                         tbTambahan1.requestFocus();
                                     }
                                 }
@@ -1174,7 +1174,7 @@ public final class InventoryCariResepLuar extends javax.swing.JDialog {
         if(tbTambahan1.getRowCount()!=0){
             if(evt.getKeyCode()==KeyEvent.VK_RIGHT){
                 i=tbTambahan1.getSelectedColumn();
-                if(i==5){
+                if(i==2){
                     pilihan=2;
                     if (aturanpakai == null || !aturanpakai.isDisplayable()) {
                         aturanpakai=new DlgCariAturanPakai(null,false);
@@ -1184,10 +1184,10 @@ public final class InventoryCariResepLuar extends javax.swing.JDialog {
                             public void windowClosed(WindowEvent e) {
                                 if(aturanpakai.getTable().getSelectedRow()!= -1){
                                     if(pilihan==1){
-                                        tbTambahan.setValueAt(aturanpakai.getTable().getValueAt(aturanpakai.getTable().getSelectedRow(),0).toString(),tbTambahan.getSelectedRow(),5);
+                                        tbTambahan.setValueAt(aturanpakai.getTable().getValueAt(aturanpakai.getTable().getSelectedRow(),0).toString(),tbTambahan.getSelectedRow(),3);
                                         tbTambahan.requestFocus();
                                     }else if(pilihan==2){
-                                        tbTambahan1.setValueAt(aturanpakai.getTable().getValueAt(aturanpakai.getTable().getSelectedRow(),0).toString(),tbTambahan1.getSelectedRow(),5);
+                                        tbTambahan1.setValueAt(aturanpakai.getTable().getValueAt(aturanpakai.getTable().getSelectedRow(),0).toString(),tbTambahan1.getSelectedRow(),2);
                                         tbTambahan1.requestFocus();
                                     }
                                 }

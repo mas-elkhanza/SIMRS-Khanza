@@ -1076,17 +1076,17 @@ private void btnGudangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                                         if(datakonversi.getTable().getSelectedRow()!= -1){
                                             tbDokter.setValueAt(datakonversi.getTable().getValueAt(datakonversi.getTable().getSelectedRow(),1).toString(),tbDokter.getSelectedRow(),1);
                                             try{
-                                                tbDokter.setValueAt(Double.parseDouble(datakonversi.getTable().getValueAt(datakonversi.getTable().getSelectedRow(),3).toString()),tbDokter.getSelectedRow(),25);
+                                                tbDokter.setValueAt(Double.parseDouble(datakonversi.getTable().getValueAt(datakonversi.getTable().getSelectedRow(),3).toString()),tbDokter.getSelectedRow(),22);
                                             }catch(Exception er){
                                                 JOptionPane.showMessageDialog(null,"Gagal mengambil nilai konversi, nilai barang satuan kecil dianggap bernilai 1..!!");
-                                                tbDokter.setValueAt(1,tbDokter.getSelectedRow(),25);
+                                                tbDokter.setValueAt(1,tbDokter.getSelectedRow(),22);
                                             }
 
                                             try{
-                                                tbDokter.setValueAt(Double.parseDouble(datakonversi.getTable().getValueAt(datakonversi.getTable().getSelectedRow(),0).toString()),tbDokter.getSelectedRow(),26);
+                                                tbDokter.setValueAt(Double.parseDouble(datakonversi.getTable().getValueAt(datakonversi.getTable().getSelectedRow(),0).toString()),tbDokter.getSelectedRow(),23);
                                             }catch(Exception er){
                                                 JOptionPane.showMessageDialog(null,"Gagal mengambil nilai konversi, nilai barang satuan besar dianggap bernilai 1..!!");
-                                                tbDokter.setValueAt(1,tbDokter.getSelectedRow(),26);
+                                                tbDokter.setValueAt(1,tbDokter.getSelectedRow(),23);
                                             }
                                         }
                                         tbDokter.requestFocus();
