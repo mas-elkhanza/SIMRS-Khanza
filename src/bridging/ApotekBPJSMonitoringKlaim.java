@@ -580,6 +580,9 @@ public final class ApotekBPJSMonitoringKlaim extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
+                        param.put("jumlah",LCount.getText());
+                        param.put("pengajuan",LCountPengajuan.getText());
+                        param.put("disetujui",LCountDisetujui.getText());
                         param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
                         Valid.MyReportqry("rptApotekBPJSMonitoringKlaim.jasper","report","[ Monitoring Klaim Obat Apotek BPJS ]","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
                         this.setCursor(Cursor.getDefaultCursor());

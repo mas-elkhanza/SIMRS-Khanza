@@ -1171,6 +1171,7 @@ public final class RMSkriningRisikoKankerServiks extends javax.swing.JDialog {
         jLabel101.setBounds(10, 120, 490, 23);
 
         RiwayatPenyakitKeluarga.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Kanker", "Benjolan Abnormal Pada Payudara", "-" }));
+        RiwayatPenyakitKeluarga.setSelectedIndex(2);
         RiwayatPenyakitKeluarga.setName("RiwayatPenyakitKeluarga"); // NOI18N
         RiwayatPenyakitKeluarga.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
@@ -1192,6 +1193,7 @@ public final class RMSkriningRisikoKankerServiks extends javax.swing.JDialog {
         jLabel11.setBounds(0, 90, 94, 23);
 
         RiwayatPenyakitSendiri.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Kanker", "Benjolan Abnormal Pada Payudara", "-" }));
+        RiwayatPenyakitSendiri.setSelectedIndex(2);
         RiwayatPenyakitSendiri.setName("RiwayatPenyakitSendiri"); // NOI18N
         RiwayatPenyakitSendiri.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
@@ -1218,6 +1220,7 @@ public final class RMSkriningRisikoKankerServiks extends javax.swing.JDialog {
         jLabel12.setBounds(0, 280, 161, 23);
 
         HasilPemeriksaanIVA.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Positif", "Negatif", "Curiga Kanker" }));
+        HasilPemeriksaanIVA.setSelectedIndex(1);
         HasilPemeriksaanIVA.setName("HasilPemeriksaanIVA"); // NOI18N
         HasilPemeriksaanIVA.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
@@ -2273,9 +2276,9 @@ public final class RMSkriningRisikoKankerServiks extends javax.swing.JDialog {
         Anamnesis5.setSelectedIndex(0);
         Anamnesis6.setSelectedIndex(0);
         Anamnesis7.setSelectedIndex(0);
-        RiwayatPenyakitKeluarga.setSelectedIndex(0);
-        RiwayatPenyakitSendiri.setSelectedIndex(0);
-        HasilPemeriksaanIVA.setSelectedIndex(0);
+        RiwayatPenyakitKeluarga.setSelectedIndex(2);
+        RiwayatPenyakitSendiri.setSelectedIndex(2);
+        HasilPemeriksaanIVA.setSelectedIndex(1);
         HasilSkrining.setText("");
         Keterangan.setText("");
         Tanggal.setDate(new Date());

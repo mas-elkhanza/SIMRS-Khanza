@@ -7749,6 +7749,7 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
             param.put("nomersurat",NomorSurat.getText());
             param.put("dokterpj",CrDokter3.getText());
             param.put("emailrs",akses.getemailrs());
+            param.put("TanggalAwal",Sequel.cariIsi("select DATE_FORMAT(reg_periksa.tgl_registrasi, '%e %M %Y') from reg_periksa where reg_periksa.no_rawat=?",TNoRw.getText()));
             param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
             Valid.MyReportqry("rptSuratSakit2.jasper","report","::[ Surat Sakit ]::",
                 "select reg_periksa.no_rkm_medis,dokter.nm_dokter,pasien.keluarga,pasien.namakeluarga,pasien.tgl_lahir,pasien.jk," +
@@ -8190,7 +8191,7 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
                 ps=koneksi.prepareStatement(
                     "select resume_pasien.keluhan_utama,resume_pasien.diagnosa_utama,resume_pasien.kd_diagnosa_utama,resume_pasien.diagnosa_sekunder,resume_pasien.kd_diagnosa_sekunder,"+
                     "resume_pasien.diagnosa_sekunder2,resume_pasien.kd_diagnosa_sekunder2,resume_pasien.diagnosa_sekunder3,resume_pasien.kd_diagnosa_sekunder3,resume_pasien.diagnosa_sekunder4,"+
-                    "resume_pasien.kd_diagnosa_sekunder4,resume_pasien.prosedur_utama,resume_pasien.kd_prosedur_utama,resume_pasien.prosedur_sekunder,resume_pasien.kd_prosedur_sekunder "+
+                    "resume_pasien.kd_diagnosa_sekunder4,resume_pasien.prosedur_utama,resume_pasien.kd_prosedur_utama,resume_pasien.prosedur_sekunder,resume_pasien.kd_prosedur_sekunder,resume_pasien.prosedur_sekunder2,resume_pasien.prosedur_sekunder3 "+
                     "from resume_pasien where resume_pasien.no_rawat=?");
                 try {
                     ps.setString(1,TNoRw.getText());
@@ -8207,7 +8208,9 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
                        param.put("icdx4",rs.getString("kd_diagnosa_sekunder3")); 
                        param.put("prosedur1",rs.getString("prosedur_utama")); 
                        param.put("icd91",rs.getString("kd_prosedur_utama")); 
-                       param.put("prosedur2",rs.getString("prosedur_sekunder")); 
+                       param.put("prosedur2",rs.getString("prosedur_sekunder"));
+                       param.put("prosedur3",rs.getString("prosedur_sekunder2"));
+                       param.put("prosedur4",rs.getString("prosedur_sekunder3"));
                        param.put("icd92",rs.getString("kd_prosedur_sekunder"));
                     }
                 } catch (Exception e) {
@@ -8283,7 +8286,7 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
                     ps=koneksi.prepareStatement(
                         "select resume_pasien.keluhan_utama,resume_pasien.diagnosa_utama,resume_pasien.kd_diagnosa_utama,resume_pasien.diagnosa_sekunder,resume_pasien.kd_diagnosa_sekunder,"+
                         "resume_pasien.diagnosa_sekunder2,resume_pasien.kd_diagnosa_sekunder2,resume_pasien.diagnosa_sekunder3,resume_pasien.kd_diagnosa_sekunder3,resume_pasien.diagnosa_sekunder4,"+
-                        "resume_pasien.kd_diagnosa_sekunder4,resume_pasien.prosedur_utama,resume_pasien.kd_prosedur_utama,resume_pasien.prosedur_sekunder,resume_pasien.kd_prosedur_sekunder "+
+                        "resume_pasien.kd_diagnosa_sekunder4,resume_pasien.prosedur_utama,resume_pasien.kd_prosedur_utama,resume_pasien.prosedur_sekunder,resume_pasien.kd_prosedur_sekunder,resume_pasien.prosedur_sekunder2,resume_pasien.prosedur_sekunder3 "+
                         "from resume_pasien where resume_pasien.no_rawat=?");
                     try {
                         ps.setString(1,TNoRw.getText());
@@ -8301,6 +8304,8 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
                             param.put("prosedur1",rs.getString("prosedur_utama"));
                             param.put("icd91",rs.getString("kd_prosedur_utama"));
                             param.put("prosedur2",rs.getString("prosedur_sekunder"));
+                            param.put("prosedur3",rs.getString("prosedur_sekunder2"));
+                            param.put("prosedur4",rs.getString("prosedur_sekunder3"));
                             param.put("icd92",rs.getString("kd_prosedur_sekunder"));
                         }
                     } catch (Exception e) {
@@ -8454,7 +8459,7 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
                         ps=koneksi.prepareStatement(
                             "select resume_pasien.keluhan_utama,resume_pasien.diagnosa_utama,resume_pasien.kd_diagnosa_utama,resume_pasien.diagnosa_sekunder,resume_pasien.kd_diagnosa_sekunder,"+
                             "resume_pasien.diagnosa_sekunder2,resume_pasien.kd_diagnosa_sekunder2,resume_pasien.diagnosa_sekunder3,resume_pasien.kd_diagnosa_sekunder3,resume_pasien.diagnosa_sekunder4,"+
-                            "resume_pasien.kd_diagnosa_sekunder4,resume_pasien.prosedur_utama,resume_pasien.kd_prosedur_utama,resume_pasien.prosedur_sekunder,resume_pasien.kd_prosedur_sekunder "+
+                            "resume_pasien.kd_diagnosa_sekunder4,resume_pasien.prosedur_utama,resume_pasien.kd_prosedur_utama,resume_pasien.prosedur_sekunder,resume_pasien.kd_prosedur_sekunder,resume_pasien.prosedur_sekunder2,resume_pasien.prosedur_sekunder3 "+
                             "from resume_pasien where resume_pasien.no_rawat=?");
                         try {
                             ps.setString(1,TNoRw.getText());
@@ -8472,6 +8477,8 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
                                 param.put("prosedur1",rs.getString("prosedur_utama"));
                                 param.put("icd91",rs.getString("kd_prosedur_utama"));
                                 param.put("prosedur2",rs.getString("prosedur_sekunder"));
+                                param.put("prosedur3",rs.getString("prosedur_sekunder2"));
+                                param.put("prosedur4",rs.getString("prosedur_sekunder3"));
                                 param.put("icd92",rs.getString("kd_prosedur_sekunder"));
                             }
                         } catch (Exception e) {

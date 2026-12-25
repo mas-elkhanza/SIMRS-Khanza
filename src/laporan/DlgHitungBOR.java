@@ -702,6 +702,7 @@ public final class DlgHitungBOR extends javax.swing.JDialog {
                                 param.put("propinsirs",akses.getpropinsirs());
                                 param.put("kontakrs",akses.getkontakrs());
                                 param.put("emailrs",akses.getemailrs());
+                                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
                                 param.put("periode",Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem());
                                 param.put("tanggal",Tgl2.getDate());
                                 Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
@@ -941,6 +942,7 @@ public final class DlgHitungBOR extends javax.swing.JDialog {
                                 param.put("propinsirs",akses.getpropinsirs());
                                 param.put("kontakrs",akses.getkontakrs());
                                 param.put("emailrs",akses.getemailrs());
+                                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
                                 param.put("periode",Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem());
                                 param.put("tanggal",Tgl2.getDate());
                                 Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");

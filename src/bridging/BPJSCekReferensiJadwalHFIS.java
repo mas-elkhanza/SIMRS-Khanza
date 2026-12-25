@@ -792,7 +792,7 @@ public final class BPJSCekReferensiJadwalHFIS extends javax.swing.JDialog {
                         param.put("namars",akses.getnamars());
                         param.put("alamatrs",akses.getalamatrs());
                         param.put("kotars",akses.getkabupatenrs());
-                        param.put("polirs",akses.getpropinsirs());
+                        param.put("propinsirs",akses.getpropinsirs());
                         //param.put("peserta","No.Peserta : "+NoKartu.getText()+" Nama Peserta : "+NamaPasien.getText());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());

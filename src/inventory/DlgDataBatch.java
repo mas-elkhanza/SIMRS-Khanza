@@ -1108,8 +1108,8 @@ public class DlgDataBatch extends javax.swing.JDialog {
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
         for (i = 0; i < tbDokter.getRowCount(); i++) {
             if (tbDokter.getValueAt(i, 0).toString().equals("true")) {
-                Sequel.queryu2("delete from data_batch where no_batch=? and kode_brng=?",2,new String[]{
-                    tbDokter.getValueAt(i, 3).toString(),tbDokter.getValueAt(i, 1).toString()
+                Sequel.queryu2("delete from data_batch where no_batch=? and kode_brng=? and no_faktur=?",3,new String[]{
+                    tbDokter.getValueAt(i, 3).toString(),tbDokter.getValueAt(i, 1).toString(),tbDokter.getValueAt(i, 4).toString()
                 });
             }
         }

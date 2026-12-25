@@ -1154,6 +1154,8 @@ public final class DlgPeriksaLaboratorium extends javax.swing.JDialog {
                 param.put("kamar",kamar);
                 param.put("namakamar",namakamar);
                 param.put("diagnosa",diagnosa);
+                param.put("kesan","");
+                param.put("saran","");
                 param.put("jam",CmbJam.getSelectedItem()+":"+CmbMenit.getSelectedItem()+":"+CmbDetik.getSelectedItem());
                 param.put("namars",akses.getnamars());
                 param.put("alamatrs",akses.getalamatrs());
@@ -1353,6 +1355,8 @@ public final class DlgPeriksaLaboratorium extends javax.swing.JDialog {
                     param.put("kamar",kamar);
                     param.put("namakamar",namakamar);
                     param.put("diagnosa",diagnosa);
+                    param.put("kesan","");
+                    param.put("saran","");
                     param.put("jam",CmbJam.getSelectedItem()+":"+CmbMenit.getSelectedItem()+":"+CmbDetik.getSelectedItem());
                     param.put("namars",akses.getnamars());
                     param.put("alamatrs",akses.getalamatrs());
@@ -1556,6 +1560,8 @@ public final class DlgPeriksaLaboratorium extends javax.swing.JDialog {
                     param.put("kamar",kamar);
                     param.put("namakamar",namakamar);
                     param.put("diagnosa",diagnosa);
+                    param.put("kesan","");
+                    param.put("saran","");
                     param.put("jam",CmbJam.getSelectedItem()+":"+CmbMenit.getSelectedItem()+":"+CmbDetik.getSelectedItem());
                     param.put("namars",akses.getnamars());
                     param.put("alamatrs",akses.getalamatrs());
@@ -1849,6 +1855,8 @@ public final class DlgPeriksaLaboratorium extends javax.swing.JDialog {
                     param.put("kamar",kamar);
                     param.put("namakamar",namakamar);
                     param.put("diagnosa",diagnosa);
+                    param.put("kesan","");
+                    param.put("saran","");
                     param.put("jam",CmbJam.getSelectedItem()+":"+CmbMenit.getSelectedItem()+":"+CmbDetik.getSelectedItem());
                     param.put("namars",akses.getnamars());
                     param.put("alamatrs",akses.getalamatrs());
@@ -2082,6 +2090,8 @@ public final class DlgPeriksaLaboratorium extends javax.swing.JDialog {
                     param.put("kamar",kamar);
                     param.put("namakamar",namakamar);
                     param.put("diagnosa",diagnosa);
+                    param.put("kesan","");
+                    param.put("saran","");
                     param.put("jam",CmbJam.getSelectedItem()+":"+CmbMenit.getSelectedItem()+":"+CmbDetik.getSelectedItem());
                     param.put("namars",akses.getnamars());
                     param.put("alamatrs",akses.getalamatrs());

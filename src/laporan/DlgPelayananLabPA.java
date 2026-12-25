@@ -539,6 +539,7 @@ public final class DlgPelayananLabPA extends javax.swing.JDialog {
                             param.put("propinsirs",akses.getpropinsirs());
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());
+                            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
                             param.put("tanggal",Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem());
                             Sequel.queryu("delete from temporary_lama_pelayanan_radiologi");
                             for(int r=0;r<tabMode.getRowCount();r++){

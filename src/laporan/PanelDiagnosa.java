@@ -628,8 +628,8 @@ public class PanelDiagnosa extends widget.panelisi {
         if(norawat.equals("")){
             JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu pasien...!!!");
         }else{
-            Sequel.queryu2("update diagnosa_pasien set status_penyakit='Baru' where no_rawat=? and kd_penyakit=?",2,new String[]{
-                tbDiagnosaPasien.getValueAt(tbDiagnosaPasien.getSelectedRow(),2).toString(),tbDiagnosaPasien.getValueAt(tbDiagnosaPasien.getSelectedRow(),5).toString()
+            Sequel.queryu2("update diagnosa_pasien set status_penyakit='Baru' where no_rawat=? and kd_penyakit=? and status=?",3,new String[]{
+                tbDiagnosaPasien.getValueAt(tbDiagnosaPasien.getSelectedRow(),2).toString(),tbDiagnosaPasien.getValueAt(tbDiagnosaPasien.getSelectedRow(),5).toString(),tbDiagnosaPasien.getValueAt(tbDiagnosaPasien.getSelectedRow(),7).toString()
             });
             runBackground(() ->tampil());
         }
@@ -639,8 +639,8 @@ public class PanelDiagnosa extends widget.panelisi {
         if(norawat.equals("")){
             JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu pasien...!!!");
         }else{
-            Sequel.queryu2("update diagnosa_pasien set status_penyakit='Lama' where no_rawat=? and kd_penyakit=?",2,new String[]{
-                tbDiagnosaPasien.getValueAt(tbDiagnosaPasien.getSelectedRow(),2).toString(),tbDiagnosaPasien.getValueAt(tbDiagnosaPasien.getSelectedRow(),5).toString()
+            Sequel.queryu2("update diagnosa_pasien set status_penyakit='Lama' where no_rawat=? and kd_penyakit=? and status=?",3,new String[]{
+                tbDiagnosaPasien.getValueAt(tbDiagnosaPasien.getSelectedRow(),2).toString(),tbDiagnosaPasien.getValueAt(tbDiagnosaPasien.getSelectedRow(),5).toString(),tbDiagnosaPasien.getValueAt(tbDiagnosaPasien.getSelectedRow(),7).toString()
             });
             runBackground(() ->tampil());
         }
@@ -1324,8 +1324,8 @@ public class PanelDiagnosa extends widget.panelisi {
             }else{
                 for(i=0;i<tbDiagnosaPasien.getRowCount();i++){ 
                     if(tbDiagnosaPasien.getValueAt(i,0).toString().equals("true")){
-                        Sequel.queryu2("delete from diagnosa_pasien where no_rawat=? and kd_penyakit=?",2,new String[]{
-                            tbDiagnosaPasien.getValueAt(i,2).toString(),tbDiagnosaPasien.getValueAt(i,5).toString()
+                        Sequel.queryu2("delete from diagnosa_pasien where no_rawat=? and kd_penyakit=? and status=?",3,new String[]{
+                            tbDiagnosaPasien.getValueAt(i,2).toString(),tbDiagnosaPasien.getValueAt(i,5).toString(),tbDiagnosaPasien.getValueAt(i,7).toString()
                         });
                     }
                 }
@@ -1336,8 +1336,8 @@ public class PanelDiagnosa extends widget.panelisi {
             }else{
                 for(i=0;i<tbTindakanPasien.getRowCount();i++){ 
                     if(tbTindakanPasien.getValueAt(i,0).toString().equals("true")){
-                        Sequel.queryu2("delete from prosedur_pasien where no_rawat=? and kode=?",2,new String[]{
-                            tbTindakanPasien.getValueAt(i,2).toString(),tbTindakanPasien.getValueAt(i,5).toString()
+                        Sequel.queryu2("delete from prosedur_pasien where no_rawat=? and kode=? and status=?",3,new String[]{
+                            tbTindakanPasien.getValueAt(i,2).toString(),tbTindakanPasien.getValueAt(i,5).toString(),tbTindakanPasien.getValueAt(i,7).toString()
                         });
                     }
                 }

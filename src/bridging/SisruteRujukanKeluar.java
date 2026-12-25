@@ -3295,7 +3295,7 @@ public final class SisruteRujukanKeluar extends javax.swing.JDialog {
                 "Atas kerjasamanya kami ucapkan terima kasih");
             param.put("namars",akses.getnamars());
             param.put("alamatrs",akses.getalamatrs());
-            param.put("penyakit",tbObat.getValueAt(tbObat.getSelectedRow(),7).toString());
+            param.put("diagnosa",tbObat.getValueAt(tbObat.getSelectedRow(),18).toString()+" "+tbObat.getValueAt(tbObat.getSelectedRow(),19).toString());
             param.put("tindakan",penyakit2);
             param.put("terpi",penyakit);
             param.put("kotars",akses.getkabupatenrs());

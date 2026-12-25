@@ -385,6 +385,7 @@ public final class TokoPendapatanHarian extends javax.swing.JDialog {
         param.put("propinsirs",akses.getpropinsirs());
         param.put("kontakrs",akses.getkontakrs());
         param.put("emailrs",akses.getemailrs());   
+        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
         param.put("periode",Tgl1.getSelectedItem()+" S.D. "+Tgl2.getSelectedItem()); 
         if(TabRawat.getSelectedIndex()==0){
             if(tabMode.getRowCount()==0){
