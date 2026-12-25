@@ -2354,73 +2354,73 @@ public final class RMPenilaianPsikologiKlinis extends javax.swing.JDialog {
                     case "Laporan 1 (HTML)":
                         htmlContent = new StringBuilder();
                         htmlContent.append("<tr class='isi2'>").
-                                append("<td valign='top' colspan='58' align='center'>").
-                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                    append("<font size='2' face='Tahoma'>DATA PENGKAJIAN PSIKOLOGI KLINIS<br><br></font>").
-                                append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>No.Rawat</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>No.RM</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Nama Pasien</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.Lahir</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>J.K.</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>NIP</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Psikolog</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tanggal</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Dikirim Dari</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tujuan</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Anamnesis</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keterangan Anamnesis</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keluhan Utama</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Riwayat Penyakit</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Riwayat Keluhan</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Permasalahan Saat Ini</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Alasan</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Ekspektasi</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Riwayat Hidup Singkat</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Penampilan</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Ekspresi Wajah</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Suasana Hati</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tingkah Laku</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Fungsi Umum</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Fungsi Intelektual</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Pengalaman</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Lainnya</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Delusi</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Proses Pikiran</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Halusinasi</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Afek</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Insight</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Kesadaran</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Orientasi</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Atensi</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Kontrol Impuls</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.Pelaksanaan</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Nama Tes</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Hasil Tes</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Dinamika Psikologis</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Diagnosa Psikologis</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Manifestasi Fungsi Psikologis</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Rencana Intervensi</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tahapan Intervensi 1</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Target Terapi 1</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tahapan Intervensi 2</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Target Terapi 2</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tahapan Intervensi 3</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Target Terapi 3</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tahapan Intervensi 4</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Target Terapi 4</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tahapan Intervensi 5</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Target Terapi 5</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tahapan Intervensi 6</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Target Terapi 6</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tahapan Intervensi 7</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Target Terapi 7</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Evaluasi</b></td>").
-                            append("</tr>");
+                                        append("<td valign='top' colspan='58' align='center'>").
+                                            append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                            append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                            append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                            append("<font size='2' face='Tahoma'>DATA PENGKAJIAN PSIKOLOGI KLINIS<br><br></font>").
+                                        append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>No.Rawat</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>No.RM</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Nama Pasien</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.Lahir</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>J.K.</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>NIP</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Psikolog</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tanggal</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Dikirim Dari</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tujuan</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Anamnesis</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keterangan Anamnesis</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keluhan Utama</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Riwayat Penyakit</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Riwayat Keluhan</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Permasalahan Saat Ini</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Alasan</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Ekspektasi</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Riwayat Hidup Singkat</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Penampilan</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Ekspresi Wajah</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Suasana Hati</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tingkah Laku</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Fungsi Umum</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Fungsi Intelektual</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Pengalaman</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Lainnya</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Delusi</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Proses Pikiran</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Halusinasi</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Afek</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Insight</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Kesadaran</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Orientasi</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Atensi</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Kontrol Impuls</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.Pelaksanaan</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Nama Tes</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Hasil Tes</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Dinamika Psikologis</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Diagnosa Psikologis</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Manifestasi Fungsi Psikologis</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Rencana Intervensi</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tahapan Intervensi 1</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Target Terapi 1</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tahapan Intervensi 2</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Target Terapi 2</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tahapan Intervensi 3</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Target Terapi 3</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tahapan Intervensi 4</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Target Terapi 4</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tahapan Intervensi 5</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Target Terapi 5</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tahapan Intervensi 6</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Target Terapi 6</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tahapan Intervensi 7</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Target Terapi 7</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Evaluasi</b></td>").
+                                    append("</tr>");
 
                         for (i = 0; i < tabMode.getRowCount(); i++) {
                             htmlContent.append("<tr class='isi'>").
@@ -2507,73 +2507,73 @@ public final class RMPenilaianPsikologiKlinis extends javax.swing.JDialog {
                     case "Laporan 2 (WPS)":
                         htmlContent = new StringBuilder();
                         htmlContent.append("<tr class='isi2'>").
-                                append("<td valign='top' colspan='58' align='center'>").
-                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                    append("<font size='2' face='Tahoma'>DATA PENGKAJIAN PSIKOLOGI KLINIS<br><br></font>").
-                                append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>No.Rawat</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>No.RM</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Nama Pasien</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.Lahir</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>J.K.</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>NIP</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Psikolog</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tanggal</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Dikirim Dari</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tujuan</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Anamnesis</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keterangan Anamnesis</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keluhan Utama</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Riwayat Penyakit</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Riwayat Keluhan</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Permasalahan Saat Ini</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Alasan</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Ekspektasi</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Riwayat Hidup Singkat</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Penampilan</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Ekspresi Wajah</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Suasana Hati</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tingkah Laku</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Fungsi Umum</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Fungsi Intelektual</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Pengalaman</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Lainnya</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Delusi</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Proses Pikiran</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Halusinasi</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Afek</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Insight</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Kesadaran</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Orientasi</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Atensi</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Kontrol Impuls</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.Pelaksanaan</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Nama Tes</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Hasil Tes</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Dinamika Psikologis</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Diagnosa Psikologis</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Manifestasi Fungsi Psikologis</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Rencana Intervensi</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tahapan Intervensi 1</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Target Terapi 1</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tahapan Intervensi 2</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Target Terapi 2</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tahapan Intervensi 3</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Target Terapi 3</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tahapan Intervensi 4</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Target Terapi 4</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tahapan Intervensi 5</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Target Terapi 5</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tahapan Intervensi 6</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Target Terapi 6</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tahapan Intervensi 7</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Target Terapi 7</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Evaluasi</b></td>").
-                            append("</tr>");
+                                        append("<td valign='top' colspan='58' align='center'>").
+                                            append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                            append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                            append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                            append("<font size='2' face='Tahoma'>DATA PENGKAJIAN PSIKOLOGI KLINIS<br><br></font>").
+                                        append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>No.Rawat</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>No.RM</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Nama Pasien</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.Lahir</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>J.K.</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>NIP</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Psikolog</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tanggal</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Dikirim Dari</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tujuan</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Anamnesis</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keterangan Anamnesis</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keluhan Utama</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Riwayat Penyakit</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Riwayat Keluhan</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Permasalahan Saat Ini</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Alasan</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Ekspektasi</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Riwayat Hidup Singkat</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Penampilan</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Ekspresi Wajah</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Suasana Hati</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tingkah Laku</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Fungsi Umum</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Fungsi Intelektual</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Pengalaman</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Lainnya</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Delusi</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Proses Pikiran</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Halusinasi</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Afek</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Insight</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Kesadaran</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Orientasi</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Atensi</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Kontrol Impuls</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.Pelaksanaan</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Nama Tes</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Hasil Tes</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Dinamika Psikologis</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Diagnosa Psikologis</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Manifestasi Fungsi Psikologis</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Rencana Intervensi</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tahapan Intervensi 1</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Target Terapi 1</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tahapan Intervensi 2</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Target Terapi 2</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tahapan Intervensi 3</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Target Terapi 3</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tahapan Intervensi 4</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Target Terapi 4</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tahapan Intervensi 5</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Target Terapi 5</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tahapan Intervensi 6</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Target Terapi 6</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tahapan Intervensi 7</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Target Terapi 7</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Evaluasi</b></td>").
+                                    append("</tr>");
 
                         for (i = 0; i < tabMode.getRowCount(); i++) {
                             htmlContent.append("<tr class='isi'>").
@@ -2660,73 +2660,73 @@ public final class RMPenilaianPsikologiKlinis extends javax.swing.JDialog {
                     case "Laporan 3 (Excel)":
                         htmlContent = new StringBuilder();
                         htmlContent.append("<tr class='isi2'>").
-                                append("<td valign='top' colspan='58' align='center'>").
-                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                    append("<font size='2' face='Tahoma'>DATA PENGKAJIAN PSIKOLOGI KLINIS<br><br></font>").
-                                append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>No.Rawat</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>No.RM</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Nama Pasien</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.Lahir</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>J.K.</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>NIP</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Psikolog</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tanggal</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Dikirim Dari</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tujuan</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Anamnesis</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keterangan Anamnesis</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keluhan Utama</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Riwayat Penyakit</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Riwayat Keluhan</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Permasalahan Saat Ini</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Alasan</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Ekspektasi</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Riwayat Hidup Singkat</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Penampilan</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Ekspresi Wajah</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Suasana Hati</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tingkah Laku</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Fungsi Umum</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Fungsi Intelektual</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Pengalaman</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Lainnya</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Delusi</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Proses Pikiran</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Halusinasi</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Afek</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Insight</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Kesadaran</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Orientasi</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Atensi</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Kontrol Impuls</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.Pelaksanaan</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Nama Tes</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Hasil Tes</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Dinamika Psikologis</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Diagnosa Psikologis</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Manifestasi Fungsi Psikologis</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Rencana Intervensi</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tahapan Intervensi 1</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Target Terapi 1</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tahapan Intervensi 2</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Target Terapi 2</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tahapan Intervensi 3</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Target Terapi 3</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tahapan Intervensi 4</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Target Terapi 4</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tahapan Intervensi 5</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Target Terapi 5</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tahapan Intervensi 6</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Target Terapi 6</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tahapan Intervensi 7</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Target Terapi 7</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Evaluasi</b></td>").
-                            append("</tr>");
+                                        append("<td valign='top' colspan='58' align='center'>").
+                                            append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                            append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                            append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                            append("<font size='2' face='Tahoma'>DATA PENGKAJIAN PSIKOLOGI KLINIS<br><br></font>").
+                                        append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>No.Rawat</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>No.RM</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Nama Pasien</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.Lahir</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>J.K.</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>NIP</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Psikolog</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tanggal</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Dikirim Dari</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tujuan</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Anamnesis</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keterangan Anamnesis</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keluhan Utama</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Riwayat Penyakit</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Riwayat Keluhan</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Permasalahan Saat Ini</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Alasan</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Ekspektasi</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Riwayat Hidup Singkat</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Penampilan</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Ekspresi Wajah</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Suasana Hati</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tingkah Laku</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Fungsi Umum</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Fungsi Intelektual</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Pengalaman</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Lainnya</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Delusi</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Proses Pikiran</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Halusinasi</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Afek</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Insight</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Kesadaran</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Orientasi</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Atensi</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Kontrol Impuls</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.Pelaksanaan</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Nama Tes</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Hasil Tes</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Dinamika Psikologis</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Diagnosa Psikologis</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Manifestasi Fungsi Psikologis</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Rencana Intervensi</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tahapan Intervensi 1</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Target Terapi 1</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tahapan Intervensi 2</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Target Terapi 2</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tahapan Intervensi 3</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Target Terapi 3</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tahapan Intervensi 4</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Target Terapi 4</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tahapan Intervensi 5</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Target Terapi 5</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tahapan Intervensi 6</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Target Terapi 6</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tahapan Intervensi 7</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Target Terapi 7</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Evaluasi</b></td>").
+                                    append("</tr>");
 
                         for (i = 0; i < tabMode.getRowCount(); i++) {
                             htmlContent.append("<tr class='isi'>").

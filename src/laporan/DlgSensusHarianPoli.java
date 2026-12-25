@@ -869,42 +869,42 @@ public final class DlgSensusHarianPoli extends javax.swing.JDialog {
                         rspoli=pspoli.executeQuery();
                         while(rspoli.next()){
                             htmlContent.append("<tr class='isi2'>").
-                                    append("<td valign='top' align='center'>&nbsp;</td>").
-                                    append("<td valign='top' align='center'></td>").
-                                    append("<td valign='top' align='center'></td>").
-                                    append("<td valign='top' align='center'></td>").
-                                    append("<td valign='top' align='center'></td>").
-                                    append("<td valign='top' align='center'></td>").
-                                    append("<td valign='top' align='center'></td>").
-                                    append("<td valign='top' align='center'></td>").
-                                    append("<td valign='top' align='center'></td>").
-                                    append("<td valign='top' align='center'></td>").
-                                    append("<td valign='top' align='center'></td>").
-                                    append("<td valign='top' align='center'></td>").
-                                append("</tr>").
-                                append("<tr class='isi2'>").
-                                    append("<td valign='top' colspan='2'>Poliklinik</td><td valign='top' colspan='10'>: ").append(rspoli.getString("nm_poli")).append("</td>").
-                                append("</tr>").
-                                append("<tr class='isi2'>").
-                                    append("<td valign='top' colspan='2'>Tanggal</td><td valign='top' colspan='10'>: ").append(rstanggal.getString("tanggal")).append("</td>").
-                                append("</tr>").
-                                append("<tr class='isi3'>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='3%' rowspan='2'>No.</td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='6%' rowspan='2'>No.RM</td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='13%' rowspan='2'>Nama Pasien</td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='13%' rowspan='2'>Alamat</td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='3%' rowspan='2'>L/P</td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='3%' rowspan='2'>Umur</td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='6%' colspan='2'>Pengunjung</td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%' rowspan='2'>Cara Pembayaran</td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='14%' rowspan='2'>Asal Rujukan &<br>Alamatnya</td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='14%' rowspan='2'>Golongan Penyakit/<br>Sebab Penyakit</td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%' rowspan='2'>Dirujuk Ke</td>").
-                                append("</tr>").
-                                append("<tr class='isi3'>").                                        
-                                    append("<td valign='top' bgcolor='#FFFAFA' align='center' width='3%'>Lama</td>").
-                                    append("<td valign='top' bgcolor='#FFFAFA' align='center' width='3%'>Baru</td>").
-                                append("</tr>");
+                                            append("<td valign='top' align='center'>&nbsp;</td>").
+                                            append("<td valign='top' align='center'></td>").
+                                            append("<td valign='top' align='center'></td>").
+                                            append("<td valign='top' align='center'></td>").
+                                            append("<td valign='top' align='center'></td>").
+                                            append("<td valign='top' align='center'></td>").
+                                            append("<td valign='top' align='center'></td>").
+                                            append("<td valign='top' align='center'></td>").
+                                            append("<td valign='top' align='center'></td>").
+                                            append("<td valign='top' align='center'></td>").
+                                            append("<td valign='top' align='center'></td>").
+                                            append("<td valign='top' align='center'></td>").
+                                        append("</tr>").
+                                        append("<tr class='isi2'>").
+                                            append("<td valign='top' colspan='2'>Poliklinik</td><td valign='top' colspan='10'>: ").append(rspoli.getString("nm_poli")).append("</td>").
+                                        append("</tr>").
+                                        append("<tr class='isi2'>").
+                                            append("<td valign='top' colspan='2'>Tanggal</td><td valign='top' colspan='10'>: ").append(rstanggal.getString("tanggal")).append("</td>").
+                                        append("</tr>").
+                                        append("<tr class='isi3'>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='3%' rowspan='2'>No.</td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='6%' rowspan='2'>No.RM</td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='13%' rowspan='2'>Nama Pasien</td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='13%' rowspan='2'>Alamat</td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='3%' rowspan='2'>L/P</td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='3%' rowspan='2'>Umur</td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='6%' colspan='2'>Pengunjung</td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%' rowspan='2'>Cara Pembayaran</td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='14%' rowspan='2'>Asal Rujukan &<br>Alamatnya</td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='14%' rowspan='2'>Golongan Penyakit/<br>Sebab Penyakit</td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%' rowspan='2'>Dirujuk Ke</td>").
+                                        append("</tr>").
+                                        append("<tr class='isi3'>").
+                                            append("<td valign='top' bgcolor='#FFFAFA' align='center' width='3%'>Lama</td>").
+                                            append("<td valign='top' bgcolor='#FFFAFA' align='center' width='3%'>Baru</td>").
+                                        append("</tr>");
                             psreg=koneksi.prepareStatement(
                                     "select reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.alamat,pasien.jk,concat(reg_periksa.umurdaftar,' ',reg_periksa.sttsumur) as umur,"+
                                     "reg_periksa.stts_daftar,penjab.png_jawab,reg_periksa.no_rawat from reg_periksa inner join pasien inner join penjab "+
@@ -950,18 +950,18 @@ public final class DlgSensusHarianPoli extends javax.swing.JDialog {
                                         jmlper=jmlper+1;
                                     }
                                     htmlContent.append("<tr class='isi3'>").
-                                            append("<td valign='top' align='center'>").append(i).append("</td>").
-                                            append("<td valign='top' align='center'>").append(rsreg.getString("no_rkm_medis")).append("</td>").
-                                            append("<td valign='top'>").append(rsreg.getString("nm_pasien")).append("</td>").
-                                            append("<td valign='top'>").append(rsreg.getString("alamat")).append("</td>").
-                                            append("<td valign='top' align='center'>").append(rsreg.getString("jk")).append("</td>").
-                                            append("<td valign='top' align='center'>").append(rsreg.getString("umur")).append("</td>").
-                                            append("<td valign='top' align='center'>").append(lama).append("</td>").
-                                            append("<td valign='top' align='center'>").append(baru).append("</td>").
-                                            append("<td valign='top'>").append(rsreg.getString("png_jawab")).append("</td>").
-                                            append("<td valign='top'>").append(rujukandari).append(" ").append(alamatrujukandari).append("</td>").
-                                            append("<td valign='top'>").
-                                                append("<table width='100%' border='0'>");
+                                                    append("<td valign='top' align='center'>").append(i).append("</td>").
+                                                    append("<td valign='top' align='center'>").append(rsreg.getString("no_rkm_medis")).append("</td>").
+                                                    append("<td valign='top'>").append(rsreg.getString("nm_pasien")).append("</td>").
+                                                    append("<td valign='top'>").append(rsreg.getString("alamat")).append("</td>").
+                                                    append("<td valign='top' align='center'>").append(rsreg.getString("jk")).append("</td>").
+                                                    append("<td valign='top' align='center'>").append(rsreg.getString("umur")).append("</td>").
+                                                    append("<td valign='top' align='center'>").append(lama).append("</td>").
+                                                    append("<td valign='top' align='center'>").append(baru).append("</td>").
+                                                    append("<td valign='top'>").append(rsreg.getString("png_jawab")).append("</td>").
+                                                    append("<td valign='top'>").append(rujukandari).append(" ").append(alamatrujukandari).append("</td>").
+                                                    append("<td valign='top'>").
+                                                        append("<table width='100%' border='0'>");
                                     pspenyakit=koneksi.prepareStatement(
                                             "select diagnosa_pasien.kd_penyakit,penyakit.nm_penyakit from diagnosa_pasien inner join penyakit on diagnosa_pasien.kd_penyakit=penyakit.kd_penyakit where diagnosa_pasien.status='Ralan' and diagnosa_pasien.no_rawat=?");
                                     try {
@@ -997,19 +997,19 @@ public final class DlgSensusHarianPoli extends javax.swing.JDialog {
                                 }
                             }
                             htmlContent.append("<tr class='isi4'>").
-                                    append("<td valign='top' align='center'>&nbsp;</td>").
-                                    append("<td valign='top' align='center'></td>").
-                                    append("<td valign='top' align='center'></td>").
-                                    append("<td valign='top' align='center'></td>").
-                                    append("<td valign='top' align='center'></td>").
-                                    append("<td valign='top' align='center'></td>").
-                                    append("<td valign='top' align='center'></td>").
-                                    append("<td valign='top' align='center'></td>").
-                                    append("<td valign='top' align='center'></td>").
-                                    append("<td valign='top' align='center'></td>").
-                                    append("<td valign='top' align='center'></td>").
-                                    append("<td valign='top' align='center'></td>").
-                                append("</tr>"); 
+                                            append("<td valign='top' align='center'>&nbsp;</td>").
+                                            append("<td valign='top' align='center'></td>").
+                                            append("<td valign='top' align='center'></td>").
+                                            append("<td valign='top' align='center'></td>").
+                                            append("<td valign='top' align='center'></td>").
+                                            append("<td valign='top' align='center'></td>").
+                                            append("<td valign='top' align='center'></td>").
+                                            append("<td valign='top' align='center'></td>").
+                                            append("<td valign='top' align='center'></td>").
+                                            append("<td valign='top' align='center'></td>").
+                                            append("<td valign='top' align='center'></td>").
+                                            append("<td valign='top' align='center'></td>").
+                                        append("</tr>");
                         }
                     } catch (Exception e) {
                         System.out.println("Notifikasi Poli : "+e);
@@ -1024,25 +1024,25 @@ public final class DlgSensusHarianPoli extends javax.swing.JDialog {
                 }
                 if((jmlbaru+jmllama)>0){
                     htmlContent.append("<tr class='isi3'>").
-                            append("<td valign='top' align='left' colspan='2'>Baru</td>").
-                            append("<td valign='top' align='left' colspan='10'>: ").append(jmlbaru).append("</td>").
-                        append("</tr>").
-                        append("<tr class='isi3'>").
-                            append("<td valign='top' align='left' colspan='2'>Lama</td>").
-                            append("<td valign='top' align='left' colspan='10'>: ").append(jmllama).append("</td>").
-                        append("</tr>").
-                        append("<tr class='isi3'>").
-                            append("<td valign='top' align='left' colspan='2'>Laki-Laki</td>").
-                            append("<td valign='top' align='left' colspan='10'>: ").append(jmllaki).append("</td>").
-                        append("</tr>").
-                        append("<tr class='isi3'>").
-                            append("<td valign='top' align='left' colspan='2'>Perempuan</td>").
-                            append("<td valign='top' align='left' colspan='10'>: ").append(jmlper).append("</td>").
-                        append("</tr>").
-                        append("<tr class='isi3'>").
-                            append("<td valign='top' align='left' colspan='2'>Total</td>").
-                            append("<td valign='top' align='left' colspan='10'>: ").append((jmllama+jmlbaru)).append("</td>").
-                        append("</tr>");
+                                    append("<td valign='top' align='left' colspan='2'>Baru</td>").
+                                    append("<td valign='top' align='left' colspan='10'>: ").append(jmlbaru).append("</td>").
+                                append("</tr>").
+                                append("<tr class='isi3'>").
+                                    append("<td valign='top' align='left' colspan='2'>Lama</td>").
+                                    append("<td valign='top' align='left' colspan='10'>: ").append(jmllama).append("</td>").
+                                append("</tr>").
+                                append("<tr class='isi3'>").
+                                    append("<td valign='top' align='left' colspan='2'>Laki-Laki</td>").
+                                    append("<td valign='top' align='left' colspan='10'>: ").append(jmllaki).append("</td>").
+                                append("</tr>").
+                                append("<tr class='isi3'>").
+                                    append("<td valign='top' align='left' colspan='2'>Perempuan</td>").
+                                    append("<td valign='top' align='left' colspan='10'>: ").append(jmlper).append("</td>").
+                                append("</tr>").
+                                append("<tr class='isi3'>").
+                                    append("<td valign='top' align='left' colspan='2'>Total</td>").
+                                    append("<td valign='top' align='left' colspan='10'>: ").append((jmllama+jmlbaru)).append("</td>").
+                                append("</tr>");
                 }
             } catch (Exception e) {
                 System.out.println("Notifikasi Cari Tanggal : "+e);
@@ -1088,42 +1088,42 @@ public final class DlgSensusHarianPoli extends javax.swing.JDialog {
                         rspoli=pspoli.executeQuery();
                         while(rspoli.next()){
                             htmlContent.append("<tr class='isi2'>").
-                                    append("<td valign='top' align='center'>&nbsp;</td>").
-                                    append("<td valign='top' align='center'></td>").
-                                    append("<td valign='top' align='center'></td>").
-                                    append("<td valign='top' align='center'></td>").
-                                    append("<td valign='top' align='center'></td>").
-                                    append("<td valign='top' align='center'></td>").
-                                    append("<td valign='top' align='center'></td>").
-                                    append("<td valign='top' align='center'></td>").
-                                    append("<td valign='top' align='center'></td>").
-                                    append("<td valign='top' align='center'></td>").
-                                    append("<td valign='top' align='center'></td>").
-                                    append("<td valign='top' align='center'></td>").
-                                append("</tr>").
-                                append("<tr class='isi2'>").
-                                    append("<td valign='top' colspan='2'>Poliklinik</td><td valign='top' colspan='10'>: ").append(rspoli.getString("nm_poli")).append("</td>").
-                                append("</tr>").
-                                append("<tr class='isi2'>").
-                                    append("<td valign='top' colspan='2'>Tanggal</td><td valign='top' colspan='10'>: ").append(rstanggal.getString("tanggal")).append("</td>").
-                                append("</tr>").
-                                append("<tr class='isi3'>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='3%' rowspan='2'>No.</td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='6%' rowspan='2'>No.RM</td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='13%' rowspan='2'>Nama Pasien</td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='13%' rowspan='2'>Alamat</td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='3%' rowspan='2'>L/P</td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='3%' rowspan='2'>Umur</td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='6%' colspan='2'>Pengunjung</td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%' rowspan='2'>Cara Pembayaran</td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='14%' rowspan='2'>Asal Rujukan &<br>Alamatnya</td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='19%' rowspan='2'>Golongan Penyakit/<br>Sebab Penyakit</td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%' rowspan='2'>Dirujuk Ke</td>").
-                                append("</tr>").
-                                append("<tr class='isi3'>").                                        
-                                    append("<td valign='top' bgcolor='#FFFAFA' align='center' width='3%'>Lama</td>").
-                                    append("<td valign='top' bgcolor='#FFFAFA' align='center' width='3%'>Baru</td>").
-                                append("</tr>");
+                                            append("<td valign='top' align='center'>&nbsp;</td>").
+                                            append("<td valign='top' align='center'></td>").
+                                            append("<td valign='top' align='center'></td>").
+                                            append("<td valign='top' align='center'></td>").
+                                            append("<td valign='top' align='center'></td>").
+                                            append("<td valign='top' align='center'></td>").
+                                            append("<td valign='top' align='center'></td>").
+                                            append("<td valign='top' align='center'></td>").
+                                            append("<td valign='top' align='center'></td>").
+                                            append("<td valign='top' align='center'></td>").
+                                            append("<td valign='top' align='center'></td>").
+                                            append("<td valign='top' align='center'></td>").
+                                        append("</tr>").
+                                        append("<tr class='isi2'>").
+                                            append("<td valign='top' colspan='2'>Poliklinik</td><td valign='top' colspan='10'>: ").append(rspoli.getString("nm_poli")).append("</td>").
+                                        append("</tr>").
+                                        append("<tr class='isi2'>").
+                                            append("<td valign='top' colspan='2'>Tanggal</td><td valign='top' colspan='10'>: ").append(rstanggal.getString("tanggal")).append("</td>").
+                                        append("</tr>").
+                                        append("<tr class='isi3'>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='3%' rowspan='2'>No.</td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='6%' rowspan='2'>No.RM</td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='13%' rowspan='2'>Nama Pasien</td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='13%' rowspan='2'>Alamat</td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='3%' rowspan='2'>L/P</td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='3%' rowspan='2'>Umur</td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='6%' colspan='2'>Pengunjung</td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%' rowspan='2'>Cara Pembayaran</td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='14%' rowspan='2'>Asal Rujukan &<br>Alamatnya</td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='19%' rowspan='2'>Golongan Penyakit/<br>Sebab Penyakit</td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%' rowspan='2'>Dirujuk Ke</td>").
+                                        append("</tr>").
+                                        append("<tr class='isi3'>").
+                                            append("<td valign='top' bgcolor='#FFFAFA' align='center' width='3%'>Lama</td>").
+                                            append("<td valign='top' bgcolor='#FFFAFA' align='center' width='3%'>Baru</td>").
+                                        append("</tr>");
                             psreg=koneksi.prepareStatement(
                                     "select reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.alamat,pasien.jk,concat(reg_periksa.umurdaftar,' ',reg_periksa.sttsumur) as umur,"+
                                     "reg_periksa.stts_daftar,penjab.png_jawab,reg_periksa.no_rawat from reg_periksa inner join pasien inner join penjab "+
@@ -1169,18 +1169,18 @@ public final class DlgSensusHarianPoli extends javax.swing.JDialog {
                                         jmlper=jmlper+1;
                                     }
                                     htmlContent.append("<tr class='isi3'>").
-                                            append("<td valign='top' align='center'>").append(i).append("</td>").
-                                            append("<td valign='top' align='center'>").append(rsreg.getString("no_rkm_medis")).append("</td>").
-                                            append("<td valign='top'>").append(rsreg.getString("nm_pasien")).append("</td>").
-                                            append("<td valign='top'>").append(rsreg.getString("alamat")).append("</td>").
-                                            append("<td valign='top' align='center'>").append(rsreg.getString("jk")).append("</td>").
-                                            append("<td valign='top' align='center'>").append(rsreg.getString("umur")).append("</td>").
-                                            append("<td valign='top' align='center'>").append(lama).append("</td>").
-                                            append("<td valign='top' align='center'>").append(baru).append("</td>").
-                                            append("<td valign='top'>").append(rsreg.getString("png_jawab")).append("</td>").
-                                            append("<td valign='top'>").append(rujukandari).append(" ").append(alamatrujukandari).append("</td>").
-                                            append("<td valign='top'>").
-                                                append("<table width='100%' border='0'>");
+                                                    append("<td valign='top' align='center'>").append(i).append("</td>").
+                                                    append("<td valign='top' align='center'>").append(rsreg.getString("no_rkm_medis")).append("</td>").
+                                                    append("<td valign='top'>").append(rsreg.getString("nm_pasien")).append("</td>").
+                                                    append("<td valign='top'>").append(rsreg.getString("alamat")).append("</td>").
+                                                    append("<td valign='top' align='center'>").append(rsreg.getString("jk")).append("</td>").
+                                                    append("<td valign='top' align='center'>").append(rsreg.getString("umur")).append("</td>").
+                                                    append("<td valign='top' align='center'>").append(lama).append("</td>").
+                                                    append("<td valign='top' align='center'>").append(baru).append("</td>").
+                                                    append("<td valign='top'>").append(rsreg.getString("png_jawab")).append("</td>").
+                                                    append("<td valign='top'>").append(rujukandari).append(" ").append(alamatrujukandari).append("</td>").
+                                                    append("<td valign='top'>").
+                                                        append("<table width='100%' border='0'>");
                                     pspenyakit=koneksi.prepareStatement(
                                             "select diagnosa_pasien.kd_penyakit,penyakit.nm_penyakit from diagnosa_pasien inner join penyakit on diagnosa_pasien.kd_penyakit=penyakit.kd_penyakit where diagnosa_pasien.status='Ralan' and diagnosa_pasien.no_rawat=?");
                                     try {
@@ -1216,19 +1216,19 @@ public final class DlgSensusHarianPoli extends javax.swing.JDialog {
                                 }
                             }
                             htmlContent.append("<tr class='isi4'>").
-                                    append("<td valign='top' align='center'>&nbsp;</td>").
-                                    append("<td valign='top' align='center'></td>").
-                                    append("<td valign='top' align='center'></td>").
-                                    append("<td valign='top' align='center'></td>").
-                                    append("<td valign='top' align='center'></td>").
-                                    append("<td valign='top' align='center'></td>").
-                                    append("<td valign='top' align='center'></td>").
-                                    append("<td valign='top' align='center'></td>").
-                                    append("<td valign='top' align='center'></td>").
-                                    append("<td valign='top' align='center'></td>").
-                                    append("<td valign='top' align='center'></td>").
-                                    append("<td valign='top' align='center'></td>").
-                                append("</tr>");    
+                                            append("<td valign='top' align='center'>&nbsp;</td>").
+                                            append("<td valign='top' align='center'></td>").
+                                            append("<td valign='top' align='center'></td>").
+                                            append("<td valign='top' align='center'></td>").
+                                            append("<td valign='top' align='center'></td>").
+                                            append("<td valign='top' align='center'></td>").
+                                            append("<td valign='top' align='center'></td>").
+                                            append("<td valign='top' align='center'></td>").
+                                            append("<td valign='top' align='center'></td>").
+                                            append("<td valign='top' align='center'></td>").
+                                            append("<td valign='top' align='center'></td>").
+                                            append("<td valign='top' align='center'></td>").
+                                        append("</tr>");
                             
                         }
                     } catch (Exception e) {

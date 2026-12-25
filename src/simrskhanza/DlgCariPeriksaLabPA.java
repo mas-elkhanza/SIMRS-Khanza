@@ -3127,13 +3127,13 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
         try {
             htmlContent = new StringBuilder();
             htmlContent.append("<tr class='head'>").
-                    append("<td valign='top' bgcolor='#FFFAF8' align='center' width='1%'>No.</td>").
-                    append("<td valign='top' bgcolor='#FFFAF8' align='center' width='4%'>No.RM</td>").
-                    append("<td valign='top' bgcolor='#FFFAF8' align='center' width='12%'>Nama Pasien</td>").
-                    append("<td valign='top' bgcolor='#FFFAF8' align='center' width='2%'>Umur</td>").
-                    append("<td valign='top' bgcolor='#FFFAF8' align='center' width='1%'>J.K.</td>").
-                    append("<td valign='top' bgcolor='#FFFAF8' align='center' width='80%'>Kunjungan</td>").
-                append("</tr>"); 
+                            append("<td valign='top' bgcolor='#FFFAF8' align='center' width='1%'>No.</td>").
+                            append("<td valign='top' bgcolor='#FFFAF8' align='center' width='4%'>No.RM</td>").
+                            append("<td valign='top' bgcolor='#FFFAF8' align='center' width='12%'>Nama Pasien</td>").
+                            append("<td valign='top' bgcolor='#FFFAF8' align='center' width='2%'>Umur</td>").
+                            append("<td valign='top' bgcolor='#FFFAF8' align='center' width='1%'>J.K.</td>").
+                            append("<td valign='top' bgcolor='#FFFAF8' align='center' width='80%'>Kunjungan</td>").
+                        append("</tr>");
             if(NoRawat.getText().equals("")&&kdmem.getText().equals("")&&kdptg.getText().equals("")&&TCari.getText().equals("")){
                 ps=koneksi.prepareStatement(
                     "select pasien.no_rkm_medis,pasien.nm_pasien,reg_periksa.umurdaftar,reg_periksa.sttsumur,penjab.png_jawab,"+
@@ -3183,18 +3183,18 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                 jmlsubpemeriksaan=0;
                 while(rs.next()){
                     htmlContent.append("<tr class='isi'>").
-                            append("<td valign='top' align='center'>").append(i).append("</td>").
-                            append("<td valign='top' align='center'>").append(rs.getString("no_rkm_medis")).append("</td>").
-                            append("<td valign='top'>").append(rs.getString("nm_pasien")).append(" (").append(rs.getString("png_jawab")).append(")").append("</td>").
-                            append("<td valign='top'>").append(rs.getString("umurdaftar")).append(" ").append(rs.getString("sttsumur")).append("</td>").
-                            append("<td valign='top'>").append(rs.getString("jk")).append("</td>").
-                            append("<td valign='top'>").
-                                append("<table width='100%' border='0' align='center' cellpadding='2px' cellspacing='0' class='tbl_form'>").
-                                    append("<tr class='isi'>").
-                                        append("<td valign='top' bgcolor='#fdfff9' align='center' width='8%'>No.Rawat</td>").
-                                        append("<td valign='top' bgcolor='#fdfff9' align='center' width='8%'>Tanggal</td>").
-                                        append("<td valign='top' bgcolor='#fdfff9' align='center' width='84%'>Pemeriksaan</td>").
-                                    append("</tr>");
+                                    append("<td valign='top' align='center'>").append(i).append("</td>").
+                                    append("<td valign='top' align='center'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                                    append("<td valign='top'>").append(rs.getString("nm_pasien")).append(" (").append(rs.getString("png_jawab")).append(")").append("</td>").
+                                    append("<td valign='top'>").append(rs.getString("umurdaftar")).append(" ").append(rs.getString("sttsumur")).append("</td>").
+                                    append("<td valign='top'>").append(rs.getString("jk")).append("</td>").
+                                    append("<td valign='top'>").
+                                        append("<table width='100%' border='0' align='center' cellpadding='2px' cellspacing='0' class='tbl_form'>").
+                                            append("<tr class='isi'>").
+                                                append("<td valign='top' bgcolor='#fdfff9' align='center' width='8%'>No.Rawat</td>").
+                                                append("<td valign='top' bgcolor='#fdfff9' align='center' width='8%'>Tanggal</td>").
+                                                append("<td valign='top' bgcolor='#fdfff9' align='center' width='84%'>Pemeriksaan</td>").
+                                            append("</tr>");
                     
                     ps2=koneksi.prepareStatement(
                         "select periksa_lab.no_rawat,periksa_lab.tgl_periksa,periksa_lab.jam,dokter.nm_dokter from "+
@@ -3224,16 +3224,16 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                         rs2=ps2.executeQuery();
                         while(rs2.next()){
                             htmlContent.append("<tr class='isi'>").
-                                    append("<td valign='top' align='center'>").append(rs2.getString("no_rawat")).append("</td>").
-                                    append("<td valign='top'>").append(rs2.getString("tgl_periksa")).append(" ").append(rs2.getString("jam")).append("</td>").
-                                    append("<td valign='top'>").
-                                        append("<table width='100%' border='0' align='center' cellpadding='2px' cellspacing='0' class='tbl_form'>").
-                                            append("<tr class='isi'>").
-                                                append("<td valign='top' bgcolor='#fdfff9' align='center' width='16%'>P.J.Lab</td>").
-                                                append("<td valign='top' bgcolor='#fdfff9' align='center' width='16%'>Perujuk</td>").
-                                                append("<td valign='top' bgcolor='#fdfff9' align='center' width='16%'>Petugas Lab</td>").
-                                                append("<td valign='top' bgcolor='#fdfff9' align='center' width='62%'>Detail Pemeriksaan</td>").
-                                            append("</tr>");
+                                            append("<td valign='top' align='center'>").append(rs2.getString("no_rawat")).append("</td>").
+                                            append("<td valign='top'>").append(rs2.getString("tgl_periksa")).append(" ").append(rs2.getString("jam")).append("</td>").
+                                            append("<td valign='top'>").
+                                                append("<table width='100%' border='0' align='center' cellpadding='2px' cellspacing='0' class='tbl_form'>").
+                                                    append("<tr class='isi'>").
+                                                        append("<td valign='top' bgcolor='#fdfff9' align='center' width='16%'>P.J.Lab</td>").
+                                                        append("<td valign='top' bgcolor='#fdfff9' align='center' width='16%'>Perujuk</td>").
+                                                        append("<td valign='top' bgcolor='#fdfff9' align='center' width='16%'>Petugas Lab</td>").
+                                                        append("<td valign='top' bgcolor='#fdfff9' align='center' width='62%'>Detail Pemeriksaan</td>").
+                                                    append("</tr>");
                             
                             ps3=koneksi.prepareStatement(
                                 "select periksa_lab.kd_dokter,dokter.nm_dokter,petugas.nama as nm_petugas,jns_perawatan_lab.nm_perawatan,periksa_lab.kd_jenis_prw from "+
@@ -3266,14 +3266,14 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                                 rs3=ps3.executeQuery();
                                 while(rs3.next()){
                                     htmlContent.append("<tr class='isi'>").
-                                            append("<td valign='top'>").append(Sequel.cariIsi("select dokter.nm_dokter from dokter where dokter.kd_dokter=?",rs3.getString("kd_dokter"))).append("</td>").
-                                            append("<td valign='top'>").append(rs3.getString("nm_dokter")).append("</td>").
-                                            append("<td valign='top'>").append(rs3.getString("nm_petugas")).append("</td>").
-                                            append("<td valign='top'>").
-                                                append("<table width='100%' border='0' align='center' cellpadding='2px' cellspacing='0' class='tbl_form'>").
-                                                    append("<tr class='isi'>").
-                                                        append("<td valign='top' bgcolor='#fdfff9' align='left' colspan='5'>").append(rs3.getString("nm_perawatan")).append("</td>").
-                                                    append("</tr>");
+                                                    append("<td valign='top'>").append(Sequel.cariIsi("select dokter.nm_dokter from dokter where dokter.kd_dokter=?",rs3.getString("kd_dokter"))).append("</td>").
+                                                    append("<td valign='top'>").append(rs3.getString("nm_dokter")).append("</td>").
+                                                    append("<td valign='top'>").append(rs3.getString("nm_petugas")).append("</td>").
+                                                    append("<td valign='top'>").
+                                                        append("<table width='100%' border='0' align='center' cellpadding='2px' cellspacing='0' class='tbl_form'>").
+                                                            append("<tr class='isi'>").
+                                                                append("<td valign='top' bgcolor='#fdfff9' align='left' colspan='5'>").append(rs3.getString("nm_perawatan")).append("</td>").
+                                                            append("</tr>");
                                     ps5=koneksi.prepareStatement(
                                             "select diagnosa_klinik, makroskopik, mikroskopik, kesimpulan, kesan from detail_periksa_labpa "+
                                             "where no_rawat=? and kd_jenis_prw=? and tgl_periksa=? and jam=?");
@@ -3285,22 +3285,22 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                                         rs5=ps5.executeQuery();
                                         if(rs5.next()){
                                             htmlContent.append("<tr class='isi'>").
-                                                    append("<td valign='top' bgcolor='#fdfff9' align='center' width='10%'>Diagnosa</td>").
-                                                    append("<td valign='top' bgcolor='#fdfff9' align='center' width='35%'>Makroskopik</td>").
-                                                    append("<td valign='top' bgcolor='#fdfff9' align='center' width='35%'>Mikroskopik</td>").
-                                                    append("<td valign='top' bgcolor='#fdfff9' align='center' width='10%'>Kesimpulan</td>").
-                                                    append("<td valign='top' bgcolor='#fdfff9' align='center' width='10%'>Kesan</td>").
-                                                append("</tr>");
+                                                            append("<td valign='top' bgcolor='#fdfff9' align='center' width='10%'>Diagnosa</td>").
+                                                            append("<td valign='top' bgcolor='#fdfff9' align='center' width='35%'>Makroskopik</td>").
+                                                            append("<td valign='top' bgcolor='#fdfff9' align='center' width='35%'>Mikroskopik</td>").
+                                                            append("<td valign='top' bgcolor='#fdfff9' align='center' width='10%'>Kesimpulan</td>").
+                                                            append("<td valign='top' bgcolor='#fdfff9' align='center' width='10%'>Kesan</td>").
+                                                        append("</tr>");
                                         }
                                         rs5.beforeFirst();
                                         while(rs5.next()){
                                             htmlContent.append("<tr class='isi'>").
-                                                    append("<td valign='top'>").append(rs5.getString("diagnosa_klinik")).append("</td>").
-                                                    append("<td valign='top'>").append(rs5.getString("makroskopik")).append("</td>").
-                                                    append("<td valign='top'>").append(rs5.getString("mikroskopik")).append("</td>").
-                                                    append("<td valign='top'>").append(rs5.getString("kesimpulan")).append("</td>").
-                                                    append("<td valign='top'>").append(rs5.getString("kesan")).append("</td>").
-                                                append("</tr>");
+                                                            append("<td valign='top'>").append(rs5.getString("diagnosa_klinik")).append("</td>").
+                                                            append("<td valign='top'>").append(rs5.getString("makroskopik")).append("</td>").
+                                                            append("<td valign='top'>").append(rs5.getString("mikroskopik")).append("</td>").
+                                                            append("<td valign='top'>").append(rs5.getString("kesimpulan")).append("</td>").
+                                                            append("<td valign='top'>").append(rs5.getString("kesan")).append("</td>").
+                                                        append("</tr>");
                                             jmlsubpemeriksaan++;
                                         }
                                     } catch (Exception e) {

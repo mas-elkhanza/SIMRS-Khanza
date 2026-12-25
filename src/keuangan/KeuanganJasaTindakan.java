@@ -731,17 +731,17 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
         htmlContent = new StringBuilder();
         htmlContent.append("<tr class='isi'>").
-                 append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>No.Rawat</td>").
-                 append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='6%'>No.RM</td>").
-                 append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='23%'>Nama Pasien</td>").
-                 append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Tgl.Masuk</td>").
-                 append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Tgl.Keluar</td>").
-                 append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Sarana</td>").
-                 append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Medis</td>").
-                 append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Menejemen</td>").
-                 append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Paket Obat/BHP</td>").
-                 append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Total</td>").
-            append("</tr>");
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>No.Rawat</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='6%'>No.RM</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='23%'>Nama Pasien</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Tgl.Masuk</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Tgl.Keluar</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Sarana</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Medis</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Menejemen</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Paket Obat/BHP</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Total</td>").
+                    append("</tr>");
         LoadHTML.setText(
             "<html>"+
               "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
@@ -971,17 +971,17 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         try{
             htmlContent = new StringBuilder();
             htmlContent.append("<tr class='isi'>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>No.Rawat</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='6%'>No.RM</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='23%'>Nama Pasien</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Tgl.Masuk</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Tgl.Keluar</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Sarana</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Medis</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Menejemen</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Paket Obat/BHP</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Total</td>").
-                append("</tr>");
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>No.Rawat</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='6%'>No.RM</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='23%'>Nama Pasien</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Tgl.Masuk</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Tgl.Keluar</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Sarana</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Medis</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Menejemen</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Paket Obat/BHP</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Total</td>").
+                        append("</tr>");
             
             ttljasasarana=0;ttljasamedis=0;ttljasamenejemen=0;ttlbhp=0;ttltotal=0;
             if(chkRalan.isSelected()==true){
@@ -997,8 +997,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     while(rs.next()){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>@ ").append(rs.getString("nm_poli").toUpperCase()).append("</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='10'>@ ").append(rs.getString("nm_poli").toUpperCase()).append("</td>").
+                                    append("</tr>");
                         subjasasarana=0;subjasamedis=0;subjasamenejemen=0;subbhp=0;subtotal=0;
                         ps2=koneksi.prepareStatement(
                                 "select reg_periksa.no_rawat,reg_periksa.no_rkm_medis,reg_periksa.tgl_registrasi,pasien.nm_pasien "+
@@ -1042,31 +1042,31 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                                 ttltotal=ttltotal+total;
 
                                 htmlContent.append("<tr class='isi'>").
-                                         append("<td valign='middle' align='left'>").append(rs2.getString("no_rawat")).append("</td>").
-                                         append("<td valign='middle' align='left'>").append(rs2.getString("no_rkm_medis")).append("</td>").
-                                         append("<td valign='middle' align='left'>").append(rs2.getString("nm_pasien")).append("</td>").
-                                         append("<td valign='middle' align='center'>").append(rs2.getString("tgl_registrasi")).append("</td>").
-                                         append("<td valign='middle' align='center'>").append(rs2.getString("tgl_registrasi")).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasasarana)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamedis)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamenejemen)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(bhp)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(total)).append("</td>").
-                                    append("</tr>");
+                                                append("<td valign='middle' align='left'>").append(rs2.getString("no_rawat")).append("</td>").
+                                                append("<td valign='middle' align='left'>").append(rs2.getString("no_rkm_medis")).append("</td>").
+                                                append("<td valign='middle' align='left'>").append(rs2.getString("nm_pasien")).append("</td>").
+                                                append("<td valign='middle' align='center'>").append(rs2.getString("tgl_registrasi")).append("</td>").
+                                                append("<td valign='middle' align='center'>").append(rs2.getString("tgl_registrasi")).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasasarana)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamedis)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamenejemen)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(bhp)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(total)).append("</td>").
+                                            append("</tr>");
                             }
                             rs2.last();
                             if(rs2.getRow()>0){
                                 htmlContent.append("<tr class='isi'>").
-                                         append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
-                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasasarana)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamedis)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamenejemen)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(subbhp)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(subtotal)).append("</td>").
-                                    append("</tr>").
-                                    append("<tr class='isi'>").
-                                         append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
-                                    append("</tr>");
+                                                append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
+                                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasasarana)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamedis)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamenejemen)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(subbhp)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(subtotal)).append("</td>").
+                                            append("</tr>").
+                                            append("<tr class='isi'>").
+                                                append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
+                                            append("</tr>");
                             }
                         }catch (Exception e) {
                             System.out.println("Notifikasi : "+e);
@@ -1105,8 +1105,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     if(rs.next()){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>@ RAWAT INAP</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='10'>@ RAWAT INAP</td>").
+                                    append("</tr>");
                     }
                     rs.beforeFirst();
                     while(rs.next()){
@@ -1140,31 +1140,31 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                         ttltotal=ttltotal+total;
 
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append(Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat"))).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(bhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(total)).append("</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append(Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat"))).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(bhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(total)).append("</td>").
+                                    append("</tr>");
                     }
                     rs.last();
                     if(rs.getRow()>0){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subbhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subtotal)).append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subbhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subtotal)).append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
+                                    append("</tr>");
                     }
                 }catch (Exception e) {
                     System.out.println("Notifikasi : "+e);
@@ -1193,8 +1193,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     if(rs.next()){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>@ RUANG OK/VK</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='10'>@ RUANG OK/VK</td>").
+                                    append("</tr>");
                     }
                     rs.beforeFirst();
                     while(rs.next()){
@@ -1247,31 +1247,31 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                         ttltotal=ttltotal+total;
 
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append((rs.getString("status_lanjut").equals("Ralan")?rs.getString("tgl_registrasi"):Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat")))).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>0</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(total)).append("</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append((rs.getString("status_lanjut").equals("Ralan")?rs.getString("tgl_registrasi"):Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat")))).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>0</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(total)).append("</td>").
+                                    append("</tr>");
                     }
                     rs.last();
                     if(rs.getRow()>0){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subbhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subtotal)).append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subbhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subtotal)).append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
+                                    append("</tr>");
                     }
                 }catch (Exception e) {
                     System.out.println("Notifikasi : "+e);
@@ -1300,8 +1300,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     if(rs.next()){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>@ LABORATORIUM</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='10'>@ LABORATORIUM</td>").
+                                    append("</tr>");
                     }
                     rs.beforeFirst();
                     while(rs.next()){
@@ -1342,31 +1342,31 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                         ttltotal=ttltotal+total;
 
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append((rs.getString("status_lanjut").equals("Ralan")?rs.getString("tgl_registrasi"):Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat")))).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(bhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(total)).append("</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append((rs.getString("status_lanjut").equals("Ralan")?rs.getString("tgl_registrasi"):Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat")))).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(bhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(total)).append("</td>").
+                                    append("</tr>");
                     }
                     rs.last();
                     if(rs.getRow()>0){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subbhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subtotal)).append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subbhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subtotal)).append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
+                                    append("</tr>");
                     }
                 }catch (Exception e) {
                     System.out.println("Notifikasi : "+e);
@@ -1395,8 +1395,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     if(rs.next()){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>@ RADIOLOGI</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='10'>@ RADIOLOGI</td>").
+                                    append("</tr>");
                     }
                     rs.beforeFirst();
                     while(rs.next()){
@@ -1421,31 +1421,31 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                         ttltotal=ttltotal+total;
 
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append((rs.getString("status_lanjut").equals("Ralan")?rs.getString("tgl_registrasi"):Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat")))).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(bhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(total)).append("</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append((rs.getString("status_lanjut").equals("Ralan")?rs.getString("tgl_registrasi"):Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat")))).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(bhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(total)).append("</td>").
+                                    append("</tr>");
                     }
                     rs.last();
                     if(rs.getRow()>0){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subbhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subtotal)).append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subbhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subtotal)).append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
+                                    append("</tr>");
                     }
                 }catch (Exception e) {
                     System.out.println("Notifikasi : "+e);
@@ -1460,13 +1460,13 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             }
             if(ttltotal>0){
                 htmlContent.append("<tr class='isi'>").
-                         append("<td valign='middle' align='left' colspan='5'>JUMLAH TOTAL</td>").
-                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(ttljasasarana)).append("</td>").
-                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(ttljasamedis)).append("</td>").
-                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(ttljasamenejemen)).append("</td>").
-                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(ttlbhp)).append("</td>").
-                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(ttltotal)).append("</td>").
-                    append("</tr>");
+                                append("<td valign='middle' align='left' colspan='5'>JUMLAH TOTAL</td>").
+                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(ttljasasarana)).append("</td>").
+                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(ttljasamedis)).append("</td>").
+                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(ttljasamenejemen)).append("</td>").
+                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(ttlbhp)).append("</td>").
+                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(ttltotal)).append("</td>").
+                            append("</tr>");
             }
             
             LoadHTML.setText(
@@ -1486,17 +1486,17 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         try{
             htmlContent = new StringBuilder();
             htmlContent.append("<tr class='isi'>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>No.Rawat</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='6%'>No.RM</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='23%'>Nama Pasien</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Tgl.Masuk</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Tgl.Keluar</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Sarana</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Medis</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Menejemen</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Paket Obat/BHP</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Total</td>").
-                append("</tr>");
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>No.Rawat</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='6%'>No.RM</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='23%'>Nama Pasien</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Tgl.Masuk</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Tgl.Keluar</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Sarana</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Medis</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Menejemen</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Paket Obat/BHP</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Total</td>").
+                        append("</tr>");
             
             ttljasasarana=0;ttljasamedis=0;ttljasamenejemen=0;ttlbhp=0;ttltotal=0;
             if(chkRalan.isSelected()==true){
@@ -1514,8 +1514,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     while(rs.next()){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>@ ").append(rs.getString("nm_poli").toUpperCase()).append("</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='10'>@ ").append(rs.getString("nm_poli").toUpperCase()).append("</td>").
+                                    append("</tr>");
                         subjasasarana=0;subjasamedis=0;subjasamenejemen=0;subbhp=0;subtotal=0;
                         ps2=koneksi.prepareStatement(
                                 "select reg_periksa.no_rawat,reg_periksa.no_rkm_medis,reg_periksa.tgl_registrasi,pasien.nm_pasien "+
@@ -1561,31 +1561,31 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                                 ttltotal=ttltotal+total;
 
                                 htmlContent.append("<tr class='isi'>").
-                                         append("<td valign='middle' align='left'>").append(rs2.getString("no_rawat")).append("</td>").
-                                         append("<td valign='middle' align='left'>").append(rs2.getString("no_rkm_medis")).append("</td>").
-                                         append("<td valign='middle' align='left'>").append(rs2.getString("nm_pasien")).append("</td>").
-                                         append("<td valign='middle' align='center'>").append(rs2.getString("tgl_registrasi")).append("</td>").
-                                         append("<td valign='middle' align='center'>").append(rs2.getString("tgl_registrasi")).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasasarana)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamedis)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamenejemen)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(bhp)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(total)).append("</td>").
-                                    append("</tr>");
+                                                append("<td valign='middle' align='left'>").append(rs2.getString("no_rawat")).append("</td>").
+                                                append("<td valign='middle' align='left'>").append(rs2.getString("no_rkm_medis")).append("</td>").
+                                                append("<td valign='middle' align='left'>").append(rs2.getString("nm_pasien")).append("</td>").
+                                                append("<td valign='middle' align='center'>").append(rs2.getString("tgl_registrasi")).append("</td>").
+                                                append("<td valign='middle' align='center'>").append(rs2.getString("tgl_registrasi")).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasasarana)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamedis)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamenejemen)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(bhp)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(total)).append("</td>").
+                                            append("</tr>");
                             }
                             rs2.last();
                             if(rs2.getRow()>0){
                                 htmlContent.append("<tr class='isi'>").
-                                         append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
-                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasasarana)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamedis)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamenejemen)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(subbhp)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(subtotal)).append("</td>").
-                                    append("</tr>").
-                                    append("<tr class='isi'>").
-                                         append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
-                                    append("</tr>");
+                                                append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
+                                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasasarana)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamedis)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamenejemen)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(subbhp)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(subtotal)).append("</td>").
+                                            append("</tr>").
+                                            append("<tr class='isi'>").
+                                                append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
+                                            append("</tr>");
                             }
                         }catch (Exception e) {
                             System.out.println("Notifikasi : "+e);
@@ -1626,8 +1626,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     if(rs.next()){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>@ RAWAT INAP</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='10'>@ RAWAT INAP</td>").
+                                    append("</tr>");
                     }
                     rs.beforeFirst();
                     while(rs.next()){
@@ -1661,31 +1661,31 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                         ttltotal=ttltotal+total;
 
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append(Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat"))).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(bhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(total)).append("</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append(Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat"))).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(bhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(total)).append("</td>").
+                                    append("</tr>");
                     }
                     rs.last();
                     if(rs.getRow()>0){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subbhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subtotal)).append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subbhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subtotal)).append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
+                                    append("</tr>");
                     }
                 }catch (Exception e) {
                     System.out.println("Notifikasi : "+e);
@@ -1716,8 +1716,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     if(rs.next()){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>@ RUANG OK/VK</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='10'>@ RUANG OK/VK</td>").
+                                    append("</tr>");
                     }
                     rs.beforeFirst();
                     while(rs.next()){
@@ -1770,31 +1770,31 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                         ttltotal=ttltotal+total;
 
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append((rs.getString("status_lanjut").equals("Ralan")?rs.getString("tgl_registrasi"):Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat")))).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>0</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(total)).append("</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append((rs.getString("status_lanjut").equals("Ralan")?rs.getString("tgl_registrasi"):Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat")))).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>0</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(total)).append("</td>").
+                                    append("</tr>");
                     }
                     rs.last();
                     if(rs.getRow()>0){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subbhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subtotal)).append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subbhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subtotal)).append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
+                                    append("</tr>");
                     }
                 }catch (Exception e) {
                     System.out.println("Notifikasi : "+e);
@@ -1825,8 +1825,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     if(rs.next()){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>@ LABORATORIUM</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='10'>@ LABORATORIUM</td>").
+                                    append("</tr>");
                     }
                     rs.beforeFirst();
                     while(rs.next()){
@@ -1867,31 +1867,31 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                         ttltotal=ttltotal+total;
 
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append((rs.getString("status_lanjut").equals("Ralan")?rs.getString("tgl_registrasi"):Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat")))).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(bhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(total)).append("</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append((rs.getString("status_lanjut").equals("Ralan")?rs.getString("tgl_registrasi"):Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat")))).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(bhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(total)).append("</td>").
+                                    append("</tr>");
                     }
                     rs.last();
                     if(rs.getRow()>0){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subbhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subtotal)).append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subbhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subtotal)).append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
+                                    append("</tr>");
                     }
                 }catch (Exception e) {
                     System.out.println("Notifikasi : "+e);
@@ -1922,8 +1922,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     if(rs.next()){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>@ RADIOLOGI</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='10'>@ RADIOLOGI</td>").
+                                    append("</tr>");
                     }
                     rs.beforeFirst();
                     while(rs.next()){
@@ -1948,31 +1948,31 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                         ttltotal=ttltotal+total;
 
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append((rs.getString("status_lanjut").equals("Ralan")?rs.getString("tgl_registrasi"):Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat")))).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(bhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(total)).append("</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append((rs.getString("status_lanjut").equals("Ralan")?rs.getString("tgl_registrasi"):Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat")))).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(bhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(total)).append("</td>").
+                                    append("</tr>");
                     }
                     rs.last();
                     if(rs.getRow()>0){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subbhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subtotal)).append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subbhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subtotal)).append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
+                                    append("</tr>");
                     }
                 }catch (Exception e) {
                     System.out.println("Notifikasi : "+e);
@@ -1987,13 +1987,13 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             }
             if(ttltotal>0){
                 htmlContent.append("<tr class='isi'>").
-                         append("<td valign='middle' align='left' colspan='5'>JUMLAH TOTAL</td>").
-                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(ttljasasarana)).append("</td>").
-                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(ttljasamedis)).append("</td>").
-                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(ttljasamenejemen)).append("</td>").
-                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(ttlbhp)).append("</td>").
-                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(ttltotal)).append("</td>").
-                    append("</tr>");
+                                append("<td valign='middle' align='left' colspan='5'>JUMLAH TOTAL</td>").
+                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(ttljasasarana)).append("</td>").
+                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(ttljasamedis)).append("</td>").
+                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(ttljasamenejemen)).append("</td>").
+                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(ttlbhp)).append("</td>").
+                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(ttltotal)).append("</td>").
+                            append("</tr>");
             }
             
             LoadHTML.setText(
@@ -2013,17 +2013,17 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         try{
             htmlContent = new StringBuilder();
             htmlContent.append("<tr class='isi'>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>No.Rawat</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='6%'>No.RM</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='23%'>Nama Pasien</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Tgl.Masuk</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Tgl.Keluar</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Sarana</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Medis</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Menejemen</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Paket Obat/BHP</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Total</td>").
-                append("</tr>");
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>No.Rawat</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='6%'>No.RM</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='23%'>Nama Pasien</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Tgl.Masuk</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Tgl.Keluar</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Sarana</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Medis</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Menejemen</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Paket Obat/BHP</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Total</td>").
+                        append("</tr>");
             
             ttljasasarana=0;ttljasamedis=0;ttljasamenejemen=0;ttlbhp=0;ttltotal=0;
             if(chkRalan.isSelected()==true){
@@ -2041,8 +2041,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     while(rs.next()){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>@ ").append(rs.getString("nm_poli").toUpperCase()).append("</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='10'>@ ").append(rs.getString("nm_poli").toUpperCase()).append("</td>").
+                                    append("</tr>");
                         subjasasarana=0;subjasamedis=0;subjasamenejemen=0;subbhp=0;subtotal=0;
                         ps2=koneksi.prepareStatement(
                                 "select reg_periksa.no_rawat,reg_periksa.no_rkm_medis,reg_periksa.tgl_registrasi,pasien.nm_pasien "+
@@ -2088,31 +2088,31 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                                 ttltotal=ttltotal+total;
 
                                 htmlContent.append("<tr class='isi'>").
-                                         append("<td valign='middle' align='left'>").append(rs2.getString("no_rawat")).append("</td>").
-                                         append("<td valign='middle' align='left'>").append(rs2.getString("no_rkm_medis")).append("</td>").
-                                         append("<td valign='middle' align='left'>").append(rs2.getString("nm_pasien")).append("</td>").
-                                         append("<td valign='middle' align='center'>").append(rs2.getString("tgl_registrasi")).append("</td>").
-                                         append("<td valign='middle' align='center'>").append(rs2.getString("tgl_registrasi")).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasasarana)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamedis)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamenejemen)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(bhp)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(total)).append("</td>").
-                                    append("</tr>");
+                                                append("<td valign='middle' align='left'>").append(rs2.getString("no_rawat")).append("</td>").
+                                                append("<td valign='middle' align='left'>").append(rs2.getString("no_rkm_medis")).append("</td>").
+                                                append("<td valign='middle' align='left'>").append(rs2.getString("nm_pasien")).append("</td>").
+                                                append("<td valign='middle' align='center'>").append(rs2.getString("tgl_registrasi")).append("</td>").
+                                                append("<td valign='middle' align='center'>").append(rs2.getString("tgl_registrasi")).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasasarana)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamedis)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamenejemen)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(bhp)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(total)).append("</td>").
+                                            append("</tr>");
                             }
                             rs2.last();
                             if(rs2.getRow()>0){
                                 htmlContent.append("<tr class='isi'>").
-                                         append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
-                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasasarana)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamedis)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamenejemen)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(subbhp)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(subtotal)).append("</td>").
-                                    append("</tr>").
-                                    append("<tr class='isi'>").
-                                         append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
-                                    append("</tr>");
+                                                append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
+                                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasasarana)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamedis)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamenejemen)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(subbhp)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(subtotal)).append("</td>").
+                                            append("</tr>").
+                                            append("<tr class='isi'>").
+                                                append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
+                                            append("</tr>");
                             }
                         }catch (Exception e) {
                             System.out.println("Notifikasi : "+e);
@@ -2153,8 +2153,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     if(rs.next()){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>@ RAWAT INAP</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='10'>@ RAWAT INAP</td>").
+                                    append("</tr>");
                     }
                     rs.beforeFirst();
                     while(rs.next()){
@@ -2188,31 +2188,31 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                         ttltotal=ttltotal+total;
 
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append(Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat"))).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(bhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(total)).append("</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append(Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat"))).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(bhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(total)).append("</td>").
+                                    append("</tr>");
                     }
                     rs.last();
                     if(rs.getRow()>0){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subbhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subtotal)).append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subbhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subtotal)).append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
+                                    append("</tr>");
                     }
                 }catch (Exception e) {
                     System.out.println("Notifikasi : "+e);
@@ -2243,8 +2243,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     if(rs.next()){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>@ RUANG OK/VK</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='10'>@ RUANG OK/VK</td>").
+                                    append("</tr>");
                     }
                     rs.beforeFirst();
                     while(rs.next()){
@@ -2297,31 +2297,31 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                         ttltotal=ttltotal+total;
 
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append((rs.getString("status_lanjut").equals("Ralan")?rs.getString("tgl_registrasi"):Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat")))).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>0</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(total)).append("</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append((rs.getString("status_lanjut").equals("Ralan")?rs.getString("tgl_registrasi"):Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat")))).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>0</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(total)).append("</td>").
+                                    append("</tr>");
                     }
                     rs.last();
                     if(rs.getRow()>0){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subbhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subtotal)).append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subbhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subtotal)).append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
+                                    append("</tr>");
                     }
                 }catch (Exception e) {
                     System.out.println("Notifikasi : "+e);
@@ -2352,8 +2352,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     if(rs.next()){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>@ LABORATORIUM</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='10'>@ LABORATORIUM</td>").
+                                    append("</tr>");
                     }
                     rs.beforeFirst();
                     while(rs.next()){
@@ -2394,31 +2394,31 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                         ttltotal=ttltotal+total;
 
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append((rs.getString("status_lanjut").equals("Ralan")?rs.getString("tgl_registrasi"):Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat")))).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(bhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(total)).append("</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append((rs.getString("status_lanjut").equals("Ralan")?rs.getString("tgl_registrasi"):Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat")))).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(bhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(total)).append("</td>").
+                                    append("</tr>");
                     }
                     rs.last();
                     if(rs.getRow()>0){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subbhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subtotal)).append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subbhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subtotal)).append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
+                                    append("</tr>");
                     }
                 }catch (Exception e) {
                     System.out.println("Notifikasi : "+e);
@@ -2449,8 +2449,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     if(rs.next()){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>@ RADIOLOGI</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='10'>@ RADIOLOGI</td>").
+                                    append("</tr>");
                     }
                     rs.beforeFirst();
                     while(rs.next()){
@@ -2475,31 +2475,31 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                         ttltotal=ttltotal+total;
 
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append((rs.getString("status_lanjut").equals("Ralan")?rs.getString("tgl_registrasi"):Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat")))).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(bhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(total)).append("</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append((rs.getString("status_lanjut").equals("Ralan")?rs.getString("tgl_registrasi"):Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat")))).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(bhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(total)).append("</td>").
+                                    append("</tr>");
                     }
                     rs.last();
                     if(rs.getRow()>0){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subbhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subtotal)).append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subbhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subtotal)).append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
+                                    append("</tr>");
                     }
                 }catch (Exception e) {
                     System.out.println("Notifikasi : "+e);
@@ -2514,13 +2514,13 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             }
             if(ttltotal>0){
                 htmlContent.append("<tr class='isi'>").
-                         append("<td valign='middle' align='left' colspan='5'>JUMLAH TOTAL</td>").
-                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(ttljasasarana)).append("</td>").
-                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(ttljasamedis)).append("</td>").
-                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(ttljasamenejemen)).append("</td>").
-                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(ttlbhp)).append("</td>").
-                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(ttltotal)).append("</td>").
-                    append("</tr>");
+                                append("<td valign='middle' align='left' colspan='5'>JUMLAH TOTAL</td>").
+                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(ttljasasarana)).append("</td>").
+                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(ttljasamedis)).append("</td>").
+                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(ttljasamenejemen)).append("</td>").
+                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(ttlbhp)).append("</td>").
+                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(ttltotal)).append("</td>").
+                            append("</tr>");
             }
             
             LoadHTML.setText(
@@ -2540,17 +2540,17 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         try{
             htmlContent = new StringBuilder();
             htmlContent.append("<tr class='isi'>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>No.Rawat</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='6%'>No.RM</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='23%'>Nama Pasien</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Tgl.Masuk</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Tgl.Keluar</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Sarana</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Medis</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Menejemen</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Paket Obat/BHP</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Total</td>").
-                append("</tr>");
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>No.Rawat</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='6%'>No.RM</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='23%'>Nama Pasien</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Tgl.Masuk</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Tgl.Keluar</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Sarana</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Medis</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Menejemen</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Paket Obat/BHP</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Total</td>").
+                        append("</tr>");
             
             ttljasasarana=0;ttljasamedis=0;ttljasamenejemen=0;ttlbhp=0;ttltotal=0;
             if(chkRalan.isSelected()==true){
@@ -2567,8 +2567,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     while(rs.next()){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>@ ").append(rs.getString("nm_poli").toUpperCase()).append("</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='10'>@ ").append(rs.getString("nm_poli").toUpperCase()).append("</td>").
+                                    append("</tr>");
                         subjasasarana=0;subjasamedis=0;subjasamenejemen=0;subbhp=0;subtotal=0;
                         ps2=koneksi.prepareStatement(
                                 "select reg_periksa.no_rawat,reg_periksa.no_rkm_medis,reg_periksa.tgl_registrasi,pasien.nm_pasien "+
@@ -2614,31 +2614,31 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                                 ttltotal=ttltotal+total;
 
                                 htmlContent.append("<tr class='isi'>").
-                                         append("<td valign='middle' align='left'>").append(rs2.getString("no_rawat")).append("</td>").
-                                         append("<td valign='middle' align='left'>").append(rs2.getString("no_rkm_medis")).append("</td>").
-                                         append("<td valign='middle' align='left'>").append(rs2.getString("nm_pasien")).append("</td>").
-                                         append("<td valign='middle' align='center'>").append(rs2.getString("tgl_registrasi")).append("</td>").
-                                         append("<td valign='middle' align='center'>").append(rs2.getString("tgl_registrasi")).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasasarana)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamedis)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamenejemen)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(bhp)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(total)).append("</td>").
-                                    append("</tr>");
+                                                append("<td valign='middle' align='left'>").append(rs2.getString("no_rawat")).append("</td>").
+                                                append("<td valign='middle' align='left'>").append(rs2.getString("no_rkm_medis")).append("</td>").
+                                                append("<td valign='middle' align='left'>").append(rs2.getString("nm_pasien")).append("</td>").
+                                                append("<td valign='middle' align='center'>").append(rs2.getString("tgl_registrasi")).append("</td>").
+                                                append("<td valign='middle' align='center'>").append(rs2.getString("tgl_registrasi")).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasasarana)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamedis)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamenejemen)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(bhp)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(total)).append("</td>").
+                                            append("</tr>");
                             }
                             rs2.last();
                             if(rs2.getRow()>0){
                                 htmlContent.append("<tr class='isi'>").
-                                         append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
-                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasasarana)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamedis)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamenejemen)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(subbhp)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(subtotal)).append("</td>").
-                                    append("</tr>").
-                                    append("<tr class='isi'>").
-                                         append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
-                                    append("</tr>");
+                                                append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
+                                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasasarana)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamedis)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamenejemen)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(subbhp)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(subtotal)).append("</td>").
+                                            append("</tr>").
+                                            append("<tr class='isi'>").
+                                                append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
+                                            append("</tr>");
                             }
                         }catch (Exception e) {
                             System.out.println("Notifikasi : "+e);
@@ -2678,8 +2678,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     if(rs.next()){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>@ RAWAT INAP</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='10'>@ RAWAT INAP</td>").
+                                    append("</tr>");
                     }
                     rs.beforeFirst();
                     while(rs.next()){
@@ -2713,31 +2713,31 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                         ttltotal=ttltotal+total;
 
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append(Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat"))).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(bhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(total)).append("</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append(Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat"))).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(bhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(total)).append("</td>").
+                                    append("</tr>");
                     }
                     rs.last();
                     if(rs.getRow()>0){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subbhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subtotal)).append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subbhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subtotal)).append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
+                                    append("</tr>");
                     }
                 }catch (Exception e) {
                     System.out.println("Notifikasi : "+e);
@@ -2767,8 +2767,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     if(rs.next()){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>@ RUANG OK/VK</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='10'>@ RUANG OK/VK</td>").
+                                    append("</tr>");
                     }
                     rs.beforeFirst();
                     while(rs.next()){
@@ -2821,31 +2821,31 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                         ttltotal=ttltotal+total;
 
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append((rs.getString("status_lanjut").equals("Ralan")?rs.getString("tgl_registrasi"):Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat")))).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>0</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(total)).append("</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append((rs.getString("status_lanjut").equals("Ralan")?rs.getString("tgl_registrasi"):Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat")))).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>0</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(total)).append("</td>").
+                                    append("</tr>");
                     }
                     rs.last();
                     if(rs.getRow()>0){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subbhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subtotal)).append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subbhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subtotal)).append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
+                                    append("</tr>");
                     }
                 }catch (Exception e) {
                     System.out.println("Notifikasi : "+e);
@@ -2875,8 +2875,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     if(rs.next()){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>@ LABORATORIUM</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='10'>@ LABORATORIUM</td>").
+                                    append("</tr>");
                     }
                     rs.beforeFirst();
                     while(rs.next()){
@@ -2917,31 +2917,31 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                         ttltotal=ttltotal+total;
 
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append((rs.getString("status_lanjut").equals("Ralan")?rs.getString("tgl_registrasi"):Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat")))).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(bhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(total)).append("</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append((rs.getString("status_lanjut").equals("Ralan")?rs.getString("tgl_registrasi"):Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat")))).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(bhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(total)).append("</td>").
+                                    append("</tr>");
                     }
                     rs.last();
                     if(rs.getRow()>0){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subbhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subtotal)).append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subbhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subtotal)).append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
+                                    append("</tr>");
                     }
                 }catch (Exception e) {
                     System.out.println("Notifikasi : "+e);
@@ -2971,8 +2971,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     if(rs.next()){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>@ RADIOLOGI</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='10'>@ RADIOLOGI</td>").
+                                    append("</tr>");
                     }
                     rs.beforeFirst();
                     while(rs.next()){
@@ -2997,31 +2997,31 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                         ttltotal=ttltotal+total;
 
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append((rs.getString("status_lanjut").equals("Ralan")?rs.getString("tgl_registrasi"):Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat")))).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(bhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(total)).append("</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append((rs.getString("status_lanjut").equals("Ralan")?rs.getString("tgl_registrasi"):Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat")))).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(bhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(total)).append("</td>").
+                                    append("</tr>");
                     }
                     rs.last();
                     if(rs.getRow()>0){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subbhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subtotal)).append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subbhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subtotal)).append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
+                                    append("</tr>");
                     }
                 }catch (Exception e) {
                     System.out.println("Notifikasi : "+e);
@@ -3036,13 +3036,13 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             }
             if(ttltotal>0){
                 htmlContent.append("<tr class='isi'>").
-                         append("<td valign='middle' align='left' colspan='5'>JUMLAH TOTAL</td>").
-                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(ttljasasarana)).append("</td>").
-                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(ttljasamedis)).append("</td>").
-                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(ttljasamenejemen)).append("</td>").
-                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(ttlbhp)).append("</td>").
-                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(ttltotal)).append("</td>").
-                    append("</tr>");
+                                append("<td valign='middle' align='left' colspan='5'>JUMLAH TOTAL</td>").
+                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(ttljasasarana)).append("</td>").
+                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(ttljasamedis)).append("</td>").
+                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(ttljasamenejemen)).append("</td>").
+                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(ttlbhp)).append("</td>").
+                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(ttltotal)).append("</td>").
+                            append("</tr>");
             }
             
             LoadHTML.setText(
@@ -3062,17 +3062,17 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         try{
             htmlContent = new StringBuilder();
             htmlContent.append("<tr class='isi'>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>No.Rawat</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='6%'>No.RM</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='23%'>Nama Pasien</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Tgl.Masuk</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Tgl.Keluar</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Sarana</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Medis</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Menejemen</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Paket Obat/BHP</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Total</td>").
-                append("</tr>");
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>No.Rawat</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='6%'>No.RM</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='23%'>Nama Pasien</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Tgl.Masuk</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Tgl.Keluar</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Sarana</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Medis</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Menejemen</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Paket Obat/BHP</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Total</td>").
+                        append("</tr>");
             
             ttljasasarana=0;ttljasamedis=0;ttljasamenejemen=0;ttlbhp=0;ttltotal=0;
             if(chkRalan.isSelected()==true){
@@ -3089,8 +3089,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     while(rs.next()){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>@ ").append(rs.getString("nm_poli").toUpperCase()).append("</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='10'>@ ").append(rs.getString("nm_poli").toUpperCase()).append("</td>").
+                                    append("</tr>");
                         subjasasarana=0;subjasamedis=0;subjasamenejemen=0;subbhp=0;subtotal=0;
                         ps2=koneksi.prepareStatement(
                                 "select reg_periksa.no_rawat,reg_periksa.no_rkm_medis,reg_periksa.tgl_registrasi,pasien.nm_pasien "+
@@ -3135,31 +3135,31 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                                 ttltotal=ttltotal+total;
 
                                 htmlContent.append("<tr class='isi'>").
-                                         append("<td valign='middle' align='left'>").append(rs2.getString("no_rawat")).append("</td>").
-                                         append("<td valign='middle' align='left'>").append(rs2.getString("no_rkm_medis")).append("</td>").
-                                         append("<td valign='middle' align='left'>").append(rs2.getString("nm_pasien")).append("</td>").
-                                         append("<td valign='middle' align='center'>").append(rs2.getString("tgl_registrasi")).append("</td>").
-                                         append("<td valign='middle' align='center'>").append(rs2.getString("tgl_registrasi")).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasasarana)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamedis)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamenejemen)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(bhp)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(total)).append("</td>").
-                                    append("</tr>");
+                                                append("<td valign='middle' align='left'>").append(rs2.getString("no_rawat")).append("</td>").
+                                                append("<td valign='middle' align='left'>").append(rs2.getString("no_rkm_medis")).append("</td>").
+                                                append("<td valign='middle' align='left'>").append(rs2.getString("nm_pasien")).append("</td>").
+                                                append("<td valign='middle' align='center'>").append(rs2.getString("tgl_registrasi")).append("</td>").
+                                                append("<td valign='middle' align='center'>").append(rs2.getString("tgl_registrasi")).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasasarana)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamedis)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamenejemen)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(bhp)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(total)).append("</td>").
+                                            append("</tr>");
                             }
                             rs2.last();
                             if(rs2.getRow()>0){
                                 htmlContent.append("<tr class='isi'>").
-                                         append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
-                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasasarana)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamedis)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamenejemen)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(subbhp)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(subtotal)).append("</td>").
-                                    append("</tr>").
-                                    append("<tr class='isi'>").
-                                         append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
-                                    append("</tr>");
+                                                append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
+                                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasasarana)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamedis)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamenejemen)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(subbhp)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(subtotal)).append("</td>").
+                                            append("</tr>").
+                                            append("<tr class='isi'>").
+                                                append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
+                                            append("</tr>");
                             }
                         }catch (Exception e) {
                             System.out.println("Notifikasi : "+e);
@@ -3199,8 +3199,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     if(rs.next()){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>@ RAWAT INAP</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='10'>@ RAWAT INAP</td>").
+                                    append("</tr>");
                     }
                     rs.beforeFirst();
                     while(rs.next()){
@@ -3234,31 +3234,31 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                         ttltotal=ttltotal+total;
 
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append(Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat"))).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(bhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(total)).append("</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append(Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat"))).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(bhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(total)).append("</td>").
+                                    append("</tr>");
                     }
                     rs.last();
                     if(rs.getRow()>0){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subbhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subtotal)).append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subbhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subtotal)).append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
+                                    append("</tr>");
                     }
                 }catch (Exception e) {
                     System.out.println("Notifikasi : "+e);
@@ -3287,8 +3287,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     if(rs.next()){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>@ RUANG OK/VK</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='10'>@ RUANG OK/VK</td>").
+                                    append("</tr>");
                     }
                     rs.beforeFirst();
                     while(rs.next()){
@@ -3341,31 +3341,31 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                         ttltotal=ttltotal+total;
 
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append((rs.getString("status_lanjut").equals("Ralan")?rs.getString("tgl_registrasi"):Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat")))).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>0</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(total)).append("</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append((rs.getString("status_lanjut").equals("Ralan")?rs.getString("tgl_registrasi"):Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat")))).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>0</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(total)).append("</td>").
+                                    append("</tr>");
                     }
                     rs.last();
                     if(rs.getRow()>0){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subbhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subtotal)).append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subbhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subtotal)).append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
+                                    append("</tr>");
                     }
                 }catch (Exception e) {
                     System.out.println("Notifikasi : "+e);
@@ -3394,8 +3394,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     if(rs.next()){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>@ LABORATORIUM</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='10'>@ LABORATORIUM</td>").
+                                    append("</tr>");
                     }
                     rs.beforeFirst();
                     while(rs.next()){
@@ -3436,31 +3436,31 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                         ttltotal=ttltotal+total;
 
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append((rs.getString("status_lanjut").equals("Ralan")?rs.getString("tgl_registrasi"):Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat")))).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(bhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(total)).append("</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append((rs.getString("status_lanjut").equals("Ralan")?rs.getString("tgl_registrasi"):Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat")))).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(bhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(total)).append("</td>").
+                                    append("</tr>");
                     }
                     rs.last();
                     if(rs.getRow()>0){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subbhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subtotal)).append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subbhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subtotal)).append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
+                                    append("</tr>");
                     }
                 }catch (Exception e) {
                     System.out.println("Notifikasi : "+e);
@@ -3489,8 +3489,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     if(rs.next()){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>@ RADIOLOGI</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='10'>@ RADIOLOGI</td>").
+                                    append("</tr>");
                     }
                     rs.beforeFirst();
                     while(rs.next()){
@@ -3515,31 +3515,31 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                         ttltotal=ttltotal+total;
 
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append((rs.getString("status_lanjut").equals("Ralan")?rs.getString("tgl_registrasi"):Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat")))).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(bhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(total)).append("</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append((rs.getString("status_lanjut").equals("Ralan")?rs.getString("tgl_registrasi"):Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat")))).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(jasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(bhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(total)).append("</td>").
+                                    append("</tr>");
                     }
                     rs.last();
                     if(rs.getRow()>0){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subbhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Valid.SetAngka(subtotal)).append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subjasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subbhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Valid.SetAngka(subtotal)).append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
+                                    append("</tr>");
                     }
                 }catch (Exception e) {
                     System.out.println("Notifikasi : "+e);
@@ -3554,13 +3554,13 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             }
             if(ttltotal>0){
                 htmlContent.append("<tr class='isi'>").
-                         append("<td valign='middle' align='left' colspan='5'>JUMLAH TOTAL</td>").
-                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(ttljasasarana)).append("</td>").
-                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(ttljasamedis)).append("</td>").
-                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(ttljasamenejemen)).append("</td>").
-                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(ttlbhp)).append("</td>").
-                         append("<td valign='middle' align='right'>").append(Valid.SetAngka(ttltotal)).append("</td>").
-                    append("</tr>");
+                                append("<td valign='middle' align='left' colspan='5'>JUMLAH TOTAL</td>").
+                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(ttljasasarana)).append("</td>").
+                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(ttljasamedis)).append("</td>").
+                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(ttljasamenejemen)).append("</td>").
+                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(ttlbhp)).append("</td>").
+                                append("<td valign='middle' align='right'>").append(Valid.SetAngka(ttltotal)).append("</td>").
+                            append("</tr>");
             }
             
             LoadHTML.setText(
@@ -3580,17 +3580,17 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         try{
             htmlContent = new StringBuilder();
             htmlContent.append("<tr class='isi'>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>No.Rawat</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='6%'>No.RM</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='23%'>Nama Pasien</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Tgl.Masuk</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Tgl.Keluar</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Sarana</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Medis</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Menejemen</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Paket Obat/BHP</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Total</td>").
-                append("</tr>");
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>No.Rawat</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='6%'>No.RM</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='23%'>Nama Pasien</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Tgl.Masuk</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Tgl.Keluar</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Sarana</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Medis</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Menejemen</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Paket Obat/BHP</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Total</td>").
+                        append("</tr>");
             
             ttljasasarana=0;ttljasamedis=0;ttljasamenejemen=0;ttlbhp=0;ttltotal=0;
             if(chkRalan.isSelected()==true){
@@ -3606,8 +3606,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     while(rs.next()){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>@ ").append(rs.getString("nm_poli").toUpperCase()).append("</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='10'>@ ").append(rs.getString("nm_poli").toUpperCase()).append("</td>").
+                                    append("</tr>");
                         subjasasarana=0;subjasamedis=0;subjasamenejemen=0;subbhp=0;subtotal=0;
                         ps2=koneksi.prepareStatement(
                                 "select reg_periksa.no_rawat,reg_periksa.no_rkm_medis,reg_periksa.tgl_registrasi,pasien.nm_pasien "+
@@ -3651,31 +3651,31 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                                 ttltotal=ttltotal+total;
 
                                 htmlContent.append("<tr class='isi'>").
-                                         append("<td valign='middle' align='left'>").append(rs2.getString("no_rawat")).append("</td>").
-                                         append("<td valign='middle' align='left'>").append(rs2.getString("no_rkm_medis")).append("</td>").
-                                         append("<td valign='middle' align='left'>").append(rs2.getString("nm_pasien")).append("</td>").
-                                         append("<td valign='middle' align='center'>").append(rs2.getString("tgl_registrasi")).append("</td>").
-                                         append("<td valign='middle' align='center'>").append(rs2.getString("tgl_registrasi")).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Math.round(jasasarana)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Math.round(jasamedis)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Math.round(jasamenejemen)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Math.round(bhp)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Math.round(total)).append("</td>").
-                                    append("</tr>");
+                                                append("<td valign='middle' align='left'>").append(rs2.getString("no_rawat")).append("</td>").
+                                                append("<td valign='middle' align='left'>").append(rs2.getString("no_rkm_medis")).append("</td>").
+                                                append("<td valign='middle' align='left'>").append(rs2.getString("nm_pasien")).append("</td>").
+                                                append("<td valign='middle' align='center'>").append(rs2.getString("tgl_registrasi")).append("</td>").
+                                                append("<td valign='middle' align='center'>").append(rs2.getString("tgl_registrasi")).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Math.round(jasasarana)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Math.round(jasamedis)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Math.round(jasamenejemen)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Math.round(bhp)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Math.round(total)).append("</td>").
+                                            append("</tr>");
                             }
                             rs2.last();
                             if(rs2.getRow()>0){
                                 htmlContent.append("<tr class='isi'>").
-                                         append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
-                                         append("<td valign='middle' align='right'>").append(Math.round(subjasasarana)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Math.round(subjasamedis)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Math.round(subjasamenejemen)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Math.round(subbhp)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Math.round(subtotal)).append("</td>").
-                                    append("</tr>").
-                                    append("<tr class='isi'>").
-                                         append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
-                                    append("</tr>");
+                                                append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
+                                                append("<td valign='middle' align='right'>").append(Math.round(subjasasarana)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Math.round(subjasamedis)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Math.round(subjasamenejemen)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Math.round(subbhp)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Math.round(subtotal)).append("</td>").
+                                            append("</tr>").
+                                            append("<tr class='isi'>").
+                                                append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
+                                            append("</tr>");
                             }
                         }catch (Exception e) {
                             System.out.println("Notifikasi : "+e);
@@ -3714,8 +3714,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     if(rs.next()){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>@ RAWAT INAP</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='10'>@ RAWAT INAP</td>").
+                                    append("</tr>");
                     }
                     rs.beforeFirst();
                     while(rs.next()){
@@ -3749,31 +3749,31 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                         ttltotal=ttltotal+total;
 
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append(Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat"))).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(jasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(jasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(jasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(bhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(total)).append("</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append(Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat"))).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(jasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(jasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(jasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(bhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(total)).append("</td>").
+                                    append("</tr>");
                     }
                     rs.last();
                     if(rs.getRow()>0){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subjasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subjasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subjasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subbhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subtotal)).append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subjasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subjasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subjasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subbhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subtotal)).append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
+                                    append("</tr>");
                     }
                 }catch (Exception e) {
                     System.out.println("Notifikasi : "+e);
@@ -3802,8 +3802,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     if(rs.next()){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>@ RUANG OK/VK</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='10'>@ RUANG OK/VK</td>").
+                                    append("</tr>");
                     }
                     rs.beforeFirst();
                     while(rs.next()){
@@ -3856,31 +3856,31 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                         ttltotal=ttltotal+total;
 
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append((rs.getString("status_lanjut").equals("Ralan")?rs.getString("tgl_registrasi"):Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat")))).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(jasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(jasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(jasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>0</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(total)).append("</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append((rs.getString("status_lanjut").equals("Ralan")?rs.getString("tgl_registrasi"):Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat")))).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(jasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(jasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(jasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>0</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(total)).append("</td>").
+                                    append("</tr>");
                     }
                     rs.last();
                     if(rs.getRow()>0){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subjasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subjasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subjasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subbhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subtotal)).append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subjasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subjasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subjasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subbhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subtotal)).append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
+                                    append("</tr>");
                     }
                 }catch (Exception e) {
                     System.out.println("Notifikasi : "+e);
@@ -3909,8 +3909,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     if(rs.next()){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>@ LABORATORIUM</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='10'>@ LABORATORIUM</td>").
+                                    append("</tr>");
                     }
                     rs.beforeFirst();
                     while(rs.next()){
@@ -3951,31 +3951,31 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                         ttltotal=ttltotal+total;
 
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append((rs.getString("status_lanjut").equals("Ralan")?rs.getString("tgl_registrasi"):Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat")))).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(jasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(jasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(jasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(bhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(total)).append("</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append((rs.getString("status_lanjut").equals("Ralan")?rs.getString("tgl_registrasi"):Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat")))).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(jasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(jasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(jasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(bhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(total)).append("</td>").
+                                    append("</tr>");
                     }
                     rs.last();
                     if(rs.getRow()>0){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subjasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subjasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subjasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subbhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subtotal)).append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subjasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subjasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subjasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subbhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subtotal)).append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
+                                    append("</tr>");
                     }
                 }catch (Exception e) {
                     System.out.println("Notifikasi : "+e);
@@ -4004,8 +4004,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     if(rs.next()){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>@ RADIOLOGI</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='10'>@ RADIOLOGI</td>").
+                                    append("</tr>");
                     }
                     rs.beforeFirst();
                     while(rs.next()){
@@ -4030,31 +4030,31 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                         ttltotal=ttltotal+total;
 
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append((rs.getString("status_lanjut").equals("Ralan")?rs.getString("tgl_registrasi"):Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat")))).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(jasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(jasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(jasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(bhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(total)).append("</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append((rs.getString("status_lanjut").equals("Ralan")?rs.getString("tgl_registrasi"):Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat")))).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(jasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(jasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(jasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(bhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(total)).append("</td>").
+                                    append("</tr>");
                     }
                     rs.last();
                     if(rs.getRow()>0){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subjasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subjasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subjasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subbhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subtotal)).append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subjasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subjasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subjasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subbhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subtotal)).append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
+                                    append("</tr>");
                     }
                 }catch (Exception e) {
                     System.out.println("Notifikasi : "+e);
@@ -4069,13 +4069,13 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             }
             if(ttltotal>0){
                 htmlContent.append("<tr class='isi'>").
-                         append("<td valign='middle' align='left' colspan='5'>JUMLAH TOTAL</td>").
-                         append("<td valign='middle' align='right'>").append(Math.round(ttljasasarana)).append("</td>").
-                         append("<td valign='middle' align='right'>").append(Math.round(ttljasamedis)).append("</td>").
-                         append("<td valign='middle' align='right'>").append(Math.round(ttljasamenejemen)).append("</td>").
-                         append("<td valign='middle' align='right'>").append(Math.round(ttlbhp)).append("</td>").
-                         append("<td valign='middle' align='right'>").append(Math.round(ttltotal)).append("</td>").
-                    append("</tr>");
+                                append("<td valign='middle' align='left' colspan='5'>JUMLAH TOTAL</td>").
+                                append("<td valign='middle' align='right'>").append(Math.round(ttljasasarana)).append("</td>").
+                                append("<td valign='middle' align='right'>").append(Math.round(ttljasamedis)).append("</td>").
+                                append("<td valign='middle' align='right'>").append(Math.round(ttljasamenejemen)).append("</td>").
+                                append("<td valign='middle' align='right'>").append(Math.round(ttlbhp)).append("</td>").
+                                append("<td valign='middle' align='right'>").append(Math.round(ttltotal)).append("</td>").
+                            append("</tr>");
             }
             
             LoadHTML2.setText(
@@ -4095,17 +4095,17 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         try{
             htmlContent = new StringBuilder();
             htmlContent.append("<tr class='isi'>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>No.Rawat</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='6%'>No.RM</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='23%'>Nama Pasien</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Tgl.Masuk</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Tgl.Keluar</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Sarana</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Medis</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Menejemen</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Paket Obat/BHP</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Total</td>").
-                append("</tr>");
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>No.Rawat</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='6%'>No.RM</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='23%'>Nama Pasien</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Tgl.Masuk</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Tgl.Keluar</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Sarana</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Medis</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Menejemen</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Paket Obat/BHP</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Total</td>").
+                        append("</tr>");
             
             ttljasasarana=0;ttljasamedis=0;ttljasamenejemen=0;ttlbhp=0;ttltotal=0;
             if(chkRalan.isSelected()==true){
@@ -4123,8 +4123,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     while(rs.next()){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>@ ").append(rs.getString("nm_poli").toUpperCase()).append("</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='10'>@ ").append(rs.getString("nm_poli").toUpperCase()).append("</td>").
+                                    append("</tr>");
                         subjasasarana=0;subjasamedis=0;subjasamenejemen=0;subbhp=0;subtotal=0;
                         ps2=koneksi.prepareStatement(
                                 "select reg_periksa.no_rawat,reg_periksa.no_rkm_medis,reg_periksa.tgl_registrasi,pasien.nm_pasien "+
@@ -4170,31 +4170,31 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                                 ttltotal=ttltotal+total;
 
                                 htmlContent.append("<tr class='isi'>").
-                                         append("<td valign='middle' align='left'>").append(rs2.getString("no_rawat")).append("</td>").
-                                         append("<td valign='middle' align='left'>").append(rs2.getString("no_rkm_medis")).append("</td>").
-                                         append("<td valign='middle' align='left'>").append(rs2.getString("nm_pasien")).append("</td>").
-                                         append("<td valign='middle' align='center'>").append(rs2.getString("tgl_registrasi")).append("</td>").
-                                         append("<td valign='middle' align='center'>").append(rs2.getString("tgl_registrasi")).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Math.round(jasasarana)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Math.round(jasamedis)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Math.round(jasamenejemen)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Math.round(bhp)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Math.round(total)).append("</td>").
-                                    append("</tr>");
+                                                append("<td valign='middle' align='left'>").append(rs2.getString("no_rawat")).append("</td>").
+                                                append("<td valign='middle' align='left'>").append(rs2.getString("no_rkm_medis")).append("</td>").
+                                                append("<td valign='middle' align='left'>").append(rs2.getString("nm_pasien")).append("</td>").
+                                                append("<td valign='middle' align='center'>").append(rs2.getString("tgl_registrasi")).append("</td>").
+                                                append("<td valign='middle' align='center'>").append(rs2.getString("tgl_registrasi")).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Math.round(jasasarana)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Math.round(jasamedis)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Math.round(jasamenejemen)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Math.round(bhp)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Math.round(total)).append("</td>").
+                                            append("</tr>");
                             }
                             rs2.last();
                             if(rs2.getRow()>0){
                                 htmlContent.append("<tr class='isi'>").
-                                         append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
-                                         append("<td valign='middle' align='right'>").append(Math.round(subjasasarana)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Math.round(subjasamedis)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Math.round(subjasamenejemen)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Math.round(subbhp)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Math.round(subtotal)).append("</td>").
-                                    append("</tr>").
-                                    append("<tr class='isi'>").
-                                         append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
-                                    append("</tr>");
+                                                append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
+                                                append("<td valign='middle' align='right'>").append(Math.round(subjasasarana)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Math.round(subjasamedis)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Math.round(subjasamenejemen)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Math.round(subbhp)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Math.round(subtotal)).append("</td>").
+                                            append("</tr>").
+                                            append("<tr class='isi'>").
+                                                append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
+                                            append("</tr>");
                             }
                         }catch (Exception e) {
                             System.out.println("Notifikasi : "+e);
@@ -4235,8 +4235,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     if(rs.next()){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>@ RAWAT INAP</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='10'>@ RAWAT INAP</td>").
+                                    append("</tr>");
                     }
                     rs.beforeFirst();
                     while(rs.next()){
@@ -4270,31 +4270,31 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                         ttltotal=ttltotal+total;
 
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append(Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat"))).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(jasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(jasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(jasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(bhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(total)).append("</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append(Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat"))).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(jasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(jasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(jasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(bhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(total)).append("</td>").
+                                    append("</tr>");
                     }
                     rs.last();
                     if(rs.getRow()>0){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subjasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subjasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subjasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subbhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subtotal)).append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subjasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subjasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subjasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subbhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subtotal)).append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
+                                    append("</tr>");
                     }
                 }catch (Exception e) {
                     System.out.println("Notifikasi : "+e);
@@ -4325,8 +4325,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     if(rs.next()){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>@ RUANG OK/VK</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='10'>@ RUANG OK/VK</td>").
+                                    append("</tr>");
                     }
                     rs.beforeFirst();
                     while(rs.next()){
@@ -4379,31 +4379,31 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                         ttltotal=ttltotal+total;
 
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append((rs.getString("status_lanjut").equals("Ralan")?rs.getString("tgl_registrasi"):Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat")))).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(jasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(jasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(jasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>0</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(total)).append("</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append((rs.getString("status_lanjut").equals("Ralan")?rs.getString("tgl_registrasi"):Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat")))).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(jasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(jasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(jasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>0</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(total)).append("</td>").
+                                    append("</tr>");
                     }
                     rs.last();
                     if(rs.getRow()>0){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subjasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subjasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subjasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subbhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subtotal)).append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subjasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subjasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subjasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subbhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subtotal)).append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
+                                    append("</tr>");
                     }
                 }catch (Exception e) {
                     System.out.println("Notifikasi : "+e);
@@ -4434,8 +4434,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     if(rs.next()){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>@ LABORATORIUM</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='10'>@ LABORATORIUM</td>").
+                                    append("</tr>");
                     }
                     rs.beforeFirst();
                     while(rs.next()){
@@ -4476,31 +4476,31 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                         ttltotal=ttltotal+total;
 
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append((rs.getString("status_lanjut").equals("Ralan")?rs.getString("tgl_registrasi"):Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat")))).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(jasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(jasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(jasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(bhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(total)).append("</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append((rs.getString("status_lanjut").equals("Ralan")?rs.getString("tgl_registrasi"):Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat")))).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(jasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(jasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(jasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(bhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(total)).append("</td>").
+                                    append("</tr>");
                     }
                     rs.last();
                     if(rs.getRow()>0){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subjasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subjasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subjasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subbhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subtotal)).append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subjasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subjasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subjasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subbhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subtotal)).append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
+                                    append("</tr>");
                     }
                 }catch (Exception e) {
                     System.out.println("Notifikasi : "+e);
@@ -4531,8 +4531,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     if(rs.next()){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>@ RADIOLOGI</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='10'>@ RADIOLOGI</td>").
+                                    append("</tr>");
                     }
                     rs.beforeFirst();
                     while(rs.next()){
@@ -4557,31 +4557,31 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                         ttltotal=ttltotal+total;
 
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append((rs.getString("status_lanjut").equals("Ralan")?rs.getString("tgl_registrasi"):Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat")))).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(jasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(jasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(jasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(bhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(total)).append("</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append((rs.getString("status_lanjut").equals("Ralan")?rs.getString("tgl_registrasi"):Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat")))).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(jasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(jasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(jasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(bhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(total)).append("</td>").
+                                    append("</tr>");
                     }
                     rs.last();
                     if(rs.getRow()>0){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subjasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subjasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subjasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subbhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subtotal)).append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subjasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subjasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subjasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subbhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subtotal)).append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
+                                    append("</tr>");
                     }
                 }catch (Exception e) {
                     System.out.println("Notifikasi : "+e);
@@ -4596,13 +4596,13 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             }
             if(ttltotal>0){
                 htmlContent.append("<tr class='isi'>").
-                         append("<td valign='middle' align='left' colspan='5'>JUMLAH TOTAL</td>").
-                         append("<td valign='middle' align='right'>").append(Math.round(ttljasasarana)).append("</td>").
-                         append("<td valign='middle' align='right'>").append(Math.round(ttljasamedis)).append("</td>").
-                         append("<td valign='middle' align='right'>").append(Math.round(ttljasamenejemen)).append("</td>").
-                         append("<td valign='middle' align='right'>").append(Math.round(ttlbhp)).append("</td>").
-                         append("<td valign='middle' align='right'>").append(Math.round(ttltotal)).append("</td>").
-                    append("</tr>");
+                                append("<td valign='middle' align='left' colspan='5'>JUMLAH TOTAL</td>").
+                                append("<td valign='middle' align='right'>").append(Math.round(ttljasasarana)).append("</td>").
+                                append("<td valign='middle' align='right'>").append(Math.round(ttljasamedis)).append("</td>").
+                                append("<td valign='middle' align='right'>").append(Math.round(ttljasamenejemen)).append("</td>").
+                                append("<td valign='middle' align='right'>").append(Math.round(ttlbhp)).append("</td>").
+                                append("<td valign='middle' align='right'>").append(Math.round(ttltotal)).append("</td>").
+                            append("</tr>");
             }
             
             LoadHTML2.setText(
@@ -4622,17 +4622,17 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         try{
             htmlContent = new StringBuilder();
             htmlContent.append("<tr class='isi'>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>No.Rawat</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='6%'>No.RM</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='23%'>Nama Pasien</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Tgl.Masuk</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Tgl.Keluar</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Sarana</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Medis</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Menejemen</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Paket Obat/BHP</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Total</td>").
-                append("</tr>");
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>No.Rawat</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='6%'>No.RM</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='23%'>Nama Pasien</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Tgl.Masuk</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Tgl.Keluar</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Sarana</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Medis</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Menejemen</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Paket Obat/BHP</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Total</td>").
+                        append("</tr>");
             
             ttljasasarana=0;ttljasamedis=0;ttljasamenejemen=0;ttlbhp=0;ttltotal=0;
             if(chkRalan.isSelected()==true){
@@ -4650,8 +4650,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     while(rs.next()){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>@ ").append(rs.getString("nm_poli").toUpperCase()).append("</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='10'>@ ").append(rs.getString("nm_poli").toUpperCase()).append("</td>").
+                                    append("</tr>");
                         subjasasarana=0;subjasamedis=0;subjasamenejemen=0;subbhp=0;subtotal=0;
                         ps2=koneksi.prepareStatement(
                                 "select reg_periksa.no_rawat,reg_periksa.no_rkm_medis,reg_periksa.tgl_registrasi,pasien.nm_pasien "+
@@ -4697,31 +4697,31 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                                 ttltotal=ttltotal+total;
 
                                 htmlContent.append("<tr class='isi'>").
-                                         append("<td valign='middle' align='left'>").append(rs2.getString("no_rawat")).append("</td>").
-                                         append("<td valign='middle' align='left'>").append(rs2.getString("no_rkm_medis")).append("</td>").
-                                         append("<td valign='middle' align='left'>").append(rs2.getString("nm_pasien")).append("</td>").
-                                         append("<td valign='middle' align='center'>").append(rs2.getString("tgl_registrasi")).append("</td>").
-                                         append("<td valign='middle' align='center'>").append(rs2.getString("tgl_registrasi")).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Math.round(jasasarana)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Math.round(jasamedis)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Math.round(jasamenejemen)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Math.round(bhp)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Math.round(total)).append("</td>").
-                                    append("</tr>");
+                                                append("<td valign='middle' align='left'>").append(rs2.getString("no_rawat")).append("</td>").
+                                                append("<td valign='middle' align='left'>").append(rs2.getString("no_rkm_medis")).append("</td>").
+                                                append("<td valign='middle' align='left'>").append(rs2.getString("nm_pasien")).append("</td>").
+                                                append("<td valign='middle' align='center'>").append(rs2.getString("tgl_registrasi")).append("</td>").
+                                                append("<td valign='middle' align='center'>").append(rs2.getString("tgl_registrasi")).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Math.round(jasasarana)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Math.round(jasamedis)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Math.round(jasamenejemen)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Math.round(bhp)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Math.round(total)).append("</td>").
+                                            append("</tr>");
                             }
                             rs2.last();
                             if(rs2.getRow()>0){
                                 htmlContent.append("<tr class='isi'>").
-                                         append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
-                                         append("<td valign='middle' align='right'>").append(Math.round(subjasasarana)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Math.round(subjasamedis)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Math.round(subjasamenejemen)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Math.round(subbhp)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Math.round(subtotal)).append("</td>").
-                                    append("</tr>").
-                                    append("<tr class='isi'>").
-                                         append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
-                                    append("</tr>");
+                                                append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
+                                                append("<td valign='middle' align='right'>").append(Math.round(subjasasarana)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Math.round(subjasamedis)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Math.round(subjasamenejemen)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Math.round(subbhp)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Math.round(subtotal)).append("</td>").
+                                            append("</tr>").
+                                            append("<tr class='isi'>").
+                                                append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
+                                            append("</tr>");
                             }
                         }catch (Exception e) {
                             System.out.println("Notifikasi : "+e);
@@ -4762,8 +4762,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     if(rs.next()){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>@ RAWAT INAP</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='10'>@ RAWAT INAP</td>").
+                                    append("</tr>");
                     }
                     rs.beforeFirst();
                     while(rs.next()){
@@ -4797,31 +4797,31 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                         ttltotal=ttltotal+total;
 
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append(Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat"))).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(jasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(jasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(jasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(bhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(total)).append("</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append(Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat"))).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(jasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(jasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(jasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(bhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(total)).append("</td>").
+                                    append("</tr>");
                     }
                     rs.last();
                     if(rs.getRow()>0){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subjasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subjasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subjasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subbhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subtotal)).append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subjasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subjasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subjasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subbhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subtotal)).append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
+                                    append("</tr>");
                     }
                 }catch (Exception e) {
                     System.out.println("Notifikasi : "+e);
@@ -4852,8 +4852,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     if(rs.next()){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>@ RUANG OK/VK</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='10'>@ RUANG OK/VK</td>").
+                                    append("</tr>");
                     }
                     rs.beforeFirst();
                     while(rs.next()){
@@ -4906,31 +4906,31 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                         ttltotal=ttltotal+total;
 
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append((rs.getString("status_lanjut").equals("Ralan")?rs.getString("tgl_registrasi"):Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat")))).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(jasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(jasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(jasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>0</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(total)).append("</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append((rs.getString("status_lanjut").equals("Ralan")?rs.getString("tgl_registrasi"):Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat")))).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(jasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(jasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(jasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>0</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(total)).append("</td>").
+                                    append("</tr>");
                     }
                     rs.last();
                     if(rs.getRow()>0){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subjasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subjasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subjasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subbhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subtotal)).append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subjasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subjasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subjasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subbhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subtotal)).append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
+                                    append("</tr>");
                     }
                 }catch (Exception e) {
                     System.out.println("Notifikasi : "+e);
@@ -4961,8 +4961,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     if(rs.next()){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>@ LABORATORIUM</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='10'>@ LABORATORIUM</td>").
+                                    append("</tr>");
                     }
                     rs.beforeFirst();
                     while(rs.next()){
@@ -5003,31 +5003,31 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                         ttltotal=ttltotal+total;
 
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append((rs.getString("status_lanjut").equals("Ralan")?rs.getString("tgl_registrasi"):Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat")))).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(jasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(jasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(jasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(bhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(total)).append("</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append((rs.getString("status_lanjut").equals("Ralan")?rs.getString("tgl_registrasi"):Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat")))).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(jasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(jasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(jasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(bhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(total)).append("</td>").
+                                    append("</tr>");
                     }
                     rs.last();
                     if(rs.getRow()>0){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subjasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subjasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subjasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subbhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subtotal)).append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subjasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subjasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subjasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subbhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subtotal)).append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
+                                    append("</tr>");
                     }
                 }catch (Exception e) {
                     System.out.println("Notifikasi : "+e);
@@ -5058,8 +5058,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     if(rs.next()){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>@ RADIOLOGI</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='10'>@ RADIOLOGI</td>").
+                                    append("</tr>");
                     }
                     rs.beforeFirst();
                     while(rs.next()){
@@ -5084,31 +5084,31 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                         ttltotal=ttltotal+total;
 
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append((rs.getString("status_lanjut").equals("Ralan")?rs.getString("tgl_registrasi"):Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat")))).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(jasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(jasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(jasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(bhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(total)).append("</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append((rs.getString("status_lanjut").equals("Ralan")?rs.getString("tgl_registrasi"):Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat")))).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(jasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(jasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(jasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(bhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(total)).append("</td>").
+                                    append("</tr>");
                     }
                     rs.last();
                     if(rs.getRow()>0){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subjasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subjasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subjasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subbhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subtotal)).append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subjasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subjasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subjasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subbhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subtotal)).append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
+                                    append("</tr>");
                     }
                 }catch (Exception e) {
                     System.out.println("Notifikasi : "+e);
@@ -5123,13 +5123,13 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             }
             if(ttltotal>0){
                 htmlContent.append("<tr class='isi'>").
-                         append("<td valign='middle' align='left' colspan='5'>JUMLAH TOTAL</td>").
-                         append("<td valign='middle' align='right'>").append(Math.round(ttljasasarana)).append("</td>").
-                         append("<td valign='middle' align='right'>").append(Math.round(ttljasamedis)).append("</td>").
-                         append("<td valign='middle' align='right'>").append(Math.round(ttljasamenejemen)).append("</td>").
-                         append("<td valign='middle' align='right'>").append(Math.round(ttlbhp)).append("</td>").
-                         append("<td valign='middle' align='right'>").append(Math.round(ttltotal)).append("</td>").
-                    append("</tr>");
+                                append("<td valign='middle' align='left' colspan='5'>JUMLAH TOTAL</td>").
+                                append("<td valign='middle' align='right'>").append(Math.round(ttljasasarana)).append("</td>").
+                                append("<td valign='middle' align='right'>").append(Math.round(ttljasamedis)).append("</td>").
+                                append("<td valign='middle' align='right'>").append(Math.round(ttljasamenejemen)).append("</td>").
+                                append("<td valign='middle' align='right'>").append(Math.round(ttlbhp)).append("</td>").
+                                append("<td valign='middle' align='right'>").append(Math.round(ttltotal)).append("</td>").
+                            append("</tr>");
             }
             
             LoadHTML2.setText(
@@ -5149,17 +5149,17 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         try{
             htmlContent = new StringBuilder();
             htmlContent.append("<tr class='isi'>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>No.Rawat</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='6%'>No.RM</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='23%'>Nama Pasien</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Tgl.Masuk</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Tgl.Keluar</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Sarana</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Medis</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Menejemen</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Paket Obat/BHP</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Total</td>").
-                append("</tr>");
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>No.Rawat</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='6%'>No.RM</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='23%'>Nama Pasien</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Tgl.Masuk</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Tgl.Keluar</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Sarana</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Medis</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Menejemen</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Paket Obat/BHP</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Total</td>").
+                        append("</tr>");
             
             ttljasasarana=0;ttljasamedis=0;ttljasamenejemen=0;ttlbhp=0;ttltotal=0;
             if(chkRalan.isSelected()==true){
@@ -5176,8 +5176,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     while(rs.next()){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>@ ").append(rs.getString("nm_poli").toUpperCase()).append("</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='10'>@ ").append(rs.getString("nm_poli").toUpperCase()).append("</td>").
+                                    append("</tr>");
                         subjasasarana=0;subjasamedis=0;subjasamenejemen=0;subbhp=0;subtotal=0;
                         ps2=koneksi.prepareStatement(
                                 "select reg_periksa.no_rawat,reg_periksa.no_rkm_medis,reg_periksa.tgl_registrasi,pasien.nm_pasien "+
@@ -5223,31 +5223,31 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                                 ttltotal=ttltotal+total;
 
                                 htmlContent.append("<tr class='isi'>").
-                                         append("<td valign='middle' align='left'>").append(rs2.getString("no_rawat")).append("</td>").
-                                         append("<td valign='middle' align='left'>").append(rs2.getString("no_rkm_medis")).append("</td>").
-                                         append("<td valign='middle' align='left'>").append(rs2.getString("nm_pasien")).append("</td>").
-                                         append("<td valign='middle' align='center'>").append(rs2.getString("tgl_registrasi")).append("</td>").
-                                         append("<td valign='middle' align='center'>").append(rs2.getString("tgl_registrasi")).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Math.round(jasasarana)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Math.round(jasamedis)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Math.round(jasamenejemen)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Math.round(bhp)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Math.round(total)).append("</td>").
-                                    append("</tr>");
+                                                append("<td valign='middle' align='left'>").append(rs2.getString("no_rawat")).append("</td>").
+                                                append("<td valign='middle' align='left'>").append(rs2.getString("no_rkm_medis")).append("</td>").
+                                                append("<td valign='middle' align='left'>").append(rs2.getString("nm_pasien")).append("</td>").
+                                                append("<td valign='middle' align='center'>").append(rs2.getString("tgl_registrasi")).append("</td>").
+                                                append("<td valign='middle' align='center'>").append(rs2.getString("tgl_registrasi")).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Math.round(jasasarana)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Math.round(jasamedis)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Math.round(jasamenejemen)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Math.round(bhp)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Math.round(total)).append("</td>").
+                                            append("</tr>");
                             }
                             rs2.last();
                             if(rs2.getRow()>0){
                                 htmlContent.append("<tr class='isi'>").
-                                         append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
-                                         append("<td valign='middle' align='right'>").append(Math.round(subjasasarana)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Math.round(subjasamedis)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Math.round(subjasamenejemen)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Math.round(subbhp)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Math.round(subtotal)).append("</td>").
-                                    append("</tr>").
-                                    append("<tr class='isi'>").
-                                         append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
-                                    append("</tr>");
+                                                append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
+                                                append("<td valign='middle' align='right'>").append(Math.round(subjasasarana)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Math.round(subjasamedis)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Math.round(subjasamenejemen)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Math.round(subbhp)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Math.round(subtotal)).append("</td>").
+                                            append("</tr>").
+                                            append("<tr class='isi'>").
+                                                append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
+                                            append("</tr>");
                             }
                         }catch (Exception e) {
                             System.out.println("Notifikasi : "+e);
@@ -5287,8 +5287,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     if(rs.next()){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>@ RAWAT INAP</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='10'>@ RAWAT INAP</td>").
+                                    append("</tr>");
                     }
                     rs.beforeFirst();
                     while(rs.next()){
@@ -5322,31 +5322,31 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                         ttltotal=ttltotal+total;
 
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append(Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat"))).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(jasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(jasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(jasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(bhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(total)).append("</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append(Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat"))).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(jasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(jasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(jasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(bhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(total)).append("</td>").
+                                    append("</tr>");
                     }
                     rs.last();
                     if(rs.getRow()>0){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subjasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subjasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subjasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subbhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subtotal)).append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subjasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subjasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subjasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subbhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subtotal)).append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
+                                    append("</tr>");
                     }
                 }catch (Exception e) {
                     System.out.println("Notifikasi : "+e);
@@ -5376,8 +5376,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     if(rs.next()){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>@ RUANG OK/VK</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='10'>@ RUANG OK/VK</td>").
+                                    append("</tr>");
                     }
                     rs.beforeFirst();
                     while(rs.next()){
@@ -5430,31 +5430,31 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                         ttltotal=ttltotal+total;
 
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append((rs.getString("status_lanjut").equals("Ralan")?rs.getString("tgl_registrasi"):Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat")))).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(jasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(jasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(jasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>0</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(total)).append("</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append((rs.getString("status_lanjut").equals("Ralan")?rs.getString("tgl_registrasi"):Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat")))).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(jasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(jasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(jasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>0</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(total)).append("</td>").
+                                    append("</tr>");
                     }
                     rs.last();
                     if(rs.getRow()>0){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subjasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subjasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subjasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subbhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subtotal)).append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subjasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subjasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subjasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subbhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subtotal)).append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
+                                    append("</tr>");
                     }
                 }catch (Exception e) {
                     System.out.println("Notifikasi : "+e);
@@ -5484,8 +5484,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     if(rs.next()){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>@ LABORATORIUM</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='10'>@ LABORATORIUM</td>").
+                                    append("</tr>");
                     }
                     rs.beforeFirst();
                     while(rs.next()){
@@ -5526,31 +5526,31 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                         ttltotal=ttltotal+total;
 
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append((rs.getString("status_lanjut").equals("Ralan")?rs.getString("tgl_registrasi"):Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat")))).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(jasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(jasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(jasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(bhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(total)).append("</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append((rs.getString("status_lanjut").equals("Ralan")?rs.getString("tgl_registrasi"):Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat")))).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(jasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(jasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(jasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(bhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(total)).append("</td>").
+                                    append("</tr>");
                     }
                     rs.last();
                     if(rs.getRow()>0){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subjasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subjasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subjasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subbhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subtotal)).append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subjasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subjasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subjasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subbhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subtotal)).append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
+                                    append("</tr>");
                     }
                 }catch (Exception e) {
                     System.out.println("Notifikasi : "+e);
@@ -5580,8 +5580,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     if(rs.next()){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>@ RADIOLOGI</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='10'>@ RADIOLOGI</td>").
+                                    append("</tr>");
                     }
                     rs.beforeFirst();
                     while(rs.next()){
@@ -5606,31 +5606,31 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                         ttltotal=ttltotal+total;
 
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append((rs.getString("status_lanjut").equals("Ralan")?rs.getString("tgl_registrasi"):Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat")))).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(jasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(jasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(jasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(bhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(total)).append("</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append((rs.getString("status_lanjut").equals("Ralan")?rs.getString("tgl_registrasi"):Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat")))).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(jasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(jasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(jasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(bhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(total)).append("</td>").
+                                    append("</tr>");
                     }
                     rs.last();
                     if(rs.getRow()>0){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subjasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subjasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subjasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subbhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subtotal)).append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subjasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subjasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subjasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subbhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subtotal)).append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
+                                    append("</tr>");
                     }
                 }catch (Exception e) {
                     System.out.println("Notifikasi : "+e);
@@ -5645,13 +5645,13 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             }
             if(ttltotal>0){
                 htmlContent.append("<tr class='isi'>").
-                         append("<td valign='middle' align='left' colspan='5'>JUMLAH TOTAL</td>").
-                         append("<td valign='middle' align='right'>").append(Math.round(ttljasasarana)).append("</td>").
-                         append("<td valign='middle' align='right'>").append(Math.round(ttljasamedis)).append("</td>").
-                         append("<td valign='middle' align='right'>").append(Math.round(ttljasamenejemen)).append("</td>").
-                         append("<td valign='middle' align='right'>").append(Math.round(ttlbhp)).append("</td>").
-                         append("<td valign='middle' align='right'>").append(Math.round(ttltotal)).append("</td>").
-                    append("</tr>");
+                                append("<td valign='middle' align='left' colspan='5'>JUMLAH TOTAL</td>").
+                                append("<td valign='middle' align='right'>").append(Math.round(ttljasasarana)).append("</td>").
+                                append("<td valign='middle' align='right'>").append(Math.round(ttljasamedis)).append("</td>").
+                                append("<td valign='middle' align='right'>").append(Math.round(ttljasamenejemen)).append("</td>").
+                                append("<td valign='middle' align='right'>").append(Math.round(ttlbhp)).append("</td>").
+                                append("<td valign='middle' align='right'>").append(Math.round(ttltotal)).append("</td>").
+                            append("</tr>");
             }
             
             LoadHTML2.setText(
@@ -5671,17 +5671,17 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         try{
             htmlContent = new StringBuilder();
             htmlContent.append("<tr class='isi'>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>No.Rawat</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='6%'>No.RM</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='23%'>Nama Pasien</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Tgl.Masuk</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Tgl.Keluar</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Sarana</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Medis</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Menejemen</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Paket Obat/BHP</td>").
-                     append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Total</td>").
-                append("</tr>");
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>No.Rawat</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='6%'>No.RM</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='23%'>Nama Pasien</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Tgl.Masuk</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Tgl.Keluar</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Sarana</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Medis</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Jasa Menejemen</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Paket Obat/BHP</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Total</td>").
+                        append("</tr>");
             
             ttljasasarana=0;ttljasamedis=0;ttljasamenejemen=0;ttlbhp=0;ttltotal=0;
             if(chkRalan.isSelected()==true){
@@ -5698,8 +5698,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     while(rs.next()){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>@ ").append(rs.getString("nm_poli").toUpperCase()).append("</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='10'>@ ").append(rs.getString("nm_poli").toUpperCase()).append("</td>").
+                                    append("</tr>");
                         subjasasarana=0;subjasamedis=0;subjasamenejemen=0;subbhp=0;subtotal=0;
                         ps2=koneksi.prepareStatement(
                                 "select reg_periksa.no_rawat,reg_periksa.no_rkm_medis,reg_periksa.tgl_registrasi,pasien.nm_pasien "+
@@ -5744,31 +5744,31 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                                 ttltotal=ttltotal+total;
 
                                 htmlContent.append("<tr class='isi'>").
-                                         append("<td valign='middle' align='left'>").append(rs2.getString("no_rawat")).append("</td>").
-                                         append("<td valign='middle' align='left'>").append(rs2.getString("no_rkm_medis")).append("</td>").
-                                         append("<td valign='middle' align='left'>").append(rs2.getString("nm_pasien")).append("</td>").
-                                         append("<td valign='middle' align='center'>").append(rs2.getString("tgl_registrasi")).append("</td>").
-                                         append("<td valign='middle' align='center'>").append(rs2.getString("tgl_registrasi")).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Math.round(jasasarana)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Math.round(jasamedis)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Math.round(jasamenejemen)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Math.round(bhp)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Math.round(total)).append("</td>").
-                                    append("</tr>");
+                                                append("<td valign='middle' align='left'>").append(rs2.getString("no_rawat")).append("</td>").
+                                                append("<td valign='middle' align='left'>").append(rs2.getString("no_rkm_medis")).append("</td>").
+                                                append("<td valign='middle' align='left'>").append(rs2.getString("nm_pasien")).append("</td>").
+                                                append("<td valign='middle' align='center'>").append(rs2.getString("tgl_registrasi")).append("</td>").
+                                                append("<td valign='middle' align='center'>").append(rs2.getString("tgl_registrasi")).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Math.round(jasasarana)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Math.round(jasamedis)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Math.round(jasamenejemen)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Math.round(bhp)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Math.round(total)).append("</td>").
+                                            append("</tr>");
                             }
                             rs2.last();
                             if(rs2.getRow()>0){
                                 htmlContent.append("<tr class='isi'>").
-                                         append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
-                                         append("<td valign='middle' align='right'>").append(Math.round(subjasasarana)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Math.round(subjasamedis)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Math.round(subjasamenejemen)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Math.round(subbhp)).append("</td>").
-                                         append("<td valign='middle' align='right'>").append(Math.round(subtotal)).append("</td>").
-                                    append("</tr>").
-                                    append("<tr class='isi'>").
-                                         append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
-                                    append("</tr>");
+                                                append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
+                                                append("<td valign='middle' align='right'>").append(Math.round(subjasasarana)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Math.round(subjasamedis)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Math.round(subjasamenejemen)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Math.round(subbhp)).append("</td>").
+                                                append("<td valign='middle' align='right'>").append(Math.round(subtotal)).append("</td>").
+                                            append("</tr>").
+                                            append("<tr class='isi'>").
+                                                append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
+                                            append("</tr>");
                             }
                         }catch (Exception e) {
                             System.out.println("Notifikasi : "+e);
@@ -5808,8 +5808,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     if(rs.next()){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>@ RAWAT INAP</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='10'>@ RAWAT INAP</td>").
+                                    append("</tr>");
                     }
                     rs.beforeFirst();
                     while(rs.next()){
@@ -5843,31 +5843,31 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                         ttltotal=ttltotal+total;
 
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append(Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat"))).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(jasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(jasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(jasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(bhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(total)).append("</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append(Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat"))).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(jasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(jasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(jasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(bhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(total)).append("</td>").
+                                    append("</tr>");
                     }
                     rs.last();
                     if(rs.getRow()>0){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subjasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subjasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subjasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subbhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subtotal)).append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subjasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subjasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subjasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subbhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subtotal)).append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
+                                    append("</tr>");
                     }
                 }catch (Exception e) {
                     System.out.println("Notifikasi : "+e);
@@ -5896,8 +5896,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     if(rs.next()){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>@ RUANG OK/VK</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='10'>@ RUANG OK/VK</td>").
+                                    append("</tr>");
                     }
                     rs.beforeFirst();
                     while(rs.next()){
@@ -5950,31 +5950,31 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                         ttltotal=ttltotal+total;
 
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append((rs.getString("status_lanjut").equals("Ralan")?rs.getString("tgl_registrasi"):Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat")))).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(jasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(jasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(jasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>0</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(total)).append("</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append((rs.getString("status_lanjut").equals("Ralan")?rs.getString("tgl_registrasi"):Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat")))).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(jasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(jasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(jasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>0</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(total)).append("</td>").
+                                    append("</tr>");
                     }
                     rs.last();
                     if(rs.getRow()>0){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subjasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subjasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subjasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subbhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subtotal)).append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subjasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subjasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subjasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subbhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subtotal)).append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
+                                    append("</tr>");
                     }
                 }catch (Exception e) {
                     System.out.println("Notifikasi : "+e);
@@ -6003,8 +6003,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     if(rs.next()){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>@ LABORATORIUM</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='10'>@ LABORATORIUM</td>").
+                                    append("</tr>");
                     }
                     rs.beforeFirst();
                     while(rs.next()){
@@ -6045,31 +6045,31 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                         ttltotal=ttltotal+total;
 
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append((rs.getString("status_lanjut").equals("Ralan")?rs.getString("tgl_registrasi"):Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat")))).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(jasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(jasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(jasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(bhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(total)).append("</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append((rs.getString("status_lanjut").equals("Ralan")?rs.getString("tgl_registrasi"):Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat")))).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(jasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(jasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(jasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(bhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(total)).append("</td>").
+                                    append("</tr>");
                     }
                     rs.last();
                     if(rs.getRow()>0){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subjasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subjasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subjasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subbhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subtotal)).append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subjasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subjasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subjasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subbhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subtotal)).append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
+                                    append("</tr>");
                     }
                 }catch (Exception e) {
                     System.out.println("Notifikasi : "+e);
@@ -6098,8 +6098,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     if(rs.next()){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>@ RADIOLOGI</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='10'>@ RADIOLOGI</td>").
+                                    append("</tr>");
                     }
                     rs.beforeFirst();
                     while(rs.next()){
@@ -6124,31 +6124,31 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                         ttltotal=ttltotal+total;
 
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
-                                 append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
-                                 append("<td valign='middle' align='center'>").append((rs.getString("status_lanjut").equals("Ralan")?rs.getString("tgl_registrasi"):Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat")))).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(jasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(jasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(jasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(bhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(total)).append("</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rawat")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                                        append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
+                                        append("<td valign='middle' align='center'>").append((rs.getString("status_lanjut").equals("Ralan")?rs.getString("tgl_registrasi"):Sequel.cariIsi("select if(kamar_inap.tgl_keluar='0000-00-00','Belum Pulang',kamar_inap.tgl_keluar) from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_keluar desc limit 1 ",rs.getString("no_rawat")))).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(jasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(jasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(jasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(bhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(total)).append("</td>").
+                                    append("</tr>");
                     }
                     rs.last();
                     if(rs.getRow()>0){
                         htmlContent.append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subjasasarana)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subjasamedis)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subjasamenejemen)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subbhp)).append("</td>").
-                                 append("<td valign='middle' align='right'>").append(Math.round(subtotal)).append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                 append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
-                            append("</tr>");
+                                        append("<td valign='middle' align='left' colspan='5'>SUBTOTAL</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subjasasarana)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subjasamedis)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subjasamenejemen)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subbhp)).append("</td>").
+                                        append("<td valign='middle' align='right'>").append(Math.round(subtotal)).append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' align='left' colspan='10'>&nbsp;</td>").
+                                    append("</tr>");
                     }
                 }catch (Exception e) {
                     System.out.println("Notifikasi : "+e);
@@ -6163,13 +6163,13 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             }
             if(ttltotal>0){
                 htmlContent.append("<tr class='isi'>").
-                         append("<td valign='middle' align='left' colspan='5'>JUMLAH TOTAL</td>").
-                         append("<td valign='middle' align='right'>").append(Math.round(ttljasasarana)).append("</td>").
-                         append("<td valign='middle' align='right'>").append(Math.round(ttljasamedis)).append("</td>").
-                         append("<td valign='middle' align='right'>").append(Math.round(ttljasamenejemen)).append("</td>").
-                         append("<td valign='middle' align='right'>").append(Math.round(ttlbhp)).append("</td>").
-                         append("<td valign='middle' align='right'>").append(Math.round(ttltotal)).append("</td>").
-                    append("</tr>");
+                                append("<td valign='middle' align='left' colspan='5'>JUMLAH TOTAL</td>").
+                                append("<td valign='middle' align='right'>").append(Math.round(ttljasasarana)).append("</td>").
+                                append("<td valign='middle' align='right'>").append(Math.round(ttljasamedis)).append("</td>").
+                                append("<td valign='middle' align='right'>").append(Math.round(ttljasamenejemen)).append("</td>").
+                                append("<td valign='middle' align='right'>").append(Math.round(ttlbhp)).append("</td>").
+                                append("<td valign='middle' align='right'>").append(Math.round(ttltotal)).append("</td>").
+                            append("</tr>");
             }
             
             LoadHTML2.setText(

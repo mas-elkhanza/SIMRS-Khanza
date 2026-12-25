@@ -605,10 +605,10 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                             append("</tr>");
                             }
                             htmlContent.append("<tr class='isi'>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='left' colspan='3'>Record : ").append(LTotal.getText()).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='right' colspan='5'>Total Pembayaran :</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='right'>").append(LTotalBayar.getText()).append("</td>").
-                            append("</tr>");
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='left' colspan='3'>Record : ").append(LTotal.getText()).append("</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='right' colspan='5'>Total Pembayaran :</td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='right'>").append(LTotalBayar.getText()).append("</td>").
+                                        append("</tr>");
                             LoadHTML.setText(
                                 "<html>"+
                                   "<table width='100%' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
@@ -664,10 +664,10 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                             append("</tr>");
                             }
                             htmlContent.append("<tr class='isi'>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='left' colspan='3'>Record : ").append(LTotal.getText()).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='right' colspan='5'>Total Pembayaran :</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='right'>").append(LTotalBayar.getText()).append("</td>").
-                            append("</tr>");
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='left' colspan='3'>Record : ").append(LTotal.getText()).append("</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='right' colspan='5'>Total Pembayaran :</td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='right'>").append(LTotalBayar.getText()).append("</td>").
+                                        append("</tr>");
                             LoadHTML.setText(
                                 "<html>"+
                                   "<table width='100%' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
@@ -723,10 +723,10 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                             append("</tr>");
                             }
                             htmlContent.append("<tr class='isi'>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='left' colspan='3'>Record : ").append(LTotal.getText()).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='right' colspan='5'>Total Pembayaran :</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='right'>").append(LTotalBayar.getText()).append("</td>").
-                            append("</tr>");
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='left' colspan='3'>Record : ").append(LTotal.getText()).append("</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='right' colspan='5'>Total Pembayaran :</td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='right'>").append(LTotalBayar.getText()).append("</td>").
+                                        append("</tr>");
                             LoadHTML.setText(
                                 "<html>"+
                                   "<table width='100%' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+

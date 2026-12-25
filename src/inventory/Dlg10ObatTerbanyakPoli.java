@@ -1113,19 +1113,19 @@ public final class Dlg10ObatTerbanyakPoli extends javax.swing.JDialog {
                 i=1;
                 if(rspoli.next()){
                     htmlContent.append("<tr class='isi'>").
-                            append("<td valign='middle' bgcolor='#FFFAFA' width='3%'>No.</td>").
-                            append("<td valign='middle' bgcolor='#FFFAFA' width='97%'>Nama Poli</td>").
-                        append("</tr>");
+                                    append("<td valign='middle' bgcolor='#FFFAFA' width='3%'>No.</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' width='97%'>Nama Poli</td>").
+                                append("</tr>");
                 }
                 rspoli.beforeFirst();
                 while(rspoli.next()){
                     htmlContent.append("<tr class='isi'>").
-                            append("<td valign='middle'>").append(i).append("</td>").
-                            append("<td valign='middle'>").append(rspoli.getString("nm_poli")).append("</td>").
-                        append("</tr>").
-                        append("<tr class='isi'>").
-                            append("<td align='center' valign='middle'></td>").
-                            append("<td align='left' valign='middle'>");
+                                    append("<td valign='middle'>").append(i).append("</td>").
+                                    append("<td valign='middle'>").append(rspoli.getString("nm_poli")).append("</td>").
+                                append("</tr>").
+                                append("<tr class='isi'>").
+                                    append("<td align='center' valign='middle'></td>").
+                                    append("<td align='left' valign='middle'>");
                     
                     c=0;
                     pspenjab=koneksi.prepareStatement("select kd_pj,png_jawab from penjab where concat(kd_pj, png_jawab) like ?");
@@ -1158,16 +1158,16 @@ public final class Dlg10ObatTerbanyakPoli extends javax.swing.JDialog {
                                 if(rsobat.next()){
                                     c++;
                                     htmlContent.append("<table width='100%' border='0' align='center' cellspacing='0'>").
-                                            append("<caption>").append(rspenjab.getString("png_jawab")).append("</caption>").
-                                            append("<tr class='isi'>").
-                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='4%'>No.</td>").
-                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='15%'>Kode Barang</td>").
-                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='43%'>Nama Barang</td>").
-                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Satuan</td>").
-                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Jml.Obat</td>").
-                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Jml.Resep</td>").
-                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='17%'>Nilai Obat</td>").
-                                            append("</tr>");
+                                                    append("<caption>").append(rspenjab.getString("png_jawab")).append("</caption>").
+                                                    append("<tr class='isi'>").
+                                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='4%'>No.</td>").
+                                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='15%'>Kode Barang</td>").
+                                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='43%'>Nama Barang</td>").
+                                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Satuan</td>").
+                                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Jml.Obat</td>").
+                                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Jml.Resep</td>").
+                                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='17%'>Nilai Obat</td>").
+                                                    append("</tr>");
                                     rsobat.beforeFirst();
                                     a=1;
                                     while(rsobat.next()){
@@ -1254,19 +1254,19 @@ public final class Dlg10ObatTerbanyakPoli extends javax.swing.JDialog {
                 i=1;
                 if(rspoli.next()){
                     htmlContent.append("<tr class='isi'>").
-                            append("<td valign='middle' bgcolor='#FFFAFA' width='3%'>No.</td>").
-                            append("<td valign='middle' bgcolor='#FFFAFA' width='97%'>Nama Poli</td>").
-                        append("</tr>");
+                                    append("<td valign='middle' bgcolor='#FFFAFA' width='3%'>No.</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' width='97%'>Nama Poli</td>").
+                                append("</tr>");
                 }
                 rspoli.beforeFirst();
                 while(rspoli.next()){
                     htmlContent.append("<tr class='isi'>").
-                            append("<td valign='middle'>").append(i).append("</td>").
-                            append("<td valign='middle'>").append(rspoli.getString("nm_poli")).append("</td>").
-                        append("</tr>").
-                        append("<tr class='isi'>").
-                            append("<td align='center' valign='middle'></td>").
-                            append("<td align='left' valign='middle'>");
+                                    append("<td valign='middle'>").append(i).append("</td>").
+                                    append("<td valign='middle'>").append(rspoli.getString("nm_poli")).append("</td>").
+                                append("</tr>").
+                                append("<tr class='isi'>").
+                                    append("<td align='center' valign='middle'></td>").
+                                    append("<td align='left' valign='middle'>");
                     
                     c=0;
                     pspenjab=koneksi.prepareStatement("select kd_pj,png_jawab from penjab where concat(kd_pj, png_jawab) like ?");
@@ -1299,16 +1299,16 @@ public final class Dlg10ObatTerbanyakPoli extends javax.swing.JDialog {
                                 if(rsobat.next()){
                                     c++;
                                     htmlContent.append("<table width='100%' border='0' align='center' cellspacing='0'>").
-                                            append("<caption>").append(rspenjab.getString("png_jawab")).append("</caption>").
-                                            append("<tr class='isi'>").
-                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='4%'>No.</td>").
-                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='15%'>Kode Barang</td>").
-                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='43%'>Nama Barang</td>").
-                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Satuan</td>").
-                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Jml.Obat</td>").
-                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Jml.Resep</td>").
-                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='17%'>Nilai Obat</td>").
-                                            append("</tr>");
+                                                    append("<caption>").append(rspenjab.getString("png_jawab")).append("</caption>").
+                                                    append("<tr class='isi'>").
+                                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='4%'>No.</td>").
+                                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='15%'>Kode Barang</td>").
+                                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='43%'>Nama Barang</td>").
+                                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Satuan</td>").
+                                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Jml.Obat</td>").
+                                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Jml.Resep</td>").
+                                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='17%'>Nilai Obat</td>").
+                                                    append("</tr>");
                                     rsobat.beforeFirst();
                                     a=1;
                                     while(rsobat.next()){

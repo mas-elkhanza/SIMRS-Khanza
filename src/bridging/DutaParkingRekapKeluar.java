@@ -453,7 +453,7 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                             append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Waktu Login</td>").
                             append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Waktu Logout</td>").
                             append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Tipe</td>").
-                        append("</tr>");  
+                        append("</tr>");
             koneksi=koneksiDBDutaParking.condb();
             ps=koneksi.prepareStatement(
                     "select keluar.kode,keluar.nopol,keluar.masuk,keluar.keluar,keluar.durasi,keluar.pintum,keluar.pintuk,keluar.jenisk,keluar.tarif,"+
@@ -507,13 +507,13 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                 }
                 if((totalparkir>0)||(totalinap>0)||(totaldenda>0)||(totalbermasalah>0)){
                     htmlContent.append("<tr class='isi'>").
-                                        append("<td align='right' colspan='9'>Total :</td>").
-                                        append("<td align='center'>").append(Valid.SetAngka(totalparkir)).append("</td>").
-                                        append("<td align='center'>").append(Valid.SetAngka(totalinap)).append("</td>").
-                                        append("<td align='center'>").append(Valid.SetAngka(totaldenda)).append("</td>").
-                                        append("<td align='center'>").append(Valid.SetAngka(totalbermasalah)).append("</td>").
+                                    append("<td align='right' colspan='9'>Total :</td>").
+                                    append("<td align='center'>").append(Valid.SetAngka(totalparkir)).append("</td>").
+                                    append("<td align='center'>").append(Valid.SetAngka(totalinap)).append("</td>").
+                                    append("<td align='center'>").append(Valid.SetAngka(totaldenda)).append("</td>").
+                                    append("<td align='center'>").append(Valid.SetAngka(totalbermasalah)).append("</td>").
                                     append("<td align='center' colspan='8'></td>").
-                                    append("</tr>");
+                                append("</tr>");
                 }
             } catch (Exception e) {
                 System.out.println("Notif : "+e);

@@ -2606,7 +2606,7 @@ public final class RMSkriningPUMA extends javax.swing.JDialog {
                             Usia.setSelectedIndex(0);
                         }else if((rs.getInt("umurdaftar")>=50)&&(rs.getInt("umurdaftar")<=59)){
                             Usia.setSelectedIndex(1);
-                        }else if(rs.getInt("umurdaftar")>60){
+                        }else if(rs.getInt("umurdaftar")>=60){
                             Usia.setSelectedIndex(2);
                         }
                     }

@@ -603,32 +603,32 @@ public final class DlgCariPPNObat extends javax.swing.JDialog {
                             case "Laporan 1 (HTML)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append("<tr class='isi2'>").
-                                        append("<td valign='top' colspan='7' align='center'>").
-                                            append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                                            append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                                            append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                            append("<font size='2' face='Tahoma'>PPN PENGADAAN BARANG<br><br></font>").
-                                        append("</td>").
-                                    append("</tr>").
-                                    append("<tr class='isi'>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Beli</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Faktur</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Suplier</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Petugas</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>PPN</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total+PPN</b></td>").
-                                    append("</tr>");
+                                                append("<td valign='top' colspan='7' align='center'>").
+                                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                                    append("<font size='2' face='Tahoma'>PPN PENGADAAN BARANG<br><br></font>").
+                                                append("</td>").
+                                            append("</tr>").
+                                            append("<tr class='isi'>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Beli</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Faktur</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Suplier</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Petugas</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>PPN</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total+PPN</b></td>").
+                                            append("</tr>");
                                 for(i=0;i<tabMode.getRowCount();i++){
                                     htmlContent.append("<tr class='isi'>").
-                                            append("<td valign='top'>").append(tbPengadaan.getValueAt(i,0).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbPengadaan.getValueAt(i,1).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbPengadaan.getValueAt(i,2).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbPengadaan.getValueAt(i,3).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbPengadaan.getValueAt(i,4).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbPengadaan.getValueAt(i,5).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbPengadaan.getValueAt(i,6).toString()).append("</td>").
-                                        append("</tr>");
+                                                    append("<td valign='top'>").append(tbPengadaan.getValueAt(i,0).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbPengadaan.getValueAt(i,1).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbPengadaan.getValueAt(i,2).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbPengadaan.getValueAt(i,3).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbPengadaan.getValueAt(i,4).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbPengadaan.getValueAt(i,5).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbPengadaan.getValueAt(i,6).toString()).append("</td>").
+                                                append("</tr>");
                                 }
                                 LoadHTML.setText(
                                     "<html>"+
@@ -651,32 +651,32 @@ public final class DlgCariPPNObat extends javax.swing.JDialog {
                             case "Laporan 2 (WPS)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append("<tr class='isi2'>").
-                                        append("<td valign='top' colspan='7' align='center'>").
-                                            append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                                            append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                                            append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                            append("<font size='2' face='Tahoma'>PPN PENGADAAN BARANG<br><br></font>").
-                                        append("</td>").
-                                    append("</tr>").
-                                    append("<tr class='isi'>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Beli</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Faktur</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Suplier</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Petugas</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>PPN</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total+PPN</b></td>").
-                                    append("</tr>");
+                                                append("<td valign='top' colspan='7' align='center'>").
+                                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                                    append("<font size='2' face='Tahoma'>PPN PENGADAAN BARANG<br><br></font>").
+                                                append("</td>").
+                                            append("</tr>").
+                                            append("<tr class='isi'>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Beli</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Faktur</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Suplier</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Petugas</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>PPN</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total+PPN</b></td>").
+                                            append("</tr>");
                                 for(i=0;i<tabMode.getRowCount();i++){
                                     htmlContent.append("<tr class='isi'>").
-                                            append("<td valign='top'>").append(tbPengadaan.getValueAt(i,0).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbPengadaan.getValueAt(i,1).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbPengadaan.getValueAt(i,2).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbPengadaan.getValueAt(i,3).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbPengadaan.getValueAt(i,4).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbPengadaan.getValueAt(i,5).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbPengadaan.getValueAt(i,6).toString()).append("</td>").
-                                        append("</tr>");
+                                                    append("<td valign='top'>").append(tbPengadaan.getValueAt(i,0).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbPengadaan.getValueAt(i,1).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbPengadaan.getValueAt(i,2).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbPengadaan.getValueAt(i,3).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbPengadaan.getValueAt(i,4).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbPengadaan.getValueAt(i,5).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbPengadaan.getValueAt(i,6).toString()).append("</td>").
+                                                append("</tr>");
                                 }
                                 LoadHTML.setText(
                                     "<html>"+
@@ -699,32 +699,32 @@ public final class DlgCariPPNObat extends javax.swing.JDialog {
                             case "Laporan 3 (Excel)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append("<tr class='isi2'>").
-                                        append("<td valign='top' colspan='7' align='center'>").
-                                            append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                                            append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                                            append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                            append("<font size='2' face='Tahoma'>PPN PENGADAAN BARANG<br><br></font>").
-                                        append("</td>").
-                                    append("</tr>").
-                                    append("<tr class='isi'>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Beli</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Faktur</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Suplier</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Petugas</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>PPN</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total+PPN</b></td>").
-                                    append("</tr>");
+                                                append("<td valign='top' colspan='7' align='center'>").
+                                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                                    append("<font size='2' face='Tahoma'>PPN PENGADAAN BARANG<br><br></font>").
+                                                append("</td>").
+                                            append("</tr>").
+                                            append("<tr class='isi'>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Beli</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Faktur</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Suplier</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Petugas</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>PPN</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total+PPN</b></td>").
+                                            append("</tr>");
                                 for(i=0;i<tabMode.getRowCount();i++){
                                     htmlContent.append("<tr class='isi'>").
-                                            append("<td valign='top'>").append(tbPengadaan.getValueAt(i,0).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbPengadaan.getValueAt(i,1).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbPengadaan.getValueAt(i,2).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbPengadaan.getValueAt(i,3).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbPengadaan.getValueAt(i,4).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbPengadaan.getValueAt(i,5).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbPengadaan.getValueAt(i,6).toString()).append("</td>").
-                                        append("</tr>");
+                                                    append("<td valign='top'>").append(tbPengadaan.getValueAt(i,0).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbPengadaan.getValueAt(i,1).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbPengadaan.getValueAt(i,2).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbPengadaan.getValueAt(i,3).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbPengadaan.getValueAt(i,4).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbPengadaan.getValueAt(i,5).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbPengadaan.getValueAt(i,6).toString()).append("</td>").
+                                                append("</tr>");
                                 }
                                 LoadHTML.setText(
                                     "<html>"+
@@ -812,32 +812,32 @@ public final class DlgCariPPNObat extends javax.swing.JDialog {
                             case "Laporan 1 (HTML)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append("<tr class='isi2'>").
-                                        append("<td valign='top' colspan='7' align='center'>").
-                                            append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                                            append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                                            append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                            append("<font size='2' face='Tahoma'>PPN PENERIMAAN BARANG<br><br></font>").
-                                        append("</td>").
-                                    append("</tr>").
-                                    append("<tr class='isi'>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Terima</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Faktur</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Suplier</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Petugas</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>PPN</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total+PPN</b></td>").
-                                    append("</tr>");
+                                                append("<td valign='top' colspan='7' align='center'>").
+                                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                                    append("<font size='2' face='Tahoma'>PPN PENERIMAAN BARANG<br><br></font>").
+                                                append("</td>").
+                                            append("</tr>").
+                                            append("<tr class='isi'>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Terima</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Faktur</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Suplier</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Petugas</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>PPN</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total+PPN</b></td>").
+                                            append("</tr>");
                                 for(i=0;i<tabMode2.getRowCount();i++){
                                     htmlContent.append("<tr class='isi'>").
-                                            append("<td valign='top'>").append(tbPembelian.getValueAt(i,0).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbPembelian.getValueAt(i,1).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbPembelian.getValueAt(i,2).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbPembelian.getValueAt(i,3).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbPembelian.getValueAt(i,4).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbPembelian.getValueAt(i,5).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbPembelian.getValueAt(i,6).toString()).append("</td>").
-                                        append("</tr>");
+                                                    append("<td valign='top'>").append(tbPembelian.getValueAt(i,0).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbPembelian.getValueAt(i,1).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbPembelian.getValueAt(i,2).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbPembelian.getValueAt(i,3).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbPembelian.getValueAt(i,4).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbPembelian.getValueAt(i,5).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbPembelian.getValueAt(i,6).toString()).append("</td>").
+                                                append("</tr>");
                                 }
                                 LoadHTML.setText(
                                     "<html>"+
@@ -860,32 +860,32 @@ public final class DlgCariPPNObat extends javax.swing.JDialog {
                             case "Laporan 2 (WPS)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append("<tr class='isi2'>").
-                                        append("<td valign='top' colspan='7' align='center'>").
-                                            append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                                            append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                                            append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                            append("<font size='2' face='Tahoma'>PPN PENERIMAAN BARANG<br><br></font>").
-                                        append("</td>").
-                                    append("</tr>").
-                                    append("<tr class='isi'>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Terima</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Faktur</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Suplier</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Petugas</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>PPN</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total+PPN</b></td>").
-                                    append("</tr>");
+                                                append("<td valign='top' colspan='7' align='center'>").
+                                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                                    append("<font size='2' face='Tahoma'>PPN PENERIMAAN BARANG<br><br></font>").
+                                                append("</td>").
+                                            append("</tr>").
+                                            append("<tr class='isi'>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Terima</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Faktur</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Suplier</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Petugas</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>PPN</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total+PPN</b></td>").
+                                            append("</tr>");
                                 for(i=0;i<tabMode2.getRowCount();i++){
                                     htmlContent.append("<tr class='isi'>").
-                                            append("<td valign='top'>").append(tbPembelian.getValueAt(i,0).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbPembelian.getValueAt(i,1).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbPembelian.getValueAt(i,2).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbPembelian.getValueAt(i,3).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbPembelian.getValueAt(i,4).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbPembelian.getValueAt(i,5).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbPembelian.getValueAt(i,6).toString()).append("</td>").
-                                        append("</tr>");
+                                                    append("<td valign='top'>").append(tbPembelian.getValueAt(i,0).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbPembelian.getValueAt(i,1).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbPembelian.getValueAt(i,2).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbPembelian.getValueAt(i,3).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbPembelian.getValueAt(i,4).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbPembelian.getValueAt(i,5).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbPembelian.getValueAt(i,6).toString()).append("</td>").
+                                                append("</tr>");
                                 }
                                 LoadHTML.setText(
                                     "<html>"+
@@ -908,32 +908,32 @@ public final class DlgCariPPNObat extends javax.swing.JDialog {
                             case "Laporan 3 (Excel)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append("<tr class='isi2'>").
-                                        append("<td valign='top' colspan='7' align='center'>").
-                                            append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                                            append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                                            append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                            append("<font size='2' face='Tahoma'>PPN PENERIMAAN BARANG<br><br></font>").
-                                        append("</td>").
-                                    append("</tr>").
-                                    append("<tr class='isi'>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Terima</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Faktur</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Suplier</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Petugas</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>PPN</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total+PPN</b></td>").
-                                    append("</tr>");
+                                                append("<td valign='top' colspan='7' align='center'>").
+                                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                                    append("<font size='2' face='Tahoma'>PPN PENERIMAAN BARANG<br><br></font>").
+                                                append("</td>").
+                                            append("</tr>").
+                                            append("<tr class='isi'>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Terima</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Faktur</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Suplier</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Petugas</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>PPN</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total+PPN</b></td>").
+                                            append("</tr>");
                                 for(i=0;i<tabMode2.getRowCount();i++){
                                     htmlContent.append("<tr class='isi'>").
-                                            append("<td valign='top'>").append(tbPembelian.getValueAt(i,0).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbPembelian.getValueAt(i,1).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbPembelian.getValueAt(i,2).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbPembelian.getValueAt(i,3).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbPembelian.getValueAt(i,4).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbPembelian.getValueAt(i,5).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbPembelian.getValueAt(i,6).toString()).append("</td>").
-                                        append("</tr>");
+                                                    append("<td valign='top'>").append(tbPembelian.getValueAt(i,0).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbPembelian.getValueAt(i,1).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbPembelian.getValueAt(i,2).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbPembelian.getValueAt(i,3).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbPembelian.getValueAt(i,4).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbPembelian.getValueAt(i,5).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbPembelian.getValueAt(i,6).toString()).append("</td>").
+                                                append("</tr>");
                                 }
                                 LoadHTML.setText(
                                     "<html>"+
@@ -1020,30 +1020,30 @@ public final class DlgCariPPNObat extends javax.swing.JDialog {
                             case "Laporan 1 (HTML)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append("<tr class='isi2'>").
-                                        append("<td valign='top' colspan='6' align='center'>").
-                                            append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                                            append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                                            append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                            append("<font size='2' face='Tahoma'>LAPORAN PPN OBAT RALAN<br><br></font>").
-                                        append("</td>").
-                                    append("</tr>").
-                                    append("<tr class='isi'>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Nota</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Nota</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>PPN</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total+PPN</b></td>").
-                                    append("</tr>");
+                                                append("<td valign='top' colspan='6' align='center'>").
+                                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                                    append("<font size='2' face='Tahoma'>LAPORAN PPN OBAT RALAN<br><br></font>").
+                                                append("</td>").
+                                            append("</tr>").
+                                            append("<tr class='isi'>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Nota</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Nota</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>PPN</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total+PPN</b></td>").
+                                            append("</tr>");
                                 for(i=0;i<tabMode3.getRowCount();i++){
                                     htmlContent.append("<tr class='isi'>").
-                                            append("<td valign='top'>").append(tbRawatJalan.getValueAt(i,0).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbRawatJalan.getValueAt(i,1).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbRawatJalan.getValueAt(i,2).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbRawatJalan.getValueAt(i,3).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbRawatJalan.getValueAt(i,4).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbRawatJalan.getValueAt(i,5).toString()).append("</td>").
-                                        append("</tr>");
+                                                    append("<td valign='top'>").append(tbRawatJalan.getValueAt(i,0).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbRawatJalan.getValueAt(i,1).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbRawatJalan.getValueAt(i,2).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbRawatJalan.getValueAt(i,3).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbRawatJalan.getValueAt(i,4).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbRawatJalan.getValueAt(i,5).toString()).append("</td>").
+                                                append("</tr>");
                                 }
                                 LoadHTML.setText(
                                     "<html>"+
@@ -1066,30 +1066,30 @@ public final class DlgCariPPNObat extends javax.swing.JDialog {
                             case "Laporan 2 (WPS)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append("<tr class='isi2'>").
-                                        append("<td valign='top' colspan='6' align='center'>").
-                                            append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                                            append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                                            append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                            append("<font size='2' face='Tahoma'>LAPORAN PPN OBAT RALAN<br><br></font>").
-                                        append("</td>").
-                                    append("</tr>").
-                                    append("<tr class='isi'>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Nota</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Nota</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>PPN</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total+PPN</b></td>").
-                                    append("</tr>");
+                                                append("<td valign='top' colspan='6' align='center'>").
+                                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                                    append("<font size='2' face='Tahoma'>LAPORAN PPN OBAT RALAN<br><br></font>").
+                                                append("</td>").
+                                            append("</tr>").
+                                            append("<tr class='isi'>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Nota</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Nota</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>PPN</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total+PPN</b></td>").
+                                            append("</tr>");
                                 for(i=0;i<tabMode3.getRowCount();i++){
                                     htmlContent.append("<tr class='isi'>").
-                                            append("<td valign='top'>").append(tbRawatJalan.getValueAt(i,0).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbRawatJalan.getValueAt(i,1).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbRawatJalan.getValueAt(i,2).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbRawatJalan.getValueAt(i,3).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbRawatJalan.getValueAt(i,4).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbRawatJalan.getValueAt(i,5).toString()).append("</td>").
-                                        append("</tr>");
+                                                    append("<td valign='top'>").append(tbRawatJalan.getValueAt(i,0).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbRawatJalan.getValueAt(i,1).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbRawatJalan.getValueAt(i,2).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbRawatJalan.getValueAt(i,3).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbRawatJalan.getValueAt(i,4).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbRawatJalan.getValueAt(i,5).toString()).append("</td>").
+                                                append("</tr>");
                                 }
                                 LoadHTML.setText(
                                     "<html>"+
@@ -1112,30 +1112,30 @@ public final class DlgCariPPNObat extends javax.swing.JDialog {
                             case "Laporan 3 (Excel)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append("<tr class='isi2'>").
-                                        append("<td valign='top' colspan='6' align='center'>").
-                                            append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                                            append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                                            append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                            append("<font size='2' face='Tahoma'>LAPORAN PPN OBAT RALAN<br><br></font>").
-                                        append("</td>").
-                                    append("</tr>").
-                                    append("<tr class='isi'>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Nota</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Nota</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>PPN</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total+PPN</b></td>").
-                                    append("</tr>");
+                                                append("<td valign='top' colspan='6' align='center'>").
+                                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                                    append("<font size='2' face='Tahoma'>LAPORAN PPN OBAT RALAN<br><br></font>").
+                                                append("</td>").
+                                            append("</tr>").
+                                            append("<tr class='isi'>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Nota</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Nota</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>PPN</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total+PPN</b></td>").
+                                            append("</tr>");
                                 for(i=0;i<tabMode3.getRowCount();i++){
                                     htmlContent.append("<tr class='isi'>").
-                                            append("<td valign='top'>").append(tbRawatJalan.getValueAt(i,0).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbRawatJalan.getValueAt(i,1).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbRawatJalan.getValueAt(i,2).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbRawatJalan.getValueAt(i,3).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbRawatJalan.getValueAt(i,4).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbRawatJalan.getValueAt(i,5).toString()).append("</td>").
-                                        append("</tr>");
+                                                    append("<td valign='top'>").append(tbRawatJalan.getValueAt(i,0).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbRawatJalan.getValueAt(i,1).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbRawatJalan.getValueAt(i,2).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbRawatJalan.getValueAt(i,3).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbRawatJalan.getValueAt(i,4).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbRawatJalan.getValueAt(i,5).toString()).append("</td>").
+                                                append("</tr>");
                                 }
                                 LoadHTML.setText(
                                     "<html>"+
@@ -1223,32 +1223,32 @@ public final class DlgCariPPNObat extends javax.swing.JDialog {
                             case "Laporan 1 (HTML)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append("<tr class='isi2'>").
-                                        append("<td valign='top' colspan='7' align='center'>").
-                                            append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                                            append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                                            append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                            append("<font size='2' face='Tahoma'>PPN OBAT JUAL BEBAS<br><br></font>").
-                                        append("</td>").
-                                    append("</tr>").
-                                    append("<tr class='isi'>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Jual</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Nota</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pasien</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Petugas</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>PPN</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total+PPN</b></td>").
-                                    append("</tr>");
+                                                append("<td valign='top' colspan='7' align='center'>").
+                                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                                    append("<font size='2' face='Tahoma'>PPN OBAT JUAL BEBAS<br><br></font>").
+                                                append("</td>").
+                                            append("</tr>").
+                                            append("<tr class='isi'>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Jual</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Nota</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pasien</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Petugas</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>PPN</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total+PPN</b></td>").
+                                            append("</tr>");
                                 for(i=0;i<tabMode4.getRowCount();i++){
                                     htmlContent.append("<tr class='isi'>").
-                                            append("<td valign='top'>").append(tbObatJualBebas.getValueAt(i,0).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbObatJualBebas.getValueAt(i,1).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbObatJualBebas.getValueAt(i,2).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbObatJualBebas.getValueAt(i,3).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbObatJualBebas.getValueAt(i,4).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbObatJualBebas.getValueAt(i,5).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbObatJualBebas.getValueAt(i,6).toString()).append("</td>").
-                                        append("</tr>");
+                                                    append("<td valign='top'>").append(tbObatJualBebas.getValueAt(i,0).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbObatJualBebas.getValueAt(i,1).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbObatJualBebas.getValueAt(i,2).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbObatJualBebas.getValueAt(i,3).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbObatJualBebas.getValueAt(i,4).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbObatJualBebas.getValueAt(i,5).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbObatJualBebas.getValueAt(i,6).toString()).append("</td>").
+                                                append("</tr>");
                                 }
                                 LoadHTML.setText(
                                     "<html>"+
@@ -1271,32 +1271,32 @@ public final class DlgCariPPNObat extends javax.swing.JDialog {
                             case "Laporan 2 (WPS)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append("<tr class='isi2'>").
-                                        append("<td valign='top' colspan='7' align='center'>").
-                                            append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                                            append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                                            append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                            append("<font size='2' face='Tahoma'>PPN OBAT JUAL BEBAS<br><br></font>").
-                                        append("</td>").
-                                    append("</tr>").
-                                    append("<tr class='isi'>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Jual</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Nota</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pasien</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Petugas</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>PPN</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total+PPN</b></td>").
-                                    append("</tr>");
+                                                append("<td valign='top' colspan='7' align='center'>").
+                                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                                    append("<font size='2' face='Tahoma'>PPN OBAT JUAL BEBAS<br><br></font>").
+                                                append("</td>").
+                                            append("</tr>").
+                                            append("<tr class='isi'>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Jual</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Nota</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pasien</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Petugas</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>PPN</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total+PPN</b></td>").
+                                            append("</tr>");
                                 for(i=0;i<tabMode4.getRowCount();i++){
                                     htmlContent.append("<tr class='isi'>").
-                                            append("<td valign='top'>").append(tbObatJualBebas.getValueAt(i,0).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbObatJualBebas.getValueAt(i,1).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbObatJualBebas.getValueAt(i,2).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbObatJualBebas.getValueAt(i,3).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbObatJualBebas.getValueAt(i,4).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbObatJualBebas.getValueAt(i,5).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbObatJualBebas.getValueAt(i,6).toString()).append("</td>").
-                                        append("</tr>");
+                                                    append("<td valign='top'>").append(tbObatJualBebas.getValueAt(i,0).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbObatJualBebas.getValueAt(i,1).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbObatJualBebas.getValueAt(i,2).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbObatJualBebas.getValueAt(i,3).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbObatJualBebas.getValueAt(i,4).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbObatJualBebas.getValueAt(i,5).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbObatJualBebas.getValueAt(i,6).toString()).append("</td>").
+                                                append("</tr>");
                                 }
                                 LoadHTML.setText(
                                     "<html>"+
@@ -1319,32 +1319,32 @@ public final class DlgCariPPNObat extends javax.swing.JDialog {
                             case "Laporan 3 (Excel)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append("<tr class='isi2'>").
-                                        append("<td valign='top' colspan='7' align='center'>").
-                                            append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                                            append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                                            append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                            append("<font size='2' face='Tahoma'>PPN OBAT JUAL BEBAS<br><br></font>").
-                                        append("</td>").
-                                    append("</tr>").
-                                    append("<tr class='isi'>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Jual</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Nota</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pasien</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Petugas</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>PPN</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total+PPN</b></td>").
-                                    append("</tr>");
+                                                append("<td valign='top' colspan='7' align='center'>").
+                                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                                    append("<font size='2' face='Tahoma'>PPN OBAT JUAL BEBAS<br><br></font>").
+                                                append("</td>").
+                                            append("</tr>").
+                                            append("<tr class='isi'>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Jual</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Nota</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pasien</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Petugas</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>PPN</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total+PPN</b></td>").
+                                            append("</tr>");
                                 for(i=0;i<tabMode4.getRowCount();i++){
                                     htmlContent.append("<tr class='isi'>").
-                                            append("<td valign='top'>").append(tbObatJualBebas.getValueAt(i,0).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbObatJualBebas.getValueAt(i,1).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbObatJualBebas.getValueAt(i,2).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbObatJualBebas.getValueAt(i,3).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbObatJualBebas.getValueAt(i,4).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbObatJualBebas.getValueAt(i,5).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbObatJualBebas.getValueAt(i,6).toString()).append("</td>").
-                                        append("</tr>");
+                                                    append("<td valign='top'>").append(tbObatJualBebas.getValueAt(i,0).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbObatJualBebas.getValueAt(i,1).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbObatJualBebas.getValueAt(i,2).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbObatJualBebas.getValueAt(i,3).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbObatJualBebas.getValueAt(i,4).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbObatJualBebas.getValueAt(i,5).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbObatJualBebas.getValueAt(i,6).toString()).append("</td>").
+                                                append("</tr>");
                                 }
                                 LoadHTML.setText(
                                     "<html>"+
@@ -1432,30 +1432,30 @@ public final class DlgCariPPNObat extends javax.swing.JDialog {
                             case "Laporan 1 (HTML)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append("<tr class='isi2'>").
-                                        append("<td valign='top' colspan='6' align='center'>").
-                                            append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                                            append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                                            append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                            append("<font size='2' face='Tahoma'>LAPORAN PPN OBAT RANAP<br><br></font>").
-                                        append("</td>").
-                                    append("</tr>").
-                                    append("<tr class='isi'>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Nota</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Nota</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>PPN</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total+PPN</b></td>").
-                                    append("</tr>");
+                                                append("<td valign='top' colspan='6' align='center'>").
+                                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                                    append("<font size='2' face='Tahoma'>LAPORAN PPN OBAT RANAP<br><br></font>").
+                                                append("</td>").
+                                            append("</tr>").
+                                            append("<tr class='isi'>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Nota</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Nota</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>PPN</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total+PPN</b></td>").
+                                            append("</tr>");
                                 for(i=0;i<tabMode5.getRowCount();i++){
                                     htmlContent.append("<tr class='isi'>").
-                                            append("<td valign='top'>").append(tbRawatInap.getValueAt(i,0).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbRawatInap.getValueAt(i,1).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbRawatInap.getValueAt(i,2).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbRawatInap.getValueAt(i,3).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbRawatInap.getValueAt(i,4).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbRawatInap.getValueAt(i,5).toString()).append("</td>").
-                                        append("</tr>");
+                                                    append("<td valign='top'>").append(tbRawatInap.getValueAt(i,0).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbRawatInap.getValueAt(i,1).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbRawatInap.getValueAt(i,2).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbRawatInap.getValueAt(i,3).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbRawatInap.getValueAt(i,4).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbRawatInap.getValueAt(i,5).toString()).append("</td>").
+                                                append("</tr>");
                                 }
                                 LoadHTML.setText(
                                     "<html>"+
@@ -1478,30 +1478,30 @@ public final class DlgCariPPNObat extends javax.swing.JDialog {
                             case "Laporan 2 (WPS)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append("<tr class='isi2'>").
-                                        append("<td valign='top' colspan='6' align='center'>").
-                                            append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                                            append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                                            append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                            append("<font size='2' face='Tahoma'>LAPORAN PPN OBAT RANAP<br><br></font>").
-                                        append("</td>").
-                                    append("</tr>").
-                                    append("<tr class='isi'>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Nota</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Nota</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>PPN</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total+PPN</b></td>").
-                                    append("</tr>");
+                                                append("<td valign='top' colspan='6' align='center'>").
+                                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                                    append("<font size='2' face='Tahoma'>LAPORAN PPN OBAT RANAP<br><br></font>").
+                                                append("</td>").
+                                            append("</tr>").
+                                            append("<tr class='isi'>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Nota</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Nota</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>PPN</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total+PPN</b></td>").
+                                            append("</tr>");
                                 for(i=0;i<tabMode5.getRowCount();i++){
                                     htmlContent.append("<tr class='isi'>").
-                                            append("<td valign='top'>").append(tbRawatInap.getValueAt(i,0).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbRawatInap.getValueAt(i,1).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbRawatInap.getValueAt(i,2).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbRawatInap.getValueAt(i,3).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbRawatInap.getValueAt(i,4).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbRawatInap.getValueAt(i,5).toString()).append("</td>").
-                                        append("</tr>");
+                                                    append("<td valign='top'>").append(tbRawatInap.getValueAt(i,0).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbRawatInap.getValueAt(i,1).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbRawatInap.getValueAt(i,2).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbRawatInap.getValueAt(i,3).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbRawatInap.getValueAt(i,4).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbRawatInap.getValueAt(i,5).toString()).append("</td>").
+                                                append("</tr>");
                                 }
                                 LoadHTML.setText(
                                     "<html>"+
@@ -1524,30 +1524,30 @@ public final class DlgCariPPNObat extends javax.swing.JDialog {
                             case "Laporan 3 (Excel)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append("<tr class='isi2'>").
-                                        append("<td valign='top' colspan='6' align='center'>").
-                                            append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                                            append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                                            append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                            append("<font size='2' face='Tahoma'>LAPORAN PPN OBAT RANAP<br><br></font>").
-                                        append("</td>").
-                                    append("</tr>").
-                                    append("<tr class='isi'>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Nota</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Nota</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>PPN</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total+PPN</b></td>").
-                                    append("</tr>");
+                                                append("<td valign='top' colspan='6' align='center'>").
+                                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                                    append("<font size='2' face='Tahoma'>LAPORAN PPN OBAT RANAP<br><br></font>").
+                                                append("</td>").
+                                            append("</tr>").
+                                            append("<tr class='isi'>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Nota</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Nota</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>PPN</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total+PPN</b></td>").
+                                            append("</tr>");
                                 for(i=0;i<tabMode5.getRowCount();i++){
                                     htmlContent.append("<tr class='isi'>").
-                                            append("<td valign='top'>").append(tbRawatInap.getValueAt(i,0).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbRawatInap.getValueAt(i,1).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbRawatInap.getValueAt(i,2).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbRawatInap.getValueAt(i,3).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbRawatInap.getValueAt(i,4).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbRawatInap.getValueAt(i,5).toString()).append("</td>").
-                                        append("</tr>");
+                                                    append("<td valign='top'>").append(tbRawatInap.getValueAt(i,0).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbRawatInap.getValueAt(i,1).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbRawatInap.getValueAt(i,2).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbRawatInap.getValueAt(i,3).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbRawatInap.getValueAt(i,4).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbRawatInap.getValueAt(i,5).toString()).append("</td>").
+                                                append("</tr>");
                                 }
                                 LoadHTML.setText(
                                     "<html>"+
@@ -1635,32 +1635,32 @@ public final class DlgCariPPNObat extends javax.swing.JDialog {
                             case "Laporan 1 (HTML)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append("<tr class='isi2'>").
-                                        append("<td valign='top' colspan='7' align='center'>").
-                                            append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                                            append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                                            append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                            append("<font size='2' face='Tahoma'>PPN PIUTANG OBAT & BHP<br><br></font>").
-                                        append("</td>").
-                                    append("</tr>").
-                                    append("<tr class='isi'>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Jual</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Nota</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pasien</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Petugas</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>PPN</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total+PPN</b></td>").
-                                    append("</tr>");
+                                                append("<td valign='top' colspan='7' align='center'>").
+                                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                                    append("<font size='2' face='Tahoma'>PPN PIUTANG OBAT & BHP<br><br></font>").
+                                                append("</td>").
+                                            append("</tr>").
+                                            append("<tr class='isi'>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Jual</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Nota</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pasien</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Petugas</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>PPN</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total+PPN</b></td>").
+                                            append("</tr>");
                                 for(i=0;i<tabMode6.getRowCount();i++){
                                     htmlContent.append("<tr class='isi'>").
-                                            append("<td valign='top'>").append(tbPiutangObat.getValueAt(i,0).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbPiutangObat.getValueAt(i,1).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbPiutangObat.getValueAt(i,2).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbPiutangObat.getValueAt(i,3).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbPiutangObat.getValueAt(i,4).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbPiutangObat.getValueAt(i,5).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbPiutangObat.getValueAt(i,6).toString()).append("</td>").
-                                        append("</tr>");
+                                                    append("<td valign='top'>").append(tbPiutangObat.getValueAt(i,0).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbPiutangObat.getValueAt(i,1).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbPiutangObat.getValueAt(i,2).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbPiutangObat.getValueAt(i,3).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbPiutangObat.getValueAt(i,4).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbPiutangObat.getValueAt(i,5).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbPiutangObat.getValueAt(i,6).toString()).append("</td>").
+                                                append("</tr>");
                                 }
                                 LoadHTML.setText(
                                     "<html>"+
@@ -1683,32 +1683,32 @@ public final class DlgCariPPNObat extends javax.swing.JDialog {
                             case "Laporan 2 (WPS)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append("<tr class='isi2'>").
-                                        append("<td valign='top' colspan='7' align='center'>").
-                                            append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                                            append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                                            append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                            append("<font size='2' face='Tahoma'>PPN PIUTANG OBAT & BHP<br><br></font>").
-                                        append("</td>").
-                                    append("</tr>").
-                                    append("<tr class='isi'>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Jual</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Nota</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pasien</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Petugas</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>PPN</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total+PPN</b></td>").
-                                    append("</tr>");
+                                                append("<td valign='top' colspan='7' align='center'>").
+                                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                                    append("<font size='2' face='Tahoma'>PPN PIUTANG OBAT & BHP<br><br></font>").
+                                                append("</td>").
+                                            append("</tr>").
+                                            append("<tr class='isi'>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Jual</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Nota</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pasien</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Petugas</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>PPN</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total+PPN</b></td>").
+                                            append("</tr>");
                                 for(i=0;i<tabMode6.getRowCount();i++){
                                     htmlContent.append("<tr class='isi'>").
-                                            append("<td valign='top'>").append(tbPiutangObat.getValueAt(i,0).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbPiutangObat.getValueAt(i,1).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbPiutangObat.getValueAt(i,2).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbPiutangObat.getValueAt(i,3).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbPiutangObat.getValueAt(i,4).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbPiutangObat.getValueAt(i,5).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbPiutangObat.getValueAt(i,6).toString()).append("</td>").
-                                        append("</tr>");
+                                                    append("<td valign='top'>").append(tbPiutangObat.getValueAt(i,0).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbPiutangObat.getValueAt(i,1).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbPiutangObat.getValueAt(i,2).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbPiutangObat.getValueAt(i,3).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbPiutangObat.getValueAt(i,4).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbPiutangObat.getValueAt(i,5).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbPiutangObat.getValueAt(i,6).toString()).append("</td>").
+                                                append("</tr>");
                                 }
                                 LoadHTML.setText(
                                     "<html>"+
@@ -1731,32 +1731,32 @@ public final class DlgCariPPNObat extends javax.swing.JDialog {
                             case "Laporan 3 (Excel)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append("<tr class='isi2'>").
-                                        append("<td valign='top' colspan='7' align='center'>").
-                                            append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                                            append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                                            append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                            append("<font size='2' face='Tahoma'>PPN PIUTANG OBAT & BHP<br><br></font>").
-                                        append("</td>").
-                                    append("</tr>").
-                                    append("<tr class='isi'>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Jual</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Nota</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pasien</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Petugas</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>PPN</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total+PPN</b></td>").
-                                    append("</tr>");
+                                                append("<td valign='top' colspan='7' align='center'>").
+                                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                                    append("<font size='2' face='Tahoma'>PPN PIUTANG OBAT & BHP<br><br></font>").
+                                                append("</td>").
+                                            append("</tr>").
+                                            append("<tr class='isi'>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Jual</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Nota</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pasien</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Petugas</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>PPN</b></td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total+PPN</b></td>").
+                                            append("</tr>");
                                 for(i=0;i<tabMode6.getRowCount();i++){
                                     htmlContent.append("<tr class='isi'>").
-                                            append("<td valign='top'>").append(tbPiutangObat.getValueAt(i,0).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbPiutangObat.getValueAt(i,1).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbPiutangObat.getValueAt(i,2).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbPiutangObat.getValueAt(i,3).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbPiutangObat.getValueAt(i,4).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbPiutangObat.getValueAt(i,5).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbPiutangObat.getValueAt(i,6).toString()).append("</td>").
-                                        append("</tr>");
+                                                    append("<td valign='top'>").append(tbPiutangObat.getValueAt(i,0).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbPiutangObat.getValueAt(i,1).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbPiutangObat.getValueAt(i,2).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbPiutangObat.getValueAt(i,3).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbPiutangObat.getValueAt(i,4).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbPiutangObat.getValueAt(i,5).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(tbPiutangObat.getValueAt(i,6).toString()).append("</td>").
+                                                append("</tr>");
                                 }
                                 LoadHTML.setText(
                                     "<html>"+

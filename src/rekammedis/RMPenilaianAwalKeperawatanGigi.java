@@ -2755,25 +2755,25 @@ public final class RMPenilaianAwalKeperawatanGigi extends javax.swing.JDialog {
                         case "Laporan 1 (HTML)":
                             htmlContent = new StringBuilder();
                             htmlContent.append("<tr class='isi2'>").
-                                    append("<td valign='top' colspan='10' align='center'>").
-                                        append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                                        append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                                        append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                        append("<font size='2' face='Tahoma'>DATA PENGKAJIAN AWAL KEPERAWATAN RAWAT JALAN<br><br></font>").
-                                    append("</td>").
-                                append("</tr>").
-                                append("<tr class='isi'>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'><b>PASIEN & PETUGAS</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%'><b>I. KEADAAN UMUM</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%'><b>II. STATUS NUTRISI</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='13%'><b>III. RIWAYAT KESEHATAN</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='8%'><b>IV. FUNGSIONAL</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='16%'><b>V. RIWAYAT PSIKO-SOSIAL SPIRITUAL DAN BUDAYA</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='16%'><b>VI. PENGKAJIAN RESIKO JATUH</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'><b>VII. PENGKAJIAN TINGKAT NYERI</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'><b>VIII. PENGKAJIAN INTRAORAL</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='6%'><b>MASALAH & RENCANA KEPERAWATAN</b></td>").
-                                append("</tr>");
+                                            append("<td valign='top' colspan='10' align='center'>").
+                                                append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                                append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                                append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                                append("<font size='2' face='Tahoma'>DATA PENGKAJIAN AWAL KEPERAWATAN RAWAT JALAN<br><br></font>").
+                                            append("</td>").
+                                        append("</tr>").
+                                        append("<tr class='isi'>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'><b>PASIEN & PETUGAS</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%'><b>I. KEADAAN UMUM</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%'><b>II. STATUS NUTRISI</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='13%'><b>III. RIWAYAT KESEHATAN</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='8%'><b>IV. FUNGSIONAL</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='16%'><b>V. RIWAYAT PSIKO-SOSIAL SPIRITUAL DAN BUDAYA</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='16%'><b>VI. PENGKAJIAN RESIKO JATUH</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'><b>VII. PENGKAJIAN TINGKAT NYERI</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'><b>VIII. PENGKAJIAN INTRAORAL</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='6%'><b>MASALAH & RENCANA KEPERAWATAN</b></td>").
+                                        append("</tr>");
                             while(rs.next()){
                                 masalahkeperawatan="";
                                 ps2=koneksi.prepareStatement(
@@ -2797,221 +2797,221 @@ public final class RMPenilaianAwalKeperawatanGigi extends javax.swing.JDialog {
                                     }
                                 }
                                 htmlContent.append("<tr class='isi'>").
-                                        append("<td valign='top' cellpadding='0' cellspacing='0'>").
-                                            append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='32%' valign='top'>No.Rawat</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("no_rawat")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='32%' valign='top'>No.R.M.</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("no_rkm_medis")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='32%' valign='top'>Nama Pasien</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("nm_pasien")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='32%' valign='top'>J.K.</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("jk")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='32%' valign='top'>Agama</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("agama")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='32%' valign='top'>Bahasa</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("nama_bahasa")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='32%' valign='top'>Tgl.Lahir</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("nama_cacat")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='32%' valign='top'>Cacat Fisik</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("tgl_lahir")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='32%' valign='top'>Petugas</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("nip")).append(" ").append(rs.getString("nama")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='32%' valign='top'>Tgl.Asuhan</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("tanggal")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='32%' valign='top'>Informasi</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("informasi")).append("</td>").
-                                                append("</tr>").
-                                            append("</table>").
-                                        append("</td>").
-                                        append("<td valign='top' cellpadding='0' cellspacing='0'>").
-                                            append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='34%' valign='top'>TD</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>").append(rs.getString("td")).append("mmHg</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='34%' valign='top'>Nadi</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>").append(rs.getString("nadi")).append("x/menit</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='34%' valign='top'>RR</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>").append(rs.getString("rr")).append("x/menit</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='34%' valign='top'>Suhu</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>").append(rs.getString("suhu")).append("°C</td>").
-                                                append("</tr>").
-                                            append("</table>").
-                                        append("</td>").
-                                        append("<td valign='top' cellpadding='0' cellspacing='0'>").
-                                            append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='34%' valign='top'>BB</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>").append(rs.getString("bb")).append("Kg</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='34%' valign='top'>TB</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>").append(rs.getString("tb")).append("cm</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='34%' valign='top'>BMI</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>").append(rs.getString("bmi")).append("Kg/m²</td>").
-                                                append("</tr>").
-                                            append("</table>").
-                                        append("</td>").
-                                        append("<td valign='top' cellpadding='0' cellspacing='0'>").
-                                            append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='32%' valign='top'>Keluhan Utama</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("keluhan_utama")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='32%' valign='top'>Riwayat Penyakit</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("riwayat_penyakit")).append((rs.getString("ket_riwayat_penyakit").equals("")?"":", "+rs.getString("ket_riwayat_penyakit"))).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='32%' valign='top'>Riwayat Perawatan Gigi</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("riwayat_perawatan_gigi")).append((rs.getString("ket_riwayat_perawatan_gigi").equals("")?"":", "+rs.getString("ket_riwayat_perawatan_gigi"))).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='32%' valign='top'>Riwayat Alergi</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("alergi")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='32%' valign='top'>Kebiasaan Lain</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("kebiasaan_lain")).append((rs.getString("ket_kebiasaan_lain").equals("")?"":", "+rs.getString("ket_kebiasaan_lain"))).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='32%' valign='top'>Kebiasaan Sikat Gigi</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("kebiasaan_sikat_gigi")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='32%' valign='top'>Obat Yang Diminum Saat Ini</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("obat_yang_diminum_saatini")).append("</td>").
-                                                append("</tr>").
-                                            append("</table>").
-                                        append("</td>").
-                                        append("<td valign='top' cellpadding='0' cellspacing='0'>").
-                                            append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='44%' valign='top'>Alat Bantu</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("alat_bantu")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='44%' valign='top'>Ket. Alat Bantu</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("ket_alat_bantu")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='44%' valign='top'>Prothesa</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("prothesa")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='44%' valign='top'>Ket. Prothesa</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("ket_pro")).append("</td>").
-                                                append("</tr>").
-                                            append("</table>").
-                                        append("</td>").
-                                        append("<td valign='top' cellpadding='0' cellspacing='0'>").
-                                            append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='64%' valign='top'>Status Psikologis</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("status_psiko")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='64%' valign='top'>Ket. Psikologi</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("ket_psiko")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='64%' valign='top'>Hubungan pasien dengan anggota keluarga</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("hub_keluarga")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='64%' valign='top'>Tinggal dengan</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("tinggal_dengan")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='64%' valign='top'>Ket. Tinggal</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("ket_tinggal")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='64%' valign='top'>Ekonomi</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("ekonomi")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='64%' valign='top'>Kepercayaan / Budaya / Nilai-nilai khusus yang perlu diperhatikan</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("budaya")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='64%' valign='top'>Ket. Budaya</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("ket_budaya")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='64%' valign='top'>Edukasi diberikan kepada </td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("edukasi")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='64%' valign='top'>Ket. Edukasi</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("ket_edukasi")).append("</td>").
-                                                append("</tr>").
-                                            append("</table>").
-                                        append("</td>").
-                                        append("<td valign='top' cellpadding='0' cellspacing='0'>").
-                                            append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='64%' valign='top'>Tidak seimbang/sempoyongan/limbung</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("berjalan_a")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='64%' valign='top'>Jalan dengan menggunakan alat bantu (kruk, tripot, kursi roda, orang lain)</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("berjalan_b")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='64%' valign='top'>Menopang saat akan duduk, tampak memegang pinggiran kursi atau meja/benda lain sebagai penopang</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("berjalan_c")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='64%' valign='top'>Hasil</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("hasil")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='64%' valign='top'>Dilaporan ke dokter?</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("lapor")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='64%' valign='top'>Jam Lapor</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("ket_lapor")).append("</td>").
-                                                append("</tr>").
-                                            append("</table>").
-                                        append("</td>").
-                                        append("<td valign='top' cellpadding='0' cellspacing='0'>").
-                                            append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='44%' valign='top'>Tingkat Nyeri</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("nyeri")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='44%' valign='top'>Skala Nyeri</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("skala_nyeri")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='44%' valign='top'>Lokasi</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("lokasi")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='44%' valign='top'>Durasi</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("durasi")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='44%' valign='top'>Frekuensi</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("frekuensi")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='44%' valign='top'>Nyeri hilang bila</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("nyeri_hilang")).append((rs.getString("ket_nyeri").equals("")?"":", "+rs.getString("ket_nyeri"))).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='44%' valign='top'>Diberitahukan pada dokter</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("pada_dokter")).append((rs.getString("ket_dokter").equals("")?"":", Jam "+rs.getString("ket_dokter"))).append("</td>").
-                                                append("</tr>").
-                                            append("</table>").
-                                        append("</td>").
-                                        append("<td valign='top' cellpadding='0' cellspacing='0'>").
-                                            append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='44%' valign='top'>Kebersihan Mulut</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("kebersihan_mulut")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='44%' valign='top'>Mukosa Mulut</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("mukosa_mulut")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='44%' valign='top'>Karies</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("karies")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='44%' valign='top'>Karang Gigi</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("karang_gigi")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='44%' valign='top'>Gingiva</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("gingiva")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='44%' valign='top'>Palatum</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("palatum")).append("</td>").
-                                                append("</tr>").
-                                            append("</table>").
-                                        append("</td>").
-                                        append("<td valign='top' cellpadding='0' cellspacing='0'>").
-                                            append("Masalah Keperawatan : ").append(masalahkeperawatan).append("<br><br>").
-                                            append("Rencana Keperawatan : ").append(rs.getString("rencana")).
-                                        append("</td>").
-                                    append("</tr>");
+                                                append("<td valign='top' cellpadding='0' cellspacing='0'>").
+                                                    append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='32%' valign='top'>No.Rawat</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("no_rawat")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='32%' valign='top'>No.R.M.</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='32%' valign='top'>Nama Pasien</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("nm_pasien")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='32%' valign='top'>J.K.</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("jk")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='32%' valign='top'>Agama</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("agama")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='32%' valign='top'>Bahasa</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("nama_bahasa")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='32%' valign='top'>Tgl.Lahir</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("nama_cacat")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='32%' valign='top'>Cacat Fisik</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("tgl_lahir")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='32%' valign='top'>Petugas</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("nip")).append(" ").append(rs.getString("nama")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='32%' valign='top'>Tgl.Asuhan</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("tanggal")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='32%' valign='top'>Informasi</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("informasi")).append("</td>").
+                                                        append("</tr>").
+                                                    append("</table>").
+                                                append("</td>").
+                                                append("<td valign='top' cellpadding='0' cellspacing='0'>").
+                                                    append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='34%' valign='top'>TD</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>").append(rs.getString("td")).append("mmHg</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='34%' valign='top'>Nadi</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>").append(rs.getString("nadi")).append("x/menit</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='34%' valign='top'>RR</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>").append(rs.getString("rr")).append("x/menit</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='34%' valign='top'>Suhu</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>").append(rs.getString("suhu")).append("°C</td>").
+                                                        append("</tr>").
+                                                    append("</table>").
+                                                append("</td>").
+                                                append("<td valign='top' cellpadding='0' cellspacing='0'>").
+                                                    append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='34%' valign='top'>BB</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>").append(rs.getString("bb")).append("Kg</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='34%' valign='top'>TB</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>").append(rs.getString("tb")).append("cm</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='34%' valign='top'>BMI</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>").append(rs.getString("bmi")).append("Kg/m²</td>").
+                                                        append("</tr>").
+                                                    append("</table>").
+                                                append("</td>").
+                                                append("<td valign='top' cellpadding='0' cellspacing='0'>").
+                                                    append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='32%' valign='top'>Keluhan Utama</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("keluhan_utama")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='32%' valign='top'>Riwayat Penyakit</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("riwayat_penyakit")).append((rs.getString("ket_riwayat_penyakit").equals("")?"":", "+rs.getString("ket_riwayat_penyakit"))).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='32%' valign='top'>Riwayat Perawatan Gigi</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("riwayat_perawatan_gigi")).append((rs.getString("ket_riwayat_perawatan_gigi").equals("")?"":", "+rs.getString("ket_riwayat_perawatan_gigi"))).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='32%' valign='top'>Riwayat Alergi</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("alergi")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='32%' valign='top'>Kebiasaan Lain</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("kebiasaan_lain")).append((rs.getString("ket_kebiasaan_lain").equals("")?"":", "+rs.getString("ket_kebiasaan_lain"))).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='32%' valign='top'>Kebiasaan Sikat Gigi</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("kebiasaan_sikat_gigi")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='32%' valign='top'>Obat Yang Diminum Saat Ini</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("obat_yang_diminum_saatini")).append("</td>").
+                                                        append("</tr>").
+                                                    append("</table>").
+                                                append("</td>").
+                                                append("<td valign='top' cellpadding='0' cellspacing='0'>").
+                                                    append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='44%' valign='top'>Alat Bantu</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("alat_bantu")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='44%' valign='top'>Ket. Alat Bantu</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("ket_alat_bantu")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='44%' valign='top'>Prothesa</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("prothesa")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='44%' valign='top'>Ket. Prothesa</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("ket_pro")).append("</td>").
+                                                        append("</tr>").
+                                                    append("</table>").
+                                                append("</td>").
+                                                append("<td valign='top' cellpadding='0' cellspacing='0'>").
+                                                    append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='64%' valign='top'>Status Psikologis</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("status_psiko")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='64%' valign='top'>Ket. Psikologi</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("ket_psiko")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='64%' valign='top'>Hubungan pasien dengan anggota keluarga</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("hub_keluarga")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='64%' valign='top'>Tinggal dengan</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("tinggal_dengan")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='64%' valign='top'>Ket. Tinggal</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("ket_tinggal")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='64%' valign='top'>Ekonomi</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("ekonomi")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='64%' valign='top'>Kepercayaan / Budaya / Nilai-nilai khusus yang perlu diperhatikan</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("budaya")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='64%' valign='top'>Ket. Budaya</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("ket_budaya")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='64%' valign='top'>Edukasi diberikan kepada </td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("edukasi")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='64%' valign='top'>Ket. Edukasi</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("ket_edukasi")).append("</td>").
+                                                        append("</tr>").
+                                                    append("</table>").
+                                                append("</td>").
+                                                append("<td valign='top' cellpadding='0' cellspacing='0'>").
+                                                    append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='64%' valign='top'>Tidak seimbang/sempoyongan/limbung</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("berjalan_a")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='64%' valign='top'>Jalan dengan menggunakan alat bantu (kruk, tripot, kursi roda, orang lain)</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("berjalan_b")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='64%' valign='top'>Menopang saat akan duduk, tampak memegang pinggiran kursi atau meja/benda lain sebagai penopang</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("berjalan_c")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='64%' valign='top'>Hasil</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("hasil")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='64%' valign='top'>Dilaporan ke dokter?</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("lapor")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='64%' valign='top'>Jam Lapor</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("ket_lapor")).append("</td>").
+                                                        append("</tr>").
+                                                    append("</table>").
+                                                append("</td>").
+                                                append("<td valign='top' cellpadding='0' cellspacing='0'>").
+                                                    append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='44%' valign='top'>Tingkat Nyeri</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("nyeri")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='44%' valign='top'>Skala Nyeri</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("skala_nyeri")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='44%' valign='top'>Lokasi</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("lokasi")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='44%' valign='top'>Durasi</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("durasi")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='44%' valign='top'>Frekuensi</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("frekuensi")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='44%' valign='top'>Nyeri hilang bila</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("nyeri_hilang")).append((rs.getString("ket_nyeri").equals("")?"":", "+rs.getString("ket_nyeri"))).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='44%' valign='top'>Diberitahukan pada dokter</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("pada_dokter")).append((rs.getString("ket_dokter").equals("")?"":", Jam "+rs.getString("ket_dokter"))).append("</td>").
+                                                        append("</tr>").
+                                                    append("</table>").
+                                                append("</td>").
+                                                append("<td valign='top' cellpadding='0' cellspacing='0'>").
+                                                    append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='44%' valign='top'>Kebersihan Mulut</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("kebersihan_mulut")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='44%' valign='top'>Mukosa Mulut</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("mukosa_mulut")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='44%' valign='top'>Karies</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("karies")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='44%' valign='top'>Karang Gigi</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("karang_gigi")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='44%' valign='top'>Gingiva</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("gingiva")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='44%' valign='top'>Palatum</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("palatum")).append("</td>").
+                                                        append("</tr>").
+                                                    append("</table>").
+                                                append("</td>").
+                                                append("<td valign='top' cellpadding='0' cellspacing='0'>").
+                                                    append("Masalah Keperawatan : ").append(masalahkeperawatan).append("<br><br>").
+                                                    append("Rencana Keperawatan : ").append(rs.getString("rencana")).
+                                                append("</td>").
+                                            append("</tr>");
                             }
                             LoadHTML.setText(
                                 "<html>"+
@@ -3034,25 +3034,25 @@ public final class RMPenilaianAwalKeperawatanGigi extends javax.swing.JDialog {
                         case "Laporan 2 (WPS)":
                             htmlContent = new StringBuilder();
                             htmlContent.append("<tr class='isi2'>").
-                                    append("<td valign='top' colspan='10' align='center'>").
-                                        append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                                        append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                                        append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                        append("<font size='2' face='Tahoma'>DATA PENGKAJIAN AWAL KEPERAWATAN RAWAT JALAN<br><br></font>").
-                                    append("</td>").
-                                append("</tr>").
-                                append("<tr class='isi'>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'><b>PASIEN & PETUGAS</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%'><b>I. KEADAAN UMUM</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%'><b>II. STATUS NUTRISI</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='13%'><b>III. RIWAYAT KESEHATAN</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='8%'><b>IV. FUNGSIONAL</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='16%'><b>V. RIWAYAT PSIKO-SOSIAL SPIRITUAL DAN BUDAYA</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='16%'><b>VI. PENGKAJIAN RESIKO JATUH</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'><b>VII. PENGKAJIAN TINGKAT NYERI</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'><b>VIII. PENGKAJIAN INTRAORAL</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='6%'><b>MASALAH & RENCANA KEPERAWATAN</b></td>").
-                                append("</tr>");
+                                            append("<td valign='top' colspan='10' align='center'>").
+                                                append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                                append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                                append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                                append("<font size='2' face='Tahoma'>DATA PENGKAJIAN AWAL KEPERAWATAN RAWAT JALAN<br><br></font>").
+                                            append("</td>").
+                                        append("</tr>").
+                                        append("<tr class='isi'>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'><b>PASIEN & PETUGAS</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%'><b>I. KEADAAN UMUM</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%'><b>II. STATUS NUTRISI</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='13%'><b>III. RIWAYAT KESEHATAN</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='8%'><b>IV. FUNGSIONAL</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='16%'><b>V. RIWAYAT PSIKO-SOSIAL SPIRITUAL DAN BUDAYA</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='16%'><b>VI. PENGKAJIAN RESIKO JATUH</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'><b>VII. PENGKAJIAN TINGKAT NYERI</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'><b>VIII. PENGKAJIAN INTRAORAL</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='6%'><b>MASALAH & RENCANA KEPERAWATAN</b></td>").
+                                        append("</tr>");
                             while(rs.next()){
                                 masalahkeperawatan="";
                                 ps2=koneksi.prepareStatement(
@@ -3076,221 +3076,221 @@ public final class RMPenilaianAwalKeperawatanGigi extends javax.swing.JDialog {
                                     }
                                 }
                                 htmlContent.append("<tr class='isi'>").
-                                        append("<td valign='top' cellpadding='0' cellspacing='0'>").
-                                            append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='32%' valign='top'>No.Rawat</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("no_rawat")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='32%' valign='top'>No.R.M.</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("no_rkm_medis")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='32%' valign='top'>Nama Pasien</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("nm_pasien")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='32%' valign='top'>J.K.</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("jk")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='32%' valign='top'>Agama</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("agama")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='32%' valign='top'>Bahasa</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("nama_bahasa")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='32%' valign='top'>Tgl.Lahir</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("nama_cacat")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='32%' valign='top'>Cacat Fisik</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("tgl_lahir")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='32%' valign='top'>Petugas</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("nip")).append(" ").append(rs.getString("nama")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='32%' valign='top'>Tgl.Asuhan</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("tanggal")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='32%' valign='top'>Informasi</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("informasi")).append("</td>").
-                                                append("</tr>").
-                                            append("</table>").
-                                        append("</td>").
-                                        append("<td valign='top' cellpadding='0' cellspacing='0'>").
-                                            append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='34%' valign='top'>TD</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>").append(rs.getString("td")).append("mmHg</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='34%' valign='top'>Nadi</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>").append(rs.getString("nadi")).append("x/menit</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='34%' valign='top'>RR</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>").append(rs.getString("rr")).append("x/menit</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='34%' valign='top'>Suhu</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>").append(rs.getString("suhu")).append("°C</td>").
-                                                append("</tr>").
-                                            append("</table>").
-                                        append("</td>").
-                                        append("<td valign='top' cellpadding='0' cellspacing='0'>").
-                                            append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='34%' valign='top'>BB</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>").append(rs.getString("bb")).append("Kg</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='34%' valign='top'>TB</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>").append(rs.getString("tb")).append("cm</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='34%' valign='top'>BMI</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>").append(rs.getString("bmi")).append("Kg/m²</td>").
-                                                append("</tr>").
-                                            append("</table>").
-                                        append("</td>").
-                                        append("<td valign='top' cellpadding='0' cellspacing='0'>").
-                                            append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='32%' valign='top'>Keluhan Utama</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("keluhan_utama")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='32%' valign='top'>Riwayat Penyakit</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("riwayat_penyakit")).append((rs.getString("ket_riwayat_penyakit").equals("")?"":", "+rs.getString("ket_riwayat_penyakit"))).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='32%' valign='top'>Riwayat Perawatan Gigi</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("riwayat_perawatan_gigi")).append((rs.getString("ket_riwayat_perawatan_gigi").equals("")?"":", "+rs.getString("ket_riwayat_perawatan_gigi"))).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='32%' valign='top'>Riwayat Alergi</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("alergi")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='32%' valign='top'>Kebiasaan Lain</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("kebiasaan_lain")).append((rs.getString("ket_kebiasaan_lain").equals("")?"":", "+rs.getString("ket_kebiasaan_lain"))).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='32%' valign='top'>Kebiasaan Sikat Gigi</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("kebiasaan_sikat_gigi")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='32%' valign='top'>Obat Yang Diminum Saat Ini</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("obat_yang_diminum_saatini")).append("</td>").
-                                                append("</tr>").
-                                            append("</table>").
-                                        append("</td>").
-                                        append("<td valign='top' cellpadding='0' cellspacing='0'>").
-                                            append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='44%' valign='top'>Alat Bantu</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("alat_bantu")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='44%' valign='top'>Ket. Alat Bantu</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("ket_alat_bantu")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='44%' valign='top'>Prothesa</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("prothesa")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='44%' valign='top'>Ket. Prothesa</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("ket_pro")).append("</td>").
-                                                append("</tr>").
-                                            append("</table>").
-                                        append("</td>").
-                                        append("<td valign='top' cellpadding='0' cellspacing='0'>").
-                                            append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='64%' valign='top'>Status Psikologis</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("status_psiko")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='64%' valign='top'>Ket. Psikologi</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("ket_psiko")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='64%' valign='top'>Hubungan pasien dengan anggota keluarga</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("hub_keluarga")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='64%' valign='top'>Tinggal dengan</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("tinggal_dengan")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='64%' valign='top'>Ket. Tinggal</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("ket_tinggal")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='64%' valign='top'>Ekonomi</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("ekonomi")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='64%' valign='top'>Kepercayaan / Budaya / Nilai-nilai khusus yang perlu diperhatikan</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("budaya")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='64%' valign='top'>Ket. Budaya</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("ket_budaya")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='64%' valign='top'>Edukasi diberikan kepada </td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("edukasi")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='64%' valign='top'>Ket. Edukasi</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("ket_edukasi")).append("</td>").
-                                                append("</tr>").
-                                            append("</table>").
-                                        append("</td>").
-                                        append("<td valign='top' cellpadding='0' cellspacing='0'>").
-                                            append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='64%' valign='top'>Tidak seimbang/sempoyongan/limbung</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("berjalan_a")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='64%' valign='top'>Jalan dengan menggunakan alat bantu (kruk, tripot, kursi roda, orang lain)</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("berjalan_b")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='64%' valign='top'>Menopang saat akan duduk, tampak memegang pinggiran kursi atau meja/benda lain sebagai penopang</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("berjalan_c")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='64%' valign='top'>Hasil</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("hasil")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='64%' valign='top'>Dilaporan ke dokter?</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("lapor")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='64%' valign='top'>Jam Lapor</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("ket_lapor")).append("</td>").
-                                                append("</tr>").
-                                            append("</table>").
-                                        append("</td>").
-                                        append("<td valign='top' cellpadding='0' cellspacing='0'>").
-                                            append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='44%' valign='top'>Tingkat Nyeri</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("nyeri")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='44%' valign='top'>Skala Nyeri</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("skala_nyeri")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='44%' valign='top'>Lokasi</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("lokasi")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='44%' valign='top'>Durasi</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("durasi")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='44%' valign='top'>Frekuensi</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("frekuensi")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='44%' valign='top'>Nyeri hilang bila</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("nyeri_hilang")).append((rs.getString("ket_nyeri").equals("")?"":", "+rs.getString("ket_nyeri"))).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='44%' valign='top'>Diberitahukan pada dokter</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("pada_dokter")).append((rs.getString("ket_dokter").equals("")?"":", Jam "+rs.getString("ket_dokter"))).append("</td>").
-                                                append("</tr>").
-                                            append("</table>").
-                                        append("</td>").
-                                        append("<td valign='top' cellpadding='0' cellspacing='0'>").
-                                            append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='44%' valign='top'>Kebersihan Mulut</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("kebersihan_mulut")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='44%' valign='top'>Mukosa Mulut</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("mukosa_mulut")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='44%' valign='top'>Karies</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("karies")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='44%' valign='top'>Karang Gigi</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("karang_gigi")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='44%' valign='top'>Gingiva</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("gingiva")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='44%' valign='top'>Palatum</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("palatum")).append("</td>").
-                                                append("</tr>").
-                                            append("</table>").
-                                        append("</td>").
-                                        append("<td valign='top' cellpadding='0' cellspacing='0'>").
-                                            append("Masalah Keperawatan : ").append(masalahkeperawatan).append("<br><br>").
-                                            append("Rencana Keperawatan : ").append(rs.getString("rencana")).
-                                        append("</td>").
-                                    append("</tr>");
+                                                append("<td valign='top' cellpadding='0' cellspacing='0'>").
+                                                    append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='32%' valign='top'>No.Rawat</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("no_rawat")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='32%' valign='top'>No.R.M.</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='32%' valign='top'>Nama Pasien</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("nm_pasien")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='32%' valign='top'>J.K.</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("jk")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='32%' valign='top'>Agama</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("agama")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='32%' valign='top'>Bahasa</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("nama_bahasa")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='32%' valign='top'>Tgl.Lahir</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("nama_cacat")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='32%' valign='top'>Cacat Fisik</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("tgl_lahir")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='32%' valign='top'>Petugas</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("nip")).append(" ").append(rs.getString("nama")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='32%' valign='top'>Tgl.Asuhan</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("tanggal")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='32%' valign='top'>Informasi</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("informasi")).append("</td>").
+                                                        append("</tr>").
+                                                    append("</table>").
+                                                append("</td>").
+                                                append("<td valign='top' cellpadding='0' cellspacing='0'>").
+                                                    append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='34%' valign='top'>TD</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>").append(rs.getString("td")).append("mmHg</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='34%' valign='top'>Nadi</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>").append(rs.getString("nadi")).append("x/menit</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='34%' valign='top'>RR</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>").append(rs.getString("rr")).append("x/menit</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='34%' valign='top'>Suhu</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>").append(rs.getString("suhu")).append("°C</td>").
+                                                        append("</tr>").
+                                                    append("</table>").
+                                                append("</td>").
+                                                append("<td valign='top' cellpadding='0' cellspacing='0'>").
+                                                    append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='34%' valign='top'>BB</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>").append(rs.getString("bb")).append("Kg</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='34%' valign='top'>TB</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>").append(rs.getString("tb")).append("cm</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='34%' valign='top'>BMI</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>").append(rs.getString("bmi")).append("Kg/m²</td>").
+                                                        append("</tr>").
+                                                    append("</table>").
+                                                append("</td>").
+                                                append("<td valign='top' cellpadding='0' cellspacing='0'>").
+                                                    append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='32%' valign='top'>Keluhan Utama</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("keluhan_utama")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='32%' valign='top'>Riwayat Penyakit</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("riwayat_penyakit")).append((rs.getString("ket_riwayat_penyakit").equals("")?"":", "+rs.getString("ket_riwayat_penyakit"))).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='32%' valign='top'>Riwayat Perawatan Gigi</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("riwayat_perawatan_gigi")).append((rs.getString("ket_riwayat_perawatan_gigi").equals("")?"":", "+rs.getString("ket_riwayat_perawatan_gigi"))).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='32%' valign='top'>Riwayat Alergi</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("alergi")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='32%' valign='top'>Kebiasaan Lain</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("kebiasaan_lain")).append((rs.getString("ket_kebiasaan_lain").equals("")?"":", "+rs.getString("ket_kebiasaan_lain"))).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='32%' valign='top'>Kebiasaan Sikat Gigi</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("kebiasaan_sikat_gigi")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='32%' valign='top'>Obat Yang Diminum Saat Ini</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("obat_yang_diminum_saatini")).append("</td>").
+                                                        append("</tr>").
+                                                    append("</table>").
+                                                append("</td>").
+                                                append("<td valign='top' cellpadding='0' cellspacing='0'>").
+                                                    append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='44%' valign='top'>Alat Bantu</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("alat_bantu")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='44%' valign='top'>Ket. Alat Bantu</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("ket_alat_bantu")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='44%' valign='top'>Prothesa</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("prothesa")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='44%' valign='top'>Ket. Prothesa</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("ket_pro")).append("</td>").
+                                                        append("</tr>").
+                                                    append("</table>").
+                                                append("</td>").
+                                                append("<td valign='top' cellpadding='0' cellspacing='0'>").
+                                                    append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='64%' valign='top'>Status Psikologis</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("status_psiko")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='64%' valign='top'>Ket. Psikologi</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("ket_psiko")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='64%' valign='top'>Hubungan pasien dengan anggota keluarga</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("hub_keluarga")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='64%' valign='top'>Tinggal dengan</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("tinggal_dengan")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='64%' valign='top'>Ket. Tinggal</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("ket_tinggal")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='64%' valign='top'>Ekonomi</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("ekonomi")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='64%' valign='top'>Kepercayaan / Budaya / Nilai-nilai khusus yang perlu diperhatikan</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("budaya")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='64%' valign='top'>Ket. Budaya</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("ket_budaya")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='64%' valign='top'>Edukasi diberikan kepada </td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("edukasi")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='64%' valign='top'>Ket. Edukasi</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("ket_edukasi")).append("</td>").
+                                                        append("</tr>").
+                                                    append("</table>").
+                                                append("</td>").
+                                                append("<td valign='top' cellpadding='0' cellspacing='0'>").
+                                                    append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='64%' valign='top'>Tidak seimbang/sempoyongan/limbung</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("berjalan_a")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='64%' valign='top'>Jalan dengan menggunakan alat bantu (kruk, tripot, kursi roda, orang lain)</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("berjalan_b")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='64%' valign='top'>Menopang saat akan duduk, tampak memegang pinggiran kursi atau meja/benda lain sebagai penopang</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("berjalan_c")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='64%' valign='top'>Hasil</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("hasil")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='64%' valign='top'>Dilaporan ke dokter?</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("lapor")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='64%' valign='top'>Jam Lapor</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("ket_lapor")).append("</td>").
+                                                        append("</tr>").
+                                                    append("</table>").
+                                                append("</td>").
+                                                append("<td valign='top' cellpadding='0' cellspacing='0'>").
+                                                    append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='44%' valign='top'>Tingkat Nyeri</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("nyeri")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='44%' valign='top'>Skala Nyeri</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("skala_nyeri")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='44%' valign='top'>Lokasi</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("lokasi")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='44%' valign='top'>Durasi</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("durasi")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='44%' valign='top'>Frekuensi</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("frekuensi")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='44%' valign='top'>Nyeri hilang bila</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("nyeri_hilang")).append((rs.getString("ket_nyeri").equals("")?"":", "+rs.getString("ket_nyeri"))).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='44%' valign='top'>Diberitahukan pada dokter</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("pada_dokter")).append((rs.getString("ket_dokter").equals("")?"":", Jam "+rs.getString("ket_dokter"))).append("</td>").
+                                                        append("</tr>").
+                                                    append("</table>").
+                                                append("</td>").
+                                                append("<td valign='top' cellpadding='0' cellspacing='0'>").
+                                                    append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='44%' valign='top'>Kebersihan Mulut</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("kebersihan_mulut")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='44%' valign='top'>Mukosa Mulut</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("mukosa_mulut")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='44%' valign='top'>Karies</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("karies")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='44%' valign='top'>Karang Gigi</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("karang_gigi")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='44%' valign='top'>Gingiva</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("gingiva")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='44%' valign='top'>Palatum</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("palatum")).append("</td>").
+                                                        append("</tr>").
+                                                    append("</table>").
+                                                append("</td>").
+                                                append("<td valign='top' cellpadding='0' cellspacing='0'>").
+                                                    append("Masalah Keperawatan : ").append(masalahkeperawatan).append("<br><br>").
+                                                    append("Rencana Keperawatan : ").append(rs.getString("rencana")).
+                                                append("</td>").
+                                            append("</tr>");
                             }
                             LoadHTML.setText(
                                 "<html>"+
@@ -3313,25 +3313,25 @@ public final class RMPenilaianAwalKeperawatanGigi extends javax.swing.JDialog {
                         case "Laporan 3 (Excel)":
                             htmlContent = new StringBuilder();
                             htmlContent.append("<tr class='isi2'>").
-                                    append("<td valign='top' colspan='10' align='center'>").
-                                        append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                                        append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                                        append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                        append("<font size='2' face='Tahoma'>DATA PENGKAJIAN AWAL KEPERAWATAN RAWAT JALAN<br><br></font>").
-                                    append("</td>").
-                                append("</tr>").
-                                append("<tr class='isi'>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'><b>PASIEN & PETUGAS</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%'><b>I. KEADAAN UMUM</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%'><b>II. STATUS NUTRISI</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='13%'><b>III. RIWAYAT KESEHATAN</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='8%'><b>IV. FUNGSIONAL</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='16%'><b>V. RIWAYAT PSIKO-SOSIAL SPIRITUAL DAN BUDAYA</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='16%'><b>VI. PENGKAJIAN RESIKO JATUH</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'><b>VII. PENGKAJIAN TINGKAT NYERI</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'><b>VIII. PENGKAJIAN INTRAORAL</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='6%'><b>MASALAH & RENCANA KEPERAWATAN</b></td>").
-                                append("</tr>");
+                                            append("<td valign='top' colspan='10' align='center'>").
+                                                append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                                append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                                append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                                append("<font size='2' face='Tahoma'>DATA PENGKAJIAN AWAL KEPERAWATAN RAWAT JALAN<br><br></font>").
+                                            append("</td>").
+                                        append("</tr>").
+                                        append("<tr class='isi'>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'><b>PASIEN & PETUGAS</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%'><b>I. KEADAAN UMUM</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%'><b>II. STATUS NUTRISI</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='13%'><b>III. RIWAYAT KESEHATAN</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='8%'><b>IV. FUNGSIONAL</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='16%'><b>V. RIWAYAT PSIKO-SOSIAL SPIRITUAL DAN BUDAYA</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='16%'><b>VI. PENGKAJIAN RESIKO JATUH</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'><b>VII. PENGKAJIAN TINGKAT NYERI</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'><b>VIII. PENGKAJIAN INTRAORAL</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='6%'><b>MASALAH & RENCANA KEPERAWATAN</b></td>").
+                                        append("</tr>");
                             while(rs.next()){
                                 masalahkeperawatan="";
                                 ps2=koneksi.prepareStatement(
@@ -3355,221 +3355,221 @@ public final class RMPenilaianAwalKeperawatanGigi extends javax.swing.JDialog {
                                     }
                                 }
                                 htmlContent.append("<tr class='isi'>").
-                                        append("<td valign='top' cellpadding='0' cellspacing='0'>").
-                                            append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='32%' valign='top'>No.Rawat</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("no_rawat")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='32%' valign='top'>No.R.M.</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("no_rkm_medis")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='32%' valign='top'>Nama Pasien</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("nm_pasien")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='32%' valign='top'>J.K.</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("jk")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='32%' valign='top'>Agama</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("agama")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='32%' valign='top'>Bahasa</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("nama_bahasa")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='32%' valign='top'>Tgl.Lahir</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("nama_cacat")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='32%' valign='top'>Cacat Fisik</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("tgl_lahir")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='32%' valign='top'>Petugas</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("nip")).append(" ").append(rs.getString("nama")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='32%' valign='top'>Tgl.Asuhan</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("tanggal")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='32%' valign='top'>Informasi</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("informasi")).append("</td>").
-                                                append("</tr>").
-                                            append("</table>").
-                                        append("</td>").
-                                        append("<td valign='top' cellpadding='0' cellspacing='0'>").
-                                            append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='34%' valign='top'>TD</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>").append(rs.getString("td")).append("mmHg</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='34%' valign='top'>Nadi</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>").append(rs.getString("nadi")).append("x/menit</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='34%' valign='top'>RR</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>").append(rs.getString("rr")).append("x/menit</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='34%' valign='top'>Suhu</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>").append(rs.getString("suhu")).append("°C</td>").
-                                                append("</tr>").
-                                            append("</table>").
-                                        append("</td>").
-                                        append("<td valign='top' cellpadding='0' cellspacing='0'>").
-                                            append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='34%' valign='top'>BB</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>").append(rs.getString("bb")).append("Kg</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='34%' valign='top'>TB</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>").append(rs.getString("tb")).append("cm</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='34%' valign='top'>BMI</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>").append(rs.getString("bmi")).append("Kg/m²</td>").
-                                                append("</tr>").
-                                            append("</table>").
-                                        append("</td>").
-                                        append("<td valign='top' cellpadding='0' cellspacing='0'>").
-                                            append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='32%' valign='top'>Keluhan Utama</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("keluhan_utama")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='32%' valign='top'>Riwayat Penyakit</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("riwayat_penyakit")).append((rs.getString("ket_riwayat_penyakit").equals("")?"":", "+rs.getString("ket_riwayat_penyakit"))).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='32%' valign='top'>Riwayat Perawatan Gigi</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("riwayat_perawatan_gigi")).append((rs.getString("ket_riwayat_perawatan_gigi").equals("")?"":", "+rs.getString("ket_riwayat_perawatan_gigi"))).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='32%' valign='top'>Riwayat Alergi</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("alergi")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='32%' valign='top'>Kebiasaan Lain</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("kebiasaan_lain")).append((rs.getString("ket_kebiasaan_lain").equals("")?"":", "+rs.getString("ket_kebiasaan_lain"))).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='32%' valign='top'>Kebiasaan Sikat Gigi</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("kebiasaan_sikat_gigi")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='32%' valign='top'>Obat Yang Diminum Saat Ini</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("obat_yang_diminum_saatini")).append("</td>").
-                                                append("</tr>").
-                                            append("</table>").
-                                        append("</td>").
-                                        append("<td valign='top' cellpadding='0' cellspacing='0'>").
-                                            append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='44%' valign='top'>Alat Bantu</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("alat_bantu")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='44%' valign='top'>Ket. Alat Bantu</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("ket_alat_bantu")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='44%' valign='top'>Prothesa</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("prothesa")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='44%' valign='top'>Ket. Prothesa</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("ket_pro")).append("</td>").
-                                                append("</tr>").
-                                            append("</table>").
-                                        append("</td>").
-                                        append("<td valign='top' cellpadding='0' cellspacing='0'>").
-                                            append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='64%' valign='top'>Status Psikologis</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("status_psiko")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='64%' valign='top'>Ket. Psikologi</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("ket_psiko")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='64%' valign='top'>Hubungan pasien dengan anggota keluarga</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("hub_keluarga")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='64%' valign='top'>Tinggal dengan</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("tinggal_dengan")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='64%' valign='top'>Ket. Tinggal</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("ket_tinggal")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='64%' valign='top'>Ekonomi</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("ekonomi")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='64%' valign='top'>Kepercayaan / Budaya / Nilai-nilai khusus yang perlu diperhatikan</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("budaya")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='64%' valign='top'>Ket. Budaya</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("ket_budaya")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='64%' valign='top'>Edukasi diberikan kepada </td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("edukasi")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='64%' valign='top'>Ket. Edukasi</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("ket_edukasi")).append("</td>").
-                                                append("</tr>").
-                                            append("</table>").
-                                        append("</td>").
-                                        append("<td valign='top' cellpadding='0' cellspacing='0'>").
-                                            append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='64%' valign='top'>Tidak seimbang/sempoyongan/limbung</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("berjalan_a")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='64%' valign='top'>Jalan dengan menggunakan alat bantu (kruk, tripot, kursi roda, orang lain)</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("berjalan_b")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='64%' valign='top'>Menopang saat akan duduk, tampak memegang pinggiran kursi atau meja/benda lain sebagai penopang</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("berjalan_c")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='64%' valign='top'>Hasil</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("hasil")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='64%' valign='top'>Dilaporan ke dokter?</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("lapor")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='64%' valign='top'>Jam Lapor</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("ket_lapor")).append("</td>").
-                                                append("</tr>").
-                                            append("</table>").
-                                        append("</td>").
-                                        append("<td valign='top' cellpadding='0' cellspacing='0'>").
-                                            append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='44%' valign='top'>Tingkat Nyeri</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("nyeri")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='44%' valign='top'>Skala Nyeri</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("skala_nyeri")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='44%' valign='top'>Lokasi</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("lokasi")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='44%' valign='top'>Durasi</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("durasi")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='44%' valign='top'>Frekuensi</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("frekuensi")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='44%' valign='top'>Nyeri hilang bila</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("nyeri_hilang")).append((rs.getString("ket_nyeri").equals("")?"":", "+rs.getString("ket_nyeri"))).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='44%' valign='top'>Diberitahukan pada dokter</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("pada_dokter")).append((rs.getString("ket_dokter").equals("")?"":", Jam "+rs.getString("ket_dokter"))).append("</td>").
-                                                append("</tr>").
-                                            append("</table>").
-                                        append("</td>").
-                                        append("<td valign='top' cellpadding='0' cellspacing='0'>").
-                                            append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='44%' valign='top'>Kebersihan Mulut</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("kebersihan_mulut")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='44%' valign='top'>Mukosa Mulut</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("mukosa_mulut")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='44%' valign='top'>Karies</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("karies")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='44%' valign='top'>Karang Gigi</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("karang_gigi")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='44%' valign='top'>Gingiva</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("gingiva")).append("</td>").
-                                                append("</tr>").
-                                                append("<tr class='isi2'>").
-                                                    append("<td width='44%' valign='top'>Palatum</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("palatum")).append("</td>").
-                                                append("</tr>").
-                                            append("</table>").
-                                        append("</td>").
-                                        append("<td valign='top' cellpadding='0' cellspacing='0'>").
-                                            append("Masalah Keperawatan : ").append(masalahkeperawatan).append("<br><br>").
-                                            append("Rencana Keperawatan : ").append(rs.getString("rencana")).
-                                        append("</td>").
-                                    append("</tr>");
+                                                append("<td valign='top' cellpadding='0' cellspacing='0'>").
+                                                    append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='32%' valign='top'>No.Rawat</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("no_rawat")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='32%' valign='top'>No.R.M.</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='32%' valign='top'>Nama Pasien</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("nm_pasien")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='32%' valign='top'>J.K.</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("jk")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='32%' valign='top'>Agama</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("agama")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='32%' valign='top'>Bahasa</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("nama_bahasa")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='32%' valign='top'>Tgl.Lahir</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("nama_cacat")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='32%' valign='top'>Cacat Fisik</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("tgl_lahir")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='32%' valign='top'>Petugas</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("nip")).append(" ").append(rs.getString("nama")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='32%' valign='top'>Tgl.Asuhan</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("tanggal")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='32%' valign='top'>Informasi</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("informasi")).append("</td>").
+                                                        append("</tr>").
+                                                    append("</table>").
+                                                append("</td>").
+                                                append("<td valign='top' cellpadding='0' cellspacing='0'>").
+                                                    append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='34%' valign='top'>TD</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>").append(rs.getString("td")).append("mmHg</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='34%' valign='top'>Nadi</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>").append(rs.getString("nadi")).append("x/menit</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='34%' valign='top'>RR</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>").append(rs.getString("rr")).append("x/menit</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='34%' valign='top'>Suhu</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>").append(rs.getString("suhu")).append("°C</td>").
+                                                        append("</tr>").
+                                                    append("</table>").
+                                                append("</td>").
+                                                append("<td valign='top' cellpadding='0' cellspacing='0'>").
+                                                    append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='34%' valign='top'>BB</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>").append(rs.getString("bb")).append("Kg</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='34%' valign='top'>TB</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>").append(rs.getString("tb")).append("cm</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='34%' valign='top'>BMI</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>").append(rs.getString("bmi")).append("Kg/m²</td>").
+                                                        append("</tr>").
+                                                    append("</table>").
+                                                append("</td>").
+                                                append("<td valign='top' cellpadding='0' cellspacing='0'>").
+                                                    append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='32%' valign='top'>Keluhan Utama</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("keluhan_utama")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='32%' valign='top'>Riwayat Penyakit</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("riwayat_penyakit")).append((rs.getString("ket_riwayat_penyakit").equals("")?"":", "+rs.getString("ket_riwayat_penyakit"))).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='32%' valign='top'>Riwayat Perawatan Gigi</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("riwayat_perawatan_gigi")).append((rs.getString("ket_riwayat_perawatan_gigi").equals("")?"":", "+rs.getString("ket_riwayat_perawatan_gigi"))).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='32%' valign='top'>Riwayat Alergi</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("alergi")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='32%' valign='top'>Kebiasaan Lain</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("kebiasaan_lain")).append((rs.getString("ket_kebiasaan_lain").equals("")?"":", "+rs.getString("ket_kebiasaan_lain"))).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='32%' valign='top'>Kebiasaan Sikat Gigi</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("kebiasaan_sikat_gigi")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='32%' valign='top'>Obat Yang Diminum Saat Ini</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("obat_yang_diminum_saatini")).append("</td>").
+                                                        append("</tr>").
+                                                    append("</table>").
+                                                append("</td>").
+                                                append("<td valign='top' cellpadding='0' cellspacing='0'>").
+                                                    append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='44%' valign='top'>Alat Bantu</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("alat_bantu")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='44%' valign='top'>Ket. Alat Bantu</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("ket_alat_bantu")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='44%' valign='top'>Prothesa</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("prothesa")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='44%' valign='top'>Ket. Prothesa</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("ket_pro")).append("</td>").
+                                                        append("</tr>").
+                                                    append("</table>").
+                                                append("</td>").
+                                                append("<td valign='top' cellpadding='0' cellspacing='0'>").
+                                                    append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='64%' valign='top'>Status Psikologis</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("status_psiko")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='64%' valign='top'>Ket. Psikologi</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("ket_psiko")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='64%' valign='top'>Hubungan pasien dengan anggota keluarga</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("hub_keluarga")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='64%' valign='top'>Tinggal dengan</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("tinggal_dengan")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='64%' valign='top'>Ket. Tinggal</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("ket_tinggal")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='64%' valign='top'>Ekonomi</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("ekonomi")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='64%' valign='top'>Kepercayaan / Budaya / Nilai-nilai khusus yang perlu diperhatikan</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("budaya")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='64%' valign='top'>Ket. Budaya</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("ket_budaya")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='64%' valign='top'>Edukasi diberikan kepada </td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("edukasi")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='64%' valign='top'>Ket. Edukasi</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("ket_edukasi")).append("</td>").
+                                                        append("</tr>").
+                                                    append("</table>").
+                                                append("</td>").
+                                                append("<td valign='top' cellpadding='0' cellspacing='0'>").
+                                                    append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='64%' valign='top'>Tidak seimbang/sempoyongan/limbung</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("berjalan_a")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='64%' valign='top'>Jalan dengan menggunakan alat bantu (kruk, tripot, kursi roda, orang lain)</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("berjalan_b")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='64%' valign='top'>Menopang saat akan duduk, tampak memegang pinggiran kursi atau meja/benda lain sebagai penopang</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("berjalan_c")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='64%' valign='top'>Hasil</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("hasil")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='64%' valign='top'>Dilaporan ke dokter?</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("lapor")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='64%' valign='top'>Jam Lapor</td><td valign='top'>:&nbsp;</td><td width='35%' valign='top'>").append(rs.getString("ket_lapor")).append("</td>").
+                                                        append("</tr>").
+                                                    append("</table>").
+                                                append("</td>").
+                                                append("<td valign='top' cellpadding='0' cellspacing='0'>").
+                                                    append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='44%' valign='top'>Tingkat Nyeri</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("nyeri")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='44%' valign='top'>Skala Nyeri</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("skala_nyeri")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='44%' valign='top'>Lokasi</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("lokasi")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='44%' valign='top'>Durasi</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("durasi")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='44%' valign='top'>Frekuensi</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("frekuensi")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='44%' valign='top'>Nyeri hilang bila</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("nyeri_hilang")).append((rs.getString("ket_nyeri").equals("")?"":", "+rs.getString("ket_nyeri"))).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='44%' valign='top'>Diberitahukan pada dokter</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("pada_dokter")).append((rs.getString("ket_dokter").equals("")?"":", Jam "+rs.getString("ket_dokter"))).append("</td>").
+                                                        append("</tr>").
+                                                    append("</table>").
+                                                append("</td>").
+                                                append("<td valign='top' cellpadding='0' cellspacing='0'>").
+                                                    append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='44%' valign='top'>Kebersihan Mulut</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("kebersihan_mulut")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='44%' valign='top'>Mukosa Mulut</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("mukosa_mulut")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='44%' valign='top'>Karies</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("karies")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='44%' valign='top'>Karang Gigi</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("karang_gigi")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='44%' valign='top'>Gingiva</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("gingiva")).append("</td>").
+                                                        append("</tr>").
+                                                        append("<tr class='isi2'>").
+                                                            append("<td width='44%' valign='top'>Palatum</td><td valign='top'>:&nbsp;</td><td width='55%' valign='top'>").append(rs.getString("palatum")).append("</td>").
+                                                        append("</tr>").
+                                                    append("</table>").
+                                                append("</td>").
+                                                append("<td valign='top' cellpadding='0' cellspacing='0'>").
+                                                    append("Masalah Keperawatan : ").append(masalahkeperawatan).append("<br><br>").
+                                                    append("Rencana Keperawatan : ").append(rs.getString("rencana")).
+                                                append("</td>").
+                                            append("</tr>");
                             }
                             LoadHTML.setText(
                                 "<html>"+

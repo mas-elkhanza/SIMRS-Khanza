@@ -1661,9 +1661,9 @@ public final class PCRAICRARekapStatusProyek extends javax.swing.JDialog {
                                                     append("<td width='50%' border='0' valign='top'>Tim K3 : ").append(Objects.toString(rs3.getString("nama"),"")).append("</td>").
                                                     append("<td width='50%' border='0' valign='top'>Pengawas (Pelaksana/Kontraktor) : ").append(Objects.toString(rs3.getString("pengawas_kontraktor"),"")).append("</td>").
                                                 append("</tr>").
-                                                append("</table>").
-                                                append("</td>").
-                                                append("</tr>");
+                                            append("</table>").
+                                        append("</td>").
+                                    append("</tr>");
                                 }while(rs3.next());
                                 htmlContent.append("</table>").
                                             append("</td>").
@@ -1758,9 +1758,9 @@ public final class PCRAICRARekapStatusProyek extends javax.swing.JDialog {
                                                     append("<td width='50%' border='0' valign='top'>Tim PPI : ").append(Objects.toString(rs3.getString("nama_ppi"),"")).append("</td>").
                                                     append("<td width='50%' border='0' valign='top'>Pengawas (Pelaksana/Kontraktor) : ").append(Objects.toString(rs3.getString("pengawas_kontraktor"),"")).append("</td>").
                                                 append("</tr>").
-                                                append("</table>").
-                                                append("</td>").
-                                                append("</tr>");
+                                            append("</table>").
+                                        append("</td>").
+                                    append("</tr>");
                                 }while(rs3.next());
                                 htmlContent.append("</table>").
                                             append("</td>").
@@ -2080,9 +2080,9 @@ public final class PCRAICRARekapStatusProyek extends javax.swing.JDialog {
                                                         append("<td width='50%' border='0' valign='top'>Tim PPI : ").append(Objects.toString(rs4.getString("nama"),"")).append("</td>").
                                                         append("<td width='50%' border='0' valign='top'>Pengawas (Pelaksana/Kontraktor) : ").append(Objects.toString(rs4.getString("pengawas_pelaksana"),"")).append("</td>").
                                                     append("</tr>").
-                                                    append("</table>").
-                                                    append("</td>").
-                                                    append("</tr>");
+                                                append("</table>").
+                                            append("</td>").
+                                        append("</tr>");
                                     }while(rs4.next());
                                     htmlContent.append("</table>").
                                                 append("</td>").
@@ -2177,9 +2177,9 @@ public final class PCRAICRARekapStatusProyek extends javax.swing.JDialog {
                                                         append("<td width='50%' border='0' valign='top'>IPSRS : ").append(Objects.toString(rs4.getString("nama_ipsrs"),"")).append("</td>").
                                                         append("<td width='50%' border='0' valign='top'>Pengawas (Pelaksana/Kontraktor) : ").append(Objects.toString(rs4.getString("pengawas_pelaksana"),"")).append("</td>").
                                                     append("</tr>").
-                                                    append("</table>").
-                                                    append("</td>").
-                                                    append("</tr>");
+                                                append("</table>").
+                                            append("</td>").
+                                        append("</tr>");
                                     }while(rs4.next());
                                     htmlContent.append("</table>").
                                                 append("</td>").

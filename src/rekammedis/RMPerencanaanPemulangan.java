@@ -1641,90 +1641,90 @@ public final class RMPerencanaanPemulangan extends javax.swing.JDialog {
                         case "Laporan 1 (HTML)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append("<tr class='isi'>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>No.Rawat</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>No.RM</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Nama Pasien</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Tgl.Lahir</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>J.K.</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Masuk Dirawat</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Rencana Pulang</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Diagnosa Medis</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Alasan Masuk / Dirawat</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Pengaruh RI Pasien & Keluarga</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Pengaruh RI Pasien & Keluarga</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Pengaruh RI Pekerjaan/Sekolah</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Pengaruh RI Pekerjaan/Sekolah</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Pengaruh RI Keuangan</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Pengaruh RI Keuangan</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Antisipasi Masalah</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Antisipasi Masalah</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Bantuan Diperlukan</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Bantuan Diperlukan</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Membantu Keperluan</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Yang Membantu Keperluan</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Tinggal Sendiri</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Pasien Tinggal Sendiri</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Peralatan Medis</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Peralatan Medis</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Alat Bantu</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Memerlukan Alat Bantu</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Perawatan Khusus</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Perawatan Khusus</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Memenuhi Kebutuhan</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Memenuhi Kebutuhan</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Nyeri Kronis</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Nyeri Kronis</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Edukasi Kesehatan</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Edukasi Kesehatan</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterampilkan Khusus</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Keterampilkan Khusus</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Pasien/Keluarga</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>NIP</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Nama Petugas</td>").
-                                    append("</tr>");
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>No.Rawat</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>No.RM</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Nama Pasien</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Tgl.Lahir</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>J.K.</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Masuk Dirawat</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Rencana Pulang</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Diagnosa Medis</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Alasan Masuk / Dirawat</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Pengaruh RI Pasien & Keluarga</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Pengaruh RI Pasien & Keluarga</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Pengaruh RI Pekerjaan/Sekolah</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Pengaruh RI Pekerjaan/Sekolah</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Pengaruh RI Keuangan</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Pengaruh RI Keuangan</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Antisipasi Masalah</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Antisipasi Masalah</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Bantuan Diperlukan</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Bantuan Diperlukan</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Membantu Keperluan</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Yang Membantu Keperluan</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Tinggal Sendiri</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Pasien Tinggal Sendiri</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Peralatan Medis</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Peralatan Medis</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Alat Bantu</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Memerlukan Alat Bantu</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Perawatan Khusus</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Perawatan Khusus</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Memenuhi Kebutuhan</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Memenuhi Kebutuhan</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Nyeri Kronis</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Nyeri Kronis</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Edukasi Kesehatan</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Edukasi Kesehatan</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterampilkan Khusus</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Keterampilkan Khusus</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Pasien/Keluarga</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>NIP</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Nama Petugas</td>").
+                                            append("</tr>");
                                 while(rs.next()){
                                     htmlContent.append("<tr class='isi'>").
-                                            append("<td valign='top'>").append(rs.getString("no_rawat")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("no_rkm_medis")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("nm_pasien")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("tgl_lahir")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("jk")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("tgl_registrasi")).append(" ").append(rs.getString("jam_reg")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("rencana_pulang")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("diagnosa_medis")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("alasan_masuk")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("pengaruh_ri_pasien_dan_keluarga")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("keterangan_pengaruh_ri_pasien_dan_keluarga")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("pengaruh_ri_pekerjaan_sekolah")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("keterangan_pengaruh_ri_pekerjaan_sekolah")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("pengaruh_ri_keuangan")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("keterangan_pengaruh_ri_keuangan")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("antisipasi_masalah_saat_pulang")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("keterangan_antisipasi_masalah_saat_pulang")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("bantuan_diperlukan_dalam")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("keterangan_bantuan_diperlukan_dalam")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("adakah_yang_membantu_keperluan")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("keterangan_adakah_yang_membantu_keperluan")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("pasien_tinggal_sendiri")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("keterangan_pasien_tinggal_sendiri")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("pasien_menggunakan_peralatan_medis")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("keterangan_pasien_menggunakan_peralatan_medis")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("pasien_memerlukan_alat_bantu")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("keterangan_pasien_memerlukan_alat_bantu")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("memerlukan_perawatan_khusus")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("keterangan_memerlukan_perawatan_khusus")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("bermasalah_memenuhi_kebutuhan")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("keterangan_bermasalah_memenuhi_kebutuhan")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("memiliki_nyeri_kronis")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("keterangan_memiliki_nyeri_kronis")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("memerlukan_edukasi_kesehatan")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("keterangan_memerlukan_edukasi_kesehatan")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("memerlukan_keterampilkan_khusus")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("keterangan_memerlukan_keterampilkan_khusus")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("nama_pasien_keluarga")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("nip")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("nama")).append("</td>").
-                                        append("</tr>");
+                                                    append("<td valign='top'>").append(rs.getString("no_rawat")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("nm_pasien")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("tgl_lahir")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("jk")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("tgl_registrasi")).append(" ").append(rs.getString("jam_reg")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("rencana_pulang")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("diagnosa_medis")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("alasan_masuk")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("pengaruh_ri_pasien_dan_keluarga")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("keterangan_pengaruh_ri_pasien_dan_keluarga")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("pengaruh_ri_pekerjaan_sekolah")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("keterangan_pengaruh_ri_pekerjaan_sekolah")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("pengaruh_ri_keuangan")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("keterangan_pengaruh_ri_keuangan")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("antisipasi_masalah_saat_pulang")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("keterangan_antisipasi_masalah_saat_pulang")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("bantuan_diperlukan_dalam")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("keterangan_bantuan_diperlukan_dalam")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("adakah_yang_membantu_keperluan")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("keterangan_adakah_yang_membantu_keperluan")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("pasien_tinggal_sendiri")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("keterangan_pasien_tinggal_sendiri")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("pasien_menggunakan_peralatan_medis")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("keterangan_pasien_menggunakan_peralatan_medis")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("pasien_memerlukan_alat_bantu")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("keterangan_pasien_memerlukan_alat_bantu")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("memerlukan_perawatan_khusus")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("keterangan_memerlukan_perawatan_khusus")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("bermasalah_memenuhi_kebutuhan")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("keterangan_bermasalah_memenuhi_kebutuhan")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("memiliki_nyeri_kronis")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("keterangan_memiliki_nyeri_kronis")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("memerlukan_edukasi_kesehatan")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("keterangan_memerlukan_edukasi_kesehatan")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("memerlukan_keterampilkan_khusus")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("keterangan_memerlukan_keterampilkan_khusus")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("nama_pasien_keluarga")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("nip")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("nama")).append("</td>").
+                                                append("</tr>");
                                 }
                                 f = new File("RencanaPemulangan.html");
                                 bw = new BufferedWriter(new FileWriter(f));
@@ -1745,90 +1745,90 @@ public final class RMPerencanaanPemulangan extends javax.swing.JDialog {
                         case "Laporan 2 (WPS)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append("<tr class='isi'>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>No.Rawat</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>No.RM</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Nama Pasien</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Tgl.Lahir</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>J.K.</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Masuk Dirawat</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Rencana Pulang</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Diagnosa Medis</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Alasan Masuk / Dirawat</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Pengaruh RI Pasien & Keluarga</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Pengaruh RI Pasien & Keluarga</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Pengaruh RI Pekerjaan/Sekolah</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Pengaruh RI Pekerjaan/Sekolah</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Pengaruh RI Keuangan</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Pengaruh RI Keuangan</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Antisipasi Masalah</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Antisipasi Masalah</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Bantuan Diperlukan</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Bantuan Diperlukan</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Membantu Keperluan</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Yang Membantu Keperluan</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Tinggal Sendiri</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Pasien Tinggal Sendiri</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Peralatan Medis</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Peralatan Medis</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Alat Bantu</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Memerlukan Alat Bantu</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Perawatan Khusus</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Perawatan Khusus</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Memenuhi Kebutuhan</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Memenuhi Kebutuhan</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Nyeri Kronis</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Nyeri Kronis</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Edukasi Kesehatan</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Edukasi Kesehatan</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterampilkan Khusus</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Keterampilkan Khusus</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Pasien/Keluarga</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>NIP</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Nama Petugas</td>").
-                                    append("</tr>");
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>No.Rawat</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>No.RM</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Nama Pasien</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Tgl.Lahir</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>J.K.</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Masuk Dirawat</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Rencana Pulang</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Diagnosa Medis</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Alasan Masuk / Dirawat</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Pengaruh RI Pasien & Keluarga</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Pengaruh RI Pasien & Keluarga</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Pengaruh RI Pekerjaan/Sekolah</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Pengaruh RI Pekerjaan/Sekolah</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Pengaruh RI Keuangan</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Pengaruh RI Keuangan</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Antisipasi Masalah</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Antisipasi Masalah</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Bantuan Diperlukan</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Bantuan Diperlukan</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Membantu Keperluan</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Yang Membantu Keperluan</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Tinggal Sendiri</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Pasien Tinggal Sendiri</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Peralatan Medis</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Peralatan Medis</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Alat Bantu</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Memerlukan Alat Bantu</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Perawatan Khusus</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Perawatan Khusus</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Memenuhi Kebutuhan</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Memenuhi Kebutuhan</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Nyeri Kronis</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Nyeri Kronis</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Edukasi Kesehatan</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Edukasi Kesehatan</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterampilkan Khusus</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Keterampilkan Khusus</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Pasien/Keluarga</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>NIP</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Nama Petugas</td>").
+                                            append("</tr>");
                                 while(rs.next()){
                                     htmlContent.append("<tr class='isi'>").
-                                            append("<td valign='top'>").append(rs.getString("no_rawat")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("no_rkm_medis")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("nm_pasien")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("tgl_lahir")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("jk")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("tgl_registrasi")).append(" ").append(rs.getString("jam_reg")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("rencana_pulang")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("diagnosa_medis")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("alasan_masuk")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("pengaruh_ri_pasien_dan_keluarga")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("keterangan_pengaruh_ri_pasien_dan_keluarga")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("pengaruh_ri_pekerjaan_sekolah")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("keterangan_pengaruh_ri_pekerjaan_sekolah")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("pengaruh_ri_keuangan")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("keterangan_pengaruh_ri_keuangan")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("antisipasi_masalah_saat_pulang")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("keterangan_antisipasi_masalah_saat_pulang")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("bantuan_diperlukan_dalam")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("keterangan_bantuan_diperlukan_dalam")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("adakah_yang_membantu_keperluan")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("keterangan_adakah_yang_membantu_keperluan")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("pasien_tinggal_sendiri")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("keterangan_pasien_tinggal_sendiri")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("pasien_menggunakan_peralatan_medis")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("keterangan_pasien_menggunakan_peralatan_medis")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("pasien_memerlukan_alat_bantu")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("keterangan_pasien_memerlukan_alat_bantu")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("memerlukan_perawatan_khusus")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("keterangan_memerlukan_perawatan_khusus")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("bermasalah_memenuhi_kebutuhan")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("keterangan_bermasalah_memenuhi_kebutuhan")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("memiliki_nyeri_kronis")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("keterangan_memiliki_nyeri_kronis")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("memerlukan_edukasi_kesehatan")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("keterangan_memerlukan_edukasi_kesehatan")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("memerlukan_keterampilkan_khusus")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("keterangan_memerlukan_keterampilkan_khusus")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("nama_pasien_keluarga")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("nip")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("nama")).append("</td>").
-                                        append("</tr>");
+                                                    append("<td valign='top'>").append(rs.getString("no_rawat")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("nm_pasien")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("tgl_lahir")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("jk")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("tgl_registrasi")).append(" ").append(rs.getString("jam_reg")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("rencana_pulang")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("diagnosa_medis")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("alasan_masuk")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("pengaruh_ri_pasien_dan_keluarga")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("keterangan_pengaruh_ri_pasien_dan_keluarga")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("pengaruh_ri_pekerjaan_sekolah")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("keterangan_pengaruh_ri_pekerjaan_sekolah")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("pengaruh_ri_keuangan")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("keterangan_pengaruh_ri_keuangan")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("antisipasi_masalah_saat_pulang")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("keterangan_antisipasi_masalah_saat_pulang")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("bantuan_diperlukan_dalam")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("keterangan_bantuan_diperlukan_dalam")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("adakah_yang_membantu_keperluan")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("keterangan_adakah_yang_membantu_keperluan")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("pasien_tinggal_sendiri")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("keterangan_pasien_tinggal_sendiri")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("pasien_menggunakan_peralatan_medis")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("keterangan_pasien_menggunakan_peralatan_medis")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("pasien_memerlukan_alat_bantu")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("keterangan_pasien_memerlukan_alat_bantu")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("memerlukan_perawatan_khusus")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("keterangan_memerlukan_perawatan_khusus")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("bermasalah_memenuhi_kebutuhan")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("keterangan_bermasalah_memenuhi_kebutuhan")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("memiliki_nyeri_kronis")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("keterangan_memiliki_nyeri_kronis")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("memerlukan_edukasi_kesehatan")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("keterangan_memerlukan_edukasi_kesehatan")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("memerlukan_keterampilkan_khusus")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("keterangan_memerlukan_keterampilkan_khusus")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("nama_pasien_keluarga")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("nip")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("nama")).append("</td>").
+                                                append("</tr>");
                                 }
                                 f = new File("RencanaPemulangan.wps");
                                 bw = new BufferedWriter(new FileWriter(f));
@@ -1849,90 +1849,90 @@ public final class RMPerencanaanPemulangan extends javax.swing.JDialog {
                         case "Laporan 3 (Excel)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append("<tr class='isi'>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>No.Rawat</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>No.RM</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Nama Pasien</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Tgl.Lahir</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>J.K.</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Masuk Dirawat</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Rencana Pulang</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Diagnosa Medis</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Alasan Masuk / Dirawat</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Pengaruh RI Pasien & Keluarga</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Pengaruh RI Pasien & Keluarga</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Pengaruh RI Pekerjaan/Sekolah</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Pengaruh RI Pekerjaan/Sekolah</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Pengaruh RI Keuangan</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Pengaruh RI Keuangan</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Antisipasi Masalah</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Antisipasi Masalah</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Bantuan Diperlukan</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Bantuan Diperlukan</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Membantu Keperluan</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Yang Membantu Keperluan</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Tinggal Sendiri</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Pasien Tinggal Sendiri</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Peralatan Medis</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Peralatan Medis</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Alat Bantu</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Memerlukan Alat Bantu</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Perawatan Khusus</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Perawatan Khusus</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Memenuhi Kebutuhan</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Memenuhi Kebutuhan</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Nyeri Kronis</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Nyeri Kronis</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Edukasi Kesehatan</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Edukasi Kesehatan</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterampilkan Khusus</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Keterampilkan Khusus</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Pasien/Keluarga</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>NIP</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Nama Petugas</td>").
-                                    append("</tr>");
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>No.Rawat</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>No.RM</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Nama Pasien</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Tgl.Lahir</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>J.K.</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Masuk Dirawat</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Rencana Pulang</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Diagnosa Medis</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Alasan Masuk / Dirawat</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Pengaruh RI Pasien & Keluarga</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Pengaruh RI Pasien & Keluarga</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Pengaruh RI Pekerjaan/Sekolah</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Pengaruh RI Pekerjaan/Sekolah</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Pengaruh RI Keuangan</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Pengaruh RI Keuangan</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Antisipasi Masalah</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Antisipasi Masalah</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Bantuan Diperlukan</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Bantuan Diperlukan</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Membantu Keperluan</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Yang Membantu Keperluan</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Tinggal Sendiri</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Pasien Tinggal Sendiri</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Peralatan Medis</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Peralatan Medis</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Alat Bantu</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Memerlukan Alat Bantu</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Perawatan Khusus</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Perawatan Khusus</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Memenuhi Kebutuhan</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Memenuhi Kebutuhan</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Nyeri Kronis</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Nyeri Kronis</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Edukasi Kesehatan</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Edukasi Kesehatan</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterampilkan Khusus</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Keterampilkan Khusus</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Pasien/Keluarga</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>NIP</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Nama Petugas</td>").
+                                            append("</tr>");
                                 while(rs.next()){
                                     htmlContent.append("<tr class='isi'>").
-                                            append("<td valign='top'>").append(rs.getString("no_rawat")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("no_rkm_medis")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("nm_pasien")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("tgl_lahir")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("jk")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("tgl_registrasi")).append(" ").append(rs.getString("jam_reg")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("rencana_pulang")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("diagnosa_medis")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("alasan_masuk")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("pengaruh_ri_pasien_dan_keluarga")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("keterangan_pengaruh_ri_pasien_dan_keluarga")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("pengaruh_ri_pekerjaan_sekolah")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("keterangan_pengaruh_ri_pekerjaan_sekolah")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("pengaruh_ri_keuangan")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("keterangan_pengaruh_ri_keuangan")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("antisipasi_masalah_saat_pulang")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("keterangan_antisipasi_masalah_saat_pulang")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("bantuan_diperlukan_dalam")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("keterangan_bantuan_diperlukan_dalam")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("adakah_yang_membantu_keperluan")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("keterangan_adakah_yang_membantu_keperluan")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("pasien_tinggal_sendiri")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("keterangan_pasien_tinggal_sendiri")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("pasien_menggunakan_peralatan_medis")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("keterangan_pasien_menggunakan_peralatan_medis")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("pasien_memerlukan_alat_bantu")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("keterangan_pasien_memerlukan_alat_bantu")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("memerlukan_perawatan_khusus")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("keterangan_memerlukan_perawatan_khusus")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("bermasalah_memenuhi_kebutuhan")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("keterangan_bermasalah_memenuhi_kebutuhan")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("memiliki_nyeri_kronis")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("keterangan_memiliki_nyeri_kronis")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("memerlukan_edukasi_kesehatan")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("keterangan_memerlukan_edukasi_kesehatan")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("memerlukan_keterampilkan_khusus")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("keterangan_memerlukan_keterampilkan_khusus")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("nama_pasien_keluarga")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("nip")).append("</td>").
-                                            append("<td valign='top'>").append(rs.getString("nama")).append("</td>").
-                                        append("</tr>");
+                                                    append("<td valign='top'>").append(rs.getString("no_rawat")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("nm_pasien")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("tgl_lahir")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("jk")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("tgl_registrasi")).append(" ").append(rs.getString("jam_reg")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("rencana_pulang")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("diagnosa_medis")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("alasan_masuk")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("pengaruh_ri_pasien_dan_keluarga")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("keterangan_pengaruh_ri_pasien_dan_keluarga")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("pengaruh_ri_pekerjaan_sekolah")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("keterangan_pengaruh_ri_pekerjaan_sekolah")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("pengaruh_ri_keuangan")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("keterangan_pengaruh_ri_keuangan")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("antisipasi_masalah_saat_pulang")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("keterangan_antisipasi_masalah_saat_pulang")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("bantuan_diperlukan_dalam")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("keterangan_bantuan_diperlukan_dalam")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("adakah_yang_membantu_keperluan")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("keterangan_adakah_yang_membantu_keperluan")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("pasien_tinggal_sendiri")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("keterangan_pasien_tinggal_sendiri")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("pasien_menggunakan_peralatan_medis")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("keterangan_pasien_menggunakan_peralatan_medis")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("pasien_memerlukan_alat_bantu")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("keterangan_pasien_memerlukan_alat_bantu")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("memerlukan_perawatan_khusus")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("keterangan_memerlukan_perawatan_khusus")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("bermasalah_memenuhi_kebutuhan")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("keterangan_bermasalah_memenuhi_kebutuhan")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("memiliki_nyeri_kronis")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("keterangan_memiliki_nyeri_kronis")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("memerlukan_edukasi_kesehatan")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("keterangan_memerlukan_edukasi_kesehatan")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("memerlukan_keterampilkan_khusus")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("keterangan_memerlukan_keterampilkan_khusus")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("nama_pasien_keluarga")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("nip")).append("</td>").
+                                                    append("<td valign='top'>").append(rs.getString("nama")).append("</td>").
+                                                append("</tr>");
                                 }
                                 f = new File("RencanaPemulangan.xls");
                                 bw = new BufferedWriter(new FileWriter(f));

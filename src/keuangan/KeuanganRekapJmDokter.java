@@ -475,18 +475,18 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     case "Laporan 1 (HTML)":
                             htmlContent = new StringBuilder();
                             htmlContent.append("<tr class='isi'>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%'>No</td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='20%'>Kode Dokter</td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='55%'>Nama Dokter</td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='20%'>Pendapatan Jasa</td>").
-                                append("</tr>");
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%'>No</td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='20%'>Kode Dokter</td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='55%'>Nama Dokter</td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='20%'>Pendapatan Jasa</td>").
+                                        append("</tr>");
                             for(i=0;i<tabMode.getRowCount();i++){
                                 htmlContent.append("<tr class='isi'>").
-                                        append("<td valign='top'>").append(tabMode.getValueAt(i,0)).append("</td>").
-                                        append("<td valign='top'>").append(tabMode.getValueAt(i,1)).append("</td>").
-                                        append("<td valign='top'>").append(tabMode.getValueAt(i,2)).append("</td>").
-                                        append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,3)).append("</td>").
-                                    append("</tr>");
+                                                append("<td valign='top'>").append(tabMode.getValueAt(i,0)).append("</td>").
+                                                append("<td valign='top'>").append(tabMode.getValueAt(i,1)).append("</td>").
+                                                append("<td valign='top'>").append(tabMode.getValueAt(i,2)).append("</td>").
+                                                append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,3)).append("</td>").
+                                            append("</tr>");
                             }
 
                             f = new File("RekapJasaDokter.html");
@@ -518,18 +518,18 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     case "Laporan 2 (WPS)":
                             htmlContent = new StringBuilder();
                            htmlContent.append("<tr class='isi'>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%'>No</td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='20%'>Kode Dokter</td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='55%'>Nama Dokter</td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='20%'>Pendapatan Jasa</td>").
-                                append("</tr>");
+                                           append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%'>No</td>").
+                                           append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='20%'>Kode Dokter</td>").
+                                           append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='55%'>Nama Dokter</td>").
+                                           append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='20%'>Pendapatan Jasa</td>").
+                                       append("</tr>");
                             for(i=0;i<tabMode.getRowCount();i++){
                                 htmlContent.append("<tr class='isi'>").
-                                        append("<td valign='top'>").append(tabMode.getValueAt(i,0)).append("</td>").
-                                        append("<td valign='top'>").append(tabMode.getValueAt(i,1)).append("</td>").
-                                        append("<td valign='top'>").append(tabMode.getValueAt(i,2)).append("</td>").
-                                        append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,3)).append("</td>").
-                                    append("</tr>");
+                                                append("<td valign='top'>").append(tabMode.getValueAt(i,0)).append("</td>").
+                                                append("<td valign='top'>").append(tabMode.getValueAt(i,1)).append("</td>").
+                                                append("<td valign='top'>").append(tabMode.getValueAt(i,2)).append("</td>").
+                                                append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,3)).append("</td>").
+                                            append("</tr>");
                             }
 
                             f = new File("RekapJasaDokter.wps");
@@ -561,18 +561,18 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     case "Laporan 3 (Excel)":
                             htmlContent = new StringBuilder();
                            htmlContent.append("<tr class='isi'>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%'>No</td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='20%'>Kode Dokter</td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='55%'>Nama Dokter</td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='20%'>Pendapatan Jasa</td>").
-                                append("</tr>");
+                                           append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%'>No</td>").
+                                           append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='20%'>Kode Dokter</td>").
+                                           append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='55%'>Nama Dokter</td>").
+                                           append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='20%'>Pendapatan Jasa</td>").
+                                       append("</tr>");
                             for(i=0;i<tabMode.getRowCount();i++){
                                 htmlContent.append("<tr class='isi'>").
-                                        append("<td valign='top'>").append(tabMode.getValueAt(i,0)).append("</td>").
-                                        append("<td valign='top'>").append(tabMode.getValueAt(i,1)).append("</td>").
-                                        append("<td valign='top'>").append(tabMode.getValueAt(i,2)).append("</td>").
-                                        append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,3)).append("</td>").
-                                    append("</tr>");
+                                                append("<td valign='top'>").append(tabMode.getValueAt(i,0)).append("</td>").
+                                                append("<td valign='top'>").append(tabMode.getValueAt(i,1)).append("</td>").
+                                                append("<td valign='top'>").append(tabMode.getValueAt(i,2)).append("</td>").
+                                                append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,3)).append("</td>").
+                                            append("</tr>");
                             }
 
                             f = new File("RekapJasaDokter.xls");

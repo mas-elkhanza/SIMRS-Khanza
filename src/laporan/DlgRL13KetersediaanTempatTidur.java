@@ -275,10 +275,10 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
         try {
             htmlContent = new StringBuilder();
             htmlContent.append("<tr class='isi'>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='400px' colspan='2'>Jenis Pelayanan</td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='100px' align='center'>Jumlah Tempat Tidur Tersedia</td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='100px' align='center'>Jumlah Tempat Tidur Terpakai</td>").
-                append("</tr>"); 
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='400px' colspan='2'>Jenis Pelayanan</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='100px' align='center'>Jumlah Tempat Tidur Tersedia</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='100px' align='center'>Jumlah Tempat Tidur Terpakai</td>").
+                        append("</tr>");
             try{   
                 ps=koneksi.prepareStatement("select bangsal.kd_bangsal,bangsal.nm_bangsal from bangsal where bangsal.status='1' and bangsal.kd_bangsal in (select kamar.kd_bangsal from kamar group by kamar.kd_bangsal) order by bangsal.nm_bangsal");
                 try {
@@ -290,46 +290,46 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         terpakai=Sequel.cariInteger("select count(kamar.kd_bangsal) from kamar where kamar.statusdata='1' and kamar.kd_bangsal=? and kamar.status='ISI' ",rs.getString("kd_bangsal"));
                         totalterpakai=totalterpakai+terpakai;
                         htmlContent.append("<tr class='isi'>").
-                                append("<td valign='middle' bgcolor='#FFFCFC' colspan='2'>").append(rs.getString("nm_bangsal")).append("</td>").
-                                append("<td valign='middle' bgcolor='#FFFCFC' align='center'>").append(tersedia).append("</td>").
-                                append("<td valign='middle' bgcolor='#FFFCFC' align='center'>").append(terpakai).append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                append("<td valign='middle' width='20px'>&nbsp;1.</td>").
-                                append("<td valign='middle' width='380px'>Kelas 1</td>").
-                                append("<td valign='middle' width='100px' align='center'>").append(Sequel.cariInteger("select count(kamar.kd_bangsal) from kamar where kamar.statusdata='1' and kamar.kelas='Kelas 1' and kamar.kd_bangsal=?",rs.getString("kd_bangsal"))).append("</td>").
-                                append("<td valign='middle' width='100px' align='center'>").append(Sequel.cariInteger("select count(kamar.kd_bangsal) from kamar where kamar.statusdata='1' and kamar.kelas='Kelas 1' and kamar.kd_bangsal=? and kamar.status='ISI' ",rs.getString("kd_bangsal"))).append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                append("<td valign='middle' width='20px'>&nbsp;2.</td>").
-                                append("<td valign='middle' width='380px'>Kelas 2</td>").
-                                append("<td valign='middle' width='100px' align='center'>").append(Sequel.cariInteger("select count(kamar.kd_bangsal) from kamar where kamar.statusdata='1' and kamar.kelas='Kelas 2' and kamar.kd_bangsal=?",rs.getString("kd_bangsal"))).append("</td>").
-                                append("<td valign='middle' width='100px' align='center'>").append(Sequel.cariInteger("select count(kamar.kd_bangsal) from kamar where kamar.statusdata='1' and kamar.kelas='Kelas 2' and kamar.kd_bangsal=? and kamar.status='ISI' ",rs.getString("kd_bangsal"))).append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                append("<td valign='middle' width='20px'>&nbsp;3.</td>").
-                                append("<td valign='middle' width='380px'>Kelas 3</td>").
-                                append("<td valign='middle' width='100px' align='center'>").append(Sequel.cariInteger("select count(kamar.kd_bangsal) from kamar where kamar.statusdata='1' and kamar.kelas='Kelas 3' and kamar.kd_bangsal=?",rs.getString("kd_bangsal"))).append("</td>").
-                                append("<td valign='middle' width='100px' align='center'>").append(Sequel.cariInteger("select count(kamar.kd_bangsal) from kamar where kamar.statusdata='1' and kamar.kelas='Kelas 3' and kamar.kd_bangsal=? and kamar.status='ISI' ",rs.getString("kd_bangsal"))).append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                append("<td valign='middle' width='20px'>&nbsp;4.</td>").
-                                append("<td valign='middle' width='380px'>Kelas Utama</td>").
-                                append("<td valign='middle' width='100px' align='center'>").append(Sequel.cariInteger("select count(kamar.kd_bangsal) from kamar where kamar.statusdata='1' and kamar.kelas='Kelas Utama' and kamar.kd_bangsal=?",rs.getString("kd_bangsal"))).append("</td>").
-                                append("<td valign='middle' width='100px' align='center'>").append(Sequel.cariInteger("select count(kamar.kd_bangsal) from kamar where kamar.statusdata='1' and kamar.kelas='Kelas Utama' and kamar.kd_bangsal=? and kamar.status='ISI' ",rs.getString("kd_bangsal"))).append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                append("<td valign='middle' width='20px'>&nbsp;5.</td>").
-                                append("<td valign='middle' width='380px'>Kelas VIP</td>").
-                                append("<td valign='middle' width='100px' align='center'>").append(Sequel.cariInteger("select count(kamar.kd_bangsal) from kamar where kamar.statusdata='1' and kamar.kelas='Kelas VIP' and kamar.kd_bangsal=?",rs.getString("kd_bangsal"))).append("</td>").
-                                append("<td valign='middle' width='100px' align='center'>").append(Sequel.cariInteger("select count(kamar.kd_bangsal) from kamar where kamar.statusdata='1' and kamar.kelas='Kelas VIP' and kamar.kd_bangsal=? and kamar.status='ISI' ",rs.getString("kd_bangsal"))).append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                append("<td valign='middle' width='20px'>&nbsp;6.</td>").
-                                append("<td valign='middle' width='380px'>Kelas VVIP</td>").
-                                append("<td valign='middle' width='100px' align='center'>").append(Sequel.cariInteger("select count(kamar.kd_bangsal) from kamar where kamar.statusdata='1' and kamar.kelas='Kelas VVIP' and kamar.kd_bangsal=?",rs.getString("kd_bangsal"))).append("</td>").
-                                append("<td valign='middle' width='100px' align='center'>").append(Sequel.cariInteger("select count(kamar.kd_bangsal) from kamar where kamar.statusdata='1' and kamar.kelas='Kelas VVIP' and kamar.kd_bangsal=? and kamar.status='ISI' ",rs.getString("kd_bangsal"))).append("</td>").
-                            append("</tr>"); 
+                                        append("<td valign='middle' bgcolor='#FFFCFC' colspan='2'>").append(rs.getString("nm_bangsal")).append("</td>").
+                                        append("<td valign='middle' bgcolor='#FFFCFC' align='center'>").append(tersedia).append("</td>").
+                                        append("<td valign='middle' bgcolor='#FFFCFC' align='center'>").append(terpakai).append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' width='20px'>&nbsp;1.</td>").
+                                        append("<td valign='middle' width='380px'>Kelas 1</td>").
+                                        append("<td valign='middle' width='100px' align='center'>").append(Sequel.cariInteger("select count(kamar.kd_bangsal) from kamar where kamar.statusdata='1' and kamar.kelas='Kelas 1' and kamar.kd_bangsal=?",rs.getString("kd_bangsal"))).append("</td>").
+                                        append("<td valign='middle' width='100px' align='center'>").append(Sequel.cariInteger("select count(kamar.kd_bangsal) from kamar where kamar.statusdata='1' and kamar.kelas='Kelas 1' and kamar.kd_bangsal=? and kamar.status='ISI' ",rs.getString("kd_bangsal"))).append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' width='20px'>&nbsp;2.</td>").
+                                        append("<td valign='middle' width='380px'>Kelas 2</td>").
+                                        append("<td valign='middle' width='100px' align='center'>").append(Sequel.cariInteger("select count(kamar.kd_bangsal) from kamar where kamar.statusdata='1' and kamar.kelas='Kelas 2' and kamar.kd_bangsal=?",rs.getString("kd_bangsal"))).append("</td>").
+                                        append("<td valign='middle' width='100px' align='center'>").append(Sequel.cariInteger("select count(kamar.kd_bangsal) from kamar where kamar.statusdata='1' and kamar.kelas='Kelas 2' and kamar.kd_bangsal=? and kamar.status='ISI' ",rs.getString("kd_bangsal"))).append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' width='20px'>&nbsp;3.</td>").
+                                        append("<td valign='middle' width='380px'>Kelas 3</td>").
+                                        append("<td valign='middle' width='100px' align='center'>").append(Sequel.cariInteger("select count(kamar.kd_bangsal) from kamar where kamar.statusdata='1' and kamar.kelas='Kelas 3' and kamar.kd_bangsal=?",rs.getString("kd_bangsal"))).append("</td>").
+                                        append("<td valign='middle' width='100px' align='center'>").append(Sequel.cariInteger("select count(kamar.kd_bangsal) from kamar where kamar.statusdata='1' and kamar.kelas='Kelas 3' and kamar.kd_bangsal=? and kamar.status='ISI' ",rs.getString("kd_bangsal"))).append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' width='20px'>&nbsp;4.</td>").
+                                        append("<td valign='middle' width='380px'>Kelas Utama</td>").
+                                        append("<td valign='middle' width='100px' align='center'>").append(Sequel.cariInteger("select count(kamar.kd_bangsal) from kamar where kamar.statusdata='1' and kamar.kelas='Kelas Utama' and kamar.kd_bangsal=?",rs.getString("kd_bangsal"))).append("</td>").
+                                        append("<td valign='middle' width='100px' align='center'>").append(Sequel.cariInteger("select count(kamar.kd_bangsal) from kamar where kamar.statusdata='1' and kamar.kelas='Kelas Utama' and kamar.kd_bangsal=? and kamar.status='ISI' ",rs.getString("kd_bangsal"))).append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' width='20px'>&nbsp;5.</td>").
+                                        append("<td valign='middle' width='380px'>Kelas VIP</td>").
+                                        append("<td valign='middle' width='100px' align='center'>").append(Sequel.cariInteger("select count(kamar.kd_bangsal) from kamar where kamar.statusdata='1' and kamar.kelas='Kelas VIP' and kamar.kd_bangsal=?",rs.getString("kd_bangsal"))).append("</td>").
+                                        append("<td valign='middle' width='100px' align='center'>").append(Sequel.cariInteger("select count(kamar.kd_bangsal) from kamar where kamar.statusdata='1' and kamar.kelas='Kelas VIP' and kamar.kd_bangsal=? and kamar.status='ISI' ",rs.getString("kd_bangsal"))).append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' width='20px'>&nbsp;6.</td>").
+                                        append("<td valign='middle' width='380px'>Kelas VVIP</td>").
+                                        append("<td valign='middle' width='100px' align='center'>").append(Sequel.cariInteger("select count(kamar.kd_bangsal) from kamar where kamar.statusdata='1' and kamar.kelas='Kelas VVIP' and kamar.kd_bangsal=?",rs.getString("kd_bangsal"))).append("</td>").
+                                        append("<td valign='middle' width='100px' align='center'>").append(Sequel.cariInteger("select count(kamar.kd_bangsal) from kamar where kamar.statusdata='1' and kamar.kelas='Kelas VVIP' and kamar.kd_bangsal=? and kamar.status='ISI' ",rs.getString("kd_bangsal"))).append("</td>").
+                                    append("</tr>");
                      }    
                  } catch (Exception e) {
                      System.out.println(e);
@@ -345,10 +345,10 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                  System.out.println("Notifikasi : "+e);
             }
             htmlContent.append("<tr class='isi'>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='400px' colspan='2'>Jumlah Total</td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='100px' align='center'>").append(totaltersedia).append("</td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='100px' align='center'>").append(totalterpakai).append("</td>").
-                append("</tr>"); 
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='400px' colspan='2'>Jumlah Total</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='100px' align='center'>").append(totaltersedia).append("</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='100px' align='center'>").append(totalterpakai).append("</td>").
+                        append("</tr>");
             LoadHTML.setText(
                     "<html>"+
                       "<table width='600px' border='0' align='left' cellpadding='3px' cellspacing='0' class='tbl_form'>"+

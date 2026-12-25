@@ -619,7 +619,7 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
             htmlContent.append("</tr>");
             
             htmlContent.append("<tr class='isi'>").
-                    append("<td valign='middle' align='center'>Pengunjung</td>");    
+                            append("<td valign='middle' align='center'>Pengunjung</td>");
             total=0;
             for(i=0;i<jumlahcari;i++){
                 kolom=Sequel.cariInteger(

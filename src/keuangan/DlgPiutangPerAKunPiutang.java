@@ -612,28 +612,28 @@ public final class DlgPiutangPerAKunPiutang extends javax.swing.JDialog {
                 "</tr>"
             );  
             
-            if(kolom==0){
+            if(kolom<=2){
                 LoadHTML.setText(
                         "<html>"+
                           "<table width='100%' border='0' align='left' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
                            htmlContent.toString()+
                           "</table>"+
                         "</html>");
-            }else if(kolom>2){
+            }else if(kolom<=6){
                 LoadHTML.setText(
                         "<html>"+
                           "<table width='1200px' border='0' align='left' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
                            htmlContent.toString()+
                           "</table>"+
                         "</html>");
-            }else if(kolom>6){
+            }else if(kolom<=12){
                 LoadHTML.setText(
                         "<html>"+
                           "<table width='1700px' border='0' align='left' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
                            htmlContent.toString()+
                           "</table>"+
                         "</html>");
-            }else if(kolom>12){
+            }else{
                 LoadHTML.setText(
                         "<html>"+
                           "<table width='2100px' border='0' align='left' cellpadding='3px' cellspacing='0' class='tbl_form'>"+

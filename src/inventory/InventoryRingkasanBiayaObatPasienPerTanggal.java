@@ -826,28 +826,28 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                         case "Laporan 1 (HTML)":
                             htmlContent = new StringBuilder();
                             htmlContent.append("<tr class='isi'>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='3%'>No.</td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='8%'>Tanggal</td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>No.Rawat</td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='8%'>No.RM</td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='17%'>Nama Pasien</td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='18%'>Alamat</td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='12%'>Cara Bayar</td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='12%'>Unit/Layanan</td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Total</td>").
-                                append("</tr>");
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='3%'>No.</td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='8%'>Tanggal</td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>No.Rawat</td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='8%'>No.RM</td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='17%'>Nama Pasien</td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='18%'>Alamat</td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='12%'>Cara Bayar</td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='12%'>Unit/Layanan</td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Total</td>").
+                                        append("</tr>");
                             for(i=0;i<tabMode.getRowCount();i++){
                                 htmlContent.append("<tr class='isi'>").
-                                        append("<td valign='top'>").append(tabMode.getValueAt(i,0)).append("</td>").
-                                        append("<td valign='top' align='center'>").append(tabMode.getValueAt(i,1)).append("</td>").
-                                        append("<td valign='top' align='center'>").append(tabMode.getValueAt(i,2)).append("</td>").
-                                        append("<td valign='top' align='center'>").append(tabMode.getValueAt(i,3)).append("</td>").
-                                        append("<td valign='top'>").append(tabMode.getValueAt(i,4)).append("</td>").
-                                        append("<td valign='top'>").append(tabMode.getValueAt(i,5)).append("</td>").
-                                        append("<td valign='top' align='center'>").append(tabMode.getValueAt(i,6)).append("</td>").
-                                        append("<td valign='top' align='center'>").append(tabMode.getValueAt(i,7)).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,8).toString()))).append("</td>").
-                                    append("</tr>");
+                                                append("<td valign='top'>").append(tabMode.getValueAt(i,0)).append("</td>").
+                                                append("<td valign='top' align='center'>").append(tabMode.getValueAt(i,1)).append("</td>").
+                                                append("<td valign='top' align='center'>").append(tabMode.getValueAt(i,2)).append("</td>").
+                                                append("<td valign='top' align='center'>").append(tabMode.getValueAt(i,3)).append("</td>").
+                                                append("<td valign='top'>").append(tabMode.getValueAt(i,4)).append("</td>").
+                                                append("<td valign='top'>").append(tabMode.getValueAt(i,5)).append("</td>").
+                                                append("<td valign='top' align='center'>").append(tabMode.getValueAt(i,6)).append("</td>").
+                                                append("<td valign='top' align='center'>").append(tabMode.getValueAt(i,7)).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,8).toString()))).append("</td>").
+                                            append("</tr>");
                             }
 
                             f = new File("RingkasanBiayaObat.html");
@@ -879,28 +879,28 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                         case "Laporan 2 (WPS)":
                             htmlContent = new StringBuilder();
                             htmlContent.append("<tr class='isi'>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='3%'>No.</td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='8%'>Tanggal</td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>No.Rawat</td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>No.RM</td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='18%'>Nama Pasien</td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='18%'>Alamat</td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='12%'>Cara Bayar</td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='12%'>Unit/Layanan</td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Total</td>").
-                                append("</tr>");
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='3%'>No.</td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='8%'>Tanggal</td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>No.Rawat</td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>No.RM</td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='18%'>Nama Pasien</td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='18%'>Alamat</td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='12%'>Cara Bayar</td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='12%'>Unit/Layanan</td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Total</td>").
+                                        append("</tr>");
                             for(i=0;i<tabMode.getRowCount();i++){
                                 htmlContent.append("<tr class='isi'>").
-                                        append("<td valign='top'>").append(tabMode.getValueAt(i,0)).append("</td>").
-                                        append("<td valign='top' align='center'>").append(tabMode.getValueAt(i,1)).append("</td>").
-                                        append("<td valign='top' align='center'>").append(tabMode.getValueAt(i,2)).append("</td>").
-                                        append("<td valign='top' align='center'>").append(tabMode.getValueAt(i,3)).append("</td>").
-                                        append("<td valign='top'>").append(tabMode.getValueAt(i,4)).append("</td>").
-                                        append("<td valign='top'>").append(tabMode.getValueAt(i,5)).append("</td>").
-                                        append("<td valign='top' align='center'>").append(tabMode.getValueAt(i,6)).append("</td>").
-                                        append("<td valign='top' align='center'>").append(tabMode.getValueAt(i,7)).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,8).toString()))).append("</td>").
-                                    append("</tr>");
+                                                append("<td valign='top'>").append(tabMode.getValueAt(i,0)).append("</td>").
+                                                append("<td valign='top' align='center'>").append(tabMode.getValueAt(i,1)).append("</td>").
+                                                append("<td valign='top' align='center'>").append(tabMode.getValueAt(i,2)).append("</td>").
+                                                append("<td valign='top' align='center'>").append(tabMode.getValueAt(i,3)).append("</td>").
+                                                append("<td valign='top'>").append(tabMode.getValueAt(i,4)).append("</td>").
+                                                append("<td valign='top'>").append(tabMode.getValueAt(i,5)).append("</td>").
+                                                append("<td valign='top' align='center'>").append(tabMode.getValueAt(i,6)).append("</td>").
+                                                append("<td valign='top' align='center'>").append(tabMode.getValueAt(i,7)).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,8).toString()))).append("</td>").
+                                            append("</tr>");
                             }
 
                             f = new File("RingkasanBiayaObat.wps");
@@ -932,28 +932,28 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                         case "Laporan 3 (Excel)":
                             htmlContent = new StringBuilder();
                             htmlContent.append("<tr class='isi'>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='3%'>No.</td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='8%'>Tanggal</td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>No.Rawat</td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>No.RM</td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='18%'>Nama Pasien</td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='18%'>Alamat</td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='12%'>Cara Bayar</td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='12%'>Unit/Layanan</td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Total</td>").
-                                append("</tr>");
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='3%'>No.</td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='8%'>Tanggal</td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>No.Rawat</td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>No.RM</td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='18%'>Nama Pasien</td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='18%'>Alamat</td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='12%'>Cara Bayar</td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='12%'>Unit/Layanan</td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Total</td>").
+                                        append("</tr>");
                             for(i=0;i<tabMode.getRowCount();i++){
                                 htmlContent.append("<tr class='isi'>").
-                                        append("<td valign='top'>").append(tabMode.getValueAt(i,0)).append("</td>").
-                                        append("<td valign='top' align='center'>").append(tabMode.getValueAt(i,1)).append("</td>").
-                                        append("<td valign='top' align='center'>").append(tabMode.getValueAt(i,2)).append("</td>").
-                                        append("<td valign='top' align='center'>").append(tabMode.getValueAt(i,3)).append("</td>").
-                                        append("<td valign='top'>").append(tabMode.getValueAt(i,4)).append("</td>").
-                                        append("<td valign='top'>").append(tabMode.getValueAt(i,5)).append("</td>").
-                                        append("<td valign='top' align='center'>").append(tabMode.getValueAt(i,6)).append("</td>").
-                                        append("<td valign='top' align='center'>").append(tabMode.getValueAt(i,7)).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,8).toString()))).append("</td>").
-                                    append("</tr>");
+                                                append("<td valign='top'>").append(tabMode.getValueAt(i,0)).append("</td>").
+                                                append("<td valign='top' align='center'>").append(tabMode.getValueAt(i,1)).append("</td>").
+                                                append("<td valign='top' align='center'>").append(tabMode.getValueAt(i,2)).append("</td>").
+                                                append("<td valign='top' align='center'>").append(tabMode.getValueAt(i,3)).append("</td>").
+                                                append("<td valign='top'>").append(tabMode.getValueAt(i,4)).append("</td>").
+                                                append("<td valign='top'>").append(tabMode.getValueAt(i,5)).append("</td>").
+                                                append("<td valign='top' align='center'>").append(tabMode.getValueAt(i,6)).append("</td>").
+                                                append("<td valign='top' align='center'>").append(tabMode.getValueAt(i,7)).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,8).toString()))).append("</td>").
+                                            append("</tr>");
                             }
 
                             f = new File("RingkasanBiayaObat.xls");

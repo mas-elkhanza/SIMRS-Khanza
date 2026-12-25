@@ -715,48 +715,48 @@ public final class KeuanganRekapPoliAnak extends javax.swing.JDialog {
                         rsdokter=psdokter.executeQuery();
                         while(rsdokter.next()){
                             htmlContent.append("<tr class='isi2'>").
-                                    append("<td valign='top' align='left'>TANGGAL : ").append(rstanggal.getString("tanggal")).append(" &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DOKTER : ").append(rsdokter.getString("kd_dokter")).append(" ").append(rsdokter.getString("nm_dokter")).append("</td>").
-                                append("</tr>").
-                                append("<tr class='isi2'>").
-                                    append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>").
-                                       append("<tr class='isi3'>").
-                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='3%' rowspan='3'>NO.</td>").
-                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%' rowspan='3'>NO.RM</td>").
-                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%' rowspan='3'>NAMA IBU</td>").
-                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%' rowspan='3'>NAMA ANAK</td>").
-                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='12%' rowspan='3'>ALAMAT</td>").
-                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='4%' rowspan='3'>TGL.LAHIR</td>").
-                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='6%'>LAHIR</td>").
-                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='1%' rowspan='2'>L/B</td>").
-                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='25%' colspan='10'>USIA</td>").
-                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='20%' rowspan='2'>TINDAKAN & HARGA</td>").
-                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='4%'>L.P.</td>").
+                                            append("<td valign='top' align='left'>TANGGAL : ").append(rstanggal.getString("tanggal")).append(" &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DOKTER : ").append(rsdokter.getString("kd_dokter")).append(" ").append(rsdokter.getString("nm_dokter")).append("</td>").
                                         append("</tr>").
-                                        append("<tr class='isi3'>").
-                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'>DIMANA</td>").
-                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>0-6 hari</td>").
-                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>7-28 hari</td>").
-                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>28-1 thn</td>").
-                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>1-4 thn</td>").
-                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>5-14 thn</td>").
-                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'>BERAPA</td>").
-                                        append("</tr>").
-                                        append("<tr class='isi3'>").
-                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'>&nbsp;</td>").
-                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'>&nbsp;</td>").
-                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
-                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
-                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
-                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
-                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
-                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
-                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
-                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
-                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
-                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
-                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'>&nbsp;</td>").
-                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'>&nbsp;</td>").
-                                        append("</tr>");
+                                        append("<tr class='isi2'>").
+                                            append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>").
+                                                append("<tr class='isi3'>").
+                                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='3%' rowspan='3'>NO.</td>").
+                                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%' rowspan='3'>NO.RM</td>").
+                                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%' rowspan='3'>NAMA IBU</td>").
+                                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%' rowspan='3'>NAMA ANAK</td>").
+                                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='12%' rowspan='3'>ALAMAT</td>").
+                                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='4%' rowspan='3'>TGL.LAHIR</td>").
+                                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='6%'>LAHIR</td>").
+                                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='1%' rowspan='2'>L/B</td>").
+                                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='25%' colspan='10'>USIA</td>").
+                                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='20%' rowspan='2'>TINDAKAN & HARGA</td>").
+                                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='4%'>L.P.</td>").
+                                                append("</tr>").
+                                                append("<tr class='isi3'>").
+                                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>DIMANA</td>").
+                                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>0-6 hari</td>").
+                                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>7-28 hari</td>").
+                                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>28-1 thn</td>").
+                                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>1-4 thn</td>").
+                                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>5-14 thn</td>").
+                                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>BERAPA</td>").
+                                                append("</tr>").
+                                                append("<tr class='isi3'>").
+                                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>&nbsp;</td>").
+                                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>&nbsp;</td>").
+                                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>&nbsp;</td>").
+                                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>&nbsp;</td>").
+                                                append("</tr>");
                             psreg=koneksi.prepareStatement(
                                     "select reg_periksa.no_rkm_medis,pasien.nm_ibu,pasien.nm_pasien,pasien.alamat,pasien.jk,concat(reg_periksa.umurdaftar,' ',reg_periksa.sttsumur) as umur,"+
                                     "reg_periksa.stts_daftar,penjab.png_jawab,reg_periksa.no_rawat,reg_periksa.almt_pj,pasien.tgl_lahir,pasien.tmp_lahir,reg_periksa.stts_daftar,"+
@@ -856,26 +856,26 @@ public final class KeuanganRekapPoliAnak extends javax.swing.JDialog {
                                         }
                                     }
                                     htmlContent.append("<tr class='isi3'>").
-                                            append("<td valign='top' align='center'>").append(i).append("</td>").
-                                            append("<td valign='top'>").append(rsreg.getString("no_rkm_medis")).append("</td>").
-                                            append("<td valign='top'>").append(rsreg.getString("nm_ibu")).append("</td>").
-                                            append("<td valign='top'>").append(rsreg.getString("nm_pasien")).append("</td>").
-                                            append("<td valign='top'>").append(rsreg.getString("almt_pj")).append("</td>").
-                                            append("<td valign='top' align='center'>").append(rsreg.getString("tgl_lahir")).append("</td>").
-                                            append("<td valign='top'>").append(rsreg.getString("tmp_lahir")).append("</td>").
-                                            append("<td valign='top' align='center'>").append(rsreg.getString("stts_daftar").substring(0,1)).append("</td>").
-                                            append("<td valign='top' align='center'>").append(h0s6l).append("</td>").
-                                            append("<td valign='top' align='center'>").append(h0s6p).append("</td>").
-                                            append("<td valign='top' align='center'>").append(h7s28l).append("</td>").
-                                            append("<td valign='top' align='center'>").append(h7s28p).append("</td>").
-                                            append("<td valign='top' align='center'>").append(h29st1l).append("</td>").
-                                            append("<td valign='top' align='center'>").append(h29st1p).append("</td>").
-                                            append("<td valign='top' align='center'>").append(t1s4l).append("</td>").
-                                            append("<td valign='top' align='center'>").append(t1s4p).append("</td>").
-                                            append("<td valign='top' align='center'>").append(t5s14l).append("</td>").
-                                            append("<td valign='top' align='center'>").append(t5s14p).append("</td>").
-                                            append("<td valign='top'>").
-                                                append("<table width='100%' border='0' align='center' cellpadding='0px' cellspacing='0' class='tbl_form'>");
+                                                    append("<td valign='top' align='center'>").append(i).append("</td>").
+                                                    append("<td valign='top'>").append(rsreg.getString("no_rkm_medis")).append("</td>").
+                                                    append("<td valign='top'>").append(rsreg.getString("nm_ibu")).append("</td>").
+                                                    append("<td valign='top'>").append(rsreg.getString("nm_pasien")).append("</td>").
+                                                    append("<td valign='top'>").append(rsreg.getString("almt_pj")).append("</td>").
+                                                    append("<td valign='top' align='center'>").append(rsreg.getString("tgl_lahir")).append("</td>").
+                                                    append("<td valign='top'>").append(rsreg.getString("tmp_lahir")).append("</td>").
+                                                    append("<td valign='top' align='center'>").append(rsreg.getString("stts_daftar").substring(0,1)).append("</td>").
+                                                    append("<td valign='top' align='center'>").append(h0s6l).append("</td>").
+                                                    append("<td valign='top' align='center'>").append(h0s6p).append("</td>").
+                                                    append("<td valign='top' align='center'>").append(h7s28l).append("</td>").
+                                                    append("<td valign='top' align='center'>").append(h7s28p).append("</td>").
+                                                    append("<td valign='top' align='center'>").append(h29st1l).append("</td>").
+                                                    append("<td valign='top' align='center'>").append(h29st1p).append("</td>").
+                                                    append("<td valign='top' align='center'>").append(t1s4l).append("</td>").
+                                                    append("<td valign='top' align='center'>").append(t1s4p).append("</td>").
+                                                    append("<td valign='top' align='center'>").append(t5s14l).append("</td>").
+                                                    append("<td valign='top' align='center'>").append(t5s14p).append("</td>").
+                                                    append("<td valign='top'>").
+                                                        append("<table width='100%' border='0' align='center' cellpadding='0px' cellspacing='0' class='tbl_form'>");
                                     pstindakandokter=koneksi.prepareStatement(
                                             "select jns_perawatan.nm_perawatan,rawat_jl_dr.biaya_rawat "+
                                             "from reg_periksa inner join rawat_jl_dr inner join jns_perawatan "+
@@ -888,9 +888,9 @@ public final class KeuanganRekapPoliAnak extends javax.swing.JDialog {
                                         rstindakandokter=pstindakandokter.executeQuery();
                                         while (rstindakandokter.next()) {
                                             htmlContent.append("<tr class='isi3'>").
-                                                                    append("<td valign='top' align='left' width='69%'>&nbsp;").append(rstindakandokter.getString("nm_perawatan")).append("</td>").
-                                                                    append("<td valign='top' align='right' width='30%'>").append(Valid.SetAngka(rstindakandokter.getDouble("biaya_rawat"))).append("</td>").
-                                                               append("</tr>");
+                                                            append("<td valign='top' align='left' width='69%'>&nbsp;").append(rstindakandokter.getString("nm_perawatan")).append("</td>").
+                                                            append("<td valign='top' align='right' width='30%'>").append(Valid.SetAngka(rstindakandokter.getDouble("biaya_rawat"))).append("</td>").
+                                                        append("</tr>");
                                         }
                                     } catch (Exception e) {
                                         System.out.println("keuangan.DlgRekapPoliAnak.tampil() : "+e);
@@ -919,41 +919,41 @@ public final class KeuanganRekapPoliAnak extends javax.swing.JDialog {
                                 }
                             }
                             htmlContent.append("<tr class='isi3'>").
-                                    append("<td valign='top' align='left' colspan='8'>Total : </td>").
-                                    append("<td valign='top' align='center'>").append(jmlh0s6l).append("</td>").
-                                    append("<td valign='top' align='center'>").append(jmlh0s6p).append("</td>").
-                                    append("<td valign='top' align='center'>").append(jmlh7s28l).append("</td>").
-                                    append("<td valign='top' align='center'>").append(jmlh7s28p).append("</td>").
-                                    append("<td valign='top' align='center'>").append(jmlh29st1l).append("</td>").
-                                    append("<td valign='top' align='center'>").append(jmlh29st1p).append("</td>").
-                                    append("<td valign='top' align='center'>").append(jmlt1s4l).append("</td>").
-                                    append("<td valign='top' align='center'>").append(jmlt1s4p).append("</td>").
-                                    append("<td valign='top' align='center'>").append(jmlt5s14l).append("</td>").
-                                    append("<td valign='top' align='center'>").append(jmlt5s14p).append("</td>").
-                                    append("<td valign='top' colspan='2'></td>").
-                                append("</tr>").
-                                append("<tr class='isi4'>").
-                                    append("<td valign='top' align='center'>&nbsp;</td>").
-                                    append("<td valign='top' align='center'></td>").
-                                    append("<td valign='top' align='center'></td>").
-                                    append("<td valign='top' align='center'></td>").
-                                    append("<td valign='top' align='center'></td>").
-                                    append("<td valign='top' align='center'></td>").
-                                    append("<td valign='top' align='center'></td>").
-                                    append("<td valign='top' align='center'></td>").
-                                    append("<td valign='top' align='center'></td>").
-                                    append("<td valign='top' align='center'></td>").
-                                    append("<td valign='top' align='center'></td>").
-                                    append("<td valign='top' align='center'></td>").
-                                    append("<td valign='top' align='center'></td>").
-                                    append("<td valign='top' align='center'></td>").
-                                    append("<td valign='top' align='center'></td>").
-                                    append("<td valign='top' align='center'></td>").
-                                    append("<td valign='top' align='center'></td>").
-                                    append("<td valign='top' align='center'></td>").
-                                    append("<td valign='top' align='center'></td>").
-                                    append("<td valign='top' align='center'></td>").
-                                append("</tr>"); 
+                                            append("<td valign='top' align='left' colspan='8'>Total : </td>").
+                                            append("<td valign='top' align='center'>").append(jmlh0s6l).append("</td>").
+                                            append("<td valign='top' align='center'>").append(jmlh0s6p).append("</td>").
+                                            append("<td valign='top' align='center'>").append(jmlh7s28l).append("</td>").
+                                            append("<td valign='top' align='center'>").append(jmlh7s28p).append("</td>").
+                                            append("<td valign='top' align='center'>").append(jmlh29st1l).append("</td>").
+                                            append("<td valign='top' align='center'>").append(jmlh29st1p).append("</td>").
+                                            append("<td valign='top' align='center'>").append(jmlt1s4l).append("</td>").
+                                            append("<td valign='top' align='center'>").append(jmlt1s4p).append("</td>").
+                                            append("<td valign='top' align='center'>").append(jmlt5s14l).append("</td>").
+                                            append("<td valign='top' align='center'>").append(jmlt5s14p).append("</td>").
+                                            append("<td valign='top' colspan='2'></td>").
+                                        append("</tr>").
+                                        append("<tr class='isi4'>").
+                                            append("<td valign='top' align='center'>&nbsp;</td>").
+                                            append("<td valign='top' align='center'></td>").
+                                            append("<td valign='top' align='center'></td>").
+                                            append("<td valign='top' align='center'></td>").
+                                            append("<td valign='top' align='center'></td>").
+                                            append("<td valign='top' align='center'></td>").
+                                            append("<td valign='top' align='center'></td>").
+                                            append("<td valign='top' align='center'></td>").
+                                            append("<td valign='top' align='center'></td>").
+                                            append("<td valign='top' align='center'></td>").
+                                            append("<td valign='top' align='center'></td>").
+                                            append("<td valign='top' align='center'></td>").
+                                            append("<td valign='top' align='center'></td>").
+                                            append("<td valign='top' align='center'></td>").
+                                            append("<td valign='top' align='center'></td>").
+                                            append("<td valign='top' align='center'></td>").
+                                            append("<td valign='top' align='center'></td>").
+                                            append("<td valign='top' align='center'></td>").
+                                            append("<td valign='top' align='center'></td>").
+                                            append("<td valign='top' align='center'></td>").
+                                        append("</tr>");
                             htmlContent.append("</table>").
                                 append("</tr>");                                                            
                         }                        
@@ -980,49 +980,49 @@ public final class KeuanganRekapPoliAnak extends javax.swing.JDialog {
             }
             if((ttlh0s6l+ttlh0s6p+ttlh7s28l+ttlh7s28p+ttlh29st1l+ttlh29st1p+ttlt1s4l+ttlt1s4p+ttlt5s14l+ttlt5s14p)>0){
                 htmlContent.append("<tr class='isi2'>").
-                        append("<td valign='top' align='left'> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>").
-                    append("</tr>").
-                    append("<tr class='isi2'>").
-                        append("<td valign='top' align='left'> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>").
-                    append("</tr>").
-                    append("<tr class='isi2'>").
-                        append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>").
-                            append("<tr class='isi3'>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='right' width='10%'>Usia : </td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='18%' colspan='2'>0-6 hari</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='18%' colspan='2'>7-28 hari</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='18%' colspan='2'>28-1 thn</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='18%' colspan='2'>1-4 thn</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='18%' colspan='2'>5-14 thn</td>").
+                                append("<td valign='top' align='left'> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>").
                             append("</tr>").
-                            append("<tr class='isi3'>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='right'>Jenis Kelamin :</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                            append("<tr class='isi2'>").
+                                append("<td valign='top' align='left'> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>").
                             append("</tr>").
-                            append("<tr class='isi3'>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='right'>Jumlah Total :</td>").
-                                append("<td valign='top' align='center'>").append(ttlh0s6l).append("</td>").
-                                append("<td valign='top' align='center'>").append(ttlh0s6p).append("</td>").
-                                append("<td valign='top' align='center'>").append(ttlh7s28l).append("</td>").
-                                append("<td valign='top' align='center'>").append(ttlh7s28p).append("</td>").
-                                append("<td valign='top' align='center'>").append(ttlh29st1l).append("</td>").
-                                append("<td valign='top' align='center'>").append(ttlh29st1p).append("</td>").
-                                append("<td valign='top' align='center'>").append(ttlt1s4l).append("</td>").
-                                append("<td valign='top' align='center'>").append(ttlt1s4p).append("</td>").
-                                append("<td valign='top' align='center'>").append(ttlt5s14l).append("</td>").
-                                append("<td valign='top' align='center'>").append(ttlt5s14p).append("</td>").
-                            append("</tr>").
-                         append("</table>").
-                    append("</tr>");
+                            append("<tr class='isi2'>").
+                                append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>").
+                                    append("<tr class='isi3'>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='right' width='10%'>Usia : </td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='18%' colspan='2'>0-6 hari</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='18%' colspan='2'>7-28 hari</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='18%' colspan='2'>28-1 thn</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='18%' colspan='2'>1-4 thn</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='18%' colspan='2'>5-14 thn</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi3'>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='right'>Jenis Kelamin :</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi3'>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='right'>Jumlah Total :</td>").
+                                        append("<td valign='top' align='center'>").append(ttlh0s6l).append("</td>").
+                                        append("<td valign='top' align='center'>").append(ttlh0s6p).append("</td>").
+                                        append("<td valign='top' align='center'>").append(ttlh7s28l).append("</td>").
+                                        append("<td valign='top' align='center'>").append(ttlh7s28p).append("</td>").
+                                        append("<td valign='top' align='center'>").append(ttlh29st1l).append("</td>").
+                                        append("<td valign='top' align='center'>").append(ttlh29st1p).append("</td>").
+                                        append("<td valign='top' align='center'>").append(ttlt1s4l).append("</td>").
+                                        append("<td valign='top' align='center'>").append(ttlt1s4p).append("</td>").
+                                        append("<td valign='top' align='center'>").append(ttlt5s14l).append("</td>").
+                                        append("<td valign='top' align='center'>").append(ttlt5s14p).append("</td>").
+                                    append("</tr>").
+                                append("</table>").
+                            append("</tr>");
             } 
             LoadHTML.setText(
                     "<html>"+

@@ -1256,34 +1256,34 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
         jLabel281 = new widget.Label();
         PorsiMakan = new widget.TextBox();
         jLabel282 = new widget.Label();
-        jLabel284 = new widget.Label();
         jLabel283 = new widget.Label();
+        jLabel284 = new widget.Label();
         PergerakanSendi = new widget.TextBox();
         jLabel285 = new widget.Label();
         KekuatanOtot = new widget.TextBox();
         jLabel286 = new widget.Label();
         KelainanEkstremitas = new widget.TextBox();
-        jLabel288 = new widget.Label();
         jLabel287 = new widget.Label();
         KelainanTulangBelakang = new widget.TextBox();
+        jLabel288 = new widget.Label();
         jLabel289 = new widget.Label();
         Fraktur = new widget.TextBox();
         jLabel290 = new widget.Label();
         TraksiSpalkGips = new widget.TextBox();
         jLabel291 = new widget.Label();
-        jLabel292 = new widget.Label();
         SindromKompartemen = new widget.TextBox();
+        jLabel292 = new widget.Label();
         jLabel293 = new widget.Label();
         Kulit = new widget.TextBox();
         jLabel294 = new widget.Label();
         Dekubitus = new widget.TextBox();
         jLabel295 = new widget.Label();
-        jLabel296 = new widget.Label();
         Luka = new widget.TextBox();
+        jLabel296 = new widget.Label();
         jLabel297 = new widget.Label();
         jLabel298 = new widget.Label();
-        jLabel299 = new widget.Label();
         Hipoglikemia = new widget.TextBox();
+        jLabel299 = new widget.Label();
         jLabel300 = new widget.Label();
         Hiperglikemia = new widget.TextBox();
         jSeparator8 = new javax.swing.JSeparator();
@@ -4189,16 +4189,16 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
         FormInput.add(jLabel282);
         jLabel282.setBounds(44, 1420, 230, 23);
 
+        jLabel283.setText(":");
+        jLabel283.setName("jLabel283"); // NOI18N
+        FormInput.add(jLabel283);
+        jLabel283.setBounds(0, 1440, 191, 23);
+
         jLabel284.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel284.setText("Pergerakan Sendi");
         jLabel284.setName("jLabel284"); // NOI18N
         FormInput.add(jLabel284);
         jLabel284.setBounds(99, 1440, 100, 23);
-
-        jLabel283.setText(":");
-        jLabel283.setName("jLabel283"); // NOI18N
-        FormInput.add(jLabel283);
-        jLabel283.setBounds(0, 1440, 191, 23);
 
         PergerakanSendi.setFocusTraversalPolicyProvider(true);
         PergerakanSendi.setName("PergerakanSendi"); // NOI18N
@@ -4240,16 +4240,10 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
         FormInput.add(KelainanEkstremitas);
         KelainanEkstremitas.setBounds(719, 1440, 135, 23);
 
-        jLabel288.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel288.setText("Kelainan Tulang Belakang");
-        jLabel288.setName("jLabel288"); // NOI18N
-        FormInput.add(jLabel288);
-        jLabel288.setBounds(99, 1470, 127, 23);
-
         jLabel287.setText(":");
         jLabel287.setName("jLabel287"); // NOI18N
         FormInput.add(jLabel287);
-        jLabel287.setBounds(0, 1470, 232, 23);
+        jLabel287.setBounds(0, 1470, 231, 23);
 
         KelainanTulangBelakang.setFocusTraversalPolicyProvider(true);
         KelainanTulangBelakang.setName("KelainanTulangBelakang"); // NOI18N
@@ -4259,7 +4253,13 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
             }
         });
         FormInput.add(KelainanTulangBelakang);
-        KelainanTulangBelakang.setBounds(236, 1470, 140, 23);
+        KelainanTulangBelakang.setBounds(235, 1470, 140, 23);
+
+        jLabel288.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel288.setText("Kelainan Tulang Belakang");
+        jLabel288.setName("jLabel288"); // NOI18N
+        FormInput.add(jLabel288);
+        jLabel288.setBounds(99, 1470, 140, 23);
 
         jLabel289.setText("Fraktur :");
         jLabel289.setName("jLabel289"); // NOI18N
@@ -4294,13 +4294,7 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
         jLabel291.setText(":");
         jLabel291.setName("jLabel291"); // NOI18N
         FormInput.add(jLabel291);
-        jLabel291.setBounds(0, 1500, 219, 23);
-
-        jLabel292.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel292.setText("Sindrom Kompartemen");
-        jLabel292.setName("jLabel292"); // NOI18N
-        FormInput.add(jLabel292);
-        jLabel292.setBounds(99, 1500, 114, 23);
+        jLabel291.setBounds(0, 1500, 217, 23);
 
         SindromKompartemen.setFocusTraversalPolicyProvider(true);
         SindromKompartemen.setName("SindromKompartemen"); // NOI18N
@@ -4310,7 +4304,13 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
             }
         });
         FormInput.add(SindromKompartemen);
-        SindromKompartemen.setBounds(223, 1500, 160, 23);
+        SindromKompartemen.setBounds(221, 1500, 160, 23);
+
+        jLabel292.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel292.setText("Sindrom Kompartemen");
+        jLabel292.setName("jLabel292"); // NOI18N
+        FormInput.add(jLabel292);
+        jLabel292.setBounds(99, 1500, 130, 23);
 
         jLabel293.setText("Kulit :");
         jLabel293.setName("jLabel293"); // NOI18N
@@ -4345,13 +4345,7 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
         jLabel295.setText(":");
         jLabel295.setName("jLabel295"); // NOI18N
         FormInput.add(jLabel295);
-        jLabel295.setBounds(0, 1530, 130, 23);
-
-        jLabel296.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel296.setText("Luka");
-        jLabel296.setName("jLabel296"); // NOI18N
-        FormInput.add(jLabel296);
-        jLabel296.setBounds(99, 1530, 25, 23);
+        jLabel295.setBounds(0, 1530, 128, 23);
 
         Luka.setFocusTraversalPolicyProvider(true);
         Luka.setName("Luka"); // NOI18N
@@ -4361,7 +4355,13 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
             }
         });
         FormInput.add(Luka);
-        Luka.setBounds(134, 1530, 249, 23);
+        Luka.setBounds(132, 1530, 249, 23);
+
+        jLabel296.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel296.setText("Luka");
+        jLabel296.setName("jLabel296"); // NOI18N
+        FormInput.add(jLabel296);
+        jLabel296.setBounds(99, 1530, 40, 23);
 
         jLabel297.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel297.setText("Sistem Endokrin :");
@@ -4374,12 +4374,6 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
         FormInput.add(jLabel298);
         jLabel298.setBounds(0, 1580, 169, 23);
 
-        jLabel299.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel299.setText("Hipoglikemia");
-        jLabel299.setName("jLabel299"); // NOI18N
-        FormInput.add(jLabel299);
-        jLabel299.setBounds(99, 1580, 64, 23);
-
         Hipoglikemia.setFocusTraversalPolicyProvider(true);
         Hipoglikemia.setName("Hipoglikemia"); // NOI18N
         Hipoglikemia.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -4388,12 +4382,18 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
             }
         });
         FormInput.add(Hipoglikemia);
-        Hipoglikemia.setBounds(173, 1580, 280, 23);
+        Hipoglikemia.setBounds(173, 1580, 285, 23);
+
+        jLabel299.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel299.setText("Hipoglikemia");
+        jLabel299.setName("jLabel299"); // NOI18N
+        FormInput.add(jLabel299);
+        jLabel299.setBounds(99, 1580, 80, 23);
 
         jLabel300.setText("Hiperglikemia :");
         jLabel300.setName("jLabel300"); // NOI18N
         FormInput.add(jLabel300);
-        jLabel300.setBounds(460, 1580, 81, 23);
+        jLabel300.setBounds(484, 1580, 81, 23);
 
         Hiperglikemia.setFocusTraversalPolicyProvider(true);
         Hiperglikemia.setName("Hiperglikemia"); // NOI18N
@@ -4403,7 +4403,7 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
             }
         });
         FormInput.add(Hiperglikemia);
-        Hiperglikemia.setBounds(550, 1580, 280, 23);
+        Hiperglikemia.setBounds(569, 1580, 285, 23);
 
         jSeparator8.setBackground(new java.awt.Color(239, 244, 234));
         jSeparator8.setForeground(new java.awt.Color(239, 244, 234));

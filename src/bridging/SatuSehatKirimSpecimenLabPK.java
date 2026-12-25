@@ -445,42 +445,42 @@ public final class SatuSehatKirimSpecimenLabPK extends javax.swing.JDialog {
         try{
             htmlContent = new StringBuilder();
             htmlContent.append("<tr class='isi2'>").
-                    append("<td valign='top' colspan='12' align='center'>").
-                        append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                        append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                        append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                        append("<font size='2' face='Tahoma'>DATA PENGIRIMAN SATU SEHAT SPECIMEN LAB PK<br><br></font>").
-                    append("</td>").
-                append("</tr>").
-                append("<tr class='isi'>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.KTP Pasien</b></td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Permintaan</b></td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl & Jam Sampel</b></td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Detail Pemeriksaan</b></td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Lab Code</b></td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Lab System</b></td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Lab Display</b></td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Service Request</b></td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Specimen</b></td>").
-                append("</tr>");
+                            append("<td valign='top' colspan='12' align='center'>").
+                                append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                append("<font size='2' face='Tahoma'>DATA PENGIRIMAN SATU SEHAT SPECIMEN LAB PK<br><br></font>").
+                            append("</td>").
+                        append("</tr>").
+                        append("<tr class='isi'>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.KTP Pasien</b></td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Permintaan</b></td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl & Jam Sampel</b></td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Detail Pemeriksaan</b></td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Lab Code</b></td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Lab System</b></td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Lab Display</b></td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Service Request</b></td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Specimen</b></td>").
+                        append("</tr>");
             for (i = 0; i < tabMode.getRowCount(); i++) {
                 htmlContent.append("<tr class='isi'>").
-                        append("<td valign='top'>").append(tbObat.getValueAt(i,1).toString()).append("</td>").
-                        append("<td valign='top'>").append(tbObat.getValueAt(i,2).toString()).append("</td>").
-                        append("<td valign='top'>").append(tbObat.getValueAt(i,3).toString()).append("</td>").
-                        append("<td valign='top'>").append(tbObat.getValueAt(i,4).toString()).append("</td>").
-                        append("<td valign='top'>").append(tbObat.getValueAt(i,5).toString()).append("</td>").
-                        append("<td valign='top'>").append(tbObat.getValueAt(i,6).toString()).append("</td>").
-                        append("<td valign='top'>").append(tbObat.getValueAt(i,7).toString()).append("</td>").
-                        append("<td valign='top'>").append(tbObat.getValueAt(i,8).toString()).append("</td>").
-                        append("<td valign='top'>").append(tbObat.getValueAt(i,9).toString()).append("</td>").
-                        append("<td valign='top'>").append(tbObat.getValueAt(i,10).toString()).append("</td>").
-                        append("<td valign='top'>").append(tbObat.getValueAt(i,11).toString()).append("</td>").
-                        append("<td valign='top'>").append(tbObat.getValueAt(i,13).toString()).append("</td>").
-                    append("</tr>");
+                                append("<td valign='top'>").append(tbObat.getValueAt(i,1).toString()).append("</td>").
+                                append("<td valign='top'>").append(tbObat.getValueAt(i,2).toString()).append("</td>").
+                                append("<td valign='top'>").append(tbObat.getValueAt(i,3).toString()).append("</td>").
+                                append("<td valign='top'>").append(tbObat.getValueAt(i,4).toString()).append("</td>").
+                                append("<td valign='top'>").append(tbObat.getValueAt(i,5).toString()).append("</td>").
+                                append("<td valign='top'>").append(tbObat.getValueAt(i,6).toString()).append("</td>").
+                                append("<td valign='top'>").append(tbObat.getValueAt(i,7).toString()).append("</td>").
+                                append("<td valign='top'>").append(tbObat.getValueAt(i,8).toString()).append("</td>").
+                                append("<td valign='top'>").append(tbObat.getValueAt(i,9).toString()).append("</td>").
+                                append("<td valign='top'>").append(tbObat.getValueAt(i,10).toString()).append("</td>").
+                                append("<td valign='top'>").append(tbObat.getValueAt(i,11).toString()).append("</td>").
+                                append("<td valign='top'>").append(tbObat.getValueAt(i,13).toString()).append("</td>").
+                            append("</tr>");
             }
             LoadHTML.setText(
                 "<html>"+

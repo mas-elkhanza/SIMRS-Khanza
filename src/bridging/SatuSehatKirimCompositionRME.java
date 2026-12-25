@@ -44953,9 +44953,9 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     rs.beforeFirst();
                     while(rs.next()){
                         htmlContent.append("<tr class='isi'>").
-                                    append("<td valign='middle'>").append(rs.getString("nama_pemeriksaan")).append("</td>").
-                                    append("<td valign='middle' bgcolor='#AA0000' color='ffffff'>").
-                                    append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0'>");
+                                        append("<td valign='middle'>").append(rs.getString("nama_pemeriksaan")).append("</td>").
+                                        append("<td valign='middle' bgcolor='#AA0000' color='ffffff'>").
+                                            append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0'>");
                         ps2=koneksi.prepareStatement(
                             "select data_triase_igddetail_skala1.id_observation_skala1,master_triase_skala1.pengkajian_skala1 from master_triase_skala1 inner join data_triase_igddetail_skala1 "+
                             "on master_triase_skala1.kode_skala1=data_triase_igddetail_skala1.kode_skala1 where master_triase_skala1.kode_pemeriksaan=? and data_triase_igddetail_skala1.no_rawat=? "+
@@ -45016,9 +45016,9 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                         rs.beforeFirst();
                         while(rs.next()){
                             htmlContent.append("<tr class='isi'>").
-                                        append("<td valign='middle'>").append(rs.getString("nama_pemeriksaan")).append("</td>").
-                                        append("<td valign='middle' bgcolor='#FF0000' color='ffffff'>").
-                                        append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0'>");
+                                            append("<td valign='middle'>").append(rs.getString("nama_pemeriksaan")).append("</td>").
+                                            append("<td valign='middle' bgcolor='#FF0000' color='ffffff'>").
+                                                append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0'>");
                             ps2=koneksi.prepareStatement(
                                 "select data_triase_igddetail_skala2.id_observation_skala2,master_triase_skala2.pengkajian_skala2 from master_triase_skala2 inner join data_triase_igddetail_skala2 "+
                                 "on master_triase_skala2.kode_skala2=data_triase_igddetail_skala2.kode_skala2 where master_triase_skala2.kode_pemeriksaan=? and data_triase_igddetail_skala2.no_rawat=? "+
@@ -45094,9 +45094,9 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     rs.beforeFirst();
                     while(rs.next()){
                         htmlContent.append("<tr class='isi'>").
-                                    append("<td valign='middle'>").append(rs.getString("nama_pemeriksaan")).append("</td>").
-                                    append("<td valign='middle' bgcolor='#C8C800' color='ffffff'>").
-                                    append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0'>");
+                                        append("<td valign='middle'>").append(rs.getString("nama_pemeriksaan")).append("</td>").
+                                        append("<td valign='middle' bgcolor='#C8C800' color='ffffff'>").
+                                            append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0'>");
                         ps2=koneksi.prepareStatement(
                             "select data_triase_igddetail_skala3.id_observation_skala3,master_triase_skala3.pengkajian_skala3 from master_triase_skala3 inner join data_triase_igddetail_skala3 "+
                             "on master_triase_skala3.kode_skala3=data_triase_igddetail_skala3.kode_skala3 where master_triase_skala3.kode_pemeriksaan=? and data_triase_igddetail_skala3.no_rawat=? "+
@@ -45157,9 +45157,9 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                         rs.beforeFirst();
                         while(rs.next()){
                             htmlContent.append("<tr class='isi'>").
-                                        append("<td valign='middle'>").append(rs.getString("nama_pemeriksaan")).append("</td>").
-                                        append("<td valign='middle' bgcolor='#00AA00' color='ffffff'>").
-                                        append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0'>");
+                                            append("<td valign='middle'>").append(rs.getString("nama_pemeriksaan")).append("</td>").
+                                            append("<td valign='middle' bgcolor='#00AA00' color='ffffff'>").
+                                                append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0'>");
                             ps2=koneksi.prepareStatement(
                                 "select data_triase_igddetail_skala4.id_observation_skala4,master_triase_skala4.pengkajian_skala4 from master_triase_skala4 inner join data_triase_igddetail_skala4 "+
                                 "on master_triase_skala4.kode_skala4=data_triase_igddetail_skala4.kode_skala4 where master_triase_skala4.kode_pemeriksaan=? and data_triase_igddetail_skala4.no_rawat=? "+
@@ -45220,9 +45220,9 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                         rs.beforeFirst();
                         while(rs.next()){
                             htmlContent.append("<tr class='isi'>").
-                                        append("<td valign='middle'>").append(rs.getString("nama_pemeriksaan")).append("</td>").
-                                        append("<td valign='middle' bgcolor='#969696' color='ffffff'>").
-                                        append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0'>");
+                                            append("<td valign='middle'>").append(rs.getString("nama_pemeriksaan")).append("</td>").
+                                            append("<td valign='middle' bgcolor='#969696' color='ffffff'>").
+                                                append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0'>");
                             ps2=koneksi.prepareStatement(
                                 "select data_triase_igddetail_skala5.id_observation_skala5,master_triase_skala5.pengkajian_skala5 from master_triase_skala5 inner join data_triase_igddetail_skala5 "+
                                 "on master_triase_skala5.kode_skala5=data_triase_igddetail_skala5.kode_skala5 where master_triase_skala5.kode_pemeriksaan=? and data_triase_igddetail_skala5.no_rawat=? "+
@@ -45296,9 +45296,9 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     rs.beforeFirst();
                     while(rs.next()){
                         htmlContent.append("<tr class='isi'>").
-                                    append("<td valign='middle'>").append(rs.getString("nama_masalah")).append("<br>").append(rs.getString("id_condition_masalah")).append("</td>").
-                                    append("<td valign='top'>").
-                                    append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0'>");
+                                        append("<td valign='middle'>").append(rs.getString("nama_masalah")).append("<br>").append(rs.getString("id_condition_masalah")).append("</td>").
+                                        append("<td valign='top'>").
+                                            append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0'>");
                         ps2=koneksi.prepareStatement(
                             "select master_rencana_keperawatan_igd.rencana_keperawatan,penilaian_awal_keperawatan_ralan_rencana_igd.id_careplan_rencana "+
                             "from penilaian_awal_keperawatan_ralan_rencana_igd inner join master_rencana_keperawatan_igd on penilaian_awal_keperawatan_ralan_rencana_igd.kode_rencana=master_rencana_keperawatan_igd.kode_rencana "+
@@ -45448,9 +45448,9 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     rs.beforeFirst();
                     while(rs.next()){
                         htmlContent.append("<tr class='isi'>").
-                                    append("<td valign='middle'>").append(rs.getString("nama_masalah")).append("<br>").append(rs.getString("id_condition_masalah")).append("</td>").
-                                    append("<td valign='top'>").
-                                    append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0'>");
+                                        append("<td valign='middle'>").append(rs.getString("nama_masalah")).append("<br>").append(rs.getString("id_condition_masalah")).append("</td>").
+                                        append("<td valign='top'>").
+                                            append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0'>");
                         ps2=koneksi.prepareStatement(
                             "select master_rencana_keperawatan.rencana_keperawatan,penilaian_awal_keperawatan_ralan_rencana.id_careplan_rencana "+
                             "from penilaian_awal_keperawatan_ralan_rencana inner join master_rencana_keperawatan on penilaian_awal_keperawatan_ralan_rencana.kode_rencana=master_rencana_keperawatan.kode_rencana "+
@@ -45598,9 +45598,9 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     rs.beforeFirst();
                     while(rs.next()){
                         htmlContent.append("<tr class='isi'>").
-                                    append("<td valign='middle'>").append(rs.getString("nama_masalah")).append("<br>").append(rs.getString("id_condition_masalah")).append("</td>").
-                                    append("<td valign='top'>").
-                                    append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0'>");
+                                        append("<td valign='middle'>").append(rs.getString("nama_masalah")).append("<br>").append(rs.getString("id_condition_masalah")).append("</td>").
+                                        append("<td valign='top'>").
+                                            append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0'>");
                         ps2=koneksi.prepareStatement(
                             "select master_rencana_keperawatan_gigi.rencana_keperawatan,penilaian_awal_keperawatan_ralan_rencana_gigi.id_careplan_rencana "+
                             "from penilaian_awal_keperawatan_ralan_rencana_gigi inner join master_rencana_keperawatan_gigi on penilaian_awal_keperawatan_ralan_rencana_gigi.kode_rencana=master_rencana_keperawatan_gigi.kode_rencana "+
@@ -45759,9 +45759,9 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     rs.beforeFirst();
                     while(rs.next()){
                         htmlContent.append("<tr class='isi'>").
-                                    append("<td valign='middle'>").append(rs.getString("nama_masalah")).append("<br>").append(rs.getString("id_condition_masalah")).append("</td>").
-                                    append("<td valign='top'>").
-                                    append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0'>");
+                                        append("<td valign='middle'>").append(rs.getString("nama_masalah")).append("<br>").append(rs.getString("id_condition_masalah")).append("</td>").
+                                        append("<td valign='top'>").
+                                            append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0'>");
                         ps2=koneksi.prepareStatement(
                             "select master_rencana_keperawatan_anak.rencana_keperawatan,penilaian_awal_keperawatan_ralan_rencana_anak.id_careplan_rencana "+
                             "from penilaian_awal_keperawatan_ralan_rencana_anak inner join master_rencana_keperawatan_anak on penilaian_awal_keperawatan_ralan_rencana_anak.kode_rencana=master_rencana_keperawatan_anak.kode_rencana "+
@@ -45925,9 +45925,9 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                         append("</tr>");
             htmlContent.append("<tr class='isi'>").
                             append("<td valign='top'>").append(tbAwalKeperawatanKandungan.getValueAt(tbAwalKeperawatanKandungan.getSelectedRow(),159).toString()).append("<br>").
-                            append(tbAwalKeperawatanKandungan.getValueAt(tbAwalKeperawatanKandungan.getSelectedRow(),160).toString()).append("</td>").
+                                append(tbAwalKeperawatanKandungan.getValueAt(tbAwalKeperawatanKandungan.getSelectedRow(),160).toString()).append("</td>").
                             append("<td valign='top'>").append(tbAwalKeperawatanKandungan.getValueAt(tbAwalKeperawatanKandungan.getSelectedRow(),161).toString()).append("<br>").
-                            append(tbAwalKeperawatanKandungan.getValueAt(tbAwalKeperawatanKandungan.getSelectedRow(),162).toString()).append("</td>").
+                                append(tbAwalKeperawatanKandungan.getValueAt(tbAwalKeperawatanKandungan.getSelectedRow(),162).toString()).append("</td>").
                         append("</tr>");
 
             LoadHTMLAwalKeperawatanKandungan.setText(
@@ -46063,9 +46063,9 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     rs.beforeFirst();
                     while(rs.next()){
                         htmlContent.append("<tr class='isi'>").
-                                    append("<td valign='middle'>").append(rs.getString("nama_masalah")).append("<br>").append(rs.getString("id_condition_masalah")).append("</td>").
-                                    append("<td valign='top'>").
-                                    append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0'>");
+                                        append("<td valign='middle'>").append(rs.getString("nama_masalah")).append("<br>").append(rs.getString("id_condition_masalah")).append("</td>").
+                                        append("<td valign='top'>").
+                                            append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0'>");
                         ps2=koneksi.prepareStatement(
                             "select master_rencana_keperawatan_psikiatri.rencana_keperawatan,penilaian_awal_keperawatan_ralan_rencana_psikiatri.id_careplan_rencana "+
                             "from penilaian_awal_keperawatan_ralan_rencana_psikiatri inner join master_rencana_keperawatan_psikiatri on penilaian_awal_keperawatan_ralan_rencana_psikiatri.kode_rencana=master_rencana_keperawatan_psikiatri.kode_rencana "+
@@ -46235,9 +46235,9 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     rs.beforeFirst();
                     while(rs.next()){
                         htmlContent.append("<tr class='isi'>").
-                                    append("<td valign='middle'>").append(rs.getString("nama_masalah")).append("<br>").append(rs.getString("id_condition_masalah")).append("</td>").
-                                    append("<td valign='top'>").
-                                    append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0'>");
+                                        append("<td valign='middle'>").append(rs.getString("nama_masalah")).append("<br>").append(rs.getString("id_condition_masalah")).append("</td>").
+                                        append("<td valign='top'>").
+                                            append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0'>");
                         ps2=koneksi.prepareStatement(
                             "select master_rencana_keperawatan_geriatri.rencana_keperawatan,penilaian_awal_keperawatan_ralan_rencana_geriatri.id_careplan_rencana "+
                             "from penilaian_awal_keperawatan_ralan_rencana_geriatri inner join master_rencana_keperawatan_geriatri on penilaian_awal_keperawatan_ralan_rencana_geriatri.kode_rencana=master_rencana_keperawatan_geriatri.kode_rencana "+
@@ -48848,9 +48848,9 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     rs.beforeFirst();
                     while(rs.next()){
                         htmlContent.append("<tr class='isi'>").
-                                    append("<td valign='middle'>").append(rs.getString("nama_masalah")).append("<br>").append(rs.getString("id_condition_masalah")).append("</td>").
-                                    append("<td valign='top'>").
-                                    append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0'>");
+                                        append("<td valign='middle'>").append(rs.getString("nama_masalah")).append("<br>").append(rs.getString("id_condition_masalah")).append("</td>").
+                                        append("<td valign='top'>").
+                                            append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0'>");
                         ps2=koneksi.prepareStatement(
                             "select master_rencana_keperawatan.rencana_keperawatan,penilaian_awal_keperawatan_ranap_rencana.id_careplan_rencana "+
                             "from penilaian_awal_keperawatan_ranap_rencana inner join master_rencana_keperawatan on penilaian_awal_keperawatan_ranap_rencana.kode_rencana=master_rencana_keperawatan.kode_rencana "+
@@ -49115,9 +49115,9 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                         append("</tr>");
             htmlContent.append("<tr class='isi'>").
                             append("<td valign='top'>").append(tbAwalKeperawatanKandunganRanap.getValueAt(tbAwalKeperawatanKandunganRanap.getSelectedRow(),222).toString()).append("<br>").
-                            append(tbAwalKeperawatanKandunganRanap.getValueAt(tbAwalKeperawatanKandunganRanap.getSelectedRow(),223).toString()).append("</td>").
+                                append(tbAwalKeperawatanKandunganRanap.getValueAt(tbAwalKeperawatanKandunganRanap.getSelectedRow(),223).toString()).append("</td>").
                             append("<td valign='top'>").append(tbAwalKeperawatanKandunganRanap.getValueAt(tbAwalKeperawatanKandunganRanap.getSelectedRow(),224).toString()).append("<br>").
-                            append(tbAwalKeperawatanKandunganRanap.getValueAt(tbAwalKeperawatanKandunganRanap.getSelectedRow(),225).toString()).append("</td>").
+                                append(tbAwalKeperawatanKandunganRanap.getValueAt(tbAwalKeperawatanKandunganRanap.getSelectedRow(),225).toString()).append("</td>").
                         append("</tr>");
 
             LoadHTMLAwalKeperawatanKandunganRanap.setText(
@@ -49579,9 +49579,9 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     rs.beforeFirst();
                     while(rs.next()){
                         htmlContent.append("<tr class='isi'>").
-                                    append("<td valign='middle'>").append(rs.getString("nama_masalah")).append("<br>").append(rs.getString("id_condition_masalah")).append("</td>").
-                                    append("<td valign='top'>").
-                                    append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0'>");
+                                        append("<td valign='middle'>").append(rs.getString("nama_masalah")).append("<br>").append(rs.getString("id_condition_masalah")).append("</td>").
+                                        append("<td valign='top'>").
+                                            append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0'>");
                         ps2=koneksi.prepareStatement(
                             "select master_rencana_keperawatan_anak.rencana_keperawatan,penilaian_awal_keperawatan_ranap_bayi_rencana.id_careplan_rencana "+
                             "from penilaian_awal_keperawatan_ranap_bayi_rencana inner join master_rencana_keperawatan_anak on penilaian_awal_keperawatan_ranap_bayi_rencana.kode_rencana=master_rencana_keperawatan_anak.kode_rencana "+
@@ -59759,9 +59759,9 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     rs.beforeFirst();
                     while(rs.next()){
                         htmlContent.append("<tr class='isi'>").
-                                    append("<td valign='middle'>").append(rs.getString("nama_masalah")).append("<br>").append(rs.getString("id_condition_masalah")).append("</td>").
-                                    append("<td valign='top'>").
-                                    append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0'>");
+                                        append("<td valign='middle'>").append(rs.getString("nama_masalah")).append("<br>").append(rs.getString("id_condition_masalah")).append("</td>").
+                                        append("<td valign='top'>").
+                                            append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0'>");
                         ps2=koneksi.prepareStatement(
                             "select master_rencana_keperawatan_intensif.rencana_keperawatan,penilaian_awal_keperawatan_intensif_dewasa_rencana.id_careplan_rencana "+
                             "from penilaian_awal_keperawatan_intensif_dewasa_rencana inner join master_rencana_keperawatan_intensif on penilaian_awal_keperawatan_intensif_dewasa_rencana.kode_rencana=master_rencana_keperawatan_intensif.kode_rencana "+
@@ -60028,9 +60028,9 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     rs.beforeFirst();
                     while(rs.next()){
                         htmlContent.append("<tr class='isi'>").
-                                    append("<td valign='middle'>").append(rs.getString("nama_masalah")).append("<br>").append(rs.getString("id_condition_masalah")).append("</td>").
-                                    append("<td valign='top'>").
-                                    append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0'>");
+                                        append("<td valign='middle'>").append(rs.getString("nama_masalah")).append("<br>").append(rs.getString("id_condition_masalah")).append("</td>").
+                                        append("<td valign='top'>").
+                                            append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0'>");
                         ps2=koneksi.prepareStatement(
                             "select master_rencana_keperawatan_intensif_anak.rencana_keperawatan,penilaian_awal_keperawatan_intensif_anak_rencana.id_careplan_rencana "+
                             "from penilaian_awal_keperawatan_intensif_anak_rencana inner join master_rencana_keperawatan_intensif_anak on penilaian_awal_keperawatan_intensif_anak_rencana.kode_rencana=master_rencana_keperawatan_intensif_anak.kode_rencana "+

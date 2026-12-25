@@ -42562,7 +42562,7 @@ CREATE TABLE `skrining_pneumonia_severity_index` (
   `nilai_hematokrit` tinyint(4) DEFAULT NULL,
   `total_skor` int(4) DEFAULT NULL,
   `kelas` enum('I','II','III','IV','V') DEFAULT NULL,
-  `skor_interpretasi` enum('Ditentukan Algoritma Awal','?70','71–90','91–130','>130') DEFAULT NULL,
+  `skor_interpretasi` enum('Ditentukan Algoritma Awal','<=70','71–90','91–130','>130') DEFAULT NULL,
   `mortalitas` enum('<0.4%','~0.6%','~2.8%','~8–9%','~27–30%') DEFAULT NULL,
   `rekomendasi` enum('Rawat Jalan','Observasi/Rawat Inap Singkat','Rawat Inap','Rawat Inap, Pertimbangkan ICU') DEFAULT NULL,
   `nip` varchar(20) NOT NULL,
@@ -51347,4 +51347,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-25 19:48:02
+-- Dump completed on 2026-12-25 20:34:25

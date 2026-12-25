@@ -617,34 +617,34 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
         try {
             StringBuilder htmlContent = new StringBuilder();
             htmlContent.append("<tr class='isi'>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='2%' rowspan='2'>No.</td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='4%' rowspan='2'>No.R.M</td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%' rowspan='2'>Nama Pasien</td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%' rowspan='2'>Tanggal</td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%' colspan='4'>Hari Pemasangan</td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='20%' colspan='8'>Infeksi</td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='3%' rowspan='2'>Deku</td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='24%' colspan='3'>Hasil Kultur</td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='8%' rowspan='2'>Antibiotik</td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%' rowspan='2'>Kamar/Bangsal</td>").
-                append("</tr>").
-                append("<tr class='isi'>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>ETT</td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>CVL</td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>IVL</td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>UC</td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>VAP</td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>IAD</td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Pleb</td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>ISK</td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>ILO</td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>HAP</td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Tinea</td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Scabies</td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Sputum</td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Darah</td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Urine</td>").
-                append("</tr>");     
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='2%' rowspan='2'>No.</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='4%' rowspan='2'>No.R.M</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%' rowspan='2'>Nama Pasien</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%' rowspan='2'>Tanggal</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%' colspan='4'>Hari Pemasangan</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='20%' colspan='8'>Infeksi</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='3%' rowspan='2'>Deku</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='24%' colspan='3'>Hasil Kultur</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='8%' rowspan='2'>Antibiotik</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%' rowspan='2'>Kamar/Bangsal</td>").
+                        append("</tr>").
+                        append("<tr class='isi'>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'>ETT</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'>CVL</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'>IVL</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'>UC</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'>VAP</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'>IAD</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Pleb</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'>ISK</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'>ILO</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'>HAP</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Tinea</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Scabies</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Sputum</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Darah</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Urine</td>").
+                        append("</tr>");
             ps=koneksi.prepareStatement(
                 "select data_HAIs.tanggal,data_HAIs.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,"+
                 "data_HAIs.ETT,data_HAIs.CVL,data_HAIs.IVL,data_HAIs.UC,data_HAIs.VAP,data_HAIs.IAD,"+
@@ -714,53 +714,53 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                     jmlTinea=jmlTinea+rs.getInt("Tinea");
                     jmlScabies=jmlScabies+rs.getInt("Scabies");
                     htmlContent.append("<tr class='isi'>").
-                            append("<td valign='middle' align='center'>").append(i).append("</td>").
-                            append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
-                            append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
-                            append("<td valign='middle' align='center'>").append(rs.getString("tanggal")).append("</td>").
-                            append("<td valign='middle' align='center'>").append(rs.getString("ETT")).append("</td>").
-                            append("<td valign='middle' align='center'>").append(rs.getString("CVL")).append("</td>").
-                            append("<td valign='middle' align='center'>").append(rs.getString("IVL")).append("</td>").
-                            append("<td valign='middle' align='center'>").append(rs.getString("UC")).append("</td>").
-                            append("<td valign='middle' align='center'>").append(rs.getString("VAP")).append("</td>").
-                            append("<td valign='middle' align='center'>").append(rs.getString("IAD")).append("</td>").
-                            append("<td valign='middle' align='center'>").append(rs.getString("PLEB")).append("</td>").
-                            append("<td valign='middle' align='center'>").append(rs.getString("ISK")).append("</td>").
-                            append("<td valign='middle' align='center'>").append(rs.getString("ILO")).append("</td>").
-                            append("<td valign='middle' align='center'>").append(rs.getString("HAP")).append("</td>").
-                            append("<td valign='middle' align='center'>").append(rs.getString("Tinea")).append("</td>").
-                            append("<td valign='middle' align='center'>").append(rs.getString("Scabies")).append("</td>").
-                            append("<td valign='middle' align='center'>").append(rs.getString("DEKU")).append("</td>").
-                            append("<td valign='middle' align='left'>").append(rs.getString("SPUTUM")).append("</td>").
-                            append("<td valign='middle' align='left'>").append(rs.getString("DARAH")).append("</td>").
-                            append("<td valign='middle' align='left'>").append(rs.getString("URINE")).append("</td>").
-                            append("<td valign='middle' align='left'>").append(rs.getString("ANTIBIOTIK")).append("</td>").
-                            append("<td valign='middle' align='left'>").append(rs.getString("ruang")).append("</td>").
-                        append("</tr>");
+                                    append("<td valign='middle' align='center'>").append(i).append("</td>").
+                                    append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                                    append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
+                                    append("<td valign='middle' align='center'>").append(rs.getString("tanggal")).append("</td>").
+                                    append("<td valign='middle' align='center'>").append(rs.getString("ETT")).append("</td>").
+                                    append("<td valign='middle' align='center'>").append(rs.getString("CVL")).append("</td>").
+                                    append("<td valign='middle' align='center'>").append(rs.getString("IVL")).append("</td>").
+                                    append("<td valign='middle' align='center'>").append(rs.getString("UC")).append("</td>").
+                                    append("<td valign='middle' align='center'>").append(rs.getString("VAP")).append("</td>").
+                                    append("<td valign='middle' align='center'>").append(rs.getString("IAD")).append("</td>").
+                                    append("<td valign='middle' align='center'>").append(rs.getString("PLEB")).append("</td>").
+                                    append("<td valign='middle' align='center'>").append(rs.getString("ISK")).append("</td>").
+                                    append("<td valign='middle' align='center'>").append(rs.getString("ILO")).append("</td>").
+                                    append("<td valign='middle' align='center'>").append(rs.getString("HAP")).append("</td>").
+                                    append("<td valign='middle' align='center'>").append(rs.getString("Tinea")).append("</td>").
+                                    append("<td valign='middle' align='center'>").append(rs.getString("Scabies")).append("</td>").
+                                    append("<td valign='middle' align='center'>").append(rs.getString("DEKU")).append("</td>").
+                                    append("<td valign='middle' align='left'>").append(rs.getString("SPUTUM")).append("</td>").
+                                    append("<td valign='middle' align='left'>").append(rs.getString("DARAH")).append("</td>").
+                                    append("<td valign='middle' align='left'>").append(rs.getString("URINE")).append("</td>").
+                                    append("<td valign='middle' align='left'>").append(rs.getString("ANTIBIOTIK")).append("</td>").
+                                    append("<td valign='middle' align='left'>").append(rs.getString("ruang")).append("</td>").
+                                append("</tr>");
                     i++;
                 }
                 if(i>1){
                     htmlContent.append("<tr class='isi'>").
-                            append("<td valign='middle' align='right' colspan='4'>Total :</td>").
-                            append("<td valign='middle' align='center'>").append(jmlETT).append("</td>").
-                            append("<td valign='middle' align='center'>").append(jmlCVL).append("</td>").
-                            append("<td valign='middle' align='center'>").append(jmlIVL).append("</td>").
-                            append("<td valign='middle' align='center'>").append(jmlUC).append("</td>").
-                            append("<td valign='middle' align='center'>").append(jmlVAP).append("</td>").
-                            append("<td valign='middle' align='center'>").append(jmlIAD).append("</td>").
-                            append("<td valign='middle' align='center'>").append(jmlPLEB).append("</td>").
-                            append("<td valign='middle' align='center'>").append(jmlISK).append("</td>").
-                            append("<td valign='middle' align='center'>").append(jmlILO).append("</td>").
-                            append("<td valign='middle' align='center'>").append(jmlHAP).append("</td>").
-                            append("<td valign='middle' align='center'>").append(jmlTinea).append("</td>").
-                            append("<td valign='middle' align='center'>").append(jmlScabies).append("</td>").
-                            append("<td valign='middle' align='center'>").append(jmldeku).append("</td>").
-                            append("<td valign='middle' align='center'>").append(jmlsputum).append("</td>").
-                            append("<td valign='middle' align='center'>").append(jmldarah).append("</td>").
-                            append("<td valign='middle' align='center'>").append(jmlurine).append("</td>").
-                            append("<td valign='middle' align='center'>").append(jmlANTIBIOTIK).append("</td>").
-                            append("<td valign='middle' align='center'>&nbsp;</td>").
-                        append("</tr>");
+                                    append("<td valign='middle' align='right' colspan='4'>Total :</td>").
+                                    append("<td valign='middle' align='center'>").append(jmlETT).append("</td>").
+                                    append("<td valign='middle' align='center'>").append(jmlCVL).append("</td>").
+                                    append("<td valign='middle' align='center'>").append(jmlIVL).append("</td>").
+                                    append("<td valign='middle' align='center'>").append(jmlUC).append("</td>").
+                                    append("<td valign='middle' align='center'>").append(jmlVAP).append("</td>").
+                                    append("<td valign='middle' align='center'>").append(jmlIAD).append("</td>").
+                                    append("<td valign='middle' align='center'>").append(jmlPLEB).append("</td>").
+                                    append("<td valign='middle' align='center'>").append(jmlISK).append("</td>").
+                                    append("<td valign='middle' align='center'>").append(jmlILO).append("</td>").
+                                    append("<td valign='middle' align='center'>").append(jmlHAP).append("</td>").
+                                    append("<td valign='middle' align='center'>").append(jmlTinea).append("</td>").
+                                    append("<td valign='middle' align='center'>").append(jmlScabies).append("</td>").
+                                    append("<td valign='middle' align='center'>").append(jmldeku).append("</td>").
+                                    append("<td valign='middle' align='center'>").append(jmlsputum).append("</td>").
+                                    append("<td valign='middle' align='center'>").append(jmldarah).append("</td>").
+                                    append("<td valign='middle' align='center'>").append(jmlurine).append("</td>").
+                                    append("<td valign='middle' align='center'>").append(jmlANTIBIOTIK).append("</td>").
+                                    append("<td valign='middle' align='center'>&nbsp;</td>").
+                                append("</tr>");
                 }                    
             } catch (Exception e) {
                 System.out.println("Notif : "+e);

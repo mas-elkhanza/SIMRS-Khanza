@@ -491,90 +491,90 @@ public class DlgJadwalTambahan extends javax.swing.JDialog {
                     case "Laporan 1 (HTML)":
                         htmlContent = new StringBuilder();
                         htmlContent.append("<tr class='isi2'>").
-                                append("<td valign='top' colspan='36' align='center'>").
-                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                    append("<font size='2' face='Tahoma'>JADWAL MASUK TAMBAHAN PEGAWAI<br><br></font>").
-                                append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pendidikan</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Departemen</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(5)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(6)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(7)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(8)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(9)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(10)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(11)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(12)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(13)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(14)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(15)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(16)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(17)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(18)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(19)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(20)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(21)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(22)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(23)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(24)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(25)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(26)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(27)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(28)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(29)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(30)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(31)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(32)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(33)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(34)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(35)).append("</b></td>").
-                            append("</tr>");
+                                        append("<td valign='top' colspan='36' align='center'>").
+                                            append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                            append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                            append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                            append("<font size='2' face='Tahoma'>JADWAL MASUK TAMBAHAN PEGAWAI<br><br></font>").
+                                        append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pendidikan</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Departemen</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(5)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(6)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(7)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(8)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(9)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(10)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(11)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(12)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(13)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(14)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(15)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(16)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(17)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(18)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(19)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(20)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(21)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(22)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(23)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(24)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(25)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(26)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(27)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(28)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(29)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(30)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(31)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(32)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(33)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(34)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(35)).append("</b></td>").
+                                    append("</tr>");
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append("<tr class='isi'>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,0).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,1).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,2).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,3).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,4).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,5).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,6).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,7).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,8).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,9).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,10).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,11).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,12).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,13).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,14).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,15).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,16).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,17).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,18).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,19).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,20).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,21).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,22).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,23).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,24).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,25).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,26).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,27).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,28).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,29).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,30).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,31).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,32).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,33).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,34).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,35).toString()).append("</td>").
-                                append("</tr>");
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,0).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,1).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,2).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,3).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,4).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,5).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,6).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,7).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,8).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,9).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,10).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,11).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,12).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,13).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,14).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,15).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,16).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,17).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,18).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,19).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,20).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,21).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,22).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,23).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,24).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,25).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,26).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,27).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,28).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,29).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,30).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,31).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,32).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,33).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,34).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,35).toString()).append("</td>").
+                                        append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -597,90 +597,90 @@ public class DlgJadwalTambahan extends javax.swing.JDialog {
                     case "Laporan 2 (WPS)":
                         htmlContent = new StringBuilder();
                         htmlContent.append("<tr class='isi2'>").
-                                append("<td valign='top' colspan='36' align='center'>").
-                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                    append("<font size='2' face='Tahoma'>JADWAL MASUK TAMBAHAN PEGAWAI<br><br></font>").
-                                append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pendidikan</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Departemen</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(5)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(6)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(7)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(8)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(9)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(10)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(11)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(12)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(13)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(14)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(15)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(16)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(17)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(18)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(19)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(20)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(21)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(22)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(23)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(24)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(25)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(26)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(27)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(28)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(29)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(30)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(31)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(32)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(33)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(34)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(35)).append("</b></td>").
-                            append("</tr>");
+                                        append("<td valign='top' colspan='36' align='center'>").
+                                            append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                            append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                            append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                            append("<font size='2' face='Tahoma'>JADWAL MASUK TAMBAHAN PEGAWAI<br><br></font>").
+                                        append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pendidikan</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Departemen</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(5)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(6)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(7)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(8)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(9)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(10)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(11)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(12)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(13)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(14)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(15)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(16)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(17)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(18)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(19)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(20)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(21)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(22)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(23)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(24)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(25)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(26)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(27)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(28)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(29)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(30)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(31)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(32)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(33)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(34)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(35)).append("</b></td>").
+                                    append("</tr>");
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append("<tr class='isi'>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,0).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,1).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,2).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,3).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,4).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,5).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,6).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,7).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,8).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,9).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,10).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,11).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,12).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,13).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,14).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,15).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,16).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,17).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,18).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,19).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,20).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,21).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,22).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,23).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,24).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,25).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,26).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,27).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,28).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,29).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,30).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,31).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,32).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,33).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,34).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,35).toString()).append("</td>").
-                                append("</tr>");
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,0).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,1).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,2).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,3).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,4).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,5).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,6).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,7).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,8).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,9).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,10).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,11).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,12).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,13).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,14).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,15).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,16).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,17).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,18).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,19).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,20).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,21).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,22).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,23).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,24).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,25).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,26).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,27).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,28).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,29).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,30).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,31).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,32).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,33).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,34).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,35).toString()).append("</td>").
+                                        append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -703,90 +703,90 @@ public class DlgJadwalTambahan extends javax.swing.JDialog {
                     case "Laporan 3 (Excel)":
                         htmlContent = new StringBuilder();
                         htmlContent.append("<tr class='isi2'>").
-                                append("<td valign='top' colspan='36' align='center'>").
-                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                    append("<font size='2' face='Tahoma'>JADWAL MASUK TAMBAHAN PEGAWAI<br><br></font>").
-                                append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pendidikan</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Departemen</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(5)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(6)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(7)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(8)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(9)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(10)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(11)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(12)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(13)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(14)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(15)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(16)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(17)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(18)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(19)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(20)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(21)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(22)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(23)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(24)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(25)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(26)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(27)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(28)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(29)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(30)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(31)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(32)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(33)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(34)).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(35)).append("</b></td>").
-                            append("</tr>");
+                                        append("<td valign='top' colspan='36' align='center'>").
+                                            append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                            append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                            append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                            append("<font size='2' face='Tahoma'>JADWAL MASUK TAMBAHAN PEGAWAI<br><br></font>").
+                                        append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pendidikan</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Departemen</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(5)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(6)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(7)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(8)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(9)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(10)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(11)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(12)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(13)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(14)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(15)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(16)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(17)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(18)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(19)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(20)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(21)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(22)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(23)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(24)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(25)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(26)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(27)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(28)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(29)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(30)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(31)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(32)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(33)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(34)).append("</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabMode.getColumnName(35)).append("</b></td>").
+                                    append("</tr>");
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append("<tr class='isi'>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,0).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,1).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,2).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,3).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,4).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,5).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,6).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,7).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,8).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,9).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,10).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,11).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,12).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,13).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,14).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,15).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,16).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,17).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,18).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,19).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,20).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,21).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,22).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,23).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,24).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,25).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,26).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,27).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,28).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,29).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,30).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,31).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,32).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,33).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,34).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,35).toString()).append("</td>").
-                                append("</tr>");
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,0).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,1).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,2).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,3).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,4).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,5).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,6).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,7).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,8).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,9).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,10).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,11).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,12).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,13).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,14).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,15).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,16).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,17).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,18).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,19).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,20).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,21).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,22).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,23).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,24).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,25).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,26).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,27).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,28).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,29).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,30).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,31).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,32).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,33).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,34).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbJadwal.getValueAt(i,35).toString()).append("</td>").
+                                        append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+

@@ -315,76 +315,76 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         case "Laporan 1 (HTML)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append("<tr class='isi'>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='85px'>Kode Barang</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='190px'>Nama Barang</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>1(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),1)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>2(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),2)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>3(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),3)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>4(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),4)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>5(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),5)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>6(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),6)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>7(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),7)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>8(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),8)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>9(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),9)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>10(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),10)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>11(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),11)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>12(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),12)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>13(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),13)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>14(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),14)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>15(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),15)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>16(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),16)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>17(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),17)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>18(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),18)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>19(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),19)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>20(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),20)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>21(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),21)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>22(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),22)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>23(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),23)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>24(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),24)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>25(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),25)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>26(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),26)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>27(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),27)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>28(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),28)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>29(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),29)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>30(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),30)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>31(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),31)).append(")</td>").
-                                    append("</tr>"); 
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='85px'>Kode Barang</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='190px'>Nama Barang</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>1(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),1)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>2(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),2)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>3(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),3)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>4(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),4)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>5(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),5)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>6(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),6)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>7(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),7)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>8(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),8)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>9(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),9)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>10(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),10)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>11(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),11)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>12(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),12)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>13(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),13)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>14(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),14)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>15(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),15)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>16(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),16)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>17(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),17)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>18(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),18)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>19(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),19)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>20(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),20)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>21(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),21)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>22(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),22)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>23(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),23)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>24(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),24)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>25(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),25)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>26(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),26)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>27(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),27)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>28(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),28)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>29(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),29)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>30(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),30)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>31(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),31)).append(")</td>").
+                                            append("</tr>");
                                 for(i=0;i<tabMode.getRowCount();i++){  
                                     htmlContent.append("<tr class='isi'>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,0)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,1)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,2)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,3)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,4)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,5)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,6)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,7)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,8)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,9)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,10)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,11)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,12)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,13)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,14)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,15)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,16)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,17)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,18)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,19)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,20)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,21)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,22)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,23)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,24)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,25)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,26)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,27)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,28)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,29)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,30)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,31)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,32)).append("</td>").
-                                        append("</tr>"); 
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,0)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,1)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,2)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,3)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,4)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,5)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,6)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,7)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,8)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,9)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,10)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,11)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,12)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,13)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,14)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,15)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,16)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,17)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,18)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,19)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,20)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,21)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,22)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,23)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,24)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,25)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,26)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,27)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,28)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,29)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,30)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,31)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,32)).append("</td>").
+                                                append("</tr>");
                                 }            
 
                                 f = new File("StokAkhirFarmasi.html");            
@@ -416,76 +416,76 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         case "Laporan 2 (WPS)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append("<tr class='isi'>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='85px'>Kode Barang</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='190px'>Nama Barang</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>1(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),1)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>2(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),2)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>3(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),3)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>4(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),4)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>5(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),5)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>6(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),6)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>7(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),7)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>8(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),8)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>9(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),9)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>10(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),10)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>11(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),11)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>12(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),12)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>13(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),13)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>14(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),14)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>15(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),15)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>16(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),16)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>17(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),17)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>18(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),18)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>19(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),19)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>20(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),20)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>21(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),21)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>22(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),22)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>23(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),23)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>24(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),24)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>25(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),25)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>26(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),26)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>27(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),27)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>28(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),28)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>29(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),29)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>30(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),30)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>31(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),31)).append(")</td>").
-                                    append("</tr>"); 
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='85px'>Kode Barang</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='190px'>Nama Barang</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>1(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),1)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>2(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),2)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>3(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),3)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>4(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),4)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>5(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),5)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>6(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),6)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>7(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),7)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>8(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),8)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>9(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),9)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>10(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),10)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>11(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),11)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>12(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),12)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>13(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),13)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>14(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),14)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>15(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),15)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>16(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),16)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>17(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),17)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>18(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),18)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>19(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),19)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>20(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),20)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>21(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),21)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>22(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),22)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>23(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),23)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>24(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),24)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>25(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),25)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>26(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),26)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>27(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),27)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>28(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),28)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>29(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),29)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>30(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),30)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>31(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),31)).append(")</td>").
+                                            append("</tr>");
                                 for(i=0;i<tabMode.getRowCount();i++){  
                                     htmlContent.append("<tr class='isi'>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,0)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,1)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,2)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,3)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,4)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,5)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,6)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,7)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,8)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,9)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,10)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,11)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,12)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,13)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,14)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,15)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,16)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,17)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,18)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,19)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,20)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,21)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,22)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,23)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,24)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,25)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,26)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,27)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,28)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,29)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,30)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,31)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,32)).append("</td>").
-                                        append("</tr>"); 
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,0)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,1)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,2)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,3)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,4)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,5)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,6)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,7)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,8)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,9)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,10)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,11)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,12)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,13)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,14)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,15)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,16)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,17)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,18)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,19)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,20)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,21)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,22)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,23)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,24)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,25)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,26)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,27)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,28)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,29)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,30)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,31)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,32)).append("</td>").
+                                                append("</tr>");
                                 }              
 
                                 f = new File("StokAkhirFarmasi.wps");            
@@ -517,76 +517,76 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         case "Laporan 3 (Excel)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append("<tr class='isi'>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='85px'>Kode Barang</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='190px'>Nama Barang</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>1(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),1)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>2(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),2)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>3(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),3)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>4(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),4)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>5(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),5)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>6(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),6)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>7(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),7)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>8(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),8)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>9(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),9)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>10(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),10)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>11(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),11)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>12(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),12)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>13(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),13)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>14(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),14)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>15(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),15)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>16(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),16)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>17(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),17)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>18(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),18)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>19(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),19)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>20(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),20)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>21(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),21)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>22(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),22)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>23(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),23)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>24(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),24)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>25(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),25)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>26(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),26)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>27(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),27)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>28(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),28)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>29(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),29)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>30(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),30)).append(")</td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>31(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),31)).append(")</td>").
-                                    append("</tr>"); 
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='85px'>Kode Barang</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='190px'>Nama Barang</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>1(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),1)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>2(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),2)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>3(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),3)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>4(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),4)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>5(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),5)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>6(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),6)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>7(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),7)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>8(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),8)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>9(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),9)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>10(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),10)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>11(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),11)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>12(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),12)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>13(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),13)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>14(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),14)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>15(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),15)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>16(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),16)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>17(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),17)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>18(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),18)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>19(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),19)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>20(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),20)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>21(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),21)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>22(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),22)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>23(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),23)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>24(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),24)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>25(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),25)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>26(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),26)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>27(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),27)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>28(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),28)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>29(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),29)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>30(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),30)).append(")</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='63px'>31(").append(konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),31)).append(")</td>").
+                                            append("</tr>");
                                 for(i=0;i<tabMode.getRowCount();i++){  
                                     htmlContent.append("<tr class='isi'>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,0)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,1)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,2)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,3)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,4)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,5)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,6)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,7)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,8)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,9)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,10)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,11)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,12)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,13)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,14)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,15)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,16)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,17)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,18)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,19)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,20)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,21)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,22)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,23)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,24)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,25)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,26)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,27)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,28)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,29)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,30)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,31)).append("</td>").
-                                            append("<td valign='top'>").append(tabMode.getValueAt(i,32)).append("</td>").
-                                        append("</tr>"); 
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,0)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,1)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,2)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,3)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,4)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,5)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,6)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,7)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,8)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,9)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,10)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,11)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,12)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,13)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,14)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,15)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,16)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,17)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,18)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,19)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,20)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,21)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,22)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,23)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,24)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,25)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,26)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,27)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,28)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,29)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,30)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,31)).append("</td>").
+                                                    append("<td valign='top'>").append(tabMode.getValueAt(i,32)).append("</td>").
+                                                append("</tr>");
                                 }              
 
                                 f = new File("StokAkhirFarmasi.xls");
