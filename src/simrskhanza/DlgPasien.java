@@ -8251,155 +8251,177 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
     }//GEN-LAST:event_BtnCloseIn6ActionPerformed
 
     private void BtnSimpan6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpan6ActionPerformed
-        String alergilama=Sequel.cariIsi("select alergi_pasien.alergi from alergi_pasien where alergi_pasien.no_rkm_medis=?",TNo.getText());
-        String alergibaru=Sequel.cariIsi("select alergi_pasien.alergi from alergi_pasien where alergi_pasien.no_rkm_medis=?",NoRmTujuan.getText());
-        if(alergibaru.trim().equals("")){
-            alergibaru=alergilama;
-        }else if((!alergilama.trim().equals(""))&&(!alergibaru.toLowerCase().contains(alergilama.trim().toLowerCase()))){
-            alergibaru=alergibaru+", "+alergilama;
-        }
-        
         if(NoRmTujuan.getText().trim().equals("")){
             Valid.textKosong(NoRmTujuan,"No.R.M Tujuan masih kosong");
         }else if(NmPasienTujuan.getText().trim().equals("")){
             Valid.textKosong(NmPasienTujuan,"Nama Pasien Tujuan");
         }else if(NoRmTujuan.getText().trim().equals(TNo.getText().trim())){
             JOptionPane.showMessageDialog(rootPane,"No.R.M dan No.R.M. tujuan tidak boleh sama...!!");
-        }else if(alergibaru.length()>80){
-            JOptionPane.showMessageDialog(rootPane,"Tidak bisa digabung, gabungan data alergi kedua No.R.M. lebih dari 80 karakter :\n"+alergibaru+"\nSilahkan ringkas dulu data alerginya, kemudian gabungkan kembali...!");
         }else{
-            if(!alergibaru.trim().equals("")){
-                Sequel.menyimpan2("alergi_pasien","?,?",2,new String[]{NoRmTujuan.getText(),alergibaru},"no_rkm_medis=?","alergi=?",2,new String[]{alergibaru,NoRmTujuan.getText()});
+            String alergilama=Sequel.cariIsi("select alergi_pasien.alergi from alergi_pasien where alergi_pasien.no_rkm_medis=?",TNo.getText());
+            String alergibaru=Sequel.cariIsi("select alergi_pasien.alergi from alergi_pasien where alergi_pasien.no_rkm_medis=?",NoRmTujuan.getText());
+            if(alergibaru.trim().equals("")){
+                alergibaru=alergilama;
+            }else if((!alergilama.trim().equals(""))&&(!alergibaru.toLowerCase().contains(alergilama.trim().toLowerCase()))){
+                alergibaru=alergibaru+", "+alergilama;
             }
-            Sequel.mengedit("bayar_piutang","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
-                NoRmTujuan.getText(),TNo.getText()
-            });
-            Sequel.mengedit("booking_periksa_diterima","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
-                NoRmTujuan.getText(),TNo.getText()
-            });
-            Sequel.mengedit("booking_registrasi","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
-                NoRmTujuan.getText(),TNo.getText()
-            });
-            Sequel.mengedit("bridging_dukcapil","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
-                NoRmTujuan.getText(),TNo.getText()
-            });
-            Sequel.mengedit("catatan_pasien","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
-                NoRmTujuan.getText(),TNo.getText()
-            });
-            Sequel.mengedit("diagnosa_corona","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
-                NoRmTujuan.getText(),TNo.getText()
-            });
-            Sequel.mengedit4("pasien_bayi","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
-                NoRmTujuan.getText(),TNo.getText()
-            });
-            Sequel.mengedit4("pasien_corona","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
-                NoRmTujuan.getText(),TNo.getText()
-            });
-            Sequel.mengedit4("pasien_mati","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
-                NoRmTujuan.getText(),TNo.getText()
-            });
-            Sequel.mengedit4("pasien_polri","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
-                NoRmTujuan.getText(),TNo.getText()
-            });
-            Sequel.mengedit4("pasien_tni","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
-                NoRmTujuan.getText(),TNo.getText()
-            });
-            Sequel.mengedit("pcare_peserta_kegiatan_kelompok","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
-                NoRmTujuan.getText(),TNo.getText()
-            });
-            Sequel.mengedit("peminjaman_berkas","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
-                NoRmTujuan.getText(),TNo.getText()
-            });
-            Sequel.mengedit("pengaduan","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
-                NoRmTujuan.getText(),TNo.getText()
-            });
-            Sequel.mengedit("penjualan","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
-                NoRmTujuan.getText(),TNo.getText()
-            });
-            Sequel.mengedit4("personal_pasien","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
-                NoRmTujuan.getText(),TNo.getText()
-            });
-            Sequel.mengedit("piutang","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
-                NoRmTujuan.getText(),TNo.getText()
-            });
-            Sequel.mengedit("piutang_pasien","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
-                NoRmTujuan.getText(),TNo.getText()
-            });
-            Sequel.mengedit("referensi_mobilejkn_bpjs_batal","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
-                NoRmTujuan.getText(),TNo.getText()
-            });
-            Sequel.mengedit("reg_periksa","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
-                NoRmTujuan.getText(),TNo.getText()
-            });
-            Sequel.mengedit("retensi_pasien","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
-                NoRmTujuan.getText(),TNo.getText()
-            });
-            Sequel.mengedit("returjual","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
-                NoRmTujuan.getText(),TNo.getText()
-            });
-            Sequel.mengedit("riwayat_imunisasi","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
-                NoRmTujuan.getText(),TNo.getText()
-            });
-            Sequel.mengedit("riwayat_persalinan_pasien","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
-                NoRmTujuan.getText(),TNo.getText()
-            });
-            Sequel.mengedit("returpiutang","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
-                NoRmTujuan.getText(),TNo.getText()
-            });
-            Sequel.mengedit("rujukanranap_dokter_rs","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
-                NoRmTujuan.getText(),TNo.getText()
-            });
-            Sequel.mengedit("sidikjaripasien","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
-                NoRmTujuan.getText(),TNo.getText()
-            });
-            Sequel.mengedit("skdp_bpjs","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
-                NoRmTujuan.getText(),TNo.getText()
-            });
-            Sequel.mengedit("skrining_rawat_jalan","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
-                NoRmTujuan.getText(),TNo.getText()
-            });
-            Sequel.mengedit("tagihan_bpd_jateng","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
-                NoRmTujuan.getText(),TNo.getText()
-            });
-            Sequel.mengedit("tagihan_bpd_jabar","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
-                NoRmTujuan.getText(),TNo.getText()
-            });
-            Sequel.mengedit("tagihan_bpd_papua","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
-                NoRmTujuan.getText(),TNo.getText()
-            });
-            Sequel.mengedit("tagihan_briva","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
-                NoRmTujuan.getText(),TNo.getText()
-            });
-            Sequel.mengedit("tagihan_mandiri","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
-                NoRmTujuan.getText(),TNo.getText()
-            });
-            Sequel.mengedit("booking_mcu_perusahaan","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
-                NoRmTujuan.getText(),TNo.getText()
-            });
-            Sequel.mengedit("referensi_mobilejkn_bpjs","norm=?","norm=?",2,new String[]{
-                NoRmTujuan.getText(),TNo.getText()
-            });
-            Sequel.mengedit("penilaian_bayi_baru_lahir","no_rkm_medis_ibu=?","no_rkm_medis_ibu=?",2,new String[]{
-                NoRmTujuan.getText(),TNo.getText()
-            });
-            Sequel.mengedit("penilaian_medis_ranap_neonatus","no_rkm_medis_ibu=?","no_rkm_medis_ibu=?",2,new String[]{
-                NoRmTujuan.getText(),TNo.getText()
-            });
-            Sequel.mengedit3("pasien_wearable","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
-                NoRmTujuan.getText(),TNo.getText()
-            });
-            Sequel.mengedit3("satu_sehat_coverage","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
-                NoRmTujuan.getText(),TNo.getText()
-            });
-            if(Sequel.meghapustf("pasien","no_rkm_medis",TNo.getText())==true){
-                if(tbPasien.getSelectedRow()!= -1){ 
-                    tabMode.removeRow(tbPasien.getSelectedRow());
+            if(alergibaru.length()>80){
+                JOptionPane.showMessageDialog(rootPane,"Tidak bisa digabung, gabungan data alergi kedua No.R.M. lebih dari 80 karakter :\n"+alergibaru+"\nSilahkan ringkas dulu data alerginya, kemudian gabungkan kembali...!");
+            }else{
+                if(!alergibaru.trim().equals("")){
+                    Sequel.menyimpan2("alergi_pasien","?,?",2,new String[]{NoRmTujuan.getText(),alergibaru},"no_rkm_medis=?","alergi=?",2,new String[]{alergibaru,NoRmTujuan.getText()});
                 }
-                emptTeks();
-                LCount.setText(""+tabMode.getRowCount());
-            }
+                Sequel.mengedit("bayar_piutang","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
+                    NoRmTujuan.getText(),TNo.getText()
+                });
+                Sequel.mengedit("booking_periksa_diterima","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
+                    NoRmTujuan.getText(),TNo.getText()
+                });
+                Sequel.mengedit("booking_registrasi","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
+                    NoRmTujuan.getText(),TNo.getText()
+                });
+                Sequel.mengedit("bridging_dukcapil","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
+                    NoRmTujuan.getText(),TNo.getText()
+                });
+                Sequel.mengedit("catatan_pasien","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
+                    NoRmTujuan.getText(),TNo.getText()
+                });
+                Sequel.mengedit("diagnosa_corona","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
+                    NoRmTujuan.getText(),TNo.getText()
+                });
+                Sequel.mengedit4("pasien_bayi","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
+                    NoRmTujuan.getText(),TNo.getText()
+                });
+                Sequel.mengedit4("pasien_corona","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
+                    NoRmTujuan.getText(),TNo.getText()
+                });
+                Sequel.mengedit4("pasien_mati","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
+                    NoRmTujuan.getText(),TNo.getText()
+                });
+                Sequel.mengedit4("pasien_polri","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
+                    NoRmTujuan.getText(),TNo.getText()
+                });
+                Sequel.mengedit4("pasien_tni","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
+                    NoRmTujuan.getText(),TNo.getText()
+                });
+                Sequel.mengedit("pcare_peserta_kegiatan_kelompok","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
+                    NoRmTujuan.getText(),TNo.getText()
+                });
+                Sequel.mengedit("peminjaman_berkas","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
+                    NoRmTujuan.getText(),TNo.getText()
+                });
+                Sequel.mengedit("pengaduan","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
+                    NoRmTujuan.getText(),TNo.getText()
+                });
+                Sequel.mengedit("penjualan","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
+                    NoRmTujuan.getText(),TNo.getText()
+                });
+                Sequel.mengedit4("personal_pasien","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
+                    NoRmTujuan.getText(),TNo.getText()
+                });
+                Sequel.mengedit("piutang","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
+                    NoRmTujuan.getText(),TNo.getText()
+                });
+                Sequel.mengedit("piutang_pasien","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
+                    NoRmTujuan.getText(),TNo.getText()
+                });
+                Sequel.mengedit("referensi_mobilejkn_bpjs_batal","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
+                    NoRmTujuan.getText(),TNo.getText()
+                });
+                Sequel.mengedit("reg_periksa","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
+                    NoRmTujuan.getText(),TNo.getText()
+                });
+                Sequel.mengedit("retensi_pasien","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
+                    NoRmTujuan.getText(),TNo.getText()
+                });
+                Sequel.mengedit("returjual","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
+                    NoRmTujuan.getText(),TNo.getText()
+                });
+                Sequel.mengedit("riwayat_imunisasi","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
+                    NoRmTujuan.getText(),TNo.getText()
+                });
+                Sequel.mengedit("riwayat_persalinan_pasien","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
+                    NoRmTujuan.getText(),TNo.getText()
+                });
+                Sequel.mengedit("returpiutang","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
+                    NoRmTujuan.getText(),TNo.getText()
+                });
+                Sequel.mengedit("rujukanranap_dokter_rs","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
+                    NoRmTujuan.getText(),TNo.getText()
+                });
+                Sequel.mengedit("sidikjaripasien","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
+                    NoRmTujuan.getText(),TNo.getText()
+                });
+                Sequel.mengedit("skdp_bpjs","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
+                    NoRmTujuan.getText(),TNo.getText()
+                });
+                Sequel.mengedit("skrining_rawat_jalan","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
+                    NoRmTujuan.getText(),TNo.getText()
+                });
+                Sequel.mengedit("tagihan_bpd_jateng","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
+                    NoRmTujuan.getText(),TNo.getText()
+                });
+                Sequel.mengedit("tagihan_bpd_jabar","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
+                    NoRmTujuan.getText(),TNo.getText()
+                });
+                Sequel.mengedit("tagihan_bpd_papua","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
+                    NoRmTujuan.getText(),TNo.getText()
+                });
+                Sequel.mengedit("tagihan_briva","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
+                    NoRmTujuan.getText(),TNo.getText()
+                });
+                Sequel.mengedit("tagihan_mandiri","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
+                    NoRmTujuan.getText(),TNo.getText()
+                });
+                Sequel.mengedit("booking_mcu_perusahaan","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
+                    NoRmTujuan.getText(),TNo.getText()
+                });
+                Sequel.mengedit("referensi_mobilejkn_bpjs","norm=?","norm=?",2,new String[]{
+                    NoRmTujuan.getText(),TNo.getText()
+                });
+                Sequel.mengedit("penilaian_bayi_baru_lahir","no_rkm_medis_ibu=?","no_rkm_medis_ibu=?",2,new String[]{
+                    NoRmTujuan.getText(),TNo.getText()
+                });
+                Sequel.mengedit("penilaian_medis_ranap_neonatus","no_rkm_medis_ibu=?","no_rkm_medis_ibu=?",2,new String[]{
+                    NoRmTujuan.getText(),TNo.getText()
+                });
+                Sequel.mengedit3("pasien_wearable","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
+                    NoRmTujuan.getText(),TNo.getText()
+                });
+                Sequel.mengedit3("satu_sehat_coverage","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
+                    NoRmTujuan.getText(),TNo.getText()
+                });
+                Sequel.mengedit("pcare_kunjungan_umum","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
+                    NoRmTujuan.getText(),TNo.getText()
+                });
+                Sequel.mengedit("pcare_pendaftaran","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
+                    NoRmTujuan.getText(),TNo.getText()
+                });
+                Sequel.mengedit("pcare_rujuk_internal","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
+                    NoRmTujuan.getText(),TNo.getText()
+                });
+                Sequel.mengedit("pcare_rujuk_khusus","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
+                    NoRmTujuan.getText(),TNo.getText()
+                });
+                Sequel.mengedit("pcare_rujuk_subspesialis","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
+                    NoRmTujuan.getText(),TNo.getText()
+                });
+                Sequel.mengedit("sisrute_rujukan_keluar","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
+                    NoRmTujuan.getText(),TNo.getText()
+                });
+                Sequel.mengedit("tagihan_sadewa","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
+                    NoRmTujuan.getText(),TNo.getText()
+                });
+                if(Sequel.meghapustf("pasien","no_rkm_medis",TNo.getText())==true){
+                    if(tbPasien.getSelectedRow()!= -1){ 
+                        tabMode.removeRow(tbPasien.getSelectedRow());
+                    }
+                    emptTeks();
+                    LCount.setText(""+tabMode.getRowCount());
+                }
                 
-            WindowGabungRM.dispose();
+                WindowGabungRM.dispose();
+            }
         }
     }//GEN-LAST:event_BtnSimpan6ActionPerformed
 

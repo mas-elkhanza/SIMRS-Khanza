@@ -4985,9 +4985,6 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                     menampilkanAsuhanKeperawatanRalanGeriatri(rs.getString("no_rawat"));
                     menampilkanPenilaianAwalKeperawatanInvasifNonBedah(rs.getString("no_rawat"));
                     menampilkanPenilaianAwalFungsiKognitifMoCAINA(rs.getString("no_rawat"));
-                    menampilkanPenilaianAwalKeperawatanIntensifDewasa(rs.getString("no_rawat"));
-                    menampilkanPenilaianAwalKeperawatanIntensifAnak(rs.getString("no_rawat"));
-                    menampilkanPenilaianAwalKeperawatanIntensifNeonatus(rs.getString("no_rawat"));
                     menampilkanAsuhanFisioterapi(rs.getString("no_rawat"));
                     menampilkanPenilaianTerapiWicara(rs.getString("no_rawat"));
                     menampilkanPenatalaksanaanTerapiOkupasi(rs.getString("no_rawat"));
@@ -5020,6 +5017,9 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                     menampilkanUjiFungsiKFR(rs.getString("no_rawat"));
                     menampilkanHemodialisa(rs.getString("no_rawat"));
                     menampilkanPemeriksaanRalan(rs.getString("no_rawat"));
+                    menampilkanPenilaianAwalKeperawatanIntensifDewasa(rs.getString("no_rawat"));
+                    menampilkanPenilaianAwalKeperawatanIntensifAnak(rs.getString("no_rawat"));
+                    menampilkanPenilaianAwalKeperawatanIntensifNeonatus(rs.getString("no_rawat"));
                     menampilkanAsuhanKeperawatanRawatInap(rs.getString("no_rawat"));
                     menampilkanAsuhanKebidananRawatInap(rs.getString("no_rawat"));
                     menampilkanAsuhanKeperawatanRawatInapNeonatus(rs.getString("no_rawat"));
@@ -38276,7 +38276,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                                         append("<td width='100%' colspan='4' border='0'>Keluhan Utama : ").append(rs2.getString("keluhan_utama").replaceAll("(\r\n|\r|\n|\n\r)","<br>")).append("</td>").
                                                     append("</tr>").
                                                     append("<tr>").
-                                                        append("<td width='50%' colspan='2' border='0'>Status Psikologis : ").append(rs2.getString("status_psikologis")).append(", Keterangan : ").append(rs2.getString("keterangan_status_psikologis")).append("</td>").
+                                                        append("<td width='50%' colspan='2' border='0'>Status Psikologis : ").append(rs2.getString("status_psikologis")).append((rs2.getString("keterangan_status_psikologis").equals("")?"":", "+rs2.getString("keterangan_status_psikologis"))).append("</td>").
                                                         append("<td width='50%' colspan='2' border='0'>Riwayat Alergi : ").append(rs2.getString("alergi")).append("</td>").
                                                     append("</tr>").
                                                     append("<tr>").
@@ -38519,11 +38519,10 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                         "penilaian_awal_fungsi_kognitif_moca_ina.skor_penamaan,penilaian_awal_fungsi_kognitif_moca_ina.catatan_penamaan,penilaian_awal_fungsi_kognitif_moca_ina.skor_atensi,penilaian_awal_fungsi_kognitif_moca_ina.catatan_atensi,penilaian_awal_fungsi_kognitif_moca_ina.skor_bahasa,penilaian_awal_fungsi_kognitif_moca_ina.catatan_bahasa,"+
                         "penilaian_awal_fungsi_kognitif_moca_ina.skor_abstraksi,penilaian_awal_fungsi_kognitif_moca_ina.catatan_abstraksi,penilaian_awal_fungsi_kognitif_moca_ina.skor_memori_tertunda,penilaian_awal_fungsi_kognitif_moca_ina.catatan_memori_tertunda,penilaian_awal_fungsi_kognitif_moca_ina.skor_orientasi,"+
                         "penilaian_awal_fungsi_kognitif_moca_ina.catatan_orientasi,penilaian_awal_fungsi_kognitif_moca_ina.total_skor_mentah,penilaian_awal_fungsi_kognitif_moca_ina.tambahan_pendidikan,penilaian_awal_fungsi_kognitif_moca_ina.skor_akhir,penilaian_awal_fungsi_kognitif_moca_ina.cut_off,penilaian_awal_fungsi_kognitif_moca_ina.acuan_cut_off,"+
-                        "penilaian_awal_fungsi_kognitif_moca_ina.hasil_skrining,penilaian_awal_fungsi_kognitif_moca_ina.ranah_memori,penilaian_awal_fungsi_kognitif_moca_ina.ranah_atensi,penilaian_awal_fungsi_kognitif_moca_ina.ranah_eksekutif,"+
-                        "penilaian_awal_fungsi_kognitif_moca_ina.ranah_visuospasial,penilaian_awal_fungsi_kognitif_moca_ina.ranah_bahasa,penilaian_awal_fungsi_kognitif_moca_ina.ranah_orientasi,penilaian_awal_fungsi_kognitif_moca_ina.ranah_abstraksi,penilaian_awal_fungsi_kognitif_moca_ina.dampak_aktivitas_harian,"+
-                        "penilaian_awal_fungsi_kognitif_moca_ina.contoh_dampak,penilaian_awal_fungsi_kognitif_moca_ina.informasi_keluarga,penilaian_awal_fungsi_kognitif_moca_ina.interpretasi_pemeriksa,penilaian_awal_fungsi_kognitif_moca_ina.kesimpulan,penilaian_awal_fungsi_kognitif_moca_ina.rencana_evaluasi_dokter,"+
-                        "penilaian_awal_fungsi_kognitif_moca_ina.rencana_pemeriksaan_neuropsikologi,penilaian_awal_fungsi_kognitif_moca_ina.rencana_rehabilitasi_kognitif,penilaian_awal_fungsi_kognitif_moca_ina.rencana_evaluasi_penyebab_reversibel,penilaian_awal_fungsi_kognitif_moca_ina.rencana_edukasi_keluarga,penilaian_awal_fungsi_kognitif_moca_ina.waktu_evaluasi_ulang,"+
-                        "penilaian_awal_fungsi_kognitif_moca_ina.alasan_evaluasi_ulang,penilaian_awal_fungsi_kognitif_moca_ina.catatan_instruksi "+
+                        "penilaian_awal_fungsi_kognitif_moca_ina.hasil_skrining,penilaian_awal_fungsi_kognitif_moca_ina.ranah_memori,penilaian_awal_fungsi_kognitif_moca_ina.ranah_atensi,penilaian_awal_fungsi_kognitif_moca_ina.ranah_eksekutif,penilaian_awal_fungsi_kognitif_moca_ina.ranah_visuospasial,penilaian_awal_fungsi_kognitif_moca_ina.ranah_bahasa,"+
+                        "penilaian_awal_fungsi_kognitif_moca_ina.ranah_orientasi,penilaian_awal_fungsi_kognitif_moca_ina.ranah_abstraksi,penilaian_awal_fungsi_kognitif_moca_ina.dampak_aktivitas_harian,penilaian_awal_fungsi_kognitif_moca_ina.contoh_dampak,penilaian_awal_fungsi_kognitif_moca_ina.informasi_keluarga,"+
+                        "penilaian_awal_fungsi_kognitif_moca_ina.interpretasi_pemeriksa,penilaian_awal_fungsi_kognitif_moca_ina.kesimpulan,penilaian_awal_fungsi_kognitif_moca_ina.rencana_evaluasi_dokter,penilaian_awal_fungsi_kognitif_moca_ina.rencana_pemeriksaan_neuropsikologi,penilaian_awal_fungsi_kognitif_moca_ina.rencana_rehabilitasi_kognitif,"+
+                        "penilaian_awal_fungsi_kognitif_moca_ina.rencana_evaluasi_penyebab_reversibel,penilaian_awal_fungsi_kognitif_moca_ina.rencana_edukasi_keluarga,penilaian_awal_fungsi_kognitif_moca_ina.waktu_evaluasi_ulang,penilaian_awal_fungsi_kognitif_moca_ina.alasan_evaluasi_ulang,penilaian_awal_fungsi_kognitif_moca_ina.catatan_instruksi "+
                         "from penilaian_awal_fungsi_kognitif_moca_ina inner join petugas on penilaian_awal_fungsi_kognitif_moca_ina.nip=petugas.nip inner join dokter on penilaian_awal_fungsi_kognitif_moca_ina.kd_dokter=dokter.kd_dokter where penilaian_awal_fungsi_kognitif_moca_ina.no_rawat='"+norawat+"'"
                     ).executeQuery();
                     if(rs2.next()){
@@ -38568,12 +38567,10 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                                             append("Diagnosis Kerja/Rujukan :").
                                                             append("<table width='99%' border='0' align='right' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                                 append("<tr>").
-                                                                    append("<td width='33%' border='0'>Stroke Iskemik : ").append(rs2.getString("diagnosis_stroke_iskemik")).append("</td>").
-                                                                    append("<td width='33%' border='0'>Stroke Hemoragik : ").append(rs2.getString("diagnosis_stroke_hemoragik")).append("</td>").
-                                                                    append("<td width='33%' border='0'>Demensia : ").append(rs2.getString("diagnosis_demensia")).append("</td>").
-                                                                append("</tr>").
-                                                                append("<tr>").
-                                                                    append("<td width='100%' colspan='3' border='0'>Lain-lain : ").append(rs2.getString("diagnosis_lainnya")).append("</td>").
+                                                                    append("<td width='25%' border='0'>Stroke Iskemik : ").append(rs2.getString("diagnosis_stroke_iskemik")).append("</td>").
+                                                                    append("<td width='25%' border='0'>Stroke Hemoragik : ").append(rs2.getString("diagnosis_stroke_hemoragik")).append("</td>").
+                                                                    append("<td width='20%' border='0'>Demensia : ").append(rs2.getString("diagnosis_demensia")).append("</td>").
+                                                                    append("<td width='30%' border='0'>Lain-lain : ").append(rs2.getString("diagnosis_lainnya")).append("</td>").
                                                                 append("</tr>").
                                                             append("</table>").
                                                         append("</td>").
@@ -38624,12 +38621,10 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                                             append("Hambatan Pemeriksaan :").
                                                             append("<table width='99%' border='0' align='right' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                                 append("<tr>").
-                                                                    append("<td width='33%' border='0'>Afasia : ").append(rs2.getString("hambatan_afasia")).append("</td>").
-                                                                    append("<td width='66%' colspan='2' border='0'>Gangguan Penglihatan/Pendengaran : ").append(rs2.getString("hambatan_gangguan_penglihatan_pendengaran")).append("</td>").
-                                                                append("</tr>").
-                                                                append("<tr>").
-                                                                    append("<td width='33%' border='0'>Disartria : ").append(rs2.getString("hambatan_disartria")).append("</td>").
-                                                                    append("<td width='66%' colspan='2' border='0'>Hemiparesis : ").append(rs2.getString("hambatan_hemiparesis")).append("</td>").
+                                                                    append("<td width='20%' border='0'>Afasia : ").append(rs2.getString("hambatan_afasia")).append("</td>").
+                                                                    append("<td width='40%' colspan='2' border='0'>Gangguan Penglihatan/Pendengaran : ").append(rs2.getString("hambatan_gangguan_penglihatan_pendengaran")).append("</td>").
+                                                                    append("<td width='20%' border='0'>Disartria : ").append(rs2.getString("hambatan_disartria")).append("</td>").
+                                                                    append("<td width='20%' colspan='2' border='0'>Hemiparesis : ").append(rs2.getString("hambatan_hemiparesis")).append("</td>").
                                                                 append("</tr>").
                                                             append("</table>").
                                                         append("</td>").
@@ -38645,12 +38640,12 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                                 append("III. OBSERVASI KLINIS SEBELUM TES").
                                                 append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                     append("<tr>").
-                                                        append("<td width='50%' border='0'>Kesadaran : ").append(rs2.getString("kesadaran")).append(", Keterangan : ").append(rs2.getString("keterangan_kesadaran")).append("</td>").
+                                                        append("<td width='50%' border='0'>Kesadaran : ").append(rs2.getString("kesadaran")).append((rs2.getString("keterangan_kesadaran").equals("")?"":", "+rs2.getString("keterangan_kesadaran"))).append("</td>").
                                                         append("<td width='25%' border='0'>Kooperatif : ").append(rs2.getString("kooperatif")).append("</td>").
                                                         append("<td width='25%' border='0'>Kontak : ").append(rs2.getString("kontak")).append("</td>").
                                                     append("</tr>").
                                                     append("<tr>").
-                                                        append("<td width='50%' border='0'>Komunikasi : ").append(rs2.getString("komunikasi")).append(", Keterangan : ").append(rs2.getString("keterangan_komunikasi")).append("</td>").
+                                                        append("<td width='50%' border='0'>Komunikasi : ").append(rs2.getString("komunikasi")).append((rs2.getString("keterangan_komunikasi").equals("")?"":", "+rs2.getString("keterangan_komunikasi"))).append("</td>").
                                                         append("<td width='50%' colspan='2' border='0'>Sensorik/Motorik : ").append(rs2.getString("sensorik_motorik")).append("</td>").
                                                     append("</tr>").
                                                     append("<tr>").
@@ -38704,9 +38699,9 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                                 append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                     append("<tr>").
                                                         append("<td width='25%' border='0'>Tambahan Pendidikan : ").append(rs2.getString("tambahan_pendidikan")).append(" Poin</td>").
-                                                        append("<td width='25%' border='0'>Skor Akhir : ").append(rs2.getString("skor_akhir")).append(" / 30</td>").
-                                                        append("<td width='25%' border='0'>Cut-off : ").append(rs2.getString("cut_off")).append("</td>").
-                                                        append("<td width='25%' border='0'>Hasil Skrining : ").append(rs2.getString("hasil_skrining")).append("</td>").
+                                                        append("<td width='20%' border='0'>Skor Akhir : ").append(rs2.getString("skor_akhir")).append(" / 30</td>").
+                                                        append("<td width='20%' border='0'>Cut-off : ").append(rs2.getString("cut_off")).append("</td>").
+                                                        append("<td width='35%' border='0'>Hasil Skrining : ").append(rs2.getString("hasil_skrining")).append("</td>").
                                                     append("</tr>").
                                                     append("<tr>").
                                                         append("<td width='100%' colspan='4' border='0'>Acuan Cut-off : ").append(rs2.getString("acuan_cut_off")).append("</td>").
@@ -38723,24 +38718,22 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                                             append("Ranah Yang Tampak Terganggu :").
                                                             append("<table width='99%' border='0' align='right' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                                 append("<tr>").
-                                                                    append("<td width='33%' border='0'>Memori : ").append(rs2.getString("ranah_memori")).append("</td>").
-                                                                    append("<td width='33%' border='0'>Bahasa : ").append(rs2.getString("ranah_bahasa")).append("</td>").
-                                                                    append("<td width='33%' border='0'>Atensi : ").append(rs2.getString("ranah_atensi")).append("</td>").
+                                                                    append("<td width='25%' border='0'>Memori : ").append(rs2.getString("ranah_memori")).append("</td>").
+                                                                    append("<td width='25%' border='0'>Bahasa : ").append(rs2.getString("ranah_bahasa")).append("</td>").
+                                                                    append("<td width='25%' border='0'>Atensi : ").append(rs2.getString("ranah_atensi")).append("</td>").
+                                                                    append("<td width='25%' border='0'>Orientasi : ").append(rs2.getString("ranah_orientasi")).append("</td>").
                                                                 append("</tr>").
                                                                 append("<tr>").
-                                                                    append("<td width='33%' border='0'>Orientasi : ").append(rs2.getString("ranah_orientasi")).append("</td>").
-                                                                    append("<td width='33%' border='0'>Eksekutif : ").append(rs2.getString("ranah_eksekutif")).append("</td>").
-                                                                    append("<td width='33%' border='0'>Visuospasial : ").append(rs2.getString("ranah_visuospasial")).append("</td>").
-                                                                append("</tr>").
-                                                                append("<tr>").
-                                                                    append("<td width='100%' colspan='3' border='0'>Abstraksi : ").append(rs2.getString("ranah_abstraksi")).append("</td>").
+                                                                    append("<td width='25%' border='0'>Eksekutif : ").append(rs2.getString("ranah_eksekutif")).append("</td>").
+                                                                    append("<td width='25%' border='0'>Visuospasial : ").append(rs2.getString("ranah_visuospasial")).append("</td>").
+                                                                    append("<td width='50%' colspan='2' border='0'>Abstraksi : ").append(rs2.getString("ranah_abstraksi")).append("</td>").
                                                                 append("</tr>").
                                                             append("</table>").
                                                         append("</td>").
                                                     append("</tr>").
                                                     append("<tr>").
-                                                        append("<td width='50%' border='0'>Dampak Aktivitas Harian : ").append(rs2.getString("dampak_aktivitas_harian")).append("</td>").
-                                                        append("<td width='50%' border='0'>Contoh : ").append(rs2.getString("contoh_dampak")).append("</td>").
+                                                        append("<td width='35%' border='0'>Dampak Aktivitas Harian : ").append(rs2.getString("dampak_aktivitas_harian")).append("</td>").
+                                                        append("<td width='65%' border='0'>Contoh : ").append(rs2.getString("contoh_dampak")).append("</td>").
                                                     append("</tr>").
                                                     append("<tr>").
                                                         append("<td width='100%' colspan='2' border='0'>Informasi Keluarga : ").append(rs2.getString("informasi_keluarga").replaceAll("(\r\n|\r|\n|\n\r)","<br>")).append("</td>").
@@ -38759,12 +38752,6 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                                         append("<td width='100%' colspan='2' border='0'>Kesimpulan : ").append(rs2.getString("kesimpulan")).append("</td>").
                                                     append("</tr>").
                                                     append("<tr>").
-                                                        append("<td width='100%' colspan='2' border='0'>Evaluasi Ulang : ").append(rs2.getString("waktu_evaluasi_ulang")).append("</td>").
-                                                    append("</tr>").
-                                                    append("<tr>").
-                                                        append("<td width='100%' colspan='2' border='0'>Alasan Evaluasi : ").append(rs2.getString("alasan_evaluasi_ulang").replaceAll("(\r\n|\r|\n|\n\r)","<br>")).append("</td>").
-                                                    append("</tr>").
-                                                    append("<tr>").
                                                         append("<td width='100%' colspan='2' border='0'>").
                                                             append("Rencana Tindak Lanjut :").
                                                             append("<table width='99%' border='0' align='right' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
@@ -38779,6 +38766,12 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                                                 append("</tr>").
                                                             append("</table>").
                                                         append("</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td width='100%' colspan='2' border='0'>Evaluasi Ulang : ").append(rs2.getString("waktu_evaluasi_ulang")).append("</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td width='100%' colspan='2' border='0'>Alasan Evaluasi : ").append(rs2.getString("alasan_evaluasi_ulang").replaceAll("(\r\n|\r|\n|\n\r)","<br>")).append("</td>").
                                                     append("</tr>").
                                                     append("<tr>").
                                                         append("<td width='100%' colspan='2' border='0'>Catatan/Instruksi : ").append(rs2.getString("catatan_instruksi").replaceAll("(\r\n|\r|\n|\n\r)","<br>")).append("</td>").
@@ -38874,432 +38867,664 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                                 append("YANG MELAKUKAN PENGKAJIAN").
                                                 append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                     append("<tr>").
-                                                        append("<td width='33%' border='0'>Tanggal : ").append(rs2.getString("tanggal")).append("</td>").
-                                                        append("<td width='33%' border='0'>Petugas : ").append(rs2.getString("nip")).append(" ").append(rs2.getString("nama")).append("</td>").
-                                                        append("<td width='34%' border='0'>DPJP : ").append(rs2.getString("kd_dokter")).append(" ").append(rs2.getString("nm_dokter")).append("</td>").
+                                                        append("<td width='16%' border='0'>Tanggal</td>").
+                                                        append("<td width='35%' border='0'>: ").append(rs2.getString("tanggal")).append("</td>").
+                                                        append("<td width='11%' border='0'>Anamnesis</td>").
+                                                        append("<td width='38%' border='0'>: ").append(rs2.getString("informasi")).append((rs2.getString("ket_informasi").equals("")?"":", "+rs2.getString("ket_informasi"))).append("</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td width='16%' border='0'>Cara Masuk</td>").
+                                                        append("<td width='35%' border='0'>: ").append(rs2.getString("cara_masuk")).append((rs2.getString("keterangan_cara_masuk").equals("")?"":", "+rs2.getString("keterangan_cara_masuk"))).append("</td>").
+                                                        append("<td width='11%' border='0'>Saat Tiba</td>").
+                                                        append("<td width='38%' border='0'>: ").append(rs2.getString("kondisi_tiba")).append((rs2.getString("keterangan_kondisi_tiba").equals("")?"":", "+rs2.getString("keterangan_kondisi_tiba"))).append("</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td width='16%' border='0'>Macam Kasus</td>").
+                                                        append("<td width='35%' border='0'>: ").append(rs2.getString("kasus_trauma")).append((rs2.getString("keterangan_kasus_trauma").equals("")?"":", "+rs2.getString("keterangan_kasus_trauma"))).append("</td>").
+                                                        append("<td width='11%' border='0'>Petugas</td>").
+                                                        append("<td width='38%' border='0'>: ").append(rs2.getString("nip")).append(" ").append(rs2.getString("nama")).append("</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td width='16%' border='0'>DPJP</td>").
+                                                        append("<td width='35%' border='0'>: ").append(rs2.getString("kd_dokter")).append(" ").append(rs2.getString("nm_dokter")).append("</td>").
+                                                        append("<td width='11%' border='0'></td>").
+                                                        append("<td width='38%' border='0'></td>").
                                                     append("</tr>").
                                                 append("</table>").
                                             append("</td>").
-                                        append("</tr>").
-                                append("<tr>").
-                                    append("<td valign='top'>").
-                                        append("I. RIWAYAT KESEHATAN").
-                                        append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>Anamnesis : ").append(rs2.getString("informasi")).append(rs2.getString("ket_informasi").equals("")?"":", "+rs2.getString("ket_informasi")).append("</td>").
-                                                append("<td width='33%' border='0'>Cara Masuk : ").append(rs2.getString("cara_masuk")).append(rs2.getString("keterangan_cara_masuk").equals("")?"":", "+rs2.getString("keterangan_cara_masuk")).append("</td>").
-                                                append("<td width='33%' border='0'>Kondisi Saat Tiba : ").append(rs2.getString("kondisi_tiba")).append(rs2.getString("keterangan_kondisi_tiba").equals("")?"":", "+rs2.getString("keterangan_kondisi_tiba")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>Macam Kasus : ").append(rs2.getString("kasus_trauma")).append(rs2.getString("keterangan_kasus_trauma").equals("")?"":", "+rs2.getString("keterangan_kasus_trauma")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='100%' colspan='3' border='0'>Diagnosis Medis : ").append(rs2.getString("diagnosis_medis")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>RPD Ginjal : ").append(rs2.getString("rpd_ginjal")).append("</td>").
-                                                append("<td width='33%' border='0'>RPD Hepatitis : ").append(rs2.getString("rpd_hepatitis")).append("</td>").
-                                                append("<td width='33%' border='0'>RPD Diabetes Melitus : ").append(rs2.getString("rpd_diabetes")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>RPD Hipertensi : ").append(rs2.getString("rpd_hipertensi")).append("</td>").
-                                                append("<td width='33%' border='0'>RPD TBC : ").append(rs2.getString("rpd_tbc")).append("</td>").
-                                                append("<td width='33%' border='0'>RPD Stroke : ").append(rs2.getString("rpd_stroke")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>RPD Jantung : ").append(rs2.getString("rpd_jantung")).append("</td>").
-                                                append("<td width='33%' border='0'>RPD Keganasan : ").append(rs2.getString("rpd_keganasan")).append("</td>").
-                                                append("<td width='33%' border='0'>RPD Lain-lain : ").append(rs2.getString("rpd_lainnya")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>Pernah Dirawat : ").append(rs2.getString("pernah_dirawat")).append("</td>").
-                                                append("<td width='33%' border='0'>Dirawat Kapan : ").append(rs2.getString("dirawat_kapan")).append("</td>").
-                                                append("<td width='33%' border='0'>Dirawat Dimana : ").append(rs2.getString("dirawat_dimana")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>Dirawat Sakit Apa : ").append(rs2.getString("dirawat_sakit_apa")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='100%' colspan='3' border='0'>Riwayat Operasi : ").append(rs2.getString("riwayat_operasi")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='100%' colspan='3' border='0'>Obat Yang Saat Ini Digunakan : ").append(rs2.getString("obat_saat_ini")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>Komplementer Jamu/Herbal : ").append(rs2.getString("komplementer_jamu_herbal")).append("</td>").
-                                                append("<td width='33%' border='0'>Komplementer Akupunktur : ").append(rs2.getString("komplementer_akupunktur")).append("</td>").
-                                                append("<td width='33%' border='0'>Komplementer Pijat/Massage : ").append(rs2.getString("komplementer_pijat_massage")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>Komplementer Lain-lain : ").append(rs2.getString("komplementer_lainnya")).append("</td>").
-                                                append("<td width='33%' border='0'>Riwayat Alergi : ").append(rs2.getString("alergi")).append("</td>").
-                                                append("<td width='33%' border='0'>Merokok : ").append(rs2.getString("merokok")).append(rs2.getString("jumlah_rokok").equals("")?"":", "+rs2.getString("jumlah_rokok")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>Alkohol : ").append(rs2.getString("alkohol")).append(rs2.getString("jumlah_alkohol").equals("")?"":", "+rs2.getString("jumlah_alkohol")).append("</td>").
-                                                append("<td width='33%' border='0'>Obat Tidur/Narkoba : ").append(rs2.getString("obat_tidur_narkoba")).append("</td>").
-                                                append("<td width='33%' border='0'>Olahraga : ").append(rs2.getString("olahraga")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>RPK Asma : ").append(rs2.getString("rpk_asma")).append("</td>").
-                                                append("<td width='33%' border='0'>RPK Hipertensi : ").append(rs2.getString("rpk_hipertensi")).append("</td>").
-                                                append("<td width='33%' border='0'>RPK Jantung : ").append(rs2.getString("rpk_jantung")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>RPK Diabetes Melitus : ").append(rs2.getString("rpk_diabetes")).append("</td>").
-                                                append("<td width='33%' border='0'>RPK Lain-lain : ").append(rs2.getString("rpk_lainnya")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='100%' colspan='3' border='0'>Keluhan Utama : ").append(rs2.getString("keluhan_utama")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>Lama Keluhan : ").append(rs2.getString("lama_keluhan")).append("</td>").
-                                                append("<td width='33%' border='0'>Mulai Timbul Keluhan : ").append(rs2.getString("mulai_timbul_keluhan")).append("</td>").
-                                                append("<td width='33%' border='0'>Sifat Keluhan : ").append(rs2.getString("sifat_keluhan")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>Keluhan Bengkak/Hematoma : ").append(rs2.getString("penyerta_bengkak_hematoma")).append("</td>").
-                                                append("<td width='33%' border='0'>Keluhan Deformitas : ").append(rs2.getString("penyerta_deformitas")).append("</td>").
-                                                append("<td width='33%' border='0'>Keluhan Hilang Fungsi : ").append(rs2.getString("penyerta_hilang_fungsi")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>Keluhan Keterbatasan Gerak : ").append(rs2.getString("penyerta_keterbatasan_gerak")).append("</td>").
-                                                append("<td width='33%' border='0'>Keluhan Kekakuan Sendi : ").append(rs2.getString("penyerta_kekakuan_sendi")).append("</td>").
-                                                append("<td width='33%' border='0'>Keluhan Nyeri : ").append(rs2.getString("penyerta_nyeri")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>Faktor Pencetus : ").append(rs2.getString("faktor_pencetus")).append(rs2.getString("keterangan_faktor_pencetus").equals("")?"":", "+rs2.getString("keterangan_faktor_pencetus")).append("</td>").
-                                                append("<td width='33%' border='0'>Prognosa/Perjalanan Penyakit : ").append(rs2.getString("perjalanan_penyakit")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='100%' colspan='3' border='0'>Pengobatan Yang Telah Dilakukan : ").append(rs2.getString("pengobatan_dilakukan").replaceAll("(\r\n|\r|\n|\n\r)","<br>")).append("</td>").
-                                            append("</tr>").
-                                        append("</table>").
-                                    append("</td>").
-                                append("</tr>").
-                                append("<tr>").
-                                    append("<td valign='top'>").
-                                        append("II. PEMERIKSAAN FISIK").
-                                        append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>Kesadaran : ").append(rs2.getString("kesadaran")).append("</td>").
-                                                append("<td width='33%' border='0'>GCS E : ").append(rs2.getString("gcs_e")).append("</td>").
-                                                append("<td width='33%' border='0'>GCS V : ").append(rs2.getString("gcs_v")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>GCS M : ").append(rs2.getString("gcs_m")).append("</td>").
-                                                append("<td width='33%' border='0'>TD (mmHg) : ").append(rs2.getString("td")).append("</td>").
-                                                append("<td width='33%' border='0'>Nadi (x/mnt) : ").append(rs2.getString("nadi")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>Suhu (°C) : ").append(rs2.getString("suhu")).append("</td>").
-                                                append("<td width='33%' border='0'>RR (x/mnt) : ").append(rs2.getString("rr")).append("</td>").
-                                                append("<td width='33%' border='0'>SpO2 (%) : ").append(rs2.getString("spo2")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>BB (Kg) : ").append(rs2.getString("bb")).append("</td>").
-                                                append("<td width='33%' border='0'>TB (Cm) : ").append(rs2.getString("tb")).append("</td>").
-                                                append("<td width='33%' border='0'>Lingkar Kepala (Cm) : ").append(rs2.getString("lingkar_kepala")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>Bentuk Dada : ").append(rs2.getString("bentuk_dada")).append("</td>").
-                                                append("<td width='33%' border='0'>Suara Napas : ").append(rs2.getString("suara_napas")).append("</td>").
-                                                append("<td width='33%' border='0'>Obstruksi Jalan Napas : ").append(rs2.getString("obstruksi_jalan_napas")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>Jenis Pernapasan : ").append(rs2.getString("jenis_napas")).append("</td>").
-                                                append("<td width='33%' border='0'>Irama Napas : ").append(rs2.getString("irama_napas")).append("</td>").
-                                                append("<td width='33%' border='0'>Batuk : ").append(rs2.getString("batuk")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>Sekret : ").append(rs2.getString("sekret")).append("</td>").
-                                                append("<td width='33%' border='0'>Pernapasan Cuping Hidung : ").append(rs2.getString("pernapasan_cuping_hidung")).append("</td>").
-                                                append("<td width='33%' border='0'>Retraksi Dada : ").append(rs2.getString("retraksi_dada")).append(rs2.getString("keterangan_retraksi_dada").equals("")?"":", "+rs2.getString("keterangan_retraksi_dada")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>Alat Bantu Napas : ").append(rs2.getString("alat_bantu_napas")).append(rs2.getString("keterangan_alat_bantu_napas").equals("")?"":", "+rs2.getString("keterangan_alat_bantu_napas")).append("</td>").
-                                                append("<td width='33%' border='0'>Penggunaan Ventilator : ").append(rs2.getString("penggunaan_ventilator")).append("</td>").
-                                                append("<td width='33%' border='0'>WSD : ").append(rs2.getString("wsd")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>Nadi Karotis : ").append(rs2.getString("nadi_karotis")).append("</td>").
-                                                append("<td width='33%' border='0'>Nadi Perifer : ").append(rs2.getString("nadi_perifer")).append("</td>").
-                                                append("<td width='33%' border='0'>Keluhan Nyeri Dada : ").append(rs2.getString("nyeri_dada")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>Irama Jantung : ").append(rs2.getString("irama_jantung")).append("</td>").
-                                                append("<td width='33%' border='0'>Bunyi Jantung : ").append(rs2.getString("bunyi_jantung")).append("</td>").
-                                                append("<td width='33%' border='0'>CRT (Detik) : ").append(rs2.getString("crt")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>Akral : ").append(rs2.getString("akral")).append("</td>").
-                                                append("<td width='33%' border='0'>JVP : ").append(rs2.getString("jvp")).append("</td>").
-                                                append("<td width='33%' border='0'>CVP : ").append(rs2.getString("cvp")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>Interpretasi EKG : ").append(rs2.getString("interpretasi_ekg")).append("</td>").
-                                                append("<td width='33%' border='0'>Refleks Fisiologis : ").append(rs2.getString("refleks_fisiologis")).append("</td>").
-                                                append("<td width='33%' border='0'>Refleks Patologis : ").append(rs2.getString("refleks_patologis")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>Keluhan Pusing : ").append(rs2.getString("keluhan_pusing")).append("</td>").
-                                                append("<td width='33%' border='0'>Pupil : ").append(rs2.getString("pupil")).append("</td>").
-                                                append("<td width='33%' border='0'>Tanda PTIK : ").append(rs2.getString("tanda_ptik")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>Curiga Fraktur Cervikal : ").append(rs2.getString("curiga_fraktur_cervikal")).append("</td>").
-                                                append("<td width='33%' border='0'>Tekanan Intrakranial : ").append(rs2.getString("tekanan_intrakranial")).append("</td>").
-                                                append("<td width='33%' border='0'>Kebersihan : ").append(rs2.getString("kebersihan_genital")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>Keluhan Kencing : ").append(rs2.getString("keluhan_kencing")).append("</td>").
-                                                append("<td width='33%' border='0'>Produksi Urin : ").append(rs2.getString("produksi_urin")).append("</td>").
-                                                append("<td width='33%' border='0'>Intake Oral (cc/hari) : ").append(rs2.getString("intake_oral")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>Intake Parenteral (cc/hari) : ").append(rs2.getString("intake_parenteral")).append("</td>").
-                                                append("<td width='33%' border='0'>Alat Bantu Kateter : ").append(rs2.getString("alat_bantu_kateter")).append("</td>").
-                                                append("<td width='33%' border='0'>Mukosa Mulut : ").append(rs2.getString("mukosa_mulut")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>Tenggorokan : ").append(rs2.getString("tenggorokan")).append("</td>").
-                                                append("<td width='33%' border='0'>Abdomen : ").append(rs2.getString("abdomen")).append("</td>").
-                                                append("<td width='33%' border='0'>Nyeri Tekan : ").append(rs2.getString("nyeri_tekan")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>Luka Operasi : ").append(rs2.getString("luka_operasi")).append("</td>").
-                                                append("<td width='33%' border='0'>Jejas Abdomen : ").append(rs2.getString("jejas_abdomen")).append("</td>").
-                                                append("<td width='33%' border='0'>Peristaltik : ").append(rs2.getString("peristaltik")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>BAB : ").append(rs2.getString("bab")).append("</td>").
-                                                append("<td width='33%' border='0'>Konsistensi BAB : ").append(rs2.getString("konsistensi_bab")).append("</td>").
-                                                append("<td width='33%' border='0'>Diet : ").append(rs2.getString("diet")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>Porsi Makan : ").append(rs2.getString("porsi_makan")).append("</td>").
-                                                append("<td width='33%' border='0'>Pergerakan Sendi : ").append(rs2.getString("pergerakan_sendi")).append("</td>").
-                                                append("<td width='33%' border='0'>Kekuatan Otot : ").append(rs2.getString("kekuatan_otot")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>Kelainan Ekstremitas : ").append(rs2.getString("kelainan_ekstremitas")).append("</td>").
-                                                append("<td width='33%' border='0'>Kelainan Tulang Belakang : ").append(rs2.getString("kelainan_tulang_belakang")).append("</td>").
-                                                append("<td width='33%' border='0'>Fraktur : ").append(rs2.getString("fraktur")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>Traksi/Spalk/Gips : ").append(rs2.getString("traksi_spalk_gips")).append("</td>").
-                                                append("<td width='33%' border='0'>Sindrom Kompartemen : ").append(rs2.getString("sindrom_kompartemen")).append("</td>").
-                                                append("<td width='33%' border='0'>Kulit : ").append(rs2.getString("kulit")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>Dekubitus : ").append(rs2.getString("dekubitus")).append("</td>").
-                                                append("<td width='33%' border='0'>Luka : ").append(rs2.getString("luka")).append("</td>").
-                                                append("<td width='33%' border='0'>Hipoglikemia : ").append(rs2.getString("hipoglikemia")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>Hiperglikemia : ").append(rs2.getString("hiperglikemia")).append("</td>").
-                                            append("</tr>").
-                                        append("</table>").
-                                    append("</td>").
-                                append("</tr>").
-                                append("<tr>").
-                                    append("<td valign='top'>").
-                                        append("III. ASESMEN FUNGSIONAL").
-                                        append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>Penglihatan : ").append(rs2.getString("penglihatan")).append("</td>").
-                                                append("<td width='33%' border='0'>Penciuman : ").append(rs2.getString("penciuman")).append("</td>").
-                                                append("<td width='33%' border='0'>Pendengaran : ").append(rs2.getString("pendengaran")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>Kognitif : ").append(rs2.getString("kognitif")).append("</td>").
-                                                append("<td width='33%' border='0'>Aktivitas Sehari-hari : ").append(rs2.getString("aktivitas_sehari_hari")).append("</td>").
-                                                append("<td width='33%' border='0'>Berjalan : ").append(rs2.getString("berjalan")).append("</td>").
-                                            append("</tr>").
-                                        append("</table>").
-                                    append("</td>").
-                                append("</tr>").
-                                append("<tr>").
-                                    append("<td valign='top'>").
-                                        append("IV. PSIKOLOGIS, SOSIAL, SPIRITUAL DAN EKONOMI").
-                                        append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>Status Psikologis : ").append(rs2.getString("status_psikologis")).append("</td>").
-                                                append("<td width='33%' border='0'>Keterangan Psikologis : ").append(rs2.getString("keterangan_psikologis")).append("</td>").
-                                                append("<td width='33%' border='0'>Hubungan Dengan Keluarga : ").append(rs2.getString("hubungan_keluarga")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>Tinggal Dengan : ").append(rs2.getString("tinggal_dengan")).append(rs2.getString("keterangan_tinggal_dengan").equals("")?"":", "+rs2.getString("keterangan_tinggal_dengan")).append("</td>").
-                                                append("<td width='33%' border='0'>Kebutuhan Spiritual/Ibadah : ").append(rs2.getString("kebutuhan_spiritual")).append(rs2.getString("keterangan_kebutuhan_spiritual").equals("")?"":", "+rs2.getString("keterangan_kebutuhan_spiritual")).append("</td>").
-                                                append("<td width='33%' border='0'>Nilai/Kepercayaan Terkait Perawatan : ").append(rs2.getString("nilai_kepercayaan")).append(rs2.getString("keterangan_nilai_kepercayaan").equals("")?"":", "+rs2.getString("keterangan_nilai_kepercayaan")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>Kendala Biaya : ").append(rs2.getString("kendala_biaya")).append(rs2.getString("keterangan_kendala_biaya").equals("")?"":", "+rs2.getString("keterangan_kendala_biaya")).append("</td>").
-                                                append("<td width='33%' border='0'>Personal Hygiene : ").append(rs2.getString("personal_hygiene")).append("</td>").
-                                                append("<td width='33%' border='0'>Kebutuhan Tidur : ").append(rs2.getString("kebutuhan_tidur")).append("</td>").
-                                            append("</tr>").
-                                        append("</table>").
-                                    append("</td>").
-                                append("</tr>").
-                                append("<tr>").
-                                    append("<td valign='top'>").
-                                        append("V. PEMERIKSAAN PENUNJANG").
-                                        append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
-                                            append("<tr>").
-                                                append("<td width='100%' colspan='3' border='0'>Laboratorium : ").append(rs2.getString("laboratorium").replaceAll("(\r\n|\r|\n|\n\r)","<br>")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='100%' colspan='3' border='0'>Radiologi : ").append(rs2.getString("radiologi").replaceAll("(\r\n|\r|\n|\n\r)","<br>")).append("</td>").
-                                            append("</tr>").
-                                        append("</table>").
-                                    append("</td>").
-                                append("</tr>").
-                                append("<tr>").
-                                    append("<td valign='top'>").
-                                        append("VI. KEBUTUHAN EDUKASI DAN KOMUNIKASI").
-                                        append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>Bicara : ").append(rs2.getString("bicara")).append(rs2.getString("keterangan_bicara").equals("")?"":", "+rs2.getString("keterangan_bicara")).append("</td>").
-                                                append("<td width='33%' border='0'>Bahasa Aktif/Pasif : ").append(rs2.getString("bahasa_aktif_pasif")).append("</td>").
-                                                append("<td width='33%' border='0'>Perlu Penerjemah : ").append(rs2.getString("perlu_penerjemah")).append(rs2.getString("bahasa_penerjemah").equals("")?"":", "+rs2.getString("bahasa_penerjemah")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>Bahasa Isyarat : ").append(rs2.getString("bahasa_isyarat")).append("</td>").
-                                                append("<td width='33%' border='0'>Hambatan Bahasa : ").append(rs2.getString("hambatan_bahasa")).append("</td>").
-                                                append("<td width='33%' border='0'>Hambatan Cemas : ").append(rs2.getString("hambatan_cemas")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>Hambatan Kognitif : ").append(rs2.getString("hambatan_kognitif")).append("</td>").
-                                                append("<td width='33%' border='0'>Hambatan Pendengaran : ").append(rs2.getString("hambatan_pendengaran")).append("</td>").
-                                                append("<td width='33%' border='0'>Hambatan Penglihatan : ").append(rs2.getString("hambatan_penglihatan")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>Hambatan Emosi : ").append(rs2.getString("hambatan_emosi")).append("</td>").
-                                                append("<td width='33%' border='0'>Hambatan Hilang Memori : ").append(rs2.getString("hambatan_hilang_memori")).append("</td>").
-                                                append("<td width='33%' border='0'>Hambatan Motivasi Buruk : ").append(rs2.getString("hambatan_motivasi_buruk")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>Hambatan Kesulitan Bicara : ").append(rs2.getString("hambatan_kesulitan_bicara")).append("</td>").
-                                                append("<td width='33%' border='0'>Hambatan Keterbatasan Fisik : ").append(rs2.getString("hambatan_keterbatasan_fisik")).append("</td>").
-                                                append("<td width='33%' border='0'>Hambatan Buta Huruf : ").append(rs2.getString("hambatan_buta_huruf")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>Hambatan Budaya/Spiritual/Agama : ").append(rs2.getString("hambatan_budaya_spiritual_agama")).append("</td>").
-                                                append("<td width='33%' border='0'>Hambatan Lain-lain : ").append(rs2.getString("hambatan_lainnya")).append("</td>").
-                                                append("<td width='33%' border='0'>Belajar Menulis : ").append(rs2.getString("belajar_menulis")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>Belajar Diskusi : ").append(rs2.getString("belajar_diskusi")).append("</td>").
-                                                append("<td width='33%' border='0'>Belajar Mendengar : ").append(rs2.getString("belajar_mendengar")).append("</td>").
-                                                append("<td width='33%' border='0'>Belajar Demonstrasi : ").append(rs2.getString("belajar_demonstrasi")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>Belajar Membaca : ").append(rs2.getString("belajar_membaca")).append("</td>").
-                                                append("<td width='33%' border='0'>Belajar Audio/Visual : ").append(rs2.getString("belajar_audio_visual")).append("</td>").
-                                                append("<td width='33%' border='0'>Pendidikan Penanggung Jawab : ").append(rs2.getString("pendidikan_pj")).append(rs2.getString("keterangan_pendidikan_pj").equals("")?"":", "+rs2.getString("keterangan_pendidikan_pj")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>Informasi Proses Penyakit : ").append(rs2.getString("info_proses_penyakit")).append("</td>").
-                                                append("<td width='33%' border='0'>Informasi Terapi/Obat : ").append(rs2.getString("info_terapi_obat")).append("</td>").
-                                                append("<td width='33%' border='0'>Informasi Lain-lain : ").append(rs2.getString("info_lainnya")).append("</td>").
-                                            append("</tr>").
-                                        append("</table>").
-                                    append("</td>").
-                                append("</tr>").
-                                append("<tr>").
-                                    append("<td valign='top'>").
-                                        append("VII. RISIKO JATUH DAN SKRINING GIZI").
-                                        append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>Kategori Pasien : ").append(rs2.getString("kategori_pasien")).append("</td>").
-                                                append("<td width='33%' border='0'>Riwayat Jatuh : ").append(rs2.getString("morse_skala1")).append(" (").append(rs2.getString("morse_nilai1")).append(")").append("</td>").
-                                                append("<td width='33%' border='0'>Diagnosis Sekunder (>= 2 Diagnosis Medis) : ").append(rs2.getString("morse_skala2")).append(" (").append(rs2.getString("morse_nilai2")).append(")").append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>Alat Bantu : ").append(rs2.getString("morse_skala3")).append(" (").append(rs2.getString("morse_nilai3")).append(")").append("</td>").
-                                                append("<td width='33%' border='0'>Terpasang Infus : ").append(rs2.getString("morse_skala4")).append(" (").append(rs2.getString("morse_nilai4")).append(")").append("</td>").
-                                                append("<td width='33%' border='0'>Gaya Berjalan : ").append(rs2.getString("morse_skala5")).append(" (").append(rs2.getString("morse_nilai5")).append(")").append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>Status Mental : ").append(rs2.getString("morse_skala6")).append(" (").append(rs2.getString("morse_nilai6")).append(")").append("</td>").
-                                                append("<td width='33%' border='0'>Total Skor Morse : ").append(rs2.getString("morse_total")).append(" (").append(rs2.getInt("morse_total")>=45?"Risiko Tinggi":(rs2.getInt("morse_total")>=25?"Risiko Rendah":"Tidak Berisiko")).append(")").append("</td>").
-                                            append("</tr>");
+                                        append("</tr>");
+                            htmlContent.append("<tr>").
+                                            append("<td valign='top'>").
+                                                append("I. RIWAYAT KESEHATAN").
+                                                append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
+                                                    append("<tr>").
+                                                        append("<td width='100%' border='0'>").
+                                                            append("Diagnosis Medis : ").append(rs2.getString("diagnosis_medis")).
+                                                        append("</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td width='100%' border='0'>Riwayat Penyakit Dahulu : ").
+                                                            append("<table width='99%' border='0' align='right' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
+                                                                append("<tr>").
+                                                                    append("<td width='20%' border='0'>Ginjal : ").append(rs2.getString("rpd_ginjal")).append("</td>").
+                                                                    append("<td width='20%' border='0'>Hepatitis : ").append(rs2.getString("rpd_hepatitis")).append("</td>").
+                                                                    append("<td width='20%' border='0'>Diabetes Melitus : ").append(rs2.getString("rpd_diabetes")).append("</td>").
+                                                                    append("<td width='20%' border='0'>Hipertensi : ").append(rs2.getString("rpd_hipertensi")).append("</td>").
+                                                                    append("<td width='20%' border='0'>TBC : ").append(rs2.getString("rpd_tbc")).append("</td>").
+                                                                append("</tr>").
+                                                                append("<tr>").
+                                                                    append("<td width='20%' border='0'>Stroke : ").append(rs2.getString("rpd_stroke")).append("</td>").
+                                                                    append("<td width='20%' border='0'>Jantung : ").append(rs2.getString("rpd_jantung")).append("</td>").
+                                                                    append("<td width='20%' border='0'>Keganasan : ").append(rs2.getString("rpd_keganasan")).append("</td>").
+                                                                    append("<td width='40%' colspan='2' border='0'>Lain-lain : ").append(rs2.getString("rpd_lainnya")).append("</td>").
+                                                                append("</tr>").
+                                                            append("</table>").
+                                                        append("</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td width='100%' border='0'>").
+                                                            append("Pernah Dirawat : ").append(rs2.getString("pernah_dirawat")).append("&nbsp;&nbsp;&nbsp;&nbsp;").
+                                                            append("Kapan : ").append(rs2.getString("dirawat_kapan")).append("&nbsp;&nbsp;&nbsp;&nbsp;").
+                                                            append("Dimana : ").append(rs2.getString("dirawat_dimana")).append("&nbsp;&nbsp;&nbsp;&nbsp;").
+                                                            append("Sakit Apa : ").append(rs2.getString("dirawat_sakit_apa")).
+                                                        append("</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td width='100%' border='0'>").
+                                                            append("Riwayat Operasi : ").append(rs2.getString("riwayat_operasi")).
+                                                        append("</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td width='100%' border='0'>").
+                                                            append("Obat Yang Saat Ini Digunakan : ").append(rs2.getString("obat_saat_ini")).
+                                                        append("</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td width='100%' border='0'>Terapi Komplementer : ").
+                                                            append("<table width='99%' border='0' align='right' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
+                                                                append("<tr>").
+                                                                    append("<td width='25%' border='0'>Jamu/Herbal : ").append(rs2.getString("komplementer_jamu_herbal")).append("</td>").
+                                                                    append("<td width='25%' border='0'>Akupunktur : ").append(rs2.getString("komplementer_akupunktur")).append("</td>").
+                                                                    append("<td width='25%' border='0'>Pijat/Massage : ").append(rs2.getString("komplementer_pijat_massage")).append("</td>").
+                                                                    append("<td width='25%' border='0'>Lain-lain : ").append(rs2.getString("komplementer_lainnya")).append("</td>").
+                                                                append("</tr>").
+                                                            append("</table>").
+                                                        append("</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td width='100%' border='0'>").
+                                                            append("Riwayat Alergi Obat/Makanan : ").append(rs2.getString("alergi")).append("&nbsp;&nbsp;&nbsp;&nbsp;").
+                                                            append("Kebiasaan Merokok : ").append(rs2.getString("merokok")).append("&nbsp;&nbsp;&nbsp;&nbsp;").
+                                                            append("Batang/Hari : ").append(rs2.getString("jumlah_rokok")).
+                                                        append("</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td width='100%' border='0'>").
+                                                            append("Riwayat/Kebiasaan Konsumsi Alkohol : ").append(rs2.getString("alkohol")).append("&nbsp;&nbsp;&nbsp;&nbsp;").
+                                                            append("Gelas/Hari : ").append(rs2.getString("jumlah_alkohol")).append("&nbsp;&nbsp;&nbsp;&nbsp;").
+                                                            append("Obat Tidur/Narkoba : ").append(rs2.getString("obat_tidur_narkoba")).append("&nbsp;&nbsp;&nbsp;&nbsp;").
+                                                            append("Olahraga : ").append(rs2.getString("olahraga")).
+                                                        append("</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td width='100%' border='0'>Riwayat Penyakit Keluarga : ").
+                                                            append("<table width='99%' border='0' align='right' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
+                                                                append("<tr>").
+                                                                    append("<td width='20%' border='0'>Asma : ").append(rs2.getString("rpk_asma")).append("</td>").
+                                                                    append("<td width='20%' border='0'>Hipertensi : ").append(rs2.getString("rpk_hipertensi")).append("</td>").
+                                                                    append("<td width='20%' border='0'>Jantung : ").append(rs2.getString("rpk_jantung")).append("</td>").
+                                                                    append("<td width='20%' border='0'>DM : ").append(rs2.getString("rpk_diabetes")).append("</td>").
+                                                                    append("<td width='20%' border='0'>Lain-lain : ").append(rs2.getString("rpk_lainnya")).append("</td>").
+                                                                append("</tr>").
+                                                            append("</table>").
+                                                        append("</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td width='100%' border='0'>").
+                                                            append("Keluhan Utama : ").append(rs2.getString("keluhan_utama")).
+                                                        append("</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td width='100%' border='0'>").
+                                                            append("Lama Keluhan : ").append(rs2.getString("lama_keluhan")).append("&nbsp;&nbsp;&nbsp;&nbsp;").
+                                                            append("Mulai Timbul Keluhan : ").append(rs2.getString("mulai_timbul_keluhan")).append("&nbsp;&nbsp;&nbsp;&nbsp;").
+                                                            append("Sifat Keluhan : ").append(rs2.getString("sifat_keluhan")).
+                                                        append("</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td width='100%' border='0'>Keluhan Penyerta : ").
+                                                            append("<table width='99%' border='0' align='right' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
+                                                                append("<tr>").
+                                                                    append("<td width='25%' border='0'>Bengkak/Hematoma : ").append(rs2.getString("penyerta_bengkak_hematoma")).append("</td>").
+                                                                    append("<td width='25%' border='0'>Deformitas : ").append(rs2.getString("penyerta_deformitas")).append("</td>").
+                                                                    append("<td width='25%' border='0'>Hilang Fungsi : ").append(rs2.getString("penyerta_hilang_fungsi")).append("</td>").
+                                                                    append("<td width='25%' border='0'>Keterbatasan Gerak : ").append(rs2.getString("penyerta_keterbatasan_gerak")).append("</td>").
+                                                                append("</tr>").
+                                                                append("<tr>").
+                                                                    append("<td width='25%' border='0'>Kekakuan Sendi : ").append(rs2.getString("penyerta_kekakuan_sendi")).append("</td>").
+                                                                    append("<td width='75%' colspan='3' border='0'>Nyeri : ").append(rs2.getString("penyerta_nyeri")).append("</td>").
+                                                                append("</tr>").
+                                                            append("</table>").
+                                                        append("</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td width='100%' border='0'>").
+                                                            append("Faktor Pencetus : ").append(rs2.getString("faktor_pencetus")).append((rs2.getString("keterangan_faktor_pencetus").equals("")?"":", "+rs2.getString("keterangan_faktor_pencetus"))).append("&nbsp;&nbsp;&nbsp;&nbsp;").
+                                                            append("Prognosa/Perjalanan Penyakit : ").append(rs2.getString("perjalanan_penyakit")).
+                                                        append("</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td width='100%' border='0'>").
+                                                            append("Pengobatan Yang Dilakukan : ").append(rs2.getString("pengobatan_dilakukan").replaceAll("(\r\n|\r|\n|\n\r)","<br>")).
+                                                        append("</td>").
+                                                    append("</tr>").
+                                                append("</table>").
+                                            append("</td>").
+                                        append("</tr>");
+                            htmlContent.append("<tr>").
+                                            append("<td valign='top'>").
+                                                append("II. PEMERIKSAAN FISIK").
+                                                append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
+                                                    append("<tr>").
+                                                        append("<td width='100%' border='0'>").
+                                                            append("Kesadaran : ").append(rs2.getString("kesadaran")).append("&nbsp;&nbsp;&nbsp;&nbsp;").
+                                                            append("GCS E : ").append(rs2.getString("gcs_e")).append("&nbsp;&nbsp;&nbsp;&nbsp;").
+                                                            append("V : ").append(rs2.getString("gcs_v")).append("&nbsp;&nbsp;&nbsp;&nbsp;").
+                                                            append("M : ").append(rs2.getString("gcs_m")).append("&nbsp;&nbsp;&nbsp;&nbsp;").
+                                                            append("TD : ").append(rs2.getString("td")).append(" mmHg").append("&nbsp;&nbsp;&nbsp;&nbsp;").
+                                                            append("Nadi : ").append(rs2.getString("nadi")).append(" x/mnt").append("&nbsp;&nbsp;&nbsp;&nbsp;").
+                                                            append("Suhu : ").append(rs2.getString("suhu")).append(" °C").
+                                                        append("</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td width='100%' border='0'>").
+                                                            append("Frekuensi Napas : ").append(rs2.getString("rr")).append(" x/mnt").append("&nbsp;&nbsp;&nbsp;&nbsp;").
+                                                            append("SpO2 : ").append(rs2.getString("spo2")).append(" %").append("&nbsp;&nbsp;&nbsp;&nbsp;").
+                                                            append("BB : ").append(rs2.getString("bb")).append(" Kg").append("&nbsp;&nbsp;&nbsp;&nbsp;").
+                                                            append("TB : ").append(rs2.getString("tb")).append(" Cm").append("&nbsp;&nbsp;&nbsp;&nbsp;").
+                                                            append("Lingkar Kepala : ").append(rs2.getString("lingkar_kepala")).append(" Cm").
+                                                        append("</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td width='100%' border='0'>Sistem Pernapasan : ").
+                                                            append("<table width='99%' border='0' align='right' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
+                                                                append("<tr>").
+                                                                    append("<td width='25%' border='0'>Bentuk Dada : ").append(rs2.getString("bentuk_dada")).append("</td>").
+                                                                    append("<td width='25%' border='0'>Suara Napas : ").append(rs2.getString("suara_napas")).append("</td>").
+                                                                    append("<td width='25%' border='0'>Obstruksi : ").append(rs2.getString("obstruksi_jalan_napas")).append("</td>").
+                                                                    append("<td width='25%' border='0'>Jenis : ").append(rs2.getString("jenis_napas")).append("</td>").
+                                                                append("</tr>").
+                                                                append("<tr>").
+                                                                    append("<td width='25%' border='0'>Irama Napas : ").append(rs2.getString("irama_napas")).append("</td>").
+                                                                    append("<td width='25%' border='0'>Batuk : ").append(rs2.getString("batuk")).append("</td>").
+                                                                    append("<td width='25%' border='0'>Sekret : ").append(rs2.getString("sekret")).append("</td>").
+                                                                    append("<td width='25%' border='0'>Pernapasan Cuping Hidung : ").append(rs2.getString("pernapasan_cuping_hidung")).append("</td>").
+                                                                append("</tr>").
+                                                                append("<tr>").
+                                                                    append("<td width='25%' border='0'>Retraksi Dada : ").append(rs2.getString("retraksi_dada")).append((rs2.getString("keterangan_retraksi_dada").equals("")?"":", "+rs2.getString("keterangan_retraksi_dada"))).append("</td>").
+                                                                    append("<td width='75%' colspan='3' border='0'>Alat Bantu Napas : ").append(rs2.getString("alat_bantu_napas")).append((rs2.getString("keterangan_alat_bantu_napas").equals("")?"":", "+rs2.getString("keterangan_alat_bantu_napas"))).append("</td>").
+                                                                append("</tr>").
+                                                                append("<tr>").
+                                                                    append("<td width='25%' border='0'>Penggunaan Ventilator : ").append(rs2.getString("penggunaan_ventilator")).append("</td>").
+                                                                    append("<td width='75%' colspan='3' border='0'>WSD : ").append(rs2.getString("wsd")).append("</td>").
+                                                                append("</tr>").
+                                                            append("</table>").
+                                                        append("</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td width='100%' border='0'>Sistem Kardiovaskuler : ").
+                                                            append("<table width='99%' border='0' align='right' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
+                                                                append("<tr>").
+                                                                    append("<td width='25%' border='0'>Nadi Karotis : ").append(rs2.getString("nadi_karotis")).append("</td>").
+                                                                    append("<td width='25%' border='0'>Nadi Perifer : ").append(rs2.getString("nadi_perifer")).append("</td>").
+                                                                    append("<td width='25%' border='0'>Nyeri Dada : ").append(rs2.getString("nyeri_dada")).append("</td>").
+                                                                    append("<td width='25%' border='0'>Irama Jantung : ").append(rs2.getString("irama_jantung")).append("</td>").
+                                                                append("</tr>").
+                                                                append("<tr>").
+                                                                    append("<td width='25%' border='0'>Bunyi Jantung : ").append(rs2.getString("bunyi_jantung")).append("</td>").
+                                                                    append("<td width='25%' border='0'>CRT : ").append(rs2.getString("crt")).append(" Detik").append("</td>").
+                                                                    append("<td width='25%' border='0'>Akral : ").append(rs2.getString("akral")).append("</td>").
+                                                                    append("<td width='25%' border='0'>JVP : ").append(rs2.getString("jvp")).append("</td>").
+                                                                append("</tr>").
+                                                                append("<tr>").
+                                                                    append("<td width='25%' border='0'>CVP : ").append(rs2.getString("cvp")).append("</td>").
+                                                                    append("<td width='75%' colspan='3' border='0'>Interpretasi EKG : ").append(rs2.getString("interpretasi_ekg")).append("</td>").
+                                                                append("</tr>").
+                                                            append("</table>").
+                                                        append("</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td width='100%' border='0'>Sistem Persyarafan : ").
+                                                            append("<table width='99%' border='0' align='right' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
+                                                                append("<tr>").
+                                                                    append("<td width='50%' border='0'>Refleks Fisiologis : ").append(rs2.getString("refleks_fisiologis")).append("</td>").
+                                                                    append("<td width='50%' border='0'>Refleks Patologis : ").append(rs2.getString("refleks_patologis")).append("</td>").
+                                                                append("</tr>").
+                                                                append("<tr>").
+                                                                    append("<td width='50%' border='0'>Keluhan Pusing : ").append(rs2.getString("keluhan_pusing")).append("</td>").
+                                                                    append("<td width='50%' border='0'>Pupil : ").append(rs2.getString("pupil")).append("</td>").
+                                                                append("</tr>").
+                                                                append("<tr>").
+                                                                    append("<td width='50%' border='0'>Tanda PTIK : ").append(rs2.getString("tanda_ptik")).append("</td>").
+                                                                    append("<td width='50%' border='0'>Curiga Fraktur Cervikal : ").append(rs2.getString("curiga_fraktur_cervikal")).append("</td>").
+                                                                append("</tr>").
+                                                                append("<tr>").
+                                                                    append("<td width='100%' colspan='2' border='0'>Tekanan Intrakranial : ").append(rs2.getString("tekanan_intrakranial")).append("</td>").
+                                                                append("</tr>").
+                                                            append("</table>").
+                                                        append("</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td width='100%' border='0'>Sistem Perkemihan : ").
+                                                            append("<table width='99%' border='0' align='right' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
+                                                                append("<tr>").
+                                                                    append("<td width='25%' border='0'>Kebersihan : ").append(rs2.getString("kebersihan_genital")).append("</td>").
+                                                                    append("<td width='75%' colspan='3' border='0'>Keluhan Kencing : ").append(rs2.getString("keluhan_kencing")).append("</td>").
+                                                                append("</tr>").
+                                                                append("<tr>").
+                                                                    append("<td width='25%' border='0'>Produksi Urin : ").append(rs2.getString("produksi_urin")).append("</td>").
+                                                                    append("<td width='25%' border='0'>Intake Oral : ").append(rs2.getString("intake_oral")).append(" cc/hari").append("</td>").
+                                                                    append("<td width='25%' border='0'>Parenteral : ").append(rs2.getString("intake_parenteral")).append(" cc/hari").append("</td>").
+                                                                    append("<td width='25%' border='0'>Kateter : ").append(rs2.getString("alat_bantu_kateter")).append("</td>").
+                                                                append("</tr>").
+                                                            append("</table>").
+                                                        append("</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td width='100%' border='0'>Sistem Pencernaan : ").
+                                                            append("<table width='99%' border='0' align='right' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
+                                                                append("<tr>").
+                                                                    append("<td width='33%' border='0'>Mukosa Mulut : ").append(rs2.getString("mukosa_mulut")).append("</td>").
+                                                                    append("<td width='33%' border='0'>Tenggorokan : ").append(rs2.getString("tenggorokan")).append("</td>").
+                                                                    append("<td width='33%' border='0'>Abdomen : ").append(rs2.getString("abdomen")).append("</td>").
+                                                                append("</tr>").
+                                                                append("<tr>").
+                                                                    append("<td width='33%' border='0'>Nyeri Tekan : ").append(rs2.getString("nyeri_tekan")).append("</td>").
+                                                                    append("<td width='33%' border='0'>Luka Operasi : ").append(rs2.getString("luka_operasi")).append("</td>").
+                                                                    append("<td width='33%' border='0'>Jejas Abdomen : ").append(rs2.getString("jejas_abdomen")).append("</td>").
+                                                                append("</tr>").
+                                                                append("<tr>").
+                                                                    append("<td width='33%' border='0'>Peristaltik : ").append(rs2.getString("peristaltik")).append("</td>").
+                                                                    append("<td width='33%' border='0'>BAB : ").append(rs2.getString("bab")).append("</td>").
+                                                                    append("<td width='33%' border='0'>Konsistensi : ").append(rs2.getString("konsistensi_bab")).append("</td>").
+                                                                append("</tr>").
+                                                                append("<tr>").
+                                                                    append("<td width='33%' border='0'>Diet : ").append(rs2.getString("diet")).append("</td>").
+                                                                    append("<td width='66%' colspan='2' border='0'>Porsi Makan : ").append(rs2.getString("porsi_makan")).append("</td>").
+                                                                append("</tr>").
+                                                            append("</table>").
+                                                        append("</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td width='100%' border='0'>Sistem Muskuloskeletal dan Integumen : ").
+                                                            append("<table width='99%' border='0' align='right' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
+                                                                append("<tr>").
+                                                                    append("<td width='33%' border='0'>Pergerakan Sendi : ").append(rs2.getString("pergerakan_sendi")).append("</td>").
+                                                                    append("<td width='33%' border='0'>Kekuatan Otot : ").append(rs2.getString("kekuatan_otot")).append("</td>").
+                                                                    append("<td width='33%' border='0'>Kelainan Ekstremitas : ").append(rs2.getString("kelainan_ekstremitas")).append("</td>").
+                                                                append("</tr>").
+                                                                append("<tr>").
+                                                                    append("<td width='33%' border='0'>Kelainan Tulang Belakang : ").append(rs2.getString("kelainan_tulang_belakang")).append("</td>").
+                                                                    append("<td width='33%' border='0'>Fraktur : ").append(rs2.getString("fraktur")).append("</td>").
+                                                                    append("<td width='33%' border='0'>Traksi/Spalk/Gips : ").append(rs2.getString("traksi_spalk_gips")).append("</td>").
+                                                                append("</tr>").
+                                                                append("<tr>").
+                                                                    append("<td width='33%' border='0'>Sindrom Kompartemen : ").append(rs2.getString("sindrom_kompartemen")).append("</td>").
+                                                                    append("<td width='33%' border='0'>Kulit : ").append(rs2.getString("kulit")).append("</td>").
+                                                                    append("<td width='33%' border='0'>Dekubitus : ").append(rs2.getString("dekubitus")).append("</td>").
+                                                                append("</tr>").
+                                                                append("<tr>").
+                                                                    append("<td width='100%' colspan='3' border='0'>Luka : ").append(rs2.getString("luka")).append("</td>").
+                                                                append("</tr>").
+                                                            append("</table>").
+                                                        append("</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td width='100%' border='0'>Sistem Endokrin : ").
+                                                            append("<table width='99%' border='0' align='right' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
+                                                                append("<tr>").
+                                                                    append("<td width='50%' border='0'>Hipoglikemia : ").append(rs2.getString("hipoglikemia")).append("</td>").
+                                                                    append("<td width='50%' border='0'>Hiperglikemia : ").append(rs2.getString("hiperglikemia")).append("</td>").
+                                                                append("</tr>").
+                                                            append("</table>").
+                                                        append("</td>").
+                                                    append("</tr>").
+                                                append("</table>").
+                                            append("</td>").
+                                        append("</tr>");
+                            htmlContent.append("<tr>").
+                                            append("<td valign='top'>").
+                                                append("III. ASESMEN FUNGSIONAL").
+                                                append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
+                                                    append("<tr>").
+                                                        append("<td width='100%' border='0'>").
+                                                            append("Penglihatan : ").append(rs2.getString("penglihatan")).append("&nbsp;&nbsp;&nbsp;&nbsp;").
+                                                            append("Penciuman : ").append(rs2.getString("penciuman")).append("&nbsp;&nbsp;&nbsp;&nbsp;").
+                                                            append("Pendengaran : ").append(rs2.getString("pendengaran")).
+                                                        append("</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td width='100%' border='0'>").
+                                                            append("Kognitif : ").append(rs2.getString("kognitif")).append("&nbsp;&nbsp;&nbsp;&nbsp;").
+                                                            append("Aktivitas Sehari-hari : ").append(rs2.getString("aktivitas_sehari_hari")).append("&nbsp;&nbsp;&nbsp;&nbsp;").
+                                                            append("Berjalan : ").append(rs2.getString("berjalan")).
+                                                        append("</td>").
+                                                    append("</tr>").
+                                                append("</table>").
+                                            append("</td>").
+                                        append("</tr>");
+                            htmlContent.append("<tr>").
+                                            append("<td valign='top'>").
+                                                append("IV. PSIKOLOGIS, SOSIAL, SPIRITUAL DAN EKONOMI").
+                                                append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
+                                                    append("<tr>").
+                                                        append("<td width='100%' border='0'>").
+                                                            append("Status Psikologis : ").append(rs2.getString("status_psikologis")).append((rs2.getString("keterangan_psikologis").equals("")?"":", "+rs2.getString("keterangan_psikologis"))).append("&nbsp;&nbsp;&nbsp;&nbsp;").
+                                                            append("Hubungan Dengan Keluarga : ").append(rs2.getString("hubungan_keluarga")).
+                                                        append("</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td width='100%' border='0'>").
+                                                            append("Tinggal Dengan : ").append(rs2.getString("tinggal_dengan")).append((rs2.getString("keterangan_tinggal_dengan").equals("")?"":", "+rs2.getString("keterangan_tinggal_dengan"))).
+                                                        append("</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td width='100%' border='0'>").
+                                                            append("Kebutuhan Spiritual/Ibadah : ").append(rs2.getString("kebutuhan_spiritual")).append((rs2.getString("keterangan_kebutuhan_spiritual").equals("")?"":", "+rs2.getString("keterangan_kebutuhan_spiritual"))).
+                                                        append("</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td width='100%' border='0'>").
+                                                            append("Nilai/Kepercayaan Perawatan : ").append(rs2.getString("nilai_kepercayaan")).append((rs2.getString("keterangan_nilai_kepercayaan").equals("")?"":", "+rs2.getString("keterangan_nilai_kepercayaan"))).
+                                                        append("</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td width='100%' border='0'>").
+                                                            append("Pekerjaan : ").
+                                                            append("Cara Bayar : ").
+                                                            append("Kendala Biaya : ").append(rs2.getString("kendala_biaya")).append((rs2.getString("keterangan_kendala_biaya").equals("")?"":", "+rs2.getString("keterangan_kendala_biaya"))).
+                                                        append("</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td width='100%' border='0'>").
+                                                            append("Personal Hygiene : ").append(rs2.getString("personal_hygiene")).append("&nbsp;&nbsp;&nbsp;&nbsp;").
+                                                            append("Kebutuhan Tidur : ").append(rs2.getString("kebutuhan_tidur")).
+                                                        append("</td>").
+                                                    append("</tr>").
+                                                append("</table>").
+                                            append("</td>").
+                                        append("</tr>");
+                            htmlContent.append("<tr>").
+                                            append("<td valign='top'>").
+                                                append("V. PEMERIKSAAN PENUNJANG").
+                                                append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
+                                                    append("<tr>").
+                                                        append("<td width='100%' border='0'>").
+                                                            append("Laboratorium : ").append(rs2.getString("laboratorium").replaceAll("(\r\n|\r|\n|\n\r)","<br>")).
+                                                        append("</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td width='100%' border='0'>").
+                                                            append("Radiologi : ").append(rs2.getString("radiologi").replaceAll("(\r\n|\r|\n|\n\r)","<br>")).
+                                                        append("</td>").
+                                                    append("</tr>").
+                                                append("</table>").
+                                            append("</td>").
+                                        append("</tr>");
+                            htmlContent.append("<tr>").
+                                            append("<td valign='top'>").
+                                                append("VI. KEBUTUHAN EDUKASI DAN KOMUNIKASI").
+                                                append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
+                                                    append("<tr>").
+                                                        append("<td width='100%' border='0'>").
+                                                            append("Bicara : ").append(rs2.getString("bicara")).append((rs2.getString("keterangan_bicara").equals("")?"":", "+rs2.getString("keterangan_bicara"))).append("&nbsp;&nbsp;&nbsp;&nbsp;").
+                                                            append("Bahasa Sehari-hari : ").append(rs2.getString("bahasa_aktif_pasif")).
+                                                        append("</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td width='100%' border='0'>").
+                                                            append("Perlu Penerjemah : ").append(rs2.getString("perlu_penerjemah")).append((rs2.getString("bahasa_penerjemah").equals("")?"":", "+rs2.getString("bahasa_penerjemah"))).append("&nbsp;&nbsp;&nbsp;&nbsp;").
+                                                            append("Bahasa Isyarat : ").append(rs2.getString("bahasa_isyarat")).
+                                                        append("</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td width='100%' border='0'>Hambatan Belajar/Menerima Edukasi : ").
+                                                            append("<table width='99%' border='0' align='right' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
+                                                                append("<tr>").
+                                                                    append("<td width='20%' border='0'>Bahasa : ").append(rs2.getString("hambatan_bahasa")).append("</td>").
+                                                                    append("<td width='20%' border='0'>Cemas : ").append(rs2.getString("hambatan_cemas")).append("</td>").
+                                                                    append("<td width='20%' border='0'>Kognitif : ").append(rs2.getString("hambatan_kognitif")).append("</td>").
+                                                                    append("<td width='20%' border='0'>Pendengaran : ").append(rs2.getString("hambatan_pendengaran")).append("</td>").
+                                                                    append("<td width='20%' border='0'>Penglihatan : ").append(rs2.getString("hambatan_penglihatan")).append("</td>").
+                                                                append("</tr>").
+                                                                append("<tr>").
+                                                                    append("<td width='20%' border='0'>Emosi : ").append(rs2.getString("hambatan_emosi")).append("</td>").
+                                                                    append("<td width='20%' border='0'>Hilang Memori : ").append(rs2.getString("hambatan_hilang_memori")).append("</td>").
+                                                                    append("<td width='20%' border='0'>Motivasi Buruk : ").append(rs2.getString("hambatan_motivasi_buruk")).append("</td>").
+                                                                    append("<td width='40%' colspan='2' border='0'>Kesulitan Bicara : ").append(rs2.getString("hambatan_kesulitan_bicara")).append("</td>").
+                                                                append("</tr>").
+                                                                append("<tr>").
+                                                                    append("<td width='20%' border='0'>Keterbatasan Fisik : ").append(rs2.getString("hambatan_keterbatasan_fisik")).append("</td>").
+                                                                    append("<td width='20%' border='0'>Buta Huruf : ").append(rs2.getString("hambatan_buta_huruf")).append("</td>").
+                                                                    append("<td width='20%' border='0'>Budaya/Spiritual/Agama : ").append(rs2.getString("hambatan_budaya_spiritual_agama")).append("</td>").
+                                                                    append("<td width='40%' colspan='2' border='0'>Lain-lain : ").append(rs2.getString("hambatan_lainnya")).append("</td>").
+                                                                append("</tr>").
+                                                            append("</table>").
+                                                        append("</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td width='100%' border='0'>Cara Belajar Yang Disukai : ").
+                                                            append("<table width='99%' border='0' align='right' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
+                                                                append("<tr>").
+                                                                    append("<td width='33%' border='0'>Menulis : ").append(rs2.getString("belajar_menulis")).append("</td>").
+                                                                    append("<td width='33%' border='0'>Diskusi : ").append(rs2.getString("belajar_diskusi")).append("</td>").
+                                                                    append("<td width='33%' border='0'>Mendengar : ").append(rs2.getString("belajar_mendengar")).append("</td>").
+                                                                append("</tr>").
+                                                                append("<tr>").
+                                                                    append("<td width='33%' border='0'>Demonstrasi : ").append(rs2.getString("belajar_demonstrasi")).append("</td>").
+                                                                    append("<td width='33%' border='0'>Membaca : ").append(rs2.getString("belajar_membaca")).append("</td>").
+                                                                    append("<td width='33%' border='0'>Audio/Visual : ").append(rs2.getString("belajar_audio_visual")).append("</td>").
+                                                                append("</tr>").
+                                                            append("</table>").
+                                                        append("</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td width='100%' border='0'>").
+                                                            append("Pendidikan Penanggung Jawab : ").append(rs2.getString("pendidikan_pj")).append((rs2.getString("keterangan_pendidikan_pj").equals("")?"":", "+rs2.getString("keterangan_pendidikan_pj"))).
+                                                        append("</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td width='100%' border='0'>").
+                                                            append("Informasi Yang Diinginkan : ").
+                                                            append("Proses Penyakit : ").append(rs2.getString("info_proses_penyakit")).append("&nbsp;&nbsp;&nbsp;&nbsp;").
+                                                            append("Terapi/Obat : ").append(rs2.getString("info_terapi_obat")).append("&nbsp;&nbsp;&nbsp;&nbsp;").
+                                                            append("Lain-lain : ").append(rs2.getString("info_lainnya")).
+                                                        append("</td>").
+                                                    append("</tr>").
+                                                append("</table>").
+                                            append("</td>").
+                                        append("</tr>");
+                            htmlContent.append("<tr>").
+                                            append("<td valign='top'>").
+                                                append("VII. RISIKO JATUH DAN SKRINING GIZI").
+                                                append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
+                                                    append("<tr>").
+                                                        append("<td width='100%' border='0'>").
+                                                            append("Kategori Pasien : ").append(rs2.getString("kategori_pasien")).
+                                                        append("</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td width='100%' border='0'>Risiko Jatuh Metode Morse : ").
+                                                            append("<table width='99%' border='0' align='right' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
+                                                                append("<tr>").
+                                                                    append("<td width='50%' border='0'>Riwayat Jatuh : ").append(rs2.getString("morse_skala1")).append("</td>").
+                                                                    append("<td width='50%' border='0'>Nilai : ").append(rs2.getString("morse_nilai1")).append("</td>").
+                                                                append("</tr>").
+                                                                append("<tr>").
+                                                                    append("<td width='50%' border='0'>Diagnosis Sekunder (>= 2 Diagnosis Medis) : ").append(rs2.getString("morse_skala2")).append("</td>").
+                                                                    append("<td width='50%' border='0'>Nilai : ").append(rs2.getString("morse_nilai2")).append("</td>").
+                                                                append("</tr>").
+                                                                append("<tr>").
+                                                                    append("<td width='50%' border='0'>Alat Bantu : ").append(rs2.getString("morse_skala3")).append("</td>").
+                                                                    append("<td width='50%' border='0'>Nilai : ").append(rs2.getString("morse_nilai3")).append("</td>").
+                                                                append("</tr>").
+                                                                append("<tr>").
+                                                                    append("<td width='50%' border='0'>Terpasang Infus : ").append(rs2.getString("morse_skala4")).append("</td>").
+                                                                    append("<td width='50%' border='0'>Nilai : ").append(rs2.getString("morse_nilai4")).append("</td>").
+                                                                append("</tr>").
+                                                                append("<tr>").
+                                                                    append("<td width='50%' border='0'>Gaya Berjalan : ").append(rs2.getString("morse_skala5")).append("</td>").
+                                                                    append("<td width='50%' border='0'>Nilai : ").append(rs2.getString("morse_nilai5")).append("</td>").
+                                                                append("</tr>").
+                                                                append("<tr>").
+                                                                    append("<td width='50%' border='0'>Status Mental : ").append(rs2.getString("morse_skala6")).append("</td>").
+                                                                    append("<td width='50%' border='0'>Nilai : ").append(rs2.getString("morse_nilai6")).append("</td>").
+                                                                append("</tr>").
+                                                                append("<tr>").
+                                                                    append("<td width='50%' border='0'>Total Skor : ").append(rs2.getString("morse_total")).append("</td>").
+                                                                    append("<td width='50%' border='0'>Kategori : ").append((rs2.getInt("morse_total")>=45?"Risiko Tinggi":(rs2.getInt("morse_total")>=25?"Risiko Rendah":"Tidak Berisiko"))).append("</td>").
+                                                                append("</tr>").
+                                                            append("</table>").
+                                                        append("</td>").
+                                                    append("</tr>");
                             if(rs2.getString("kategori_pasien").equals("Dewasa")){
                                 htmlContent.append("<tr>").
-                                                    append("<td width='33%' border='0'>Penurunan BB Yang Tidak Diinginkan 6 Bulan Terakhir : ").append(rs2.getString("mst_skala1")).append(" (").append(rs2.getString("mst_nilai1")).append(")").append("</td>").
-                                                    append("<td width='33%' border='0'>Asupan Makan Berkurang Karena Nafsu Makan Turun : ").append(rs2.getString("mst_skala2")).append(" (").append(rs2.getString("mst_nilai2")).append(")").append("</td>").
-                                                    append("<td width='33%' border='0'>Total Skor MST : ").append(rs2.getString("mst_total")).append(" (").append(rs2.getInt("mst_total")>=2?"Berisiko Malnutrisi, Rujuk Ahli Gizi":"Tidak Berisiko Malnutrisi").append(")").append("</td>").
-                                                append("</tr>");
+                                                        append("<td width='100%' border='0'>Skrining Gizi Dewasa (MST) : ").
+                                                            append("<table width='99%' border='0' align='right' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
+                                                                append("<tr>").
+                                                                    append("<td width='50%' border='0'>Penurunan BB Yang Tidak Diinginkan 6 Bulan Terakhir : ").append(rs2.getString("mst_skala1")).append("</td>").
+                                                                    append("<td width='50%' border='0'>Nilai : ").append(rs2.getString("mst_nilai1")).append("</td>").
+                                                                append("</tr>").
+                                                                append("<tr>").
+                                                                    append("<td width='50%' border='0'>Asupan Makan Berkurang Karena Nafsu Makan Turun : ").append(rs2.getString("mst_skala2")).append("</td>").
+                                                                    append("<td width='50%' border='0'>Nilai : ").append(rs2.getString("mst_nilai2")).append("</td>").
+                                                                append("</tr>").
+                                                                append("<tr>").
+                                                                    append("<td width='50%' border='0'>Total Skor : ").append(rs2.getString("mst_total")).append("</td>").
+                                                                    append("<td width='50%' border='0'>Kategori : ").append((rs2.getInt("mst_total")>=2?"Berisiko Malnutrisi, Rujuk Ahli Gizi":"Tidak Berisiko Malnutrisi")).append("</td>").
+                                                                append("</tr>").
+                                                            append("</table>").
+                                                        append("</td>").
+                                                    append("</tr>");
                             }else{
                                 htmlContent.append("<tr>").
-                                                    append("<td width='33%' border='0'>Penurunan Asupan Makanan 3 Bulan Terakhir : ").append(rs2.getString("mna_skala1")).append(" (").append(rs2.getString("mna_nilai1")).append(")").append("</td>").
-                                                    append("<td width='33%' border='0'>Penurunan Berat Badan 3 Bulan Terakhir : ").append(rs2.getString("mna_skala2")).append(" (").append(rs2.getString("mna_nilai2")).append(")").append("</td>").
-                                                    append("<td width='33%' border='0'>Mobilitas : ").append(rs2.getString("mna_skala3")).append(" (").append(rs2.getString("mna_nilai3")).append(")").append("</td>").
-                                                append("</tr>").
-                                                append("<tr>").
-                                                    append("<td width='33%' border='0'>Stres Psikologis/Penyakit Akut 3 Bulan Terakhir : ").append(rs2.getString("mna_skala4")).append(" (").append(rs2.getString("mna_nilai4")).append(")").append("</td>").
-                                                    append("<td width='33%' border='0'>Gangguan Neuropsikologis : ").append(rs2.getString("mna_skala5")).append(" (").append(rs2.getString("mna_nilai5")).append(")").append("</td>").
-                                                    append("<td width='33%' border='0'>IMT/Lingkar Betis : ").append(rs2.getString("mna_skala6")).append(" (").append(rs2.getString("mna_nilai6")).append(")").append("</td>").
-                                                append("</tr>").
-                                                append("<tr>").
-                                                    append("<td width='33%' border='0'>Total Skor MNA-SF : ").append(rs2.getString("mna_total")).append(" (").append(rs2.getInt("mna_total")>=12?"Status Gizi Normal":(rs2.getInt("mna_total")>=8?"Berisiko Malnutrisi":"Malnutrisi")).append(")").append("</td>").
-                                                append("</tr>");
+                                                        append("<td width='100%' border='0'>Skrining Gizi Geriatri (MNA-SF) : ").
+                                                            append("<table width='99%' border='0' align='right' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
+                                                                append("<tr>").
+                                                                    append("<td width='50%' border='0'>Penurunan Asupan Makanan 3 Bulan Terakhir : ").append(rs2.getString("mna_skala1")).append("</td>").
+                                                                    append("<td width='50%' border='0'>Nilai : ").append(rs2.getString("mna_nilai1")).append("</td>").
+                                                                append("</tr>").
+                                                                append("<tr>").
+                                                                    append("<td width='50%' border='0'>Penurunan Berat Badan 3 Bulan Terakhir : ").append(rs2.getString("mna_skala2")).append("</td>").
+                                                                    append("<td width='50%' border='0'>Nilai : ").append(rs2.getString("mna_nilai2")).append("</td>").
+                                                                append("</tr>").
+                                                                append("<tr>").
+                                                                    append("<td width='50%' border='0'>Mobilitas : ").append(rs2.getString("mna_skala3")).append("</td>").
+                                                                    append("<td width='50%' border='0'>Nilai : ").append(rs2.getString("mna_nilai3")).append("</td>").
+                                                                append("</tr>").
+                                                                append("<tr>").
+                                                                    append("<td width='50%' border='0'>Stres Psikologis/Penyakit Akut 3 Bulan Terakhir : ").append(rs2.getString("mna_skala4")).append("</td>").
+                                                                    append("<td width='50%' border='0'>Nilai : ").append(rs2.getString("mna_nilai4")).append("</td>").
+                                                                append("</tr>").
+                                                                append("<tr>").
+                                                                    append("<td width='50%' border='0'>Gangguan Neuropsikologis : ").append(rs2.getString("mna_skala5")).append("</td>").
+                                                                    append("<td width='50%' border='0'>Nilai : ").append(rs2.getString("mna_nilai5")).append("</td>").
+                                                                append("</tr>").
+                                                                append("<tr>").
+                                                                    append("<td width='50%' border='0'>IMT/Lingkar Betis : ").append(rs2.getString("mna_skala6")).append("</td>").
+                                                                    append("<td width='50%' border='0'>Nilai : ").append(rs2.getString("mna_nilai6")).append("</td>").
+                                                                append("</tr>").
+                                                                append("<tr>").
+                                                                    append("<td width='50%' border='0'>Total Skor : ").append(rs2.getString("mna_total")).append("</td>").
+                                                                    append("<td width='50%' border='0'>Kategori : ").append((rs2.getInt("mna_total")>=12?"Status Gizi Normal":(rs2.getInt("mna_total")>=8?"Berisiko Malnutrisi":"Malnutrisi"))).append("</td>").
+                                                                append("</tr>").
+                                                            append("</table>").
+                                                        append("</td>").
+                                                    append("</tr>");
                             }
                             htmlContent.append("<tr>").
-                                                append("<td width='33%' border='0'>Pasien Dengan Diagnosis Khusus : ").append(rs2.getString("diagnosis_khusus_gizi")).append(rs2.getString("keterangan_diagnosis_khusus_gizi").equals("")?"":", "+rs2.getString("keterangan_diagnosis_khusus_gizi")).append("</td>").
-                                                append("<td width='33%' border='0'>Diberitahukan Ke Gizi : ").append(rs2.getString("diberitahukan_ke_gizi")).append(rs2.getString("jam_diberitahukan_ke_gizi").equals("")?"":", "+rs2.getString("jam_diberitahukan_ke_gizi")).append("</td>").
-                                                append("<td width='33%' border='0'>Sudah Dibaca & Diketahui Ahli Gizi : ").append(rs2.getString("dibaca_ahli_gizi")).append(rs2.getString("jam_dibaca_ahli_gizi").equals("")?"":", "+rs2.getString("jam_dibaca_ahli_gizi")).append("</td>").
-                                            append("</tr>").
-                                        append("</table>").
-                                    append("</td>").
-                                append("</tr>").
-                                append("<tr>").
-                                    append("<td valign='top'>").
-                                        append("VIII. SKRINING NYERI").
-                                        append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>Keluhan Nyeri : ").append(rs2.getString("keluhan_nyeri")).append("</td>").
-                                                append("<td width='33%' border='0'>Alat Ukur Nyeri : ").append(rs2.getString("alat_ukur_nyeri")).append("</td>").
-                                                append("<td width='33%' border='0'>Skala Nyeri : ").append(rs2.getString("skala_nyeri")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>Kategori Nyeri : ").append(rs2.getString("kategori_nyeri")).append("</td>").
-                                                append("<td width='33%' border='0'>Lokasi Nyeri : ").append(rs2.getString("lokasi_nyeri")).append("</td>").
-                                                append("<td width='33%' border='0'>Nyeri Berpindah : ").append(rs2.getString("nyeri_berpindah")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>Lama Nyeri : ").append(rs2.getString("lama_nyeri")).append("</td>").
-                                                append("<td width='33%' border='0'>Frekuensi Nyeri Setiap : ").append(rs2.getString("frekuensi_nyeri")).append("</td>").
-                                                append("<td width='33%' border='0'>Durasi Nyeri : ").append(rs2.getString("durasi_nyeri")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>Rasa Nyeri Tajam : ").append(rs2.getString("rasa_nyeri_tajam")).append("</td>").
-                                                append("<td width='33%' border='0'>Rasa Nyeri Tumpul : ").append(rs2.getString("rasa_nyeri_tumpul")).append("</td>").
-                                                append("<td width='33%' border='0'>Rasa Nyeri Seperti Ditarik : ").append(rs2.getString("rasa_nyeri_ditarik")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>Rasa Nyeri Seperti Ditusuk : ").append(rs2.getString("rasa_nyeri_ditusuk")).append("</td>").
-                                                append("<td width='33%' border='0'>Rasa Nyeri Seperti Dipukul : ").append(rs2.getString("rasa_nyeri_dipukul")).append("</td>").
-                                                append("<td width='33%' border='0'>Rasa Nyeri Seperti Dibakar : ").append(rs2.getString("rasa_nyeri_dibakar")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>Rasa Nyeri Seperti Berdenyut : ").append(rs2.getString("rasa_nyeri_berdenyut")).append("</td>").
-                                                append("<td width='33%' border='0'>Rasa Nyeri Seperti Ditikam : ").append(rs2.getString("rasa_nyeri_ditikam")).append("</td>").
-                                                append("<td width='33%' border='0'>Rasa Nyeri Seperti Kram : ").append(rs2.getString("rasa_nyeri_kram")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>Peringan Nyeri Kompres Hangat/Dingin : ").append(rs2.getString("peringan_nyeri_kompres")).append("</td>").
-                                                append("<td width='33%' border='0'>Peringan Nyeri Aktivitas Dikurangi/Ditambah : ").append(rs2.getString("peringan_nyeri_aktivitas")).append("</td>").
-                                                append("<td width='33%' border='0'>Peringan Nyeri Minum Obat : ").append(rs2.getString("peringan_nyeri_minum_obat")).append("</td>").
-                                            append("</tr>").
-                                            append("<tr>").
-                                                append("<td width='33%' border='0'>Peringan Nyeri Berubah Posisi/Tidur : ").append(rs2.getString("peringan_nyeri_berubah_posisi")).append("</td>").
-                                                append("<td width='33%' border='0'>Peringan Nyeri Lain-lain : ").append(rs2.getString("peringan_nyeri_lainnya")).append("</td>").
-                                            append("</tr>").
-                                        append("</table>").
-                                    append("</td>").
-                                append("</tr>").
-                                        append("<tr>").
+                                                        append("<td width='100%' border='0'>").
+                                                            append("Diagnosis Khusus : ").append(rs2.getString("diagnosis_khusus_gizi")).append((rs2.getString("keterangan_diagnosis_khusus_gizi").equals("")?"":", "+rs2.getString("keterangan_diagnosis_khusus_gizi"))).
+                                                        append("</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td width='100%' border='0'>").
+                                                            append("Diberitahukan Ke Gizi : ").append(rs2.getString("diberitahukan_ke_gizi")).append("&nbsp;&nbsp;&nbsp;&nbsp;").
+                                                            append("Jam : ").append(rs2.getString("jam_diberitahukan_ke_gizi")).
+                                                        append("</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td width='100%' border='0'>").
+                                                            append("Dibaca & Diketahui Ahli Gizi : ").append(rs2.getString("dibaca_ahli_gizi")).append("&nbsp;&nbsp;&nbsp;&nbsp;").
+                                                            append("Jam : ").append(rs2.getString("jam_dibaca_ahli_gizi")).
+                                                        append("</td>").
+                                                    append("</tr>").
+                                                append("</table>").
+                                            append("</td>").
+                                        append("</tr>");
+                            htmlContent.append("<tr>").
+                                            append("<td valign='top'>").
+                                                append("VIII. SKRINING NYERI").
+                                                append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
+                                                    append("<tr>").
+                                                        append("<td width='100%' border='0'>").
+                                                            append("Keluhan Nyeri : ").append(rs2.getString("keluhan_nyeri")).append("&nbsp;&nbsp;&nbsp;&nbsp;").
+                                                            append("Alat Ukur : ").append(rs2.getString("alat_ukur_nyeri")).append("&nbsp;&nbsp;&nbsp;&nbsp;").
+                                                            append("Skala : ").append(rs2.getString("skala_nyeri")).append("&nbsp;&nbsp;&nbsp;&nbsp;").
+                                                            append("Kategori : ").append(rs2.getString("kategori_nyeri")).
+                                                        append("</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td width='100%' border='0'>").
+                                                            append("Lokasi Nyeri : ").append(rs2.getString("lokasi_nyeri")).append("&nbsp;&nbsp;&nbsp;&nbsp;").
+                                                            append("Nyeri Berpindah : ").append(rs2.getString("nyeri_berpindah")).
+                                                        append("</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td width='100%' border='0'>").
+                                                            append("Lama Nyeri : ").append(rs2.getString("lama_nyeri")).append("&nbsp;&nbsp;&nbsp;&nbsp;").
+                                                            append("Frekuensi Setiap : ").append(rs2.getString("frekuensi_nyeri")).append("&nbsp;&nbsp;&nbsp;&nbsp;").
+                                                            append("Selama : ").append(rs2.getString("durasi_nyeri")).
+                                                        append("</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td width='100%' border='0'>Rasa Nyeri : ").
+                                                            append("<table width='99%' border='0' align='right' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
+                                                                append("<tr>").
+                                                                    append("<td width='20%' border='0'>Tajam : ").append(rs2.getString("rasa_nyeri_tajam")).append("</td>").
+                                                                    append("<td width='20%' border='0'>Tumpul : ").append(rs2.getString("rasa_nyeri_tumpul")).append("</td>").
+                                                                    append("<td width='20%' border='0'>Seperti Ditarik : ").append(rs2.getString("rasa_nyeri_ditarik")).append("</td>").
+                                                                    append("<td width='20%' border='0'>Seperti Ditusuk : ").append(rs2.getString("rasa_nyeri_ditusuk")).append("</td>").
+                                                                    append("<td width='20%' border='0'>Seperti Dipukul : ").append(rs2.getString("rasa_nyeri_dipukul")).append("</td>").
+                                                                append("</tr>").
+                                                                append("<tr>").
+                                                                    append("<td width='20%' border='0'>Seperti Dibakar : ").append(rs2.getString("rasa_nyeri_dibakar")).append("</td>").
+                                                                    append("<td width='20%' border='0'>Seperti Berdenyut : ").append(rs2.getString("rasa_nyeri_berdenyut")).append("</td>").
+                                                                    append("<td width='20%' border='0'>Seperti Ditikam : ").append(rs2.getString("rasa_nyeri_ditikam")).append("</td>").
+                                                                    append("<td width='40%' colspan='2' border='0'>Seperti Kram : ").append(rs2.getString("rasa_nyeri_kram")).append("</td>").
+                                                                append("</tr>").
+                                                            append("</table>").
+                                                        append("</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td width='100%' border='0'>Memperingan/Memperberat Nyeri : ").
+                                                            append("<table width='99%' border='0' align='right' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
+                                                                append("<tr>").
+                                                                    append("<td width='33%' border='0'>Kompres Hangat/Dingin : ").append(rs2.getString("peringan_nyeri_kompres")).append("</td>").
+                                                                    append("<td width='33%' border='0'>Aktivitas Dikurangi/Ditambah : ").append(rs2.getString("peringan_nyeri_aktivitas")).append("</td>").
+                                                                    append("<td width='33%' border='0'>Minum Obat : ").append(rs2.getString("peringan_nyeri_minum_obat")).append("</td>").
+                                                                append("</tr>").
+                                                                append("<tr>").
+                                                                    append("<td width='33%' border='0'>Berubah Posisi/Tidur : ").append(rs2.getString("peringan_nyeri_berubah_posisi")).append("</td>").
+                                                                    append("<td width='66%' colspan='2' border='0'>Lain-lain : ").append(rs2.getString("peringan_nyeri_lainnya")).append("</td>").
+                                                                append("</tr>").
+                                                            append("</table>").
+                                                        append("</td>").
+                                                    append("</tr>").
+                                                append("</table>").
+                                            append("</td>").
+                                        append("</tr>");
+                            htmlContent.append("<tr>").
                                             append("<td valign='top'>").
                                                 append("IX. DIAGNOSIS DAN RENCANA KEPERAWATAN").
                                                 append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
@@ -39445,15 +39670,15 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                         append("I. PENGKAJIAN KEPERAWATAN").
                                         append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                             append("<tr>").
-                                                append("<td width='33%' border='0'>Cara Masuk RS : ").append(rs2.getString("cara_masuk")).append(rs2.getString("keterangan_cara_masuk").equals("")?"":", "+rs2.getString("keterangan_cara_masuk")).append("</td>").
-                                                append("<td width='33%' border='0'>Pengkajian Diperoleh Dari : ").append(rs2.getString("informasi")).append(rs2.getString("nama_informan").equals("")?"":", "+rs2.getString("nama_informan")+" ("+rs2.getString("hubungan_informan")+")").append("</td>").
+                                                append("<td width='33%' border='0'>Cara Masuk RS : ").append(rs2.getString("cara_masuk")).append((rs2.getString("keterangan_cara_masuk").equals("")?"":", "+rs2.getString("keterangan_cara_masuk"))).append("</td>").
+                                                append("<td width='33%' border='0'>Pengkajian Diperoleh Dari : ").append(rs2.getString("informasi")).append((rs2.getString("nama_informan").equals("")?"":", "+rs2.getString("nama_informan")+" ("+rs2.getString("hubungan_informan")+")")).append("</td>").
                                             append("</tr>").
                                             append("<tr>").
                                                 append("<td width='100%' colspan='3' border='0'>Diagnosis Medis : ").append(rs2.getString("diagnosis_medis")).append("</td>").
                                             append("</tr>").
                                             append("<tr>").
-                                                append("<td width='33%' border='0'>Kondisi Saat Tiba : ").append(rs2.getString("kondisi_tiba")).append(rs2.getString("keterangan_kondisi_tiba").equals("")?"":", "+rs2.getString("keterangan_kondisi_tiba")).append("</td>").
-                                                append("<td width='33%' border='0'>Macam Kasus Trauma : ").append(rs2.getString("kasus_trauma")).append(rs2.getString("keterangan_kasus_trauma").equals("")?"":", "+rs2.getString("keterangan_kasus_trauma")).append("</td>").
+                                                append("<td width='33%' border='0'>Kondisi Saat Tiba : ").append(rs2.getString("kondisi_tiba")).append((rs2.getString("keterangan_kondisi_tiba").equals("")?"":", "+rs2.getString("keterangan_kondisi_tiba"))).append("</td>").
+                                                append("<td width='33%' border='0'>Macam Kasus Trauma : ").append(rs2.getString("kasus_trauma")).append((rs2.getString("keterangan_kasus_trauma").equals("")?"":", "+rs2.getString("keterangan_kasus_trauma"))).append("</td>").
                                             append("</tr>").
                                         append("</table>").
                                     append("</td>").
@@ -39495,7 +39720,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                                 append("<td width='100%' colspan='3' border='0'>Riwayat Operasi : ").append(rs2.getString("riwayat_operasi")).append("</td>").
                                             append("</tr>").
                                             append("<tr>").
-                                                append("<td width='33%' border='0'>Riwayat Transfusi : ").append(rs2.getString("riwayat_transfusi")).append(rs2.getString("reaksi_transfusi").equals("")?"":", "+rs2.getString("reaksi_transfusi")).append("</td>").
+                                                append("<td width='33%' border='0'>Riwayat Transfusi : ").append(rs2.getString("riwayat_transfusi")).append((rs2.getString("reaksi_transfusi").equals("")?"":", "+rs2.getString("reaksi_transfusi"))).append("</td>").
                                             append("</tr>").
                                             append("<tr>").
                                                 append("<td width='100%' colspan='3' border='0'>Obat Yang Saat Ini Digunakan : ").append(rs2.getString("obat_saat_ini")).append("</td>").
@@ -39635,7 +39860,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                             append("<tr>").
                                                 append("<td width='33%' border='0'>Jenis Pernapasan : ").append(rs2.getString("jenis_napas")).append("</td>").
                                                 append("<td width='33%' border='0'>Irama Napas : ").append(rs2.getString("irama_napas")).append("</td>").
-                                                append("<td width='33%' border='0'>Retraksi Dada : ").append(rs2.getString("retraksi_dada")).append(rs2.getString("keterangan_retraksi_dada").equals("")?"":", "+rs2.getString("keterangan_retraksi_dada")).append("</td>").
+                                                append("<td width='33%' border='0'>Retraksi Dada : ").append(rs2.getString("retraksi_dada")).append((rs2.getString("keterangan_retraksi_dada").equals("")?"":", "+rs2.getString("keterangan_retraksi_dada"))).append("</td>").
                                             append("</tr>").
                                             append("<tr>").
                                                 append("<td width='33%' border='0'>Pernapasan Cuping Hidung : ").append(rs2.getString("pernapasan_cuping_hidung")).append("</td>").
@@ -39643,7 +39868,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                                 append("<td width='33%' border='0'>Sekret : ").append(rs2.getString("sekret")).append("</td>").
                                             append("</tr>").
                                             append("<tr>").
-                                                append("<td width='33%' border='0'>Alat Bantu Napas : ").append(rs2.getString("alat_bantu_napas")).append(rs2.getString("keterangan_alat_bantu_napas").equals("")?"":", "+rs2.getString("keterangan_alat_bantu_napas")).append("</td>").
+                                                append("<td width='33%' border='0'>Alat Bantu Napas : ").append(rs2.getString("alat_bantu_napas")).append((rs2.getString("keterangan_alat_bantu_napas").equals("")?"":", "+rs2.getString("keterangan_alat_bantu_napas"))).append("</td>").
                                                 append("<td width='33%' border='0'>Ukuran/Jenis Airway : ").append(rs2.getString("ukuran_jenis_airway")).append("</td>").
                                                 append("<td width='33%' border='0'>WSD : ").append(rs2.getString("wsd")).append("</td>").
                                             append("</tr>").
@@ -39719,9 +39944,9 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                                 append("<td width='33%' border='0'>Tinggal Dengan : ").append(rs2.getString("tinggal_dengan")).append("</td>").
                                             append("</tr>").
                                             append("<tr>").
-                                                append("<td width='33%' border='0'>Kebutuhan Spiritual Keluarga : ").append(rs2.getString("kebutuhan_spiritual")).append(rs2.getString("keterangan_kebutuhan_spiritual").equals("")?"":", "+rs2.getString("keterangan_kebutuhan_spiritual")).append("</td>").
-                                                append("<td width='33%' border='0'>Nilai/Kepercayaan Terkait Perawatan : ").append(rs2.getString("nilai_kepercayaan")).append(rs2.getString("keterangan_nilai_kepercayaan").equals("")?"":", "+rs2.getString("keterangan_nilai_kepercayaan")).append("</td>").
-                                                append("<td width='33%' border='0'>Kendala Biaya : ").append(rs2.getString("kendala_biaya")).append(rs2.getString("keterangan_kendala_biaya").equals("")?"":", "+rs2.getString("keterangan_kendala_biaya")).append("</td>").
+                                                append("<td width='33%' border='0'>Kebutuhan Spiritual Keluarga : ").append(rs2.getString("kebutuhan_spiritual")).append((rs2.getString("keterangan_kebutuhan_spiritual").equals("")?"":", "+rs2.getString("keterangan_kebutuhan_spiritual"))).append("</td>").
+                                                append("<td width='33%' border='0'>Nilai/Kepercayaan Terkait Perawatan : ").append(rs2.getString("nilai_kepercayaan")).append((rs2.getString("keterangan_nilai_kepercayaan").equals("")?"":", "+rs2.getString("keterangan_nilai_kepercayaan"))).append("</td>").
+                                                append("<td width='33%' border='0'>Kendala Biaya : ").append(rs2.getString("kendala_biaya")).append((rs2.getString("keterangan_kendala_biaya").equals("")?"":", "+rs2.getString("keterangan_kendala_biaya"))).append("</td>").
                                             append("</tr>").
                                         append("</table>").
                                     append("</td>").
@@ -39744,7 +39969,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                         append("X. KEBUTUHAN EDUKASI ORANG TUA/KELUARGA").
                                         append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                             append("<tr>").
-                                                append("<td width='33%' border='0'>Perlu Penerjemah : ").append(rs2.getString("perlu_penerjemah")).append(rs2.getString("bahasa_penerjemah").equals("")?"":", "+rs2.getString("bahasa_penerjemah")).append("</td>").
+                                                append("<td width='33%' border='0'>Perlu Penerjemah : ").append(rs2.getString("perlu_penerjemah")).append((rs2.getString("bahasa_penerjemah").equals("")?"":", "+rs2.getString("bahasa_penerjemah"))).append("</td>").
                                                 append("<td width='33%' border='0'>Pendidikan Orang Tua : ").append(rs2.getString("pendidikan_orang_tua")).append("</td>").
                                                 append("<td width='33%' border='0'>Hambatan Bahasa : ").append(rs2.getString("hambatan_bahasa")).append("</td>").
                                             append("</tr>").
@@ -39842,8 +40067,8 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                                 append("<td width='33%' border='0'>Penyakit Berisiko Lain-lain : ").append(rs2.getString("berisiko_lainnya")).append("</td>").
                                             append("</tr>").
                                             append("<tr>").
-                                                append("<td width='33%' border='0'>Diberitahukan Ke Gizi : ").append(rs2.getString("diberitahukan_ke_gizi")).append(rs2.getString("jam_diberitahukan_ke_gizi").equals("")?"":", "+rs2.getString("jam_diberitahukan_ke_gizi")).append("</td>").
-                                                append("<td width='33%' border='0'>Sudah Dibaca & Diketahui Ahli Gizi : ").append(rs2.getString("dibaca_ahli_gizi")).append(rs2.getString("jam_dibaca_ahli_gizi").equals("")?"":", "+rs2.getString("jam_dibaca_ahli_gizi")).append("</td>").
+                                                append("<td width='33%' border='0'>Diberitahukan Ke Gizi : ").append(rs2.getString("diberitahukan_ke_gizi")).append((rs2.getString("jam_diberitahukan_ke_gizi").equals("")?"":", "+rs2.getString("jam_diberitahukan_ke_gizi"))).append("</td>").
+                                                append("<td width='33%' border='0'>Sudah Dibaca & Diketahui Ahli Gizi : ").append(rs2.getString("dibaca_ahli_gizi")).append((rs2.getString("jam_dibaca_ahli_gizi").equals("")?"":", "+rs2.getString("jam_dibaca_ahli_gizi"))).append("</td>").
                                             append("</tr>").
                                         append("</table>").
                                     append("</td>").
@@ -40028,9 +40253,9 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                         append("I. PENGKAJIAN KEPERAWATAN").
                                         append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                             append("<tr>").
-                                                append("<td width='33%' border='0'>Asal Pasien : ").append(rs2.getString("asal_pasien")).append(rs2.getString("keterangan_asal_pasien").equals("")?"":", "+rs2.getString("keterangan_asal_pasien")).append("</td>").
+                                                append("<td width='33%' border='0'>Asal Pasien : ").append(rs2.getString("asal_pasien")).append((rs2.getString("keterangan_asal_pasien").equals("")?"":", "+rs2.getString("keterangan_asal_pasien"))).append("</td>").
                                                 append("<td width='33%' border='0'>Cara Masuk : ").append(rs2.getString("cara_masuk")).append("</td>").
-                                                append("<td width='33%' border='0'>Pengkajian Diperoleh Dari : ").append(rs2.getString("informasi")).append(rs2.getString("nama_informan").equals("")?"":", "+rs2.getString("nama_informan")+" ("+rs2.getString("hubungan_informan")+")").append("</td>").
+                                                append("<td width='33%' border='0'>Pengkajian Diperoleh Dari : ").append(rs2.getString("informasi")).append((rs2.getString("nama_informan").equals("")?"":", "+rs2.getString("nama_informan")+" ("+rs2.getString("hubungan_informan")+")")).append("</td>").
                                             append("</tr>").
                                             append("<tr>").
                                                 append("<td width='100%' colspan='3' border='0'>Diagnosis Medis : ").append(rs2.getString("diagnosis_medis")).append("</td>").
@@ -40248,7 +40473,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                             append("</tr>").
                                             append("<tr>").
                                                 append("<td width='33%' border='0'>ETT/Ukuran/Kedalaman : ").append(rs2.getString("ett")).append("</td>").
-                                                append("<td width='33%' border='0'>Surfaktan : ").append(rs2.getString("surfaktan")).append(rs2.getString("keterangan_surfaktan").equals("")?"":", "+rs2.getString("keterangan_surfaktan")).append("</td>").
+                                                append("<td width='33%' border='0'>Surfaktan : ").append(rs2.getString("surfaktan")).append((rs2.getString("keterangan_surfaktan").equals("")?"":", "+rs2.getString("keterangan_surfaktan"))).append("</td>").
                                                 append("<td width='33%' border='0'>Irama Jantung : ").append(rs2.getString("irama_jantung")).append("</td>").
                                             append("</tr>").
                                             append("<tr>").
@@ -40275,7 +40500,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                                 append("<td width='33%' border='0'>Ubun-ubun Besar : ").append(rs2.getString("ubun_ubun_besar")).append("</td>").
                                             append("</tr>").
                                             append("<tr>").
-                                                append("<td width='33%' border='0'>Kejang : ").append(rs2.getString("kejang")).append(rs2.getString("keterangan_kejang").equals("")?"":", "+rs2.getString("keterangan_kejang")).append("</td>").
+                                                append("<td width='33%' border='0'>Kejang : ").append(rs2.getString("kejang")).append((rs2.getString("keterangan_kejang").equals("")?"":", "+rs2.getString("keterangan_kejang"))).append("</td>").
                                                 append("<td width='33%' border='0'>Refleks Hisap : ").append(rs2.getString("refleks_hisap")).append("</td>").
                                                 append("<td width='33%' border='0'>Refleks Menelan : ").append(rs2.getString("refleks_menelan")).append("</td>").
                                             append("</tr>").
@@ -40306,7 +40531,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                             append("</tr>").
                                             append("<tr>").
                                                 append("<td width='33%' border='0'>Produksi Urin : ").append(rs2.getString("produksi_urin")).append("</td>").
-                                                append("<td width='33%' border='0'>Genitalia : ").append(rs2.getString("genitalia")).append(rs2.getString("keterangan_genitalia").equals("")?"":", "+rs2.getString("keterangan_genitalia")).append("</td>").
+                                                append("<td width='33%' border='0'>Genitalia : ").append(rs2.getString("genitalia")).append((rs2.getString("keterangan_genitalia").equals("")?"":", "+rs2.getString("keterangan_genitalia"))).append("</td>").
                                                 append("<td width='33%' border='0'>Warna Kulit : ").append(rs2.getString("warna_kulit")).append("</td>").
                                             append("</tr>").
                                             append("<tr>").
@@ -40334,18 +40559,18 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                         append("VIII. PSIKOLOGIS, SOSIAL, SPIRITUAL DAN EKONOMI ORANG TUA").
                                         append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                             append("<tr>").
-                                                append("<td width='33%' border='0'>Kondisi Psikologis Orang Tua : ").append(rs2.getString("kondisi_psikologis_orang_tua")).append(rs2.getString("keterangan_kondisi_psikologis").equals("")?"":", "+rs2.getString("keterangan_kondisi_psikologis")).append("</td>").
+                                                append("<td width='33%' border='0'>Kondisi Psikologis Orang Tua : ").append(rs2.getString("kondisi_psikologis_orang_tua")).append((rs2.getString("keterangan_kondisi_psikologis").equals("")?"":", "+rs2.getString("keterangan_kondisi_psikologis"))).append("</td>").
                                                 append("<td width='33%' border='0'>Menerima Kondisi Bayi : ").append(rs2.getString("menerima_kondisi_bayi")).append("</td>").
                                                 append("<td width='33%' border='0'>Kontak/Bonding Ibu-Bayi : ").append(rs2.getString("bonding_ibu_bayi")).append("</td>").
                                             append("</tr>").
                                             append("<tr>").
                                                 append("<td width='33%' border='0'>Ibu Dirawat Di : ").append(rs2.getString("ibu_dirawat_di")).append("</td>").
                                                 append("<td width='33%' border='0'>Hubungan Keluarga : ").append(rs2.getString("hubungan_keluarga")).append("</td>").
-                                                append("<td width='33%' border='0'>Kebutuhan Spiritual : ").append(rs2.getString("kebutuhan_spiritual")).append(rs2.getString("keterangan_kebutuhan_spiritual").equals("")?"":", "+rs2.getString("keterangan_kebutuhan_spiritual")).append("</td>").
+                                                append("<td width='33%' border='0'>Kebutuhan Spiritual : ").append(rs2.getString("kebutuhan_spiritual")).append((rs2.getString("keterangan_kebutuhan_spiritual").equals("")?"":", "+rs2.getString("keterangan_kebutuhan_spiritual"))).append("</td>").
                                             append("</tr>").
                                             append("<tr>").
-                                                append("<td width='33%' border='0'>Nilai/Kepercayaan Terkait Perawatan : ").append(rs2.getString("nilai_kepercayaan")).append(rs2.getString("keterangan_nilai_kepercayaan").equals("")?"":", "+rs2.getString("keterangan_nilai_kepercayaan")).append("</td>").
-                                                append("<td width='33%' border='0'>Kendala Biaya : ").append(rs2.getString("kendala_biaya")).append(rs2.getString("keterangan_kendala_biaya").equals("")?"":", "+rs2.getString("keterangan_kendala_biaya")).append("</td>").
+                                                append("<td width='33%' border='0'>Nilai/Kepercayaan Terkait Perawatan : ").append(rs2.getString("nilai_kepercayaan")).append((rs2.getString("keterangan_nilai_kepercayaan").equals("")?"":", "+rs2.getString("keterangan_nilai_kepercayaan"))).append("</td>").
+                                                append("<td width='33%' border='0'>Kendala Biaya : ").append(rs2.getString("kendala_biaya")).append((rs2.getString("keterangan_kendala_biaya").equals("")?"":", "+rs2.getString("keterangan_kendala_biaya"))).append("</td>").
                                             append("</tr>").
                                         append("</table>").
                                     append("</td>").
@@ -40368,7 +40593,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                         append("X. KEBUTUHAN EDUKASI ORANG TUA/KELUARGA").
                                         append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                             append("<tr>").
-                                                append("<td width='33%' border='0'>Perlu Penerjemah : ").append(rs2.getString("perlu_penerjemah")).append(rs2.getString("bahasa_penerjemah").equals("")?"":", "+rs2.getString("bahasa_penerjemah")).append("</td>").
+                                                append("<td width='33%' border='0'>Perlu Penerjemah : ").append(rs2.getString("perlu_penerjemah")).append((rs2.getString("bahasa_penerjemah").equals("")?"":", "+rs2.getString("bahasa_penerjemah"))).append("</td>").
                                                 append("<td width='33%' border='0'>Pendidikan Orang Tua : ").append(rs2.getString("pendidikan_orang_tua")).append("</td>").
                                                 append("<td width='33%' border='0'>Hambatan Bahasa : ").append(rs2.getString("hambatan_bahasa")).append("</td>").
                                             append("</tr>").
@@ -40439,10 +40664,10 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                             append("<tr>").
                                                 append("<td width='33%' border='0'>Penyakit Berat/Kelainan Kongenital : ").append(rs2.getString("gizi_skala4")).append(" (").append(rs2.getString("gizi_nilai4")).append(")").append("</td>").
                                                 append("<td width='33%' border='0'>Total Skor Skrining Gizi : ").append(rs2.getString("gizi_total")).append(" (").append(rs2.getInt("gizi_total")>=1?"Berisiko Malnutrisi, Rujuk Ahli Gizi":"Tidak Berisiko Malnutrisi").append(")").append("</td>").
-                                                append("<td width='33%' border='0'>Diberitahukan Ke Gizi : ").append(rs2.getString("diberitahukan_ke_gizi")).append(rs2.getString("jam_diberitahukan_ke_gizi").equals("")?"":", "+rs2.getString("jam_diberitahukan_ke_gizi")).append("</td>").
+                                                append("<td width='33%' border='0'>Diberitahukan Ke Gizi : ").append(rs2.getString("diberitahukan_ke_gizi")).append((rs2.getString("jam_diberitahukan_ke_gizi").equals("")?"":", "+rs2.getString("jam_diberitahukan_ke_gizi"))).append("</td>").
                                             append("</tr>").
                                             append("<tr>").
-                                                append("<td width='33%' border='0'>Sudah Dibaca & Diketahui Ahli Gizi : ").append(rs2.getString("dibaca_ahli_gizi")).append(rs2.getString("jam_dibaca_ahli_gizi").equals("")?"":", "+rs2.getString("jam_dibaca_ahli_gizi")).append("</td>").
+                                                append("<td width='33%' border='0'>Sudah Dibaca & Diketahui Ahli Gizi : ").append(rs2.getString("dibaca_ahli_gizi")).append((rs2.getString("jam_dibaca_ahli_gizi").equals("")?"":", "+rs2.getString("jam_dibaca_ahli_gizi"))).append("</td>").
                                             append("</tr>").
                                         append("</table>").
                                     append("</td>").
