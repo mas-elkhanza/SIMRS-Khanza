@@ -53,6 +53,7 @@ public final class DlgCariObat3 extends javax.swing.JDialog {
     private int i=0,jml=0;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+    private boolean sukses=true;
     private ResultSet rstampilbarang,rsstokmasuk,rspemberian,rskeluar,rsretur,rscariharga,rspasien;
     private PreparedStatement pstampilbarang,psstokmasuk,pspemberian,pskeluar,psretur,psimpanretur,pscariharga,
                               pshapusobat,pshapusretur,psobatsimpan,psupdategudang,psupdategudang2,pspasien;
@@ -454,7 +455,8 @@ private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
             int reply = JOptionPane.showConfirmDialog(rootPane,"Eeiiiiiits, udah bener belum data yang mau disimpan..??","Konfirmasi",JOptionPane.YES_NO_OPTION);
             if (reply == JOptionPane.YES_OPTION) {
                 try {  
-                    Sequel.AutoComitFalse(); 
+                    Sequel.AutoComitFalse();
+                    sukses=true;
                     jml=tbObat.getRowCount();
                     for(i=0;i<jml;i++){   
                         harga=0;
@@ -496,7 +498,8 @@ private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                                 }
                             }
                         } catch (Exception e) {
-                            System.out.println("Notofikasi : "+e);
+                            sukses=false;
+                            System.out.println("Notifikasi : "+e);
                         } finally{
                             if(rscariharga != null){
                                 rscariharga.close();
@@ -549,7 +552,8 @@ private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                             pshapusobat.setString(5,tbObat.getValueAt(i,14).toString());
                             pshapusobat.executeUpdate();
                         } catch (Exception e) {
-                            System.out.println("Notofikasi : "+e);
+                            sukses=false;
+                            System.out.println("Notifikasi : "+e);
                         } finally{
                             if(pshapusobat != null){
                                 pshapusobat.close();
@@ -581,7 +585,8 @@ private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                                             psupdategudang.setString(5,tbObat.getValueAt(i,14).toString());
                                             psupdategudang.executeUpdate(); 
                                         } catch (Exception e) {
-                                            System.out.println("Notofikasi : "+e);
+                                            sukses=false;
+                                            System.out.println("Notifikasi : "+e);
                                         } finally{
                                             if(psupdategudang != null){
                                                 psupdategudang.close();
@@ -596,7 +601,8 @@ private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                                             psupdategudang.setString(3,kdgudang.getText());
                                             psupdategudang.executeUpdate(); 
                                         } catch (Exception e) {
-                                            System.out.println("Notofikasi : "+e);
+                                            sukses=false;
+                                            System.out.println("Notifikasi : "+e);
                                         } finally{
                                             if(psupdategudang != null){
                                                 psupdategudang.close();
@@ -605,6 +611,7 @@ private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                                     }
                                 }  
                             } catch (Exception e) {
+                                sukses=false;
                                 System.out.println("Notifikasi : "+e);
                             } finally{
                                 if(rsretur != null){
@@ -624,7 +631,8 @@ private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                                 pshapusretur.setString(4,tbObat.getValueAt(i,14).toString());
                                 pshapusretur.executeUpdate();  
                             } catch (Exception e) {
-                                System.out.println("Notofikasi : "+e);
+                                sukses=false;
+                                System.out.println("Notifikasi : "+e);
                             } finally{
                                 if(pshapusretur != null){
                                     pshapusretur.close();
@@ -655,7 +663,8 @@ private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                                         psupdategudang2.setString(5,tbObat.getValueAt(i,14).toString());
                                         psupdategudang2.executeUpdate();
                                     } catch (Exception e) {
-                                        System.out.println("Notofikasi : "+e);
+                                        sukses=false;
+                                        System.out.println("Notifikasi : "+e);
                                     } finally{
                                         if(psupdategudang2 != null){
                                             psupdategudang2.close();
@@ -670,7 +679,8 @@ private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                                         psupdategudang2.setString(3,kdgudang.getText());
                                         psupdategudang2.executeUpdate();
                                     } catch (Exception e) {
-                                        System.out.println("Notofikasi : "+e);
+                                        sukses=false;
+                                        System.out.println("Notifikasi : "+e);
                                     } finally{
                                         if(psupdategudang2 != null){
                                             psupdategudang2.close();
@@ -678,7 +688,8 @@ private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                                     }
                                 }
                             } catch (Exception e) {
-                                System.out.println("Notofikasi : "+e);
+                                sukses=false;
+                                System.out.println("Notifikasi : "+e);
                             } finally{
                                 if(psimpanretur != null){
                                     psimpanretur.close();
@@ -780,17 +791,30 @@ private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                                 psobatsimpan.executeUpdate();  
                             }
                         } catch (Exception e) {
-                            System.out.println("Notofikasi : "+e);
+                            sukses=false;
+                            System.out.println("Notifikasi : "+e);
                         } finally{
                             if(psobatsimpan != null){
                                 psobatsimpan.close();
                             }
                         }                     
-                    }    
-                    Sequel.AutoComitTrue();
-                    runBackground(() ->tampil()); 
+                    }
                 }catch(Exception e){
-                    System.out.println(e);
+                    sukses=false;
+                    System.out.println("Notifikasi : "+e);
+                }
+
+                if(sukses==true){
+                    Sequel.Commit();
+                }else{
+                    sukses=false;
+                    JOptionPane.showMessageDialog(null,"Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
+                    Sequel.RollBack();
+                }
+                Sequel.AutoComitTrue();
+
+                if(sukses==true){
+                    runBackground(() ->tampil());
                 }
             }                
         }

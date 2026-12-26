@@ -6076,6 +6076,7 @@ public class DlgBilingParsialRalan extends javax.swing.JDialog {
                             psbiling.setString(11,tbBilling.getValueAt(i,6).toString());
                             psbiling.executeUpdate();
                         } catch (Exception e) {
+                            sukses=false;
                             System.out.println("Notifikasi : "+e);
                         } finally{
                             if(psbiling != null){
