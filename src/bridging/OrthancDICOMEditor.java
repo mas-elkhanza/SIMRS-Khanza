@@ -435,6 +435,7 @@ public class OrthancDICOMEditor extends javax.swing.JDialog {
         PanelAtas.setPreferredSize(new java.awt.Dimension(44, 102));
         PanelAtas.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 3, 2));
 
+        BtnPilih.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         BtnPilih.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/dicom-pilih.png"))); // NOI18N
         BtnPilih.setText("Pilih");
         BtnPilih.setToolTipText("Pilih : pilih, geser, ubah teks (klik 2x) atau hapus anotasi (Delete)");
@@ -446,6 +447,7 @@ public class OrthancDICOMEditor extends javax.swing.JDialog {
         });
         PanelAtas.add(BtnPilih);
 
+        BtnGeser.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         BtnGeser.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/dicom-geser.png"))); // NOI18N
         BtnGeser.setText("Geser");
         BtnGeser.setToolTipText("Geser : geser gambar (atau tombol tengah mouse)");
@@ -457,6 +459,7 @@ public class OrthancDICOMEditor extends javax.swing.JDialog {
         });
         PanelAtas.add(BtnGeser);
 
+        BtnZoom.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         BtnZoom.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/dicom-zoom.png"))); // NOI18N
         BtnZoom.setText("Zoom");
         BtnZoom.setToolTipText("Zoom : tarik naik/turun (atau Ctrl+roda mouse)");
@@ -468,6 +471,7 @@ public class OrthancDICOMEditor extends javax.swing.JDialog {
         });
         PanelAtas.add(BtnZoom);
 
+        BtnWL.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         BtnWL.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/dicom-wl.png"))); // NOI18N
         BtnWL.setText("W/L");
         BtnWL.setToolTipText("Window/Level : tarik kiri-kanan/naik-turun (atau tombol kanan mouse)");
@@ -479,6 +483,7 @@ public class OrthancDICOMEditor extends javax.swing.JDialog {
         });
         PanelAtas.add(BtnWL);
 
+        BtnKaca.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         BtnKaca.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/dicom-kaca.png"))); // NOI18N
         BtnKaca.setText("Kaca");
         BtnKaca.setToolTipText("Kaca Pembesar : tekan dan tahan di gambar");
@@ -490,6 +495,7 @@ public class OrthancDICOMEditor extends javax.swing.JDialog {
         });
         PanelAtas.add(BtnKaca);
 
+        BtnProbe.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         BtnProbe.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/dicom-probe.png"))); // NOI18N
         BtnProbe.setText("Probe");
         BtnProbe.setToolTipText("Probe : nilai piksel/HU di satu titik");
@@ -501,6 +507,7 @@ public class OrthancDICOMEditor extends javax.swing.JDialog {
         });
         PanelAtas.add(BtnProbe);
 
+        BtnInvert.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         BtnInvert.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/dicom-invert.png"))); // NOI18N
         BtnInvert.setText("Invert");
         BtnInvert.setToolTipText("Invert : balik warna (hanya tampilan)");
@@ -512,6 +519,7 @@ public class OrthancDICOMEditor extends javax.swing.JDialog {
         });
         PanelAtas.add(BtnInvert);
 
+        BtnReset.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         BtnReset.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/dicom-reset.png"))); // NOI18N
         BtnReset.setText("Reset");
         BtnReset.setToolTipText("Reset : kembalikan ke gambar asli");
@@ -528,6 +536,7 @@ public class OrthancDICOMEditor extends javax.swing.JDialog {
         jSeparator1.setPreferredSize(new java.awt.Dimension(2, 26));
         PanelAtas.add(jSeparator1);
 
+        BtnSebelum.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         BtnSebelum.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/dicom-sebelum.png"))); // NOI18N
         BtnSebelum.setText("Sebelum");
         BtnSebelum.setToolTipText("Gambar sebelumnya (PageUp)");
@@ -539,6 +548,7 @@ public class OrthancDICOMEditor extends javax.swing.JDialog {
         });
         PanelAtas.add(BtnSebelum);
 
+        BtnBerikut.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         BtnBerikut.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/dicom-berikut.png"))); // NOI18N
         BtnBerikut.setText("Berikut");
         BtnBerikut.setToolTipText("Gambar berikutnya (PageDown)");
@@ -550,6 +560,7 @@ public class OrthancDICOMEditor extends javax.swing.JDialog {
         });
         PanelAtas.add(BtnBerikut);
 
+        BtnCine.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         BtnCine.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/dicom-cine.png"))); // NOI18N
         BtnCine.setText("Cine");
         BtnCine.setToolTipText("Cine : putar/stop gambar berurutan");
@@ -573,6 +584,7 @@ public class OrthancDICOMEditor extends javax.swing.JDialog {
         jSeparator2.setPreferredSize(new java.awt.Dimension(2, 26));
         PanelAtas.add(jSeparator2);
 
+        BtnGaris.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         BtnGaris.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/dicom-garis.png"))); // NOI18N
         BtnGaris.setText("Garis");
         BtnGaris.setToolTipText("Garis : ukur jarak (mm)");
@@ -584,6 +596,7 @@ public class OrthancDICOMEditor extends javax.swing.JDialog {
         });
         PanelAtas.add(BtnGaris);
 
+        BtnSudut.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         BtnSudut.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/dicom-sudut.png"))); // NOI18N
         BtnSudut.setText("Sudut");
         BtnSudut.setToolTipText("Sudut : ukur sudut dari 3 titik");
@@ -595,6 +608,7 @@ public class OrthancDICOMEditor extends javax.swing.JDialog {
         });
         PanelAtas.add(BtnSudut);
 
+        BtnCobb.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         BtnCobb.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/dicom-cobb.png"))); // NOI18N
         BtnCobb.setText("Cobb");
         BtnCobb.setToolTipText("Cobb : sudut antara 2 garis");
@@ -606,6 +620,7 @@ public class OrthancDICOMEditor extends javax.swing.JDialog {
         });
         PanelAtas.add(BtnCobb);
 
+        BtnKotak.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         BtnKotak.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/dicom-kotak.png"))); // NOI18N
         BtnKotak.setText("Kotak");
         BtnKotak.setToolTipText("ROI Kotak : rata-rata, SD, min, maks dan luas");
@@ -617,6 +632,7 @@ public class OrthancDICOMEditor extends javax.swing.JDialog {
         });
         PanelAtas.add(BtnKotak);
 
+        BtnElips.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         BtnElips.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/dicom-elips.png"))); // NOI18N
         BtnElips.setText("Elips");
         BtnElips.setToolTipText("ROI Elips : rata-rata, SD, min, maks dan luas");
@@ -628,6 +644,7 @@ public class OrthancDICOMEditor extends javax.swing.JDialog {
         });
         PanelAtas.add(BtnElips);
 
+        BtnKalibrasi.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         BtnKalibrasi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/dicom-kalibrasi.png"))); // NOI18N
         BtnKalibrasi.setText("Kalibrasi");
         BtnKalibrasi.setToolTipText("Kalibrasi : tarik garis yang panjang sebenarnya diketahui");
@@ -644,6 +661,7 @@ public class OrthancDICOMEditor extends javax.swing.JDialog {
         jSeparator3.setPreferredSize(new java.awt.Dimension(2, 26));
         PanelAtas.add(jSeparator3);
 
+        BtnTeks.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         BtnTeks.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/dicom-teks.png"))); // NOI18N
         BtnTeks.setText("Teks");
         BtnTeks.setToolTipText("Teks : tambah tulisan");
@@ -655,6 +673,7 @@ public class OrthancDICOMEditor extends javax.swing.JDialog {
         });
         PanelAtas.add(BtnTeks);
 
+        BtnPanah.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         BtnPanah.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/dicom-panah.png"))); // NOI18N
         BtnPanah.setText("Panah");
         BtnPanah.setToolTipText("Panah : tambah panah");
@@ -666,6 +685,7 @@ public class OrthancDICOMEditor extends javax.swing.JDialog {
         });
         PanelAtas.add(BtnPanah);
 
+        BtnPenanda.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         BtnPenanda.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/dicom-penanda.png"))); // NOI18N
         BtnPenanda.setText("Penanda");
         BtnPenanda.setToolTipText("Penanda : tambah penanda bernomor");
@@ -677,6 +697,7 @@ public class OrthancDICOMEditor extends javax.swing.JDialog {
         });
         PanelAtas.add(BtnPenanda);
 
+        BtnHapusAnotasi.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         BtnHapusAnotasi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/dicom-hapus.png"))); // NOI18N
         BtnHapusAnotasi.setText("Hapus");
         BtnHapusAnotasi.setToolTipText("Hapus Anotasi : hapus anotasi terpilih / semua di gambar ini");
@@ -693,6 +714,7 @@ public class OrthancDICOMEditor extends javax.swing.JDialog {
         jSeparator4.setPreferredSize(new java.awt.Dimension(2, 26));
         PanelAtas.add(jSeparator4);
 
+        BtnCrop.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         BtnCrop.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/dicom-crop.png"))); // NOI18N
         BtnCrop.setText("Crop");
         BtnCrop.setToolTipText("Crop : potong gambar");
@@ -704,6 +726,7 @@ public class OrthancDICOMEditor extends javax.swing.JDialog {
         });
         PanelAtas.add(BtnCrop);
 
+        BtnPutarKiri.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         BtnPutarKiri.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/dicom-putarkiri.png"))); // NOI18N
         BtnPutarKiri.setText("Putar Kiri");
         BtnPutarKiri.setToolTipText("Putar Kiri : putar 90° berlawanan jarum jam");
@@ -715,6 +738,7 @@ public class OrthancDICOMEditor extends javax.swing.JDialog {
         });
         PanelAtas.add(BtnPutarKiri);
 
+        BtnPutarKanan.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         BtnPutarKanan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/dicom-putarkanan.png"))); // NOI18N
         BtnPutarKanan.setText("Putar Kanan");
         BtnPutarKanan.setToolTipText("Putar Kanan : putar 90° searah jarum jam");
@@ -726,6 +750,7 @@ public class OrthancDICOMEditor extends javax.swing.JDialog {
         });
         PanelAtas.add(BtnPutarKanan);
 
+        BtnFlipH.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         BtnFlipH.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/dicom-fliph.png"))); // NOI18N
         BtnFlipH.setText("Flip H");
         BtnFlipH.setToolTipText("Flip Horizontal : balik kiri-kanan");
@@ -737,6 +762,7 @@ public class OrthancDICOMEditor extends javax.swing.JDialog {
         });
         PanelAtas.add(BtnFlipH);
 
+        BtnFlipV.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         BtnFlipV.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/dicom-flipv.png"))); // NOI18N
         BtnFlipV.setText("Flip V");
         BtnFlipV.setToolTipText("Flip Vertikal : balik atas-bawah");
@@ -1450,6 +1476,7 @@ public class OrthancDICOMEditor extends javax.swing.JDialog {
                     }
                     if(ubahpasien){
                         tampilStatus("Mengubah data pasien...");
+                        pasien.put("PatientID",idlama);
                         http("POST","/patients/"+idpasienorthanc+"/modify",perintahModify(pasien,"StudyInstanceUID","SeriesInstanceUID"),"application/json");
                     }
                     if(study.size()>0){
@@ -1607,6 +1634,7 @@ public class OrthancDICOMEditor extends javax.swing.JDialog {
                     piksel.write(0);
                 }
                 aturTag(s,meta,ds,piksel.toByteArray());
+                aturOverlay(s,ds);
                 piksel=null;
                 byte[] hasil=tulis(meta,ds);
                 meta.clear();
@@ -1772,6 +1800,50 @@ public class OrthancDICOMEditor extends javax.swing.JDialog {
             }
         }
         set(ds,0x7FE00010,(s.spp==1&&s.bitsallocated>8)?"OW":"OB",piksel);
+    }
+
+    //overlay (group 60xx) harus ikut diputar, dibalik dan dipotong supaya tetap pas dengan gambarnya
+    private void aturOverlay(Salinan s,ArrayList<Elemen> ds) throws Exception{
+        if(s.ops.isEmpty()){
+            return;
+        }
+        for(int grup=0x60000000;grup<=0x601E0000;grup=grup+0x00020000){
+            int data=cari(ds,grup|0x3000);
+            if(data<0){
+                continue;
+            }
+            int baris=nilaiUS(ds,grup|0x0010,0),kolom=nilaiUS(ds,grup|0x0011,0);
+            byte[] lama=ds.get(data).nilai;
+            int asal=cari(ds,grup|0x0050);
+            boolean diawal=asal<0||(ds.get(asal).nilai.length>=4&&u16(ds.get(asal).nilai,0)==1&&u16(ds.get(asal).nilai,2)==1);
+            int jml=(baris==0||kolom==0)?0:(int)(lama.length*8L/((long)baris*kolom));
+            if(baris!=s.rows||kolom!=s.cols||!diawal||jml<1){
+                throw new Exception("Overlay DICOM tidak seukuran gambar, belum didukung");
+            }
+            int k=cari(ds,grup|0x0015);
+            jml=Math.min(jml,k<0?1:Math.max(1,(int)angka(nilaiTeks(ds,grup|0x0015),1)));
+            byte[] baru=new byte[(int)(((long)s.rowse*s.colse*jml+15)/16*2)];
+            for(int f=0;f<jml;f++){
+                int[] bit=new int[baris*kolom];
+                long mulai=(long)f*bit.length;
+                for(int p=0;p<bit.length;p++){
+                    bit[p]=(lama[(int)((mulai+p)>>3)]>>((mulai+p)&7))&1;
+                }
+                int[] ukuran={kolom,baris};
+                for(int[] op:s.ops){
+                    bit=transformasi(bit,ukuran,op);
+                }
+                mulai=(long)f*bit.length;
+                for(int p=0;p<bit.length;p++){
+                    if(bit[p]==1){
+                        baru[(int)((mulai+p)>>3)]|=(byte)(1<<((mulai+p)&7));
+                    }
+                }
+            }
+            set(ds,grup|0x3000,"OW",baru);
+            set(ds,grup|0x0010,"US",us(s.rowse));
+            set(ds,grup|0x0011,"US",us(s.colse));
+        }
     }
 
     private void tanamAnotasi(Salinan s,int f,int[] d){
@@ -2579,6 +2651,11 @@ public class OrthancDICOMEditor extends javax.swing.JDialog {
         if(k>=0){
             ds.remove(k);
         }
+    }
+
+    private static int nilaiUS(ArrayList<Elemen> ds,int tag,int bawaan){
+        int k=cari(ds,tag);
+        return k<0||ds.get(k).nilai.length<2?bawaan:u16(ds.get(k).nilai,0);
     }
 
     private static String nilaiTeks(ArrayList<Elemen> ds,int tag){
