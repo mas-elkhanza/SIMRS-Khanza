@@ -105,6 +105,7 @@ public class SKPPenilaianPegawai extends javax.swing.JDialog {
         tbDokter.setDefaultRenderer(Object.class, new WarnaTable());
 
         NoPenilaian.setDocument(new batasInput((byte)20).getKata(NoPenilaian));
+        Keterangan.setDocument(new batasInput((byte)100).getKata(Keterangan));
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));
     }
 

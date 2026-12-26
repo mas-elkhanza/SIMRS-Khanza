@@ -172,6 +172,7 @@ public final class BPJSRujukanKeluar extends javax.swing.JDialog {
         tbObat.setDefaultRenderer(Object.class, new WarnaTable());
 
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));
+        Catatan1.setDocument(new batasInput((int)200).getKata(Catatan1));
         
         try {
             link=koneksiDB.URLAPIBPJS();

@@ -610,6 +610,7 @@ public final class RMPenilaianAwalKeperawatanRanapBayiAnak extends javax.swing.J
         KondisiPulang.setDocument(new batasInput((int)100).getKata(KondisiPulang));
         PerawatanLanjutan.setDocument(new batasInput((int)300).getKata(PerawatanLanjutan));
         Rencana.setDocument(new batasInput((int)200).getKata(Rencana));
+        BahasaSehari.setDocument(new batasInput((byte)30).getKata(BahasaSehari));
         
         tabModeMasalah=new DefaultTableModel(null,new Object[]{
                 "P","KODE","MASALAH KEPERAWATAN"

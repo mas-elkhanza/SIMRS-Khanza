@@ -166,6 +166,9 @@ public class DlgPermintaanPelayananInformasiObat extends javax.swing.JDialog {
         Penanya.setDocument(new batasInput((int)70).getKata(Penanya));
         NoTelp.setDocument(new batasInput((int)30).getKata(NoTelp));
         KeteranganJenisPertanyaan.setDocument(new batasInput((int)30).getKata(KeteranganJenisPertanyaan));
+        UraianPertanyaan.setDocument(new batasInput((int)500).getKata(UraianPertanyaan));
+        Jawaban.setDocument(new batasInput((int)500).getKata(Jawaban));
+        Referensi.setDocument(new batasInput((int)500).getKata(Referensi));
         TCari.setDocument(new batasInput((int)100).getKata(TCari));
         
         try {

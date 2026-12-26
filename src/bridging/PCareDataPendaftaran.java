@@ -458,6 +458,8 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
         Respiratory.setDocument(new batasInput((byte)3).getOnlyAngka(Respiratory));
         Heartrate.setDocument(new batasInput((byte)3).getOnlyAngka(Heartrate));
         TSuhu.setDocument(new batasInput((byte)5).getFilter(TSuhu));
+        BMHP.setDocument(new batasInput((int)2000).getKata(BMHP));
+        TerapiNonObat.setDocument(new batasInput((int)2000).getKata(TerapiNonObat));
         
         try {
             otorisasi=koneksiDB.USERPCARE()+":"+koneksiDB.PASSPCARE()+":095";

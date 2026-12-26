@@ -126,6 +126,7 @@ public class frmPengaduan extends javax.swing.JFrame {
         tbPengaduan.setDefaultRenderer(Object.class, new WarnaTable());
 
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));
+        BalasanPesan.setDocument(new batasInput((byte)50).getKata(BalasanPesan));
         
         try {
             alarm=koneksiDB.ALARMPENGADUANPASIEN();

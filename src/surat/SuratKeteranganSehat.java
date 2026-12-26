@@ -155,6 +155,7 @@ public final class SuratKeteranganSehat extends javax.swing.JDialog {
         Suhu.setDocument(new batasInput((byte)4).getKata(Suhu));
         TNoRw.setDocument(new batasInput((byte)17).getKata(TNoRw));  
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));           
+        Keperluan.setDocument(new batasInput((byte)100).getKata(Keperluan));
         ChkInput.setSelected(false);
         isForm();
     }

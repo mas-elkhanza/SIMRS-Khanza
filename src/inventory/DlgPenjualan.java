@@ -295,6 +295,7 @@ public class DlgPenjualan extends javax.swing.JDialog {
         Bayar.setDocument(new batasInput((byte)14).getOnlyAngka(Bayar));   
         Ongkir.setDocument(new batasInput((byte)14).getOnlyAngka(Ongkir));   
         TCari.setDocument(new batasInput((byte)100).getKata(TCari)); 
+        nmmem.setDocument(new batasInput((byte)50).getKata(nmmem));
         
         PersenppnObat.getDocument().addDocumentListener(new javax.swing.event.DocumentListener(){
             @Override

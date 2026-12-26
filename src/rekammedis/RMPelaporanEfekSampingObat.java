@@ -393,6 +393,36 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
         Riwayat_eso.setDocument(new batasInput((int)1000).getKata(Riwayat_eso));
         Penyakit_Utama.setDocument(new batasInput((int)2000).getKata(Penyakit_Utama));
         TCari.setDocument(new batasInput((int)100).getKata(TCari));
+        Batch1.setDocument(new batasInput((byte)100).getKata(Batch1));
+        Batch10.setDocument(new batasInput((byte)100).getKata(Batch10));
+        Batch2.setDocument(new batasInput((byte)100).getKata(Batch2));
+        Batch3.setDocument(new batasInput((byte)100).getKata(Batch3));
+        Batch4.setDocument(new batasInput((byte)100).getKata(Batch4));
+        Batch5.setDocument(new batasInput((byte)100).getKata(Batch5));
+        Batch6.setDocument(new batasInput((byte)100).getKata(Batch6));
+        Batch7.setDocument(new batasInput((byte)100).getKata(Batch7));
+        Batch8.setDocument(new batasInput((byte)100).getKata(Batch8));
+        Batch9.setDocument(new batasInput((byte)100).getKata(Batch9));
+        Cara1.setDocument(new batasInput((byte)100).getKata(Cara1));
+        Cara10.setDocument(new batasInput((byte)100).getKata(Cara10));
+        Cara2.setDocument(new batasInput((byte)100).getKata(Cara2));
+        Cara3.setDocument(new batasInput((byte)100).getKata(Cara3));
+        Cara4.setDocument(new batasInput((byte)100).getKata(Cara4));
+        Cara5.setDocument(new batasInput((byte)100).getKata(Cara5));
+        Cara6.setDocument(new batasInput((byte)100).getKata(Cara6));
+        Cara7.setDocument(new batasInput((byte)100).getKata(Cara7));
+        Cara8.setDocument(new batasInput((byte)100).getKata(Cara8));
+        Cara9.setDocument(new batasInput((byte)100).getKata(Cara9));
+        Indikasi1.setDocument(new batasInput((byte)100).getKata(Indikasi1));
+        Indikasi10.setDocument(new batasInput((byte)100).getKata(Indikasi10));
+        Indikasi2.setDocument(new batasInput((byte)100).getKata(Indikasi2));
+        Indikasi3.setDocument(new batasInput((byte)100).getKata(Indikasi3));
+        Indikasi4.setDocument(new batasInput((byte)100).getKata(Indikasi4));
+        Indikasi5.setDocument(new batasInput((byte)100).getKata(Indikasi5));
+        Indikasi6.setDocument(new batasInput((byte)100).getKata(Indikasi6));
+        Indikasi7.setDocument(new batasInput((byte)100).getKata(Indikasi7));
+        Indikasi8.setDocument(new batasInput((byte)100).getKata(Indikasi8));
+        Indikasi9.setDocument(new batasInput((byte)100).getKata(Indikasi9));
         
         if(koneksiDB.CARICEPAT().equals("aktif")){
             TCari.getDocument().addDocumentListener(new javax.swing.event.DocumentListener(){

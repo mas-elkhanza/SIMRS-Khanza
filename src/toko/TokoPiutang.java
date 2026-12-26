@@ -125,6 +125,7 @@ public class TokoPiutang extends javax.swing.JDialog {
         catatan.setDocument(new batasInput((byte)40).getKata(catatan));
         UangMuka.setDocument(new batasInput((byte)14).getOnlyAngka(UangMuka));
         Ongkir.setDocument(new batasInput((byte)14).getOnlyAngka(Ongkir));     
+        nmmem.setDocument(new batasInput((byte)50).getKata(nmmem));
         TCari.setDocument(new batasInput((byte)100).getKata(TCari)); 
         
         UangMuka.getDocument().addDocumentListener(new javax.swing.event.DocumentListener(){

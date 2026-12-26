@@ -217,6 +217,24 @@ public final class RMChecklistPemberianFibrinolitik extends javax.swing.JDialog 
         TNoRw.setDocument(new batasInput((byte)17).getKata(TNoRw));
         KdPetugas.setDocument(new batasInput((byte)20).getKata(KdPetugas));
         Kesimpulan.setDocument(new batasInput((int)150).getKata(Kesimpulan));
+        CekTroponin.setDocument(new batasInput((byte)80).getKata(CekTroponin));
+        KeteranganKontraIndikasi1.setDocument(new batasInput((byte)30).getKata(KeteranganKontraIndikasi1));
+        KeteranganKontraIndikasi10.setDocument(new batasInput((byte)30).getKata(KeteranganKontraIndikasi10));
+        KeteranganKontraIndikasi2.setDocument(new batasInput((byte)30).getKata(KeteranganKontraIndikasi2));
+        KeteranganKontraIndikasi3.setDocument(new batasInput((byte)30).getKata(KeteranganKontraIndikasi3));
+        KeteranganKontraIndikasi4.setDocument(new batasInput((byte)30).getKata(KeteranganKontraIndikasi4));
+        KeteranganKontraIndikasi5.setDocument(new batasInput((byte)30).getKata(KeteranganKontraIndikasi5));
+        KeteranganKontraIndikasi6.setDocument(new batasInput((byte)30).getKata(KeteranganKontraIndikasi6));
+        KeteranganKontraIndikasi7.setDocument(new batasInput((byte)30).getKata(KeteranganKontraIndikasi7));
+        KeteranganKontraIndikasi8.setDocument(new batasInput((byte)30).getKata(KeteranganKontraIndikasi8));
+        KeteranganKontraIndikasi9.setDocument(new batasInput((byte)30).getKata(KeteranganKontraIndikasi9));
+        KeteranganRisikoTinggi1.setDocument(new batasInput((byte)30).getKata(KeteranganRisikoTinggi1));
+        KeteranganRisikoTinggi2.setDocument(new batasInput((byte)30).getKata(KeteranganRisikoTinggi2));
+        KeteranganRisikoTinggi3.setDocument(new batasInput((byte)30).getKata(KeteranganRisikoTinggi3));
+        KeteranganRisikoTinggi4.setDocument(new batasInput((byte)30).getKata(KeteranganRisikoTinggi4));
+        KeteranganRisikoTinggi5.setDocument(new batasInput((byte)30).getKata(KeteranganRisikoTinggi5));
+        EkgPostStrep.setDocument(new batasInput((byte)80).getKata(EkgPostStrep));
+        EkgPreStrep.setDocument(new batasInput((byte)80).getKata(EkgPreStrep));
         TCari.setDocument(new batasInput((int)100).getKata(TCari));
         
         ChkInput.setSelected(false);

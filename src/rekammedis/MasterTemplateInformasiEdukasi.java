@@ -83,6 +83,7 @@ public class MasterTemplateInformasiEdukasi extends javax.swing.JDialog {
         KodeEdukasi.setDocument(new batasInput((byte)3).getKata(KodeEdukasi));
         LamaEdukasi.setDocument(new batasInput((int)10).getKata(LamaEdukasi));
         TCari.setDocument(new batasInput((int)100).getKata(TCari));
+        Template.setDocument(new batasInput((int)1000).getKata(Template));
     }
 
     /** This method is called from within the constructor to

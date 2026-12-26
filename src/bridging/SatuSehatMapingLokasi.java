@@ -361,6 +361,27 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
         Latitude.setDocument(new batasInput((byte)30).getKata(Latitude)); 
         Altitude.setDocument(new batasInput((byte)30).getKata(Altitude)); 
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));                  
+        AltitudeKamar.setDocument(new batasInput((byte)30).getKata(AltitudeKamar));
+        LatitudeKamar.setDocument(new batasInput((byte)30).getKata(LatitudeKamar));
+        LongitudeKamar.setDocument(new batasInput((byte)30).getKata(LongitudeKamar));
+        AltitudeRuangOK.setDocument(new batasInput((byte)30).getKata(AltitudeRuangOK));
+        LatitudeRuangOK.setDocument(new batasInput((byte)30).getKata(LatitudeRuangOK));
+        LongitudeRuangOK.setDocument(new batasInput((byte)30).getKata(LongitudeRuangOK));
+        AltitudeRuangLabPK.setDocument(new batasInput((byte)30).getKata(AltitudeRuangLabPK));
+        LatitudeRuangLabPK.setDocument(new batasInput((byte)30).getKata(LatitudeRuangLabPK));
+        LongitudeRuangLabPK.setDocument(new batasInput((byte)30).getKata(LongitudeRuangLabPK));
+        AltitudeRuangLabPA.setDocument(new batasInput((byte)30).getKata(AltitudeRuangLabPA));
+        LatitudeRuangLabPA.setDocument(new batasInput((byte)30).getKata(LatitudeRuangLabPA));
+        LongitudeRuangLabPA.setDocument(new batasInput((byte)30).getKata(LongitudeRuangLabPA));
+        AltitudeRuangLabMB.setDocument(new batasInput((byte)30).getKata(AltitudeRuangLabMB));
+        LatitudeRuangLabMB.setDocument(new batasInput((byte)30).getKata(LatitudeRuangLabMB));
+        LongitudeRuangLabMB.setDocument(new batasInput((byte)30).getKata(LongitudeRuangLabMB));
+        AltitudeRuangRadiologi.setDocument(new batasInput((byte)30).getKata(AltitudeRuangRadiologi));
+        LatitudeRuangRadiologi.setDocument(new batasInput((byte)30).getKata(LatitudeRuangRadiologi));
+        LongitudeRuangRadiologi.setDocument(new batasInput((byte)30).getKata(LongitudeRuangRadiologi));
+        AltitudeFarmasi.setDocument(new batasInput((byte)30).getKata(AltitudeFarmasi));
+        LatitudeFarmasi.setDocument(new batasInput((byte)30).getKata(LatitudeFarmasi));
+        LongitudeFarmasi.setDocument(new batasInput((byte)30).getKata(LongitudeFarmasi));
         
         try {
             link=koneksiDB.URLFHIRSATUSEHAT();

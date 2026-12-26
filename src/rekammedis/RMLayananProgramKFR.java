@@ -144,6 +144,7 @@ public final class RMLayananProgramKFR extends javax.swing.JDialog {
         TNoRw.setDocument(new batasInput((byte)17).getKata(TNoRw));
         KdPetugas.setDocument(new batasInput((byte)20).getKata(KdPetugas));
         TCari.setDocument(new batasInput((int)100).getKata(TCari));
+        Program.setDocument(new batasInput((byte)50).getKata(Program));
         
         ChkInput.setSelected(false);
         isForm();

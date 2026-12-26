@@ -174,6 +174,7 @@ public final class RMDataCatatanObservasiBayi extends javax.swing.JDialog {
         BakStatus.setDocument(new batasInput((byte)30).getKata(BakStatus));
         SPO.setDocument(new batasInput((byte)3).getKata(SPO));
         TCari.setDocument(new batasInput((int)100).getKata(TCari));
+        BabStatus.setDocument(new batasInput((byte)30).getKata(BabStatus));
         
         ChkInput.setSelected(false);
         isForm();

@@ -421,6 +421,7 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         Keterangan.setDocument(new batasInput((byte)50).getKata(Keterangan));
         PenanggungJawab.setDocument(new batasInput((byte)100).getKata(PenanggungJawab));
         Catatan1.setDocument(new batasInput((byte)50).getKata(Catatan1));
+        NoTelp.setDocument(new batasInput((byte)40).getKata(NoTelp));
         
         try{
             KdPPK.setText(akses.getkodeppkbpjs());

@@ -772,6 +772,16 @@ public final class DlgRawatInap extends javax.swing.JDialog {
         TAdnexaKanan.setDocument(new batasInput((byte)50).getKata(TAdnexaKanan));
         TAdnexaKiri.setDocument(new batasInput((byte)50).getKata(TAdnexaKiri));
         TCavumDouglas.setDocument(new batasInput((byte)50).getKata(TCavumDouglas));
+        TDenominator.setDocument(new batasInput((byte)50).getKata(TDenominator));
+        TDenyut.setDocument(new batasInput((byte)5).getKata(TDenyut));
+        TKualitas_dtk.setDocument(new batasInput((byte)5).getKata(TKualitas_dtk));
+        TKualitas_mnt.setDocument(new batasInput((byte)5).getKata(TKualitas_mnt));
+        TPembukaan.setDocument(new batasInput((byte)50).getKata(TPembukaan));
+        TPenurunan.setDocument(new batasInput((byte)50).getKata(TPenurunan));
+        TPortio.setDocument(new batasInput((byte)50).getKata(TPortio));
+        TTebal.setDocument(new batasInput((byte)5).getKata(TTebal));
+        TTinggi_uteri.setDocument(new batasInput((byte)5).getKata(TTinggi_uteri));
+        TVulva.setDocument(new batasInput((byte)50).getKata(TVulva));
         
         ChkInput.setSelected(false);
         isForm(); 

@@ -248,6 +248,8 @@ public class LabKeslingCariPermintaanPengujianSampel extends javax.swing.JDialog
         tbRekapPermintaan.setDefaultRenderer(Object.class, new WarnaTable());
         
         NoPermintaan.setDocument(new batasInput((byte)20).getKata(NoPermintaan));
+        Keterangan.setDocument(new batasInput((int)1000).getKata(Keterangan));
+        Keterangan2.setDocument(new batasInput((int)1000).getKata(Keterangan2));
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));          
         
         ChkAccor.setSelected(false);

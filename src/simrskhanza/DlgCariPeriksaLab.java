@@ -176,6 +176,8 @@ public class DlgCariPeriksaLab extends javax.swing.JDialog {
         NoRawat.setDocument(new batasInput((byte)17).getKata(NoRawat));
         kdmem.setDocument(new batasInput((byte)8).getKata(kdmem));
         kdptg.setDocument(new batasInput((byte)25).getKata(kdptg));
+        Kesan.setDocument(new batasInput((int)700).getKata(Kesan));
+        Saran.setDocument(new batasInput((int)700).getKata(Saran));
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));
         
         HTMLEditorKit kit = new HTMLEditorKit();

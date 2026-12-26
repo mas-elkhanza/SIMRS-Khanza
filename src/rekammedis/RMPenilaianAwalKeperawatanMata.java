@@ -326,6 +326,30 @@ public final class RMPenilaianAwalKeperawatanMata extends javax.swing.JDialog {
         Rencana.setDocument(new batasInput((int)100).getKata(Rencana));
         
         TCari.setDocument(new batasInput((int)100).getKata(TCari));
+        BMDKanan.setDocument(new batasInput((byte)20).getKata(BMDKanan));
+        BMDKiri.setDocument(new batasInput((byte)20).getKata(BMDKiri));
+        IrisKanan.setDocument(new batasInput((byte)20).getKata(IrisKanan));
+        IrisKiri.setDocument(new batasInput((byte)20).getKata(IrisKiri));
+        KonjungtivaKanan.setDocument(new batasInput((byte)20).getKata(KonjungtivaKanan));
+        KonjungtivaKiri.setDocument(new batasInput((byte)20).getKata(KonjungtivaKiri));
+        KorneaKanan.setDocument(new batasInput((byte)20).getKata(KorneaKanan));
+        KorneaKiri.setDocument(new batasInput((byte)20).getKata(KorneaKiri));
+        LensaKanan.setDocument(new batasInput((byte)20).getKata(LensaKanan));
+        LensaKiri.setDocument(new batasInput((byte)20).getKata(LensaKiri));
+        OftalmoskopiKanan.setDocument(new batasInput((byte)100).getKata(OftalmoskopiKanan));
+        OftalmoskopiKiri.setDocument(new batasInput((byte)100).getKata(OftalmoskopiKiri));
+        PalberaKanan.setDocument(new batasInput((byte)20).getKata(PalberaKanan));
+        PalberaKiri.setDocument(new batasInput((byte)20).getKata(PalberaKiri));
+        PupilKanan.setDocument(new batasInput((byte)20).getKata(PupilKanan));
+        PupilKiri.setDocument(new batasInput((byte)20).getKata(PupilKiri));
+        RefraksiKanan.setDocument(new batasInput((byte)20).getKata(RefraksiKanan));
+        RefraksiKiri.setDocument(new batasInput((byte)20).getKata(RefraksiKiri));
+        SkleraKanan.setDocument(new batasInput((byte)20).getKata(SkleraKanan));
+        SkleraKiri.setDocument(new batasInput((byte)20).getKata(SkleraKiri));
+        TioKanan.setDocument(new batasInput((byte)20).getKata(TioKanan));
+        TioKiri.setDocument(new batasInput((byte)20).getKata(TioKiri));
+        VisusKanan.setDocument(new batasInput((byte)20).getKata(VisusKanan));
+        VisusKiri.setDocument(new batasInput((byte)20).getKata(VisusKiri));
         
         BB.getDocument().addDocumentListener(new javax.swing.event.DocumentListener(){
             @Override

@@ -617,6 +617,13 @@ public final class RMPenilaianAwalKeperawatanKebidananRanap extends javax.swing.
         KeteranganDiagnosaKhususGizi.setDocument(new batasInput((int)50).getKata(KeteranganDiagnosaKhususGizi));
         KeteranganDiketahuiDietisen.setDocument(new batasInput((int)10).getKata(KeteranganDiketahuiDietisen));
         Masalah.setDocument(new batasInput((int)1000).getKata(Masalah));
+        BBPB.setDocument(new batasInput((byte)10).getKata(BBPB));
+        JenisPersalinan.setDocument(new batasInput((byte)20).getKata(JenisPersalinan));
+        Keadaan.setDocument(new batasInput((byte)40).getKata(Keadaan));
+        Penolong.setDocument(new batasInput((byte)30).getKata(Penolong));
+        Penyulit.setDocument(new batasInput((byte)40).getKata(Penyulit));
+        TempatPersalinan.setDocument(new batasInput((byte)30).getKata(TempatPersalinan));
+        UsiaHamil.setDocument(new batasInput((byte)20).getKata(UsiaHamil));
         Tindakan.setDocument(new batasInput((int)1000).getKata(Tindakan));
         
         ChkAccor.setSelected(false);
