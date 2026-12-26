@@ -1610,6 +1610,7 @@ public class OrthancDICOMEditor extends javax.swing.JDialog {
                 ArrayList<Elemen> ds=new ArrayList<>();
                 baca(asli,meta,ds);
                 asli=null;
+                aturOverlay(s,ds);
                 ByteArrayOutputStream piksel=new ByteArrayOutputStream();
                 for(int f=0;f<s.frames;f++){
                     tampilStatus("Menyimpan gambar "+(k+1)+" dari "+salinan.size()+", frame "+(f+1)+" dari "+s.frames+"...");
@@ -1634,7 +1635,6 @@ public class OrthancDICOMEditor extends javax.swing.JDialog {
                     piksel.write(0);
                 }
                 aturTag(s,meta,ds,piksel.toByteArray());
-                aturOverlay(s,ds);
                 piksel=null;
                 byte[] hasil=tulis(meta,ds);
                 meta.clear();
