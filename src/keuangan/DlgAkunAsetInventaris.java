@@ -585,7 +585,7 @@ public class DlgAkunAsetInventaris extends javax.swing.JDialog {
 }//GEN-LAST:event_tbJadwalKeyPressed
 
 private void kdrekKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_kdrekKeyPressed
-        Valid.pindah(evt,kdrek,BtnSimpan);
+        Valid.pindah(evt,kdjenis,BtnSimpan);
 }//GEN-LAST:event_kdrekKeyPressed
 
 private void BtnPoliActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPoliActionPerformed

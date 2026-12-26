@@ -1891,7 +1891,7 @@ public final class RMChecklistKriteriaKeluarHCU extends javax.swing.JDialog {
     }//GEN-LAST:event_Kriteria10KeyPressed
 
     private void Kriteria7KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_Kriteria7KeyPressed
-        Valid.pindah(evt,Kriteria4,Kriteria6);
+        Valid.pindah(evt,Kriteria6,Kriteria8);
     }//GEN-LAST:event_Kriteria7KeyPressed
 
     private void Kriteria11KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_Kriteria11KeyPressed

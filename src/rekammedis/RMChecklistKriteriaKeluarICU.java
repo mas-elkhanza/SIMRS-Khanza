@@ -1836,7 +1836,7 @@ public final class RMChecklistKriteriaKeluarICU extends javax.swing.JDialog {
     }//GEN-LAST:event_Kriteria3KeyPressed
 
     private void Kriteria11KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_Kriteria11KeyPressed
-        Valid.pindah(evt,Kriteria9,BtnSimpan);
+        Valid.pindah(evt,Kriteria10,BtnSimpan);
     }//GEN-LAST:event_Kriteria11KeyPressed
 
     private void Kriteria2KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_Kriteria2KeyPressed
@@ -1864,7 +1864,7 @@ public final class RMChecklistKriteriaKeluarICU extends javax.swing.JDialog {
     }//GEN-LAST:event_Kriteria6KeyPressed
 
     private void Kriteria10KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_Kriteria10KeyPressed
-        Valid.pindah(evt,Kriteria9,Kriteria10);
+        Valid.pindah(evt,Kriteria9,Kriteria11);
     }//GEN-LAST:event_Kriteria10KeyPressed
 
     private void Kriteria7KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_Kriteria7KeyPressed

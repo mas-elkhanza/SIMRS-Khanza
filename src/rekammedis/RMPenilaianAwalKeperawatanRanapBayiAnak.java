@@ -7720,7 +7720,7 @@ public final class RMPenilaianAwalKeperawatanRanapBayiAnak extends javax.swing.J
     }//GEN-LAST:event_MuskuloskletalNyeriSendiKeyPressed
 
     private void KetMuskuloskletalNyeriSendiKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_KetMuskuloskletalNyeriSendiKeyPressed
-        Valid.pindah(evt,KetMuskuloskletalNyeriSendi,BAB);
+        Valid.pindah(evt,MuskuloskletalNyeriSendi,BAB);
     }//GEN-LAST:event_KetMuskuloskletalNyeriSendiKeyPressed
 
     private void BABKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BABKeyPressed

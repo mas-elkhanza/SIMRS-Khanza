@@ -704,7 +704,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
     }//GEN-LAST:event_TabRawatMouseClicked
 
     private void DiagnosisPostOpKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_DiagnosisPostOpKeyPressed
-        Valid.pindah(evt,DiagnosisPostOp,JaringanDieksisi);
+        Valid.pindah(evt,DiagnosisPreOp,JaringanDieksisi);
     }//GEN-LAST:event_DiagnosisPostOpKeyPressed
 
     private void DikirimPAKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_DikirimPAKeyPressed

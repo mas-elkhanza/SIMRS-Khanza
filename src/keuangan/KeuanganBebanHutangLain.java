@@ -686,7 +686,7 @@ public final class KeuanganBebanHutangLain extends javax.swing.JDialog {
     }// </editor-fold>//GEN-END:initComponents
 
     private void NoHutangKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_NoHutangKeyPressed
-        Valid.pindah(evt,TCari,NoHutang);
+        Valid.pindah(evt,TCari,Tanggal);
 }//GEN-LAST:event_NoHutangKeyPressed
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed

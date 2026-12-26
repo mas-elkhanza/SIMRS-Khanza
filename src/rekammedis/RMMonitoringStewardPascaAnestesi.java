@@ -2095,11 +2095,11 @@ public final class RMMonitoringStewardPascaAnestesi extends javax.swing.JDialog 
     }//GEN-LAST:event_SkalaKriteria3ItemStateChanged
 
     private void SkalaKriteria3KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_SkalaKriteria3KeyPressed
-        Valid.pindah(evt,SkalaKriteria2,NilaiKriteriaTotal);
+        Valid.pindah(evt,SkalaKriteria2,Keluar);
     }//GEN-LAST:event_SkalaKriteria3KeyPressed
 
     private void KeluarKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_KeluarKeyPressed
-        Valid.pindah2(evt,Keluar,Instruksi);
+        Valid.pindah2(evt,SkalaKriteria3,Instruksi);
     }//GEN-LAST:event_KeluarKeyPressed
 
     private void InstruksiKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_InstruksiKeyPressed

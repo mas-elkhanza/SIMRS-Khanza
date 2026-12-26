@@ -850,7 +850,7 @@ public final class KeuanganBayarBebanHutangLain extends javax.swing.JDialog {
     }// </editor-fold>//GEN-END:initComponents
 
     private void NoHutangKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_NoHutangKeyPressed
-        Valid.pindah(evt,TCari,NoHutang);
+        Valid.pindah(evt,TCari,Tanggal);
 }//GEN-LAST:event_NoHutangKeyPressed
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
@@ -1514,7 +1514,7 @@ private void BtnPeminjamActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
         if(evt.getKeyCode()==KeyEvent.VK_UP){
             BtnPeminjamActionPerformed(null);
         }else{
-            Valid.pindah(evt,AkunBayar,NoBukti);
+            Valid.pindah(evt,Tanggal,Cicilan);
         }
     }//GEN-LAST:event_KdPemberiHutangKeyPressed
 

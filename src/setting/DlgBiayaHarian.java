@@ -653,7 +653,7 @@ private void BtnSeek1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
 }//GEN-LAST:event_BtnSeek1KeyPressed
 
 private void JumlahKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_JumlahKeyPressed
-      Valid.pindah(evt,NmBiaya,NmBiaya);
+      Valid.pindah(evt,NmBiaya,BiayaHarian);
 }//GEN-LAST:event_JumlahKeyPressed
 
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened

@@ -1842,7 +1842,7 @@ private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
     }//GEN-LAST:event_WadahSampelKeyPressed
 
     private void KondisiWadahKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_KondisiWadahKeyPressed
-        Valid.pindah(evt,WadahSampel,KondisiWadah);
+        Valid.pindah(evt,WadahSampel,BtnSampel);
     }//GEN-LAST:event_KondisiWadahKeyPressed
 
     private void DisamplingOlehKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_DisamplingOlehKeyPressed

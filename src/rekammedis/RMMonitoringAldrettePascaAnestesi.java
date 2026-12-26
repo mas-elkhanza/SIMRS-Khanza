@@ -2328,11 +2328,11 @@ public final class RMMonitoringAldrettePascaAnestesi extends javax.swing.JDialog
     }//GEN-LAST:event_SkalaKriteria5ItemStateChanged
 
     private void SkalaKriteria5KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_SkalaKriteria5KeyPressed
-        Valid.pindah(evt,SkalaKriteria4,NilaiKriteriaTotal);
+        Valid.pindah(evt,SkalaKriteria4,Keluar);
     }//GEN-LAST:event_SkalaKriteria5KeyPressed
 
     private void KeluarKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_KeluarKeyPressed
-        Valid.pindah2(evt,Keluar,Instruksi);
+        Valid.pindah2(evt,SkalaKriteria5,Instruksi);
     }//GEN-LAST:event_KeluarKeyPressed
 
     private void InstruksiKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_InstruksiKeyPressed

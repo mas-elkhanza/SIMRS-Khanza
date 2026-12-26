@@ -3278,7 +3278,7 @@ public final class DlgDataTB extends javax.swing.JDialog {
     }//GEN-LAST:event_PemeriksaanLaboratAkhirNoRegKeyPressed
 
     private void PemeriksaanLaboratAkhirPengobatanMikroskopisKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_PemeriksaanLaboratAkhirPengobatanMikroskopisKeyPressed
-        Valid.pindah(evt,PemeriksaanLaboratAkhirPengobatanMikroskopis,PemeriksaanLaboratAkhirNoReg);
+        Valid.pindah(evt,PemeriksaanLaboratBulan5NoReg,PemeriksaanLaboratAkhirNoReg);
     }//GEN-LAST:event_PemeriksaanLaboratAkhirPengobatanMikroskopisKeyPressed
 
     private void AkhirBerobatKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_AkhirBerobatKeyPressed

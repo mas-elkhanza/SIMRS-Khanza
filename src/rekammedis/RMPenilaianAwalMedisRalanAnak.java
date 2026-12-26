@@ -2424,7 +2424,7 @@ public final class RMPenilaianAwalMedisRalanAnak extends javax.swing.JDialog {
     }//GEN-LAST:event_THTKeyPressed
 
     private void ThoraksKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_ThoraksKeyPressed
-        Valid.pindah(evt,THT,Thoraks);
+        Valid.pindah(evt,THT,Abdomen);
     }//GEN-LAST:event_ThoraksKeyPressed
 
     private void AbdomenKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_AbdomenKeyPressed

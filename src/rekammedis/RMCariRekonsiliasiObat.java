@@ -1105,7 +1105,7 @@ private void BtnHapusKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
     }//GEN-LAST:event_NoRekonsiliasiKeyPressed
 
     private void DiterimaFarmasiKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_DiterimaFarmasiKeyPressed
-        Valid.pindah2(evt,NoRekonsiliasi,DiterimaFarmasi);
+        Valid.pindah2(evt,NoRekonsiliasi,DikonfirmasiApoteker);
     }//GEN-LAST:event_DiterimaFarmasiKeyPressed
 
     private void DikonfirmasiApotekerKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_DikonfirmasiApotekerKeyPressed

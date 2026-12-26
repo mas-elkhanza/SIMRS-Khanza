@@ -819,7 +819,7 @@ public final class SKPKategoriPenilaian extends javax.swing.JDialog {
     }//GEN-LAST:event_formWindowOpened
 
     private void SasaranKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_SasaranKeyPressed
-        Valid.pindah(evt,Kode,Kategori);
+        Valid.pindah(evt,Kategori,BtnSimpan);
     }//GEN-LAST:event_SasaranKeyPressed
 
     /**

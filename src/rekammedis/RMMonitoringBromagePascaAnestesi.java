@@ -1927,11 +1927,11 @@ public final class RMMonitoringBromagePascaAnestesi extends javax.swing.JDialog 
     }//GEN-LAST:event_SkalaKriteriaItemStateChanged
 
     private void SkalaKriteriaKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_SkalaKriteriaKeyPressed
-        Valid.pindah(evt,btnPetugas,NilaiKriteria);
+        Valid.pindah(evt,btnPetugas,Keluar);
     }//GEN-LAST:event_SkalaKriteriaKeyPressed
 
     private void KeluarKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_KeluarKeyPressed
-        Valid.pindah2(evt,Keluar,Instruksi);
+        Valid.pindah2(evt,SkalaKriteria,Instruksi);
     }//GEN-LAST:event_KeluarKeyPressed
 
     private void InstruksiKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_InstruksiKeyPressed

@@ -1159,7 +1159,7 @@ private void kd_ktgKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_kd
         }else if(evt.getKeyCode()==KeyEvent.VK_UP){
             btnKtgActionPerformed(null);
         }else{
-            Valid.pindah(evt, kd_ktg,BtnSimpan);
+            Valid.pindah(evt, cmbStatus,BtnSimpan);
         }
 }//GEN-LAST:event_kd_ktgKeyPressed
 
