@@ -208,7 +208,7 @@
 					<font fontName="Tahoma" size="7" isBold="false" isItalic="false"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<text><![CDATA[Atas Bantuanya, diUcapkan terimakasih]]></text>
+				<text><![CDATA[Atas Bantuanya, diucapkan terimakasih]]></text>
 			</staticText>
 			<textField pattern="dd/MM/yyyy h:mm:ss a" isBlankWhenNull="false">
 				<reportElement key="textField" x="420" y="275" width="63" height="11" forecolor="#000000" backcolor="#FFFFFF" uuid="6f573cc1-7d3e-40f0-b620-48ef303e97c2"/>

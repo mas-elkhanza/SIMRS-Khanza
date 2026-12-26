@@ -29,7 +29,7 @@ public class PanelStatus extends javax.swing.JPanel {
 
     public void setStatusKoneksi(int status, String s){
         if(status == KONEKSI_Catatan ){
-            jLabel1.setIcon(new ImageIcon(getClass().getResource("/smsimage/Catatan.png")));
+            jLabel1.setIcon(new ImageIcon(getClass().getResource("/smsimage/error.png")));
             jLabel1.setText(s);
         }else if(status == TERSAMBUNG ){
             jLabel1.setIcon(new ImageIcon(getClass().getResource("/smsimage/mobile_phone.png")));
