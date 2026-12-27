@@ -1910,9 +1910,6 @@ private void JeniskelasKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:even
                             hitungObat();
                             TCari.setText("");
                             TCari.requestFocus();
-                        }else if(i==11){
-                            TCari.setText("");
-                            TCari.requestFocus();
                         }
                     } catch (java.lang.NullPointerException e) {
                     }
@@ -3266,7 +3263,6 @@ private void JeniskelasKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:even
             if(tbObat.getSelectedRow()!= -1){
                 row=tbObat.getSelectedRow();
                 if(!tbObat.getValueAt(row,1).toString().equals("")){
-                    Kd2.setText("");
                     Kd2.setText(tbObat.getValueAt(tbObat.getSelectedRow(),2).toString());
                     try {
                         if(Double.parseDouble(tbObat.getValueAt(row,1).toString())>0){

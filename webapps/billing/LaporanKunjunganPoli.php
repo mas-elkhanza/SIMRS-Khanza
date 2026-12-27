@@ -32,12 +32,18 @@
                      $lama=0;
                      $baru=0;
                      $total=0;
+                     $jumlah=array();
+                     $hasiljumlah=bukaquery("select reg_periksa.kd_poli,ifnull(sum(reg_periksa.stts_daftar='Lama'),0),ifnull(sum(reg_periksa.stts_daftar='Baru'),0),count(reg_periksa.no_rawat) from reg_periksa where reg_periksa.tgl_registrasi between '$tanggal1' and '$tanggal2' group by reg_periksa.kd_poli");
+                     while($barisjumlah = mysqli_fetch_array($hasiljumlah)) {
+                         $jumlah[strtoupper(rtrim($barisjumlah[0]))]=$barisjumlah;
+                     }
                      while($baris = mysqli_fetch_array($hasil)) { 
-                                       $jlama = getOne("select count(reg_periksa.no_rawat) from reg_periksa where reg_periksa.kd_poli='$baris[0]' and reg_periksa.tgl_registrasi between '$tanggal1' and '$tanggal2' and reg_periksa.stts_daftar='Lama'");
+                                       $kunci = strtoupper(rtrim($baris[0]));
+                                       $jlama = isset($jumlah[$kunci])?$jumlah[$kunci][1]:0;
                                        $lama=$lama+$jlama;
-                                       $jbaru = getOne("select count(reg_periksa.no_rawat) from reg_periksa where reg_periksa.kd_poli='$baris[0]' and reg_periksa.tgl_registrasi between '$tanggal1' and '$tanggal2' and reg_periksa.stts_daftar='Baru'");
+                                       $jbaru = isset($jumlah[$kunci])?$jumlah[$kunci][2]:0;
                                        $baru=$baru+$jbaru;
-                                       $jtotal = getOne("select count(reg_periksa.no_rawat) from reg_periksa where reg_periksa.kd_poli='$baris[0]' and reg_periksa.tgl_registrasi between '$tanggal1' and '$tanggal2'");
+                                       $jtotal = isset($jumlah[$kunci])?$jumlah[$kunci][3]:0;
                                        $total=$total+$jtotal;
                        echo "<tr class='isi15'>
                                <td>$i &nbsp;</td>

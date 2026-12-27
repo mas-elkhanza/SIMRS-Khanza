@@ -98,7 +98,7 @@
                                         <tr class='isi12' padding='0'>
                                          <td padding='0' width='40%' align=center><font color='000000' size='1'  face='Tahoma'>Mengetahui,<br>a/n Direktur</td> 
                                          <td padding='0' width='20%' align=center><font color='000000' size='1'  face='Tahoma'>&nbsp;</td>     
-                                         <td padding='0' width='40%' align='center'><font color='000000' size='1'  face='Tahoma'>".getOne("select setting.kabupaten from setting").", ".$tanggal."</font></td>              
+                                         <td padding='0' width='40%' align='center'><font color='000000' size='1'  face='Tahoma'>".$setting["kabupaten"].", ".$tanggal."</font></td>              
                                         </tr>  
                                         <tr class='isi12' padding='0'>
                                          <td padding='0' width='40%' align=center><font color='000000' size='1'  face='Tahoma'>Kabid Umum & Keuangan</td> 
@@ -109,11 +109,11 @@
                                          <td padding='0' width='40%' align=center><font color='000000' size='1'  face='Tahoma'>( ............................. )</td>     
                                          <td padding='0' width='20%' align=center><font color='000000' size='1'  face='Tahoma'>&nbsp;</td>   
                                          <td padding='0' width='40%' align='center'><font color='000000' size='1'  face='Tahoma'>";
-                                            if(getOne("select count(petugas.nama) from petugas where petugas.nip='$petugas'")>=1){
+                                            $namapetugas = getOne("select petugas.nama from petugas where petugas.nip='$petugas'");
+                                            if($namapetugas!==null){
                                                 $filename               = $PNG_TEMP_DIR.$petugas.'.png';
                                                 $errorCorrectionLevel   = 'L';
                                                 $matrixPointSize        = 4;
-                                                $namapetugas = getOne("select petugas.nama from petugas where petugas.nip='$petugas'");
                                                 QRcode::png("Dikeluarkan di ".$setting["nama_instansi"].", Kabupaten/Kota ".$setting["kabupaten"]."\nDitandatangani secara elektronik oleh ".$namapetugas."\nID  ".getOne3("select ifnull(sha1(sidikjari.sidikjari),'".$petugas."') from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik='".$petugas."'",$petugas)."\n".$tanggal, $filename, $errorCorrectionLevel, $matrixPointSize, 2);
                                                 echo "<img width='50' height='50' src='".$PNG_WEB_DIR.basename($filename)."'/><br>( ".$namapetugas." )";    
                                             }else{

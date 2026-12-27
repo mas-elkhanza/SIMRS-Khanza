@@ -1277,7 +1277,7 @@ private void MnDetailPiutangActionPerformed(java.awt.event.ActionEvent evt) {//G
                 if(tbBangsal.getValueAt(pilih,0).toString().equals("true")){
                     if(Double.parseDouble(tabMode.getValueAt(pilih,9).toString())<0){
                         JOptionPane.showMessageDialog(null,"Nilai pelunasan lebih besar dari sisa piutang...!!");
-                       tbBangsal.setValueAt(false,tbBangsal.getSelectedRow(),0);
+                       tbBangsal.setValueAt(false,pilih,0);
                     }else{
                         tbBangsal.setValueAt(
                                 (Double.parseDouble(tbBangsal.getValueAt(pilih,5).toString())+

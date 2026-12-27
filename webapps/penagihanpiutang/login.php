@@ -8,6 +8,7 @@
     if ($_GET['act']=="login"){
         if((USERHYBRIDWEB==$usere)&&(PASHYBRIDWEB==$passwordte)){
             session_start();
+            session_regenerate_id(true);
             $_SESSION['ses_admin_penagihanpiutang']= "admin";
             $_SESSION['notagihan']= validTeks($_GET['notagihan']);
             $url = "index.php?act=Kamera";			

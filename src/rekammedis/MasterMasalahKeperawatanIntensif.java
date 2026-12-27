@@ -12,11 +12,11 @@
 package rekammedis;
 
 import fungsi.WarnaTable;
+import fungsi.akses;
 import fungsi.batasInput;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
-import fungsi.akses;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
@@ -52,7 +52,6 @@ public class MasterMasalahKeperawatanIntensif extends javax.swing.JDialog {
     public MasterMasalahKeperawatanIntensif(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
-
 
         tabMode=new DefaultTableModel(null,new Object[]{"Kode","Masalah Keperawatan"}){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
@@ -487,8 +486,8 @@ public class MasterMasalahKeperawatanIntensif extends javax.swing.JDialog {
 }//GEN-LAST:event_BtnCariKeyReleased
 
     private void BtnAllActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnAllActionPerformed
-       emptTeks();
-       runBackground(() ->tampil());
+        emptTeks();
+        runBackground(() ->tampil());
 }//GEN-LAST:event_BtnAllActionPerformed
 
     private void BtnAllKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnAllKeyPressed
@@ -513,7 +512,7 @@ public class MasterMasalahKeperawatanIntensif extends javax.swing.JDialog {
             if(evt.getKeyCode()==KeyEvent.VK_SHIFT){
                 TCari.setText("");
                 TCari.requestFocus();
-            }           
+            }
         }
 }//GEN-LAST:event_tbSpesialisKeyPressed
 
@@ -555,7 +554,7 @@ public class MasterMasalahKeperawatanIntensif extends javax.swing.JDialog {
                     getData();
                 } catch (java.lang.NullPointerException e) {
                 }
-            }          
+            }
         }
     }//GEN-LAST:event_tbSpesialisKeyReleased
 
@@ -643,17 +642,17 @@ public class MasterMasalahKeperawatanIntensif extends javax.swing.JDialog {
             TNm.setText(tbSpesialis.getValueAt(tbSpesialis.getSelectedRow(),1).toString());
         }
     }
-    
+
     public JTable getTable(){
         return tbSpesialis;
     }
-    
+
     public void isCek(){
-       BtnSimpan.setEnabled(akses.getmaster_masalah_keperawatan_intensif());
-       BtnHapus.setEnabled(akses.getmaster_masalah_keperawatan_intensif());
-       BtnEdit.setEnabled(akses.getmaster_masalah_keperawatan_intensif());
+        BtnSimpan.setEnabled(akses.getmaster_masalah_keperawatan_intensif());
+        BtnHapus.setEnabled(akses.getmaster_masalah_keperawatan_intensif());
+        BtnEdit.setEnabled(akses.getmaster_masalah_keperawatan_intensif());
     }
-    
+
     private void runBackground(Runnable task) {
         if (ceksukses) return;
         if (executor.isShutdown() || executor.isTerminated()) return;
@@ -679,7 +678,7 @@ public class MasterMasalahKeperawatanIntensif extends javax.swing.JDialog {
             ceksukses = false;
         }
     }
-    
+
     @Override
     public void dispose() {
         executor.shutdownNow();

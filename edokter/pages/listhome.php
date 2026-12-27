@@ -3,6 +3,7 @@
         exit(header("Location:../index.php"));
     }
     $kodedokter = encrypt_decrypt($_SESSION["ses_dokter"],"d");
+    $jumlahpasien = mysqli_fetch_array(bukaquery("select count(reg_periksa.no_rkm_medis),ifnull(sum(reg_periksa.status_lanjut='Ralan'),0),ifnull(sum(reg_periksa.status_lanjut='Ranap'),0),ifnull(sum(reg_periksa.stts='Belum'),0),ifnull(sum(reg_periksa.stts='Sudah'),0),ifnull(sum(reg_periksa.stts='Batal'),0) from reg_periksa where reg_periksa.kd_dokter='".validTeks4($kodedokter,20)."' and reg_periksa.tgl_registrasi=current_date()"));
 ?>
 <div class="block-header">
     <h2><center>DASHBOARD DOKTER HARI INI</center></h2>
@@ -17,7 +18,7 @@
             </div>
             <div class="content">
                 <div class="text">KUNJUNGAN</div>
-                <div class="number count-to" data-from="0" data-to="<?=getOne("SELECT count(reg_periksa.no_rkm_medis) FROM reg_periksa WHERE reg_periksa.kd_dokter='".validTeks4($kodedokter,20)."' and reg_periksa.tgl_registrasi=current_date()");?>" data-speed="3000" data-fresh-interval="20"></div>
+                <div class="number count-to" data-from="0" data-to="<?=$jumlahpasien[0];?>" data-speed="3000" data-fresh-interval="20"></div>
             </div>
         </div>
     </div>
@@ -28,7 +29,7 @@
             </div>
             <div class="content">
                 <div class="text">RAWAT JALAN</div>
-                <div class="number count-to" data-from="0" data-to="<?=getOne("SELECT count(reg_periksa.no_rkm_medis) FROM reg_periksa WHERE reg_periksa.kd_dokter='".validTeks4($kodedokter,20)."' and reg_periksa.tgl_registrasi=current_date() AND reg_periksa.status_lanjut = 'Ralan'");?>" data-speed="2000" data-fresh-interval="20"></div>
+                <div class="number count-to" data-from="0" data-to="<?=$jumlahpasien[1];?>" data-speed="2000" data-fresh-interval="20"></div>
             </div>
         </div>
     </div>
@@ -39,7 +40,7 @@
             </div>
             <div class="content">
                 <div class="text">LANJUT RANAP</div>
-                <div class="number count-to" data-from="0" data-to="<?=getOne("SELECT count(reg_periksa.no_rkm_medis) FROM reg_periksa WHERE reg_periksa.kd_dokter='".validTeks4($kodedokter,20)."' and reg_periksa.tgl_registrasi=current_date() AND reg_periksa.status_lanjut = 'Ranap'");?>" data-speed="1000" data-fresh-interval="20"></div>
+                <div class="number count-to" data-from="0" data-to="<?=$jumlahpasien[2];?>" data-speed="1000" data-fresh-interval="20"></div>
             </div>
         </div>
     </div>
@@ -50,7 +51,7 @@
             </div>
             <div class="content">
                 <div class="text">BELUM DILAYANI</div>
-                <div class="number count-to" data-from="0" data-to="<?=getOne("SELECT count(reg_periksa.no_rkm_medis) FROM reg_periksa WHERE reg_periksa.kd_dokter='".validTeks4($kodedokter,20)."' and reg_periksa.tgl_registrasi=current_date() AND reg_periksa.stts = 'Belum'");?>" data-speed="1000" data-fresh-interval="20"></div>
+                <div class="number count-to" data-from="0" data-to="<?=$jumlahpasien[3];?>" data-speed="1000" data-fresh-interval="20"></div>
             </div>
         </div>
     </div>
@@ -61,7 +62,7 @@
             </div>
             <div class="content">
                 <div class="text">SUDAH DILAYANI</div>
-                <div class="number count-to" data-from="0" data-to="<?=getOne("SELECT count(reg_periksa.no_rkm_medis) FROM reg_periksa WHERE reg_periksa.kd_dokter='".validTeks4($kodedokter,20)."' and reg_periksa.tgl_registrasi=current_date() AND reg_periksa.stts = 'Sudah'");?>" data-speed="1000" data-fresh-interval="20"></div>
+                <div class="number count-to" data-from="0" data-to="<?=$jumlahpasien[4];?>" data-speed="1000" data-fresh-interval="20"></div>
             </div>
         </div>
     </div>
@@ -72,7 +73,7 @@
             </div>
             <div class="content">
                 <div class="text">BATAL</div>
-                <div class="number count-to" data-from="0" data-to="<?=getOne("SELECT count(reg_periksa.no_rkm_medis) FROM reg_periksa WHERE reg_periksa.kd_dokter='".validTeks4($kodedokter,20)."' and reg_periksa.tgl_registrasi=current_date() AND reg_periksa.stts = 'Batal'");?>" data-speed="1000" data-fresh-interval="20"></div>
+                <div class="number count-to" data-from="0" data-to="<?=$jumlahpasien[5];?>" data-speed="1000" data-fresh-interval="20"></div>
             </div>
         </div>
     </div>

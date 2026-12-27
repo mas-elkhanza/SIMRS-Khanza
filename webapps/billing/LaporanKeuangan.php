@@ -96,7 +96,7 @@
                                        </td>
                                        <td width='90%' colspan='3'>
 
-                                          <font color='000000' size='5' face='Tahoma'>: Rp.  "; $num = $nominal + 0; echo number_format($num,0,',','.'); echo",-</font>
+                                          <font color='000000' size='5' face='Tahoma'>: Rp.  "; $num = (float)$nominal; echo number_format($num,0,',','.'); echo",-</font>
                                        </td> 	
                                     </tr>
                             </table>
@@ -107,7 +107,7 @@
                                    <table width='100%' bgcolor='#ffffff' align='left' border='0' padding='0' cellspacing='0' cellpadding='0'>
                                        <tr class='isi12' padding='0'>
                                         <td padding='0' width='50%' align=center><font color='000000' size='3'  face='Tahoma'>&nbsp;</td>   
-                                        <td padding='0' width='50%' align='center'><font color='000000' size='3'  face='Tahoma'>".getOne("select setting.kabupaten from setting").", ".$tanggal."</font></td>              
+                                        <td padding='0' width='50%' align='center'><font color='000000' size='3'  face='Tahoma'>".$setting["kabupaten"].", ".$tanggal."</font></td>              
                                        </tr>  
                                        <tr class='isi12' padding='0'>
                                         <td padding='0' width='50%' align=center><font color='000000' size='3'  face='Tahoma'></td> 

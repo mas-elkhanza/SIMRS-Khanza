@@ -32,11 +32,12 @@
                      $baru=0;
                      $total=0;
                      while($baris = mysqli_fetch_array($hasil)) { 
-                                       $jlama = getOne("select count(reg_periksa.no_rawat) from reg_periksa where reg_periksa.tgl_registrasi like '%$baris[0]%' and reg_periksa.stts_daftar='Lama'");
+                                       $barisjumlah = mysqli_fetch_array(bukaquery("select ifnull(sum(reg_periksa.stts_daftar='Lama'),0),ifnull(sum(reg_periksa.stts_daftar='Baru'),0),count(reg_periksa.no_rawat) from reg_periksa where reg_periksa.tgl_registrasi like '%$baris[0]%'"));
+                                       $jlama = $barisjumlah[0];
                                        $lama=$lama+$jlama;
-                                       $jbaru = getOne("select count(reg_periksa.no_rawat) from reg_periksa where reg_periksa.tgl_registrasi like '%$baris[0]%' and reg_periksa.stts_daftar='Baru'");
+                                       $jbaru = $barisjumlah[1];
                                        $baru=$baru+$jbaru;
-                                       $jtotal = getOne("select count(reg_periksa.no_rawat) from reg_periksa where reg_periksa.tgl_registrasi like '%$baris[0]%'");
+                                       $jtotal = $barisjumlah[2];
                                        $total=$total+$jtotal;
                        echo "<tr class='isi15'>
                                <td>$i &nbsp;</td>

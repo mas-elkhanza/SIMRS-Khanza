@@ -12,15 +12,16 @@
 package rekammedis;
 
 import fungsi.WarnaTable;
+import fungsi.akses;
 import fungsi.batasInput;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
-import fungsi.akses;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
+import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -30,11 +31,10 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.RejectedExecutionException;
 import javax.swing.JTable;
 import javax.swing.SwingUtilities;
+import javax.swing.WindowConstants;
 import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
-import java.awt.event.WindowAdapter;
-import javax.swing.WindowConstants;
 
 /**
  *
@@ -57,7 +57,6 @@ public class MasterRencanaKeperawatanIntensifNeonatus extends javax.swing.JDialo
     public MasterRencanaKeperawatanIntensifNeonatus(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
-
 
         Object[] row={"Kode Masalah","Masalah Keperawatan","Kode","Rencana Keperawatan"};
         tabMode=new DefaultTableModel(null,row){
@@ -551,8 +550,8 @@ public class MasterRencanaKeperawatanIntensifNeonatus extends javax.swing.JDialo
 }//GEN-LAST:event_BtnCariKeyReleased
 
     private void BtnAllActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnAllActionPerformed
-       emptTeks();
-       runBackground(() ->tampil());
+        emptTeks();
+        runBackground(() ->tampil());
 }//GEN-LAST:event_BtnAllActionPerformed
 
     private void BtnAllKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnAllKeyPressed
@@ -577,7 +576,7 @@ public class MasterRencanaKeperawatanIntensifNeonatus extends javax.swing.JDialo
             if(evt.getKeyCode()==KeyEvent.VK_SHIFT){
                 TCari.setText("");
                 TCari.requestFocus();
-            }           
+            }
         }
 }//GEN-LAST:event_tbSpesialisKeyPressed
 
@@ -619,7 +618,7 @@ public class MasterRencanaKeperawatanIntensifNeonatus extends javax.swing.JDialo
                     getData();
                 } catch (java.lang.NullPointerException e) {
                 }
-            }          
+            }
         }
     }//GEN-LAST:event_tbSpesialisKeyReleased
 
@@ -737,7 +736,7 @@ public class MasterRencanaKeperawatanIntensifNeonatus extends javax.swing.JDialo
                     ps.setString(1,"%"+TCari.getText().trim()+"%");
                     ps.setString(2,"%"+TCari.getText().trim()+"%");
                     ps.setString(3,"%"+TCari.getText().trim()+"%");
-                }   
+                }
                 rs=ps.executeQuery();
                 while(rs.next()){
                     tabMode.addRow(new Object[]{rs.getString(1),rs.getString(2),rs.getString(3),rs.getString(4)});
@@ -774,17 +773,17 @@ public class MasterRencanaKeperawatanIntensifNeonatus extends javax.swing.JDialo
             namarencana.setText(tbSpesialis.getValueAt(tbSpesialis.getSelectedRow(),3).toString());
         }
     }
-    
+
     public JTable getTable(){
         return tbSpesialis;
     }
-    
+
     public void isCek(){
-       BtnSimpan.setEnabled(akses.getmaster_rencana_keperawatan_intensif_neonatus());
-       BtnHapus.setEnabled(akses.getmaster_rencana_keperawatan_intensif_neonatus());
-       BtnEdit.setEnabled(akses.getmaster_rencana_keperawatan_intensif_neonatus());
+        BtnSimpan.setEnabled(akses.getmaster_rencana_keperawatan_intensif_neonatus());
+        BtnHapus.setEnabled(akses.getmaster_rencana_keperawatan_intensif_neonatus());
+        BtnEdit.setEnabled(akses.getmaster_rencana_keperawatan_intensif_neonatus());
     }
-    
+
     private void runBackground(Runnable task) {
         if (ceksukses) return;
         if (executor.isShutdown() || executor.isTerminated()) return;
@@ -810,7 +809,7 @@ public class MasterRencanaKeperawatanIntensifNeonatus extends javax.swing.JDialo
             ceksukses = false;
         }
     }
-    
+
     @Override
     public void dispose() {
         if(masalah!=null){

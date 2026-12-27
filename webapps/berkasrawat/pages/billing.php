@@ -87,7 +87,7 @@
                                     <tr class='isi12' padding='0'>
                                      <td padding='0' width='40%' align=center><font color='000000' size='1'  face='Tahoma'>Keluarga Pasien</td> 
                                      <td padding='0' width='20%' align=center><font color='000000' size='1'  face='Tahoma'>&nbsp;</td>     
-                                     <td padding='0' width='40%' align='center'><font color='000000' size='1'  face='Tahoma'>".getOne("select setting.kabupaten from setting")."</font></td>              
+                                     <td padding='0' width='40%' align='center'><font color='000000' size='1'  face='Tahoma'>".$setting["kabupaten"]."</font></td>              
                                     </tr>  
                                     <tr class='isi12' padding='0'>
                                      <td padding='0' width='40%' align=center><font color='000000' size='1'  face='Tahoma'></td> 

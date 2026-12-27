@@ -8,6 +8,7 @@
     if ($_GET['act']=="login"){
         if((USERHYBRIDWEB==$usere)&&(PASHYBRIDWEB==$passwordte)){
             session_start();
+            session_regenerate_id(true);
             $_SESSION['ses_admin_kepegawaian']="admin";
             $url = "index.php?act=DetailBerkasPegawai&action=TAMBAH&nik=".validTeks($_GET['nik'])."&kategori=".validTeks($_GET['kategori'])."";			
         }else{

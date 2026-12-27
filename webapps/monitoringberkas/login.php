@@ -8,6 +8,7 @@
     if ($_GET['act']=="login"){
         if((USERHYBRIDWEB==$usere)&&(PASHYBRIDWEB==$passwordte)){
             session_start();
+            session_regenerate_id(true);
             $_SESSION['ses_admin_monitoring']="admin";
             $url = "index.php?act=List&statusdata=Semua";			
         }else{

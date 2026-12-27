@@ -34,14 +34,23 @@
                      $lama=0;
                      $baru=0;
                      $total=0;
+                     $hasil2=bukaquery("select poliklinik.kd_poli,poliklinik.nm_poli from poliklinik");
                      while($baris = mysqli_fetch_array($hasil)) { 
-                         $hasil2=bukaquery("select poliklinik.kd_poli,poliklinik.nm_poli from poliklinik");
+                         $jumlah=array();
+                         $hasiljumlah=bukaquery("select reg_periksa.kd_poli,ifnull(sum(reg_periksa.stts_daftar='Lama'),0),ifnull(sum(reg_periksa.stts_daftar='Baru'),0),count(reg_periksa.no_rawat) from reg_periksa where reg_periksa.tgl_registrasi like '%$baris[0]%' group by reg_periksa.kd_poli");
+                         while($barisjumlah = mysqli_fetch_array($hasiljumlah)) {
+                             $jumlah[strtoupper(rtrim($barisjumlah[0]))]=$barisjumlah;
+                         }
+                         if(mysqli_num_rows($hasil2)>0){
+                             mysqli_data_seek($hasil2,0);
+                         }
                          while($baris2 = mysqli_fetch_array($hasil2)) { 
-                             $jlama = getOne("select count(reg_periksa.no_rawat) from reg_periksa where reg_periksa.tgl_registrasi like '%$baris[0]%' and reg_periksa.kd_poli='$baris2[0]' and reg_periksa.stts_daftar='Lama'");
+                             $kunci = strtoupper(rtrim($baris2[0]));
+                             $jlama = isset($jumlah[$kunci])?$jumlah[$kunci][1]:0;
                              $lama=$lama+$jlama;
-                             $jbaru = getOne("select count(reg_periksa.no_rawat) from reg_periksa where reg_periksa.tgl_registrasi like '%$baris[0]%' and reg_periksa.kd_poli='$baris2[0]' and reg_periksa.stts_daftar='Baru'");
+                             $jbaru = isset($jumlah[$kunci])?$jumlah[$kunci][2]:0;
                              $baru=$baru+$jbaru;
-                             $jtotal = getOne("select count(reg_periksa.no_rawat) from reg_periksa where reg_periksa.tgl_registrasi like '%$baris[0]%' and reg_periksa.kd_poli='$baris2[0]'");
+                             $jtotal = isset($jumlah[$kunci])?$jumlah[$kunci][3]:0;
                              $total=$total+$jtotal;
                              echo "<tr class='isi15'>
                                        <td>$i &nbsp;</td>

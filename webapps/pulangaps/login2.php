@@ -9,6 +9,7 @@
         if(($cari["usere"]==USERHYBRIDWEB)&&($cari["passwordte"]==PASHYBRIDWEB)){
             session_start();
             $nopernyataan=validTeks($cari['nopernyataan']); 
+            session_regenerate_id(true);
             $_SESSION['ses_admin_pulangaps']="admin";
             $url = "index.php?act=Kamera2&iyem=".encrypt_decrypt("{\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".PASHYBRIDWEB."\",\"nopernyataan\":\"".$nopernyataan."\"}","e");
         }

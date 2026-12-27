@@ -105,7 +105,7 @@
                                             <font color='000000' size='2' face='Tahoma'>JUMLAH</font>
                                         </td>
                                         <td width='85%' colspan='3'>
-                                            <font color='000000' size='2' face='Tahoma'>: <b>Rp.  "; $num = $nominal + 0; echo number_format($num,0,',','.'); echo",-<b></font>
+                                            <font color='000000' size='2' face='Tahoma'>: <b>Rp.  "; $num = (float)$nominal; echo number_format($num,0,',','.'); echo",-<b></font>
                                         </td>
                                     </tr>
                                     <tr>

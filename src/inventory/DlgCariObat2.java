@@ -1780,9 +1780,6 @@ private void ChkJlnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:
 
                             TCari.setText("");
                             TCari.requestFocus();
-                        }else if(i==11){
-                            TCari.setText("");
-                            TCari.requestFocus();
                         }
                     } catch (java.lang.NullPointerException e) {
                     }

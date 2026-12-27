@@ -8,6 +8,7 @@
     if ($_GET['act']=="login"){
         if((USERHYBRIDWEB==$usere)&&(PASHYBRIDWEB==$passwordte)){
             session_start();
+            session_regenerate_id(true);
             $_SESSION['ses_admin_gambarpemeriksaanspirometri']="admin";
             $url = "index.php?act=List&no_rawat=".validTeks4($_GET['no_rawat'],20);			
         }else{

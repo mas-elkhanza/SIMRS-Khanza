@@ -9,11 +9,13 @@
     if ($_GET['act']=="login"){
         if((USERHYBRIDWEB==$usere)&&(PASHYBRIDWEB==$passwordte)&&($level=="admin")){
             session_start();
+            session_regenerate_id(true);
             $_SESSION['ses_admin_kepegawaian']="admin";
             $_SESSION["level"]=encrypt_decrypt($level,"e");
             $url = "index.php?act=HomeAdmin";
         }elseif((USERHYBRIDWEB==$usere)&&(PASHYBRIDWEB==$passwordte)&&($level=="user")){
             session_start();
+            session_regenerate_id(true);
             $_SESSION['ses_admin_kepegawaian']="paijo";
             $_SESSION["level"]=encrypt_decrypt($level,"e");
             $url = "index.php?act=HomeAdmin";

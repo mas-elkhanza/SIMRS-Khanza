@@ -68,6 +68,9 @@
                         $namafileBersih     = preg_replace('/[^a-zA-Z0-9_\-\.]/', '', $namafileAsli);
                         $namafileTanpaExt   = pathinfo($namafileBersih, PATHINFO_FILENAME);
                         $namafileFinal      = $namafileTanpaExt.'.jpg';
+                        if(is_file($namafileFinal)){
+                            $namafileFinal  = date("YmdHis")."_".$namafileFinal;
+                        }
 
                         if (empty($namafileTanpaExt)) {
                             $response = array(
@@ -108,6 +111,7 @@
                                         if(Tambah3(" hasil_pemeriksaan_ekg_gambar "," '$norawat','pages/upload/$namafileFinal' ")){
                                             $hasil   = file_put_contents($namafileFinal, $fileData);
                                             if ($hasil === false) {
+                                                Hapus2(" hasil_pemeriksaan_ekg_gambar ","no_rawat='$norawat'");
                                                 $response = array(
                                                     'metadata' => array(
                                                         'message' => 'Gagal menyimpan file, periksa permission direktori',

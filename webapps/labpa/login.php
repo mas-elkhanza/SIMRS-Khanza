@@ -8,6 +8,7 @@
     if ($_GET['act']=="login"){
         if((USERHYBRIDWEB==$usere)&&(PASHYBRIDWEB==$passwordte)){
             session_start();
+            session_regenerate_id(true);
             $_SESSION['ses_admin']="admin";
             $url = "index.php?act=List&no_rawat=".validTeks4($_GET['no_rawat'],20)."&tanggal=".validTeks4($_GET['tanggal'],14)."&jam=".validTeks4($_GET['jam'],14)."&kd_jenis_prw=".validTeks4($_GET['kd_jenis_prw'],20);			
         }else{
