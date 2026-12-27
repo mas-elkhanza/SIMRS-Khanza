@@ -1248,7 +1248,7 @@
 					<font fontName="Tahoma" size="9"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{dinamis_skorpenggunaan_napza}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{dinamis_penggunaan_napza}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true">
 				<reportElement positionType="Float" x="529" y="122" width="22" height="14" uuid="d804e24d-0de5-4d0c-b6e6-c30b6350a36c">

@@ -110,7 +110,10 @@
                 $judul_jurnal       = validTeks(trim($_POST['judul_jurnal']));
                 $biaya_penelitian   = validTeks(trim($_POST['biaya_penelitian']));
                 $asal_dana          = validTeks(trim($_POST['asal_dana']));
-                $dokumen            = validTeks(str_replace(" ","_","pages/riwayatpenelitian/berkas/".$_FILES['dokumen']['name']));
+                $dokumen            = validTeks(str_replace(" ","_","pages/riwayatpenelitian/berkas/".(isset($_FILES['dokumen']['name'])?$_FILES['dokumen']['name']:"")));
+                if(is_file($dokumen)){
+                    $dokumen = dirname($dokumen)."/".date("YmdHis")."_".basename($dokumen);
+                }
                 if ((!empty($id))&&(!empty($jenis_penelitian))&&(!empty($judul_penelitian))) {
                     switch($action) {
                         case "TAMBAH":
@@ -167,7 +170,7 @@
                     echo "<tr class='isi'>
                             <td width='70' valign='top'>
                                 <center>
-                                    <a href=?act=InputRiwayatPenelitian&action=HAPUS&tahun=".$baris["tahun"]."&judul_penelitian=".$baris["judul_penelitian"]."&id=".$id.">[hapus]</a>
+                                    <a href=?act=InputRiwayatPenelitian&action=HAPUS&tahun=".urlencode($baris["tahun"])."&judul_penelitian=".urlencode($baris["judul_penelitian"])."&id=".$id.">[hapus]</a>
                                 </center>
                             </td>
                             <td valign='top'>$baris[0]</td>

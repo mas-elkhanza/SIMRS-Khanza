@@ -512,7 +512,7 @@
 					<font fontName="Tahoma" size="8"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{nama_pj}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{tempat_lahirpj}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true">
 				<reportElement positionType="Float" x="690" y="0" width="50" height="11" uuid="ae4b4a09-ea3e-4fa6-bf3c-fc4a84658a44">

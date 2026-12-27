@@ -1474,7 +1474,7 @@
 					<font fontName="Tahoma" size="9"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{dinamis_skorpengguaan_napza}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{dinamis_pengguaan_napza}]]></textFieldExpression>
 			</textField>
 			<line>
 				<reportElement x="0" y="135" width="552" height="1" uuid="2429dfb9-0e25-4ebe-87f4-2277f81e6b2e"/>

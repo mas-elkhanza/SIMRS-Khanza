@@ -154,7 +154,10 @@
                 $selesai            = validTeks(trim($_POST['ThnSelesai'])."-".trim($_POST['BlnSelesai'])."-".trim($_POST['TglSelesai']));
                 $penyelengara       = validTeks(trim($_POST['penyelengara']));
                 $tempat             = validTeks(trim($_POST['tempat']));
-                $dokumen            = validTeks(str_replace(" ","_","pages/riwayatseminar/berkas/".$_FILES['dokumen']['name']));
+                $dokumen            = validTeks(str_replace(" ","_","pages/riwayatseminar/berkas/".(isset($_FILES['dokumen']['name'])?$_FILES['dokumen']['name']:"")));
+                if(is_file($dokumen)){
+                    $dokumen = dirname($dokumen)."/".date("YmdHis")."_".basename($dokumen);
+                }
                 if ((!empty($id))&&(!empty($nama_seminar))&&(!empty($mulai))) {
                     switch($action) {
                         case "TAMBAH":
@@ -215,7 +218,7 @@
                     echo "<tr class='isi'>
                             <td width='70'>
                                 <center>
-                                    <a href=?act=InputRiwayatSeminar&action=HAPUS&nama_seminar=".$baris[2]."&mulai=".$baris[4]."&id=".$id.">[hapus]</a>
+                                    <a href=?act=InputRiwayatSeminar&action=HAPUS&nama_seminar=".urlencode($baris[2])."&mulai=".urlencode($baris[4])."&id=".$id.">[hapus]</a>
                                 </center>
                             </td>
                             <td>$baris[0]</td>

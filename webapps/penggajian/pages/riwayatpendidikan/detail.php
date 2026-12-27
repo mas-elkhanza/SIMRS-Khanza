@@ -138,7 +138,10 @@
                 $pendanaan          = validTeks(trim($_POST['pendanaan']));
                 $keterangan         = validTeks(trim($_POST['keterangan']));
                 $status             = validTeks(trim($_POST['status']));                    
-                $dokumen            = validTeks(str_replace(" ","_","pages/riwayatpendidikan/berkas/".$_FILES['dokumen']['name']));
+                $dokumen            = validTeks(str_replace(" ","_","pages/riwayatpendidikan/berkas/".(isset($_FILES['dokumen']['name'])?$_FILES['dokumen']['name']:"")));
+                if(is_file($dokumen)){
+                    $dokumen = dirname($dokumen)."/".date("YmdHis")."_".basename($dokumen);
+                }
                 if ((!empty($id))&&(!empty($pendidikan))&&(!empty($sekolah))) {
                     switch($action) {
                         case "TAMBAH":
@@ -198,7 +201,7 @@
                     echo "<tr class='isi'>
                             <td width='70'>
                                 <center>
-                                   <a href=?act=InputRiwayatPendidikan&action=HAPUS&pendidikan=".$baris[0]."&sekolah=".$baris[1]."&id=".$id.">[hapus]</a>
+                                   <a href=?act=InputRiwayatPendidikan&action=HAPUS&pendidikan=".urlencode($baris[0])."&sekolah=".urlencode($baris[1])."&id=".$id.">[hapus]</a>
                                 </center>
                             </td>
                             <td>$baris[0]</td>

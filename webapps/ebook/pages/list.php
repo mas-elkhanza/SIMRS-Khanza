@@ -174,7 +174,7 @@
                 $id_jenis           = validTeks4(trim($_POST['id_jenis']),5);
                 $id_kategori        = validTeks4(trim($_POST['id_kategori']),5);
                 $thn_terbit         = validTeks4(trim($_POST['thn_terbit']),4);
-                $berkas             = validTeks(str_replace(" ","_","pages/upload/".$_FILES['berkas']['name']));
+                $berkas             = validTeks(str_replace(" ","_","pages/upload/".(isset($_FILES['berkas']['name'])?$_FILES['berkas']['name']:"")));
                 if ((!empty($kode_ebook))&&(!empty($judul_ebook))&&(!empty($jml_halaman))&&(!empty($kode_penerbit))&&(!empty($kode_pengarang))&&(!empty($id_jenis))&&(!empty($id_kategori))&&(!empty($berkas))) {
                     switch($action) {
                         case "TAMBAH":

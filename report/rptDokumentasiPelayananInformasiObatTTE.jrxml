@@ -703,7 +703,7 @@
 					<font fontName="Tahoma" size="9"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{jawaban}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{referensi}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement mode="Transparent" x="65" y="105" width="4" height="14" forecolor="#000000" backcolor="#F0F0DC" uuid="df3c18ce-60fa-4352-ab11-df12b3904a46"/>

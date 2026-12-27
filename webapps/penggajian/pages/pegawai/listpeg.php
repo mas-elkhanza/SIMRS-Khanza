@@ -17,7 +17,7 @@
    }else{
 	$bulan=$baris[1];
    }
-   $action      =validTeks($_GET['action']);
+   $action      =validTeks(isset($_GET['action'])?$_GET['action']:"");
 
     $_sqllibur = "select `tanggal`, `ktg`
                         from set_hari_libur
@@ -33,8 +33,8 @@
     <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
         <?php
                 echo "";
-                $action      =validTeks($_GET['action']);
-                $keyword     =validTeks($_GET['keyword']);
+                $action      =validTeks(isset($_GET['action'])?$_GET['action']:"");
+                $keyword     =validTeks(isset($_GET['keyword'])?$_GET['keyword']:"");
                 echo "<input type=hidden name=keyword value=$keyword><input type=hidden name=action value=$action>";
         ?>
             <table width="100%" align="center">
@@ -48,7 +48,7 @@
             <div align="center"><input name=BtnCari type=submit class="button" value="&nbsp;&nbsp;Cari&nbsp;&nbsp;"></div><br>
         <div style="width: 598px; height: 400px; overflow: auto;">
     <?php
-        $keyword=trim($_POST['keyword']);
+        $keyword=trim(isset($_POST['keyword'])?$_POST['keyword']:"");
         $keyword= validTeks($keyword);
         if (empty($awal)) $awal=0;
         $_sql = "select id,nik,nama,jk,jbtn,jnj_jabatan,departemen,bidang,stts_wp,stts_kerja,

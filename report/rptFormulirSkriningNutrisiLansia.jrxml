@@ -714,7 +714,7 @@
 					<font fontName="Tahoma" size="9" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{nilai6}.toLowerCase().contains("lingkar")?"F. Indeks Masa Tubuh (IMT Kg/Cm)":"F. Lingkar Betis (cm)"]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{sg6}.toLowerCase().contains("lingkar")?"F. Lingkar Betis (cm)":"F. Indeks Masa Tubuh (IMT Kg/Cm)"]]></textFieldExpression>
 			</textField>
 		</band>
 	</title>

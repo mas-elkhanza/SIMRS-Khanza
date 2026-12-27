@@ -10187,7 +10187,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                                     append("<tr>").
                                                         append("<td width='100%' border='0'>BB : ").append(rs2.getString("bb")).append(" Kg").
                                                             append("&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TB : ").append(rs2.getString("tb")).append(" cm").
-                                                            append("&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BMI : ").append(rs2.getString("nadi")).append(" Kg/m²").
+                                                            append("&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BMI : ").append(rs2.getString("bmi")).append(" Kg/m²").
                                                             append("&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Dilaporkan Kepada DPJP ? ").append(rs2.getString("lapor_status_nutrisi")).append((rs2.getString("ket_lapor_status_nutrisi").equals("")?"":", Jam Dilaporkan : "+rs2.getString("ket_lapor_status_nutrisi"))).
                                                         append("</td>").
                                                     append("</tr>").
@@ -14297,6 +14297,12 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                                         append("<td width='40%' border='0'>Dokter : ").append(rs2.getString("kd_dokter")).append(" ").append(rs2.getString("nm_dokter")).append("</td>").
                                                         append("<td width='30%' border='0'>Tgl.Operasi : ").append(rs2.getString("tanggal_operasi")).append("</td>").
                                                     append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td width='100%' border='0' colspan='3'>Diagnosa : ").append(rs2.getString("diagnosa")).append("</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td width='100%' border='0' colspan='3'>Rencana Tindakan : ").append(rs2.getString("rencana_tindakan")).append("</td>").
+                                                    append("</tr>").
                                                 append("</table>").
                                             append("</td>").
                                         append("</tr>").
@@ -14820,7 +14826,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                 try {
                     rs2=koneksi.prepareStatement(
                         "select pelayanan_informasi_obat.no_permintaan,pelayanan_informasi_obat.tanggal,pelayanan_informasi_obat.metode,pelayanan_informasi_obat.penanya,"+
-                        "pelayanan_informasi_obat.status_penanya,pelayanan_informasi_obat.no_telp_penanya,pelayanan_informasi_obat.jenis_pertanyaan,pelayanan_informasi_obat.keterangan_jenis_pertanyaan,"+
+                        "pelayanan_informasi_obat.status_penanya,pelayanan_informasi_obat.no_telp_penanya,pelayanan_informasi_obat.jenis_pertanyaan,ifnull(pelayanan_informasi_obat.keterangan_jenis_pertanyaan,'') as keterangan_jenis_pertanyaan,"+
                         "pelayanan_informasi_obat.uraian_pertanyaan,ifnull(jawaban_pio_apoteker.tanggal_jawab,'') as tanggal_jawab,ifnull(jawaban_pio_apoteker.metode,'') as metodejawab,"+
                         "ifnull(jawaban_pio_apoteker.penyampaian_jawaban,'') as penyampaian_jawaban,ifnull(jawaban_pio_apoteker.jawaban,'') as jawaban,ifnull(jawaban_pio_apoteker.referensi,'') as referensi,"+
                         "ifnull(jawaban_pio_apoteker.nip,'') as nip,ifnull(petugas.nama,'') as nama from pelayanan_informasi_obat "+
@@ -14849,7 +14855,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                                     append("</tr>").
                                                     append("<tr>").
                                                         append("<td width='30%'>No. Telp : ").append(rs2.getString("no_telp_penanya")).append("</td>").
-                                                        append("<td width='70%' colspan='2'>Jenis Pertanyaan : ").append(rs2.getString("jenis_pertanyaan")).append("</td>").
+                                                        append("<td width='70%' colspan='2'>Jenis Pertanyaan : ").append(rs2.getString("jenis_pertanyaan")).append((rs2.getString("keterangan_jenis_pertanyaan").equals("")?"":", "+rs2.getString("keterangan_jenis_pertanyaan"))).append("</td>").
                                                     append("</tr>").
                                                     append("<tr>").
                                                         append("<td width='100%' colspan='3'>Uraian Pertanyaan : ").append(rs2.getString("uraian_pertanyaan")).append("</td>").
@@ -16031,7 +16037,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                                 append("<tr align='center'>").
                                                     append("<td valign='middle' width='4%' bgcolor='#FFFAF8' rowspan='2'>No.</td>").
                                                     append("<td valign='middle' width='15%' bgcolor='#FFFAF8' rowspan='2'>Tanggal</td>").
-                                                    append("<td valign='top' width='35%' bgcolor='#FFFAF8' colspan='10'>Monitoring</td>").
+                                                    append("<td valign='top' width='35%' bgcolor='#FFFAF8' colspan='11'>Monitoring</td>").
                                                     append("<td valign='middle' width='20%' bgcolor='#FFFAF8' rowspan='2'>Tindakan</td>").
                                                     append("<td valign='middle' width='6%' bgcolor='#FFFAF8' rowspan='2'>Barcode HF</td>").
                                                     append("<td valign='middle' width='20%' bgcolor='#FFFAF8' rowspan='2'>Perawat/Paramedis</td>").
@@ -16043,6 +16049,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                                     append("<td valign='top' bgcolor='#FFFAF8'>Vena</td>").
                                                     append("<td valign='top' bgcolor='#FFFAF8'>TMP</td>").
                                                     append("<td valign='top' bgcolor='#FFFAF8'>UFR</td>").
+                                                    append("<td valign='top' bgcolor='#FFFAF8'>UFG</td>").
                                                     append("<td valign='top' bgcolor='#FFFAF8'>Tensi</td>").
                                                     append("<td valign='top' bgcolor='#FFFAF8'>Nadi</td>").
                                                     append("<td valign='top' bgcolor='#FFFAF8'>Suhu</td>").
@@ -16063,6 +16070,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                             append("<td valign='top' align='center'>").append(rs2.getString("tekanan_vena")).append("</td>").
                                             append("<td valign='top' align='center'>").append(rs2.getString("tmp")).append("</td>").
                                             append("<td valign='top' align='center'>").append(rs2.getString("ufr")).append("</td>").
+                                            append("<td valign='top' align='center'>").append(rs2.getString("ufg")).append("</td>").
                                             append("<td valign='top' align='center'>").append(rs2.getString("tensi")).append("</td>").
                                             append("<td valign='top' align='center'>").append(rs2.getString("nadi")).append("</td>").
                                             append("<td valign='top' align='center'>").append(rs2.getString("suhu")).append("</td>").
@@ -18124,6 +18132,9 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                                 append("II. PEMERIKSAAN FISIK").
                                                 append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                     append("<tr>").
+                                                        append("<td width='100%' border='0' colspan='4'>Kondisi Umum : ").append(rs2.getString("kondisi").replaceAll("(\r\n|\r|\n|\n\r)","<br>")).append("</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
                                                         append("<td width='25%' border='0'>Status Nutrisi : ").append(rs2.getString("status")).append("</td>").
                                                         append("<td width='25%' border='0'>TD : ").append(rs2.getString("td")).append(" mmHg</td>").
                                                         append("<td width='25%' border='0'>Nadi : ").append(rs2.getString("nadi")).append(" x/menit</td>").
@@ -19830,7 +19841,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                             append("<td valign='top' align='center' valign='middle' rowspan='9'>").append(rs2.getString("tanggal")).append("<br>").append(rs2.getString("nip")).append(" ").append(rs2.getString("nama")).append("</td>").
                                             append("<td valign='top' align='left' valign='middle'>1. Umur</td>").
                                             append("<td valign='top' align='center' valign='middle'>").append(rs2.getString("penilaian_humptydumpty_skala1")).append("</td>").
-                                            append("<td valign='top' align='center' valign='middle'>").append(rs2.getString("penilaian_humptydumpty_nilai2")).append("</td>").
+                                            append("<td valign='top' align='center' valign='middle'>").append(rs2.getString("penilaian_humptydumpty_nilai1")).append("</td>").
                                             append("<td valign='top' align='center' valign='middle' rowspan='8'>").append(rs2.getString("hasil_skrining").replaceAll("(\r\n|\r|\n|\n\r)","<br>")).append("</td>").
                                             append("<td valign='top' align='center' valign='middle' rowspan='8'>").append(rs2.getString("saran").replaceAll("(\r\n|\r|\n|\n\r)","<br>")).append("</td>").
                                         append("</tr>").
@@ -20212,7 +20223,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                                                 append("<tr>").
                                                                     append("<td width='29%'>Penggunaan Obat Tidur</td>").
                                                                     append("<td width='1%'>:</td>").
-                                                                    append("<td width='70%'>").append(rs2.getString("pola_aktifitas_obat_tidur")).append((rs2.getString("keterangan_pola_aktifitas_tidur").equals("")?"":", "+rs2.getString("keterangan_pola_aktifitas_tidur"))).append("</td>").
+                                                                    append("<td width='70%'>").append(rs2.getString("pola_aktifitas_obat_tidur")).append((rs2.getString("keterangan_pola_aktifitas_obat_tidur").equals("")?"":", "+rs2.getString("keterangan_pola_aktifitas_obat_tidur"))).append("</td>").
                                                                 append("</tr>").
                                                                 append("<tr>").
                                                                     append("<td width='29%'>Olahraga</td>").
@@ -24958,7 +24969,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                         do{
                             htmlContent.append("<tr>").
                                             append("<td valign='top' align='center' valign='middle' rowspan='6'>").append(w).append("</td>").
-                                            append("<td valign='top' align='center' valign='middle' rowspan='6'>").append(rs2.getString("tanggal")).append("<br>").append(rs2.getString("nip")).append(" ").append(rs2.getString("nama")).append("</td>").
+                                            append("<td valign='top' align='center' valign='middle' rowspan='6'>").append(rs2.getString("tanggal")).append("<br>").append(rs2.getString("nip")).append(" ").append(rs2.getString("nama")).append("<br>").append(rs2.getString("kd_dokter")).append(" ").append(rs2.getString("nm_dokter")).append("</td>").
                                             append("<td valign='top' align='justify' valign='middle'>1. Aktivitas</td>").
                                             append("<td valign='top' align='center' valign='middle'>").append(rs2.getString("penilaian_skala1")).append("</td>").
                                             append("<td valign='top' align='center' valign='middle'>").append(rs2.getString("penilaian_nilai1")).append("</td>").
@@ -25044,7 +25055,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                         do{
                             htmlContent.append("<tr>").
                                             append("<td valign='top' align='center' valign='middle' rowspan='4'>").append(w).append("</td>").
-                                            append("<td valign='top' align='center' valign='middle' rowspan='4'>").append(rs2.getString("tanggal")).append("<br>").append(rs2.getString("nip")).append(" ").append(rs2.getString("nama")).append("</td>").
+                                            append("<td valign='top' align='center' valign='middle' rowspan='4'>").append(rs2.getString("tanggal")).append("<br>").append(rs2.getString("nip")).append(" ").append(rs2.getString("nama")).append("<br>").append(rs2.getString("kd_dokter")).append(" ").append(rs2.getString("nm_dokter")).append("</td>").
                                             append("<td valign='top' align='justify' valign='middle'>1. Kesadaran</td>").
                                             append("<td valign='top' align='center' valign='middle'>").append(rs2.getString("penilaian_skala1")).append("</td>").
                                             append("<td valign='top' align='center' valign='middle'>").append(rs2.getString("penilaian_nilai1")).append("</td>").
@@ -25117,7 +25128,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                         do{
                             htmlContent.append("<tr>").
                                             append("<td valign='top' align='center' valign='middle'>").append(w).append("</td>").
-                                            append("<td valign='top' align='center' valign='middle'>").append(rs2.getString("tanggal")).append("<br>").append(rs2.getString("nip")).append(" ").append(rs2.getString("nama")).append("</td>").
+                                            append("<td valign='top' align='center' valign='middle'>").append(rs2.getString("tanggal")).append("<br>").append(rs2.getString("nip")).append(" ").append(rs2.getString("nama")).append("<br>").append(rs2.getString("kd_dokter")).append(" ").append(rs2.getString("nm_dokter")).append("</td>").
                                             append("<td valign='top' align='center' valign='middle'>").append(rs2.getString("penilaian_skala1")).append("</td>").
                                             append("<td valign='top' align='center' valign='middle'>").append(rs2.getString("penilaian_nilai1")).append("</td>").
                                             append("<td valign='top' align='center' valign='middle'>").append(rs2.getString("keluar").replaceAll("(\r\n|\r|\n|\n\r)","<br>")).append("</td>").
@@ -32031,7 +32042,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                                                 append("</tr>").
                                                                 append("<tr>").
                                                                     append("<td width='50%' border='0'>Kulit : ").append(rs2.getString("kulit")).append((rs2.getString("keterangan_kulit").equals("")?"":", "+rs2.getString("keterangan_kulit"))).append("</td>").
-                                                                    append("<td width='50%' border='0'>Jantung : ").append(rs2.getString("jantung")).append((rs2.getString("keterangan_paru").equals("")?"":", "+rs2.getString("keterangan_jantung"))).append("</td>").
+                                                                    append("<td width='50%' border='0'>Jantung : ").append(rs2.getString("jantung")).append((rs2.getString("keterangan_jantung").equals("")?"":", "+rs2.getString("keterangan_jantung"))).append("</td>").
                                                                 append("</tr>").
                                                                 append("<tr>").
                                                                     append("<td width='50%' border='0'>Kepala : ").append(rs2.getString("kepala")).append((rs2.getString("keterangan_kepala").equals("")?"":", "+rs2.getString("keterangan_kepala"))).append("</td>").
@@ -38802,7 +38813,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
             if(chkPenilaianAwalKeperawatanIntensifDewasa.isSelected()==true){
                 try {
                     rs2=koneksi.prepareStatement(
-                        "select penilaian_awal_keperawatan_intensif_dewasa.tanggal,penilaian_awal_keperawatan_intensif_dewasa.nip,petugas.nama,penilaian_awal_keperawatan_intensif_dewasa.kd_dokter,dokter.nm_dokter,"+
+                        "select penilaian_awal_keperawatan_intensif_dewasa.tanggal,pasien.agama,pasien.pekerjaan,penjab.png_jawab,bahasa_pasien.nama_bahasa,penilaian_awal_keperawatan_intensif_dewasa.nip,petugas.nama,penilaian_awal_keperawatan_intensif_dewasa.kd_dokter,dokter.nm_dokter,"+
                         "penilaian_awal_keperawatan_intensif_dewasa.cara_masuk,penilaian_awal_keperawatan_intensif_dewasa.keterangan_cara_masuk,penilaian_awal_keperawatan_intensif_dewasa.informasi,penilaian_awal_keperawatan_intensif_dewasa.ket_informasi,penilaian_awal_keperawatan_intensif_dewasa.diagnosis_medis,"+
                         "penilaian_awal_keperawatan_intensif_dewasa.kondisi_tiba,penilaian_awal_keperawatan_intensif_dewasa.keterangan_kondisi_tiba,penilaian_awal_keperawatan_intensif_dewasa.kasus_trauma,penilaian_awal_keperawatan_intensif_dewasa.keterangan_kasus_trauma,penilaian_awal_keperawatan_intensif_dewasa.rpd_diabetes,"+
                         "penilaian_awal_keperawatan_intensif_dewasa.rpd_hepatitis,penilaian_awal_keperawatan_intensif_dewasa.rpd_stroke,penilaian_awal_keperawatan_intensif_dewasa.rpd_ginjal,penilaian_awal_keperawatan_intensif_dewasa.rpd_hipertensi,penilaian_awal_keperawatan_intensif_dewasa.rpd_tbc,"+
@@ -38852,6 +38863,8 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                         "penilaian_awal_keperawatan_intensif_dewasa.rasa_nyeri_berdenyut,penilaian_awal_keperawatan_intensif_dewasa.rasa_nyeri_ditikam,penilaian_awal_keperawatan_intensif_dewasa.rasa_nyeri_kram,penilaian_awal_keperawatan_intensif_dewasa.peringan_nyeri_kompres,penilaian_awal_keperawatan_intensif_dewasa.peringan_nyeri_aktivitas,"+
                         "penilaian_awal_keperawatan_intensif_dewasa.peringan_nyeri_minum_obat,penilaian_awal_keperawatan_intensif_dewasa.peringan_nyeri_berubah_posisi,penilaian_awal_keperawatan_intensif_dewasa.peringan_nyeri_lainnya,penilaian_awal_keperawatan_intensif_dewasa.rencana "+
                         "from penilaian_awal_keperawatan_intensif_dewasa left join penilaian_awal_keperawatan_intensif_dewasa_mst on penilaian_awal_keperawatan_intensif_dewasa.no_rawat=penilaian_awal_keperawatan_intensif_dewasa_mst.no_rawat left join penilaian_awal_keperawatan_intensif_dewasa_mna on penilaian_awal_keperawatan_intensif_dewasa.no_rawat=penilaian_awal_keperawatan_intensif_dewasa_mna.no_rawat inner join petugas on penilaian_awal_keperawatan_intensif_dewasa.nip=petugas.nip inner join dokter on penilaian_awal_keperawatan_intensif_dewasa.kd_dokter=dokter.kd_dokter "+
+                        "inner join reg_periksa on penilaian_awal_keperawatan_intensif_dewasa.no_rawat=reg_periksa.no_rawat inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
+                        "inner join penjab on reg_periksa.kd_pj=penjab.kd_pj inner join bahasa_pasien on pasien.bahasa_pasien=bahasa_pasien.id "+
                         "where penilaian_awal_keperawatan_intensif_dewasa.no_rawat='"+norawat+"'"
                     ).executeQuery();
                     if(rs2.next()){
@@ -39220,7 +39233,8 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                                     append("<tr>").
                                                         append("<td width='100%' border='0'>").
                                                             append("Status Psikologis : ").append(rs2.getString("status_psikologis")).append((rs2.getString("keterangan_psikologis").equals("")?"":", "+rs2.getString("keterangan_psikologis"))).append("&nbsp;&nbsp;&nbsp;&nbsp;").
-                                                            append("Hubungan Dengan Keluarga : ").append(rs2.getString("hubungan_keluarga")).
+                                                            append("Hubungan Dengan Keluarga : ").append(rs2.getString("hubungan_keluarga")).append("&nbsp;&nbsp;&nbsp;&nbsp;").
+                                                            append("Agama : ").append(rs2.getString("agama")).
                                                         append("</td>").
                                                     append("</tr>").
                                                     append("<tr>").
@@ -39240,8 +39254,8 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                                     append("</tr>").
                                                     append("<tr>").
                                                         append("<td width='100%' border='0'>").
-                                                            append("Pekerjaan : ").
-                                                            append("Cara Bayar : ").
+                                                            append("Pekerjaan : ").append(rs2.getString("pekerjaan")).append("&nbsp;&nbsp;&nbsp;&nbsp;").
+                                                            append("Cara Bayar : ").append(rs2.getString("png_jawab")).append("&nbsp;&nbsp;&nbsp;&nbsp;").
                                                             append("Kendala Biaya : ").append(rs2.getString("kendala_biaya")).append((rs2.getString("keterangan_kendala_biaya").equals("")?"":", "+rs2.getString("keterangan_kendala_biaya"))).
                                                         append("</td>").
                                                     append("</tr>").
@@ -39278,7 +39292,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                                     append("<tr>").
                                                         append("<td width='100%' border='0'>").
                                                             append("Bicara : ").append(rs2.getString("bicara")).append((rs2.getString("keterangan_bicara").equals("")?"":", "+rs2.getString("keterangan_bicara"))).append("&nbsp;&nbsp;&nbsp;&nbsp;").
-                                                            append("Bahasa Sehari-hari : ").append(rs2.getString("bahasa_aktif_pasif")).
+                                                            append("Bahasa Sehari-hari : ").append(rs2.getString("nama_bahasa")).append(", ").append(rs2.getString("bahasa_aktif_pasif")).
                                                         append("</td>").
                                                     append("</tr>").
                                                     append("<tr>").
@@ -39346,38 +39360,38 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                         append("</tr>");
                             htmlContent.append("<tr>").
                                             append("<td valign='top'>").
-                                                append("VII. RISIKO JATUH").
+                                                append("VII. RISIKO JATUH (SKALA MORSE)").
                                                 append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                     append("<tr>").
-                                                        append("<td width='100%' border='0'>Risiko Jatuh Metode Morse : ").
+                                                        append("<td width='100%' border='0'>").
                                                             append("<table width='99%' border='0' align='right' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                                 append("<tr>").
-                                                                    append("<td width='50%' border='0'>Riwayat Jatuh : ").append(rs2.getString("morse_skala1")).append("</td>").
+                                                                    append("<td width='50%' border='0'>1. Riwayat Jatuh : ").append(rs2.getString("morse_skala1")).append("</td>").
                                                                     append("<td width='50%' border='0'>Nilai : ").append(rs2.getString("morse_nilai1")).append("</td>").
                                                                 append("</tr>").
                                                                 append("<tr>").
-                                                                    append("<td width='50%' border='0'>Diagnosis Sekunder (>= 2 Diagnosis Medis) : ").append(rs2.getString("morse_skala2")).append("</td>").
+                                                                    append("<td width='50%' border='0'>2. Diagnosis Sekunder (&ge; 2 Diagnosis Medis) : ").append(rs2.getString("morse_skala2")).append("</td>").
                                                                     append("<td width='50%' border='0'>Nilai : ").append(rs2.getString("morse_nilai2")).append("</td>").
                                                                 append("</tr>").
                                                                 append("<tr>").
-                                                                    append("<td width='50%' border='0'>Alat Bantu : ").append(rs2.getString("morse_skala3")).append("</td>").
+                                                                    append("<td width='50%' border='0'>3. Alat Bantu : ").append(rs2.getString("morse_skala3")).append("</td>").
                                                                     append("<td width='50%' border='0'>Nilai : ").append(rs2.getString("morse_nilai3")).append("</td>").
                                                                 append("</tr>").
                                                                 append("<tr>").
-                                                                    append("<td width='50%' border='0'>Terpasang Infus : ").append(rs2.getString("morse_skala4")).append("</td>").
+                                                                    append("<td width='50%' border='0'>4. Terpasang Infus : ").append(rs2.getString("morse_skala4")).append("</td>").
                                                                     append("<td width='50%' border='0'>Nilai : ").append(rs2.getString("morse_nilai4")).append("</td>").
                                                                 append("</tr>").
                                                                 append("<tr>").
-                                                                    append("<td width='50%' border='0'>Gaya Berjalan : ").append(rs2.getString("morse_skala5")).append("</td>").
+                                                                    append("<td width='50%' border='0'>5. Gaya Berjalan : ").append(rs2.getString("morse_skala5")).append("</td>").
                                                                     append("<td width='50%' border='0'>Nilai : ").append(rs2.getString("morse_nilai5")).append("</td>").
                                                                 append("</tr>").
                                                                 append("<tr>").
-                                                                    append("<td width='50%' border='0'>Status Mental : ").append(rs2.getString("morse_skala6")).append("</td>").
+                                                                    append("<td width='50%' border='0'>6. Status Mental : ").append(rs2.getString("morse_skala6")).append("</td>").
                                                                     append("<td width='50%' border='0'>Nilai : ").append(rs2.getString("morse_nilai6")).append("</td>").
                                                                 append("</tr>").
                                                                 append("<tr>").
                                                                     append("<td width='50%' border='0'>Total Skor : ").append(rs2.getString("morse_total")).append("</td>").
-                                                                    append("<td width='50%' border='0'>Kategori : ").append((rs2.getInt("morse_total")>=45?"Risiko Tinggi":(rs2.getInt("morse_total")>=25?"Risiko Rendah":"Tidak Berisiko"))).append("</td>").
+                                                                    append("<td width='50%' border='0'>Kategori : ").append((rs2.getInt("morse_total")>=45?"Risiko Tinggi":(rs2.getInt("morse_total")>=25?"Risiko Sedang":"Risiko Rendah"))).append("</td>").
                                                                 append("</tr>").
                                                             append("</table>").
                                                         append("</td>").
@@ -39399,12 +39413,12 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                                 append("<td width='100%' border='0'>Skrining Gizi Dewasa (MST) : ").
                                                     append("<table width='99%' border='0' align='right' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                         append("<tr>").
-                                                            append("<td width='50%' border='0'>Penurunan BB Yang Tidak Diinginkan 6 Bulan Terakhir : ").append(rs2.getString("mst_skala1")).append("</td>").
-                                                            append("<td width='50%' border='0'>Nilai : ").append(rs2.getString("mst_nilai1")).append("</td>").
+                                                            append("<td width='50%' border='0'>1. Apakah ada penurunan BB yang tidak diinginkan selama 6 bulan terakhir ? ").append(rs2.getString("mst_skala1")).append("</td>").
+                                                            append("<td width='50%' border='0'>Skor : ").append(rs2.getString("mst_nilai1")).append("</td>").
                                                         append("</tr>").
                                                         append("<tr>").
-                                                            append("<td width='50%' border='0'>Asupan Makan Berkurang Karena Nafsu Makan Turun : ").append(rs2.getString("mst_skala2")).append("</td>").
-                                                            append("<td width='50%' border='0'>Nilai : ").append(rs2.getString("mst_nilai2")).append("</td>").
+                                                            append("<td width='50%' border='0'>2. Apakah asupan makan berkurang karena tidak nafsu makan ? ").append(rs2.getString("mst_skala2")).append("</td>").
+                                                            append("<td width='50%' border='0'>Skor : ").append(rs2.getString("mst_nilai2")).append("</td>").
                                                         append("</tr>").
                                                         append("<tr>").
                                                             append("<td width='50%' border='0'>Total Skor : ").append(rs2.getString("mst_total")).append("</td>").
@@ -39418,28 +39432,28 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                                 append("<td width='100%' border='0'>Skrining Gizi Geriatri (MNA-SF) : ").
                                                     append("<table width='99%' border='0' align='right' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                         append("<tr>").
-                                                            append("<td width='50%' border='0'>Penurunan Asupan Makanan 3 Bulan Terakhir : ").append(rs2.getString("mna_skala1")).append("</td>").
-                                                            append("<td width='50%' border='0'>Nilai : ").append(rs2.getString("mna_nilai1")).append("</td>").
+                                                            append("<td width='50%' border='0'>1. Apakah asupan makan berkurang selama 3 bulan terakhir ? ").append(rs2.getString("mna_skala1")).append("</td>").
+                                                            append("<td width='50%' border='0'>Skor : ").append(rs2.getString("mna_nilai1")).append("</td>").
                                                         append("</tr>").
                                                         append("<tr>").
-                                                            append("<td width='50%' border='0'>Penurunan Berat Badan 3 Bulan Terakhir : ").append(rs2.getString("mna_skala2")).append("</td>").
-                                                            append("<td width='50%' border='0'>Nilai : ").append(rs2.getString("mna_nilai2")).append("</td>").
+                                                            append("<td width='50%' border='0'>2. Penurunan berat badan selama 3 bulan terakhir : ").append(rs2.getString("mna_skala2")).append("</td>").
+                                                            append("<td width='50%' border='0'>Skor : ").append(rs2.getString("mna_nilai2")).append("</td>").
                                                         append("</tr>").
                                                         append("<tr>").
-                                                            append("<td width='50%' border='0'>Mobilitas : ").append(rs2.getString("mna_skala3")).append("</td>").
-                                                            append("<td width='50%' border='0'>Nilai : ").append(rs2.getString("mna_nilai3")).append("</td>").
+                                                            append("<td width='50%' border='0'>3. Mobilitas : ").append(rs2.getString("mna_skala3")).append("</td>").
+                                                            append("<td width='50%' border='0'>Skor : ").append(rs2.getString("mna_nilai3")).append("</td>").
                                                         append("</tr>").
                                                         append("<tr>").
-                                                            append("<td width='50%' border='0'>Stres Psikologis/Penyakit Akut 3 Bulan Terakhir : ").append(rs2.getString("mna_skala4")).append("</td>").
-                                                            append("<td width='50%' border='0'>Nilai : ").append(rs2.getString("mna_nilai4")).append("</td>").
+                                                            append("<td width='50%' border='0'>4. Menderita tekanan psikologis atau penyakit berat dalam 3 bulan terakhir : ").append(rs2.getString("mna_skala4")).append("</td>").
+                                                            append("<td width='50%' border='0'>Skor : ").append(rs2.getString("mna_nilai4")).append("</td>").
                                                         append("</tr>").
                                                         append("<tr>").
-                                                            append("<td width='50%' border='0'>Gangguan Neuropsikologis : ").append(rs2.getString("mna_skala5")).append("</td>").
-                                                            append("<td width='50%' border='0'>Nilai : ").append(rs2.getString("mna_nilai5")).append("</td>").
+                                                            append("<td width='50%' border='0'>5. Gangguan neuropsikologis : ").append(rs2.getString("mna_skala5")).append("</td>").
+                                                            append("<td width='50%' border='0'>Skor : ").append(rs2.getString("mna_nilai5")).append("</td>").
                                                         append("</tr>").
                                                         append("<tr>").
-                                                            append("<td width='50%' border='0'>IMT/Lingkar Betis : ").append(rs2.getString("mna_skala6")).append("</td>").
-                                                            append("<td width='50%' border='0'>Nilai : ").append(rs2.getString("mna_nilai6")).append("</td>").
+                                                            append("<td width='50%' border='0'>6. Indeks Masa Tubuh (IMT)/Lingkar betis : ").append(rs2.getString("mna_skala6")).append("</td>").
+                                                            append("<td width='50%' border='0'>Skor : ").append(rs2.getString("mna_nilai6")).append("</td>").
                                                         append("</tr>").
                                                         append("<tr>").
                                                             append("<td width='50%' border='0'>Total Skor : ").append(rs2.getString("mna_total")).append("</td>").
@@ -39451,12 +39465,12 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                             }
                             htmlContent.append("<tr>").
                                             append("<td width='100%' border='0'>").
-                                                append("Diagnosis Khusus : ").append(rs2.getString("diagnosis_khusus_gizi")).append((rs2.getString("keterangan_diagnosis_khusus_gizi").equals("")?"":", "+rs2.getString("keterangan_diagnosis_khusus_gizi"))).
+                                                append("Pasien dengan diagnosis khusus : ").append(rs2.getString("diagnosis_khusus_gizi")).append((rs2.getString("keterangan_diagnosis_khusus_gizi").equals("")?"":", "+rs2.getString("keterangan_diagnosis_khusus_gizi"))).
                                             append("</td>").
                                         append("</tr>").
                                         append("<tr>").
                                             append("<td width='100%' border='0'>").
-                                                append("Diberitahukan Ke Gizi : ").append(rs2.getString("diberitahukan_ke_gizi")).append("&nbsp;&nbsp;&nbsp;&nbsp;").
+                                                append("Diberitahukan Ke Ahli Gizi : ").append(rs2.getString("diberitahukan_ke_gizi")).append("&nbsp;&nbsp;&nbsp;&nbsp;").
                                                 append("Jam : ").append(rs2.getString("jam_diberitahukan_ke_gizi")).
                                             append("</td>").
                                         append("</tr>").
@@ -39517,12 +39531,12 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                                         append("<td width='100%' border='0'>Memperingan/Memperberat Nyeri : ").
                                                             append("<table width='99%' border='0' align='right' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                                 append("<tr>").
-                                                                    append("<td width='33%' border='0'>Kompres Hangat/Dingin : ").append(rs2.getString("peringan_nyeri_kompres")).append("</td>").
-                                                                    append("<td width='33%' border='0'>Aktivitas Dikurangi/Ditambah : ").append(rs2.getString("peringan_nyeri_aktivitas")).append("</td>").
-                                                                    append("<td width='33%' border='0'>Minum Obat : ").append(rs2.getString("peringan_nyeri_minum_obat")).append("</td>").
+                                                                    append("<td width='33%' border='0'>Saat Dikompres Hangat/Dingin : ").append(rs2.getString("peringan_nyeri_kompres")).append("</td>").
+                                                                    append("<td width='33%' border='0'>Saat Aktivitas Dikurangi/Ditambah : ").append(rs2.getString("peringan_nyeri_aktivitas")).append("</td>").
+                                                                    append("<td width='33%' border='0'>Saat Minum Obat : ").append(rs2.getString("peringan_nyeri_minum_obat")).append("</td>").
                                                                 append("</tr>").
                                                                 append("<tr>").
-                                                                    append("<td width='33%' border='0'>Berubah Posisi/Tidur : ").append(rs2.getString("peringan_nyeri_berubah_posisi")).append("</td>").
+                                                                    append("<td width='33%' border='0'>Saat Berubah Posisi/Tidur : ").append(rs2.getString("peringan_nyeri_berubah_posisi")).append("</td>").
                                                                     append("<td width='66%' colspan='2' border='0'>Lain-lain : ").append(rs2.getString("peringan_nyeri_lainnya")).append("</td>").
                                                                 append("</tr>").
                                                             append("</table>").
@@ -39533,7 +39547,6 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                         append("</tr>");
                             htmlContent.append("<tr>").
                                             append("<td valign='top'>").
-                                                append("X. DIAGNOSIS DAN RENCANA KEPERAWATAN").
                                                 append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                     append("<tr>").
                                                         append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='50%'>MASALAH KEPERAWATAN :</td>").
@@ -39602,7 +39615,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
             if(chkPenilaianAwalKeperawatanIntensifAnak.isSelected()==true){
                 try {
                     rs2=koneksi.prepareStatement(
-                        "select penilaian_awal_keperawatan_intensif_anak.tanggal,penilaian_awal_keperawatan_intensif_anak.nip,petugas.nama,penilaian_awal_keperawatan_intensif_anak.kd_dokter,dokter.nm_dokter,"+
+                        "select penilaian_awal_keperawatan_intensif_anak.tanggal,pasien.agama,pasien.pekerjaanpj,penjab.png_jawab,bahasa_pasien.nama_bahasa,penilaian_awal_keperawatan_intensif_anak.nip,petugas.nama,penilaian_awal_keperawatan_intensif_anak.kd_dokter,dokter.nm_dokter,"+
                         "penilaian_awal_keperawatan_intensif_anak.cara_masuk,penilaian_awal_keperawatan_intensif_anak.keterangan_cara_masuk,penilaian_awal_keperawatan_intensif_anak.informasi,penilaian_awal_keperawatan_intensif_anak.ket_informasi,penilaian_awal_keperawatan_intensif_anak.diagnosis_medis,"+
                         "penilaian_awal_keperawatan_intensif_anak.kondisi_tiba,penilaian_awal_keperawatan_intensif_anak.keterangan_kondisi_tiba,penilaian_awal_keperawatan_intensif_anak.kasus_trauma,penilaian_awal_keperawatan_intensif_anak.keterangan_kasus_trauma,penilaian_awal_keperawatan_intensif_anak.keluhan_utama,"+
                         "penilaian_awal_keperawatan_intensif_anak.lama_keluhan,penilaian_awal_keperawatan_intensif_anak.riwayat_penyakit_sekarang,penilaian_awal_keperawatan_intensif_anak.rpd_asma,penilaian_awal_keperawatan_intensif_anak.rpd_kejang_epilepsi,penilaian_awal_keperawatan_intensif_anak.rpd_jantung_bawaan,"+
@@ -39648,6 +39661,8 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                         "penilaian_awal_keperawatan_intensif_anak.peringan_nyeri_kompres,penilaian_awal_keperawatan_intensif_anak.peringan_nyeri_digendong,penilaian_awal_keperawatan_intensif_anak.peringan_nyeri_minum_obat,penilaian_awal_keperawatan_intensif_anak.peringan_nyeri_berubah_posisi,penilaian_awal_keperawatan_intensif_anak.peringan_nyeri_lainnya,"+
                         "penilaian_awal_keperawatan_intensif_anak.rencana "+
                         "from penilaian_awal_keperawatan_intensif_anak inner join petugas on penilaian_awal_keperawatan_intensif_anak.nip=petugas.nip inner join dokter on penilaian_awal_keperawatan_intensif_anak.kd_dokter=dokter.kd_dokter "+
+                        "inner join reg_periksa on penilaian_awal_keperawatan_intensif_anak.no_rawat=reg_periksa.no_rawat inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
+                        "inner join penjab on reg_periksa.kd_pj=penjab.kd_pj inner join bahasa_pasien on pasien.bahasa_pasien=bahasa_pasien.id "+
                         "where penilaian_awal_keperawatan_intensif_anak.no_rawat='"+norawat+"'"
                     ).executeQuery();
                     if(rs2.next()){
@@ -40033,7 +40048,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                                     append("</tr>").
                                                     append("<tr>").
                                                         append("<td width='100%' border='0'>").
-                                                            append("Agama : ").
+                                                            append("Agama : ").append(rs2.getString("agama")).append("&nbsp;&nbsp;&nbsp;&nbsp;").
                                                             append("Kebutuhan Spiritual Keluarga : ").append(rs2.getString("kebutuhan_spiritual")).append((rs2.getString("keterangan_kebutuhan_spiritual").equals("")?"":", "+rs2.getString("keterangan_kebutuhan_spiritual"))).
                                                         append("</td>").
                                                     append("</tr>").
@@ -40044,8 +40059,8 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                                     append("</tr>").
                                                     append("<tr>").
                                                         append("<td width='100%' border='0'>").
-                                                            append("Pekerjaan Penanggung Jawab : ").
-                                                            append("Cara Bayar : ").
+                                                            append("Pekerjaan Penanggung Jawab : ").append(rs2.getString("pekerjaanpj")).append("&nbsp;&nbsp;&nbsp;&nbsp;").
+                                                            append("Cara Bayar : ").append(rs2.getString("png_jawab")).append("&nbsp;&nbsp;&nbsp;&nbsp;").
                                                             append("Kendala Biaya : ").append(rs2.getString("kendala_biaya")).append((rs2.getString("keterangan_kendala_biaya").equals("")?"":", "+rs2.getString("keterangan_kendala_biaya"))).
                                                         append("</td>").
                                                     append("</tr>").
@@ -40075,7 +40090,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                                 append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                     append("<tr>").
                                                         append("<td width='100%' border='0'>").
-                                                            append("Bahasa Sehari-hari : ").
+                                                            append("Bahasa Sehari-hari : ").append(rs2.getString("nama_bahasa")).append("&nbsp;&nbsp;&nbsp;&nbsp;").
                                                             append("Perlu Penerjemah : ").append(rs2.getString("perlu_penerjemah")).append((rs2.getString("bahasa_penerjemah").equals("")?"":", "+rs2.getString("bahasa_penerjemah"))).append("&nbsp;&nbsp;&nbsp;&nbsp;").
                                                             append("Pendidikan Orang Tua : ").append(rs2.getString("pendidikan_orang_tua")).
                                                         append("</td>").
@@ -40374,7 +40389,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
             if(chkPenilaianAwalKeperawatanIntensifNeonatus.isSelected()==true){
                 try {
                     rs2=koneksi.prepareStatement(
-                        "select penilaian_awal_keperawatan_intensif_neonatus.tanggal,penilaian_awal_keperawatan_intensif_neonatus.nip,petugas.nama,penilaian_awal_keperawatan_intensif_neonatus.kd_dokter,dokter.nm_dokter,"+
+                        "select penilaian_awal_keperawatan_intensif_neonatus.tanggal,pasien.agama,pasien.pekerjaanpj,penjab.png_jawab,bahasa_pasien.nama_bahasa,penilaian_awal_keperawatan_intensif_neonatus.nip,petugas.nama,penilaian_awal_keperawatan_intensif_neonatus.kd_dokter,dokter.nm_dokter,"+
                         "penilaian_awal_keperawatan_intensif_neonatus.asal_pasien,penilaian_awal_keperawatan_intensif_neonatus.keterangan_asal_pasien,penilaian_awal_keperawatan_intensif_neonatus.cara_masuk,penilaian_awal_keperawatan_intensif_neonatus.informasi,penilaian_awal_keperawatan_intensif_neonatus.ket_informasi,"+
                         "penilaian_awal_keperawatan_intensif_neonatus.diagnosis_medis,penilaian_awal_keperawatan_intensif_neonatus.alasan_masuk,penilaian_awal_keperawatan_intensif_neonatus.alergi,penilaian_awal_keperawatan_intensif_neonatus.gravida,penilaian_awal_keperawatan_intensif_neonatus.partus,"+
                         "penilaian_awal_keperawatan_intensif_neonatus.abortus,penilaian_awal_keperawatan_intensif_neonatus.usia_kehamilan,penilaian_awal_keperawatan_intensif_neonatus.anc,penilaian_awal_keperawatan_intensif_neonatus.tempat_anc,penilaian_awal_keperawatan_intensif_neonatus.penyakit_ibu_diabetes,"+
@@ -40428,6 +40443,8 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                         "penilaian_awal_keperawatan_intensif_neonatus.npass_nilai6,penilaian_awal_keperawatan_intensif_neonatus.npass_nyeri_total,penilaian_awal_keperawatan_intensif_neonatus.npass_sedasi_total,penilaian_awal_keperawatan_intensif_neonatus.lokasi_nyeri,penilaian_awal_keperawatan_intensif_neonatus.tindakan_nyeri,"+
                         "penilaian_awal_keperawatan_intensif_neonatus.rencana "+
                         "from penilaian_awal_keperawatan_intensif_neonatus inner join petugas on penilaian_awal_keperawatan_intensif_neonatus.nip=petugas.nip inner join dokter on penilaian_awal_keperawatan_intensif_neonatus.kd_dokter=dokter.kd_dokter "+
+                        "inner join reg_periksa on penilaian_awal_keperawatan_intensif_neonatus.no_rawat=reg_periksa.no_rawat inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
+                        "inner join penjab on reg_periksa.kd_pj=penjab.kd_pj inner join bahasa_pasien on pasien.bahasa_pasien=bahasa_pasien.id "+
                         "where penilaian_awal_keperawatan_intensif_neonatus.no_rawat='"+norawat+"'"
                     ).executeQuery();
                     if(rs2.next()){
@@ -40891,7 +40908,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                                     append("</tr>").
                                                     append("<tr>").
                                                         append("<td width='100%' border='0'>").
-                                                            append("Agama : ").
+                                                            append("Agama : ").append(rs2.getString("agama")).append("&nbsp;&nbsp;&nbsp;&nbsp;").
                                                             append("Kebutuhan Spiritual : ").append(rs2.getString("kebutuhan_spiritual")).append((rs2.getString("keterangan_kebutuhan_spiritual").equals("")?"":", "+rs2.getString("keterangan_kebutuhan_spiritual"))).
                                                         append("</td>").
                                                     append("</tr>").
@@ -40902,8 +40919,8 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                                     append("</tr>").
                                                     append("<tr>").
                                                         append("<td width='100%' border='0'>").
-                                                            append("Pekerjaan Penanggung Jawab : ").
-                                                            append("Cara Bayar : ").
+                                                            append("Pekerjaan Penanggung Jawab : ").append(rs2.getString("pekerjaanpj")).append("&nbsp;&nbsp;&nbsp;&nbsp;").
+                                                            append("Cara Bayar : ").append(rs2.getString("png_jawab")).append("&nbsp;&nbsp;&nbsp;&nbsp;").
                                                             append("Kendala Biaya : ").append(rs2.getString("kendala_biaya")).append((rs2.getString("keterangan_kendala_biaya").equals("")?"":", "+rs2.getString("keterangan_kendala_biaya"))).
                                                         append("</td>").
                                                     append("</tr>").
@@ -40933,7 +40950,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                                 append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                     append("<tr>").
                                                         append("<td width='100%' border='0'>").
-                                                            append("Bahasa Sehari-hari : ").
+                                                            append("Bahasa Sehari-hari : ").append(rs2.getString("nama_bahasa")).append("&nbsp;&nbsp;&nbsp;&nbsp;").
                                                             append("Perlu Penerjemah : ").append(rs2.getString("perlu_penerjemah")).append((rs2.getString("bahasa_penerjemah").equals("")?"":", "+rs2.getString("bahasa_penerjemah"))).append("&nbsp;&nbsp;&nbsp;&nbsp;").
                                                             append("Pendidikan Orang Tua : ").append(rs2.getString("pendidikan_orang_tua")).
                                                         append("</td>").

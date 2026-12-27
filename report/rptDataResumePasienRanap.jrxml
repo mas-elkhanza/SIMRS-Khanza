@@ -1376,7 +1376,7 @@ Keluar]]></text>
 					<font fontName="Tahoma" size="8"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{kd_diagnosa_sekunder}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{kd_prosedur_sekunder}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true">
 				<reportElement positionType="Float" x="1776" y="0" width="80" height="10" uuid="51450b89-a9bb-4555-92c3-794de2e8818a">
@@ -1386,7 +1386,7 @@ Keluar]]></text>
 					<font fontName="Tahoma" size="8"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{diagnosa_sekunder}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{prosedur_sekunder}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true">
 				<reportElement positionType="Float" x="1966" y="0" width="30" height="10" uuid="54a1fdb4-9c4b-42fd-bcd2-fffd696f5f68"/>
@@ -1394,7 +1394,7 @@ Keluar]]></text>
 					<font fontName="Tahoma" size="8"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{kd_diagnosa_sekunder2}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{kd_prosedur_sekunder2}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true">
 				<reportElement positionType="Float" x="1886" y="0" width="80" height="10" uuid="212c8d56-618c-4083-b227-c1d8f76745b9">
@@ -1404,7 +1404,7 @@ Keluar]]></text>
 					<font fontName="Tahoma" size="8"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{diagnosa_sekunder2}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{prosedur_sekunder2}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true">
 				<reportElement positionType="Float" x="2076" y="0" width="30" height="10" uuid="ae893973-6833-42fb-9e75-4aa8966aee72"/>
@@ -1412,7 +1412,7 @@ Keluar]]></text>
 					<font fontName="Tahoma" size="8"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{kd_diagnosa_sekunder3}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{kd_prosedur_sekunder3}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true">
 				<reportElement positionType="Float" x="1996" y="0" width="80" height="10" uuid="5cc7c089-db6d-4532-8561-9732188ed0ee">
@@ -1422,7 +1422,7 @@ Keluar]]></text>
 					<font fontName="Tahoma" size="8"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{diagnosa_sekunder3}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{prosedur_sekunder3}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true">
 				<reportElement positionType="Float" x="2560" y="0" width="80" height="10" uuid="237b59da-02ca-4b14-9907-03813ac5a43d"/>

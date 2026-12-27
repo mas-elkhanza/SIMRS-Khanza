@@ -38,7 +38,7 @@
         <table width="100%" align="center" border="0" cellpadding="0" cellspacing="0" class="tbl_form">
             <tr class="isi2">
                 <td width="17%" >NIP</td><td width="">:</td>
-                <td width="31%"><?php echo $baris[0];?></td>
+                <td width="31%"><?php echo $baris[0]??"";?></td>
                 <td width="17%" >TMT Berkala YAD</td><td width="">:</td>
                 <td width="31%">
                     <select name="TglBerkalaYad" class="text" onkeydown="setDefault(this, document.getElementById('MsgIsi4'));" id="TxtIsi4">
@@ -61,7 +61,7 @@
             </tr>
             <tr class="isi2">
                 <td width="17%">Nama</td><td width="">:</td>
-                <td width="31%"><?php echo $baris[1];?></td>
+                <td width="31%"><?php echo $baris[1]??"";?></td>
                 <td width="17%" >Nomor S.K.</td><td width="">:</td>
                 <td width="31%"><input name="no_sk" class="text" onkeydown="setDefault(this, document.getElementById('MsgIsi5'));" type=text id="TxtIsi5" class="inputbox" value="<?php echo isset($no_sk)?$no_sk:NULL;?>" size="25" maxlength="25">
                 <span id="MsgIsi5" style="color:#CC0000; font-size:10px;"></span>
@@ -146,7 +146,10 @@
                 $tgl_sk             = validTeks(trim($_POST['ThnSK'])."-".trim($_POST['BlnSK'])."-".trim($_POST['TglSK']));
                 $masa_kerja         = validTeks(trim($_POST['masa_kerja']));
                 $bulan_kerja        = validTeks(trim($_POST['bulan_kerja']));
-                $dokumen            = validTeks(str_replace(" ","_","pages/riwayatgaji/berkas/".$_FILES['dokumen']['name']));
+                $dokumen            = validTeks(str_replace(" ","_","pages/riwayatgaji/berkas/".(isset($_FILES['dokumen']['name'])?$_FILES['dokumen']['name']:"")));
+                if(is_file($dokumen)){
+                    $dokumen = dirname($dokumen)."/".date("YmdHis")."_".basename($dokumen);
+                }
                 if ((!empty($id))&&(!empty($gapok))) {
                     switch($action) {
                         case "TAMBAH":
@@ -208,7 +211,7 @@
                     echo "<tr class='isi'>
                             <td width='70'>
                                 <center>
-                                   <a href=?act=InputRiwayatGaji&action=HAPUS&gapok=".$baris[1]."&id=".$id.">[hapus]</a>
+                                   <a href=?act=InputRiwayatGaji&action=HAPUS&pangkatjabatan=".urlencode($baris[0])."&gapok=".urlencode($baris[1])."&id=".$id.">[hapus]</a>
                                 </center>
                             </td>
                             <td>$baris[0]</td>
@@ -246,8 +249,8 @@
     <?php
         if ($action=="HAPUS") {
             try {
-                $filehapus = getOne("select riwayat_naik_gaji.berkas from riwayat_naik_gaji where id ='".validTeks($_GET['id'])."' and gapok ='". validTeks($_GET['gapok'])."'");
-                Hapus(" riwayat_naik_gaji "," id ='".validTeks($_GET['id'])."' and gapok ='". validTeks($_GET['gapok'])."'","?act=InputRiwayatGaji&action=TAMBAH&id=$id");
+                $filehapus = getOne("select riwayat_naik_gaji.berkas from riwayat_naik_gaji where id ='".validTeks($_GET['id'])."' and pangkatjabatan ='".validTeks($_GET['pangkatjabatan'])."' and gapok ='".validTeks($_GET['gapok'])."'");
+                Hapus(" riwayat_naik_gaji "," id ='".validTeks($_GET['id'])."' and pangkatjabatan ='".validTeks($_GET['pangkatjabatan'])."' and gapok ='".validTeks($_GET['gapok'])."'","?act=InputRiwayatGaji&action=TAMBAH&id=$id");
                 if((!empty($filehapus))&&is_file($filehapus)){
                     unlink($filehapus);
                 }

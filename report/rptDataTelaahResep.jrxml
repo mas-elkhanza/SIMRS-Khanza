@@ -973,7 +973,7 @@
 					<font fontName="Tahoma" size="8"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{obat_tepat_cara_pemberian}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{obat_tepat_waktu_pemberian}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true">
 				<reportElement positionType="Float" x="1972" y="0" width="54" height="10" uuid="ec80750c-a124-4759-97df-bd811509aeed">

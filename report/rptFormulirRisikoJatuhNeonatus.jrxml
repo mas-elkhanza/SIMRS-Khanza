@@ -1013,7 +1013,7 @@
 					<font fontName="Tahoma" size="9"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{edukasi2}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{evaluasi2}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true">
 				<reportElement positionType="Float" x="485" y="380" width="66" height="14" uuid="2b162a8c-3066-4b9a-ab2a-8a1a79bbf559">

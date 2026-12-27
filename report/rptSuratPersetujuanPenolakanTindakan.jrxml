@@ -1788,7 +1788,7 @@
 			</rectangle>
 			<staticText>
 				<reportElement x="528" y="314" width="14" height="14" uuid="26d41fb7-8555-472b-8fa2-ff4466edc18c">
-					<printWhenExpression><![CDATA[($F{indikasi_tindakan_konfirmasi}.toString().equals("false") ? Boolean.TRUE:Boolean.FALSE)]]></printWhenExpression>
+					<printWhenExpression><![CDATA[($F{tata_cara_konfirmasi}.toString().equals("false") ? Boolean.TRUE:Boolean.FALSE)]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Tahoma" size="9"/>
@@ -1798,7 +1798,7 @@
 			</staticText>
 			<staticText>
 				<reportElement x="496" y="314" width="14" height="14" uuid="a3b40f72-4068-4e5f-896a-273641d514ba">
-					<printWhenExpression><![CDATA[($F{indikasi_tindakan_konfirmasi}.toString().equals("true") ? Boolean.TRUE:Boolean.FALSE)]]></printWhenExpression>
+					<printWhenExpression><![CDATA[($F{tata_cara_konfirmasi}.toString().equals("true") ? Boolean.TRUE:Boolean.FALSE)]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Tahoma" size="9"/>

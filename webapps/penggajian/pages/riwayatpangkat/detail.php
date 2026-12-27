@@ -153,7 +153,10 @@
                 $dasar_peraturan    = validTeks(trim($_POST['dasar_peraturan']));
                 $masa_kerja         = validTeks(trim($_POST['masa_kerja']));
                 $bln_kerja          = validTeks(trim($_POST['bln_kerja']));
-                $dokumen            = validTeks(str_replace(" ","_","pages/riwayatpangkat/berkas/".$_FILES['dokumen']['name']));
+                $dokumen            = validTeks(str_replace(" ","_","pages/riwayatpangkat/berkas/".(isset($_FILES['dokumen']['name'])?$_FILES['dokumen']['name']:"")));
+                if(is_file($dokumen)){
+                    $dokumen = dirname($dokumen)."/".date("YmdHis")."_".basename($dokumen);
+                }
                 if ((!empty($id))&&(!empty($jabatan))) {
                     switch($action) {
                         case "TAMBAH":
@@ -216,7 +219,7 @@
                     echo "<tr class='isi'>
                             <td width='70'>
                                 <center>"; ?>
-                                <a href="?act=InputRiwayatPangkat&action=HAPUS&jabatan=<?php print $baris[0] ?>&id=<?php echo $id ?>" >[hapus]</a>
+                                <a href="?act=InputRiwayatPangkat&action=HAPUS&jabatan=<?php print urlencode($baris[0]) ?>&id=<?php echo $id ?>" >[hapus]</a>
                         <?php
                         echo "</center>
                             </td>

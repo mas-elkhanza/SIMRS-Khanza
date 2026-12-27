@@ -92,7 +92,10 @@
                 $jenis              = validTeks(trim($_POST['jenis']));
                 $nama_peringatan   = validTeks(trim($_POST['nama_peringatan']));
                 $tanggal            = validTeks(trim($_POST['ThnPeringatan'])."-".trim($_POST['BlnPeringatan'])."-".trim($_POST['TglPeringatan']));
-                $dokumen            = validTeks(str_replace(" ","_","pages/riwayatsuratperingatan/berkas/".$_FILES['dokumen']['name']));
+                $dokumen            = validTeks(str_replace(" ","_","pages/riwayatsuratperingatan/berkas/".(isset($_FILES['dokumen']['name'])?$_FILES['dokumen']['name']:"")));
+                if(is_file($dokumen)){
+                    $dokumen = dirname($dokumen)."/".date("YmdHis")."_".basename($dokumen);
+                }
                 if ((!empty($id))&&(!empty($jenis))&&(!empty($nama_peringatan))) {
                     switch($action) {
                         case "TAMBAH":
@@ -150,7 +153,7 @@
                     echo "<tr class='isi'>
                             <td width='70'>
                                 <center>
-                                    <a href=?act=InputRiwayatSuratPeringatan&action=HAPUS&tanggal=".$baris["tanggal"]."&nama_peringatan=".$baris["nama_peringatan"]."&id=".$id.">[hapus]</a>
+                                    <a href=?act=InputRiwayatSuratPeringatan&action=HAPUS&tanggal=".urlencode($baris["tanggal"])."&nama_peringatan=".urlencode($baris["nama_peringatan"])."&id=".$id.">[hapus]</a>
                                 </center>
                             </td>
                             <td>$baris[0]</td>

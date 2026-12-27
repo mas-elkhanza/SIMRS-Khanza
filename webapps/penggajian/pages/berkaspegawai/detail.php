@@ -59,7 +59,10 @@
                 $kategori      = validTeks(($_POST['kategori']));
                 $kode          = validTeks(trim($_POST['kode']));
                 $tgl_uploud    = validTeks(trim($_POST['ThnUploud'])."-".trim($_POST['BlnUploud'])."-".trim($_POST['TglUploud']));
-                $dokumen       = validTeks(str_replace(" ","_","pages/berkaspegawai/berkas/".$_FILES['dokumen']['name']));
+                $dokumen       = validTeks(str_replace(" ","_","pages/berkaspegawai/berkas/".(isset($_FILES['dokumen']['name'])?$_FILES['dokumen']['name']:"")));
+                if(is_file($dokumen)){
+                    $dokumen = dirname($dokumen)."/".date("YmdHis")."_".basename($dokumen);
+                }
                 if ((!empty($nik))&&(!empty($kode))&&(!empty($dokumen))) {
                     switch($action) {
                         case "TAMBAH":
@@ -157,8 +160,8 @@
         }
         if ($action=="HAPUS") {
             try {
-                $filehapus = getOne("select berkas_pegawai.berkas from berkas_pegawai where nik ='".validTeks($_GET['nik'])."' and kode_berkas ='".validTeks($_GET['kode'])."' ");
-                Hapus(" berkas_pegawai "," nik ='".validTeks($_GET['nik'])."' and kode_berkas ='".validTeks($_GET['kode'])."' ","?act=DetailBerkasPegawai&action=TAMBAH&nik=".str_replace(" ","_",$nik)."&kategori=".str_replace(" ","_",$kategori));
+                $filehapus = getOne("select berkas_pegawai.berkas from berkas_pegawai where nik ='$nik' and kode_berkas ='".validTeks(str_replace("_"," ",$_GET['kode']))."' ");
+                Hapus(" berkas_pegawai "," nik ='$nik' and kode_berkas ='".validTeks(str_replace("_"," ",$_GET['kode']))."' ","?act=DetailBerkasPegawai&action=TAMBAH&nik=".str_replace(" ","_",$nik)."&kategori=".str_replace(" ","_",$kategori));
                 if((!empty($filehapus))&&is_file($filehapus)){
                     unlink($filehapus);
                 }

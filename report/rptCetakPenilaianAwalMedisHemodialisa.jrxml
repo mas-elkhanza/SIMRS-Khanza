@@ -1682,7 +1682,7 @@
 					<font fontName="Tahoma" size="8" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{bb}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{tb}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="522" y="265" width="18" height="11" uuid="6520ee2e-4208-4e38-bbac-34e57fa8fcd0">

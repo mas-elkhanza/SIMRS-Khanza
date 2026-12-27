@@ -574,7 +574,7 @@
 					<font fontName="Tahoma" size="9"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{skor_pertengkaran_menghasilkan_pukulan}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{skor_pernah_merasa_takut_dengan_pasangan}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement mode="Transparent" x="15" y="324" width="394" height="26" forecolor="#000000" backcolor="#F0F0DC" uuid="e59e6f3c-fcbb-44ad-9cf8-b7f147c5090f"/>

@@ -595,7 +595,7 @@
 					<font fontName="Tahoma" size="8" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Nadi : "+$F{tensi}+" x/menit"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["Nadi : "+$F{nadi}+" x/menit"]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement positionType="Float" x="299" y="64" width="122" height="11" uuid="8ab97ed4-6dcd-4c4b-9cf7-a28d7ec40f8d">
@@ -857,7 +857,7 @@
 					<font fontName="Tahoma" size="8" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Lain-lain : "+$F{lain_lain}]]></textFieldExpression>
+				<textFieldExpression><![CDATA["Lain-lain : "+$F{lain_lain_tatalaksana}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement positionType="Float" x="10" y="294" width="148" height="11" uuid="0e09371d-1a25-4a0a-bfd2-279213908e64">
@@ -965,7 +965,7 @@
 					<font fontName="Tahoma" size="8" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Jenis : "+$F{teknik_regional_lokasi}]]></textFieldExpression>
+				<textFieldExpression><![CDATA["Jenis : "+$F{teknik_regional_jenis}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true">
 				<reportElement positionType="Float" x="18" y="394" width="272" height="11" uuid="8cac1f46-b6b3-4656-9e2c-3dcccddf3c4e">

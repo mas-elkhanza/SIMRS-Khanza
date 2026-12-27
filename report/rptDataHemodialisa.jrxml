@@ -484,7 +484,7 @@ inner join penyakit on hemodialisa.kd_penyakit=penyakit.kd_penyakit]]>
 					<font fontName="Tahoma" size="8"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{lama}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{akses}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true">
 				<reportElement positionType="Float" x="420" y="0" width="50" height="10" uuid="763bbe95-1e4d-4717-97c6-b26c383428cb">
@@ -512,7 +512,7 @@ inner join penyakit on hemodialisa.kd_penyakit=penyakit.kd_penyakit]]>
 					<font fontName="Tahoma" size="8"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{akses}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{ureum}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true">
 				<reportElement positionType="Float" x="600" y="0" width="30" height="10" uuid="b90baa70-34df-4bc6-b173-70cfe1c5e72c"/>

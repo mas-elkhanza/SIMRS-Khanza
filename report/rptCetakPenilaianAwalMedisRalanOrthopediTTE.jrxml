@@ -652,7 +652,7 @@
 					<font fontName="Tahoma" size="8" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Kesadaran : "+$F{kesadaran}+"    TD : "+$F{td}+" mmHg    Nadi : "+$F{nadi}+" x/menit    Suhu : "+$F{suhu}+" °C    RR : "+$F{rr}+" x/menit    Status Nutrisi : "+$F{status}+"    BB : "+$F{bb}+" Kg    Nyeri : "+$F{bb}+"   GCS(E,V,M) : "+$F{gcs}]]></textFieldExpression>
+				<textFieldExpression><![CDATA["Kesadaran : "+$F{kesadaran}+"    TD : "+$F{td}+" mmHg    Nadi : "+$F{nadi}+" x/menit    Suhu : "+$F{suhu}+" °C    RR : "+$F{rr}+" x/menit    Status Nutrisi : "+$F{status}+"    BB : "+$F{bb}+" Kg    Nyeri : "+$F{nyeri}+"   GCS(E,V,M) : "+$F{gcs}]]></textFieldExpression>
 			</textField>
 			<line>
 				<reportElement x="0" y="328" width="557" height="1" uuid="56b65d61-23b3-4dca-8661-c13a17e05994"/>
@@ -1146,7 +1146,7 @@
 					<font fontName="Tahoma" size="8" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{abdomen}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{genetalia}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="123" y="289" width="80" height="11" uuid="2432ab11-6008-4631-920a-b7d845665a8b">
@@ -1177,7 +1177,7 @@
 					<font fontName="Tahoma" size="8" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{thoraks}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{muskulos}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="123" y="277" width="80" height="11" uuid="4c101030-56d0-445e-943b-67d0dc92daee">
@@ -1218,7 +1218,7 @@
 					<font fontName="Tahoma" size="8" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{kepala}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{columna}]]></textFieldExpression>
 			</textField>
 		</band>
 	</title>

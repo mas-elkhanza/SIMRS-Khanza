@@ -40,11 +40,11 @@
             <table width="100%" align="center">
                 <tr class="head">
                     <td width="31%" >NIP</td><td width="">:</td>
-                    <td width="67%"><?php echo $baris[0];?></td>
+                    <td width="67%"><?php echo $baris[0]??"";?></td>
                 </tr>
 		<tr class="head">
                     <td width="31%">Nama</td><td width="">:</td>
-                    <td width="67%"><?php echo $baris[1];?></td>
+                    <td width="67%"><?php echo $baris[1]??"";?></td>
                 </tr>
                 <tr class="head">
                     <td width="31%" >Tahun Evaluasi</td><td width="">:</td>

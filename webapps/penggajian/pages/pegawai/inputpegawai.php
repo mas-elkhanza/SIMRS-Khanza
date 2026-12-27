@@ -599,7 +599,7 @@
                     $kode_resiko    = validTeks4(trim($_POST['kode_resiko']),3);
                     $kode_emergency = validTeks4(trim($_POST['kode_emergency']),3);
                     $mulai_kontrak  = validTeks(trim($_POST['ThnKontrak'])."-".trim($_POST['BlnKontrak'])."-".trim($_POST['TglKontrak']));
-                    $photo          = "pages/pegawai/photo/".validTeks($_FILES['photo']['name']);
+                    $photo          = "pages/pegawai/photo/".validTeks((isset($_FILES['photo']['name'])?$_FILES['photo']['name']:""));
                     $no_ktp         = validTeks(trim($_POST['no_ktp']));
                     if((strtolower(substr($photo,-4))==".jpg")||(strtolower(substr($photo,-5))==".jpeg")){
                         if(($_FILES['photo']['type'] == 'image/jpeg')||($_FILES['photo']['type'] == 'image/jpg')){

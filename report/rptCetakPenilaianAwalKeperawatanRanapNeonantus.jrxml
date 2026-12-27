@@ -3088,7 +3088,7 @@
 					<font fontName="Tahoma" size="8"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Riwayat Tranfusi Darah : "+$F{riwayat_tranfusi_darah}+($F{riwayat_imunisasi_keterangan}.equals("")?"":", "+$F{riwayat_imunisasi_keterangan})]]></textFieldExpression>
+				<textFieldExpression><![CDATA["Riwayat Tranfusi Darah : "+$F{riwayat_tranfusi_darah}+($F{riwayat_tranfusi_darah_keterangan}.equals("")?"":", "+$F{riwayat_tranfusi_darah_keterangan})]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="263" y="79" width="292" height="11" uuid="5608c48b-be29-4377-8770-00084c386e2b">
