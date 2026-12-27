@@ -625,7 +625,9 @@ public class PanelDiagnosa extends widget.panelisi {
     }//GEN-LAST:event_TabRawatMouseClicked
 
     private void MnStatusBaruActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnStatusBaruActionPerformed
-        if(norawat.equals("")){
+        if(tbDiagnosaPasien.getSelectedRow()== -1){
+            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data terlebih dahulu...!!!!");
+        }else if(norawat.equals("")){
             JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu pasien...!!!");
         }else{
             Sequel.queryu2("update diagnosa_pasien set status_penyakit='Baru' where no_rawat=? and kd_penyakit=? and status=?",3,new String[]{
@@ -636,7 +638,9 @@ public class PanelDiagnosa extends widget.panelisi {
     }//GEN-LAST:event_MnStatusBaruActionPerformed
 
     private void MnStatusLamaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnStatusLamaActionPerformed
-        if(norawat.equals("")){
+        if(tbDiagnosaPasien.getSelectedRow()== -1){
+            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data terlebih dahulu...!!!!");
+        }else if(norawat.equals("")){
             JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu pasien...!!!");
         }else{
             Sequel.queryu2("update diagnosa_pasien set status_penyakit='Lama' where no_rawat=? and kd_penyakit=? and status=?",3,new String[]{

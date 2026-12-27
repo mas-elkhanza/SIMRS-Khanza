@@ -1018,7 +1018,9 @@ public class DlgCariReturPiutang extends javax.swing.JDialog {
     }//GEN-LAST:event_TglRetur2KeyPressed
 
 private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppHapusActionPerformed
-  if(tbRetur.getValueAt(tbRetur.getSelectedRow(),0).toString().trim().equals("")){
+  if(tbRetur.getSelectedRow()== -1){
+      JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data terlebih dahulu...!!!!");
+  }else if(tbRetur.getValueAt(tbRetur.getSelectedRow(),0).toString().trim().equals("")){
       Valid.textKosong(TCari,"No.Faktur");
   }else{
      try {

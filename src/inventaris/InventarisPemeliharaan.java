@@ -721,8 +721,12 @@ public final class InventarisPemeliharaan extends javax.swing.JDialog {
 }//GEN-LAST:event_BtnBatalKeyPressed
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
-        Valid.hapusTable(tabMode,NoInventaris,"pemeliharaan_inventaris","tanggal='"+tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),7).toString()+"' and no_inventaris");
-        BtnCariActionPerformed(evt);
+        if(tbJnsPerawatan.getSelectedRow()!= -1){
+            Valid.hapusTable(tabMode,NoInventaris,"pemeliharaan_inventaris","tanggal='"+tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),7).toString()+"' and no_inventaris");
+            BtnCariActionPerformed(evt);
+        }else{
+            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data terlebih dahulu...!!!!");
+        }
 }//GEN-LAST:event_BtnHapusActionPerformed
 
     private void BtnHapusKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnHapusKeyPressed
