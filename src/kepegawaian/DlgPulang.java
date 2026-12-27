@@ -438,11 +438,11 @@ public final class DlgPulang extends javax.swing.JDialog {
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
         if(id_pegawai.getText().trim().equals("")){
-            Valid.textKosong(catatan,"Pegawai");
+            Valid.textKosong(id_pegawai,"Pegawai");
         }else if(jam_datang.getText().trim().equals("")){
-            Valid.textKosong(id_pegawai,"Jam Datang");
+            Valid.textKosong(jam_datang,"Jam Datang");
         }else if(catatan.getText().trim().equals("")){
-            Valid.textKosong(catatan,"Jam Datang");
+            Valid.textKosong(catatan,"Catatan");
         }else{
             Valid.editTable(tabMode,"rekap_presensi","jam_datang='"+jam_datang.getText()+
                 "' and id",id_pegawai,"keterangan='"+catatan.getText()+"'");

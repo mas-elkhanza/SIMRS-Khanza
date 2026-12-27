@@ -3768,7 +3768,7 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
             if(KodeDepartemen.getText().trim().equals("")||NamaDepartemen.getText().trim().equals("")){
                 Valid.textKosong(KodeDepartemen,"Departemen/Organisasi");
             }else if(KodePoli.getText().trim().equals("")||NamaPoli.getText().trim().equals("")){
-                Valid.textKosong(KodeDepartemen,"Poli/Unit");
+                Valid.textKosong(KodePoli,"Poli/Unit");
             }else if(Longitude.getText().trim().equals("")){
                 Valid.textKosong(Longitude,"Longitude");
             }else if(Latitude.getText().trim().equals("")){

@@ -1067,7 +1067,7 @@ public class DlgPiutang extends javax.swing.JDialog {
         }else if(Jmljual.getText().trim().equals("")||Jmljual.getText().trim().equals("0")){
             Valid.textKosong(Jmljual,"jumlah barang");
         }else if(Disc.getText().trim().equals("")||Bsrdisc.getText().trim().equals("")){
-            Valid.textKosong(kdbar,"barang");
+            Valid.textKosong(Disc,"Diskon");
         }else{     
              try {
                 stok=0;   

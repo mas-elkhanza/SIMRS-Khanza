@@ -1698,7 +1698,7 @@ public class DlgSetNota extends javax.swing.JDialog {
             if(NamaService.getText().trim().equals("")){
                 Valid.textKosong(NamaService,"Nama Service");
             }else if(BesarBiaya.getText().trim().equals("")){
-                Valid.textKosong(NamaService,"Nama Service");
+                Valid.textKosong(BesarBiaya,"Besar Biaya");
             }else if((chkLaborat.isSelected()==false)&&(chkRadiologi.isSelected()==false)&&
                     (chkOperasi.isSelected()==false)&&(chkObat.isSelected()==false)&&
                     (chkRanapDokter.isSelected()==false)&&(chkRanapParamedis.isSelected()==false)&&
@@ -1760,7 +1760,7 @@ public class DlgSetNota extends javax.swing.JDialog {
             if(NamaService1.getText().trim().equals("")){
                 Valid.textKosong(NamaService1,"Nama Service");
             }else if(BesarBiaya1.getText().trim().equals("")){
-                Valid.textKosong(NamaService1,"Nama Service");
+                Valid.textKosong(BesarBiaya1,"Besar Biaya");
             }else if((chkLaborat1.isSelected()==false)&&(chkRadiologi1.isSelected()==false)&&
                     (chkOperasi1.isSelected()==false)&&(chkObat1.isSelected()==false)&&
                     (chkRanapDokter1.isSelected()==false)&&(chkRanapParamedis1.isSelected()==false)&&
@@ -2001,7 +2001,7 @@ private void NotaRalanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
             if(NamaService.getText().trim().equals("")){
                 Valid.textKosong(NamaService,"Nama Service");
             }else if(BesarBiaya.getText().trim().equals("")){
-                Valid.textKosong(NamaService,"Nama Service");
+                Valid.textKosong(BesarBiaya,"Besar Biaya");
             }else if((chkLaborat.isSelected()==false)&&(chkRadiologi.isSelected()==false)&&
                     (chkOperasi.isSelected()==false)&&(chkObat.isSelected()==false)&&
                     (chkRanapDokter.isSelected()==false)&&(chkRanapParamedis.isSelected()==false)&&
@@ -2061,7 +2061,7 @@ private void NotaRalanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
             if(NamaService1.getText().trim().equals("")){
                 Valid.textKosong(NamaService1,"Nama Service");
             }else if(BesarBiaya1.getText().trim().equals("")){
-                Valid.textKosong(NamaService1,"Nama Service");
+                Valid.textKosong(BesarBiaya1,"Besar Biaya");
             }else if((chkLaborat1.isSelected()==false)&&(chkRadiologi1.isSelected()==false)&&
                     (chkOperasi1.isSelected()==false)&&(chkObat1.isSelected()==false)&&
                     (chkRanapDokter1.isSelected()==false)&&(chkRanapParamedis1.isSelected()==false)&&

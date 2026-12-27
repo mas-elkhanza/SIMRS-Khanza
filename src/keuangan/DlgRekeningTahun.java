@@ -579,7 +579,7 @@ public final class DlgRekeningTahun extends javax.swing.JDialog {
         if(Kd.getText().trim().equals("")){
             Valid.textKosong(Kd,"Rekening");
         }else if(Saldo.getText().trim().equals("")){
-            Valid.textKosong(Nm,"Saldo");
+            Valid.textKosong(Saldo,"Saldo");
         }else{
             Valid.editTable(tabMode,"rekeningtahun","thn='"+Tahun.getSelectedItem()+"' and kd_rek",Kd,"saldo_awal='"+Saldo.getText()+"' ");
             if(tabMode.getRowCount()!=0){BtnCariActionPerformed(evt);}

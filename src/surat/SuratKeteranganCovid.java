@@ -993,9 +993,9 @@ public final class SuratKeteranganCovid extends javax.swing.JDialog {
         }else if(TNoRw.getText().trim().equals("")||TPasien.getText().trim().equals("")){
             Valid.textKosong(TNoRw,"Pasien");
         }else if(KdDokter.getText().trim().equals("")||NmDokter.getText().trim().equals("")){
-            Valid.textKosong(TNoRw,"Dokter");
+            Valid.textKosong(BtnDokter,"Dokter");
         }else if(KdPetugas.getText().trim().equals("")||NmPetugas.getText().trim().equals("")){
-            Valid.textKosong(TNoRw,"Petugas");
+            Valid.textKosong(BtnPetugas,"Petugas");
         }else{
             if(Sequel.menyimpantf("surat_keterangan_covid","?,?,?,?,?,?,?,?,?,?","No.Surat",10,new String[]{
                     NoSurat.getText(),TNoRw.getText(),KdDokter.getText(),KdPetugas.getText(),IgM.getSelectedItem().toString(),IgG.getSelectedItem().toString(),
@@ -1048,9 +1048,9 @@ public final class SuratKeteranganCovid extends javax.swing.JDialog {
         }else if(TNoRw.getText().trim().equals("")||TPasien.getText().trim().equals("")){
             Valid.textKosong(TNoRw,"Pasien");
         }else if(KdDokter.getText().trim().equals("")||NmDokter.getText().trim().equals("")){
-            Valid.textKosong(TNoRw,"Dokter");
+            Valid.textKosong(BtnDokter,"Dokter");
         }else if(KdPetugas.getText().trim().equals("")||NmPetugas.getText().trim().equals("")){
-            Valid.textKosong(TNoRw,"Petugas");
+            Valid.textKosong(BtnPetugas,"Petugas");
         }else{   
             if(tbObat.getSelectedRow()!= -1){
                 if(Sequel.mengedittf("surat_keterangan_covid","no_surat=?","no_surat=?,no_rawat=?,kd_dokter=?,nip=?,igm=?,igg=?,sehat=?,tidaksehat=?,berlakumulai=?,berlakuselsai=?",11,new String[]{

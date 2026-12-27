@@ -1542,9 +1542,9 @@ private void tglKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_tglKe
         if(TNoI.getText().trim().equals("")||TJudul.getText().trim().equals("")){
             Valid.textKosong(TNoI,"Inventaris");
         }else if(TNoA.getText().trim().equals("")||TNmA.getText().trim().equals("")){
-            Valid.textKosong(TNoI,"Anggota");
+            Valid.textKosong(TNoA,"Anggota");
         }else if(KdPetugas.getText().trim().equals("")||NmPetugas.getText().trim().equals("")){
-            Valid.textKosong(TNoI,"Petugas");
+            Valid.textKosong(KdPetugas,"Petugas");
         }else {
             if(TNoI.isEditable()==false){
                 Sequel.queryu("update perpustakaan_peminjaman set tgl_pinjam='"+Valid.SetTgl(tgl.getSelectedItem()+"")+"',nip='"+KdPetugas.getText()+"' where no_anggota='"+TNoA.getText()+"' and no_inventaris='"+TNoI.getText()+"' and tgl_pinjam='"+TIn.getText()+"'");

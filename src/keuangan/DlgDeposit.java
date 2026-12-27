@@ -782,7 +782,7 @@ public class DlgDeposit extends javax.swing.JDialog {
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
         if(Nomor.getText().trim().equals("")){
-            Valid.textKosong(TNoRw,"Nomor Deposit");
+            Valid.textKosong(Nomor,"Nomor Deposit");
         }else if(TNoRw.getText().trim().equals("")||TPasien.getText().trim().equals("")){
             Valid.textKosong(TNoRw,"Pasien");
         }else if(KodePetugas.getText().trim().equals("")||NamaPetugas.getText().trim().equals("")){

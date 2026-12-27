@@ -2864,9 +2864,9 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
         }else if(kdbidan.getText().trim().equals("")||nmbidan.getText().trim().equals("")){
             Valid.textKosong(kdbidan,"Bidan 1");
         }else if(kdbidan2.getText().trim().equals("")||nmbidan2.getText().trim().equals("")){
-            Valid.textKosong(kdbidan,"Bidan 2");
+            Valid.textKosong(kdbidan2,"Bidan 2");
         }else if(kdbidan3.getText().trim().equals("")||nmbidan3.getText().trim().equals("")){
-            Valid.textKosong(kdbidan,"Bidan 3");
+            Valid.textKosong(kdbidan3,"Bidan 3");
         }else if(kdonloop1.getText().trim().equals("")||nmonloop1.getText().trim().equals("")){
             Valid.textKosong(kdonloop1,"Onloop 1");
         }else if(kdonloop2.getText().trim().equals("")||nmonloop2.getText().trim().equals("")){

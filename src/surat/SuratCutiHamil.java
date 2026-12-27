@@ -831,7 +831,7 @@ public final class SuratCutiHamil extends javax.swing.JDialog {
         }else if(TNoRw.getText().trim().equals("")||TPasien.getText().trim().equals("")){
             Valid.textKosong(TNoRw,"pasien");
         }else if(KeadaanPasien.getText().trim().equals("")){
-            Valid.textKosong(TNoRw,"Dalam Keadaan Hamil");
+            Valid.textKosong(KeadaanPasien,"Dalam Keadaan Hamil");
         }else{
             if(Sequel.menyimpantf("surat_cuti_hamil","?,?,?,?,?","No.Surat",5,new String[]{
                 TNoRw.getText(),KeadaanPasien.getText(),Valid.SetTgl(MulaiCuti.getSelectedItem()+""),Valid.SetTgl(TaksiranLahir.getSelectedItem()+""),NoSurat.getText(),
@@ -883,7 +883,7 @@ public final class SuratCutiHamil extends javax.swing.JDialog {
         }else if(TNoRw.getText().trim().equals("")||TPasien.getText().trim().equals("")){
             Valid.textKosong(TNoRw,"pasien");
         }else if(KeadaanPasien.getText().trim().equals("")){
-            Valid.textKosong(TNoRw,"Dalam Keadaan Hamil");
+            Valid.textKosong(KeadaanPasien,"Dalam Keadaan Hamil");
         }else{ 
             if(tbObat.getSelectedRow()!= -1){
                 if(Sequel.mengedittf("surat_cuti_hamil","no_surat=?","no_rawat=?,keterangan_hamil=?,terhitung_mulai=?,perkiraan_lahir=?,no_surat=?",6,new String[]{

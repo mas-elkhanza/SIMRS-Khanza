@@ -704,7 +704,7 @@ public final class RMDataCatatanKeperawatanRalan extends javax.swing.JDialog {
         }else if(KdPetugas.getText().trim().equals("")||NmPetugas.getText().trim().equals("")){
             Valid.textKosong(KdPetugas,"Petugas");
         }else if(Uraian.getText().trim().equals("")){
-            Valid.textKosong(KdPetugas,"Uraian");
+            Valid.textKosong(Uraian,"Uraian");
         }else{
             if(akses.getkode().equals("Admin Utama")){
                 simpan();
@@ -771,7 +771,7 @@ public final class RMDataCatatanKeperawatanRalan extends javax.swing.JDialog {
         }else if(KdPetugas.getText().trim().equals("")||NmPetugas.getText().trim().equals("")){
             Valid.textKosong(KdPetugas,"Petugas");
         }else if(Uraian.getText().trim().equals("")){
-            Valid.textKosong(KdPetugas,"Uraian");
+            Valid.textKosong(Uraian,"Uraian");
         }else{ 
             if(tbObat.getSelectedRow()>-1){
                 if(akses.getkode().equals("Admin Utama")){

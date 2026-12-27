@@ -13,6 +13,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import fungsi.akses;
+import fungsi.batasInput;
 import fungsi.koneksiDB;
 import fungsi.validasi;
 import java.awt.BasicStroke;
@@ -99,6 +100,15 @@ public class OrthancDICOMEditor extends javax.swing.JDialog {
     public OrthancDICOMEditor(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        TNama.setDocument(new batasInput(64).getKata(TNama));
+        TPatientID.setDocument(new batasInput(64).getKata(TPatientID));
+        TTglLahir.setDocument(new batasInput(8).getOnlyAngka(TTglLahir));
+        TACSN.setDocument(new batasInput(16).getKata(TACSN));
+        TDeskStudy.setDocument(new batasInput(64).getKata(TDeskStudy));
+        TPerujuk.setDocument(new batasInput(64).getKata(TPerujuk));
+        TInstitusi.setDocument(new batasInput(64).getKata(TInstitusi));
+        TDeskSeries.setDocument(new batasInput(64).getKata(TDeskSeries));
+        TBodyPart.setDocument(new batasInput(16).getKata(TBodyPart));
         tabModeTag=new DefaultTableModel(null,new Object[]{"Tag","Nama","Nilai"}){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
@@ -1400,8 +1410,8 @@ public class OrthancDICOMEditor extends javax.swing.JDialog {
             Valid.textKosong(TNama,"Nama Pasien");
         }else if(TPatientID.getText().trim().equals("")){
             Valid.textKosong(TPatientID,"Patient ID");
-        }else if(!TTglLahir.getText().trim().matches("|\\d{8}")){
-            JOptionPane.showMessageDialog(null,"Tgl.Lahir harus format yyyymmdd, contoh 19800131..!!");
+        }else if(!tanggalValid(TTglLahir.getText().trim())){
+            JOptionPane.showMessageDialog(null,"Tgl.Lahir harus tanggal yang benar dan tidak melebihi hari ini, format yyyymmdd, contoh 19800131..!!");
             TTglLahir.requestFocus();
         }else if(adaEdit()){
             JOptionPane.showMessageDialog(null,"Masih ada perubahan gambar yang belum disimpan. Simpan atau reset dulu gambarnya..!!");
@@ -1499,6 +1509,22 @@ public class OrthancDICOMEditor extends javax.swing.JDialog {
                     menyimpan=false;
                 }
             });
+        }
+    }
+
+    private boolean tanggalValid(String tanggal){
+        if(tanggal.equals("")){
+            return true;
+        }
+        if(!tanggal.matches("\\d{8}")){
+            return false;
+        }
+        try {
+            SimpleDateFormat format=new SimpleDateFormat("yyyyMMdd");
+            format.setLenient(false);
+            return !format.parse(tanggal).after(new Date());
+        } catch (Exception e) {
+            return false;
         }
     }
 

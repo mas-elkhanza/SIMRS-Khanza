@@ -1842,7 +1842,7 @@ public final class RMChecklistKesiapanAnestesi extends javax.swing.JDialog {
         }else if(KdDokter.getText().trim().equals("")||NmDokter.getText().trim().equals("")){
             Valid.textKosong(BtnDokter,"Dokter Anestesi");
         }else if(KodePetugas.getText().trim().equals("")||NamaPetugas.getText().trim().equals("")){
-            Valid.textKosong(BtnDokter,"Asisten Anestesi");
+            Valid.textKosong(BtnPetugas,"Asisten Anestesi");
         }else{
             if(akses.getkode().equals("Admin Utama")){
                 simpan();
@@ -1909,7 +1909,7 @@ public final class RMChecklistKesiapanAnestesi extends javax.swing.JDialog {
         }else if(KdDokter.getText().trim().equals("")||NmDokter.getText().trim().equals("")){
             Valid.textKosong(BtnDokter,"Dokter Anestesi");
         }else if(KodePetugas.getText().trim().equals("")||NamaPetugas.getText().trim().equals("")){
-            Valid.textKosong(BtnDokter,"Asisten Anestesi");
+            Valid.textKosong(BtnPetugas,"Asisten Anestesi");
         }else{
             if(tbObat.getSelectedRow()>-1){
                 if(akses.getkode().equals("Admin Utama")){

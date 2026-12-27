@@ -1541,7 +1541,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
         }else if(KdDPJP.getText().trim().equals("")||NmDPJP.getText().trim().equals("")){
             Valid.textKosong(btnDokterDPJP,"Dokter DPJP");
         }else if(KdProgram.getText().trim().equals("")||NmProgram.getText().trim().equals("")){
-            Valid.textKosong(btnDokterDPJP,"Dokter DPJP");
+            Valid.textKosong(btnProgramPRB,"Program PRB");
         }else if(Keterangan.getText().trim().equals("")){
             Valid.textKosong(Keterangan,"Keterangan");
         }else if(Saran.getText().trim().equals("")){
@@ -1650,7 +1650,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
         }else if(KdDPJP.getText().trim().equals("")||NmDPJP.getText().trim().equals("")){
             Valid.textKosong(btnDokterDPJP,"Dokter DPJP");
         }else if(KdProgram.getText().trim().equals("")||NmProgram.getText().trim().equals("")){
-            Valid.textKosong(btnDokterDPJP,"Dokter DPJP");
+            Valid.textKosong(btnProgramPRB,"Program PRB");
         }else if(Keterangan.getText().trim().equals("")){
             Valid.textKosong(Keterangan,"Keterangan");
         }else if(Saran.getText().trim().equals("")){

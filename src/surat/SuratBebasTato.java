@@ -823,7 +823,7 @@ public final class SuratBebasTato extends javax.swing.JDialog {
         }else if(TNoRw.getText().trim().equals("")||TPasien.getText().trim().equals("")){
             Valid.textKosong(TNoRw,"pasien");
         }else if(Keperluan.getText().trim().equals("")){
-            Valid.textKosong(TNoRw,"Keperluan");
+            Valid.textKosong(Keperluan,"Keperluan");
         }else{
             if(Sequel.menyimpantf("surat_bebas_tato","?,?,?,?,?","No.Surat",5,new String[]{
                     NoSurat.getText(),TNoRw.getText(),Valid.SetTgl(TanggalPeriksa.getSelectedItem()+""),HasilPeriksa.getSelectedItem()+"",Keperluan.getText()
@@ -879,7 +879,7 @@ public final class SuratBebasTato extends javax.swing.JDialog {
         }else if(TNoRw.getText().trim().equals("")||TPasien.getText().trim().equals("")){
             Valid.textKosong(TNoRw,"pasien");
         }else if(Keperluan.getText().trim().equals("")){
-            Valid.textKosong(TNoRw,"Keperluan");
+            Valid.textKosong(Keperluan,"Keperluan");
         }else{ 
             if(tbObat.getSelectedRow()!= -1){
                 if(Sequel.mengedittf("surat_bebas_tato","no_surat=?","no_surat=?,no_rawat=?,tanggalperiksa=?,hasilperiksa=?,keperluan=?",6,new String[]{
