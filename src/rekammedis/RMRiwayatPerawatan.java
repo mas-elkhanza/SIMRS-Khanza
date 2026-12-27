@@ -9995,7 +9995,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
 
     private void menampilkanAsuhanKeperawatanRalanPsikiatri(String norawat) {
         try {
-            if(chkAsuhanKeperawatanRalanKandungan.isSelected()==true){
+            if(chkAsuhanKeperawatanRalanPsikiatri.isSelected()==true){
                 try {
                     rs2=koneksi.prepareStatement(
                             "Select penilaian_awal_keperawatan_ralan_psikiatri.no_rawat,penilaian_awal_keperawatan_ralan_psikiatri.tanggal,penilaian_awal_keperawatan_ralan_psikiatri.informasi,"+
@@ -10363,7 +10363,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                 }
             }
         } catch (Exception e) {
-            System.out.println("Notif Asuhan Keperawatan Ralan Kandungan : "+e);
+            System.out.println("Notif Asuhan Keperawatan Ralan Psikiatri : "+e);
         }
     }
 
@@ -13769,7 +13769,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                 }
             }
         } catch (Exception e) {
-            System.out.println("Notif Check List Pre Operasi : "+e);
+            System.out.println("Notif Sign-In Sebelum Anestesi : "+e);
         }
     }
 
@@ -13898,7 +13898,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                 }
             }
         } catch (Exception e) {
-            System.out.println("Notif Check List Pre Operasi : "+e);
+            System.out.println("Notif Time-Out Sebelum Insisi : "+e);
         }
     }
 
@@ -14016,7 +14016,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                 }
             }
         } catch (Exception e) {
-            System.out.println("Notif Check List Pre Operasi : "+e);
+            System.out.println("Notif Sign-Out Sebelum Menutup Luka : "+e);
         }
     }
 
@@ -14138,7 +14138,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                 }
             }
         } catch (Exception e) {
-            System.out.println("Notif Check List Pre Operasi : "+e);
+            System.out.println("Notif Check List Post Operasi : "+e);
         }
     }
 
@@ -14255,7 +14255,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                 }
             }
         } catch (Exception e) {
-            System.out.println("Notif Asuhan Medis Rawat Jalan : "+e);
+            System.out.println("Notif Pengkajian Pre Operasi : "+e);
         }
     }
 
@@ -14615,7 +14615,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                 }
             }
         } catch (Exception e) {
-            System.out.println("Notif Pengkajian Pre Anastesi : "+e);
+            System.out.println("Notif Catatan Anestesi-Sedasi : "+e);
         }
     }
 
@@ -15224,7 +15224,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                 }
             }
         } catch (Exception e) {
-            System.out.println("Notif Asuhan Medis Rawat Jalan : "+e);
+            System.out.println("Notif Hasil USG Kandungan : "+e);
         }
     }
 
@@ -15377,7 +15377,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                 }
             }
         } catch (Exception e) {
-            System.out.println("Notif Asuhan Medis Rawat Jalan : "+e);
+            System.out.println("Notif Perencanaan Pemulangan : "+e);
         }
     }
 
@@ -16257,7 +16257,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                 }
             }
         } catch (Exception e) {
-            System.out.println("Notif Catatan : "+e);
+            System.out.println("Notif Pemeriksaan Ranap : "+e);
         }
     }
 
@@ -17037,7 +17037,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                 }
             }
         } catch (Exception e) {
-            System.out.println("Notif Asuhan Fisioterapi : "+e);
+            System.out.println("Notif Pengkajian Psikologi : "+e);
         }
     }
 
@@ -17833,7 +17833,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                 }
             }
         } catch (Exception e) {
-            System.out.println("Notif Asuhan Kebidanan Rawat Inap: "+e);
+            System.out.println("Notif Asuhan Keperawatan Rawat Inap: "+e);
         }
     }
 
@@ -18232,7 +18232,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                 }
             }
         } catch (Exception e) {
-            System.out.println("Notif Asuhan Medis Rawat Jalan : "+e);
+            System.out.println("Notif Asuhan Medis Rawat Jalan Penyakit Dalam : "+e);
         }
     }
 
@@ -18420,7 +18420,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                 }
             }
         } catch (Exception e) {
-            System.out.println("Notif Asuhan Medis Rawat Jalan : "+e);
+            System.out.println("Notif Asuhan Medis Rawat Jalan Geriatri : "+e);
         }
     }
 
@@ -18662,7 +18662,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                 }
             }
         } catch (Exception e) {
-            System.out.println("Notif Asuhan Medis Rawat Jalan : "+e);
+            System.out.println("Notif Asuhan Medis Rawat Jalan Mata : "+e);
         }
     }
 
@@ -20246,7 +20246,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                 }
             }
         } catch (Exception e) {
-            System.out.println("Notif Hemodialisa : "+e);
+            System.out.println("Notif Tambahan Geriatri : "+e);
         }
     }
 
@@ -21186,7 +21186,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                 }
             }
         } catch (Exception e) {
-            System.out.println("Notif Tambahan Perilaku Kekerasan : "+e);
+            System.out.println("Notif Tambahan Melarikan Diri : "+e);
         }
     }
 
@@ -22369,7 +22369,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                 }
             }
         } catch (Exception e) {
-            System.out.println("Notif Check List Keluar HCU : "+e);
+            System.out.println("Notif Check List Keluar ICU : "+e);
         }
     }
 
@@ -22617,7 +22617,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                 }
             }
         } catch (Exception e) {
-            System.out.println("Notif Check List Masuk HCU : "+e);
+            System.out.println("Notif Resiko Jatuh Neonatus : "+e);
         }
     }
 
@@ -22738,7 +22738,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                 }
             }
         } catch (Exception e) {
-            System.out.println("Notif Resiko Jatuh Dewasa : "+e);
+            System.out.println("Notif Resiko Jatuh Geriatri : "+e);
         }
     }
 
@@ -24513,7 +24513,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                 }
             }
         } catch (Exception e) {
-            System.out.println("Notif Asuhan Medis IGD Psikiatri : "+e);
+            System.out.println("Notif Pengkajian Terapi Wicara : "+e);
         }
     }
 
@@ -28424,7 +28424,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                 }
             }
         } catch (Exception e) {
-            System.out.println("Notif Skrining TBC : "+e);
+            System.out.println("Notif Skrining PUMA : "+e);
         }
     }
 
@@ -29580,7 +29580,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                 }
             }
         } catch (Exception e) {
-            System.out.println("Notif Skrining TBC : "+e);
+            System.out.println("Notif Skrining Adiksi Nikotin : "+e);
         }
     }
 
@@ -29699,7 +29699,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                 }
             }
         } catch (Exception e) {
-            System.out.println("Notif Skrining TBC : "+e);
+            System.out.println("Notif Skrining Thalassemia : "+e);
         }
     }
 
@@ -29970,7 +29970,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                 }
             }
         } catch (Exception e) {
-            System.out.println("Notif Skrining TBC : "+e);
+            System.out.println("Notif Skrining SDQ : "+e);
         }
     }
 
@@ -30170,7 +30170,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                 }
             }
         } catch (Exception e) {
-            System.out.println("Notif Skrining TBC : "+e);
+            System.out.println("Notif Skrining SRQ : "+e);
         }
     }
 
@@ -30364,7 +30364,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                 }
             }
         } catch (Exception e) {
-            System.out.println("Notif Skrining TBC : "+e);
+            System.out.println("Notif Check List Pemberian Fibrinolitik : "+e);
         }
     }
 
@@ -30443,7 +30443,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                 }
             }
         } catch (Exception e) {
-            System.out.println("Notif Skrining TBC : "+e);
+            System.out.println("Notif Skrining Kanker Kolorektal : "+e);
         }
     }
 
@@ -30712,7 +30712,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                 }
             }
         } catch (Exception e) {
-            System.out.println("Notif Asuhan Fisioterapi : "+e);
+            System.out.println("Notif Pengkajian Psikologi Klinis : "+e);
         }
     }
 
@@ -31152,7 +31152,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                 }
             }
         } catch (Exception e) {
-            System.out.println("Notif Asuhan medis Rawat Inap: "+e);
+            System.out.println("Notif Asuhan medis Rawat Inap Neonatus: "+e);
         }
     }
 
@@ -32689,7 +32689,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                 }
             }
         } catch (Exception e) {
-            System.out.println("Notif Skrining Anemia : "+e);
+            System.out.println("Notif Layanan Program KFR : "+e);
         }
     }
 
@@ -36646,7 +36646,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                     if(rs2.next()){
                         htmlContent.append("<tr class='isi'>").
                                         append("<td valign='top' width='2%'></td>").
-                                        append("<td valign='top' width='18%'>Skrining CRUB-65</td>").
+                                        append("<td valign='top' width='18%'>Skrining CURB-65</td>").
                                         append("<td valign='top' width='1%' align='center'>:</td>").
                                         append("<td valign='top' width='79%'>").
                                             append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>").
@@ -36731,7 +36731,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                 }
             }
         } catch (Exception e) {
-            System.out.println("Notif Skrining CRUB-65 : "+e);
+            System.out.println("Notif Skrining CURB-65 : "+e);
         }
     }
 
@@ -37078,7 +37078,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                 }
             }
         } catch (Exception e) {
-            System.out.println("Notif Check List Masuk ICU : "+e);
+            System.out.println("Notif Check List Masuk Isolasi : "+e);
         }
     }
 
@@ -37179,7 +37179,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                 }
             }
         } catch (Exception e) {
-            System.out.println("Notif Check List Keluar ICU : "+e);
+            System.out.println("Notif Check List Keluar Isolasi : "+e);
         }
     }
 

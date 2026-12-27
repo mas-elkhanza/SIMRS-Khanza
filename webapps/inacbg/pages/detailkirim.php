@@ -366,25 +366,26 @@
                 <td width="57%">
                     <select name="discharge_status" class="text2">
                         <?php 
-                            if(getOne("select count(kamar_inap.no_rawat) from kamar_inap where kamar_inap.stts_pulang='Sembuh' and kamar_inap.no_rawat='".$norawat."'")>0){
+                            $sttspulang = explode("|",(string)getOne("select group_concat(distinct kamar_inap.stts_pulang separator '|') from kamar_inap where kamar_inap.no_rawat='".$norawat."'"));
+                            if(in_array("Sembuh",$sttspulang)){
                                 echo "<option value='1'>Atas persetujuan dokter</option>";
-                            }else if(getOne("select count(kamar_inap.no_rawat) from kamar_inap where kamar_inap.stts_pulang='Sehat' and kamar_inap.no_rawat='".$norawat."'")>0){
+                            }else if(in_array("Sehat",$sttspulang)){
                                 echo "<option value='1'>Atas persetujuan dokter</option>";
-                            }else if(getOne("select count(kamar_inap.no_rawat) from kamar_inap where kamar_inap.stts_pulang='Rujuk' and kamar_inap.no_rawat='".$norawat."'")>0){
+                            }else if(in_array("Rujuk",$sttspulang)){
                                 echo "<option value='2'>Dirujuk</option>";
-                            }else if(getOne("select count(kamar_inap.no_rawat) from kamar_inap where kamar_inap.stts_pulang='APS' and kamar_inap.no_rawat='".$norawat."'")>0){
+                            }else if(in_array("APS",$sttspulang)){
                                 echo "<option value='3'>Atas permintaan sendiri</option>";
-                            }else if(getOne("select count(kamar_inap.no_rawat) from kamar_inap where kamar_inap.stts_pulang='Pulang Paksa' and kamar_inap.no_rawat='".$norawat."'")>0){
+                            }else if(in_array("Pulang Paksa",$sttspulang)){
                                 echo "<option value='3'>Atas permintaan sendiri</option>";
-                            }else if(getOne("select count(kamar_inap.no_rawat) from kamar_inap where kamar_inap.stts_pulang='Meninggal' and kamar_inap.no_rawat='".$norawat."'")>0){
+                            }else if(in_array("Meninggal",$sttspulang)){
                                 echo "<option value='4'>Meninggal</option>";
-                            }else if(getOne("select count(kamar_inap.no_rawat) from kamar_inap where kamar_inap.stts_pulang='+' and kamar_inap.no_rawat='".$norawat."'")>0){
+                            }else if(in_array("+",$sttspulang)){
                                 echo "<option value='4'>Meninggal</option>";
-                            }else if(getOne("select count(kamar_inap.no_rawat) from kamar_inap where kamar_inap.stts_pulang='Atas Persetujuan Dokter' and kamar_inap.no_rawat='".$norawat."'")>0){
+                            }else if(in_array("Atas Persetujuan Dokter",$sttspulang)){
                                 echo "<option value='1'>Atas persetujuan dokter</option>";
-                            }else if(getOne("select count(kamar_inap.no_rawat) from kamar_inap where kamar_inap.stts_pulang='Atas Permintaan Sendiri' and kamar_inap.no_rawat='".$norawat."'")>0){
+                            }else if(in_array("Atas Permintaan Sendiri",$sttspulang)){
                                 echo "<option value='3'>Atas permintaan sendiri</option>";
-                            }else if(getOne("select count(kamar_inap.no_rawat) from kamar_inap where kamar_inap.stts_pulang='Lain-lain' and kamar_inap.no_rawat='".$norawat."'")>0){
+                            }else if(in_array("Lain-lain",$sttspulang)){
                                 echo "<option value='5'>Lain-lain</option>";
                             }else{
                                 echo "<option value='1'>Atas persetujuan dokter</option>";

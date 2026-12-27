@@ -24,6 +24,17 @@
         $blncarimcu2 = validTeks(trim(isset($_POST['tgl_cari_mcu2'])) ? substr($_POST['tgl_cari_mcu2'], 3, 2) : $blnsekarang);
         $tglcarimcu2 = validTeks(trim(isset($_POST['tgl_cari_mcu2'])) ? substr($_POST['tgl_cari_mcu2'], 0, 2) : $tglsekarang);
     }
+
+    $grafikmcu  = array();
+    $kolommcu   = array('kasifikasi_bmi','risiko_lingkar_pinggang','submandibula','axilla','supraklavikula','leher','inguinal','oedema','sinus_frontalis','sinus_maxilaris','palpebra','sklera','cornea','buta_warna','konjungtiva','lensa','pupil','menggunakan_kacamata','luas_lapang_pandang','lubang_telinga','daun_telinga','selaput_pendengaran','proc_mastoideus','septum_nasi','lubang_hidung','sinus','bibir','gusi','gigi','caries','lidah','faring','tonsil','kelenjar_limfe','kelenjar_gondok','gerakan_dada','vocal_femitus','perkusi_dada','bunyi_napas','bunyi_tambahan','ictus_cordis','bunyi_jantung','batas','mamae','inspeksi','palpasi','hepar','perkusi_abdomen','auskultasi','limpa','costovertebral','scoliosis','kondisi_kulit','ekstrimitas_atas','ekstrimitas_bawah','area_genitalia','anus_perianal');
+    $sqlgrafik  = "";
+    foreach ($kolommcu as $urut => $kolom) {
+        $sqlgrafik .= ($sqlgrafik==""?"":" union all ")."(select ".$urut." as urut,'".$kolom."' as kolom,penilaian_mcu.".$kolom." as nilai,penilaian_mcu.".$kolom."+0 as urutnilai,count(penilaian_mcu.".$kolom.") as jumlah FROM reg_periksa INNER JOIN penilaian_mcu ON reg_periksa.no_rawat=penilaian_mcu.no_rawat INNER JOIN booking_mcu_perusahaan_berhasil_registrasi ON reg_periksa.no_rawat=booking_mcu_perusahaan_berhasil_registrasi.no_rawat INNER JOIN booking_mcu_perusahaan ON booking_mcu_perusahaan_berhasil_registrasi.no_mcu=booking_mcu_perusahaan.no_mcu WHERE booking_mcu_perusahaan.kode_perusahaan='$perusahaan' AND booking_mcu_perusahaan.tanggal_mcu between '$thncarimcu-$blncarimcu-$tglcarimcu' AND '$thncarimcu2-$blncarimcu2-$tglcarimcu2' group by penilaian_mcu.".$kolom.")";
+    }
+    $querygrafik = bukaquery($sqlgrafik." order by urut,urutnilai");
+    while ($rowgrafik = mysqli_fetch_array($querygrafik)) {
+        $grafikmcu[$rowgrafik["kolom"]][] = array($rowgrafik["kolom"] => $rowgrafik["nilai"], "jumlah" => $rowgrafik["jumlah"]);
+    }
 ?>
 <link href="plugins/bootstrap-datepicker/css/bootstrap-datepicker.min.css" rel="stylesheet" />
 <div class="block-header">
@@ -63,11 +74,7 @@
                     <div class="col-md-6">
                         <?php
                             $dataBMI = [];
-                            $query = bukaquery(
-                                "SELECT penilaian_mcu.kasifikasi_bmi, COUNT(penilaian_mcu.kasifikasi_bmi) AS jumlah FROM reg_periksa INNER JOIN penilaian_mcu ON reg_periksa.no_rawat=penilaian_mcu.no_rawat INNER JOIN booking_mcu_perusahaan_berhasil_registrasi ON reg_periksa.no_rawat=booking_mcu_perusahaan_berhasil_registrasi.no_rawat INNER JOIN booking_mcu_perusahaan ON booking_mcu_perusahaan_berhasil_registrasi.no_mcu=booking_mcu_perusahaan.no_mcu WHERE booking_mcu_perusahaan.kode_perusahaan='$perusahaan' AND booking_mcu_perusahaan.tanggal_mcu between '$thncarimcu-$blncarimcu-$tglcarimcu' AND '$thncarimcu2-$blncarimcu2-$tglcarimcu2' GROUP BY penilaian_mcu.kasifikasi_bmi"
-                            );
-
-                            while ($row = mysqli_fetch_array($query)) {
+                            foreach ((isset($grafikmcu["kasifikasi_bmi"])?$grafikmcu["kasifikasi_bmi"]:array()) as $row) {
                                 $dataBMI[] = [
                                     'label' => $row['kasifikasi_bmi']." (".$row['jumlah'].")",
                                     'data'  => (int)$row['jumlah']
@@ -89,11 +96,7 @@
                     <div class="col-md-6">
                         <?php
                             $dataPinggang = [];
-                            $query = bukaquery(
-                                "SELECT penilaian_mcu.risiko_lingkar_pinggang, COUNT(penilaian_mcu.risiko_lingkar_pinggang) AS jumlah FROM reg_periksa INNER JOIN penilaian_mcu ON reg_periksa.no_rawat=penilaian_mcu.no_rawat INNER JOIN booking_mcu_perusahaan_berhasil_registrasi ON reg_periksa.no_rawat=booking_mcu_perusahaan_berhasil_registrasi.no_rawat INNER JOIN booking_mcu_perusahaan ON booking_mcu_perusahaan_berhasil_registrasi.no_mcu=booking_mcu_perusahaan.no_mcu WHERE booking_mcu_perusahaan.kode_perusahaan='$perusahaan' AND booking_mcu_perusahaan.tanggal_mcu between '$thncarimcu-$blncarimcu-$tglcarimcu' AND '$thncarimcu2-$blncarimcu2-$tglcarimcu2' GROUP BY penilaian_mcu.risiko_lingkar_pinggang"
-                            );
-
-                            while ($row = mysqli_fetch_array($query)) {
+                            foreach ((isset($grafikmcu["risiko_lingkar_pinggang"])?$grafikmcu["risiko_lingkar_pinggang"]:array()) as $row) {
                                 $dataPinggang[] = [
                                     'label' => $row['risiko_lingkar_pinggang']." (".$row['jumlah'].")",
                                     'data'  => (int)$row['jumlah']
@@ -115,11 +118,7 @@
                     <div class="col-md-6">
                         <?php
                             $dataSubmandibula = [];
-                            $query = bukaquery(
-                                "SELECT penilaian_mcu.submandibula, COUNT(penilaian_mcu.submandibula) AS jumlah FROM reg_periksa INNER JOIN penilaian_mcu ON reg_periksa.no_rawat=penilaian_mcu.no_rawat INNER JOIN booking_mcu_perusahaan_berhasil_registrasi ON reg_periksa.no_rawat=booking_mcu_perusahaan_berhasil_registrasi.no_rawat INNER JOIN booking_mcu_perusahaan ON booking_mcu_perusahaan_berhasil_registrasi.no_mcu=booking_mcu_perusahaan.no_mcu WHERE booking_mcu_perusahaan.kode_perusahaan='$perusahaan' AND booking_mcu_perusahaan.tanggal_mcu between '$thncarimcu-$blncarimcu-$tglcarimcu' AND '$thncarimcu2-$blncarimcu2-$tglcarimcu2' GROUP BY penilaian_mcu.submandibula"
-                            );
-
-                            while ($row = mysqli_fetch_array($query)) {
+                            foreach ((isset($grafikmcu["submandibula"])?$grafikmcu["submandibula"]:array()) as $row) {
                                 $dataSubmandibula[] = [
                                     'label' => $row['submandibula']." (".$row['jumlah'].")",
                                     'data'  => (int)$row['jumlah']
@@ -141,11 +140,7 @@
                     <div class="col-md-6">
                         <?php
                             $dataAxilla = [];
-                            $query = bukaquery(
-                                "SELECT penilaian_mcu.axilla, COUNT(penilaian_mcu.axilla) AS jumlah FROM reg_periksa INNER JOIN penilaian_mcu ON reg_periksa.no_rawat=penilaian_mcu.no_rawat INNER JOIN booking_mcu_perusahaan_berhasil_registrasi ON reg_periksa.no_rawat=booking_mcu_perusahaan_berhasil_registrasi.no_rawat INNER JOIN booking_mcu_perusahaan ON booking_mcu_perusahaan_berhasil_registrasi.no_mcu=booking_mcu_perusahaan.no_mcu WHERE booking_mcu_perusahaan.kode_perusahaan='$perusahaan' AND booking_mcu_perusahaan.tanggal_mcu between '$thncarimcu-$blncarimcu-$tglcarimcu' AND '$thncarimcu2-$blncarimcu2-$tglcarimcu2' GROUP BY penilaian_mcu.axilla"
-                            );
-
-                            while ($row = mysqli_fetch_array($query)) {
+                            foreach ((isset($grafikmcu["axilla"])?$grafikmcu["axilla"]:array()) as $row) {
                                 $dataAxilla[] = [
                                     'label' => $row['axilla']." (".$row['jumlah'].")",
                                     'data'  => (int)$row['jumlah']
@@ -167,11 +162,7 @@
                     <div class="col-md-6">
                         <?php
                             $dataSupraklavikula = [];
-                            $query = bukaquery(
-                                "SELECT penilaian_mcu.supraklavikula, COUNT(penilaian_mcu.supraklavikula) AS jumlah FROM reg_periksa INNER JOIN penilaian_mcu ON reg_periksa.no_rawat=penilaian_mcu.no_rawat INNER JOIN booking_mcu_perusahaan_berhasil_registrasi ON reg_periksa.no_rawat=booking_mcu_perusahaan_berhasil_registrasi.no_rawat INNER JOIN booking_mcu_perusahaan ON booking_mcu_perusahaan_berhasil_registrasi.no_mcu=booking_mcu_perusahaan.no_mcu WHERE booking_mcu_perusahaan.kode_perusahaan='$perusahaan' AND booking_mcu_perusahaan.tanggal_mcu between '$thncarimcu-$blncarimcu-$tglcarimcu' AND '$thncarimcu2-$blncarimcu2-$tglcarimcu2' GROUP BY penilaian_mcu.supraklavikula"
-                            );
-
-                            while ($row = mysqli_fetch_array($query)) {
+                            foreach ((isset($grafikmcu["supraklavikula"])?$grafikmcu["supraklavikula"]:array()) as $row) {
                                 $dataSupraklavikula[] = [
                                     'label' => $row['supraklavikula']." (".$row['jumlah'].")",
                                     'data'  => (int)$row['jumlah']
@@ -193,11 +184,7 @@
                     <div class="col-md-6">
                         <?php
                             $dataLeher = [];
-                            $query = bukaquery(
-                                "SELECT penilaian_mcu.leher, COUNT(penilaian_mcu.leher) AS jumlah FROM reg_periksa INNER JOIN penilaian_mcu ON reg_periksa.no_rawat=penilaian_mcu.no_rawat INNER JOIN booking_mcu_perusahaan_berhasil_registrasi ON reg_periksa.no_rawat=booking_mcu_perusahaan_berhasil_registrasi.no_rawat INNER JOIN booking_mcu_perusahaan ON booking_mcu_perusahaan_berhasil_registrasi.no_mcu=booking_mcu_perusahaan.no_mcu WHERE booking_mcu_perusahaan.kode_perusahaan='$perusahaan' AND booking_mcu_perusahaan.tanggal_mcu between '$thncarimcu-$blncarimcu-$tglcarimcu' AND '$thncarimcu2-$blncarimcu2-$tglcarimcu2' GROUP BY penilaian_mcu.leher"
-                            );
-
-                            while ($row = mysqli_fetch_array($query)) {
+                            foreach ((isset($grafikmcu["leher"])?$grafikmcu["leher"]:array()) as $row) {
                                 $dataLeher[] = [
                                     'label' => $row['leher']." (".$row['jumlah'].")",
                                     'data'  => (int)$row['jumlah']
@@ -219,11 +206,7 @@
                     <div class="col-md-6">
                         <?php
                             $dataInguinal = [];
-                            $query = bukaquery(
-                                "SELECT penilaian_mcu.inguinal, COUNT(penilaian_mcu.inguinal) AS jumlah FROM reg_periksa INNER JOIN penilaian_mcu ON reg_periksa.no_rawat=penilaian_mcu.no_rawat INNER JOIN booking_mcu_perusahaan_berhasil_registrasi ON reg_periksa.no_rawat=booking_mcu_perusahaan_berhasil_registrasi.no_rawat INNER JOIN booking_mcu_perusahaan ON booking_mcu_perusahaan_berhasil_registrasi.no_mcu=booking_mcu_perusahaan.no_mcu WHERE booking_mcu_perusahaan.kode_perusahaan='$perusahaan' AND booking_mcu_perusahaan.tanggal_mcu between '$thncarimcu-$blncarimcu-$tglcarimcu' AND '$thncarimcu2-$blncarimcu2-$tglcarimcu2' GROUP BY penilaian_mcu.inguinal"
-                            );
-
-                            while ($row = mysqli_fetch_array($query)) {
+                            foreach ((isset($grafikmcu["inguinal"])?$grafikmcu["inguinal"]:array()) as $row) {
                                 $dataInguinal[] = [
                                     'label' => $row['inguinal']." (".$row['jumlah'].")",
                                     'data'  => (int)$row['jumlah']
@@ -245,11 +228,7 @@
                     <div class="col-md-6">
                         <?php
                             $dataOedema = [];
-                            $query = bukaquery(
-                                "SELECT penilaian_mcu.oedema, COUNT(penilaian_mcu.oedema) AS jumlah FROM reg_periksa INNER JOIN penilaian_mcu ON reg_periksa.no_rawat=penilaian_mcu.no_rawat INNER JOIN booking_mcu_perusahaan_berhasil_registrasi ON reg_periksa.no_rawat=booking_mcu_perusahaan_berhasil_registrasi.no_rawat INNER JOIN booking_mcu_perusahaan ON booking_mcu_perusahaan_berhasil_registrasi.no_mcu=booking_mcu_perusahaan.no_mcu WHERE booking_mcu_perusahaan.kode_perusahaan='$perusahaan' AND booking_mcu_perusahaan.tanggal_mcu between '$thncarimcu-$blncarimcu-$tglcarimcu' AND '$thncarimcu2-$blncarimcu2-$tglcarimcu2' GROUP BY penilaian_mcu.oedema"
-                            );
-
-                            while ($row = mysqli_fetch_array($query)) {
+                            foreach ((isset($grafikmcu["oedema"])?$grafikmcu["oedema"]:array()) as $row) {
                                 $dataOedema[] = [
                                     'label' => $row['oedema']." (".$row['jumlah'].")",
                                     'data'  => (int)$row['jumlah']
@@ -271,11 +250,7 @@
                     <div class="col-md-6">
                         <?php
                             $dataSinusFrontalis = [];
-                            $query = bukaquery(
-                                "SELECT penilaian_mcu.sinus_frontalis, COUNT(penilaian_mcu.sinus_frontalis) AS jumlah FROM reg_periksa INNER JOIN penilaian_mcu ON reg_periksa.no_rawat=penilaian_mcu.no_rawat INNER JOIN booking_mcu_perusahaan_berhasil_registrasi ON reg_periksa.no_rawat=booking_mcu_perusahaan_berhasil_registrasi.no_rawat INNER JOIN booking_mcu_perusahaan ON booking_mcu_perusahaan_berhasil_registrasi.no_mcu=booking_mcu_perusahaan.no_mcu WHERE booking_mcu_perusahaan.kode_perusahaan='$perusahaan' AND booking_mcu_perusahaan.tanggal_mcu between '$thncarimcu-$blncarimcu-$tglcarimcu' AND '$thncarimcu2-$blncarimcu2-$tglcarimcu2' GROUP BY penilaian_mcu.sinus_frontalis"
-                            );
-
-                            while ($row = mysqli_fetch_array($query)) {
+                            foreach ((isset($grafikmcu["sinus_frontalis"])?$grafikmcu["sinus_frontalis"]:array()) as $row) {
                                 $dataSinusFrontalis[] = [
                                     'label' => $row['sinus_frontalis']." (".$row['jumlah'].")",
                                     'data'  => (int)$row['jumlah']
@@ -297,11 +272,7 @@
                     <div class="col-md-6">
                         <?php
                             $dataSinusMaxilaris = [];
-                            $query = bukaquery(
-                                "SELECT penilaian_mcu.sinus_maxilaris, COUNT(penilaian_mcu.sinus_maxilaris) AS jumlah FROM reg_periksa INNER JOIN penilaian_mcu ON reg_periksa.no_rawat=penilaian_mcu.no_rawat INNER JOIN booking_mcu_perusahaan_berhasil_registrasi ON reg_periksa.no_rawat=booking_mcu_perusahaan_berhasil_registrasi.no_rawat INNER JOIN booking_mcu_perusahaan ON booking_mcu_perusahaan_berhasil_registrasi.no_mcu=booking_mcu_perusahaan.no_mcu WHERE booking_mcu_perusahaan.kode_perusahaan='$perusahaan' AND booking_mcu_perusahaan.tanggal_mcu between '$thncarimcu-$blncarimcu-$tglcarimcu' AND '$thncarimcu2-$blncarimcu2-$tglcarimcu2' GROUP BY penilaian_mcu.sinus_maxilaris"
-                            );
-
-                            while ($row = mysqli_fetch_array($query)) {
+                            foreach ((isset($grafikmcu["sinus_maxilaris"])?$grafikmcu["sinus_maxilaris"]:array()) as $row) {
                                 $dataSinusMaxilaris[] = [
                                     'label' => $row['sinus_maxilaris']." (".$row['jumlah'].")",
                                     'data'  => (int)$row['jumlah']
@@ -323,11 +294,7 @@
                     <div class="col-md-6">
                         <?php
                             $dataPalpebra = [];
-                            $query = bukaquery(
-                                "SELECT penilaian_mcu.palpebra, COUNT(penilaian_mcu.palpebra) AS jumlah FROM reg_periksa INNER JOIN penilaian_mcu ON reg_periksa.no_rawat=penilaian_mcu.no_rawat INNER JOIN booking_mcu_perusahaan_berhasil_registrasi ON reg_periksa.no_rawat=booking_mcu_perusahaan_berhasil_registrasi.no_rawat INNER JOIN booking_mcu_perusahaan ON booking_mcu_perusahaan_berhasil_registrasi.no_mcu=booking_mcu_perusahaan.no_mcu WHERE booking_mcu_perusahaan.kode_perusahaan='$perusahaan' AND booking_mcu_perusahaan.tanggal_mcu between '$thncarimcu-$blncarimcu-$tglcarimcu' AND '$thncarimcu2-$blncarimcu2-$tglcarimcu2' GROUP BY penilaian_mcu.palpebra"
-                            );
-
-                            while ($row = mysqli_fetch_array($query)) {
+                            foreach ((isset($grafikmcu["palpebra"])?$grafikmcu["palpebra"]:array()) as $row) {
                                 $dataPalpebra[] = [
                                     'label' => $row['palpebra']." (".$row['jumlah'].")",
                                     'data'  => (int)$row['jumlah']
@@ -349,11 +316,7 @@
                     <div class="col-md-6">
                         <?php
                             $dataSklera = [];
-                            $query = bukaquery(
-                                "SELECT penilaian_mcu.sklera, COUNT(penilaian_mcu.sklera) AS jumlah FROM reg_periksa INNER JOIN penilaian_mcu ON reg_periksa.no_rawat=penilaian_mcu.no_rawat INNER JOIN booking_mcu_perusahaan_berhasil_registrasi ON reg_periksa.no_rawat=booking_mcu_perusahaan_berhasil_registrasi.no_rawat INNER JOIN booking_mcu_perusahaan ON booking_mcu_perusahaan_berhasil_registrasi.no_mcu=booking_mcu_perusahaan.no_mcu WHERE booking_mcu_perusahaan.kode_perusahaan='$perusahaan' AND booking_mcu_perusahaan.tanggal_mcu between '$thncarimcu-$blncarimcu-$tglcarimcu' AND '$thncarimcu2-$blncarimcu2-$tglcarimcu2' GROUP BY penilaian_mcu.sklera"
-                            );
-
-                            while ($row = mysqli_fetch_array($query)) {
+                            foreach ((isset($grafikmcu["sklera"])?$grafikmcu["sklera"]:array()) as $row) {
                                 $dataSklera[] = [
                                     'label' => $row['sklera']." (".$row['jumlah'].")",
                                     'data'  => (int)$row['jumlah']
@@ -375,11 +338,7 @@
                     <div class="col-md-6">
                         <?php
                             $dataCornea = [];
-                            $query = bukaquery(
-                                "SELECT penilaian_mcu.cornea, COUNT(penilaian_mcu.cornea) AS jumlah FROM reg_periksa INNER JOIN penilaian_mcu ON reg_periksa.no_rawat=penilaian_mcu.no_rawat INNER JOIN booking_mcu_perusahaan_berhasil_registrasi ON reg_periksa.no_rawat=booking_mcu_perusahaan_berhasil_registrasi.no_rawat INNER JOIN booking_mcu_perusahaan ON booking_mcu_perusahaan_berhasil_registrasi.no_mcu=booking_mcu_perusahaan.no_mcu WHERE booking_mcu_perusahaan.kode_perusahaan='$perusahaan' AND booking_mcu_perusahaan.tanggal_mcu between '$thncarimcu-$blncarimcu-$tglcarimcu' AND '$thncarimcu2-$blncarimcu2-$tglcarimcu2' GROUP BY penilaian_mcu.cornea"
-                            );
-
-                            while ($row = mysqli_fetch_array($query)) {
+                            foreach ((isset($grafikmcu["cornea"])?$grafikmcu["cornea"]:array()) as $row) {
                                 $dataCornea[] = [
                                     'label' => $row['cornea']." (".$row['jumlah'].")",
                                     'data'  => (int)$row['jumlah']
@@ -401,11 +360,7 @@
                     <div class="col-md-6">
                         <?php
                             $dataButaWarna = [];
-                            $query = bukaquery(
-                                "SELECT penilaian_mcu.buta_warna, COUNT(penilaian_mcu.buta_warna) AS jumlah FROM reg_periksa INNER JOIN penilaian_mcu ON reg_periksa.no_rawat=penilaian_mcu.no_rawat INNER JOIN booking_mcu_perusahaan_berhasil_registrasi ON reg_periksa.no_rawat=booking_mcu_perusahaan_berhasil_registrasi.no_rawat INNER JOIN booking_mcu_perusahaan ON booking_mcu_perusahaan_berhasil_registrasi.no_mcu=booking_mcu_perusahaan.no_mcu WHERE booking_mcu_perusahaan.kode_perusahaan='$perusahaan' AND booking_mcu_perusahaan.tanggal_mcu between '$thncarimcu-$blncarimcu-$tglcarimcu' AND '$thncarimcu2-$blncarimcu2-$tglcarimcu2' GROUP BY penilaian_mcu.buta_warna"
-                            );
-
-                            while ($row = mysqli_fetch_array($query)) {
+                            foreach ((isset($grafikmcu["buta_warna"])?$grafikmcu["buta_warna"]:array()) as $row) {
                                 $dataButaWarna[] = [
                                     'label' => $row['buta_warna']." (".$row['jumlah'].")",
                                     'data'  => (int)$row['jumlah']
@@ -427,11 +382,7 @@
                     <div class="col-md-6">
                         <?php
                             $dataKonjungtiva = [];
-                            $query = bukaquery(
-                                "SELECT penilaian_mcu.konjungtiva, COUNT(penilaian_mcu.konjungtiva) AS jumlah FROM reg_periksa INNER JOIN penilaian_mcu ON reg_periksa.no_rawat=penilaian_mcu.no_rawat INNER JOIN booking_mcu_perusahaan_berhasil_registrasi ON reg_periksa.no_rawat=booking_mcu_perusahaan_berhasil_registrasi.no_rawat INNER JOIN booking_mcu_perusahaan ON booking_mcu_perusahaan_berhasil_registrasi.no_mcu=booking_mcu_perusahaan.no_mcu WHERE booking_mcu_perusahaan.kode_perusahaan='$perusahaan' AND booking_mcu_perusahaan.tanggal_mcu between '$thncarimcu-$blncarimcu-$tglcarimcu' AND '$thncarimcu2-$blncarimcu2-$tglcarimcu2' GROUP BY penilaian_mcu.konjungtiva"
-                            );
-
-                            while ($row = mysqli_fetch_array($query)) {
+                            foreach ((isset($grafikmcu["konjungtiva"])?$grafikmcu["konjungtiva"]:array()) as $row) {
                                 $dataKonjungtiva[] = [
                                     'label' => $row['konjungtiva']." (".$row['jumlah'].")",
                                     'data'  => (int)$row['jumlah']
@@ -453,11 +404,7 @@
                     <div class="col-md-6">
                         <?php
                             $dataLensa = [];
-                            $query = bukaquery(
-                                "SELECT penilaian_mcu.lensa, COUNT(penilaian_mcu.lensa) AS jumlah FROM reg_periksa INNER JOIN penilaian_mcu ON reg_periksa.no_rawat=penilaian_mcu.no_rawat INNER JOIN booking_mcu_perusahaan_berhasil_registrasi ON reg_periksa.no_rawat=booking_mcu_perusahaan_berhasil_registrasi.no_rawat INNER JOIN booking_mcu_perusahaan ON booking_mcu_perusahaan_berhasil_registrasi.no_mcu=booking_mcu_perusahaan.no_mcu WHERE booking_mcu_perusahaan.kode_perusahaan='$perusahaan' AND booking_mcu_perusahaan.tanggal_mcu between '$thncarimcu-$blncarimcu-$tglcarimcu' AND '$thncarimcu2-$blncarimcu2-$tglcarimcu2' GROUP BY penilaian_mcu.lensa"
-                            );
-
-                            while ($row = mysqli_fetch_array($query)) {
+                            foreach ((isset($grafikmcu["lensa"])?$grafikmcu["lensa"]:array()) as $row) {
                                 $dataLensa[] = [
                                     'label' => $row['lensa']." (".$row['jumlah'].")",
                                     'data'  => (int)$row['jumlah']
@@ -479,11 +426,7 @@
                     <div class="col-md-6">
                         <?php
                             $dataPupil = [];
-                            $query = bukaquery(
-                                "SELECT penilaian_mcu.pupil, COUNT(penilaian_mcu.pupil) AS jumlah FROM reg_periksa INNER JOIN penilaian_mcu ON reg_periksa.no_rawat=penilaian_mcu.no_rawat INNER JOIN booking_mcu_perusahaan_berhasil_registrasi ON reg_periksa.no_rawat=booking_mcu_perusahaan_berhasil_registrasi.no_rawat INNER JOIN booking_mcu_perusahaan ON booking_mcu_perusahaan_berhasil_registrasi.no_mcu=booking_mcu_perusahaan.no_mcu WHERE booking_mcu_perusahaan.kode_perusahaan='$perusahaan' AND booking_mcu_perusahaan.tanggal_mcu between '$thncarimcu-$blncarimcu-$tglcarimcu' AND '$thncarimcu2-$blncarimcu2-$tglcarimcu2' GROUP BY penilaian_mcu.pupil"
-                            );
-
-                            while ($row = mysqli_fetch_array($query)) {
+                            foreach ((isset($grafikmcu["pupil"])?$grafikmcu["pupil"]:array()) as $row) {
                                 $dataPupil[] = [
                                     'label' => $row['pupil']." (".$row['jumlah'].")",
                                     'data'  => (int)$row['jumlah']
@@ -505,11 +448,7 @@
                     <div class="col-md-6">
                         <?php
                             $dataMenggunakanKacamata = [];
-                            $query = bukaquery(
-                                "SELECT penilaian_mcu.menggunakan_kacamata, COUNT(penilaian_mcu.menggunakan_kacamata) AS jumlah FROM reg_periksa INNER JOIN penilaian_mcu ON reg_periksa.no_rawat=penilaian_mcu.no_rawat INNER JOIN booking_mcu_perusahaan_berhasil_registrasi ON reg_periksa.no_rawat=booking_mcu_perusahaan_berhasil_registrasi.no_rawat INNER JOIN booking_mcu_perusahaan ON booking_mcu_perusahaan_berhasil_registrasi.no_mcu=booking_mcu_perusahaan.no_mcu WHERE booking_mcu_perusahaan.kode_perusahaan='$perusahaan' AND booking_mcu_perusahaan.tanggal_mcu between '$thncarimcu-$blncarimcu-$tglcarimcu' AND '$thncarimcu2-$blncarimcu2-$tglcarimcu2' GROUP BY penilaian_mcu.menggunakan_kacamata"
-                            );
-
-                            while ($row = mysqli_fetch_array($query)) {
+                            foreach ((isset($grafikmcu["menggunakan_kacamata"])?$grafikmcu["menggunakan_kacamata"]:array()) as $row) {
                                 $dataMenggunakanKacamata[] = [
                                     'label' => $row['menggunakan_kacamata']." (".$row['jumlah'].")",
                                     'data'  => (int)$row['jumlah']
@@ -531,11 +470,7 @@
                     <div class="col-md-6">
                         <?php
                             $dataLuasLapangPandang = [];
-                            $query = bukaquery(
-                                "SELECT penilaian_mcu.luas_lapang_pandang, COUNT(penilaian_mcu.luas_lapang_pandang) AS jumlah FROM reg_periksa INNER JOIN penilaian_mcu ON reg_periksa.no_rawat=penilaian_mcu.no_rawat INNER JOIN booking_mcu_perusahaan_berhasil_registrasi ON reg_periksa.no_rawat=booking_mcu_perusahaan_berhasil_registrasi.no_rawat INNER JOIN booking_mcu_perusahaan ON booking_mcu_perusahaan_berhasil_registrasi.no_mcu=booking_mcu_perusahaan.no_mcu WHERE booking_mcu_perusahaan.kode_perusahaan='$perusahaan' AND booking_mcu_perusahaan.tanggal_mcu between '$thncarimcu-$blncarimcu-$tglcarimcu' AND '$thncarimcu2-$blncarimcu2-$tglcarimcu2' GROUP BY penilaian_mcu.luas_lapang_pandang"
-                            );
-
-                            while ($row = mysqli_fetch_array($query)) {
+                            foreach ((isset($grafikmcu["luas_lapang_pandang"])?$grafikmcu["luas_lapang_pandang"]:array()) as $row) {
                                 $dataLuasLapangPandang[] = [
                                     'label' => $row['luas_lapang_pandang']." (".$row['jumlah'].")",
                                     'data'  => (int)$row['jumlah']
@@ -557,11 +492,7 @@
                     <div class="col-md-6">
                         <?php
                             $dataLubangTelinga = [];
-                            $query = bukaquery(
-                                "SELECT penilaian_mcu.lubang_telinga, COUNT(penilaian_mcu.lubang_telinga) AS jumlah FROM reg_periksa INNER JOIN penilaian_mcu ON reg_periksa.no_rawat=penilaian_mcu.no_rawat INNER JOIN booking_mcu_perusahaan_berhasil_registrasi ON reg_periksa.no_rawat=booking_mcu_perusahaan_berhasil_registrasi.no_rawat INNER JOIN booking_mcu_perusahaan ON booking_mcu_perusahaan_berhasil_registrasi.no_mcu=booking_mcu_perusahaan.no_mcu WHERE booking_mcu_perusahaan.kode_perusahaan='$perusahaan' AND booking_mcu_perusahaan.tanggal_mcu between '$thncarimcu-$blncarimcu-$tglcarimcu' AND '$thncarimcu2-$blncarimcu2-$tglcarimcu2' GROUP BY penilaian_mcu.lubang_telinga"
-                            );
-
-                            while ($row = mysqli_fetch_array($query)) {
+                            foreach ((isset($grafikmcu["lubang_telinga"])?$grafikmcu["lubang_telinga"]:array()) as $row) {
                                 $dataLubangTelinga[] = [
                                     'label' => $row['lubang_telinga']." (".$row['jumlah'].")",
                                     'data'  => (int)$row['jumlah']
@@ -583,11 +514,7 @@
                     <div class="col-md-6">
                         <?php
                             $dataDaunTelinga = [];
-                            $query = bukaquery(
-                                "SELECT penilaian_mcu.daun_telinga, COUNT(penilaian_mcu.daun_telinga) AS jumlah FROM reg_periksa INNER JOIN penilaian_mcu ON reg_periksa.no_rawat=penilaian_mcu.no_rawat INNER JOIN booking_mcu_perusahaan_berhasil_registrasi ON reg_periksa.no_rawat=booking_mcu_perusahaan_berhasil_registrasi.no_rawat INNER JOIN booking_mcu_perusahaan ON booking_mcu_perusahaan_berhasil_registrasi.no_mcu=booking_mcu_perusahaan.no_mcu WHERE booking_mcu_perusahaan.kode_perusahaan='$perusahaan' AND booking_mcu_perusahaan.tanggal_mcu between '$thncarimcu-$blncarimcu-$tglcarimcu' AND '$thncarimcu2-$blncarimcu2-$tglcarimcu2' GROUP BY penilaian_mcu.daun_telinga"
-                            );
-
-                            while ($row = mysqli_fetch_array($query)) {
+                            foreach ((isset($grafikmcu["daun_telinga"])?$grafikmcu["daun_telinga"]:array()) as $row) {
                                 $dataDaunTelinga[] = [
                                     'label' => $row['daun_telinga']." (".$row['jumlah'].")",
                                     'data'  => (int)$row['jumlah']
@@ -609,11 +536,7 @@
                     <div class="col-md-6">
                         <?php
                             $dataSelaputPendengaran = [];
-                            $query = bukaquery(
-                                "SELECT penilaian_mcu.selaput_pendengaran, COUNT(penilaian_mcu.selaput_pendengaran) AS jumlah FROM reg_periksa INNER JOIN penilaian_mcu ON reg_periksa.no_rawat=penilaian_mcu.no_rawat INNER JOIN booking_mcu_perusahaan_berhasil_registrasi ON reg_periksa.no_rawat=booking_mcu_perusahaan_berhasil_registrasi.no_rawat INNER JOIN booking_mcu_perusahaan ON booking_mcu_perusahaan_berhasil_registrasi.no_mcu=booking_mcu_perusahaan.no_mcu WHERE booking_mcu_perusahaan.kode_perusahaan='$perusahaan' AND booking_mcu_perusahaan.tanggal_mcu between '$thncarimcu-$blncarimcu-$tglcarimcu' AND '$thncarimcu2-$blncarimcu2-$tglcarimcu2' GROUP BY penilaian_mcu.selaput_pendengaran"
-                            );
-
-                            while ($row = mysqli_fetch_array($query)) {
+                            foreach ((isset($grafikmcu["selaput_pendengaran"])?$grafikmcu["selaput_pendengaran"]:array()) as $row) {
                                 $dataSelaputPendengaran[] = [
                                     'label' => $row['selaput_pendengaran']." (".$row['jumlah'].")",
                                     'data'  => (int)$row['jumlah']
@@ -635,11 +558,7 @@
                     <div class="col-md-6">
                         <?php
                             $dataProcMastoideus = [];
-                            $query = bukaquery(
-                                "SELECT penilaian_mcu.proc_mastoideus, COUNT(penilaian_mcu.proc_mastoideus) AS jumlah FROM reg_periksa INNER JOIN penilaian_mcu ON reg_periksa.no_rawat=penilaian_mcu.no_rawat INNER JOIN booking_mcu_perusahaan_berhasil_registrasi ON reg_periksa.no_rawat=booking_mcu_perusahaan_berhasil_registrasi.no_rawat INNER JOIN booking_mcu_perusahaan ON booking_mcu_perusahaan_berhasil_registrasi.no_mcu=booking_mcu_perusahaan.no_mcu WHERE booking_mcu_perusahaan.kode_perusahaan='$perusahaan' AND booking_mcu_perusahaan.tanggal_mcu between '$thncarimcu-$blncarimcu-$tglcarimcu' AND '$thncarimcu2-$blncarimcu2-$tglcarimcu2' GROUP BY penilaian_mcu.proc_mastoideus"
-                            );
-
-                            while ($row = mysqli_fetch_array($query)) {
+                            foreach ((isset($grafikmcu["proc_mastoideus"])?$grafikmcu["proc_mastoideus"]:array()) as $row) {
                                 $dataProcMastoideus[] = [
                                     'label' => $row['proc_mastoideus']." (".$row['jumlah'].")",
                                     'data'  => (int)$row['jumlah']
@@ -661,11 +580,7 @@
                     <div class="col-md-6">
                         <?php
                             $dataSeptumNasi = [];
-                            $query = bukaquery(
-                                "SELECT penilaian_mcu.septum_nasi, COUNT(penilaian_mcu.septum_nasi) AS jumlah FROM reg_periksa INNER JOIN penilaian_mcu ON reg_periksa.no_rawat=penilaian_mcu.no_rawat INNER JOIN booking_mcu_perusahaan_berhasil_registrasi ON reg_periksa.no_rawat=booking_mcu_perusahaan_berhasil_registrasi.no_rawat INNER JOIN booking_mcu_perusahaan ON booking_mcu_perusahaan_berhasil_registrasi.no_mcu=booking_mcu_perusahaan.no_mcu WHERE booking_mcu_perusahaan.kode_perusahaan='$perusahaan' AND booking_mcu_perusahaan.tanggal_mcu between '$thncarimcu-$blncarimcu-$tglcarimcu' AND '$thncarimcu2-$blncarimcu2-$tglcarimcu2' GROUP BY penilaian_mcu.septum_nasi"
-                            );
-
-                            while ($row = mysqli_fetch_array($query)) {
+                            foreach ((isset($grafikmcu["septum_nasi"])?$grafikmcu["septum_nasi"]:array()) as $row) {
                                 $dataSeptumNasi[] = [
                                     'label' => $row['septum_nasi']." (".$row['jumlah'].")",
                                     'data'  => (int)$row['jumlah']
@@ -687,11 +602,7 @@
                     <div class="col-md-6">
                         <?php
                             $dataLubangHidung = [];
-                            $query = bukaquery(
-                                "SELECT penilaian_mcu.lubang_hidung, COUNT(penilaian_mcu.lubang_hidung) AS jumlah FROM reg_periksa INNER JOIN penilaian_mcu ON reg_periksa.no_rawat=penilaian_mcu.no_rawat INNER JOIN booking_mcu_perusahaan_berhasil_registrasi ON reg_periksa.no_rawat=booking_mcu_perusahaan_berhasil_registrasi.no_rawat INNER JOIN booking_mcu_perusahaan ON booking_mcu_perusahaan_berhasil_registrasi.no_mcu=booking_mcu_perusahaan.no_mcu WHERE booking_mcu_perusahaan.kode_perusahaan='$perusahaan' AND booking_mcu_perusahaan.tanggal_mcu between '$thncarimcu-$blncarimcu-$tglcarimcu' AND '$thncarimcu2-$blncarimcu2-$tglcarimcu2' GROUP BY penilaian_mcu.lubang_hidung"
-                            );
-
-                            while ($row = mysqli_fetch_array($query)) {
+                            foreach ((isset($grafikmcu["lubang_hidung"])?$grafikmcu["lubang_hidung"]:array()) as $row) {
                                 $dataLubangHidung[] = [
                                     'label' => $row['lubang_hidung']." (".$row['jumlah'].")",
                                     'data'  => (int)$row['jumlah']
@@ -713,11 +624,7 @@
                     <div class="col-md-6">
                         <?php
                             $dataSinusHidung = [];
-                            $query = bukaquery(
-                                "SELECT penilaian_mcu.sinus, COUNT(penilaian_mcu.sinus) AS jumlah FROM reg_periksa INNER JOIN penilaian_mcu ON reg_periksa.no_rawat=penilaian_mcu.no_rawat INNER JOIN booking_mcu_perusahaan_berhasil_registrasi ON reg_periksa.no_rawat=booking_mcu_perusahaan_berhasil_registrasi.no_rawat INNER JOIN booking_mcu_perusahaan ON booking_mcu_perusahaan_berhasil_registrasi.no_mcu=booking_mcu_perusahaan.no_mcu WHERE booking_mcu_perusahaan.kode_perusahaan='$perusahaan' AND booking_mcu_perusahaan.tanggal_mcu between '$thncarimcu-$blncarimcu-$tglcarimcu' AND '$thncarimcu2-$blncarimcu2-$tglcarimcu2' GROUP BY penilaian_mcu.sinus"
-                            );
-
-                            while ($row = mysqli_fetch_array($query)) {
+                            foreach ((isset($grafikmcu["sinus"])?$grafikmcu["sinus"]:array()) as $row) {
                                 $dataSinusHidung[] = [
                                     'label' => $row['sinus']." (".$row['jumlah'].")",
                                     'data'  => (int)$row['jumlah']
@@ -739,11 +646,7 @@
                     <div class="col-md-6">
                         <?php
                             $dataBibir = [];
-                            $query = bukaquery(
-                                "SELECT penilaian_mcu.bibir, COUNT(penilaian_mcu.bibir) AS jumlah FROM reg_periksa INNER JOIN penilaian_mcu ON reg_periksa.no_rawat=penilaian_mcu.no_rawat INNER JOIN booking_mcu_perusahaan_berhasil_registrasi ON reg_periksa.no_rawat=booking_mcu_perusahaan_berhasil_registrasi.no_rawat INNER JOIN booking_mcu_perusahaan ON booking_mcu_perusahaan_berhasil_registrasi.no_mcu=booking_mcu_perusahaan.no_mcu WHERE booking_mcu_perusahaan.kode_perusahaan='$perusahaan' AND booking_mcu_perusahaan.tanggal_mcu between '$thncarimcu-$blncarimcu-$tglcarimcu' AND '$thncarimcu2-$blncarimcu2-$tglcarimcu2' GROUP BY penilaian_mcu.bibir"
-                            );
-
-                            while ($row = mysqli_fetch_array($query)) {
+                            foreach ((isset($grafikmcu["bibir"])?$grafikmcu["bibir"]:array()) as $row) {
                                 $dataBibir[] = [
                                     'label' => $row['bibir']." (".$row['jumlah'].")",
                                     'data'  => (int)$row['jumlah']
@@ -765,11 +668,7 @@
                     <div class="col-md-6">
                         <?php
                             $dataGusi = [];
-                            $query = bukaquery(
-                                "SELECT penilaian_mcu.gusi, COUNT(penilaian_mcu.gusi) AS jumlah FROM reg_periksa INNER JOIN penilaian_mcu ON reg_periksa.no_rawat=penilaian_mcu.no_rawat INNER JOIN booking_mcu_perusahaan_berhasil_registrasi ON reg_periksa.no_rawat=booking_mcu_perusahaan_berhasil_registrasi.no_rawat INNER JOIN booking_mcu_perusahaan ON booking_mcu_perusahaan_berhasil_registrasi.no_mcu=booking_mcu_perusahaan.no_mcu WHERE booking_mcu_perusahaan.kode_perusahaan='$perusahaan' AND booking_mcu_perusahaan.tanggal_mcu between '$thncarimcu-$blncarimcu-$tglcarimcu' AND '$thncarimcu2-$blncarimcu2-$tglcarimcu2' GROUP BY penilaian_mcu.gusi"
-                            );
-
-                            while ($row = mysqli_fetch_array($query)) {
+                            foreach ((isset($grafikmcu["gusi"])?$grafikmcu["gusi"]:array()) as $row) {
                                 $dataGusi[] = [
                                     'label' => $row['gusi']." (".$row['jumlah'].")",
                                     'data'  => (int)$row['jumlah']
@@ -791,11 +690,7 @@
                     <div class="col-md-6">
                         <?php
                             $dataGigi = [];
-                            $query = bukaquery(
-                                "SELECT penilaian_mcu.gigi, COUNT(penilaian_mcu.gigi) AS jumlah FROM reg_periksa INNER JOIN penilaian_mcu ON reg_periksa.no_rawat=penilaian_mcu.no_rawat INNER JOIN booking_mcu_perusahaan_berhasil_registrasi ON reg_periksa.no_rawat=booking_mcu_perusahaan_berhasil_registrasi.no_rawat INNER JOIN booking_mcu_perusahaan ON booking_mcu_perusahaan_berhasil_registrasi.no_mcu=booking_mcu_perusahaan.no_mcu WHERE booking_mcu_perusahaan.kode_perusahaan='$perusahaan' AND booking_mcu_perusahaan.tanggal_mcu between '$thncarimcu-$blncarimcu-$tglcarimcu' AND '$thncarimcu2-$blncarimcu2-$tglcarimcu2' GROUP BY penilaian_mcu.gigi"
-                            );
-
-                            while ($row = mysqli_fetch_array($query)) {
+                            foreach ((isset($grafikmcu["gigi"])?$grafikmcu["gigi"]:array()) as $row) {
                                 $dataGigi[] = [
                                     'label' => $row['gigi']." (".$row['jumlah'].")",
                                     'data'  => (int)$row['jumlah']
@@ -817,11 +712,7 @@
                     <div class="col-md-6">
                         <?php
                             $dataCaries = [];
-                            $query = bukaquery(
-                                "SELECT penilaian_mcu.caries, COUNT(penilaian_mcu.caries) AS jumlah FROM reg_periksa INNER JOIN penilaian_mcu ON reg_periksa.no_rawat=penilaian_mcu.no_rawat INNER JOIN booking_mcu_perusahaan_berhasil_registrasi ON reg_periksa.no_rawat=booking_mcu_perusahaan_berhasil_registrasi.no_rawat INNER JOIN booking_mcu_perusahaan ON booking_mcu_perusahaan_berhasil_registrasi.no_mcu=booking_mcu_perusahaan.no_mcu WHERE booking_mcu_perusahaan.kode_perusahaan='$perusahaan' AND booking_mcu_perusahaan.tanggal_mcu between '$thncarimcu-$blncarimcu-$tglcarimcu' AND '$thncarimcu2-$blncarimcu2-$tglcarimcu2' GROUP BY penilaian_mcu.caries"
-                            );
-
-                            while ($row = mysqli_fetch_array($query)) {
+                            foreach ((isset($grafikmcu["caries"])?$grafikmcu["caries"]:array()) as $row) {
                                 $dataCaries[] = [
                                     'label' => $row['caries']." (".$row['jumlah'].")",
                                     'data'  => (int)$row['jumlah']
@@ -843,11 +734,7 @@
                     <div class="col-md-6">
                         <?php
                             $dataLidah = [];
-                            $query = bukaquery(
-                                "SELECT penilaian_mcu.lidah, COUNT(penilaian_mcu.lidah) AS jumlah FROM reg_periksa INNER JOIN penilaian_mcu ON reg_periksa.no_rawat=penilaian_mcu.no_rawat INNER JOIN booking_mcu_perusahaan_berhasil_registrasi ON reg_periksa.no_rawat=booking_mcu_perusahaan_berhasil_registrasi.no_rawat INNER JOIN booking_mcu_perusahaan ON booking_mcu_perusahaan_berhasil_registrasi.no_mcu=booking_mcu_perusahaan.no_mcu WHERE booking_mcu_perusahaan.kode_perusahaan='$perusahaan' AND booking_mcu_perusahaan.tanggal_mcu between '$thncarimcu-$blncarimcu-$tglcarimcu' AND '$thncarimcu2-$blncarimcu2-$tglcarimcu2' GROUP BY penilaian_mcu.lidah"
-                            );
-
-                            while ($row = mysqli_fetch_array($query)) {
+                            foreach ((isset($grafikmcu["lidah"])?$grafikmcu["lidah"]:array()) as $row) {
                                 $dataLidah[] = [
                                     'label' => $row['lidah']." (".$row['jumlah'].")",
                                     'data'  => (int)$row['jumlah']
@@ -869,11 +756,7 @@
                     <div class="col-md-6">
                         <?php
                             $dataFaring = [];
-                            $query = bukaquery(
-                                "SELECT penilaian_mcu.faring, COUNT(penilaian_mcu.faring) AS jumlah FROM reg_periksa INNER JOIN penilaian_mcu ON reg_periksa.no_rawat=penilaian_mcu.no_rawat INNER JOIN booking_mcu_perusahaan_berhasil_registrasi ON reg_periksa.no_rawat=booking_mcu_perusahaan_berhasil_registrasi.no_rawat INNER JOIN booking_mcu_perusahaan ON booking_mcu_perusahaan_berhasil_registrasi.no_mcu=booking_mcu_perusahaan.no_mcu WHERE booking_mcu_perusahaan.kode_perusahaan='$perusahaan' AND booking_mcu_perusahaan.tanggal_mcu between '$thncarimcu-$blncarimcu-$tglcarimcu' AND '$thncarimcu2-$blncarimcu2-$tglcarimcu2' GROUP BY penilaian_mcu.faring"
-                            );
-
-                            while ($row = mysqli_fetch_array($query)) {
+                            foreach ((isset($grafikmcu["faring"])?$grafikmcu["faring"]:array()) as $row) {
                                 $dataFaring[] = [
                                     'label' => $row['faring']." (".$row['jumlah'].")",
                                     'data'  => (int)$row['jumlah']
@@ -895,11 +778,7 @@
                     <div class="col-md-6">
                         <?php
                             $dataTonsil = [];
-                            $query = bukaquery(
-                                "SELECT penilaian_mcu.tonsil, COUNT(penilaian_mcu.tonsil) AS jumlah FROM reg_periksa INNER JOIN penilaian_mcu ON reg_periksa.no_rawat=penilaian_mcu.no_rawat INNER JOIN booking_mcu_perusahaan_berhasil_registrasi ON reg_periksa.no_rawat=booking_mcu_perusahaan_berhasil_registrasi.no_rawat INNER JOIN booking_mcu_perusahaan ON booking_mcu_perusahaan_berhasil_registrasi.no_mcu=booking_mcu_perusahaan.no_mcu WHERE booking_mcu_perusahaan.kode_perusahaan='$perusahaan' AND booking_mcu_perusahaan.tanggal_mcu between '$thncarimcu-$blncarimcu-$tglcarimcu' AND '$thncarimcu2-$blncarimcu2-$tglcarimcu2' GROUP BY penilaian_mcu.tonsil"
-                            );
-
-                            while ($row = mysqli_fetch_array($query)) {
+                            foreach ((isset($grafikmcu["tonsil"])?$grafikmcu["tonsil"]:array()) as $row) {
                                 $dataTonsil[] = [
                                     'label' => $row['tonsil']." (".$row['jumlah'].")",
                                     'data'  => (int)$row['jumlah']
@@ -921,11 +800,7 @@
                     <div class="col-md-6">
                         <?php
                             $dataKelenjarLimfe = [];
-                            $query = bukaquery(
-                                "SELECT penilaian_mcu.kelenjar_limfe, COUNT(penilaian_mcu.kelenjar_limfe) AS jumlah FROM reg_periksa INNER JOIN penilaian_mcu ON reg_periksa.no_rawat=penilaian_mcu.no_rawat INNER JOIN booking_mcu_perusahaan_berhasil_registrasi ON reg_periksa.no_rawat=booking_mcu_perusahaan_berhasil_registrasi.no_rawat INNER JOIN booking_mcu_perusahaan ON booking_mcu_perusahaan_berhasil_registrasi.no_mcu=booking_mcu_perusahaan.no_mcu WHERE booking_mcu_perusahaan.kode_perusahaan='$perusahaan' AND booking_mcu_perusahaan.tanggal_mcu between '$thncarimcu-$blncarimcu-$tglcarimcu' AND '$thncarimcu2-$blncarimcu2-$tglcarimcu2' GROUP BY penilaian_mcu.kelenjar_limfe"
-                            );
-
-                            while ($row = mysqli_fetch_array($query)) {
+                            foreach ((isset($grafikmcu["kelenjar_limfe"])?$grafikmcu["kelenjar_limfe"]:array()) as $row) {
                                 $dataKelenjarLimfe[] = [
                                     'label' => $row['kelenjar_limfe']." (".$row['jumlah'].")",
                                     'data'  => (int)$row['jumlah']
@@ -947,11 +822,7 @@
                     <div class="col-md-6">
                         <?php
                             $dataKelenjarGondok = [];
-                            $query = bukaquery(
-                                "SELECT penilaian_mcu.kelenjar_gondok, COUNT(penilaian_mcu.kelenjar_gondok) AS jumlah FROM reg_periksa INNER JOIN penilaian_mcu ON reg_periksa.no_rawat=penilaian_mcu.no_rawat INNER JOIN booking_mcu_perusahaan_berhasil_registrasi ON reg_periksa.no_rawat=booking_mcu_perusahaan_berhasil_registrasi.no_rawat INNER JOIN booking_mcu_perusahaan ON booking_mcu_perusahaan_berhasil_registrasi.no_mcu=booking_mcu_perusahaan.no_mcu WHERE booking_mcu_perusahaan.kode_perusahaan='$perusahaan' AND booking_mcu_perusahaan.tanggal_mcu between '$thncarimcu-$blncarimcu-$tglcarimcu' AND '$thncarimcu2-$blncarimcu2-$tglcarimcu2' GROUP BY penilaian_mcu.kelenjar_gondok"
-                            );
-
-                            while ($row = mysqli_fetch_array($query)) {
+                            foreach ((isset($grafikmcu["kelenjar_gondok"])?$grafikmcu["kelenjar_gondok"]:array()) as $row) {
                                 $dataKelenjarGondok[] = [
                                     'label' => $row['kelenjar_gondok']." (".$row['jumlah'].")",
                                     'data'  => (int)$row['jumlah']
@@ -973,11 +844,7 @@
                     <div class="col-md-6">
                         <?php
                             $dataGerakanDada = [];
-                            $query = bukaquery(
-                                "SELECT penilaian_mcu.gerakan_dada, COUNT(penilaian_mcu.gerakan_dada) AS jumlah FROM reg_periksa INNER JOIN penilaian_mcu ON reg_periksa.no_rawat=penilaian_mcu.no_rawat INNER JOIN booking_mcu_perusahaan_berhasil_registrasi ON reg_periksa.no_rawat=booking_mcu_perusahaan_berhasil_registrasi.no_rawat INNER JOIN booking_mcu_perusahaan ON booking_mcu_perusahaan_berhasil_registrasi.no_mcu=booking_mcu_perusahaan.no_mcu WHERE booking_mcu_perusahaan.kode_perusahaan='$perusahaan' AND booking_mcu_perusahaan.tanggal_mcu between '$thncarimcu-$blncarimcu-$tglcarimcu' AND '$thncarimcu2-$blncarimcu2-$tglcarimcu2' GROUP BY penilaian_mcu.gerakan_dada"
-                            );
-
-                            while ($row = mysqli_fetch_array($query)) {
+                            foreach ((isset($grafikmcu["gerakan_dada"])?$grafikmcu["gerakan_dada"]:array()) as $row) {
                                 $dataGerakanDada[] = [
                                     'label' => $row['gerakan_dada']." (".$row['jumlah'].")",
                                     'data'  => (int)$row['jumlah']
@@ -999,11 +866,7 @@
                     <div class="col-md-6">
                         <?php
                             $dataVocalFemitus = [];
-                            $query = bukaquery(
-                                "SELECT penilaian_mcu.vocal_femitus, COUNT(penilaian_mcu.vocal_femitus) AS jumlah FROM reg_periksa INNER JOIN penilaian_mcu ON reg_periksa.no_rawat=penilaian_mcu.no_rawat INNER JOIN booking_mcu_perusahaan_berhasil_registrasi ON reg_periksa.no_rawat=booking_mcu_perusahaan_berhasil_registrasi.no_rawat INNER JOIN booking_mcu_perusahaan ON booking_mcu_perusahaan_berhasil_registrasi.no_mcu=booking_mcu_perusahaan.no_mcu WHERE booking_mcu_perusahaan.kode_perusahaan='$perusahaan' AND booking_mcu_perusahaan.tanggal_mcu between '$thncarimcu-$blncarimcu-$tglcarimcu' AND '$thncarimcu2-$blncarimcu2-$tglcarimcu2' GROUP BY penilaian_mcu.vocal_femitus"
-                            );
-
-                            while ($row = mysqli_fetch_array($query)) {
+                            foreach ((isset($grafikmcu["vocal_femitus"])?$grafikmcu["vocal_femitus"]:array()) as $row) {
                                 $dataVocalFemitus[] = [
                                     'label' => $row['vocal_femitus']." (".$row['jumlah'].")",
                                     'data'  => (int)$row['jumlah']
@@ -1025,11 +888,7 @@
                     <div class="col-md-6">
                         <?php
                             $dataPerkusiDada = [];
-                            $query = bukaquery(
-                                "SELECT penilaian_mcu.perkusi_dada, COUNT(penilaian_mcu.perkusi_dada) AS jumlah FROM reg_periksa INNER JOIN penilaian_mcu ON reg_periksa.no_rawat=penilaian_mcu.no_rawat INNER JOIN booking_mcu_perusahaan_berhasil_registrasi ON reg_periksa.no_rawat=booking_mcu_perusahaan_berhasil_registrasi.no_rawat INNER JOIN booking_mcu_perusahaan ON booking_mcu_perusahaan_berhasil_registrasi.no_mcu=booking_mcu_perusahaan.no_mcu WHERE booking_mcu_perusahaan.kode_perusahaan='$perusahaan' AND booking_mcu_perusahaan.tanggal_mcu between '$thncarimcu-$blncarimcu-$tglcarimcu' AND '$thncarimcu2-$blncarimcu2-$tglcarimcu2' GROUP BY penilaian_mcu.perkusi_dada"
-                            );
-
-                            while ($row = mysqli_fetch_array($query)) {
+                            foreach ((isset($grafikmcu["perkusi_dada"])?$grafikmcu["perkusi_dada"]:array()) as $row) {
                                 $dataPerkusiDada[] = [
                                     'label' => $row['perkusi_dada']." (".$row['jumlah'].")",
                                     'data'  => (int)$row['jumlah']
@@ -1051,11 +910,7 @@
                     <div class="col-md-6">
                         <?php
                             $dataBunyiNapas = [];
-                            $query = bukaquery(
-                                "SELECT penilaian_mcu.bunyi_napas, COUNT(penilaian_mcu.bunyi_napas) AS jumlah FROM reg_periksa INNER JOIN penilaian_mcu ON reg_periksa.no_rawat=penilaian_mcu.no_rawat INNER JOIN booking_mcu_perusahaan_berhasil_registrasi ON reg_periksa.no_rawat=booking_mcu_perusahaan_berhasil_registrasi.no_rawat INNER JOIN booking_mcu_perusahaan ON booking_mcu_perusahaan_berhasil_registrasi.no_mcu=booking_mcu_perusahaan.no_mcu WHERE booking_mcu_perusahaan.kode_perusahaan='$perusahaan' AND booking_mcu_perusahaan.tanggal_mcu between '$thncarimcu-$blncarimcu-$tglcarimcu' AND '$thncarimcu2-$blncarimcu2-$tglcarimcu2' GROUP BY penilaian_mcu.bunyi_napas"
-                            );
-
-                            while ($row = mysqli_fetch_array($query)) {
+                            foreach ((isset($grafikmcu["bunyi_napas"])?$grafikmcu["bunyi_napas"]:array()) as $row) {
                                 $dataBunyiNapas[] = [
                                     'label' => $row['bunyi_napas']." (".$row['jumlah'].")",
                                     'data'  => (int)$row['jumlah']
@@ -1077,11 +932,7 @@
                     <div class="col-md-6">
                         <?php
                             $dataBunyiTambahan = [];
-                            $query = bukaquery(
-                                "SELECT penilaian_mcu.bunyi_tambahan, COUNT(penilaian_mcu.bunyi_tambahan) AS jumlah FROM reg_periksa INNER JOIN penilaian_mcu ON reg_periksa.no_rawat=penilaian_mcu.no_rawat INNER JOIN booking_mcu_perusahaan_berhasil_registrasi ON reg_periksa.no_rawat=booking_mcu_perusahaan_berhasil_registrasi.no_rawat INNER JOIN booking_mcu_perusahaan ON booking_mcu_perusahaan_berhasil_registrasi.no_mcu=booking_mcu_perusahaan.no_mcu WHERE booking_mcu_perusahaan.kode_perusahaan='$perusahaan' AND booking_mcu_perusahaan.tanggal_mcu between '$thncarimcu-$blncarimcu-$tglcarimcu' AND '$thncarimcu2-$blncarimcu2-$tglcarimcu2' GROUP BY penilaian_mcu.bunyi_tambahan"
-                            );
-
-                            while ($row = mysqli_fetch_array($query)) {
+                            foreach ((isset($grafikmcu["bunyi_tambahan"])?$grafikmcu["bunyi_tambahan"]:array()) as $row) {
                                 $dataBunyiTambahan[] = [
                                     'label' => $row['bunyi_tambahan']." (".$row['jumlah'].")",
                                     'data'  => (int)$row['jumlah']
@@ -1103,11 +954,7 @@
                     <div class="col-md-6">
                         <?php
                             $dataIctusCordis = [];
-                            $query = bukaquery(
-                                "SELECT penilaian_mcu.ictus_cordis, COUNT(penilaian_mcu.ictus_cordis) AS jumlah FROM reg_periksa INNER JOIN penilaian_mcu ON reg_periksa.no_rawat=penilaian_mcu.no_rawat INNER JOIN booking_mcu_perusahaan_berhasil_registrasi ON reg_periksa.no_rawat=booking_mcu_perusahaan_berhasil_registrasi.no_rawat INNER JOIN booking_mcu_perusahaan ON booking_mcu_perusahaan_berhasil_registrasi.no_mcu=booking_mcu_perusahaan.no_mcu WHERE booking_mcu_perusahaan.kode_perusahaan='$perusahaan' AND booking_mcu_perusahaan.tanggal_mcu between '$thncarimcu-$blncarimcu-$tglcarimcu' AND '$thncarimcu2-$blncarimcu2-$tglcarimcu2' GROUP BY penilaian_mcu.ictus_cordis"
-                            );
-
-                            while ($row = mysqli_fetch_array($query)) {
+                            foreach ((isset($grafikmcu["ictus_cordis"])?$grafikmcu["ictus_cordis"]:array()) as $row) {
                                 $dataIctusCordis[] = [
                                     'label' => $row['ictus_cordis']." (".$row['jumlah'].")",
                                     'data'  => (int)$row['jumlah']
@@ -1129,11 +976,7 @@
                     <div class="col-md-6">
                         <?php
                             $dataBunyiJantung = [];
-                            $query = bukaquery(
-                                "SELECT penilaian_mcu.bunyi_jantung, COUNT(penilaian_mcu.bunyi_jantung) AS jumlah FROM reg_periksa INNER JOIN penilaian_mcu ON reg_periksa.no_rawat=penilaian_mcu.no_rawat INNER JOIN booking_mcu_perusahaan_berhasil_registrasi ON reg_periksa.no_rawat=booking_mcu_perusahaan_berhasil_registrasi.no_rawat INNER JOIN booking_mcu_perusahaan ON booking_mcu_perusahaan_berhasil_registrasi.no_mcu=booking_mcu_perusahaan.no_mcu WHERE booking_mcu_perusahaan.kode_perusahaan='$perusahaan' AND booking_mcu_perusahaan.tanggal_mcu between '$thncarimcu-$blncarimcu-$tglcarimcu' AND '$thncarimcu2-$blncarimcu2-$tglcarimcu2' GROUP BY penilaian_mcu.bunyi_jantung"
-                            );
-
-                            while ($row = mysqli_fetch_array($query)) {
+                            foreach ((isset($grafikmcu["bunyi_jantung"])?$grafikmcu["bunyi_jantung"]:array()) as $row) {
                                 $dataBunyiJantung[] = [
                                     'label' => $row['bunyi_jantung']." (".$row['jumlah'].")",
                                     'data'  => (int)$row['jumlah']
@@ -1155,11 +998,7 @@
                     <div class="col-md-6">
                         <?php
                             $dataBatasJantung = [];
-                            $query = bukaquery(
-                                "SELECT penilaian_mcu.batas, COUNT(penilaian_mcu.batas) AS jumlah FROM reg_periksa INNER JOIN penilaian_mcu ON reg_periksa.no_rawat=penilaian_mcu.no_rawat INNER JOIN booking_mcu_perusahaan_berhasil_registrasi ON reg_periksa.no_rawat=booking_mcu_perusahaan_berhasil_registrasi.no_rawat INNER JOIN booking_mcu_perusahaan ON booking_mcu_perusahaan_berhasil_registrasi.no_mcu=booking_mcu_perusahaan.no_mcu WHERE booking_mcu_perusahaan.kode_perusahaan='$perusahaan' AND booking_mcu_perusahaan.tanggal_mcu between '$thncarimcu-$blncarimcu-$tglcarimcu' AND '$thncarimcu2-$blncarimcu2-$tglcarimcu2' GROUP BY penilaian_mcu.batas"
-                            );
-
-                            while ($row = mysqli_fetch_array($query)) {
+                            foreach ((isset($grafikmcu["batas"])?$grafikmcu["batas"]:array()) as $row) {
                                 $dataBatasJantung[] = [
                                     'label' => $row['batas']." (".$row['jumlah'].")",
                                     'data'  => (int)$row['jumlah']
@@ -1181,11 +1020,7 @@
                     <div class="col-md-6">
                         <?php
                             $dataMamae = [];
-                            $query = bukaquery(
-                                "SELECT penilaian_mcu.mamae, COUNT(penilaian_mcu.mamae) AS jumlah FROM reg_periksa INNER JOIN penilaian_mcu ON reg_periksa.no_rawat=penilaian_mcu.no_rawat INNER JOIN booking_mcu_perusahaan_berhasil_registrasi ON reg_periksa.no_rawat=booking_mcu_perusahaan_berhasil_registrasi.no_rawat INNER JOIN booking_mcu_perusahaan ON booking_mcu_perusahaan_berhasil_registrasi.no_mcu=booking_mcu_perusahaan.no_mcu WHERE booking_mcu_perusahaan.kode_perusahaan='$perusahaan' AND booking_mcu_perusahaan.tanggal_mcu between '$thncarimcu-$blncarimcu-$tglcarimcu' AND '$thncarimcu2-$blncarimcu2-$tglcarimcu2' GROUP BY penilaian_mcu.mamae"
-                            );
-
-                            while ($row = mysqli_fetch_array($query)) {
+                            foreach ((isset($grafikmcu["mamae"])?$grafikmcu["mamae"]:array()) as $row) {
                                 $dataMamae[] = [
                                     'label' => $row['mamae']." (".$row['jumlah'].")",
                                     'data'  => (int)$row['jumlah']
@@ -1207,11 +1042,7 @@
                     <div class="col-md-6">
                         <?php
                             $dataInspeksi = [];
-                            $query = bukaquery(
-                                "SELECT penilaian_mcu.inspeksi, COUNT(penilaian_mcu.inspeksi) AS jumlah FROM reg_periksa INNER JOIN penilaian_mcu ON reg_periksa.no_rawat=penilaian_mcu.no_rawat INNER JOIN booking_mcu_perusahaan_berhasil_registrasi ON reg_periksa.no_rawat=booking_mcu_perusahaan_berhasil_registrasi.no_rawat INNER JOIN booking_mcu_perusahaan ON booking_mcu_perusahaan_berhasil_registrasi.no_mcu=booking_mcu_perusahaan.no_mcu WHERE booking_mcu_perusahaan.kode_perusahaan='$perusahaan' AND booking_mcu_perusahaan.tanggal_mcu between '$thncarimcu-$blncarimcu-$tglcarimcu' AND '$thncarimcu2-$blncarimcu2-$tglcarimcu2' GROUP BY penilaian_mcu.inspeksi"
-                            );
-
-                            while ($row = mysqli_fetch_array($query)) {
+                            foreach ((isset($grafikmcu["inspeksi"])?$grafikmcu["inspeksi"]:array()) as $row) {
                                 $dataInspeksi[] = [
                                     'label' => $row['inspeksi']." (".$row['jumlah'].")",
                                     'data'  => (int)$row['jumlah']
@@ -1233,11 +1064,7 @@
                     <div class="col-md-6">
                         <?php
                             $dataPalpasi = [];
-                            $query = bukaquery(
-                                "SELECT penilaian_mcu.palpasi, COUNT(penilaian_mcu.palpasi) AS jumlah FROM reg_periksa INNER JOIN penilaian_mcu ON reg_periksa.no_rawat=penilaian_mcu.no_rawat INNER JOIN booking_mcu_perusahaan_berhasil_registrasi ON reg_periksa.no_rawat=booking_mcu_perusahaan_berhasil_registrasi.no_rawat INNER JOIN booking_mcu_perusahaan ON booking_mcu_perusahaan_berhasil_registrasi.no_mcu=booking_mcu_perusahaan.no_mcu WHERE booking_mcu_perusahaan.kode_perusahaan='$perusahaan' AND booking_mcu_perusahaan.tanggal_mcu between '$thncarimcu-$blncarimcu-$tglcarimcu' AND '$thncarimcu2-$blncarimcu2-$tglcarimcu2' GROUP BY penilaian_mcu.palpasi"
-                            );
-
-                            while ($row = mysqli_fetch_array($query)) {
+                            foreach ((isset($grafikmcu["palpasi"])?$grafikmcu["palpasi"]:array()) as $row) {
                                 $dataPalpasi[] = [
                                     'label' => $row['palpasi']." (".$row['jumlah'].")",
                                     'data'  => (int)$row['jumlah']
@@ -1259,11 +1086,7 @@
                     <div class="col-md-6">
                         <?php
                             $dataHepar = [];
-                            $query = bukaquery(
-                                "SELECT penilaian_mcu.hepar, COUNT(penilaian_mcu.hepar) AS jumlah FROM reg_periksa INNER JOIN penilaian_mcu ON reg_periksa.no_rawat=penilaian_mcu.no_rawat INNER JOIN booking_mcu_perusahaan_berhasil_registrasi ON reg_periksa.no_rawat=booking_mcu_perusahaan_berhasil_registrasi.no_rawat INNER JOIN booking_mcu_perusahaan ON booking_mcu_perusahaan_berhasil_registrasi.no_mcu=booking_mcu_perusahaan.no_mcu WHERE booking_mcu_perusahaan.kode_perusahaan='$perusahaan' AND booking_mcu_perusahaan.tanggal_mcu between '$thncarimcu-$blncarimcu-$tglcarimcu' AND '$thncarimcu2-$blncarimcu2-$tglcarimcu2' GROUP BY penilaian_mcu.hepar"
-                            );
-
-                            while ($row = mysqli_fetch_array($query)) {
+                            foreach ((isset($grafikmcu["hepar"])?$grafikmcu["hepar"]:array()) as $row) {
                                 $dataHepar[] = [
                                     'label' => $row['hepar']." (".$row['jumlah'].")",
                                     'data'  => (int)$row['jumlah']
@@ -1285,11 +1108,7 @@
                     <div class="col-md-6">
                         <?php
                             $dataPerkusiAbdomen = [];
-                            $query = bukaquery(
-                                "SELECT penilaian_mcu.perkusi_abdomen, COUNT(penilaian_mcu.perkusi_abdomen) AS jumlah FROM reg_periksa INNER JOIN penilaian_mcu ON reg_periksa.no_rawat=penilaian_mcu.no_rawat INNER JOIN booking_mcu_perusahaan_berhasil_registrasi ON reg_periksa.no_rawat=booking_mcu_perusahaan_berhasil_registrasi.no_rawat INNER JOIN booking_mcu_perusahaan ON booking_mcu_perusahaan_berhasil_registrasi.no_mcu=booking_mcu_perusahaan.no_mcu WHERE booking_mcu_perusahaan.kode_perusahaan='$perusahaan' AND booking_mcu_perusahaan.tanggal_mcu between '$thncarimcu-$blncarimcu-$tglcarimcu' AND '$thncarimcu2-$blncarimcu2-$tglcarimcu2' GROUP BY penilaian_mcu.perkusi_abdomen"
-                            );
-
-                            while ($row = mysqli_fetch_array($query)) {
+                            foreach ((isset($grafikmcu["perkusi_abdomen"])?$grafikmcu["perkusi_abdomen"]:array()) as $row) {
                                 $dataPerkusiAbdomen[] = [
                                     'label' => $row['perkusi_abdomen']." (".$row['jumlah'].")",
                                     'data'  => (int)$row['jumlah']
@@ -1311,11 +1130,7 @@
                     <div class="col-md-6">
                         <?php
                             $dataAuskultasi = [];
-                            $query = bukaquery(
-                                "SELECT penilaian_mcu.auskultasi, COUNT(penilaian_mcu.auskultasi) AS jumlah FROM reg_periksa INNER JOIN penilaian_mcu ON reg_periksa.no_rawat=penilaian_mcu.no_rawat INNER JOIN booking_mcu_perusahaan_berhasil_registrasi ON reg_periksa.no_rawat=booking_mcu_perusahaan_berhasil_registrasi.no_rawat INNER JOIN booking_mcu_perusahaan ON booking_mcu_perusahaan_berhasil_registrasi.no_mcu=booking_mcu_perusahaan.no_mcu WHERE booking_mcu_perusahaan.kode_perusahaan='$perusahaan' AND booking_mcu_perusahaan.tanggal_mcu between '$thncarimcu-$blncarimcu-$tglcarimcu' AND '$thncarimcu2-$blncarimcu2-$tglcarimcu2' GROUP BY penilaian_mcu.auskultasi"
-                            );
-
-                            while ($row = mysqli_fetch_array($query)) {
+                            foreach ((isset($grafikmcu["auskultasi"])?$grafikmcu["auskultasi"]:array()) as $row) {
                                 $dataAuskultasi[] = [
                                     'label' => $row['auskultasi']." (".$row['jumlah'].")",
                                     'data'  => (int)$row['jumlah']
@@ -1337,11 +1152,7 @@
                     <div class="col-md-6">
                         <?php
                             $dataLimpa = [];
-                            $query = bukaquery(
-                                "SELECT penilaian_mcu.limpa, COUNT(penilaian_mcu.limpa) AS jumlah FROM reg_periksa INNER JOIN penilaian_mcu ON reg_periksa.no_rawat=penilaian_mcu.no_rawat INNER JOIN booking_mcu_perusahaan_berhasil_registrasi ON reg_periksa.no_rawat=booking_mcu_perusahaan_berhasil_registrasi.no_rawat INNER JOIN booking_mcu_perusahaan ON booking_mcu_perusahaan_berhasil_registrasi.no_mcu=booking_mcu_perusahaan.no_mcu WHERE booking_mcu_perusahaan.kode_perusahaan='$perusahaan' AND booking_mcu_perusahaan.tanggal_mcu between '$thncarimcu-$blncarimcu-$tglcarimcu' AND '$thncarimcu2-$blncarimcu2-$tglcarimcu2' GROUP BY penilaian_mcu.limpa"
-                            );
-
-                            while ($row = mysqli_fetch_array($query)) {
+                            foreach ((isset($grafikmcu["limpa"])?$grafikmcu["limpa"]:array()) as $row) {
                                 $dataLimpa[] = [
                                     'label' => $row['limpa']." (".$row['jumlah'].")",
                                     'data'  => (int)$row['jumlah']
@@ -1363,11 +1174,7 @@
                     <div class="col-md-6">
                         <?php
                             $dataCostovertebral = [];
-                            $query = bukaquery(
-                                "SELECT penilaian_mcu.costovertebral, COUNT(penilaian_mcu.costovertebral) AS jumlah FROM reg_periksa INNER JOIN penilaian_mcu ON reg_periksa.no_rawat=penilaian_mcu.no_rawat INNER JOIN booking_mcu_perusahaan_berhasil_registrasi ON reg_periksa.no_rawat=booking_mcu_perusahaan_berhasil_registrasi.no_rawat INNER JOIN booking_mcu_perusahaan ON booking_mcu_perusahaan_berhasil_registrasi.no_mcu=booking_mcu_perusahaan.no_mcu WHERE booking_mcu_perusahaan.kode_perusahaan='$perusahaan' AND booking_mcu_perusahaan.tanggal_mcu between '$thncarimcu-$blncarimcu-$tglcarimcu' AND '$thncarimcu2-$blncarimcu2-$tglcarimcu2' GROUP BY penilaian_mcu.costovertebral"
-                            );
-
-                            while ($row = mysqli_fetch_array($query)) {
+                            foreach ((isset($grafikmcu["costovertebral"])?$grafikmcu["costovertebral"]:array()) as $row) {
                                 $dataCostovertebral[] = [
                                     'label' => $row['costovertebral']." (".$row['jumlah'].")",
                                     'data'  => (int)$row['jumlah']
@@ -1389,11 +1196,7 @@
                     <div class="col-md-6">
                         <?php
                             $dataScoliosis = [];
-                            $query = bukaquery(
-                                "SELECT penilaian_mcu.scoliosis, COUNT(penilaian_mcu.scoliosis) AS jumlah FROM reg_periksa INNER JOIN penilaian_mcu ON reg_periksa.no_rawat=penilaian_mcu.no_rawat INNER JOIN booking_mcu_perusahaan_berhasil_registrasi ON reg_periksa.no_rawat=booking_mcu_perusahaan_berhasil_registrasi.no_rawat INNER JOIN booking_mcu_perusahaan ON booking_mcu_perusahaan_berhasil_registrasi.no_mcu=booking_mcu_perusahaan.no_mcu WHERE booking_mcu_perusahaan.kode_perusahaan='$perusahaan' AND booking_mcu_perusahaan.tanggal_mcu between '$thncarimcu-$blncarimcu-$tglcarimcu' AND '$thncarimcu2-$blncarimcu2-$tglcarimcu2' GROUP BY penilaian_mcu.scoliosis"
-                            );
-
-                            while ($row = mysqli_fetch_array($query)) {
+                            foreach ((isset($grafikmcu["scoliosis"])?$grafikmcu["scoliosis"]:array()) as $row) {
                                 $dataScoliosis[] = [
                                     'label' => $row['scoliosis']." (".$row['jumlah'].")",
                                     'data'  => (int)$row['jumlah']
@@ -1415,11 +1218,7 @@
                     <div class="col-md-6">
                         <?php
                             $dataKondisiKulit = [];
-                            $query = bukaquery(
-                                "SELECT penilaian_mcu.kondisi_kulit, COUNT(penilaian_mcu.kondisi_kulit) AS jumlah FROM reg_periksa INNER JOIN penilaian_mcu ON reg_periksa.no_rawat=penilaian_mcu.no_rawat INNER JOIN booking_mcu_perusahaan_berhasil_registrasi ON reg_periksa.no_rawat=booking_mcu_perusahaan_berhasil_registrasi.no_rawat INNER JOIN booking_mcu_perusahaan ON booking_mcu_perusahaan_berhasil_registrasi.no_mcu=booking_mcu_perusahaan.no_mcu WHERE booking_mcu_perusahaan.kode_perusahaan='$perusahaan' AND booking_mcu_perusahaan.tanggal_mcu between '$thncarimcu-$blncarimcu-$tglcarimcu' AND '$thncarimcu2-$blncarimcu2-$tglcarimcu2' GROUP BY penilaian_mcu.kondisi_kulit"
-                            );
-
-                            while ($row = mysqli_fetch_array($query)) {
+                            foreach ((isset($grafikmcu["kondisi_kulit"])?$grafikmcu["kondisi_kulit"]:array()) as $row) {
                                 $dataKondisiKulit[] = [
                                     'label' => $row['kondisi_kulit']." (".$row['jumlah'].")",
                                     'data'  => (int)$row['jumlah']
@@ -1441,11 +1240,7 @@
                     <div class="col-md-6">
                         <?php
                             $dataEkstrimitasAtas = [];
-                            $query = bukaquery(
-                                "SELECT penilaian_mcu.ekstrimitas_atas, COUNT(penilaian_mcu.ekstrimitas_atas) AS jumlah FROM reg_periksa INNER JOIN penilaian_mcu ON reg_periksa.no_rawat=penilaian_mcu.no_rawat INNER JOIN booking_mcu_perusahaan_berhasil_registrasi ON reg_periksa.no_rawat=booking_mcu_perusahaan_berhasil_registrasi.no_rawat INNER JOIN booking_mcu_perusahaan ON booking_mcu_perusahaan_berhasil_registrasi.no_mcu=booking_mcu_perusahaan.no_mcu WHERE booking_mcu_perusahaan.kode_perusahaan='$perusahaan' AND booking_mcu_perusahaan.tanggal_mcu between '$thncarimcu-$blncarimcu-$tglcarimcu' AND '$thncarimcu2-$blncarimcu2-$tglcarimcu2' GROUP BY penilaian_mcu.ekstrimitas_atas"
-                            );
-
-                            while ($row = mysqli_fetch_array($query)) {
+                            foreach ((isset($grafikmcu["ekstrimitas_atas"])?$grafikmcu["ekstrimitas_atas"]:array()) as $row) {
                                 $dataEkstrimitasAtas[] = [
                                     'label' => $row['ekstrimitas_atas']." (".$row['jumlah'].")",
                                     'data'  => (int)$row['jumlah']
@@ -1467,11 +1262,7 @@
                     <div class="col-md-6">
                         <?php
                             $dataEkstrimitasBawah = [];
-                            $query = bukaquery(
-                                "SELECT penilaian_mcu.ekstrimitas_bawah, COUNT(penilaian_mcu.ekstrimitas_bawah) AS jumlah FROM reg_periksa INNER JOIN penilaian_mcu ON reg_periksa.no_rawat=penilaian_mcu.no_rawat INNER JOIN booking_mcu_perusahaan_berhasil_registrasi ON reg_periksa.no_rawat=booking_mcu_perusahaan_berhasil_registrasi.no_rawat INNER JOIN booking_mcu_perusahaan ON booking_mcu_perusahaan_berhasil_registrasi.no_mcu=booking_mcu_perusahaan.no_mcu WHERE booking_mcu_perusahaan.kode_perusahaan='$perusahaan' AND booking_mcu_perusahaan.tanggal_mcu between '$thncarimcu-$blncarimcu-$tglcarimcu' AND '$thncarimcu2-$blncarimcu2-$tglcarimcu2' GROUP BY penilaian_mcu.ekstrimitas_bawah"
-                            );
-
-                            while ($row = mysqli_fetch_array($query)) {
+                            foreach ((isset($grafikmcu["ekstrimitas_bawah"])?$grafikmcu["ekstrimitas_bawah"]:array()) as $row) {
                                 $dataEkstrimitasBawah[] = [
                                     'label' => $row['ekstrimitas_bawah']." (".$row['jumlah'].")",
                                     'data'  => (int)$row['jumlah']
@@ -1493,11 +1284,7 @@
                     <div class="col-md-6">
                         <?php
                             $dataAreaGenitalia = [];
-                            $query = bukaquery(
-                                "SELECT penilaian_mcu.area_genitalia, COUNT(penilaian_mcu.area_genitalia) AS jumlah FROM reg_periksa INNER JOIN penilaian_mcu ON reg_periksa.no_rawat=penilaian_mcu.no_rawat INNER JOIN booking_mcu_perusahaan_berhasil_registrasi ON reg_periksa.no_rawat=booking_mcu_perusahaan_berhasil_registrasi.no_rawat INNER JOIN booking_mcu_perusahaan ON booking_mcu_perusahaan_berhasil_registrasi.no_mcu=booking_mcu_perusahaan.no_mcu WHERE booking_mcu_perusahaan.kode_perusahaan='$perusahaan' AND booking_mcu_perusahaan.tanggal_mcu between '$thncarimcu-$blncarimcu-$tglcarimcu' AND '$thncarimcu2-$blncarimcu2-$tglcarimcu2' GROUP BY penilaian_mcu.area_genitalia"
-                            );
-
-                            while ($row = mysqli_fetch_array($query)) {
+                            foreach ((isset($grafikmcu["area_genitalia"])?$grafikmcu["area_genitalia"]:array()) as $row) {
                                 $dataAreaGenitalia[] = [
                                     'label' => $row['area_genitalia']." (".$row['jumlah'].")",
                                     'data'  => (int)$row['jumlah']
@@ -1519,11 +1306,7 @@
                     <div class="col-md-6">
                         <?php
                             $dataAnusPerianal = [];
-                            $query = bukaquery(
-                                "SELECT penilaian_mcu.anus_perianal, COUNT(penilaian_mcu.anus_perianal) AS jumlah FROM reg_periksa INNER JOIN penilaian_mcu ON reg_periksa.no_rawat=penilaian_mcu.no_rawat INNER JOIN booking_mcu_perusahaan_berhasil_registrasi ON reg_periksa.no_rawat=booking_mcu_perusahaan_berhasil_registrasi.no_rawat INNER JOIN booking_mcu_perusahaan ON booking_mcu_perusahaan_berhasil_registrasi.no_mcu=booking_mcu_perusahaan.no_mcu WHERE booking_mcu_perusahaan.kode_perusahaan='$perusahaan' AND booking_mcu_perusahaan.tanggal_mcu between '$thncarimcu-$blncarimcu-$tglcarimcu' AND '$thncarimcu2-$blncarimcu2-$tglcarimcu2' GROUP BY penilaian_mcu.anus_perianal"
-                            );
-
-                            while ($row = mysqli_fetch_array($query)) {
+                            foreach ((isset($grafikmcu["anus_perianal"])?$grafikmcu["anus_perianal"]:array()) as $row) {
                                 $dataAnusPerianal[] = [
                                     'label' => $row['anus_perianal']." (".$row['jumlah'].")",
                                     'data'  => (int)$row['jumlah']

@@ -10218,19 +10218,19 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
     }//GEN-LAST:event_SifatKeluhanKeyPressed
 
     private void PenyertaNyeriKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_PenyertaNyeriKeyPressed
-        Valid.pindah(evt,PenyertaKekakuanSendi,FaktorPencetus);
+        Valid.pindah(evt,PenyertaKeterbatasanGerak,FaktorPencetus);
     }//GEN-LAST:event_PenyertaNyeriKeyPressed
 
     private void PenyertaDeformitasKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_PenyertaDeformitasKeyPressed
-        Valid.pindah(evt,PenyertaBengkak,PenyertaHilangFungsi);
+        Valid.pindah(evt,PenyertaBengkak,PenyertaKekakuanSendi);
     }//GEN-LAST:event_PenyertaDeformitasKeyPressed
 
     private void PenyertaHilangFungsiKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_PenyertaHilangFungsiKeyPressed
-        Valid.pindah(evt,PenyertaDeformitas,PenyertaKeterbatasanGerak);
+        Valid.pindah(evt,PenyertaKekakuanSendi,PenyertaKeterbatasanGerak);
     }//GEN-LAST:event_PenyertaHilangFungsiKeyPressed
 
     private void PenyertaKekakuanSendiKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_PenyertaKekakuanSendiKeyPressed
-        Valid.pindah(evt,PenyertaKeterbatasanGerak,PenyertaNyeri);
+        Valid.pindah(evt,PenyertaDeformitas,PenyertaHilangFungsi);
     }//GEN-LAST:event_PenyertaKekakuanSendiKeyPressed
 
     private void PenyertaBengkakKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_PenyertaBengkakKeyPressed
@@ -10238,7 +10238,7 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
     }//GEN-LAST:event_PenyertaBengkakKeyPressed
 
     private void PenyertaKeterbatasanGerakKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_PenyertaKeterbatasanGerakKeyPressed
-        Valid.pindah(evt,PenyertaHilangFungsi,PenyertaKekakuanSendi);
+        Valid.pindah(evt,PenyertaHilangFungsi,PenyertaNyeri);
     }//GEN-LAST:event_PenyertaKeterbatasanGerakKeyPressed
 
     private void FaktorPencetusKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_FaktorPencetusKeyPressed

@@ -2132,7 +2132,7 @@ public final class RMPemantauanEWSNeonatus extends javax.swing.JDialog {
     }
     
     private void isjml(){
-        if((!Skor1.getText().equals(""))&&(!Skor2.getText().equals(""))&&(!Skor3.getText().equals(""))&&(!Skor4.getText().equals(""))&&(!Skor5.getText().equals(""))&&(!Skor6.getText().equals(""))&&(!Skor7.getText().equals(""))){
+        if((!Skor1.getText().equals(""))&&(!Skor2.getText().equals(""))&&(!Skor3.getText().equals(""))&&(!Skor4.getText().equals(""))&&(!Skor5.getText().equals(""))&&(!Skor6.getText().equals(""))&&(!Skor7.getText().equals(""))&&(!Skor8.getText().equals(""))){
             TotalSkor.setText(Valid.SetAngka2(
                     Double.parseDouble(Skor1.getText().trim())+
                     Double.parseDouble(Skor2.getText().trim())+
@@ -2140,7 +2140,8 @@ public final class RMPemantauanEWSNeonatus extends javax.swing.JDialog {
                     Double.parseDouble(Skor4.getText().trim())+
                     Double.parseDouble(Skor5.getText().trim())+
                     Double.parseDouble(Skor6.getText().trim())+
-                    Double.parseDouble(Skor7.getText().trim())
+                    Double.parseDouble(Skor7.getText().trim())+
+                    Double.parseDouble(Skor8.getText().trim())
             ));
         }
     }

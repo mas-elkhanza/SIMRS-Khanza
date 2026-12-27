@@ -4206,8 +4206,8 @@ private void ChkJlnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:
                             if(aktifkanbatch.equals("yes")){
                                 if(Jeniskelas.getSelectedItem().equals("Karyawan")){
                                     tbObat.setValueAt(rs2.getDouble("karyawan"), tbObat.getSelectedRow(),6);
-                                }else if(Jeniskelas.getSelectedItem().equals("Rawat Jalan")){
-                                    tbObat.setValueAt(rs2.getDouble("ralan"), tbObat.getSelectedRow(),6);
+                                }else if(Jeniskelas.getSelectedItem().equals("Beli Luar")){
+                                    tbObat.setValueAt(rs2.getDouble("beliluar"), tbObat.getSelectedRow(),6);
                                 }else if(Jeniskelas.getSelectedItem().equals("Kelas 1")){
                                     tbObat.setValueAt(rs2.getDouble("kelas1"), tbObat.getSelectedRow(),6);
                                 }else if(Jeniskelas.getSelectedItem().equals("Kelas 2")){

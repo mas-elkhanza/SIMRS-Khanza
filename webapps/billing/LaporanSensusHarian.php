@@ -46,7 +46,7 @@
                              </tr>";
               $_sql = "select kamar_inap.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,penjab.png_jawab,kamar.kelas,
                        kamar_inap.kd_kamar,bangsal.nm_bangsal,kamar_inap.tgl_masuk,
-                       kamar_inap.tgl_keluar,kamar_inap.stts_pulang,dokter.nm_dokter from kamar_inap inner join reg_periksa 
+                       kamar_inap.tgl_keluar,kamar_inap.stts_pulang,dokter.nm_dokter,(select count(rujuk_masuk.no_rawat) from rujuk_masuk where rujuk_masuk.no_rawat=kamar_inap.no_rawat) as rujukmasuk from kamar_inap inner join reg_periksa 
                        inner join pasien inner join kamar inner join bangsal inner join dokter inner join penjab 
                        on kamar_inap.no_rawat=reg_periksa.no_rawat and reg_periksa.no_rkm_medis=pasien.no_rkm_medis 
                        and reg_periksa.kd_dokter=dokter.kd_dokter and reg_periksa.kd_pj=penjab.kd_pj 
@@ -56,7 +56,7 @@
               while($baris = mysqli_fetch_array($hasil)) { 							  
                   $ya="&nbsp;";
                   $tdk="&nbsp;";
-                  if(getOne("select count(no_rawat) from rujuk_masuk where no_rawat='".$baris["no_rawat"]."'")>0){
+                  if($baris["rujukmasuk"]>0){
                           $ya="Ya";
                   }else{
                           $tdk="Tdk";
@@ -93,7 +93,7 @@
                           </tr>";
                   $_sql = "select kamar_inap.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,penjab.png_jawab,kamar.kelas,
                            kamar_inap.kd_kamar,bangsal.nm_bangsal,kamar_inap.tgl_masuk,kamar_inap.stts_pulang,
-                           kamar_inap.tgl_keluar,kamar_inap.stts_pulang,dokter.nm_dokter from kamar_inap inner join reg_periksa 
+                           kamar_inap.tgl_keluar,kamar_inap.stts_pulang,dokter.nm_dokter,(select count(rujuk_masuk.no_rawat) from rujuk_masuk where rujuk_masuk.no_rawat=kamar_inap.no_rawat) as rujukmasuk from kamar_inap inner join reg_periksa 
                            inner join pasien inner join kamar inner join bangsal inner join dokter inner join penjab 
                            on kamar_inap.no_rawat=reg_periksa.no_rawat and reg_periksa.no_rkm_medis=pasien.no_rkm_medis 
                            and reg_periksa.kd_dokter=dokter.kd_dokter and reg_periksa.kd_pj=penjab.kd_pj 
@@ -104,7 +104,7 @@
                   while($baris = mysqli_fetch_array($hasil)) { 							  
                       $ya="&nbsp;";
                       $tdk="&nbsp;";
-                      if(getOne("select count(no_rawat) from rujuk_masuk where no_rawat='".$baris["no_rawat"]."'")>0){
+                      if($baris["rujukmasuk"]>0){
                               $ya="Ya";
                       }else{
                               $tdk="Tdk";

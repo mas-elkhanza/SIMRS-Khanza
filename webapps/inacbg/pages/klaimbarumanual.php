@@ -269,25 +269,26 @@
                 } 
 
                 $discharge_status="5";
-                if(getOne("select count(kamar_inap.no_rawat) from kamar_inap where kamar_inap.stts_pulang='Sembuh' and kamar_inap.no_rawat='".$baris["no_rawat"]."'")>0){
+                $sttspulang = explode("|",(string)getOne("select group_concat(distinct kamar_inap.stts_pulang separator '|') from kamar_inap where kamar_inap.no_rawat='".$baris["no_rawat"]."'"));
+                if(in_array("Sembuh",$sttspulang)){
                     $discharge_status="1";
-                }else if(getOne("select count(kamar_inap.no_rawat) from kamar_inap where kamar_inap.stts_pulang='Sehat' and kamar_inap.no_rawat='".$baris["no_rawat"]."'")>0){
+                }else if(in_array("Sehat",$sttspulang)){
                     $discharge_status="1";
-                }else if(getOne("select count(kamar_inap.no_rawat) from kamar_inap where kamar_inap.stts_pulang='Rujuk' and kamar_inap.no_rawat='".$baris["no_rawat"]."'")>0){
+                }else if(in_array("Rujuk",$sttspulang)){
                     $discharge_status="2";
-                }else if(getOne("select count(kamar_inap.no_rawat) from kamar_inap where kamar_inap.stts_pulang='APS' and kamar_inap.no_rawat='".$baris["no_rawat"]."'")>0){
+                }else if(in_array("APS",$sttspulang)){
                     $discharge_status="3";
-                }else if(getOne("select count(kamar_inap.no_rawat) from kamar_inap where kamar_inap.stts_pulang='Pulang Paksa' and kamar_inap.no_rawat='".$baris["no_rawat"]."'")>0){
+                }else if(in_array("Pulang Paksa",$sttspulang)){
                     $discharge_status="3";
-                }else if(getOne("select count(kamar_inap.no_rawat) from kamar_inap where kamar_inap.stts_pulang='Meninggal' and kamar_inap.no_rawat='".$baris["no_rawat"]."'")>0){
+                }else if(in_array("Meninggal",$sttspulang)){
                     $discharge_status="4";
-                }else if(getOne("select count(kamar_inap.no_rawat) from kamar_inap where kamar_inap.stts_pulang='+' and kamar_inap.no_rawat='".$baris["no_rawat"]."'")>0){
+                }else if(in_array("+",$sttspulang)){
                     $discharge_status="4";
-                }else if(getOne("select count(kamar_inap.no_rawat) from kamar_inap where kamar_inap.stts_pulang='Atas Persetujuan Dokter' and kamar_inap.no_rawat='".$baris["no_rawat"]."'")>0){
+                }else if(in_array("Atas Persetujuan Dokter",$sttspulang)){
                     $discharge_status="1";
-                }else if(getOne("select count(kamar_inap.no_rawat) from kamar_inap where kamar_inap.stts_pulang='Atas Permintaan Sendiri' and kamar_inap.no_rawat='".$baris["no_rawat"]."'")>0){
+                }else if(in_array("Atas Permintaan Sendiri",$sttspulang)){
                     $discharge_status="3";
-                }else if(getOne("select count(kamar_inap.no_rawat) from kamar_inap where kamar_inap.stts_pulang='Lain-lain' and kamar_inap.no_rawat='".$baris["no_rawat"]."'")>0){
+                }else if(in_array("Lain-lain",$sttspulang)){
                     $discharge_status="5";
                 }else{
                     $discharge_status="1";
@@ -425,25 +426,26 @@
                 } 
 
                 $discharge_status="5";
-                if(getOne("select count(kamar_inap.no_rawat) from kamar_inap where kamar_inap.stts_pulang='Sembuh' and kamar_inap.no_rawat='".$baris["no_rawat"]."'")>0){
+                $sttspulang = explode("|",(string)getOne("select group_concat(distinct kamar_inap.stts_pulang separator '|') from kamar_inap where kamar_inap.no_rawat='".$baris["no_rawat"]."'"));
+                if(in_array("Sembuh",$sttspulang)){
                     $discharge_status="1";
-                }else if(getOne("select count(kamar_inap.no_rawat) from kamar_inap where kamar_inap.stts_pulang='Sehat' and kamar_inap.no_rawat='".$baris["no_rawat"]."'")>0){
+                }else if(in_array("Sehat",$sttspulang)){
                     $discharge_status="1";
-                }else if(getOne("select count(kamar_inap.no_rawat) from kamar_inap where kamar_inap.stts_pulang='Rujuk' and kamar_inap.no_rawat='".$baris["no_rawat"]."'")>0){
+                }else if(in_array("Rujuk",$sttspulang)){
                     $discharge_status="2";
-                }else if(getOne("select count(kamar_inap.no_rawat) from kamar_inap where kamar_inap.stts_pulang='APS' and kamar_inap.no_rawat='".$baris["no_rawat"]."'")>0){
+                }else if(in_array("APS",$sttspulang)){
                     $discharge_status="3";
-                }else if(getOne("select count(kamar_inap.no_rawat) from kamar_inap where kamar_inap.stts_pulang='Pulang Paksa' and kamar_inap.no_rawat='".$baris["no_rawat"]."'")>0){
+                }else if(in_array("Pulang Paksa",$sttspulang)){
                     $discharge_status="3";
-                }else if(getOne("select count(kamar_inap.no_rawat) from kamar_inap where kamar_inap.stts_pulang='Meninggal' and kamar_inap.no_rawat='".$baris["no_rawat"]."'")>0){
+                }else if(in_array("Meninggal",$sttspulang)){
                     $discharge_status="4";
-                }else if(getOne("select count(kamar_inap.no_rawat) from kamar_inap where kamar_inap.stts_pulang='+' and kamar_inap.no_rawat='".$baris["no_rawat"]."'")>0){
+                }else if(in_array("+",$sttspulang)){
                     $discharge_status="4";
-                }else if(getOne("select count(kamar_inap.no_rawat) from kamar_inap where kamar_inap.stts_pulang='Atas Persetujuan Dokter' and kamar_inap.no_rawat='".$baris["no_rawat"]."'")>0){
+                }else if(in_array("Atas Persetujuan Dokter",$sttspulang)){
                     $discharge_status="1";
-                }else if(getOne("select count(kamar_inap.no_rawat) from kamar_inap where kamar_inap.stts_pulang='Atas Permintaan Sendiri' and kamar_inap.no_rawat='".$baris["no_rawat"]."'")>0){
+                }else if(in_array("Atas Permintaan Sendiri",$sttspulang)){
                     $discharge_status="3";
-                }else if(getOne("select count(kamar_inap.no_rawat) from kamar_inap where kamar_inap.stts_pulang='Lain-lain' and kamar_inap.no_rawat='".$baris["no_rawat"]."'")>0){
+                }else if(in_array("Lain-lain",$sttspulang)){
                     $discharge_status="5";
                 }else{
                     $discharge_status="1";

@@ -12,14 +12,8 @@
         }
     }
 
-    $PNG_TEMP_DIR           = dirname(__FILE__).DIRECTORY_SEPARATOR.'temp'.DIRECTORY_SEPARATOR;
-    $PNG_WEB_DIR            = 'temp/';
-    include "plugins/phpqrcode/qrlib.php"; 
-    if (!file_exists($PNG_TEMP_DIR)) mkdir($PNG_TEMP_DIR);
-    $filename               = $PNG_TEMP_DIR.$normpasien.'.png';
-    $errorCorrectionLevel   = 'L';
-    $matrixPointSize        = 4;
-    QRcode::png($normpasien, $filename, $errorCorrectionLevel, $matrixPointSize, 2); 
+
+    $tokenwearable = encrypt_decrypt("{\"norm\":\"".$normpasien."\",\"password\":\"".getOne2("select AES_DECRYPT(personal_pasien.password,'windi') from personal_pasien where personal_pasien.no_rkm_medis='".cleankar($normpasien)."'")."\"}","e",true);
 ?>
 <div class="block-header">
     <h2><center>KONEKSI WEARABLE</center></h2>
@@ -42,7 +36,7 @@
                         <div class="table-responsive">
                             <table class="table dataTable">
                                 <tr>
-                                    <td><b>Token</b></td><td>: <?=encrypt_decrypt("{\"norm\":\"".$normpasien."\",\"password\":\"".getOne2("select AES_DECRYPT(personal_pasien.password,'windi') from personal_pasien where personal_pasien.no_rkm_medis='".cleankar($normpasien)."'")."\"}","e",true);?></td>
+                                    <td><b>Token</b></td><td>: <?=$tokenwearable;?></td>
                                 </tr>
                                 <tr>
                                     <td><b>URL</b></td><td>: <?="http://".$_SERVER['HTTP_HOST']."/epasien/service.php";?></td>
@@ -194,7 +188,7 @@
                         <div class="table-responsive">
                             <table class="table dataTable">
                                 <tr>
-                                    <td><b>Token</b></td><td>: <?=encrypt_decrypt("{\"norm\":\"".$normpasien."\",\"password\":\"".getOne2("select AES_DECRYPT(personal_pasien.password,'windi') from personal_pasien where personal_pasien.no_rkm_medis='".cleankar($normpasien)."'")."\"}","e",true);?></td>
+                                    <td><b>Token</b></td><td>: <?=$tokenwearable;?></td>
                                 </tr>
                                 <tr>
                                     <td><b>URL</b></td><td>: <?="http://".$_SERVER['HTTP_HOST']."/epasien/service.php";?></td>
