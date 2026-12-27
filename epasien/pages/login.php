@@ -24,7 +24,9 @@
                             <?php 
                                 $BtnLogin=isset($_POST['BtnLogin'])?$_POST['BtnLogin']:NULL;
                                 if (isset($BtnLogin)) {
-                                    if(@$_SESSION["Capcay"]!= getOne2("select aes_encrypt(".intval($_POST["inputcaptcha"]).",'windi')")){
+                                    $capcay = isset($_SESSION["Capcay"])?$_SESSION["Capcay"]:NULL;
+                                    unset($_SESSION["Capcay"]);
+                                    if(empty($capcay)||($capcay!==preg_replace('/[^0-9]/','',(string)(isset($_POST["inputcaptcha"])?$_POST["inputcaptcha"]:"")))){
                                         echo "<form id=\"appointment-form\" role=\"form\" onsubmit=\"return validasiIsi();\" method=\"post\" action=\"\" enctype=multipart/form-data>
                                                     <div class=\"col-md-12 col-sm-12\">
                                                         <label for=\"norme\">Nomer Rekam Medis</label>
@@ -58,7 +60,6 @@
                                                     </div>
                                                </form>";
                                     }else{
-                                        unset($_SESSION['Capcay']);
                                         $usere      = cleankar($_POST['norme']);
                                         $passworde  = validTeks($_POST['passworde']);
                                         if(strlen($usere)>30){

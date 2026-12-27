@@ -6,12 +6,13 @@
     }
     $norawat       = validTeks4($_POST["norawat"],20);
     $tanggal_masuk = validTeks5($_POST["tanggal_masuk"],20);
-    $img            = $_POST["image"];
+    $img            = isset($_POST["image"])?$_POST["image"]:"";
     $folderPath     = "upload/";
     $image_parts    = explode(";base64,", $img);
-    $image_type_aux = explode("image/", $image_parts[0]);
-    $image_type     = $image_type_aux[1];
-    $image_base64   = base64_decode($image_parts[1]);
+    $image_base64   = isset($image_parts[1])?base64_decode($image_parts[1],true):false;
+    if(($image_base64===false)||(substr($image_base64,0,3)!=="\xFF\xD8\xFF")){
+        exit("<center><br><br><font face='tahoma' size='4' color='#545454'>Gambar belum diambil atau tidak valid, silahkan ulangi ..!!</font></center>");
+    }
     $fileName       = str_replace("/","",$norawat).str_replace(":","",str_replace("-","",str_replace(" ","",$tanggal_masuk))).".jpeg";
     $file           = $folderPath.$fileName;
 

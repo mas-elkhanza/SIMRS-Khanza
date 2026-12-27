@@ -1,4 +1,8 @@
 <?php
+ session_start();
+ if(!isset($_SESSION['ses_admin_kepegawaian'])){
+     exit(header("Location:../../index.php"));
+ }
  include '../../../conf/conf.php';
 ?>
 <html>

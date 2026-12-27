@@ -127,7 +127,7 @@
                 </td>
                 <td width="17%" >Berkas Pengangkatan</td><td width="">:</td>
                 <td width="31%">
-                    <input name="dokumen" class="text2" onkeydown="setDefault(this, document.getElementById('MsgIsi10'));" type=file id="TxtIsi10" value="<?php echo $dokumen;?>" size="40" maxlength="255" accept="image/jpeg,image/jpg"/>
+                    <input name="dokumen" class="text2" onkeydown="setDefault(this, document.getElementById('MsgIsi10'));" type=file id="TxtIsi10" size="40" maxlength="255" accept="image/jpeg,image/jpg"/>
                     <span id="MsgIsi10" style="color:#CC0000; font-size:10px;"></span>
                 </td>
             </tr>                
@@ -216,7 +216,7 @@
                     echo "<tr class='isi'>
                             <td width='70'>
                                 <center>"; ?>
-                                <a href="?act=InputRiwayatPangkat&action=HAPUS&jabatan=<?php print $baris[0] ?>&id=<?php echo $id ?>&berkas=<?php print $baris["berkas"];?>" >[hapus]</a>
+                                <a href="?act=InputRiwayatPangkat&action=HAPUS&jabatan=<?php print $baris[0] ?>&id=<?php echo $id ?>" >[hapus]</a>
                         <?php
                         echo "</center>
                             </td>
@@ -256,8 +256,11 @@
     <?php
         if ($action=="HAPUS") {
             try {
-                unlink($_GET['berkas']);
+                $filehapus = getOne("select riwayat_jabatan.berkas from riwayat_jabatan where id ='".validTeks($_GET['id'])."' and jabatan ='".validTeks($_GET['jabatan'])."'");
                 Hapus(" riwayat_jabatan "," id ='".validTeks($_GET['id'])."' and jabatan ='".validTeks($_GET['jabatan'])."'","?act=InputRiwayatPangkat&action=TAMBAH&id=$id");
+                if((!empty($filehapus))&&is_file($filehapus)){
+                    unlink($filehapus);
+                }
             } catch(mysqli_sql_exception $e) {
                 echo "<b style='color:red'>Gagal menghapus</b>";
             }

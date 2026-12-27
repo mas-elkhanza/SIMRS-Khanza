@@ -95,7 +95,6 @@
                   </div>";
             $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
             if (isset($BtnSimpan)) {
-                $nopermintaan   = validTeks4($_POST["nopermintaan"],20);
                 $diagnosa_kerja = validTeks4($_POST["diagnosa_kerja"],200);
                 $uraian_jawaban = validTeks4($_POST["uraian_jawaban"],800);
                 $tgl            = date("Y-m-d H:i:s");

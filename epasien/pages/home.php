@@ -106,12 +106,13 @@
                             $delay=$delay+0.2;
                         }
                         $_SESSION["dokter"]=$datadokter;
+                        $_SESSION["dokterdelay"]=$delay;
                     }
 
                     echo $_SESSION["dokter"];
                 ?>
                 <div class="col-md-4 col-sm-6">
-                     <div class="wow fadeInUp" data-wow-delay="<?=$delay;?>s">
+                     <div class="wow fadeInUp" data-wow-delay="<?=isset($_SESSION["dokterdelay"])?$_SESSION["dokterdelay"]:0.2;?>s">
                          <br/><br/><br/><br/><center><a href='index.php?act=DokterKami' class="btn btn-warning" >Tampilkan Semua Dokter</a></center>
                      </div>
                 </div>

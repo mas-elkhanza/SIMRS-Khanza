@@ -96,13 +96,16 @@
                     if(!empty($idvalid)){
                         echo"<font size='9'>Anda sudah presensi untuk tanggal ".date('Y-m-d')."</font> <html><head><title></title><meta http-equiv='refresh' content='5;URL=?page=Input'></head><body></body></html>";
                     }elseif((!empty($idpeg))&&(!empty($shift))&&(empty($idvalid))) {
-                        @$img            = $_POST["image"];
-                        @$image_parts    = explode(";base64,", $img);
-                        @$image_type_aux = explode("image/", $image_parts[0]);
-                        @$image_type     = $image_type_aux[1];
-                        @$image_base64   = base64_decode($image_parts[1]);
-                        @$file           = $hariini.$shift.$idpeg.".jpeg";
-                        @file_put_contents($file, $image_base64);
+                        $img            = isset($_POST["image"])?$_POST["image"]:"";
+                        $image_parts    = explode(";base64,", $img);
+                        $image_base64   = isset($image_parts[1])?base64_decode($image_parts[1],true):false;
+                        if(($image_base64===false)||(substr($image_base64,0,3)!=="\xFF\xD8\xFF")){
+                            $image_base64="";
+                        }
+                        $file           = $hariini.$shift.$idpeg.".jpeg";
+                        if($image_base64!==""){
+                            file_put_contents($file, $image_base64);
+                        }
                         $_sqlcek        = "select id, shift, jam_datang, jam_pulang, status, keterlambatan, durasi, photo from temporary_presensi where id='$idpeg'";
                         $hasilcek       = bukaquery($_sqlcek);
                         @$bariscek       = mysqli_fetch_array($hasilcek);  
@@ -110,7 +113,7 @@
                         
                         
                         if(empty($idcek)){
-                            if(empty($img)){
+                            if($image_base64===""){
                                 echo "<font size='9'>Pilih shift dulu !!!!!!!</font>";
                             }else{
                                 Tambah2("temporary_presensi","'$idpeg','$shift',NOW(),NULL,
@@ -120,8 +123,9 @@
                                 echo"<html><head><title></title><meta http-equiv='refresh' content='3;URL=?page=Input'></head><body></body></html>";
                             }                            
                         }elseif(!empty($idcek)){  
-                            $jamdatang=getOne("select jam_jaga.jam_masuk from jam_jaga inner join pegawai on pegawai.departemen=jam_jaga.dep_id where jam_jaga.shift='$shift' and pegawai.id='$idcek'");
-                            $jampulang=getOne("select jam_jaga.jam_pulang from jam_jaga inner join pegawai on pegawai.departemen=jam_jaga.dep_id where jam_jaga.shift='$shift' and pegawai.id='$idcek'");
+                            $barisjamjaga=mysqli_fetch_array(bukaquery("select jam_jaga.jam_masuk,jam_jaga.jam_pulang from jam_jaga inner join pegawai on pegawai.departemen=jam_jaga.dep_id where jam_jaga.shift='$shift' and pegawai.id='$idcek'"));
+                            $jamdatang=isset($barisjamjaga["jam_masuk"])?$barisjamjaga["jam_masuk"]:"";
+                            $jampulang=isset($barisjamjaga["jam_pulang"])?$barisjamjaga["jam_pulang"]:"";
 
                             $jam="now()";
                             if(!empty($jamdatang)){

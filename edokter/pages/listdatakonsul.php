@@ -6,6 +6,9 @@
     if(session_status() == PHP_SESSION_NONE){
         session_start();
     }
+    if(!isset($_SESSION["ses_dokter"])){
+        exit();
+    }
     
     $halaman    = isset($_GET["act"])?$_GET["act"]:NULL;
     $kdDokter   = validTeks4(encrypt_decrypt($_SESSION["ses_dokter"], "d"), 20);

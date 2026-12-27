@@ -2595,7 +2595,6 @@ public final class RMPenilaianTambahanGeriatri extends javax.swing.JDialog {
         KondisiMasuk.setSelectedIndex(0);
         KeteranganKondisiMasuk.setText("");
         Anamnesis.setSelectedIndex(0);
-        DiagnosaMedis.setText("");
         AsalMasuk.setSelectedIndex(0);
         InfeksiTelinga.setSelectedIndex(0);
         Sinus.setSelectedIndex(0);

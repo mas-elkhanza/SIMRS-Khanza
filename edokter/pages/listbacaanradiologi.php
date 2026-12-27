@@ -140,13 +140,12 @@
                   </script>";
             $BtnSimpan = isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
             if(isset($BtnSimpan)){
-                $norawat    = validTeks4($_POST["norawat"],17);
-                $tglperiksa = validTeks4($_POST["tglperiksa"],10);
-                $jam        = validTeks4($_POST["jam"],8);
                 $hasil      = trim(str_replace("\r\n","\n",$_POST["hasil"]));
                 if((!empty($norawat))&&(!empty($tglperiksa))&&(!empty($jam))&&(!empty($hasil))&&(mb_strlen($hasil,"UTF-8")<=5000)){
                     try {
-                        $hasil = mysqli_real_escape_string(bukakoneksi(),$hasil);
+                        $konektor = bukakoneksi();
+                        $hasil    = mysqli_real_escape_string($konektor,$hasil);
+                        mysqli_close($konektor);
                         Tambah3("hasil_radiologi","'$norawat','$tglperiksa','$jam','$hasil'");
                         JSRedirect("index.php?act=HasilRadiologi");
                     } catch(mysqli_sql_exception $e){

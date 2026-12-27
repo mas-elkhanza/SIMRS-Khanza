@@ -30,6 +30,7 @@
                                 "order by resep_obat.tgl_perawatan desc"
                             );
                             while($rsqueryresep = mysqli_fetch_array($queryresep)) {
+                               $iyembaris = encrypt_decrypt("{\"noresep\":\"".$rsqueryresep["no_resep"]."\",\"norawat\":\"".$rsqueryresep["no_rawat"]."\"}","e");
                                echo "<tr>
                                         <td align='center' valign='middle'>".$rsqueryresep["tgl_peresepan"]." ".$rsqueryresep["jam_peresepan"]."</td>
                                         <td align='center' valign='middle'>".$rsqueryresep["no_resep"]."</td>
@@ -37,8 +38,8 @@
                                         <td align='center' valign='middle'>".$rsqueryresep["no_rawat"]."</td>
                                         <td align='center' valign='middle'>".$rsqueryresep["tgl_perawatan"]." ".$rsqueryresep["jam"]."</td>".
                                         ($rsqueryresep["tgl_penyerahan"]=="0000-00-00"?
-                                        "<td align='center' valign='middle'><a href='index.php?act=AmbilPenyerahanResepRalan&iyem=".encrypt_decrypt("{\"noresep\":\"".$rsqueryresep["no_resep"]."\",\"norawat\":\"".$rsqueryresep["no_rawat"]."\"}","e")."' class='btn btn-warning waves-effect'>Ambil</a></td>":
-                                        "<td align='center' valign='middle'><a href='index.php?act=HasilPenyerahanResepRalan&iyem=".encrypt_decrypt("{\"noresep\":\"".$rsqueryresep["no_resep"]."\",\"norawat\":\"".$rsqueryresep["no_rawat"]."\"}","e")."' class='btn btn-danger waves-effect'>Lihat</a></td>").
+                                        "<td align='center' valign='middle'><a href='index.php?act=AmbilPenyerahanResepRalan&iyem=".$iyembaris."' class='btn btn-warning waves-effect'>Ambil</a></td>":
+                                        "<td align='center' valign='middle'><a href='index.php?act=HasilPenyerahanResepRalan&iyem=".$iyembaris."' class='btn btn-danger waves-effect'>Lihat</a></td>").
                                     "</tr>";
                             }
                         ?>

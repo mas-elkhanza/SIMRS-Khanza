@@ -2532,7 +2532,6 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
         KdDokterDikonsuli.setText("");
         NmDokterDikonsuli.setText("");
         DiagnosaKerja.setText("");
-        UraianKonsultasi.setText("");
         NoPermintaanJawaban.setText("");
         JawabanDiagnosaKerja.setText("");
         JawabanKonsultasi.setText("");

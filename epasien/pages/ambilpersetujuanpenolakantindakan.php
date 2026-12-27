@@ -219,16 +219,17 @@
                     if(file_exists("../webapps/persetujuantindakan/pages/upload/".$nopersetujuan."PP.jpeg")){
                         @unlink("../webapps/persetujuantindakan/pages/upload/".$nopersetujuan."PP.jpeg");
                     }
-                    $img               = $_POST["image"];
+                    $img               = isset($_POST["image"])?$_POST["image"]:"";
                     $folderPath        = "../webapps/persetujuantindakan/pages/upload/";
                     $image_parts       = explode(";base64,", $img);
-                    $image_type_aux    = explode("image/", $image_parts[0]);
-                    $image_type        = $image_type_aux[1];
-                    $image_base64      = base64_decode($image_parts[1]);
+                    $image_base64      = isset($image_parts[1])?base64_decode($image_parts[1],true):false;
+                    if(($image_base64===false)||(substr($image_base64,0,3)!=="\xFF\xD8\xFF")){
+                        $image_base64      = "";
+                    }
                     $fileName          = $nopersetujuan."PP.jpeg";
                     $file              = $folderPath . $fileName;
 
-                    if(file_put_contents($file, $image_base64)){
+                    if(($image_base64!=="")&&file_put_contents($file, $image_base64)){
                         if(file_exists("../webapps/persetujuantindakan/pages/upload/".$nopersetujuan."PP.jpeg")){
                             try{
                                 if(Tambah3("bukti_persetujuan_penolakan_tindakan_penerimainformasi","'".$nopersetujuan."','pages/upload/$fileName'")){
@@ -351,16 +352,17 @@
                     if(file_exists("../webapps/persetujuantindakan/pages/upload/".$nopersetujuan."SK.jpeg")){
                         @unlink("../webapps/persetujuantindakan/pages/upload/".$nopersetujuan."SK.jpeg");
                     }
-                    $img               = $_POST["image"];
+                    $img               = isset($_POST["image"])?$_POST["image"]:"";
                     $folderPath        = "../webapps/persetujuantindakan/pages/upload/";
                     $image_parts       = explode(";base64,", $img);
-                    $image_type_aux    = explode("image/", $image_parts[0]);
-                    $image_type        = $image_type_aux[1];
-                    $image_base64      = base64_decode($image_parts[1]);
+                    $image_base64      = isset($image_parts[1])?base64_decode($image_parts[1],true):false;
+                    if(($image_base64===false)||(substr($image_base64,0,3)!=="\xFF\xD8\xFF")){
+                        $image_base64      = "";
+                    }
                     $fileName          = $nopersetujuan."SK.jpeg";
                     $file              = $folderPath . $fileName;
 
-                    if(file_put_contents($file, $image_base64)){
+                    if(($image_base64!=="")&&file_put_contents($file, $image_base64)){
                         if(file_exists("../webapps/persetujuantindakan/pages/upload/".$nopersetujuan."SK.jpeg")){
                             try{
                                 if(Tambah3("bukti_persetujuan_penolakan_tindakan_saksikeluarga","'".$nopersetujuan."','pages/upload/$fileName'")){

@@ -1710,7 +1710,6 @@ public final class SuratKeteranganBerobat extends javax.swing.JDialog {
                     TanggalJamPeriksa.setText(rs.getString("tgl_registrasi")+" "+rs.getString("jam_reg"));
                     KodeDokter.setText(rs.getString("kd_dokter"));
                     NamaDokter.setText(rs.getString("nm_dokter"));
-                    Poli.setText(rs.getString("nm_poli"));
                 }
             } catch (Exception e) {
                 System.out.println("Notif : "+e);
@@ -1738,7 +1737,6 @@ public final class SuratKeteranganBerobat extends javax.swing.JDialog {
         KodeDokter.setText(kddokter);
         NamaDokter.setText(nmdokter);
         TanggalJamPeriksa.setText(tanggal);
-        Poli.setText(poli);
         ChkInput.setSelected(true);
         isForm();
         runBackground(() ->tampil());

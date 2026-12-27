@@ -9,8 +9,8 @@
     $iyem         = trim(isset($_GET['iyem']))?trim($_GET['iyem']):NULL;
     $iyem         = json_decode(encrypt_decrypt($iyem,"d"),true); 
     if (isset($iyem["no_rkm_medis"])) {
-        $nm_pasien    = $iyem["nm_pasien"];
-        $no_rkm_medis = $iyem["no_rkm_medis"];
+        $nm_pasien    = validTeks(isset($iyem["nm_pasien"])?$iyem["nm_pasien"]:"");
+        $no_rkm_medis = validTeks($iyem["no_rkm_medis"]);
     }else{
         exit(header("Location:../index.php"));
     }

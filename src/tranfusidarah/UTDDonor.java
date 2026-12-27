@@ -3256,6 +3256,11 @@ public final class UTDDonor extends javax.swing.JDialog {
         NmPetugas.setText("");
         KdPetugas2.setText("");
         NmPetugas2.setText("");
+        HBSAg.setSelectedIndex(0);
+        HCV.setSelectedIndex(0);
+        HIV.setSelectedIndex(0);
+        Spilis.setSelectedIndex(0);
+        Malaria.setSelectedIndex(0);
         NomorDonor.requestFocus();        
         Valid.autoNomer3("select ifnull(MAX(CONVERT(RIGHT(no_donor,4),signed)),0) from utd_donor where tanggal like '%"+Valid.SetTgl(Tanggal.getSelectedItem()+"").substring(0,7)+"%'",dateformat.format(Tanggal.getDate()).substring(0,7)+"/UTD",4,NomorDonor); 
     }

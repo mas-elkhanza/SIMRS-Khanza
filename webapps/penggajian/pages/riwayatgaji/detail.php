@@ -127,7 +127,7 @@
                 </td>
                 <td width="17%" >Berkas Naik Gaji</td><td width="">:</td>
                 <td width="31%">
-                    <input name="dokumen" class="text2" onkeydown="setDefault(this, document.getElementById('MsgIsi9'));" type=file id="TxtIsi9" value="<?php echo $dokumen;?>" size="40" maxlength="255" accept="image/jpeg,image/jpg"/>
+                    <input name="dokumen" class="text2" onkeydown="setDefault(this, document.getElementById('MsgIsi9'));" type=file id="TxtIsi9" size="40" maxlength="255" accept="image/jpeg,image/jpg"/>
                     <span id="MsgIsi9" style="color:#CC0000; font-size:10px;"></span>
                 </td>
             </tr>            
@@ -208,7 +208,7 @@
                     echo "<tr class='isi'>
                             <td width='70'>
                                 <center>
-                                   <a href=?act=InputRiwayatGaji&action=HAPUS&gapok=".$baris[1]."&id=".$id."&berkas=".$baris["berkas"].">[hapus]</a>
+                                   <a href=?act=InputRiwayatGaji&action=HAPUS&gapok=".$baris[1]."&id=".$id.">[hapus]</a>
                                 </center>
                             </td>
                             <td>$baris[0]</td>
@@ -246,8 +246,11 @@
     <?php
         if ($action=="HAPUS") {
             try {
-                unlink($_GET['berkas']);
+                $filehapus = getOne("select riwayat_naik_gaji.berkas from riwayat_naik_gaji where id ='".validTeks($_GET['id'])."' and gapok ='". validTeks($_GET['gapok'])."'");
                 Hapus(" riwayat_naik_gaji "," id ='".validTeks($_GET['id'])."' and gapok ='". validTeks($_GET['gapok'])."'","?act=InputRiwayatGaji&action=TAMBAH&id=$id");
+                if((!empty($filehapus))&&is_file($filehapus)){
+                    unlink($filehapus);
+                }
             } catch(mysqli_sql_exception $e) {
                 echo "<b style='color:red'>Gagal menghapus</b>";
             }

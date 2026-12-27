@@ -33,15 +33,18 @@
                      $baru=0;
                      $total=0;
                      while($baris = mysqli_fetch_array($hasil)) { 
-                                       $lama=$lama+getOne("select count(reg_periksa.no_rawat) from reg_periksa where reg_periksa.kd_dokter='$baris[0]' and reg_periksa.tgl_registrasi between '$tanggal1' and '$tanggal2' and reg_periksa.stts_daftar='Lama'");
-                                       $baru=$baru+getOne("select count(reg_periksa.no_rawat) from reg_periksa where reg_periksa.kd_dokter='$baris[0]' and reg_periksa.tgl_registrasi between '$tanggal1' and '$tanggal2' and reg_periksa.stts_daftar='Baru'");
-                                       $total=$total+getOne("select count(reg_periksa.no_rawat) from reg_periksa where reg_periksa.kd_dokter='$baris[0]' and reg_periksa.tgl_registrasi between '$tanggal1' and '$tanggal2'");
+                                       $jlama = getOne("select count(reg_periksa.no_rawat) from reg_periksa where reg_periksa.kd_dokter='$baris[0]' and reg_periksa.tgl_registrasi between '$tanggal1' and '$tanggal2' and reg_periksa.stts_daftar='Lama'");
+                                       $lama=$lama+$jlama;
+                                       $jbaru = getOne("select count(reg_periksa.no_rawat) from reg_periksa where reg_periksa.kd_dokter='$baris[0]' and reg_periksa.tgl_registrasi between '$tanggal1' and '$tanggal2' and reg_periksa.stts_daftar='Baru'");
+                                       $baru=$baru+$jbaru;
+                                       $jtotal = getOne("select count(reg_periksa.no_rawat) from reg_periksa where reg_periksa.kd_dokter='$baris[0]' and reg_periksa.tgl_registrasi between '$tanggal1' and '$tanggal2'");
+                                       $total=$total+$jtotal;
                        echo "<tr class='isi15'>
                                <td>$i &nbsp;</td>
                                <td>".$baris[1]." &nbsp;</td>
-                               <td>".getOne("select count(reg_periksa.no_rawat) from reg_periksa where reg_periksa.kd_dokter='$baris[0]' and reg_periksa.tgl_registrasi between '$tanggal1' and '$tanggal2' and reg_periksa.stts_daftar='Lama'")." &nbsp;</td>
-                               <td>".getOne("select count(reg_periksa.no_rawat) from reg_periksa where reg_periksa.kd_dokter='$baris[0]' and reg_periksa.tgl_registrasi between '$tanggal1' and '$tanggal2' and reg_periksa.stts_daftar='Baru'")." &nbsp;</td>
-                               <td>".getOne("select count(reg_periksa.no_rawat) from reg_periksa where reg_periksa.kd_dokter='$baris[0]' and reg_periksa.tgl_registrasi between '$tanggal1' and '$tanggal2'")." &nbsp;</td>
+                               <td>".$jlama." &nbsp;</td>
+                               <td>".$jbaru." &nbsp;</td>
+                               <td>".$jtotal." &nbsp;</td>
                              </tr>";$i++;
                                           }    
                        echo "

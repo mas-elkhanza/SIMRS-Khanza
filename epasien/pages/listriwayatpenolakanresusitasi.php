@@ -32,6 +32,7 @@
                                 "where reg_periksa.no_rkm_medis='".cleankar(encrypt_decrypt($_SESSION["ses_pasien"],"d"))."' order by surat_penolakan_resusitasi.tanggal desc"
                             );
                             while($rsqueryperiksa = mysqli_fetch_array($queryperiksa)) {
+                               $iyembaris = encrypt_decrypt("{\"nopersetujuan\":\"".$rsqueryperiksa["no_pernyataan"]."\",\"photo\":\"".$rsqueryperiksa["photo"]."\",\"photo2\":\"".$rsqueryperiksa["photo2"]."\"}","e");
                                echo "<tr>
                                         <td align='center' valign='middle'>".$rsqueryperiksa["tanggalperiksa"]."</td>
                                         <td align='center' valign='middle'>".$rsqueryperiksa["no_pernyataan"]."</td>
@@ -39,8 +40,8 @@
                                         <td align='center' valign='middle'>".$rsqueryperiksa["hubungan_pembuat_pernyataan"]."</td>
                                         <td align='center' valign='middle'>".$rsqueryperiksa["saksi_keluarga"]."</td>".
                                         (($rsqueryperiksa["photo"]=="")||(($rsqueryperiksa["photo2"]==""))?
-                                        "<td align='center' valign='middle'><a href='index.php?act=AmbilPenolakanResusitasi&iyem=".encrypt_decrypt("{\"nopersetujuan\":\"".$rsqueryperiksa["no_pernyataan"]."\",\"photo\":\"".$rsqueryperiksa["photo"]."\",\"photo2\":\"".$rsqueryperiksa["photo2"]."\"}","e")."' class='btn btn-warning waves-effect'>Ambil</a></td>":
-                                        "<td align='center' valign='middle'><a href='index.php?act=HasilPenolakanResusitasi&iyem=".encrypt_decrypt("{\"nopersetujuan\":\"".$rsqueryperiksa["no_pernyataan"]."\",\"photo\":\"".$rsqueryperiksa["photo"]."\",\"photo2\":\"".$rsqueryperiksa["photo2"]."\"}","e")."' class='btn btn-danger waves-effect'>Lihat</a></td>").
+                                        "<td align='center' valign='middle'><a href='index.php?act=AmbilPenolakanResusitasi&iyem=".$iyembaris."' class='btn btn-warning waves-effect'>Ambil</a></td>":
+                                        "<td align='center' valign='middle'><a href='index.php?act=HasilPenolakanResusitasi&iyem=".$iyembaris."' class='btn btn-danger waves-effect'>Lihat</a></td>").
                                     "</tr>";
                             }
                         ?>

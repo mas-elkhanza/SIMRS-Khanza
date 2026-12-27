@@ -2,11 +2,12 @@
     if(strpos($_SERVER['REQUEST_URI'],"pages")){
         exit(header("Location:../index.php"));
     }
+    $normpasien = encrypt_decrypt($_SESSION["ses_pasien"],"d");
 
     if(isset($_GET['iyem'])){
         $json = json_decode(encrypt_decrypt($_GET['iyem'],"d"),true);
         if(isset($json["tanggalhapus"]) && isset($json["itemhapus"])){
-            $normhapus = cleankar(encrypt_decrypt($_SESSION["ses_pasien"],"d"));
+            $normhapus = cleankar($normpasien);
             Hapus2("pasien_wearable","no_rkm_medis='$normhapus' and tanggal='".validTeks4($json["tanggalhapus"],20)."' and item='".validTeks4($json["itemhapus"],40)."'");
         }
     }
@@ -15,10 +16,10 @@
     $PNG_WEB_DIR            = 'temp/';
     include "plugins/phpqrcode/qrlib.php"; 
     if (!file_exists($PNG_TEMP_DIR)) mkdir($PNG_TEMP_DIR);
-    $filename               = $PNG_TEMP_DIR.encrypt_decrypt($_SESSION["ses_pasien"],"d").'.png';
+    $filename               = $PNG_TEMP_DIR.$normpasien.'.png';
     $errorCorrectionLevel   = 'L';
     $matrixPointSize        = 4;
-    QRcode::png(encrypt_decrypt($_SESSION["ses_pasien"],"d"), $filename, $errorCorrectionLevel, $matrixPointSize, 2); 
+    QRcode::png($normpasien, $filename, $errorCorrectionLevel, $matrixPointSize, 2); 
 ?>
 <div class="block-header">
     <h2><center>KONEKSI WEARABLE</center></h2>
@@ -41,7 +42,7 @@
                         <div class="table-responsive">
                             <table class="table dataTable">
                                 <tr>
-                                    <td><b>Token</b></td><td>: <?=encrypt_decrypt("{\"norm\":\"".encrypt_decrypt($_SESSION["ses_pasien"],"d")."\",\"password\":\"".getOne2("select AES_DECRYPT(personal_pasien.password,'windi') from personal_pasien where personal_pasien.no_rkm_medis='".cleankar(encrypt_decrypt($_SESSION["ses_pasien"],"d"))."'")."\"}","e",true);?></td>
+                                    <td><b>Token</b></td><td>: <?=encrypt_decrypt("{\"norm\":\"".$normpasien."\",\"password\":\"".getOne2("select AES_DECRYPT(personal_pasien.password,'windi') from personal_pasien where personal_pasien.no_rkm_medis='".cleankar($normpasien)."'")."\"}","e",true);?></td>
                                 </tr>
                                 <tr>
                                     <td><b>URL</b></td><td>: <?="http://".$_SERVER['HTTP_HOST']."/epasien/service.php";?></td>
@@ -193,7 +194,7 @@
                         <div class="table-responsive">
                             <table class="table dataTable">
                                 <tr>
-                                    <td><b>Token</b></td><td>: <?=encrypt_decrypt("{\"norm\":\"".encrypt_decrypt($_SESSION["ses_pasien"],"d")."\",\"password\":\"".getOne2("select AES_DECRYPT(personal_pasien.password,'windi') from personal_pasien where personal_pasien.no_rkm_medis='".cleankar(encrypt_decrypt($_SESSION["ses_pasien"],"d"))."'")."\"}","e",true);?></td>
+                                    <td><b>Token</b></td><td>: <?=encrypt_decrypt("{\"norm\":\"".$normpasien."\",\"password\":\"".getOne2("select AES_DECRYPT(personal_pasien.password,'windi') from personal_pasien where personal_pasien.no_rkm_medis='".cleankar($normpasien)."'")."\"}","e",true);?></td>
                                 </tr>
                                 <tr>
                                     <td><b>URL</b></td><td>: <?="http://".$_SERVER['HTTP_HOST']."/epasien/service.php";?></td>
@@ -285,7 +286,7 @@
                                 </thead>
                                 <tbody>
                                 <?php 
-                                    $queryriwayat = bukaquery("select pasien_wearable.tanggal,pasien_wearable.item,pasien_wearable.nilai,pasien_wearable.satuan,pasien_wearable.status from pasien_wearable where pasien_wearable.no_rkm_medis='".cleankar(encrypt_decrypt($_SESSION["ses_pasien"],"d"))."' order by pasien_wearable.tanggal desc limit 1000");
+                                    $queryriwayat = bukaquery("select pasien_wearable.tanggal,pasien_wearable.item,pasien_wearable.nilai,pasien_wearable.satuan,pasien_wearable.status from pasien_wearable where pasien_wearable.no_rkm_medis='".cleankar($normpasien)."' order by pasien_wearable.tanggal desc limit 1000");
                                     while($rsqueryriwayat = mysqli_fetch_array($queryriwayat)) {
                                         $keterangan = $rsqueryriwayat["status"];
                                         if($keterangan===null){
@@ -310,7 +311,7 @@
                             </table>
                         </div>
                         <?php
-                            $normgrafik = cleankar(encrypt_decrypt($_SESSION["ses_pasien"],"d"));
+                            $normgrafik = cleankar($normpasien);
                             $daftaritem = array();
                             $queryitem  = bukaquery("select distinct pasien_wearable.item,pasien_wearable.satuan from pasien_wearable where pasien_wearable.no_rkm_medis='$normgrafik' order by pasien_wearable.item");
                             while($rsqueryitem = mysqli_fetch_array($queryitem)) {

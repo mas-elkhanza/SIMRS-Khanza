@@ -30,6 +30,7 @@
                                 "order by transfer_pasien_antar_ruang.tanggal_masuk desc"
                             );
                             while($rsqueryperiksa = mysqli_fetch_array($queryperiksa)) {
+                               $iyembaris = encrypt_decrypt("{\"norawat\":\"".$rsqueryperiksa["no_rawat"]."\",\"tanggal\":\"".$rsqueryperiksa["tanggal_masuk"]."\"}","e");
                                echo "<tr>
                                         <td align='center' valign='middle'>".$rsqueryperiksa["tanggal"]."</td>
                                         <td align='center' valign='middle'>".$rsqueryperiksa["no_rawat"]."</td>
@@ -37,8 +38,8 @@
                                         <td align='center' valign='middle'>".$rsqueryperiksa["nama_menyetujui"]."</td>
                                         <td align='center' valign='middle'>".$rsqueryperiksa["diagnosa_utama"]."</td>".
                                         (getOne2("select count(bukti_persetujuan_transfer_pasien_antar_ruang.no_rawat) from bukti_persetujuan_transfer_pasien_antar_ruang where bukti_persetujuan_transfer_pasien_antar_ruang.no_rawat='".$rsqueryperiksa["no_rawat"]."' and bukti_persetujuan_transfer_pasien_antar_ruang.tanggal_masuk='".$rsqueryperiksa["tanggal_masuk"]."'")==0?
-                                        "<td align='center' valign='middle'><a href='index.php?act=AmbilPersetujuanTransferAntarRuang&iyem=".encrypt_decrypt("{\"norawat\":\"".$rsqueryperiksa["no_rawat"]."\",\"tanggal\":\"".$rsqueryperiksa["tanggal_masuk"]."\"}","e")."' class='btn btn-warning waves-effect'>Ambil</a></td>":
-                                        "<td align='center' valign='middle'><a href='index.php?act=HasilPersetujuanTransferAntarRuang&iyem=".encrypt_decrypt("{\"norawat\":\"".$rsqueryperiksa["no_rawat"]."\",\"tanggal\":\"".$rsqueryperiksa["tanggal_masuk"]."\"}","e")."' class='btn btn-danger waves-effect'>Lihat</a></td>").
+                                        "<td align='center' valign='middle'><a href='index.php?act=AmbilPersetujuanTransferAntarRuang&iyem=".$iyembaris."' class='btn btn-warning waves-effect'>Ambil</a></td>":
+                                        "<td align='center' valign='middle'><a href='index.php?act=HasilPersetujuanTransferAntarRuang&iyem=".$iyembaris."' class='btn btn-danger waves-effect'>Lihat</a></td>").
                                     "</tr>";
                             }
                         ?>

@@ -29,14 +29,15 @@
                                 "where reg_periksa.no_rkm_medis='".cleankar(encrypt_decrypt($_SESSION["ses_pasien"],"d"))."' order by layanan_kedokteran_fisik_rehabilitasi.tanggal desc"
                             );
                             while($rsqueryperiksa = mysqli_fetch_array($queryperiksa)) {
+                               $iyembaris = encrypt_decrypt("{\"norawat\":\"".$rsqueryperiksa["no_rawat"]."\"}","e");
                                echo "<tr>
                                         <td align='center' valign='middle'>".$rsqueryperiksa["tanggal"]."</td>
                                         <td align='center' valign='middle'>".$rsqueryperiksa["no_rawat"]."</td>
                                         <td align='center' valign='middle'>".$rsqueryperiksa["diagnosa_medis"]."</td>
                                         <td align='center' valign='middle'>".$rsqueryperiksa["nm_dokter"]."</td>".
                                         (getOne2("select count(bukti_layanan_kedokteran_fisik_rehabilitasi.no_rawat) from bukti_layanan_kedokteran_fisik_rehabilitasi where bukti_layanan_kedokteran_fisik_rehabilitasi.no_rawat='".$rsqueryperiksa["no_rawat"]."'")==0?
-                                        "<td align='center' valign='middle'><a href='index.php?act=AmbilBuktiPelayananRehabilitasi&iyem=".encrypt_decrypt("{\"norawat\":\"".$rsqueryperiksa["no_rawat"]."\"}","e")."' class='btn btn-warning waves-effect'>Ambil</a></td>":
-                                        "<td align='center' valign='middle'><a href='index.php?act=HasilBuktiPelayananRehabilitasi&iyem=".encrypt_decrypt("{\"norawat\":\"".$rsqueryperiksa["no_rawat"]."\"}","e")."' class='btn btn-danger waves-effect'>Lihat</a></td>").
+                                        "<td align='center' valign='middle'><a href='index.php?act=AmbilBuktiPelayananRehabilitasi&iyem=".$iyembaris."' class='btn btn-warning waves-effect'>Ambil</a></td>":
+                                        "<td align='center' valign='middle'><a href='index.php?act=HasilBuktiPelayananRehabilitasi&iyem=".$iyembaris."' class='btn btn-danger waves-effect'>Lihat</a></td>").
                                     "</tr>";
                             }
                         ?>

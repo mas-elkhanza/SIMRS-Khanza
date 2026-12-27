@@ -1466,7 +1466,7 @@ private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                                             nokunjungan,"true",Sequel.cariIsi("select kode_brng_pcare from maping_obat_pcare where kode_brng=?",tbDetailObatRacikan.getValueAt(i,1).toString()),
                                             signa1,signa2,""+Double.parseDouble(tbDetailObatRacikan.getValueAt(i,10).toString()),""+Double.parseDouble(tbDetailObatRacikan.getValueAt(i,10).toString()),"",TNoRw.getText(),
                                             Valid.SetTgl(DTPTgl.getSelectedItem()+""),cmbJam.getSelectedItem()+":"+cmbMnt.getSelectedItem()+":"+cmbDtk.getSelectedItem(),
-                                            tbDetailObatRacikan.getValueAt(i,1).toString(),tbDetailObatRacikan.getValueAt(i,16).toString(),tbObat.getValueAt(i,17).toString()
+                                            tbDetailObatRacikan.getValueAt(i,1).toString(),tbDetailObatRacikan.getValueAt(i,16).toString(),tbDetailObatRacikan.getValueAt(i,17).toString()
                                         );
                                     }
                                 }else{
@@ -3672,7 +3672,7 @@ private void JeniskelasKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:even
                     nobatch[z]=tbDetailObatRacikan.getValueAt(i,16).toString();
                     nofaktur[z]=tbDetailObatRacikan.getValueAt(i,17).toString();
                     try {
-                        kadaluarsa[z]=tbObat.getValueAt(i,18).toString();
+                        kadaluarsa[z]=tbDetailObatRacikan.getValueAt(i,18).toString();
                     } catch (Exception e) {
                         kadaluarsa[z]="0000-00-00";
                     }

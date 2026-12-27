@@ -614,8 +614,6 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
         NoTagihan.setText("");
         KdPeg.setText("");
         NmPeg.setText("");
-        KdPeg.setText("");
-        NmPeg.setText("");
         runBackground(() ->tampil());
     }//GEN-LAST:event_BtnAllActionPerformed
 

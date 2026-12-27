@@ -27,9 +27,7 @@
     $sqlinjectionchars = array("=","-","'","\"","+"); //tambah sendiri
 
     function cleankar($dirty){
-	$konektor=bukakoneksi();
-	$clean = mysqli_real_escape_string($konektor,$dirty);	
-	mysqli_close($konektor);
+	$clean = strtr($dirty??"",array("\0"=>"0","\n"=>"n","\r"=>"r","\x1a"=>"Z"));
 	return preg_replace('/[^a-zA-Z0-9\s_,@. ]/', '',$clean);
     }
     
@@ -40,7 +38,7 @@
     }
     
     function validTeks($data){
-        $save=str_replace("'","",$data);
+        $save=str_replace("'","",$data??"");
         $save=str_replace("\\","",$save);
         $save=str_replace(";","",$save);
         $save=str_replace("`","",$save);
@@ -93,7 +91,7 @@
     }
     
     function validTeks2($data){
-        $save=str_replace("'","",$data);
+        $save=str_replace("'","",$data??"");
         $save=str_replace("\\","",$save);
         $save=str_replace(";","",$save);
         $save=str_replace("`","",$save);
@@ -145,7 +143,7 @@
     }
     
     function validTeks3($data){
-        $save=str_replace("'","",$data);
+        $save=str_replace("'","",$data??"");
         $save=str_replace("\\","",$save);
         $save=str_replace(";","",$save);
         $save=str_replace("`","",$save);
@@ -197,10 +195,10 @@
     
     function validTeks4($data,$panjang){
         $save="";
-        if(strlen($data)>$panjang){
+        if(strlen($data??"")>$panjang){
             header('Location: https://www.google.com');
         }else{
-            $save=str_replace("'","",$data);
+            $save=str_replace("'","",$data??"");
             $save=str_replace("\\","",$save);
             $save=str_replace(";","",$save);
             $save=str_replace("`","",$save);
@@ -255,10 +253,10 @@
     
     function validTeks5($data,$panjang){
         $save="";
-        if(strlen($data)>$panjang){
+        if(strlen($data??"")>$panjang){
             header('Location: https://www.google.com');
         }else{
-            $save=str_replace("'","",$data);
+            $save=str_replace("'","",$data??"");
             $save=str_replace("\\","",$save);
             $save=str_replace(";","",$save);
             $save=str_replace("`","",$save);
@@ -312,10 +310,10 @@
     
     function validTeks6($data,$panjang){
         $save="";
-        if(strlen($data)>$panjang){
+        if(strlen($data??"")>$panjang){
             header('Location: https://www.google.com');
         }else{
-            $save=str_replace("'","",$data);
+            $save=str_replace("'","",$data??"");
             $save=str_replace("\\","",$save);
             $save=str_replace(";","",$save);
             $save=str_replace("`","",$save);
@@ -366,10 +364,10 @@
     
     function validTeks7($data,$panjang){
         $save="";
-        if(strlen($data)>$panjang){
+        if(strlen($data??"")>$panjang){
             header('Location: https://www.google.com');
         }else{
-            $save=str_replace("'","",$data);
+            $save=str_replace("'","",$data??"");
             $save=str_replace("\\","",$save);
             $save=str_replace(";","",$save);
             $save=str_replace("`","",$save);
@@ -422,10 +420,10 @@
     
     function validTeks8($data,$panjang){
         $save="";
-        if(strlen($data)>$panjang){
+        if(strlen($data??"")>$panjang){
             header('Location: https://www.google.com');
         }else{
-            $save=str_replace("'","",$data);
+            $save=str_replace("'","",$data??"");
             $save=str_replace("\\","",$save);
             $save=str_replace(";","",$save);
             $save=str_replace("`","",$save);
@@ -475,10 +473,10 @@
     
     function validTeks9($data,$panjang){
         $save="";
-        if(strlen($data)>$panjang){
+        if(strlen($data??"")>$panjang){
             header('Location: https://www.google.com');
         }else{
-            $save=str_replace("'","",$data);
+            $save=str_replace("'","",$data??"");
             $save=str_replace("\\","",$save);
             $save=str_replace(";","",$save);
             $save=str_replace("`","",$save);
@@ -754,12 +752,6 @@
          echo"<html><head><title></title><meta http-equiv='refresh' content='0;URL=$url'></head><body></body></html>";
     }
 
-    function JurusKibasNaga(){
-        $id	= $_SERVER['REMOTE_ADDR'];
-        $sql = bukaquery("DELETE FROM tmp WHERE ID='$id'");
-        return $sql;
-    }
-
 
     function konversiTgl($tanggal){
         list($thn,$bln,$tgl)=explode('-',$tanggal);
@@ -793,19 +785,19 @@
     }
 
     function formatDuit($duit){
-        return "Rp. ".number_format($duit,0,",",".").",-";
+        return "Rp. ".number_format((float)$duit,0,",",".").",-";
     }
         
     function formatDuit2($duit){
-        return @number_format($duit,0,",",".")."";
+        return ($duit==="")?"":number_format((float)$duit,0,",",".")."";
     }
         
     function formatDec($duit){
-        return round($duit);
+        return round((float)$duit);
     }
         
     function formatRound($duit){
-        return str_replace(".",",",round($duit,5));
+        return str_replace(".",",",round((float)$duit,5));
     }
 
     function JumlahBaris($result) {
@@ -1043,7 +1035,7 @@
                 $output = base64_encode(openssl_encrypt($string, $encrypt_method, $key, 0, $iv));
                 break;
              case "d":
-                $output = openssl_decrypt(base64_decode($string), $encrypt_method, $key, 0, $iv);
+                $output = openssl_decrypt(base64_decode((string)$string), $encrypt_method, $key, 0, $iv);
                 break;
         }
         
@@ -1063,11 +1055,12 @@
     }
     
     function Terbilang($x){
+        $x    = abs((int)$x);
         $abil = array("", "satu", "dua", "tiga", "empat", "lima", "enam", "tujuh", "delapan", "sembilan", "sepuluh", "sebelas");
         if ($x < 12)
           return " " . $abil[$x];
         elseif ($x < 20)
-          return Terbilang($x - 10) . "belas";
+          return Terbilang($x - 10) . " belas";
         elseif ($x < 100)
           return Terbilang($x / 10) . " puluh" . Terbilang($x % 10);
         elseif ($x < 200)
@@ -1080,6 +1073,8 @@
           return Terbilang($x / 1000) . " ribu" . Terbilang($x % 1000);
         elseif ($x < 1000000000)
           return Terbilang($x / 1000000) . " juta" . Terbilang($x % 1000000);
+        else
+          return Terbilang($x / 1000000000) . " milyar" . Terbilang($x % 1000000000);
     }
         
 ?>

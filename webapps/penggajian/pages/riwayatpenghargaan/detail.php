@@ -90,7 +90,7 @@
                 </td>
                 <td width="17%" >Sertifikat/Piagam Penghargaan</td><td width="">:</td>
                 <td width="31%">
-                    <input name="dokumen" class="text2" onkeydown="setDefault(this, document.getElementById('MsgIsi6'));" type=file id="TxtIsi6" value="<?php echo $dokumen;?>" size="40" maxlength="255" accept="image/jpeg,image/jpg"/>
+                    <input name="dokumen" class="text2" onkeydown="setDefault(this, document.getElementById('MsgIsi6'));" type=file id="TxtIsi6" size="40" maxlength="255" accept="image/jpeg,image/jpg"/>
                     <span id="MsgIsi6" style="color:#CC0000; font-size:10px;"></span>
                 </td>
             </tr>
@@ -166,7 +166,7 @@
                     echo "<tr class='isi'>
                             <td width='70'>
                                 <center>
-                                    <a href=?act=InputRiwayatPenghargaan&action=HAPUS&tanggal=".$baris["tanggal"]."&nama_penghargaan=".$baris["nama_penghargaan"]."&id=".$id."&berkas=".$baris["berkas"].">[hapus]</a>
+                                    <a href=?act=InputRiwayatPenghargaan&action=HAPUS&tanggal=".$baris["tanggal"]."&nama_penghargaan=".$baris["nama_penghargaan"]."&id=".$id.">[hapus]</a>
                                 </center>
                             </td>
                             <td>$baris[0]</td>
@@ -199,8 +199,11 @@
     <?php
         if ($action=="HAPUS") {
             try {
-                unlink($_GET['berkas']);
+                $filehapus = getOne("select riwayat_penghargaan.berkas from riwayat_penghargaan where id ='".validTeks($_GET['id'])."' and tanggal ='".validTeks($_GET['tanggal'])."' and nama_penghargaan ='".validTeks($_GET['nama_penghargaan'])."'");
                 Hapus(" riwayat_penghargaan "," id ='".validTeks($_GET['id'])."' and tanggal ='".validTeks($_GET['tanggal'])."' and nama_penghargaan ='".validTeks($_GET['nama_penghargaan'])."'","?act=InputRiwayatPenghargaan&action=TAMBAH&id=$id");
+                if((!empty($filehapus))&&is_file($filehapus)){
+                    unlink($filehapus);
+                }
             } catch(mysqli_sql_exception $e) {
                 echo "<b style='color:red'>Gagal menghapus</b>";
             }

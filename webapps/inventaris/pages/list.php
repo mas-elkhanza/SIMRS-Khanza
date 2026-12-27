@@ -10,8 +10,7 @@
         <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
                 $action             = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $no_inventaris      = validTeks4(str_replace("_"," ",$_GET['no_inventaris']),30);
-                $gambar             = validTeks(str_replace("_"," ",isset($_GET['gambar']))?str_replace("_"," ",isset($_GET['gambar'])):NULL);
+                $no_inventaris      = validTeks4(str_replace("_"," ",isset($_GET['no_inventaris'])?$_GET['no_inventaris']:""),30);
                 echo "<input type=hidden name=no_inventaris value=$no_inventaris>
                       <input type=hidden name=action value=$action>";
             ?>
@@ -24,7 +23,7 @@
                     <tr class="head">
                         <td width="31%" >File/Gambar</td><td width="">:</td>
                         <td width="67%">
-                            <input name="gambar" class="text" onkeydown="setDefault(this, document.getElementById('MsgIsi1'));" type=file id="TxtIsi1" value="<?php echo $gambar;?>" size="50" maxlength="500" accept="image/jpeg,image/jpg"/>
+                            <input name="gambar" class="text" onkeydown="setDefault(this, document.getElementById('MsgIsi1'));" type=file id="TxtIsi1" size="50" maxlength="500" accept="image/jpeg,image/jpg"/>
                             <span id="MsgIsi1" style="color:#CC0000; font-size:10px;"></span>
                         </td>
                     </tr>        
@@ -81,7 +80,7 @@
                       echo "<tr class='isi'>
                                 <td valign='Top' align='center'>
                                     <center>"; ?>
-                                    <a href="?act=List&action=HAPUS&no_inventaris=<?php print $baris["no_inventaris"] ?>&gambar=<?php print $baris["photo"] ?>" >[hapus]</a>
+                                    <a href="?act=List&action=HAPUS&no_inventaris=<?php print $baris["no_inventaris"] ?>" >[hapus]</a>
                             <?php
                             echo "</center>
                                 </td>
@@ -97,8 +96,11 @@
         <?php
             if ($action=="HAPUS") {
                 try {
-                    unlink($_GET['gambar']);
+                    $filehapus = getOne("select inventaris_gambar.photo from inventaris_gambar where no_inventaris ='".validTeks4($_GET['no_inventaris'],30)."' ");
                     Hapus(" inventaris_gambar "," no_inventaris ='".validTeks4($_GET['no_inventaris'],30)."' ","?act=List&action=TAMBAH&no_inventaris=$no_inventaris");
+                    if((!empty($filehapus))&&is_file($filehapus)){
+                        unlink($filehapus);
+                    }
                 } catch(mysqli_sql_exception $e) {
                     echo "<b style='color:red'>Gagal menghapus</b>";
                 }

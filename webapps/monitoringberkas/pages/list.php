@@ -88,7 +88,8 @@
                             </tr>";
                             while($baris = mysqli_fetch_array($hasil)) {
                                 $status="";
-                                if(getOne("select count(no_rawat) from mutasi_berkas where no_rawat='".$baris["no_rawat"]."'")==0){
+                                $baris2=mysqli_fetch_array(bukaquery("select * from mutasi_berkas where no_rawat='".$baris["no_rawat"]."'"));
+                                if(empty($baris2)){
                                     if(($statusdata=="Permintaan")||($statusdata=="Semua")){
                                         if($baris["stts_daftar"]=="Lama"){
                                             echo "<tr class='isi7'>
@@ -103,7 +104,7 @@
                                                         <a href=?act=List&keyword=".str_replace(" ","_",$keyword)."&dokter=".str_replace(" ","_",$dokter)."&poli=".str_replace(" ","_",$poli)."&statusdata=".str_replace(" ","_",$statusdata)."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&action=TidakAda&no_rawat=".$baris["no_rawat"]."&no_rm=".$baris["no_rkm_medis"].">[Tidak Ada]</a>                                                
                                                     </td>                                
                                                  </tr>";
-                                            if($baris2 = mysqli_fetch_array(bukaquery("select * from mutasi_berkas where no_rawat='".$baris["no_rawat"]."'"))) {
+                                            if($baris2) {
                                                 echo "<tr class='isi8'>
                                                         <td colspan='3'>
                                                             <table border='0' width='100%' cellpadding='0' cellspacing='0'>
@@ -145,7 +146,7 @@
                                                         <a href=?act=List&keyword=".str_replace(" ","_",$keyword)."&dokter=".str_replace(" ","_",$dokter)."&poli=".str_replace(" ","_",$poli)."&statusdata=".str_replace(" ","_",$statusdata)."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&action=TidakAda&no_rawat=".$baris["no_rawat"]."&no_rm=".$baris["no_rkm_medis"].">[Tidak Ada]</a>
                                                     </td>  
                                                 </tr>";
-                                            if($baris2 = mysqli_fetch_array(bukaquery("select * from mutasi_berkas where no_rawat='".$baris["no_rawat"]."'"))) {
+                                            if($baris2) {
                                                 echo "<tr class='isi8'>
                                                         <td colspan='3'>
                                                             <table border='0' width='100%' cellpadding='0' cellspacing='0'>
@@ -187,7 +188,7 @@
                                                         <a href=?act=List&keyword=".str_replace(" ","_",$keyword)."&dokter=".str_replace(" ","_",$dokter)."&poli=".str_replace(" ","_",$poli)."&statusdata=".str_replace(" ","_",$statusdata)."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&action=TidakAda&no_rawat=".$baris["no_rawat"]."&no_rm=".$baris["no_rkm_medis"].">[Tidak Ada]</a>
                                                     </td>                                
                                                  </tr>";
-                                            if($baris2 = mysqli_fetch_array(bukaquery("select * from mutasi_berkas where no_rawat='".$baris["no_rawat"]."'"))) {
+                                            if($baris2) {
                                                 echo "<tr class='isi8'>
                                                         <td colspan='3'>
                                                             <table border='0' width='100%' cellpadding='0' cellspacing='0'>
@@ -220,7 +221,7 @@
                                         $i++;
                                     }                                
                                 }else{
-                                    $status= getOne("select status from mutasi_berkas where no_rawat='".$baris["no_rawat"]."'");
+                                    $status= $baris2["status"];
                                     if($status=="Sudah Dikirim"){
                                         if(($statusdata=="Sudah Dikirim")||($statusdata=="Semua")){
                                             if($baris["stts_daftar"]=="Lama"){
@@ -236,7 +237,7 @@
                                                             <a href=?act=List&keyword=".str_replace(" ","_",$keyword)."&dokter=".str_replace(" ","_",$dokter)."&poli=".str_replace(" ","_",$poli)."&statusdata=".str_replace(" ","_",$statusdata)."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&action=TidakAda&no_rawat=".$baris["no_rawat"]."&no_rm=".$baris["no_rkm_medis"].">[Tidak Ada]</a>
                                                         </td>  
                                                     </tr>";  
-                                                if($baris2 = mysqli_fetch_array(bukaquery("select * from mutasi_berkas where no_rawat='".$baris["no_rawat"]."'"))) {
+                                                if($baris2) {
                                                     echo "<tr class='isi8'>
                                                             <td colspan='3'>
                                                                 <table border='0' width='100%' cellpadding='0' cellspacing='0'>
@@ -278,7 +279,7 @@
                                                             <a href=?act=List&keyword=".str_replace(" ","_",$keyword)."&dokter=".str_replace(" ","_",$dokter)."&poli=".str_replace(" ","_",$poli)."&statusdata=".str_replace(" ","_",$statusdata)."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&action=TidakAda&no_rawat=".$baris["no_rawat"]."&no_rm=".$baris["no_rkm_medis"].">[Tidak Ada]</a>
                                                         </td>  
                                                     </tr>";  
-                                                if($baris2 = mysqli_fetch_array(bukaquery("select * from mutasi_berkas where no_rawat='".$baris["no_rawat"]."'"))) {
+                                                if($baris2) {
                                                     echo "<tr class='isi8'>
                                                             <td colspan='3'>
                                                                 <table border='0' width='100%' cellpadding='0' cellspacing='0'>
@@ -320,7 +321,7 @@
                                                             <a href=?act=List&keyword=".str_replace(" ","_",$keyword)."&dokter=".str_replace(" ","_",$dokter)."&poli=".str_replace(" ","_",$poli)."&statusdata=".str_replace(" ","_",$statusdata)."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&action=TidakAda&no_rawat=".$baris["no_rawat"]."&no_rm=".$baris["no_rkm_medis"].">[Tidak Ada]</a>
                                                         </td>  
                                                     </tr>"; 
-                                                if($baris2 = mysqli_fetch_array(bukaquery("select * from mutasi_berkas where no_rawat='".$baris["no_rawat"]."'"))) {
+                                                if($baris2) {
                                                     echo "<tr class='isi8'>
                                                             <td colspan='3'>
                                                                 <table border='0' width='100%' cellpadding='0' cellspacing='0'>
@@ -367,7 +368,7 @@
                                                             <a href=?act=List&keyword=".str_replace(" ","_",$keyword)."&dokter=".str_replace(" ","_",$dokter)."&poli=".str_replace(" ","_",$poli)."&statusdata=".str_replace(" ","_",$statusdata)."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&action=TidakAda&no_rawat=".$baris["no_rawat"]."&no_rm=".$baris["no_rkm_medis"].">[Tidak Ada]</a>
                                                        </td>  
                                                    </tr>";
-                                                if($baris2 = mysqli_fetch_array(bukaquery("select * from mutasi_berkas where no_rawat='".$baris["no_rawat"]."'"))) {
+                                                if($baris2) {
                                                     echo "<tr class='isi8'>
                                                             <td colspan='3'>
                                                                 <table border='0' width='100%' cellpadding='0' cellspacing='0'>
@@ -409,7 +410,7 @@
                                                             <a href=?act=List&keyword=".str_replace(" ","_",$keyword)."&dokter=".str_replace(" ","_",$dokter)."&poli=".str_replace(" ","_",$poli)."&statusdata=".str_replace(" ","_",$statusdata)."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&action=TidakAda&no_rawat=".$baris["no_rawat"]."&no_rm=".$baris["no_rkm_medis"].">[Tidak Ada]</a>
                                                        </td>   
                                                    </tr>"; 
-                                                if($baris2 = mysqli_fetch_array(bukaquery("select * from mutasi_berkas where no_rawat='".$baris["no_rawat"]."'"))) {
+                                                if($baris2) {
                                                     echo "<tr class='isi8'>
                                                             <td colspan='3'>
                                                                 <table border='0' width='100%' cellpadding='0' cellspacing='0'>
@@ -451,7 +452,7 @@
                                                             <a href=?act=List&keyword=".str_replace(" ","_",$keyword)."&dokter=".str_replace(" ","_",$dokter)."&poli=".str_replace(" ","_",$poli)."&statusdata=".str_replace(" ","_",$statusdata)."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&action=TidakAda&no_rawat=".$baris["no_rawat"]."&no_rm=".$baris["no_rkm_medis"].">[Tidak Ada]</a>
                                                        </td>  
                                                    </tr>";
-                                                if($baris2 = mysqli_fetch_array(bukaquery("select * from mutasi_berkas where no_rawat='".$baris["no_rawat"]."'"))) {
+                                                if($baris2) {
                                                     echo "<tr class='isi8'>
                                                             <td colspan='3'>
                                                                 <table border='0' width='100%' cellpadding='0' cellspacing='0'>
@@ -499,7 +500,7 @@
                                                             <a href=?act=List&keyword=".str_replace(" ","_",$keyword)."&dokter=".str_replace(" ","_",$dokter)."&poli=".str_replace(" ","_",$poli)."&statusdata=".str_replace(" ","_",$statusdata)."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&action=TidakAda&no_rawat=".$baris["no_rawat"]."&no_rm=".$baris["no_rkm_medis"].">[Tidak Ada]</a>
                                                        </td>  
                                                    </tr>";
-                                                if($baris2 = mysqli_fetch_array(bukaquery("select * from mutasi_berkas where no_rawat='".$baris["no_rawat"]."'"))) {
+                                                if($baris2) {
                                                     echo "<tr class='isi8'>
                                                             <td colspan='3'>
                                                                 <table border='0' width='100%' cellpadding='0' cellspacing='0'>
@@ -541,7 +542,7 @@
                                                             <a href=?act=List&keyword=".str_replace(" ","_",$keyword)."&dokter=".str_replace(" ","_",$dokter)."&poli=".str_replace(" ","_",$poli)."&statusdata=".str_replace(" ","_",$statusdata)."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&action=TidakAda&no_rawat=".$baris["no_rawat"]."&no_rm=".$baris["no_rkm_medis"].">[Tidak Ada]</a>
                                                        </td>  
                                                    </tr>";
-                                                if($baris2 = mysqli_fetch_array(bukaquery("select * from mutasi_berkas where no_rawat='".$baris["no_rawat"]."'"))) {
+                                                if($baris2) {
                                                     echo "<tr class='isi8'>
                                                             <td colspan='3'>
                                                                 <table border='0' width='100%' cellpadding='0' cellspacing='0'>
@@ -583,7 +584,7 @@
                                                             <a href=?act=List&keyword=".str_replace(" ","_",$keyword)."&dokter=".str_replace(" ","_",$dokter)."&poli=".str_replace(" ","_",$poli)."&statusdata=".str_replace(" ","_",$statusdata)."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&action=TidakAda&no_rawat=".$baris["no_rawat"]."&no_rm=".$baris["no_rkm_medis"].">[Tidak Ada]</a>
                                                        </td>   
                                                    </tr>";
-                                                if($baris2 = mysqli_fetch_array(bukaquery("select * from mutasi_berkas where no_rawat='".$baris["no_rawat"]."'"))) {
+                                                if($baris2) {
                                                     echo "<tr class='isi8'>
                                                             <td colspan='3'>
                                                                 <table border='0' width='100%' cellpadding='0' cellspacing='0'>
@@ -630,7 +631,7 @@
                                                             <a href=?act=List&keyword=".str_replace(" ","_",$keyword)."&dokter=".str_replace(" ","_",$dokter)."&poli=".str_replace(" ","_",$poli)."&statusdata=".str_replace(" ","_",$statusdata)."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&action=TidakAda&no_rawat=".$baris["no_rawat"]."&no_rm=".$baris["no_rkm_medis"].">[Tidak Ada]</a>
                                                        </td>  
                                                    </tr>";
-                                                if($baris2 = mysqli_fetch_array(bukaquery("select * from mutasi_berkas where no_rawat='".$baris["no_rawat"]."'"))) {
+                                                if($baris2) {
                                                     echo "<tr class='isi8'>
                                                             <td colspan='3'>
                                                                 <table border='0' width='100%' cellpadding='0' cellspacing='0'>
@@ -672,7 +673,7 @@
                                                             <a href=?act=List&keyword=".str_replace(" ","_",$keyword)."&dokter=".str_replace(" ","_",$dokter)."&poli=".str_replace(" ","_",$poli)."&statusdata=".str_replace(" ","_",$statusdata)."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&action=TidakAda&no_rawat=".$baris["no_rawat"]."&no_rm=".$baris["no_rkm_medis"].">[Tidak Ada]</a>
                                                        </td>  
                                                    </tr>";
-                                                if($baris2 = mysqli_fetch_array(bukaquery("select * from mutasi_berkas where no_rawat='".$baris["no_rawat"]."'"))) {
+                                                if($baris2) {
                                                     echo "<tr class='isi8'>
                                                             <td colspan='3'>
                                                                 <table border='0' width='100%' cellpadding='0' cellspacing='0'>
@@ -714,7 +715,7 @@
                                                             <a href=?act=List&keyword=".str_replace(" ","_",$keyword)."&dokter=".str_replace(" ","_",$dokter)."&poli=".str_replace(" ","_",$poli)."&statusdata=".str_replace(" ","_",$statusdata)."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&action=TidakAda&no_rawat=".$baris["no_rawat"]."&no_rm=".$baris["no_rkm_medis"].">[Tidak Ada]</a>
                                                        </td>  
                                                    </tr>";
-                                                if($baris2 = mysqli_fetch_array(bukaquery("select * from mutasi_berkas where no_rawat='".$baris["no_rawat"]."'"))) {
+                                                if($baris2) {
                                                     echo "<tr class='isi8'>
                                                             <td colspan='3'>
                                                                 <table border='0' width='100%' cellpadding='0' cellspacing='0'>
@@ -761,7 +762,7 @@
                                                             <a href=?act=List&keyword=".str_replace(" ","_",$keyword)."&dokter=".str_replace(" ","_",$dokter)."&poli=".str_replace(" ","_",$poli)."&statusdata=".str_replace(" ","_",$statusdata)."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&action=TidakAda&no_rawat=".$baris["no_rawat"]."&no_rm=".$baris["no_rkm_medis"].">[Tidak Ada]</a>
                                                        </td>  
                                                    </tr>";
-                                                if($baris2 = mysqli_fetch_array(bukaquery("select * from mutasi_berkas where no_rawat='".$baris["no_rawat"]."'"))) {
+                                                if($baris2) {
                                                     echo "<tr class='isi8'>
                                                             <td colspan='3'>
                                                                 <table border='0' width='100%' cellpadding='0' cellspacing='0'>
@@ -803,7 +804,7 @@
                                                             <a href=?act=List&keyword=".str_replace(" ","_",$keyword)."&dokter=".str_replace(" ","_",$dokter)."&poli=".str_replace(" ","_",$poli)."&statusdata=".str_replace(" ","_",$statusdata)."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&action=TidakAda&no_rawat=".$baris["no_rawat"]."&no_rm=".$baris["no_rkm_medis"].">[Tidak Ada]</a>
                                                        </td>  
                                                    </tr>";
-                                                if($baris2 = mysqli_fetch_array(bukaquery("select * from mutasi_berkas where no_rawat='".$baris["no_rawat"]."'"))) {
+                                                if($baris2) {
                                                     echo "<tr class='isi8'>
                                                             <td colspan='3'>
                                                                 <table border='0' width='100%' cellpadding='0' cellspacing='0'>
@@ -845,7 +846,7 @@
                                                             <a href=?act=List&keyword=".str_replace(" ","_",$keyword)."&dokter=".str_replace(" ","_",$dokter)."&poli=".str_replace(" ","_",$poli)."&statusdata=".str_replace(" ","_",$statusdata)."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&action=TidakAda&no_rawat=".$baris["no_rawat"]."&no_rm=".$baris["no_rkm_medis"].">[Tidak Ada]</a>
                                                        </td>  
                                                    </tr>";
-                                                if($baris2 = mysqli_fetch_array(bukaquery("select * from mutasi_berkas where no_rawat='".$baris["no_rawat"]."'"))) {
+                                                if($baris2) {
                                                     echo "<tr class='isi8'>
                                                             <td colspan='3'>
                                                                 <table border='0' width='100%' cellpadding='0' cellspacing='0'>

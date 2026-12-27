@@ -1,3 +1,9 @@
+<?php
+ session_start();
+ if(!isset($_SESSION['ses_admin_kepegawaian'])){
+     exit(header("Location:../../index.php"));
+ }
+?>
 <link href="../../css/default.css" rel="stylesheet" type="text/css" />
 <?php
    include '../../../conf/conf.php';
@@ -60,7 +66,7 @@
                 or pegawai.stts_aktif='AKTIF' and jnj_jabatan.nama like '%".$keyword."%' or pegawai.stts_aktif='AKTIF' and departemen.nama like '%".$keyword."%' order by pegawai.id ASC ";
         $hasil=bukaquery($_sql);
         $jumlah=mysqli_num_rows($hasil);	
-	$hasilcari=bukaquery($_sql);
+	$hasilcari=$hasil;
 		
 		//untuk mencari nilai referensinya
                 if ($action!="CARI") {
@@ -112,68 +118,6 @@
                                     $baris["indekjabatan"]+$baris["indekkelompok"]+$baris["indekresiko"]+$baris["indekemergency"]+
                                     $indexevaluasi+$indexpencapaian)*($baris["pengurang"]/100);
                           }                         
-
-                         $_sql2         = "SELECT normal-$jumlahlibur,jmlhr,normal FROM set_tahun";
-			 $hasil2        = bukaquery($_sql2);
-			 $baris2        = mysqli_fetch_row($hasil2);
-			 $jmlmsk        = isset($baris2[0])?$baris2[0]:0;
-			 if(isset($baris["wajibmasuk"])==-1){
-                $jmlmsk=0;
-            }else if(isset($baris["wajibmasuk"])==-2){
-                $jmlmsk=(isset($baris2[1])?$baris2[1]:0)-4;
-            }else if($baris["wajibmasuk"]==-3){
-                $jmlmsk=(isset($baris2[1])?$baris2[1]:0)-2-$jumlahlibur;
-            }else if($baris["wajibmasuk"]==-4){
-                $jmlmsk=(isset($baris2[2])?$baris2[2]:0);
-            }else if($baris["wajibmasuk"]==-5){
-                $jmlmsk=getOne("select (if(h1='',0,1)+if(h2='',0,1)+if(h3='',0,1)+if(h4='',0,1)+if(h5='',0,1)+"
-                               ."if(h6='',0,1)+if(h7='',0,1)+if(h8='',0,1)+if(h9='',0,1)+if(h10='',0,1)+"
-                               ."if(h11='',0,1)+if(h12='',0,1)+if(h13='',0,1)+if(h14='',0,1)+if(h15='',0,1)+"
-                               ."if(h16='',0,1)+if(h17='',0,1)+if(h18='',0,1)+if(h19='',0,1)+if(h20='',0,1)+"
-                               ."if(h21='',0,1)+if(h22='',0,1)+if(h23='',0,1)+if(h24='',0,1)+if(h25='',0,1)+"
-                               ."if(h26='',0,1)+if(h27='',0,1)+if(h28='',0,1)+if(h29='',0,1)+if(h30='',0,1)+"
-                               ."if(h31='',0,1)) from jadwal_pegawai where id='$baris[0]' and tahun='$tahun' and bulan='$bulan'");
-            }else if($baris["wajibmasuk"]!=0){
-                $jmlmsk=$baris["wajibmasuk"];
-            }else if(!($baris["wajibmasuk"]==0)){
-                $jmlmsk=isset($baris2[0])?$baris2[0]:0;
-            }
-
-                            $_sql3    = "SELECT sum(jml)
-                            from jgmlm  where id='$baris[0]'
-                            and tgl like '%".$tahun."-".$bulan."%' group by id";
-                            $hasil3   = bukaquery($_sql3);
-                            $baris3   = mysqli_fetch_row($hasil3);
-                            $jgmlm=isset($baris3[0])?$baris3[0]:0;
-                            $sisamlm=(isset($baris3[0])?$baris3[0]:0)-0;
-
-                            $_sql4    = "SELECT sum(jml)
-                            from ketidakhadiran  where id='$baris[0]'
-                            and tgl like '%".$tahun."-".$bulan."%' and jns='A' group by id";
-                            $hasil4   = bukaquery($_sql4);
-                            $baris4   = mysqli_fetch_row($hasil4);
-                            $ttla     = isset($baris4[0])?$baris4[0]:0;
-                            
-                            $_sql5    = "SELECT sum(jml)
-                            from ketidakhadiran  where id='$baris[0]'
-                            and tgl like '%".$tahun."-".$bulan."%' and jns='S' group by id";
-                            $hasil5   = bukaquery($_sql5);
-                            $baris5   = mysqli_fetch_row($hasil5);
-                            $ttls     = isset($baris5[0])?$baris5[0]:0;
-
-                            $_sql6    = "SELECT sum(jml)
-                            from ketidakhadiran  where id='$baris[0]'
-                            and tgl like '%".$tahun."-".$bulan."%' and jns='C' group by id";
-                            $hasil6   = bukaquery($_sql6);
-                            $baris6   = mysqli_fetch_row($hasil6);
-                            $ttlc     = (isset($baris6[0])?$baris6[0]:0)+getOne("select sum(jumlah) from pengajuan_cuti where tanggal_awal like '%".$tahun."-".$bulan."%' and status='Disetujui' and nik='".$baris["nik"]."'");
-            
-                            $_sql7    = "SELECT sum(jml)
-                            from ketidakhadiran  where id='$baris[0]'
-                            and tgl like '%".$tahun."-".$bulan."%' and jns='I' group by id";
-                            $hasil7   = bukaquery($_sql7);
-                            $baris7   = mysqli_fetch_row($hasil7);
-                            $ttli     = isset($baris7[0])?$baris7[0]:0;
 
                             $_sql8    = "SELECT sum(jml)
                             from tambahjaga  where id='$baris[0]'
@@ -253,6 +197,7 @@
                          <td width='920px'><div align='center'>Potongan Gaji</div></td>
                          <td width='100px'><div align='center'><font size='2' face='Tahoma' color='green'><strong>Total Gaji Diterima</div></td>
                     </tr>";
+                    mysqli_data_seek($hasil,0);
                     while($baris = mysqli_fetch_array($hasil)) {
                          $_sqlgp    = "SELECT `gapok1`, `kenaikan`, `maksimal`
                           from pendidikan  where tingkat='".$baris["pendidikan"]."' ";
@@ -319,6 +264,7 @@
                          $_sql2         = "SELECT normal-$jumlahlibur,jmlhr,normal FROM set_tahun";
                         $hasil2        = bukaquery($_sql2);
                         $baris2        = mysqli_fetch_row($hasil2);
+                        $jmlmsk        = isset($baris2[0])?$baris2[0]:0;
                         if($baris["wajibmasuk"]==-1){
                             $jmlmsk=0;
                         }else if($baris["wajibmasuk"]==-2){
@@ -863,18 +809,19 @@
             </form>
        <?php
             if(mysqli_num_rows($hasil)!=0) {
-                echo("Data : $jumlah <a target=_blank href=../lampiran/LaporanLampiran.php?iyem=".encrypt_decrypt("{\"keyword\":\"".$keyword."\",\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".PASHYBRIDWEB."\"}","e").">| Laporan1 </a>
-                      <a target=_blank href=../lampiran/LaporanLampiran2.php?iyem=".encrypt_decrypt("{\"keyword\":\"".$keyword."\",\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".PASHYBRIDWEB."\"}","e").">| Laporan2 </a>
-                      <a target=_blank href=../lampiran/LaporanLampiran3.php?iyem=".encrypt_decrypt("{\"keyword\":\"".$keyword."\",\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".PASHYBRIDWEB."\"}","e").">| Laporan3 </a>
-                      <a target=_blank href=../lampiran/LaporanLampiran4.php?iyem=".encrypt_decrypt("{\"keyword\":\"".$keyword."\",\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".PASHYBRIDWEB."\"}","e").">| Laporan4 </a>
-                      <a target=_blank href=../lampiran/LaporanLampiran5.php?iyem=".encrypt_decrypt("{\"keyword\":\"".$keyword."\",\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".PASHYBRIDWEB."\"}","e").">| Laporan5 </a>
-                      <a target=_blank href=../lampiran/LaporanTransfer.php?iyem=".encrypt_decrypt("{\"keyword\":\"".$keyword."\",\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".PASHYBRIDWEB."\"}","e").">| Transfer1 </a>
-                      <a target=_blank href=../lampiran/LaporanTransfer2.php?iyem=".encrypt_decrypt("{\"keyword\":\"".$keyword."\",\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".PASHYBRIDWEB."\"}","e").">| Transfer2 </a>
-                      <a target=_blank href=../lampiran/LaporanCash.php?iyem=".encrypt_decrypt("{\"keyword\":\"".$keyword."\",\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".PASHYBRIDWEB."\"}","e").">| Casdiv </a>
-                      <a target=_blank href=../lampiran/LaporanCash2.php?iyem=".encrypt_decrypt("{\"keyword\":\"".$keyword."\",\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".PASHYBRIDWEB."\"}","e").">| Cash2 </a>
-                      <a target=_blank href=../lampiran/LaporanTHR.php?iyem=".encrypt_decrypt("{\"keyword\":\"".$keyword."\",\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".PASHYBRIDWEB."\"}","e").">| Laporan THR </a>
-                      <a target=_blank href=../lampiran/LaporanTHR2.php?iyem=".encrypt_decrypt("{\"keyword\":\"".$keyword."\",\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".PASHYBRIDWEB."\"}","e").">| Laporan THR2 </a>
-                      <a target=_blank href=../lampiran/LaporanTHR3.php?iyem=".encrypt_decrypt("{\"keyword\":\"".$keyword."\",\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".PASHYBRIDWEB."\"}","e").">| Laporan THR3 </a>");
+                $iyemlaporan = encrypt_decrypt("{\"keyword\":\"".$keyword."\",\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".PASHYBRIDWEB."\"}","e");
+                echo("Data : $jumlah <a target=_blank href=../lampiran/LaporanLampiran.php?iyem=".$iyemlaporan.">| Laporan1 </a>
+                      <a target=_blank href=../lampiran/LaporanLampiran2.php?iyem=".$iyemlaporan.">| Laporan2 </a>
+                      <a target=_blank href=../lampiran/LaporanLampiran3.php?iyem=".$iyemlaporan.">| Laporan3 </a>
+                      <a target=_blank href=../lampiran/LaporanLampiran4.php?iyem=".$iyemlaporan.">| Laporan4 </a>
+                      <a target=_blank href=../lampiran/LaporanLampiran5.php?iyem=".$iyemlaporan.">| Laporan5 </a>
+                      <a target=_blank href=../lampiran/LaporanTransfer.php?iyem=".$iyemlaporan.">| Transfer1 </a>
+                      <a target=_blank href=../lampiran/LaporanTransfer2.php?iyem=".$iyemlaporan.">| Transfer2 </a>
+                      <a target=_blank href=../lampiran/LaporanCash.php?iyem=".$iyemlaporan.">| Casdiv </a>
+                      <a target=_blank href=../lampiran/LaporanCash2.php?iyem=".$iyemlaporan.">| Cash2 </a>
+                      <a target=_blank href=../lampiran/LaporanTHR.php?iyem=".$iyemlaporan.">| Laporan THR </a>
+                      <a target=_blank href=../lampiran/LaporanTHR2.php?iyem=".$iyemlaporan.">| Laporan THR2 </a>
+                      <a target=_blank href=../lampiran/LaporanTHR3.php?iyem=".$iyemlaporan.">| Laporan THR3 </a>");
              }
        ?>
     </div>

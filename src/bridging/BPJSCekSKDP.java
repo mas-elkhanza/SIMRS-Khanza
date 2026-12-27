@@ -6224,7 +6224,6 @@ public final class BPJSCekSKDP extends javax.swing.JDialog {
                         kdperusahaan.setText(rs.getString("kode_perusahaan"));
                         nmperusahaan.setText(rs.getString("nama_perusahaan")); 
                         CmbKeluarga.setSelectedItem(rs.getString("keluarga"));
-                        Saudara.setText(rs.getString("namakeluarga"));
                         if(tampilkantni.equals("Yes")){
                             pstni=koneksi.prepareStatement(
                                 "select pasien_tni.no_rkm_medis,pasien_tni.golongan_tni,golongan_tni.nama_golongan,"+
@@ -6530,9 +6529,7 @@ public final class BPJSCekSKDP extends javax.swing.JDialog {
         TBiaya.setText("0");   
         TanggalKKL.setEnabled(false);
         Keterangan.setEditable(false);
-        Keterangan.setText("");
         Suplesi.setEnabled(false);
-        NoSEPSuplesi.setText("");
         NoSEPSuplesi.setEditable(false);
         btnPropinsi.setEnabled(false);
         btnKabupaten.setEnabled(false);

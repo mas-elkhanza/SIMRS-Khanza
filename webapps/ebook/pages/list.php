@@ -274,7 +274,7 @@
                         <td valign='top'>
                             <center>
                             <a href='?act=List&action=UBAH&kode_ebook=".str_replace(" ","_",$baris[0])."'>[edit]</a>
-                            <a href='?act=List&action=HAPUS&berkas=".$baris["berkas"]."&kode_ebook=".str_replace(" ","_",$baris[0])."'>[hapus]</a>
+                            <a href='?act=List&action=HAPUS&kode_ebook=".str_replace(" ","_",$baris[0])."'>[hapus]</a>
                             <a target=_blank href=../ebook/pages/upload/".$baris["berkas"].">[File]</a>
                             </center>
                         </td>
@@ -309,8 +309,11 @@
     <?php
         if ($action=="HAPUS") {
             try {
-                unlink($_GET['berkas']);
+                $filehapus = getOne("select perpustakaan_ebook.berkas from perpustakaan_ebook where kode_ebook='".validTeks4($_GET['kode_ebook'],10)."'");
                 Hapus(" perpustakaan_ebook ","  kode_ebook='".validTeks4($_GET['kode_ebook'],10)."'","?act=List&action=TAMBAH");
+                if((!empty($filehapus))&&is_file($filehapus)){
+                    unlink($filehapus);
+                }
             } catch(mysqli_sql_exception $e) {
                 echo "<b style='color:red'>Gagal menghapus</b>";
             }

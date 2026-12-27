@@ -1,5 +1,9 @@
 <?php
  include '../../../conf/conf.php';
+ session_start();
+ if(!isset($_SESSION['ses_admin_kepegawaian'])){
+     exit(header("Location:../../index.php"));
+ }
 ?>
 <html>
     <head>
@@ -8,7 +12,7 @@
     <body>
    <?php
                 $id         = validTeks(isset($_GET['id'])?$_GET['id']:NULL);
-                $tahun      = validTeks(isset($_GET['tahun'])?$_GET['tahun']:date('y'));
+                $tahun      = validTeks(isset($_GET['tahun'])?$_GET['tahun']:date('Y'));
                 $bulan      = validTeks(isset($_GET['bulan'])?$_GET['bulan']:date('m'));
 		$_sql       = "SELECT nik,nama FROM pegawai where id='$id'";
                 $hasil      = bukaquery($_sql);

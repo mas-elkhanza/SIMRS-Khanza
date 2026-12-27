@@ -45,7 +45,7 @@
     function formProtek() {
         $aksi=isset($_GET['act'])?$_GET['act']:NULL;
         if (!cekUser()) {
-            $form = array ('Kamera','Kamera2');
+            $form = array ('Kamera');
             foreach ($form as $page) {
                 if ($aksi==$page) {
                     echo "<META HTTP-EQUIV = 'Refresh' Content = '0; URL = ?act=Home'>";
@@ -62,7 +62,6 @@
         switch ($aksi) {
               case 'Home'                   : include_once('pages/index.php'); break;
               case 'Kamera'                 : include_once('pages/kamera.php'); break;
-              case 'Kamera2'                : include_once('pages/kamera2.php'); break;
               default                       : include_once('pages/index.php');
         }
     }

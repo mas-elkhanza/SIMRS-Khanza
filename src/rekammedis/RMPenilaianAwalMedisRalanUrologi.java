@@ -3369,8 +3369,6 @@ public final class RMPenilaianAwalMedisRalanUrologi extends javax.swing.JDialog 
         Radiologi.setText("");
         PenunjangLainnya.setText("");
         USGUrologi.setText("");
-        Radiologi.setText("");
-        PenunjangLainnya.setText("");
         Diagnosis.setText("");
         Diagnosis2.setText("");
         Permasalahan.setText("");

@@ -2254,7 +2254,6 @@ public final class RMHasilTindakanESWL extends javax.swing.JDialog {
         Tindakan.setText("");
         ObatAnastesi.setText("");
         ObatLainLain.setText("");
-        UraianTindakan.setText("");
         Focus.setText("");
         Rate.setText("");
         Power.setText("");

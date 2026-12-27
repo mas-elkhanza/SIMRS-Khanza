@@ -29,14 +29,15 @@
                                 "where reg_periksa.no_rkm_medis='".cleankar(encrypt_decrypt($_SESSION["ses_pasien"],"d"))."' order by pelaksanaan_informasi_edukasi.tanggal desc"
                             );
                             while($rsqueryperiksa = mysqli_fetch_array($queryperiksa)) {
+                               $iyembaris = encrypt_decrypt("{\"norawat\":\"".$rsqueryperiksa["no_rawat"]."\",\"tanggal\":\"".$rsqueryperiksa["tanggal"]."\"}","e");
                                echo "<tr>
                                         <td align='center' valign='middle'>".$rsqueryperiksa["tanggaledukasi"]."</td>
                                         <td align='center' valign='middle'>".$rsqueryperiksa["no_rawat"]."</td>
                                         <td align='center' valign='middle'>".$rsqueryperiksa["materi_edukasi"]."</td>
                                         <td align='center' valign='middle'>".$rsqueryperiksa["nama"]."</td>".
                                         (getOne2("select count(bukti_pelaksanaan_informasi_edukasi.no_rawat) from bukti_pelaksanaan_informasi_edukasi where bukti_pelaksanaan_informasi_edukasi.no_rawat='".$rsqueryperiksa["no_rawat"]."' and bukti_pelaksanaan_informasi_edukasi.tanggal='".$rsqueryperiksa["tanggal"]."'")==0?
-                                        "<td align='center' valign='middle'><a href='index.php?act=AmbilBuktiPelaksanaanEdukasi&iyem=".encrypt_decrypt("{\"norawat\":\"".$rsqueryperiksa["no_rawat"]."\",\"tanggal\":\"".$rsqueryperiksa["tanggal"]."\"}","e")."' class='btn btn-warning waves-effect'>Ambil</a></td>":
-                                        "<td align='center' valign='middle'><a href='index.php?act=HasilBuktiPelaksanaanEdukasi&iyem=".encrypt_decrypt("{\"norawat\":\"".$rsqueryperiksa["no_rawat"]."\",\"tanggal\":\"".$rsqueryperiksa["tanggal"]."\"}","e")."' class='btn btn-danger waves-effect'>Lihat</a></td>").
+                                        "<td align='center' valign='middle'><a href='index.php?act=AmbilBuktiPelaksanaanEdukasi&iyem=".$iyembaris."' class='btn btn-warning waves-effect'>Ambil</a></td>":
+                                        "<td align='center' valign='middle'><a href='index.php?act=HasilBuktiPelaksanaanEdukasi&iyem=".$iyembaris."' class='btn btn-danger waves-effect'>Lihat</a></td>").
                                     "</tr>";
                             }
                         ?>

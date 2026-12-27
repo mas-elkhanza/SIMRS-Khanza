@@ -106,7 +106,6 @@
                   </div>";
             $BtnSimpan = isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
             if (isset($BtnSimpan)) {
-                $nopermintaan   = validTeks4($_POST["nopermintaan"],20);
                 $respon         = validTeks4($_POST["respon"],80);
                 $instruksi      = validTeks4($_POST["instruksi"],500);
                 $rencana        = validTeks4($_POST["rencana"],500);

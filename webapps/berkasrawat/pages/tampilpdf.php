@@ -18,7 +18,7 @@
     <?php
         $norawat      = trim(isset($_GET['iyem']))?trim($_GET['iyem']):NULL;
         $norawat      = json_decode(encrypt_decrypt($norawat,"d"),true); 
-        if (isset($norawat["no_rawat"])&&isset($_SESSION['ses_vedika'])) {
+        if (isset($norawat["no_rawat"])&&isset($_SESSION['ses_vedika'])&&(getOne("select count(reg_periksa.no_rawat) from reg_periksa where reg_periksa.no_rawat='".validTeks4($norawat["no_rawat"],20)."' and reg_periksa.kd_pj='".validTeks4(encrypt_decrypt($_SESSION["carabayar"],"d"),3)."'")>0)) {
             $no_rawat = validTeks4($norawat["no_rawat"],20);
             $_sql2 = "SELECT berkas_digital_perawatan.no_rawat,berkas_digital_perawatan.kode, 
                       master_berkas_digital.nama,berkas_digital_perawatan.lokasi_file 

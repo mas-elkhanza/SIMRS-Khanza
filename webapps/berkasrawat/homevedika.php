@@ -50,6 +50,17 @@
                         <span class="focus-input100"></span>
                     </div>
 
+                    <div class="wrap-input100 validate-input m-b-18" data-validate = "Captcha is required">
+                        <span class="label-input100">Captcha</span>
+                        <img src="captcha.php" alt="Captcha" width="200" height="50"/>
+                    </div>
+
+                    <div class="wrap-input100 validate-input m-b-18" data-validate = "Captcha is required">
+                        <span class="label-input100">Kode</span>
+                        <input class="input100" type="text" name="inputcaptcha" pattern="[0-9]{6}" title="6 digit angka sesuai gambar" maxlength="6" autocomplete="off" required placeholder="Masukkan angka pada gambar">
+                        <span class="focus-input100"></span>
+                    </div>
+
                     <div class="container-login100-form-btn">
                         <input class="login100-form-btn" name="BtnOk" value="Log-in" type="submit"/>
                         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;

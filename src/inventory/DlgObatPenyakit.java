@@ -1357,7 +1357,6 @@ private void btnPenyakitCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST
         TPenyakit.setText("");
         kdobat.setText("");
         nmobat.setText("");
-        TPenyakit.setText("");
         kdpenyakit.requestFocus();
     }
 

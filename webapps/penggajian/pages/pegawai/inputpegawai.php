@@ -555,7 +555,7 @@
                 <tr class="head">
                     <td width="25%" >Photo</td><td width="">:</td>
                     <td width="75%">
-                        <input name="photo" class="text2"  type=file  value="<?php echo $photo;?>" size="15" maxlength="250" accept="image/jpeg,image/jpg"/>
+                        <input name="photo" class="text2"  type=file size="15" maxlength="250" accept="image/jpeg,image/jpg"/>
                     </td>
                 </tr>
                 <tr class="head">

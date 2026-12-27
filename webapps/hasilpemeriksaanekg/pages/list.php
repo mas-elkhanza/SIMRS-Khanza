@@ -91,7 +91,7 @@
                       echo "<tr class='isi'>
                                 <td valign='Top' align='center'>
                                     <center>"; ?>
-                                    <a href="?act=List&action=HAPUS&no_rawat=<?php print $baris[0] ?>&gambar=<?php print $baris[1] ?>" >[hapus]</a>
+                                    <a href="?act=List&action=HAPUS&no_rawat=<?php print $baris[0] ?>" >[hapus]</a>
                             <?php
                             echo "</center>
                                 </td>
@@ -114,8 +114,11 @@
         <?php
             if ($action=="HAPUS") {
                 try {
-                    unlink($_GET['gambar']);
+                    $filehapus = getOne("select hasil_pemeriksaan_ekg_gambar.photo from hasil_pemeriksaan_ekg_gambar where no_rawat ='".validTeks4($_GET['no_rawat'],20)."'");
                     Hapus(" hasil_pemeriksaan_ekg_gambar "," no_rawat ='".validTeks4($_GET['no_rawat'],20)."'","?act=List&action=TAMBAH&no_rawat=$no_rawat");
+                    if((!empty($filehapus))&&is_file($filehapus)){
+                        unlink($filehapus);
+                    }
                 } catch(mysqli_sql_exception $e) {
                     echo "<b style='color:red'>Gagal menghapus</b>";
                 }

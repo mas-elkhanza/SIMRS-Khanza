@@ -73,20 +73,20 @@
             
             $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
             if (isset($BtnSimpan)&&(getOne("select count(bukti_layanan_program_kfr.no_rawat) from bukti_layanan_program_kfr where bukti_layanan_program_kfr.no_rawat='".$norawat."'")==0)) {
-                $tanggal           = validTeks4($_POST["tanggal"],20);
                 if(file_exists("../webapps/layananprogramkfr/pages/upload/".str_replace("/","",$norawat).".jpeg")){
                     @unlink("../webapps/layananprogramkfr/pages/upload/".str_replace("/","",$norawat).".jpeg");
                 }
-                $img                    = $_POST["image"];
+                $img                    = isset($_POST["image"])?$_POST["image"]:"";
                 $folderPath             = "../webapps/layananprogramkfr/pages/upload/";
                 $image_parts            = explode(";base64,", $img);
-                $image_type_aux         = explode("image/", $image_parts[0]);
-                $image_type             = $image_type_aux[1];
-                $image_base64           = base64_decode($image_parts[1]);
+                $image_base64           = isset($image_parts[1])?base64_decode($image_parts[1],true):false;
+                if(($image_base64===false)||(substr($image_base64,0,3)!=="\xFF\xD8\xFF")){
+                    $image_base64           = "";
+                }
                 $fileName               = str_replace("/","",$norawat).".jpeg";
                 $file                   = $folderPath . $fileName;
 
-                if(file_put_contents($file, $image_base64)){
+                if(($image_base64!=="")&&file_put_contents($file, $image_base64)){
                     if(file_exists("../webapps/layananprogramkfr/pages/upload/".str_replace("/","",$norawat).".jpeg")){
                         try {
                             if(Tambah3("bukti_layanan_program_kfr","'".$norawat."','pages/upload/$fileName'")){

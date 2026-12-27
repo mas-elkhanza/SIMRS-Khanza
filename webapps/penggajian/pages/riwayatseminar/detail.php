@@ -128,7 +128,7 @@
                 </td>
                 <td width="17%" >Sertifikat</td><td width="">:</td>
                 <td width="31%">
-                    <input name="dokumen" class="text2" onkeydown="setDefault(this, document.getElementById('MsgIsi9'));" type=file id="TxtIsi9" value="<?php echo $dokumen;?>" size="40" maxlength="255" accept="image/jpeg,image/jpg"/>
+                    <input name="dokumen" class="text2" onkeydown="setDefault(this, document.getElementById('MsgIsi9'));" type=file id="TxtIsi9" size="40" maxlength="255" accept="image/jpeg,image/jpg"/>
                     <span id="MsgIsi9" style="color:#CC0000; font-size:10px;"></span>
                 </td>
             </tr>  
@@ -215,7 +215,7 @@
                     echo "<tr class='isi'>
                             <td width='70'>
                                 <center>
-                                    <a href=?act=InputRiwayatSeminar&action=HAPUS&nama_seminar=".$baris[2]."&mulai=".$baris[4]."&id=".$id."&berkas=".$baris["berkas"].">[hapus]</a>
+                                    <a href=?act=InputRiwayatSeminar&action=HAPUS&nama_seminar=".$baris[2]."&mulai=".$baris[4]."&id=".$id.">[hapus]</a>
                                 </center>
                             </td>
                             <td>$baris[0]</td>
@@ -254,8 +254,11 @@
     <?php
         if ($action=="HAPUS") {
             try {
-                unlink($_GET['berkas']);
+                $filehapus = getOne("select riwayat_seminar.berkas from riwayat_seminar where id ='".validTeks($_GET['id'])."' and mulai ='".validTeks($_GET['mulai'])."' and nama_seminar ='".validTeks($_GET['nama_seminar'])."'");
                 Hapus(" riwayat_seminar "," id ='".validTeks($_GET['id'])."' and mulai ='".validTeks($_GET['mulai'])."' and nama_seminar ='".validTeks($_GET['nama_seminar'])."'","?act=InputRiwayatSeminar&action=TAMBAH&id=$id");
+                if((!empty($filehapus))&&is_file($filehapus)){
+                    unlink($filehapus);
+                }
             } catch(mysqli_sql_exception $e) {
                 echo "<b style='color:red'>Gagal menghapus</b>";
             }

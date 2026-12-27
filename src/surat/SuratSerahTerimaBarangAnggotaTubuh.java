@@ -2221,7 +2221,6 @@ public final class SuratSerahTerimaBarangAnggotaTubuh extends javax.swing.JDialo
         Wadah.setText("");
         Kondisi.setText("");
         NoTelp.setText("");
-        NamaPJ.setText("");
         NoKTP.setText("");
         AlamatPj.setText("");
         Valid.autoNomer3("select ifnull(MAX(CONVERT(RIGHT(surat_serah_terima_barang_anggota_tubuh.no_pernyataan,3),signed)),0) from surat_serah_terima_barang_anggota_tubuh where surat_serah_terima_barang_anggota_tubuh.tanggal='"+Valid.SetTgl(Tanggal.getSelectedItem()+"")+"' ",

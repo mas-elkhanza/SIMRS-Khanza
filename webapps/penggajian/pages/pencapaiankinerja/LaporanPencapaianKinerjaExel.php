@@ -1,4 +1,8 @@
 <?php
+ session_start();
+ if(!isset($_SESSION['ses_admin_kepegawaian'])){
+     exit(header("Location:../../index.php"));
+ }
     header("Content-type: application/x-msdownload");
     header("Content-Disposition: attachment; filename=LaporanPencapaianKinerja.xls");
     header("Pragma: no-cache");

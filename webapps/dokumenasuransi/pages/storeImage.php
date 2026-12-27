@@ -5,19 +5,16 @@
         exit(header("Location:../index.php"));
     }
     
-    if(file_exists(host()."/webapps/dokumenasuransi/pages/upload/".validTeks4($_SESSION["kdpj"],3).".jpeg")){
-        @unlink(host()."/webapps/dokumenasuransi/pages/upload/".validTeks4($_SESSION["kdpj"],3).".jpeg");
-    }
-    
     $TglBerakhir    = validTeks4($_POST["TglBerakhir"],2);
     $BlnBerakhir    = validTeks4($_POST["BlnBerakhir"],2);
     $ThnBerakhir    = validTeks4($_POST["ThnBerakhir"],4);
-    $img            = $_POST["image"];
+    $img            = isset($_POST["image"])?$_POST["image"]:"";
     $folderPath     = "upload/";
     $image_parts    = explode(";base64,", $img);
-    $image_type_aux = explode("image/", $image_parts[0]);
-    $image_type     = $image_type_aux[1];
-    $image_base64   = base64_decode($image_parts[1]);
+    $image_base64   = isset($image_parts[1])?base64_decode($image_parts[1],true):false;
+    if(($image_base64===false)||(substr($image_base64,0,3)!=="\xFF\xD8\xFF")){
+        exit("<center><br><br><font face='tahoma' size='4' color='#545454'>Gambar belum diambil atau tidak valid, silahkan ulangi ..!!</font></center>");
+    }
     $fileName       = validTeks4($_SESSION["kdpj"],3).".jpeg";
     $file           = $folderPath . $fileName;
     file_put_contents($file, $image_base64);

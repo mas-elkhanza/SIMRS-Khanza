@@ -22,15 +22,15 @@
         }else{
             $json       = trim(isset($_GET['iyem']))?trim($_GET['iyem']):NULL;
             $json       = json_decode(encrypt_decrypt($json,"d"),true);
-            $kd_dokter  = $json["kd_dokter"];
+            $kd_dokter  = isset($json["kd_dokter"])?validTeks($json["kd_dokter"]):NULL;
             if (isset($kd_dokter)) {
-                $kd_poli    = $json["kd_poli"];
-                $tanggal    = $json["tanggal"];
+                $kd_poli    = validTeks($json["kd_poli"]);
+                $tanggal    = validTeks($json["tanggal"]);
                 $thncari    = substr($tanggal,0,4);
                 $blncari    = substr($tanggal,5,2);
                 $tglcari    = substr($tanggal,8,2);
                 $hari       = getOne("select DAYNAME('$thncari-$blncari-$tglcari')");
-                $kuota      = $json["kuota"];
+                $kuota      = validTeks($json["kuota"]);
                 $sekarang   = date("Y-m-d");
                 $interval   = getOne2("select (TO_DAYS('$tanggal')-TO_DAYS('$sekarang'))");
                 if($interval>0){
@@ -141,10 +141,15 @@
     $BtnSimpan = isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
     if (isset($BtnSimpan)) {
         $penjab     = validTeks(isset($_POST['penjab'])?$_POST['penjab']:NULL);
-        $kd_poli    = validTeks(isset($_POST['kd_poli'])?$_POST['kd_poli']:NULL);
-        $tanggal    = validTeks(isset($_POST['tanggal'])?$_POST['tanggal']:NULL);
-        $kd_dokter  = validTeks(isset($_POST['kd_dokter'])?$_POST['kd_dokter']:NULL);
-        if ((!empty($penjab))&&(!empty($kd_poli))&&(!empty($tanggal))&&(!empty($kd_dokter))) {
+        $json       = trim(isset($_GET['iyem']))?trim($_GET['iyem']):NULL;
+        $json       = json_decode(encrypt_decrypt($json,"d"),true);
+        $kd_poli    = validTeks(isset($json['kd_poli'])?$json['kd_poli']:NULL);
+        $tanggal    = validTeks(isset($json['tanggal'])?$json['tanggal']:NULL);
+        $kd_dokter  = validTeks(isset($json['kd_dokter'])?$json['kd_dokter']:NULL);
+        $kuota      = validTeks(isset($json['kuota'])?$json['kuota']:"0");
+        if ((!empty($penjab))&&(!empty($kd_poli))&&(!empty($tanggal))&&(!empty($kd_dokter))&&
+            (getOne2("select (TO_DAYS('$tanggal')-TO_DAYS(CURRENT_DATE()))")>0)&&
+            (($kuota<=0)||(getOne("select count(no_rkm_medis) from booking_registrasi where tanggal_periksa='$tanggal' and kd_dokter='$kd_dokter' and kd_poli='$kd_poli'")<$kuota))) {
             $nourut = "";
             switch (URUTNOREG) {
                 case "poli" : 
@@ -205,7 +210,7 @@
                      <div class='col-lg-12 col-md-12 col-sm-12 col-xs-12'>
                         <div class='card'>
                             <div class='body'>
-                                <center>Semua field wajib diisi</center><br/>
+                                <center>Semua field wajib diisi, tanggal periksa harus setelah hari ini dan kuota belum terpenuhi</center><br/>
                                 <center><a href='index.php?act=BookingRegistrasi&hal=Booking' class='btn btn-danger waves-effect'>Kembali</a></center>
                             </div>
                         </div>

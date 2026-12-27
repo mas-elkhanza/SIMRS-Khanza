@@ -7719,7 +7719,6 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
         KdSarana.setText("");
         NmSarana.setText("");
         KdPoliInternal.setText("");
-        NmPoliTujuan.setText("");
         KdKhusus.setText("");
         NmKhusus.setText("");
         KdSubKhusus.setText("");

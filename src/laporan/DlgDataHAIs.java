@@ -1667,6 +1667,7 @@ public final class DlgDataHAIs extends javax.swing.JDialog {
         Sputum.setText("");
         Urine.setText("");
         Darah.setText("");
+        Deku.setSelectedIndex(0);
         Antibiotik.setText("");
         Tanggal.setDate(new Date());
     }

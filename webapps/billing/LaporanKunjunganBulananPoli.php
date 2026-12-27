@@ -37,17 +37,20 @@
                      while($baris = mysqli_fetch_array($hasil)) { 
                          $hasil2=bukaquery("select poliklinik.kd_poli,poliklinik.nm_poli from poliklinik");
                          while($baris2 = mysqli_fetch_array($hasil2)) { 
-                             $lama=$lama+getOne("select count(reg_periksa.no_rawat) from reg_periksa where reg_periksa.tgl_registrasi like '%$baris[0]%' and reg_periksa.kd_poli='$baris2[0]' and reg_periksa.stts_daftar='Lama'");
-                             $baru=$baru+getOne("select count(reg_periksa.no_rawat) from reg_periksa where reg_periksa.tgl_registrasi like '%$baris[0]%' and reg_periksa.kd_poli='$baris2[0]' and reg_periksa.stts_daftar='Baru'");
-                             $total=$total+getOne("select count(reg_periksa.no_rawat) from reg_periksa where reg_periksa.tgl_registrasi like '%$baris[0]%' and reg_periksa.kd_poli='$baris2[0]'");
+                             $jlama = getOne("select count(reg_periksa.no_rawat) from reg_periksa where reg_periksa.tgl_registrasi like '%$baris[0]%' and reg_periksa.kd_poli='$baris2[0]' and reg_periksa.stts_daftar='Lama'");
+                             $lama=$lama+$jlama;
+                             $jbaru = getOne("select count(reg_periksa.no_rawat) from reg_periksa where reg_periksa.tgl_registrasi like '%$baris[0]%' and reg_periksa.kd_poli='$baris2[0]' and reg_periksa.stts_daftar='Baru'");
+                             $baru=$baru+$jbaru;
+                             $jtotal = getOne("select count(reg_periksa.no_rawat) from reg_periksa where reg_periksa.tgl_registrasi like '%$baris[0]%' and reg_periksa.kd_poli='$baris2[0]'");
+                             $total=$total+$jtotal;
                              echo "<tr class='isi15'>
                                        <td>$i &nbsp;</td>
                                        <td>".konversiBulan(substr($baris[0],5,2))."&nbsp;</td>
                                        <td>".substr($baris[0],0,4)." &nbsp;</td>
                                        <td>".$baris2[1]." &nbsp;</td>
-                                       <td>".getOne("select count(reg_periksa.no_rawat) from reg_periksa where reg_periksa.tgl_registrasi like '%$baris[0]%' and reg_periksa.kd_poli='$baris2[0]' and reg_periksa.stts_daftar='Lama'")." &nbsp;</td>
-                                       <td>".getOne("select count(reg_periksa.no_rawat) from reg_periksa where reg_periksa.tgl_registrasi like '%$baris[0]%' and reg_periksa.kd_poli='$baris2[0]' and reg_periksa.stts_daftar='Baru'")." &nbsp;</td>
-                                       <td>".getOne("select count(reg_periksa.no_rawat) from reg_periksa where reg_periksa.tgl_registrasi like '%$baris[0]%' and reg_periksa.kd_poli='$baris2[0]'")." &nbsp;</td>
+                                       <td>".$jlama." &nbsp;</td>
+                                       <td>".$jbaru." &nbsp;</td>
+                                       <td>".$jtotal." &nbsp;</td>
                                   </tr>";$i++;
                          }
                      }    

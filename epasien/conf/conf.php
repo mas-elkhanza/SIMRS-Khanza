@@ -29,9 +29,7 @@
     }
      
     function cleankar($dirty){
-         $konektor=bukakoneksi();
-	 $clean = mysqli_real_escape_string($konektor,validTeks($dirty));	
-	 mysqli_close($konektor);
+	 $clean = strtr(validTeks($dirty),array("\0"=>"0","\n"=>"n","\r"=>"r","\x1a"=>"Z"));
 	 return preg_replace('/[^a-zA-Z0-9\s_,@. ]/', '',$clean);
     }
     
@@ -42,41 +40,6 @@
 	return $clean;
     }
     
-    function antisqlinjection(){
-        if (strlen($_SERVER['REQUEST_URI']) > 255 || strpos($_SERVER['REQUEST_URI'], "concat") || 
-                strpos($_SERVER['REQUEST_URI'], "union") || strpos($_SERVER['REQUEST_URI'], "base64") || 
-                strpos($_SERVER['REQUEST_URI'], "'")||strpos($_SERVER['REQUEST_URI'], "/")||
-                strpos($_SERVER['REQUEST_URI'], "*")||strpos($_SERVER['REQUEST_URI'], ";")||
-                strpos($_SERVER['REQUEST_URI'], "/*")||strpos($_SERVER['REQUEST_URI'], "\\")||
-                strpos($_SERVER['REQUEST_URI'], "}")||strpos($_SERVER['REQUEST_URI'], "$")||
-                strpos($_SERVER['REQUEST_URI'], "{")||strpos($_SERVER['REQUEST_URI'], "@")||
-                strpos($_SERVER['REQUEST_URI'], "[")||strpos($_SERVER['REQUEST_URI'], "]")||
-                strpos($_SERVER['REQUEST_URI'], "(")||strpos($_SERVER['REQUEST_URI'], ")")||
-                strpos($_SERVER['REQUEST_URI'], "|")||strpos($_SERVER['REQUEST_URI'], ",")||
-                strpos($_SERVER['REQUEST_URI'], "<")||strpos($_SERVER['REQUEST_URI'], ">")||
-                strpos($_SERVER['REQUEST_URI'], "`")||strpos($_SERVER['REQUEST_URI'], ":")||
-                strpos($_SERVER['REQUEST_URI'], "+")||strpos($_SERVER['REQUEST_URI'], "-")||
-                strpos($_SERVER['REQUEST_URI'], "^")||strpos($_SERVER['REQUEST_URI'], "#")||
-                strpos($_SERVER['REQUEST_URI'], "!")||strpos($_SERVER['REQUEST_URI'], "-")||
-                strpos($_SERVER['REQUEST_URI'], "='")||strpos($_SERVER['REQUEST_URI'], "=/")) {
-            echo "<b>Harus disetujui : <br/>
-            Dilarang keras melakukan hacking/membajak Software/Web ini dengan cara apapun.<br/>
-            Bagi yang sengaja melakukan hacking/membajak softaware ini,<br/>
-            kami sumpahi sial 1000 turunan,miskin sampai 500 turunan.<br/>
-            Selalu mendapat kecelakaan sampai 400 turunan. Anak pertama<br/>
-            nya cacat tidak punya kaki sampai 300 turunan. Susah cari jodoh<br/>
-            sampai umur 50 tahun sampai 200 turunan. Ya Alloh maafkan kami <br/>
-            karena telah berdoa buruk, semua ini kami lakukan karena kami ti<br/>
-            dak pernah rela karya kami dihack/dibajak..</b> ";
-            Zet($hal);
-            @header("HTTP/1.1 414 Request-URI Too Long");
-            @header("Status: 414 Request-URI Too Long");
-            @header("Connection: Close");
-            @exit;
-        }
-        
-    }
-    
     function validUrl($url){
         $format="/^(http|https):\/\/[a-z0-9]+([\-\.]{1}[a-z0-9]+)*\.[a-z]{2,5}(([0-9]{1,5})?\/.*)?$/";
         $url=strtolower($url);
@@ -84,7 +47,7 @@
     }
     
     function validTeks($data){
-        $save=str_replace("'","",$data);
+        $save=str_replace("'","",$data??"");
         $save=str_replace("\\","",$save);
         $save=str_replace(";","",$save);
         $save=str_replace("`","",$save);
@@ -139,10 +102,10 @@
     
     function validTeks3($data,$panjang){
         $save="";
-        if(strlen($data)>$panjang){
+        if(strlen($data??"")>$panjang){
             header('Location: https://www.google.com');
         }else{
-            $save=str_replace("'","",$data);
+            $save=str_replace("'","",$data??"");
             $save=str_replace("\\","",$save);
             $save=str_replace(";","",$save);
             $save=str_replace("`","",$save);
@@ -197,10 +160,10 @@
     
     function validTeks4($data,$panjang){
         $save="";
-        if(strlen($data)>$panjang){
+        if(strlen($data??"")>$panjang){
             header('Location: https://www.google.com');
         }else{
-            $save=str_replace("'","",$data);
+            $save=str_replace("'","",$data??"");
             $save=str_replace("\\","",$save);
             $save=str_replace(";","",$save);
             $save=str_replace("`","",$save);
@@ -414,12 +377,6 @@
     }
 
 
-    function JurusKibasNaga(){
-        $id	= $_SERVER['REMOTE_ADDR'];
-        $sql      = bukaquery("DELETE FROM tmp WHERE ID='$id'");
-        return $sql;
-    }
-
 
     function konversiTgl($tanggal){
         list($thn,$bln,$tgl)    = explode('-',$tanggal);
@@ -467,19 +424,19 @@
     }
 
     function formatDuit($duit){
-         return "Rp. ".number_format($duit,0,",",".").",-";
+         return "Rp. ".number_format((float)$duit,0,",",".").",-";
     }
         
     function formatDuit2($duit){
-        return @number_format($duit,0,",",".")."";
+        return ($duit==="")?"":number_format((float)$duit,0,",",".")."";
     }
         
     function formatDec($duit){
-        return round($duit);
+        return round((float)$duit);
     }
         
     function formatRound($duit){
-        return str_replace(".",",",round($duit,5));
+        return str_replace(".",",",round((float)$duit,5));
     }
 
     function JumlahBaris($result) {
@@ -684,11 +641,12 @@
     }
 
     function Terbilang($x){
+        $x    = abs((int)$x);
         $abil = array("", "satu", "dua", "tiga", "empat", "lima", "enam", "tujuh", "delapan", "sembilan", "sepuluh", "sebelas");
         if ($x < 12)
           return " " . $abil[$x];
         elseif ($x < 20)
-          return Terbilang($x - 10) . "belas";
+          return Terbilang($x - 10) . " belas";
         elseif ($x < 100)
           return Terbilang($x / 10) . " puluh" . Terbilang($x % 10);
         elseif ($x < 200)
@@ -701,6 +659,8 @@
           return Terbilang($x / 1000) . " ribu" . Terbilang($x % 1000);
         elseif ($x < 1000000000)
           return Terbilang($x / 1000000) . " juta" . Terbilang($x % 1000000);
+        else
+          return Terbilang($x / 1000000000) . " milyar" . Terbilang($x % 1000000000);
     }
     
     function encrypt_decrypt($string,$action,$statis=false){

@@ -29,14 +29,15 @@
                                 "where reg_periksa.no_rkm_medis='".cleankar(encrypt_decrypt($_SESSION["ses_pasien"],"d"))."' order by layanan_program_kfr.tanggal desc"
                             );
                             while($rsqueryperiksa = mysqli_fetch_array($queryperiksa)) {
+                               $iyembaris = encrypt_decrypt("{\"norawat\":\"".$rsqueryperiksa["no_rawat"]."\"}","e");
                                echo "<tr>
                                         <td align='center' valign='middle'>".$rsqueryperiksa["tanggal"]."</td>
                                         <td align='center' valign='middle'>".$rsqueryperiksa["no_rawat"]."</td>
                                         <td align='center' valign='middle'>".$rsqueryperiksa["program"]."</td>
                                         <td align='center' valign='middle'>".$rsqueryperiksa["nama"]."</td>".
                                         (getOne2("select count(bukti_layanan_program_kfr.no_rawat) from bukti_layanan_program_kfr where bukti_layanan_program_kfr.no_rawat='".$rsqueryperiksa["no_rawat"]."'")==0?
-                                        "<td align='center' valign='middle'><a href='index.php?act=AmbilBuktiPelayananProgramKFR&iyem=".encrypt_decrypt("{\"norawat\":\"".$rsqueryperiksa["no_rawat"]."\"}","e")."' class='btn btn-warning waves-effect'>Ambil</a></td>":
-                                        "<td align='center' valign='middle'><a href='index.php?act=HasilBuktiPelayananProgramKFR&iyem=".encrypt_decrypt("{\"norawat\":\"".$rsqueryperiksa["no_rawat"]."\"}","e")."' class='btn btn-danger waves-effect'>Lihat</a></td>").
+                                        "<td align='center' valign='middle'><a href='index.php?act=AmbilBuktiPelayananProgramKFR&iyem=".$iyembaris."' class='btn btn-warning waves-effect'>Ambil</a></td>":
+                                        "<td align='center' valign='middle'><a href='index.php?act=HasilBuktiPelayananProgramKFR&iyem=".$iyembaris."' class='btn btn-danger waves-effect'>Lihat</a></td>").
                                     "</tr>";
                             }
                         ?>

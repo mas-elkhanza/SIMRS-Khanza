@@ -239,7 +239,7 @@
                         </td>
                         <td width="15%" >File Berkas(PDF/JPG)</td>
                         <td width="35%">
-                            :&nbsp;<input name="dokumen" class="text" onkeydown="setDefault(this, document.getElementById('MsgIsi20'));" type=file id="TxtIsi20" value="<?php echo $dokumen;?>" size="30" maxlength="255" accept="application/pdf,image/jpeg,image/jpg"/>
+                            :&nbsp;<input name="dokumen" class="text" onkeydown="setDefault(this, document.getElementById('MsgIsi20'));" type=file id="TxtIsi20" size="30" maxlength="255" accept="application/pdf,image/jpeg,image/jpg"/>
                             <span id="MsgIsi20" style="color:#CC0000; font-size:10px;"></span>
                         </td>
                     </tr>

@@ -67,8 +67,11 @@
                                                    </div>";
                                         }else{
                                             if(!empty($_POST["nomorrm"])){
-                                                $datarm = validTeks($_POST["nomorrm"]);
+                                                $datarm = validTeks((array)$_POST["nomorrm"]);
                                                 foreach($datarm as $nomorrm){
+                                                    if(getOne("select count(pasien.no_rkm_medis) from pasien where pasien.no_rkm_medis='$nomorrm' and pasien.perusahaan_pasien='$perusahaan'")==0){
+                                                        continue;
+                                                    }
                                                     $max       = getOne2("select ifnull(MAX(CONVERT(RIGHT(booking_mcu_perusahaan.no_mcu,4),signed)),0)+1 from booking_mcu_perusahaan where booking_mcu_perusahaan.tanggal_mcu='$thnmcu-$blnmcu-$tglmcu'");
                                                     $nobooking = "MCU"."$thnmcu$blnmcu$tglmcu".sprintf("%04s", $max);
                                                     $insert    = Tambah4("booking_mcu_perusahaan","'$sekarang',current_time(),'$nomorrm','$thnmcu-$blnmcu-$tglmcu','$nobooking','Terdaftar','$perusahaan'");
@@ -155,7 +158,7 @@
                                 }
 
                                 if (isset($json["nomcuhapus"])) {
-                                    $hapus=Hapus2("booking_mcu_perusahaan","no_mcu='".validTeks($json["nomcuhapus"])."'");
+                                    $hapus=Hapus2("booking_mcu_perusahaan","no_mcu='".validTeks($json["nomcuhapus"])."' and kode_perusahaan='$perusahaan'");
                                     if(!$hapus){
                                         echo "<div class='row clearfix'>
                                                   <div class='col-lg-12 col-md-12 col-sm-12 col-xs-12'>

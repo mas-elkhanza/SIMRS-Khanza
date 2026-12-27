@@ -3087,8 +3087,6 @@ public final class RMChecklistPemberianFibrinolitik extends javax.swing.JDialog 
     
     public void emptTeks() {
         KontraIndikasi1.setSelectedIndex(0);
-        Kesimpulan.setText("Aman untuk diberikan streptokinase.");
-        KontraIndikasi1.setSelectedIndex(0);
         KeteranganKontraIndikasi1.setText("");
         KontraIndikasi2.setSelectedIndex(0);
         KeteranganKontraIndikasi2.setText("");
@@ -3118,7 +3116,7 @@ public final class RMChecklistPemberianFibrinolitik extends javax.swing.JDialog 
         KeteranganRisikoTinggi4.setText("");
         RisikoTinggi5.setSelectedIndex(0);
         KeteranganRisikoTinggi5.setText("");
-        Kesimpulan.setText("");
+        Kesimpulan.setText("Aman untuk diberikan streptokinase.");
         EkgPreStrep.setText("");
         EkgPostStrep.setText("");
         CekTroponin.setText("");

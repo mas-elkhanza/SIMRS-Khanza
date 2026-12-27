@@ -143,16 +143,17 @@
                 if(file_exists("../webapps/pengkajianrestrain/pages/upload/".str_replace("/","",$norawat).".jpeg")){
                     @unlink("../webapps/pengkajianrestrain/pages/upload/".str_replace("/","",$norawat).".jpeg");
                 }
-                $img               = $_POST["image"];
+                $img               = isset($_POST["image"])?$_POST["image"]:"";
                 $folderPath        = "../webapps/pengkajianrestrain/pages/upload/";
                 $image_parts       = explode(";base64,", $img);
-                $image_type_aux    = explode("image/", $image_parts[0]);
-                $image_type        = $image_type_aux[1];
-                $image_base64      = base64_decode($image_parts[1]);
+                $image_base64      = isset($image_parts[1])?base64_decode($image_parts[1],true):false;
+                if(($image_base64===false)||(substr($image_base64,0,3)!=="\xFF\xD8\xFF")){
+                    $image_base64      = "";
+                }
                 $fileName          = str_replace("/","",$norawat).".jpeg";
                 $file              = $folderPath . $fileName;
 
-                if(file_put_contents($file, $image_base64)){
+                if(($image_base64!=="")&&file_put_contents($file, $image_base64)){
                     if(file_exists("../webapps/pengkajianrestrain/pages/upload/".str_replace("/","",$norawat).".jpeg")){
                         try{
                             if(Tambah3("pengkajian_restrain_yang_menyetujui","'".$norawat."','pages/upload/$fileName'")){
