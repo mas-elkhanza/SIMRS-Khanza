@@ -308,6 +308,7 @@ public final class DlgCariPPNObat extends javax.swing.JDialog {
         tbPiutangObat.setDefaultRenderer(Object.class, new WarnaTable());
         
         TKd.setDocument(new batasInput((byte)20).getKata(TKd));
+        TCari.setDocument(new batasInput((byte)100).getKata(TCari));
     }    
 
     /** This method is called from within the constructor to

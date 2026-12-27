@@ -1073,6 +1073,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         TAdnexaKanan.setDocument(new batasInput((byte)50).getKata(TAdnexaKanan));
         TAdnexaKiri.setDocument(new batasInput((byte)50).getKata(TAdnexaKiri));
         TCavumDouglas.setDocument(new batasInput((byte)50).getKata(TCavumDouglas));
+        TCariPasien.setDocument(new batasInput((byte)100).getKata(TCariPasien));
         Catatan.setDocument(new batasInput((int)700).getKata(Catatan));
         
         panelDiagnosa1.TabRawat.addMouseListener(new MouseListener() {

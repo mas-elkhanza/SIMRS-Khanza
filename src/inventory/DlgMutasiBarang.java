@@ -120,6 +120,7 @@ public class DlgMutasiBarang extends javax.swing.JDialog {
         kddari.setDocument(new batasInput((byte)10).getKata(kddari));
         kdke.setDocument(new batasInput((byte)10).getKata(kdke));
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));
+        Keterangan.setDocument(new batasInput((byte)60).getKata(Keterangan));
         
         try {
             aktifkanbatch = koneksiDB.AKTIFKANBATCHOBAT();

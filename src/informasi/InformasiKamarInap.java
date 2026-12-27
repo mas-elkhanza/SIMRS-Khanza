@@ -105,6 +105,7 @@ public class InformasiKamarInap extends javax.swing.JDialog {
         }
         tbKamIn.setDefaultRenderer(Object.class, new WarnaTable());
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));
+        BangsalCari.setDocument(new batasInput((byte)100).getKata(BangsalCari));
     }
 
     /** This method is called from within the constructor to

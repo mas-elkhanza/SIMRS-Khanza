@@ -226,6 +226,7 @@ public class DlgBarang extends javax.swing.JDialog {
         kdjns.setDocument(new batasInput((byte) 4).getKata(kdjns));
         kdgolongan.setDocument(new batasInput((byte) 4).getKata(kdgolongan));
         kdkategori.setDocument(new batasInput((byte) 4).getKata(kdkategori));
+        TCari.setDocument(new batasInput((byte)100).getKata(TCari));
         KdIF.setDocument(new batasInput((byte) 5).getKata(KdIF));
 
         ChkInput.setSelected(false);

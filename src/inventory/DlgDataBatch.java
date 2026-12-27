@@ -185,6 +185,7 @@ public class DlgDataBatch extends javax.swing.JDialog {
         NoFaktur.setDocument(new batasInput((byte) 20).getKata(NoFaktur));
         NoBatch.setDocument(new batasInput((byte) 20).getKata(NoBatch));
         JmlBeli.setDocument(new batasInput((byte) 10).getKata(JmlBeli));
+        TCari.setDocument(new batasInput((byte)100).getKata(TCari));
         Sisa.setDocument(new batasInput((byte) 10).getKata(Sisa));
 
         ChkInput.setSelected(false);

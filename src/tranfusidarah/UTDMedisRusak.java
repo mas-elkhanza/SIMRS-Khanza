@@ -148,6 +148,7 @@ public class UTDMedisRusak extends javax.swing.JDialog {
         }
         tbKamar.setDefaultRenderer(Object.class, new WarnaTable());
         TCari2.setDocument(new batasInput((byte)100).getKata(TCari2));  
+        Keterangan.setDocument(new batasInput((byte)60).getKata(Keterangan));
     }
 
     /** This method is called from within the constructor to

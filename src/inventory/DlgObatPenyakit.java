@@ -163,6 +163,8 @@ public final class DlgObatPenyakit extends javax.swing.JDialog {
         kdobat.setDocument(new batasInput((byte)15).getKata(kdobat));
         kdpenyakit.setDocument(new batasInput((byte)10).getKata(kdpenyakit));
         TRef.setDocument(new batasInput((byte)60).getKata(TRef));
+        KtgCari.setDocument(new batasInput((byte)100).getKata(KtgCari));
+        PenyakitCari.setDocument(new batasInput((byte)100).getKata(PenyakitCari));
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));
     }
 

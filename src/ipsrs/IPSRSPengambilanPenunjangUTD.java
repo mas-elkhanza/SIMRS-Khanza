@@ -101,6 +101,7 @@ public class IPSRSPengambilanPenunjangUTD extends javax.swing.JDialog {
         tbDokter.setDefaultRenderer(Object.class, new WarnaTable());
 
         Nip.setDocument(new batasInput((byte)10).getKata(Nip));
+        Keterangan.setDocument(new batasInput((byte)60).getKata(Keterangan));
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));
     }
 

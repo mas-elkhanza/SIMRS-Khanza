@@ -122,6 +122,7 @@ public class DlgSirkulasiBerkas extends javax.swing.JDialog {
         KdRuang.setDocument(new batasInput((byte)5).getKata(KdRuang));
         NoRm.setDocument(new batasInput((byte)10).getKata(NoRm));
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));
+        RmCari.setDocument(new batasInput((byte)100).getKata(RmCari));
         
         WindowInput.setSize(735,275);
         WindowInput.setLocationRelativeTo(null);         

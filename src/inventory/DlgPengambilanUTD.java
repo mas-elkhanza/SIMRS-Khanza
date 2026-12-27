@@ -109,6 +109,7 @@ public class DlgPengambilanUTD extends javax.swing.JDialog {
         tbDokter.setDefaultRenderer(Object.class,warna);
 
         kddari.setDocument(new batasInput((byte)10).getKata(kddari));
+        Keterangan.setDocument(new batasInput((byte)60).getKata(Keterangan));
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));
         
         try {

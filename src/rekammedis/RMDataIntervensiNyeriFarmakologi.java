@@ -139,6 +139,7 @@ public final class RMDataIntervensiNyeriFarmakologi extends javax.swing.JDialog 
         Obat.setDocument(new batasInput((int)100).getKata(Obat));
         DosisEfek.setDocument(new batasInput((int)100).getKata(DosisEfek));
         Rute.setDocument(new batasInput((byte)30).getKata(Rute));
+        TCari.setDocument(new batasInput((byte)100).getKata(TCari));
         
         ChkInput.setSelected(false);
         isForm();

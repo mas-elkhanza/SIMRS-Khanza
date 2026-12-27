@@ -139,6 +139,7 @@ public final class RMDataCatatanCekGDS extends javax.swing.JDialog {
         GDP.setDocument(new batasInput((byte)5).getKata(GDP));
         Insulin.setDocument(new batasInput((byte)30).getKata(Insulin));
         ObatGula.setDocument(new batasInput((byte)30).getKata(ObatGula));
+        TCari.setDocument(new batasInput((byte)100).getKata(TCari));
         
         ChkInput.setSelected(false);
         isForm();

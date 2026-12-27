@@ -208,6 +208,8 @@ public final class DlgRujukMasuk extends javax.swing.JDialog {
         JMPerujuk.setDocument(new batasInput((byte)14).getOnlyAngka(JMPerujuk));
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));
         TCariPerujuk.setDocument(new batasInput((byte)100).getKata(TCariPerujuk));           
+        Keterangan.setDocument(new batasInput((int)200).getKata(Keterangan));
+        Dokter.setDocument(new batasInput((byte)50).getKata(Dokter));
         ChkInput.setSelected(false);
         isForm();
     }

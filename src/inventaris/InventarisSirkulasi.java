@@ -132,6 +132,7 @@ public class InventarisSirkulasi extends javax.swing.JDialog {
         nip.setDocument(new batasInput((byte)20).getKata(nip));
         no_inventaris.setDocument(new batasInput((byte)30).getKata(no_inventaris));
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));
+        InventarisCari.setDocument(new batasInput((byte)100).getKata(InventarisCari));
      
         
         WindowInput.setSize(735,245);

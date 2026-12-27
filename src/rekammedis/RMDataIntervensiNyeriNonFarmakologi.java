@@ -132,6 +132,7 @@ public final class RMDataIntervensiNyeriNonFarmakologi extends javax.swing.JDial
         TNoRw.setDocument(new batasInput((byte)17).getKata(TNoRw));
         KdPetugas.setDocument(new batasInput((byte)20).getKata(KdPetugas));
         Intervensi.setDocument(new batasInput((int)200).getKata(Intervensi));
+        TCari.setDocument(new batasInput((byte)100).getKata(TCari));
         
         ChkInput.setSelected(false);
         isForm();

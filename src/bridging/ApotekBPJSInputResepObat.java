@@ -14,6 +14,7 @@ package bridging;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import fungsi.batasInput;
 import fungsi.WarnaTable2;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
@@ -93,6 +94,7 @@ public final class ApotekBPJSInputResepObat extends javax.swing.JDialog {
     public ApotekBPJSInputResepObat(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        NmPasien.setDocument(new batasInput((byte)50).getKata(NmPasien));
         this.setLocation(10,2);
         setSize(656,250);
         

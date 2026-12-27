@@ -493,6 +493,7 @@ public class DlgPasien extends javax.swing.JDialog {
         NIP.setDocument(new batasInput((byte)30).getKata(NIP));
         TNoPeserta.setDocument(new batasInput((byte)25).getKata(TNoPeserta));
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));
+        Carialamat.setDocument(new batasInput((byte)100).getKata(Carialamat));
         
         if(tampilkantni.equals("Yes")){
             chkPolri.setVisible(true);
