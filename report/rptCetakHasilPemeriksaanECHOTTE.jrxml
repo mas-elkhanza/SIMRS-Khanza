@@ -581,7 +581,7 @@ inner join dokter on hasil_pemeriksaan_echo.kd_dokter=dokter.kd_dokter]]>
 				<textFieldExpression><![CDATA[$F{erap}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="26" y="259" width="101" height="81" uuid="0d5e0529-0177-46c8-94e9-efbd1c32582b">
+				<reportElement x="26" y="281" width="101" height="59" uuid="0d5e0529-0177-46c8-94e9-efbd1c32582b">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Top">
@@ -591,7 +591,7 @@ inner join dokter on hasil_pemeriksaan_echo.kd_dokter=dokter.kd_dokter]]>
 				<text><![CDATA[Kesimpulan]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="128" y="259" width="7" height="81" uuid="ae1cf363-2779-47a1-aaf4-cf79571120bb">
+				<reportElement x="128" y="281" width="7" height="59" uuid="ae1cf363-2779-47a1-aaf4-cf79571120bb">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Top">
@@ -601,7 +601,7 @@ inner join dokter on hasil_pemeriksaan_echo.kd_dokter=dokter.kd_dokter]]>
 				<text><![CDATA[:]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="135" y="259" width="417" height="81" uuid="220a085a-d845-4318-b277-422cac8edfbc">
+				<reportElement x="135" y="281" width="417" height="59" uuid="220a085a-d845-4318-b277-422cac8edfbc">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -635,6 +635,37 @@ inner join dokter on hasil_pemeriksaan_echo.kd_dokter=dokter.kd_dokter]]>
 				<reportElement x="135" y="343" width="418" height="297" uuid="5979a39a-1286-43a0-869d-cd3b92dc2711"/>
 				<imageExpression><![CDATA[$P{hasil}]]></imageExpression>
 			</image>
+			<staticText>
+				<reportElement x="26" y="262" width="102" height="11" uuid="9027239c-9cb9-4193-82d5-9c72edde2176">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font fontName="Tahoma" size="8"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Lain-lain]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="128" y="262" width="7" height="11" uuid="865f27b1-a32f-41d0-b69b-d404e4238516">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font fontName="Tahoma" size="8"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="135" y="262" width="417" height="11" uuid="3d95fa12-ffbb-4287-8c59-602415c5efc2">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Top">
+					<font fontName="Tahoma" size="8" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{lain_lain}]]></textFieldExpression>
+			</textField>
 		</band>
 	</title>
 </jasperReport>

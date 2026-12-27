@@ -193,10 +193,6 @@
                 else
                     echo "<b style='color:red'>Gagal proses gabung</b>";
             }
-        }else{
-            if($action!="no"){                 
-                echo "<meta http-equiv='refresh' content='1;URL=?act=ListNonHapus&iyem=".encrypt_decrypt("{\"keyword\":\"".str_replace(" ","_",$keyword)."\",\"carabayar\":\"".str_replace(" ","_",$carabayar)."\",\"poli\":\"".str_replace(" ","_",$poli)."\",\"tahunawal\":\"".$tahunawal."\",\"bulanawal\":\"".$bulanawal."\",\"tanggalawal\":\"".$tanggalawal."\",\"tahunakhir\":\"".$tahunakhir."\",\"bulanakhir\":\"".$bulanakhir."\",\"tanggalakhir\":\"".$tanggalakhir."\"}","e")."&action=no'>";                 
-            }
         }
     ?>
     </div>

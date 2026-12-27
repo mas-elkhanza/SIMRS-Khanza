@@ -899,7 +899,7 @@
                     echo"<meta http-equiv='refresh' content='1;URL=?act=List&action=Keluar'>";
                 }
 
-                if($action!="no"){
+                if(in_array($action,array("Permintaan","Kirim","Kembali","TidakAda","MasukRanap","CetakBerkasRM"))){
                     if($action=="Permintaan") {
                         Hapus2("mutasi_berkas","no_rawat='$no_rawat'"); 
                     }else if($action=="Kirim") {
