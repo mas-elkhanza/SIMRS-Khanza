@@ -4,7 +4,6 @@
     }
 ?>
 <head>
-   <link rel="stylesheet" type="text/css" href="capca.css">
 </head>
 <body>
      <section id="appointment" data-stellar-background-ratio="3">

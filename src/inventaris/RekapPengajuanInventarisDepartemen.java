@@ -11,6 +11,8 @@
 
 package inventaris;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import fungsi.WarnaTable;
 import fungsi.batasInput;
 import fungsi.koneksiDB;
@@ -20,6 +22,7 @@ import fungsi.akses;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
+import java.io.FileReader;
 import java.io.FileWriter;
 import javax.swing.text.Document;
 import javax.swing.text.html.HTMLEditorKit;
@@ -59,6 +62,14 @@ public final class RekapPengajuanInventarisDepartemen extends javax.swing.JDialo
     private final String[] JENIS={"Pengajuan","Proses","Disetujui","Ditolak"};
     private final Map<String,double[][][]> rekap=new HashMap<>();
     private double[][][] datadepartemen,datatotal;
+    private String tahun="";
+    private boolean berhasil=true;
+    private final ObjectMapper mapper = new ObjectMapper();
+    private JsonNode root;
+    private FileReader myObj;
+    private FileWriter fileWriter;
+    private StringBuilder iyembuilder;
+    private File file;
             
     /** Creates new form DlgLhtBiaya
      * @param parent
@@ -597,7 +608,11 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
 
     private void BtnAllActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnAllActionPerformed
            TCari.setText("");
-           runBackground(() ->tampil());
+           runBackground(() ->{
+               tahun=ThnCari.getSelectedItem().toString();
+               unduhData();
+               tampil();
+           });
     }//GEN-LAST:event_BtnAllActionPerformed
 
     private void BtnAllKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnAllKeyPressed
@@ -666,41 +681,22 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
     private widget.Table tbBangsal;
     // End of variables declaration//GEN-END:variables
 
-    private void tampil(){
+    private void unduhData(){
         try{
-            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-            Valid.tabelKosong(tabMode);
-            rekap.clear();
-            datatotal=new double[JENIS.length][13][2];
-            ps=koneksi.prepareStatement(
-                "select departemen.dep_id,pengajuan_inventaris.tanggal,pengajuan_inventaris.status,pengajuan_inventaris.total from pengajuan_inventaris "+
-                "inner join pegawai on pengajuan_inventaris.nik=pegawai.nik inner join departemen on pegawai.departemen=departemen.dep_id "+
-                "where pengajuan_inventaris.tanggal between ? and ?"+(TCari.getText().trim().equals("")?"":" and departemen.nama like ?"));
+            berhasil=true;
+            file=new File("./cache/rekappengajuaninventaris"+tahun+".iyem");
+            file.createNewFile();
+            fileWriter = new FileWriter(file);
+            iyembuilder = new StringBuilder();
+            ps=koneksi.prepareStatement("select departemen.dep_id,departemen.nama from departemen order by departemen.nama");
             try {
-                ps.setString(1,ThnCari.getSelectedItem()+"-01-01");
-                ps.setString(2,ThnCari.getSelectedItem()+"-12-31");
-                if(!TCari.getText().trim().equals("")){
-                    ps.setString(3,"%"+TCari.getText()+"%");
-                }
                 rs=ps.executeQuery();
                 while(rs.next()){
-                    datadepartemen=rekap.get(rs.getString("dep_id"));
-                    if(datadepartemen==null){
-                        datadepartemen=new double[JENIS.length][13][2];
-                        rekap.put(rs.getString("dep_id"),datadepartemen);
-                    }
-                    bulan=Integer.parseInt(rs.getString("tanggal").substring(5,7));
-                    tambahData(0,bulan,rs.getDouble("total"));
-                    if(rs.getString("status").equals("Proses Pengajuan")){
-                        tambahData(1,bulan,rs.getDouble("total"));
-                    }else if(rs.getString("status").equals("Disetujui")){
-                        tambahData(2,bulan,rs.getDouble("total"));
-                    }else if(rs.getString("status").equals("Ditolak")){
-                        tambahData(3,bulan,rs.getDouble("total"));
-                    }
+                    iyembuilder.append("{\"DepId\":\"").append(String.valueOf(rs.getString("dep_id")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Nama\":\"").append(String.valueOf(rs.getString("nama")).replace("\\","\\\\").replace("\"","\\\"")).append("\"},");
                 }
             } catch (Exception e) {
-                System.out.println("Notif : "+e);
+                System.out.println("Notifikasi : "+e);
+                berhasil=false;
             } finally{
                 if(rs!=null){
                     rs.close();
@@ -709,45 +705,113 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     ps.close();
                 }
             }
-
+            if (iyembuilder.length() > 0) {
+                iyembuilder.setLength(iyembuilder.length() - 1);
+            }
+            fileWriter.write("{\"departemen\":["+iyembuilder+"]");
+            iyembuilder = new StringBuilder();
             ps=koneksi.prepareStatement(
-                "select departemen.dep_id,departemen.nama from departemen "+(TCari.getText().trim().equals("")?"":"where departemen.nama like ? ")+"order by departemen.nama");
+                "select pegawai.departemen,pengajuan_inventaris.tanggal,pengajuan_inventaris.status,pengajuan_inventaris.total from pengajuan_inventaris "+
+                "inner join pegawai on pengajuan_inventaris.nik=pegawai.nik "+
+                "where pengajuan_inventaris.tanggal between ? and ?"
+            );
             try {
-                if(!TCari.getText().trim().equals("")){
-                    ps.setString(1,"%"+TCari.getText()+"%");
-                }
+                ps.setString(1,tahun+"-01-01");
+                ps.setString(2,tahun+"-12-31");
                 rs=ps.executeQuery();
-                i=1;
                 while(rs.next()){
-                    tabMode.addRow(new Object[]{i+"",rs.getString("nama"),"","","","","","","","","","","","",""});
-                    datadepartemen=rekap.get(rs.getString("dep_id"));
-                    if(datadepartemen==null){
-                        datadepartemen=new double[JENIS.length][13][2];
+                    iyembuilder.append("{\"DepId\":\"").append(String.valueOf(rs.getString("departemen")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Tanggal\":\"").append(rs.getString("tanggal")).append("\",\"Status\":\"").append(rs.getString("status")).append("\",\"Total\":\"").append(rs.getString("total")).append("\"},");
+                }
+            } catch (Exception e) {
+                System.out.println("Notifikasi : "+e);
+                berhasil=false;
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+            if (iyembuilder.length() > 0) {
+                iyembuilder.setLength(iyembuilder.length() - 1);
+            }
+            fileWriter.write(",\"rekappengajuaninventaris\":["+iyembuilder+"]}");
+            fileWriter.flush();
+            iyembuilder=null;
+        }catch(Exception e){
+            System.out.println("Notifikasi : "+e);
+            berhasil=false;
+        }finally{
+            if (fileWriter != null) try { fileWriter.close(); } catch (Exception e) {}
+            if(berhasil==false){
+                file.delete();
+            }
+        }
+    }
+
+    private void tampil(){
+        try{
+            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            berhasil=true;
+            tahun=ThnCari.getSelectedItem().toString();
+            if((new File("./cache/rekappengajuaninventaris"+tahun+".iyem").exists()==false)||(Valid.minutesOld("./cache/rekappengajuaninventaris"+tahun+".iyem")>60)){
+                unduhData();
+            }
+
+            Valid.tabelKosong(tabMode);
+            rekap.clear();
+            datatotal=new double[JENIS.length][13][2];
+            myObj = new FileReader("./cache/rekappengajuaninventaris"+tahun+".iyem");
+            root = mapper.readTree(myObj);
+            myObj.close();
+            for(JsonNode list:root.path("departemen")){
+                if(TCari.getText().trim().equals("")||list.path("Nama").asText().toLowerCase().contains(TCari.getText().trim().toLowerCase())){
+                    rekap.put(list.path("DepId").asText().toLowerCase(),new double[JENIS.length][13][2]);
+                }
+            }
+            for(JsonNode list:root.path("rekappengajuaninventaris")){
+                datadepartemen=rekap.get(list.path("DepId").asText().toLowerCase());
+                if(datadepartemen!=null){
+                    bulan=Integer.parseInt(list.path("Tanggal").asText().substring(5,7));
+                    tambahData(0,bulan,list.path("Total").asDouble());
+                    if(list.path("Status").asText().equals("Proses Pengajuan")){
+                        tambahData(1,bulan,list.path("Total").asDouble());
+                    }else if(list.path("Status").asText().equals("Disetujui")){
+                        tambahData(2,bulan,list.path("Total").asDouble());
+                    }else if(list.path("Status").asText().equals("Ditolak")){
+                        tambahData(3,bulan,list.path("Total").asDouble());
                     }
+                }
+            }
+
+            i=1;
+            for(JsonNode list:root.path("departemen")){
+                datadepartemen=rekap.get(list.path("DepId").asText().toLowerCase());
+                if(datadepartemen!=null){
+                    tabMode.addRow(new Object[]{i+"",list.path("Nama").asText(),"","","","","","","","","","","","",""});
                     for(a=0;a<JENIS.length;a++){
                         tampilBaris("  "+JENIS[a],datadepartemen[a]);
                     }
                     i++;
                 }
-                if(i>1){
-                    tabMode.addRow(new Object[]{"","","","","","","","","","","","","","",""});
-                    for(a=0;a<JENIS.length;a++){
-                        tampilBaris("Jumlah "+JENIS[a],datatotal[a]);
-                    }
-                }
-            } catch (Exception e) {
-                System.out.println("Notif : "+e);
-            } finally{
-                if(rs!=null){
-                    rs.close();
-                }
-                if(ps!=null){
-                    ps.close();
+            }
+            if(i>1){
+                tabMode.addRow(new Object[]{"","","","","","","","","","","","","","",""});
+                for(a=0;a<JENIS.length;a++){
+                    tampilBaris("Jumlah "+JENIS[a],datatotal[a]);
                 }
             }
-            this.setCursor(Cursor.getDefaultCursor());
         }catch(Exception e){
             System.out.println("Notif : "+e);
+            berhasil=false;
+        }finally{
+            if (myObj != null) try { myObj.close(); } catch (Exception e) {}
+            if(berhasil==false){
+                new File("./cache/rekappengajuaninventaris"+tahun+".iyem").delete();
+            }
+            root = null;
+            this.setCursor(Cursor.getDefaultCursor());
         }
     }
 

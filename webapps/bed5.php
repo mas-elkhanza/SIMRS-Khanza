@@ -187,7 +187,6 @@
   }
 </script>
 
-<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.3.0/jquery.min.js"></script> 
 <script type="text/javascript"> 
     var auto_refresh = setInterval( function() { 
         $('#data').load('data_jadwal_kamar.php').fadeIn("slow"); }, 5000); 

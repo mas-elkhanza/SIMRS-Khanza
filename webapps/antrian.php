@@ -17,8 +17,6 @@
     <link href="css/default.css" rel="stylesheet" type="text/css" />
     <script type="text/javascript" src="conf/validator.js"></script>
     <title>Jadwal Praktek Dokter</title>
-    <script src="Scripts/AC_RunActiveContent.js" type="text/javascript"></script>
-    <script src="Scripts/AC_ActiveX.js" type="text/javascript"></script>
 	<style type="text/css">
 	<!--
 	body {
@@ -32,14 +30,6 @@
 <body>
 
 <div align="left">
-	<script type="text/javascript">
-		AC_AX_RunContent( 'width','32','height','32' ); //end AC code
-	</script>
-	<noscript>
-       <object width="32" height="32">
-         <embed width="32" height="32"></embed>
-       </object>
-     </noscript>
      <?php
         $token      = trim(isset($_GET['iyem']))?trim($_GET['iyem']):NULL;
         $token      = json_decode(encrypt_decrypt($token,"d"),true);

@@ -1,4 +1,6 @@
 package laporan;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import fungsi.validasi;
 import fungsi.akses;
 import fungsi.koneksiDB;
@@ -7,10 +9,13 @@ import java.awt.Desktop;
 import java.awt.event.KeyEvent;
 import java.io.BufferedWriter;
 import java.io.File;
+import java.io.FileReader;
 import java.io.FileWriter;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.RejectedExecutionException;
@@ -28,6 +33,15 @@ public class DlgRekapKunjungan extends javax.swing.JDialog {
     private PreparedStatement ps;
     private ResultSet rs;
     private int i=0,kolom=0;
+    private String tahun="";
+    private boolean berhasil=true;
+    private final Set<String> polijiwa=new HashSet<>();
+    private final ObjectMapper mapper = new ObjectMapper();
+    private JsonNode root,response;
+    private FileReader myObj;
+    private FileWriter fileWriter;
+    private StringBuilder iyembuilder;
+    private File file;
     private static final String[] NAMABULAN={"-01 Januari","-02 Februari","-03 Maret","-04 April","-05 Mei","-06 Juni","-07 Juli","-08 Agustus","-09 September","-10 Oktober","-11 November","-12 Desember"};
     private static final String JUDUL =
             "<tr class='isi'>"+
@@ -386,31 +400,24 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
     private widget.panelisi panelisi1;
     // End of variables declaration//GEN-END:variables
 
-    private void prosesCari() {
-        try {
-            int[][] jumlah = new int[13][13];
-            ps=koneksi.prepareStatement(
-                "select month(reg_periksa.tgl_registrasi) as bulan,"+
-                "sum(if(pasien.jk='L' and reg_periksa.status_lanjut='Ralan' and reg_periksa.stts_daftar='Baru',1,0)),sum(if(pasien.jk='P' and reg_periksa.status_lanjut='Ralan' and reg_periksa.stts_daftar='Baru',1,0)),"+
-                "sum(if(pasien.jk='L' and reg_periksa.status_lanjut='Ralan' and reg_periksa.stts_daftar='Lama',1,0)),sum(if(pasien.jk='P' and reg_periksa.status_lanjut='Ralan' and reg_periksa.stts_daftar='Lama',1,0)),"+
-                "sum(if(pasien.jk='L' and reg_periksa.status_lanjut='Ranap' and reg_periksa.stts_daftar='Baru',1,0)),sum(if(pasien.jk='P' and reg_periksa.status_lanjut='Ranap' and reg_periksa.stts_daftar='Baru',1,0)),"+
-                "sum(if(pasien.jk='L' and reg_periksa.status_lanjut='Ranap' and reg_periksa.stts_daftar='Lama',1,0)),sum(if(pasien.jk='P' and reg_periksa.status_lanjut='Ranap' and reg_periksa.stts_daftar='Lama',1,0)),"+
-                "sum(if(pasien.jk='L' and poliklinik.nm_poli like '%jiwa%' and reg_periksa.stts_daftar='Baru',1,0)),sum(if(pasien.jk='P' and poliklinik.nm_poli like '%jiwa%' and reg_periksa.stts_daftar='Baru',1,0)),"+
-                "sum(if(pasien.jk='L' and poliklinik.nm_poli like '%jiwa%' and reg_periksa.stts_daftar='Lama',1,0)),sum(if(pasien.jk='P' and poliklinik.nm_poli like '%jiwa%' and reg_periksa.stts_daftar='Lama',1,0)) "+
-                "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis left join poliklinik on reg_periksa.kd_poli=poliklinik.kd_poli "+
-                "where reg_periksa.tgl_registrasi between ? and ? and reg_periksa.stts<>'Batal' group by month(reg_periksa.tgl_registrasi)"
-            );
+    private void unduhData() {
+        try{
+            berhasil=true;
+            file=new File("./cache/rekapkunjungan"+tahun+".iyem");
+            file.createNewFile();
+            fileWriter = new FileWriter(file);
+            polijiwa.clear();
+            ps=koneksi.prepareStatement("select poliklinik.kd_poli,poliklinik.nm_poli from poliklinik");
             try {
-                ps.setString(1,ThnCari.getSelectedItem()+"-01-01");
-                ps.setString(2,ThnCari.getSelectedItem()+"-12-31");
                 rs=ps.executeQuery();
                 while(rs.next()){
-                    for(i=1;i<=12;i++){
-                        jumlah[rs.getInt("bulan")][i]=rs.getInt(i+1);
+                    if(String.valueOf(rs.getString("nm_poli")).toLowerCase().contains("jiwa")){
+                        polijiwa.add(rs.getString("kd_poli").toLowerCase());
                     }
                 }
             } catch (Exception e) {
-                System.out.println("Notif : "+e);
+                System.out.println("Notifikasi : "+e);
+                berhasil=false;
             } finally{
                 if(rs!=null){
                     rs.close();
@@ -419,13 +426,84 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                     ps.close();
                 }
             }
+            iyembuilder = new StringBuilder();
+            ps=koneksi.prepareStatement(
+                "select reg_periksa.tgl_registrasi,pasien.jk,reg_periksa.status_lanjut,reg_periksa.stts_daftar,reg_periksa.kd_poli "+
+                "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
+                "where reg_periksa.tgl_registrasi between ? and ? and reg_periksa.stts<>'Batal'"
+            );
+            try {
+                ps.setString(1,tahun+"-01-01");
+                ps.setString(2,tahun+"-12-31");
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    iyembuilder.append("{\"Tanggal\":\"").append(rs.getString("tgl_registrasi")).append("\",\"JK\":\"").append(rs.getString("jk")).append("\",\"Status\":\"").append(rs.getString("status_lanjut")).append("\",\"Daftar\":\"").append(rs.getString("stts_daftar")).append("\",\"Jiwa\":\"").append((polijiwa.contains(String.valueOf(rs.getString("kd_poli")).toLowerCase())?"Ya":"Tidak")).append("\"},");
+                }
+            } catch (Exception e) {
+                System.out.println("Notifikasi : "+e);
+                berhasil=false;
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+            if (iyembuilder.length() > 0) {
+                iyembuilder.setLength(iyembuilder.length() - 1);
+            }
+            fileWriter.write("{\"rekapkunjungan\":["+iyembuilder+"]}");
+            fileWriter.flush();
+            iyembuilder=null;
+        }catch(Exception e){
+            System.out.println("Notifikasi : "+e);
+            berhasil=false;
+        }finally{
+            if (fileWriter != null) try { fileWriter.close(); } catch (Exception e) {}
+            if(berhasil==false){
+                file.delete();
+            }
+        }
+    }
+
+    private void prosesCari() {
+        try {
+            berhasil=true;
+            tahun=ThnCari.getSelectedItem().toString();
+            if((new File("./cache/rekapkunjungan"+tahun+".iyem").exists()==false)||(Valid.minutesOld("./cache/rekapkunjungan"+tahun+".iyem")>60)){
+                unduhData();
+            }
+
+            int[][] jumlah = new int[13][13];
+            myObj = new FileReader("./cache/rekapkunjungan"+tahun+".iyem");
+            root = mapper.readTree(myObj);
+            myObj.close();
+            response = root.path("rekapkunjungan");
+            if(response.isArray()){
+                for(JsonNode list:response){
+                    i=Integer.parseInt(list.path("Tanggal").asText().substring(5,7));
+                    kolom=(list.path("JK").asText().equals("L")?1:(list.path("JK").asText().equals("P")?2:0));
+                    if((kolom>0)&&(list.path("Daftar").asText().equals("Baru")||list.path("Daftar").asText().equals("Lama"))){
+                        if(list.path("Daftar").asText().equals("Lama")){
+                            kolom=kolom+2;
+                        }
+                        jumlah[i][kolom+(list.path("Status").asText().equals("Ranap")?4:0)]++;
+                        if(list.path("Jiwa").asText().equals("Ya")){
+                            jumlah[i][kolom+8]++;
+                        }
+                    }
+                }
+            }else{
+                berhasil=false;
+            }
 
             StringBuilder htmlContent = new StringBuilder();
             htmlContent.append(JUDUL);
             for(i=1;i<=12;i++){
                 htmlContent.append("<tr class='isi'>").
                                 append("<td valign='middle' align='center'>").append(i).append("</td>").
-                                append("<td valign='middle' align='left'>").append(ThnCari.getSelectedItem()).append(NAMABULAN[i-1]).append("</td>");
+                                append("<td valign='middle' align='left'>").append(tahun).append(NAMABULAN[i-1]).append("</td>");
                 for(kolom=1;kolom<=12;kolom++){
                     htmlContent.append("<td valign='middle' align='center'>").append(jumlah[i][kolom]).append("</td>");
                 }
@@ -440,6 +518,14 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
             htmlContent=null;
         } catch (Exception e) {
             System.out.println("Notif : "+e);
+            berhasil=false;
+        } finally {
+            if (myObj != null) try { myObj.close(); } catch (Exception e) {}
+            if(berhasil==false){
+                new File("./cache/rekapkunjungan"+tahun+".iyem").delete();
+            }
+            response = null;
+            root = null;
         }
     }
 

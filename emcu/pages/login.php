@@ -21,7 +21,6 @@
     <link href="plugins/jquery-datatable/skin/bootstrap/css/dataTables.bootstrap.css" rel="stylesheet">
     <link href="css/style2.css" rel="stylesheet">
     <link href="css/themes/all-themes.css" rel="stylesheet" />
-    <link rel="stylesheet" type="text/css" href="capca.css">
     <link href="css/login.css" rel="stylesheet" type="text/css" />
     <script>
         function PopupCenter(pageURL, title,w,h) {

@@ -25,7 +25,7 @@
     $token        = json_decode((string)curl_exec($curl),true);
     curl_close($curl);
     $nopermintaan = validTeks4((isset($_GET["nopermintaan"])?$_GET["nopermintaan"]:NULL),25);
-    $nopermintaan = preg_replace("/^P[LK]/","",$nopermintaan);
+    $nopermintaan = preg_replace("/^P[LK]/","",preg_replace("/[^A-Za-z0-9]/","",(string)$nopermintaan));
     
     echo "no_lab=$nopermintaan";
     $curl2 = curl_init();

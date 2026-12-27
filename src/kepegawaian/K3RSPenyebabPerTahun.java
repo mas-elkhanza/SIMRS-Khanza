@@ -11,6 +11,8 @@
 
 package kepegawaian;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import fungsi.WarnaTable;
 import fungsi.batasInput;
 import fungsi.koneksiDB;
@@ -20,6 +22,7 @@ import fungsi.akses;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
+import java.io.FileReader;
 import java.io.FileWriter;
 import javax.swing.text.Document;
 import javax.swing.text.html.HTMLEditorKit;
@@ -31,6 +34,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -55,9 +59,20 @@ public final class K3RSPenyebabPerTahun extends javax.swing.JDialog {
     private ResultSet rs;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
-    private int i=0,ttljan=0,ttlfeb=0,ttlmar=0,ttlapr=0,ttlmei=0,ttljun=0,
-            ttljul=0,ttlagu=0,ttlsep=0,ttlokt=0,ttlnov=0,ttldes=0,jan=0,
-            feb=0,mar=0,apr=0,mei=0,jun=0,jul=0,agu=0,sep=0,okt=0,nov=0,des=0;   
+    private int i=0,bulan=0;
+    private int[] data,total;
+    private Object[] baris;
+    private final Map<String,int[]> rekap=new LinkedHashMap<>();
+    private final Map<String,String> nama=new HashMap<>();
+    private String tahun="";
+    private boolean berhasil=true;
+    private final ObjectMapper mapper = new ObjectMapper();
+    private JsonNode root,response;
+    private FileReader myObj;
+    private FileWriter fileWriter;
+    private StringBuilder iyembuilder;
+    private File file;
+
     /** Creates new form DlgLhtBiaya
      * @param parent
      * @param modal */
@@ -591,7 +606,11 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
 
     private void BtnAllActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnAllActionPerformed
            TCari.setText("");
-           runBackground(() ->tampil());
+           runBackground(() ->{
+               tahun=ThnCari.getSelectedItem().toString();
+               unduhData();
+               tampil();
+           });
     }//GEN-LAST:event_BtnAllActionPerformed
 
     private void BtnAllKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnAllKeyPressed
@@ -660,60 +679,24 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
     private widget.Table tbBangsal;
     // End of variables declaration//GEN-END:variables
 
-    private void tampil(){        
-        try{   
-            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR)); 
-            Valid.tabelKosong(tabMode);
+    private void unduhData(){
+        try{
+            berhasil=true;
+            file=new File("./cache/k3rspenyebabpertahun"+tahun+".iyem");
+            file.createNewFile();
+            fileWriter = new FileWriter(file);
+            iyembuilder = new StringBuilder();
             ps=koneksi.prepareStatement(
-                "select kode_penyebab,penyebab_kecelakaan from k3rs_penyebab where penyebab_kecelakaan like ? order by penyebab_kecelakaan");
+                "select k3rs_penyebab.kode_penyebab,k3rs_penyebab.penyebab_kecelakaan from k3rs_penyebab order by k3rs_penyebab.penyebab_kecelakaan"
+            );
             try {
-                ps.setString(1,"%"+TCari.getText()+"%");
                 rs=ps.executeQuery();
-                i=1;
-                ttljan=0;ttlfeb=0;ttlmar=0;ttlapr=0;ttlmei=0;ttljun=0;
-                ttljul=0;ttlagu=0;ttlsep=0;ttlokt=0;ttlnov=0;ttldes=0;
                 while(rs.next()){
-                    jan=Sequel.cariInteger("select count(kode_penyebab) from k3rs_peristiwa where kode_penyebab=? and tgl_pelaporan like ?",rs.getString("kode_penyebab"),"%"+ThnCari.getSelectedItem()+"-01%");
-                    feb=Sequel.cariInteger("select count(kode_penyebab) from k3rs_peristiwa where kode_penyebab=? and tgl_pelaporan like ?",rs.getString("kode_penyebab"),"%"+ThnCari.getSelectedItem()+"-02%");
-                    mar=Sequel.cariInteger("select count(kode_penyebab) from k3rs_peristiwa where kode_penyebab=? and tgl_pelaporan like ?",rs.getString("kode_penyebab"),"%"+ThnCari.getSelectedItem()+"-03%");
-                    apr=Sequel.cariInteger("select count(kode_penyebab) from k3rs_peristiwa where kode_penyebab=? and tgl_pelaporan like ?",rs.getString("kode_penyebab"),"%"+ThnCari.getSelectedItem()+"-04%");
-                    mei=Sequel.cariInteger("select count(kode_penyebab) from k3rs_peristiwa where kode_penyebab=? and tgl_pelaporan like ?",rs.getString("kode_penyebab"),"%"+ThnCari.getSelectedItem()+"-05%");
-                    jun=Sequel.cariInteger("select count(kode_penyebab) from k3rs_peristiwa where kode_penyebab=? and tgl_pelaporan like ?",rs.getString("kode_penyebab"),"%"+ThnCari.getSelectedItem()+"-06%");
-                    jul=Sequel.cariInteger("select count(kode_penyebab) from k3rs_peristiwa where kode_penyebab=? and tgl_pelaporan like ?",rs.getString("kode_penyebab"),"%"+ThnCari.getSelectedItem()+"-07%");
-                    agu=Sequel.cariInteger("select count(kode_penyebab) from k3rs_peristiwa where kode_penyebab=? and tgl_pelaporan like ?",rs.getString("kode_penyebab"),"%"+ThnCari.getSelectedItem()+"-08%");
-                    sep=Sequel.cariInteger("select count(kode_penyebab) from k3rs_peristiwa where kode_penyebab=? and tgl_pelaporan like ?",rs.getString("kode_penyebab"),"%"+ThnCari.getSelectedItem()+"-09%");
-                    okt=Sequel.cariInteger("select count(kode_penyebab) from k3rs_peristiwa where kode_penyebab=? and tgl_pelaporan like ?",rs.getString("kode_penyebab"),"%"+ThnCari.getSelectedItem()+"-10%");
-                    nov=Sequel.cariInteger("select count(kode_penyebab) from k3rs_peristiwa where kode_penyebab=? and tgl_pelaporan like ?",rs.getString("kode_penyebab"),"%"+ThnCari.getSelectedItem()+"-11%");
-                    des=Sequel.cariInteger("select count(kode_penyebab) from k3rs_peristiwa where kode_penyebab=? and tgl_pelaporan like ?",rs.getString("kode_penyebab"),"%"+ThnCari.getSelectedItem()+"-12%");
-                    ttljan=ttljan+jan;
-                    ttlfeb=ttlfeb+feb;
-                    ttlmar=ttlmar+mar;
-                    ttlapr=ttlapr+apr;
-                    ttlmei=ttlmei+mei;
-                    ttljun=ttljun+jun;
-                    ttljul=ttljul+jul;
-                    ttlagu=ttlagu+agu;
-                    ttlsep=ttlsep+sep;
-                    ttlokt=ttlokt+okt;
-                    ttlnov=ttlnov+nov;
-                    ttldes=ttldes+des;
-                    tabMode.addRow(new Object[]{
-                        i+"",rs.getString("penyebab_kecelakaan"),jan+"",feb+"",mar+"",apr+"",mei+"",
-                        jun+"",jul+"",agu+"",sep+"",okt+"",nov+"",des+"",(jan+feb+mar+apr+
-                        mei+jun+jul+agu+sep+okt+nov+des)+""
-                    });
-                    
-                    i++;
-                }
-                if(i>1){
-                    tabMode.addRow(new Object[]{
-                        "","Jumlah :",ttljan+"",ttlfeb+"",ttlmar+"",ttlapr+"",ttlmei+"",
-                        ttljun+"",ttljul+"",ttlagu+"",ttlsep+"",ttlokt+"",ttlnov+"",ttldes+"",
-                        (ttljan+ttlfeb+ttlmar+ttlapr+ttlmei+ttljun+ttljul+ttlagu+ttlsep+ttlokt+ttlnov+ttldes)+""
-                    });
+                    iyembuilder.append("{\"Kode\":\"").append(String.valueOf(rs.getString("kode_penyebab")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Nama\":\"").append(String.valueOf(rs.getString("penyebab_kecelakaan")).replace("\\","\\\\").replace("\"","\\\"")).append("\"},");
                 }
             } catch (Exception e) {
-                System.out.println("Notif : "+e);
+                System.out.println("Notifikasi : "+e);
+                berhasil=false;
             } finally{
                 if(rs!=null){
                     rs.close();
@@ -722,10 +705,123 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     ps.close();
                 }
             }
-            this.setCursor(Cursor.getDefaultCursor());
+            if (iyembuilder.length() > 0) {
+                iyembuilder.setLength(iyembuilder.length() - 1);
+            }
+            fileWriter.write("{\"master\":["+iyembuilder+"]");
+            iyembuilder = new StringBuilder();
+            ps=koneksi.prepareStatement(
+                "select k3rs_peristiwa.kode_penyebab,k3rs_peristiwa.tgl_pelaporan from k3rs_peristiwa where k3rs_peristiwa.tgl_pelaporan between ? and ?"
+            );
+            try {
+                ps.setString(1,tahun+"-01-01");
+                ps.setString(2,tahun+"-12-31");
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    iyembuilder.append("{\"Kode\":\"").append(String.valueOf(rs.getString("kode_penyebab")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Tanggal\":\"").append(rs.getString("tgl_pelaporan")).append("\"},");
+                }
+            } catch (Exception e) {
+                System.out.println("Notifikasi : "+e);
+                berhasil=false;
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+            if (iyembuilder.length() > 0) {
+                iyembuilder.setLength(iyembuilder.length() - 1);
+            }
+            fileWriter.write(",\"data\":["+iyembuilder+"]}");
+            fileWriter.flush();
+            iyembuilder=null;
+        }catch(Exception e){
+            System.out.println("Notifikasi : "+e);
+            berhasil=false;
+        }finally{
+            if (fileWriter != null) try { fileWriter.close(); } catch (Exception e) {}
+            if(berhasil==false){
+                file.delete();
+            }
+        }
+    }
+
+    private void tampil(){
+        try{
+            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            berhasil=true;
+            tahun=ThnCari.getSelectedItem().toString();
+            if((new File("./cache/k3rspenyebabpertahun"+tahun+".iyem").exists()==false)||(Valid.minutesOld("./cache/k3rspenyebabpertahun"+tahun+".iyem")>60)){
+                unduhData();
+            }
+
+            Valid.tabelKosong(tabMode);
+            rekap.clear();
+            nama.clear();
+            total=new int[13];
+            myObj = new FileReader("./cache/k3rspenyebabpertahun"+tahun+".iyem");
+            root = mapper.readTree(myObj);
+            myObj.close();
+            response = root.path("master");
+            if(response.isArray()){
+                for(JsonNode list:response){
+                    if(TCari.getText().trim().equals("")||list.path("Nama").asText().toLowerCase().contains(TCari.getText().trim().toLowerCase())){
+                        rekap.put(list.path("Kode").asText().toLowerCase(),new int[13]);
+                        nama.put(list.path("Kode").asText().toLowerCase(),list.path("Nama").asText());
+                    }
+                }
+            }else{
+                berhasil=false;
+            }
+            response = root.path("data");
+            if(response.isArray()){
+                for(JsonNode list:response){
+                    data=rekap.get(list.path("Kode").asText().toLowerCase());
+                    if(data!=null){
+                        bulan=Integer.parseInt(list.path("Tanggal").asText().substring(5,7));
+                        data[bulan]++;
+                        data[0]++;
+                        total[bulan]++;
+                        total[0]++;
+                    }
+                }
+            }else{
+                berhasil=false;
+            }
+
+            i=1;
+            for(String kode:rekap.keySet()){
+                tampilBaris(i+"",nama.get(kode),rekap.get(kode));
+                i++;
+            }
+            if(i>1){
+                tampilBaris("","Jumlah :",total);
+            }
         }catch(Exception e){
             System.out.println("Notif : "+e);
-        }    
+            berhasil=false;
+        }finally{
+            if (myObj != null) try { myObj.close(); } catch (Exception e) {}
+            if(berhasil==false){
+                new File("./cache/k3rspenyebabpertahun"+tahun+".iyem").delete();
+            }
+            response = null;
+            root = null;
+            this.setCursor(Cursor.getDefaultCursor());
+        }
+    }
+
+    private void tampilBaris(String nomor,String nama,int[] data){
+        baris=new Object[15];
+        baris[0]=nomor;
+        baris[1]=nama;
+        for(bulan=1;bulan<=12;bulan++){
+            baris[bulan+1]=data[bulan]+"";
+        }
+        baris[14]=data[0]+"";
+        tabMode.addRow(baris);
     }
 
     private void runBackground(Runnable task) {

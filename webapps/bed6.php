@@ -191,8 +191,6 @@
   
 <script type="text/javascript" src="conf/validator.js"></script>
 <meta http-equiv="refresh" content="32"/>
-<script src="Scripts/AC_RunActiveContent.js" type="text/javascript"></script>
-<script src="Scripts/AC_ActiveX.js" type="text/javascript"></script>
 <!-- Footer -->
 
 <!-- Bootstrap core JavaScript -->
