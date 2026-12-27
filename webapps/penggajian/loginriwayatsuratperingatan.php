@@ -8,7 +8,6 @@
     if ($_GET['act']=="login"){
         if((USERHYBRIDWEB==$usere)&&(PASHYBRIDWEB==$passwordte)){
             session_start();
-            session_regenerate_id(true);
             $_SESSION['ses_admin_kepegawaian']="admin";
             $url = "index.php?act=ListRiwayatSuratPeringatan&action=TAMBAH";			
         }else{

@@ -51,13 +51,10 @@
                     $no_rawat    = validTeks(trim($_POST['no_rawat']));
                     $tanggal     = validTeks(trim($_POST['tanggal']));
                     $jam         = validTeks(trim($_POST['jam']));
-                    $gambar     = validTeks(str_replace(" ","_","pages/upload/".(isset($_FILES['gambar']['name'])?$_FILES['gambar']['name']:"")));
-                    if(is_file($gambar)){
-                        $gambar = dirname($gambar)."/".date("YmdHis")."_".basename($gambar);
-                    }
+                    $gambar     = validTeks(str_replace(" ","_","pages/upload/".(isset($_FILES['gambar']['name'])?namaUploadAcak($_FILES['gambar']['name']):"")));
                     if((strtolower(substr($gambar,-4))==".jpg")||(strtolower(substr($gambar,-5))==".jpeg")){
                         if(($_FILES['gambar']['type'] == 'image/jpeg')||($_FILES['gambar']['type'] == 'image/jpg')){
-                            if((@mime_content_type($_FILES['gambar']['tmp_name'])== 'image/jpeg')||(@mime_content_type($_FILES['gambar']['tmp_name'])== 'image/jpg')){
+                            if(((@mime_content_type($_FILES['gambar']['tmp_name'])== 'image/jpeg')||(@mime_content_type($_FILES['gambar']['tmp_name'])== 'image/jpg'))&&validIsiUpload($_FILES['gambar']['tmp_name'])){
                                 if ((!empty($no_rawat))&&(!empty($gambar))) {
                                     try {
                                         if(Tambah(" gambar_radiologi "," '$no_rawat','$tanggal','$jam','$gambar' "," Gambar Radiologi ")){

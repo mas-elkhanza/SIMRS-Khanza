@@ -99,10 +99,7 @@
                         $namafileAsli       = validTeks3(basename($decode['namafile']));
                         $namafileBersih     = preg_replace('/[^a-zA-Z0-9_\-\.]/', '', $namafileAsli);
                         $namafileTanpaExt   = pathinfo($namafileBersih, PATHINFO_FILENAME);
-                        $namafileFinal      = $namafileTanpaExt.'.jpg';
-                        if(is_file($namafileFinal)){
-                            $namafileFinal  = date("YmdHis")."_".$namafileFinal;
-                        }
+                        $namafileFinal      = namaFileAcak("jpg");
 
                         if (empty($namafileTanpaExt)) {
                             $response = array(

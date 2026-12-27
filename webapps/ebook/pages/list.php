@@ -174,13 +174,13 @@
                 $id_jenis           = validTeks4(trim($_POST['id_jenis']),5);
                 $id_kategori        = validTeks4(trim($_POST['id_kategori']),5);
                 $thn_terbit         = validTeks4(trim($_POST['thn_terbit']),4);
-                $berkas             = validTeks(str_replace(" ","_","pages/upload/".(isset($_FILES['berkas']['name'])?$_FILES['berkas']['name']:"")));
+                $berkas             = validTeks(str_replace(" ","_","pages/upload/".(isset($_FILES['berkas']['name'])?namaUploadAcak($_FILES['berkas']['name']):"")));
                 if ((!empty($kode_ebook))&&(!empty($judul_ebook))&&(!empty($jml_halaman))&&(!empty($kode_penerbit))&&(!empty($kode_pengarang))&&(!empty($id_jenis))&&(!empty($id_kategori))&&(!empty($berkas))) {
                     switch($action) {
                         case "TAMBAH":
                             if(strtolower(substr($berkas,-4))==".pdf"){
                                 if($_FILES['berkas']['type'] == 'application/pdf'){
-                                    if(@mime_content_type($_FILES['berkas']['tmp_name'])== 'application/pdf'){
+                                    if((@mime_content_type($_FILES['berkas']['tmp_name'])== 'application/pdf')&&validIsiUpload($_FILES['berkas']['tmp_name'])){
                                         try {
                                             if(Tambah(" perpustakaan_ebook "," '$kode_ebook', '$judul_ebook', '$jml_halaman', '$kode_penerbit', '$kode_pengarang', '$thn_terbit', '$id_kategori', '$id_jenis', '$berkas' "," Koleksi Ebook ")){
                                                 move_uploaded_file($_FILES['berkas']['tmp_name'],$berkas);
@@ -211,7 +211,7 @@
                             }
                             if(strtolower(substr($berkas,-4))==".pdf"){
                                 if($_FILES['berkas']['type'] == 'application/pdf'){
-                                    if(@mime_content_type($_FILES['berkas']['tmp_name'])== 'application/pdf'){
+                                    if((@mime_content_type($_FILES['berkas']['tmp_name'])== 'application/pdf')&&validIsiUpload($_FILES['berkas']['tmp_name'])){
                                         try {
                                             if(Ubah(" perpustakaan_ebook ","kode_ebook='$kode_ebook',judul_ebook='$judul_ebook',jml_halaman='$jml_halaman',kode_penerbit='$kode_penerbit',kode_pengarang='$kode_pengarang',thn_terbit='$thn_terbit',id_kategori='$id_kategori',id_jenis='$id_jenis' $ph where kode_ebook='$kode_ebook2'"," Koleksi Ebook ")){
                                                 move_uploaded_file($_FILES['berkas']['tmp_name'],$berkas);

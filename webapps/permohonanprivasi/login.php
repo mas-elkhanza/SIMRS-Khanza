@@ -8,7 +8,6 @@
     if (isset($cari["usere"])) {
         if(($cari["usere"]==USERHYBRIDWEB)&&($cari["passwordte"]==PASHYBRIDWEB)){
             session_start();
-            session_regenerate_id(true);
             $_SESSION['ses_admin_permohonanprivasi']="admin";
             $url = "index.php?act=Kamera";
         }

@@ -2031,7 +2031,7 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
         jLabel11.setBounds(740, 10, 30, 23);
 
         TglAsuhan.setForeground(new java.awt.Color(50, 70, 50));
-        TglAsuhan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "27-12-2026 13:09:31" }));
+        TglAsuhan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "27-12-2026 14:05:05" }));
         TglAsuhan.setDisplayFormat("dd-MM-yyyy HH:mm:ss");
         TglAsuhan.setName("TglAsuhan"); // NOI18N
         TglAsuhan.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -5423,6 +5423,7 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
         TabSkriningGizi.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         TabSkriningGizi.setName("TabSkriningGizi"); // NOI18N
 
+        PanelMST.setBorder(null);
         PanelMST.setName("PanelMST"); // NOI18N
         PanelMST.setLayout(null);
 
@@ -5430,7 +5431,7 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
         jLabel386.setText("1. Apakah ada penurunan BB yang tidak diinginkan selama 6 bulan terakhir ?");
         jLabel386.setName("jLabel386"); // NOI18N
         PanelMST.add(jLabel386);
-        jLabel386.setBounds(10, 10, 382, 23);
+        jLabel386.setBounds(0, 10, 382, 23);
 
         SkalaMST1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Tidak Yakin (Baju Lebih Longgar)", "Ya, 1-5 Kg", "Ya, 6-10 Kg", "Ya, 11-15 Kg", "Ya, > 15 Kg", "Ya, Tidak Tahu Berapa Kg" }));
         SkalaMST1.setName("SkalaMST1"); // NOI18N
@@ -5450,19 +5451,19 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
         jLabel387.setText("Skor :");
         jLabel387.setName("jLabel387"); // NOI18N
         PanelMST.add(jLabel387);
-        jLabel387.setBounds(696, 10, 40, 23);
+        jLabel387.setBounds(701, 10, 40, 23);
 
         NilaiMST1.setEditable(false);
         NilaiMST1.setHighlighter(null);
         NilaiMST1.setName("NilaiMST1"); // NOI18N
         PanelMST.add(NilaiMST1);
-        NilaiMST1.setBounds(740, 10, 60, 23);
+        NilaiMST1.setBounds(745, 10, 60, 23);
 
         jLabel389.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel389.setText("2. Apakah asupan makan berkurang karena tidak nafsu makan ?");
         jLabel389.setName("jLabel389"); // NOI18N
         PanelMST.add(jLabel389);
-        jLabel389.setBounds(10, 40, 382, 23);
+        jLabel389.setBounds(0, 40, 382, 23);
 
         SkalaMST2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya" }));
         SkalaMST2.setName("SkalaMST2"); // NOI18N
@@ -5482,41 +5483,41 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
         jLabel390.setText("Skor :");
         jLabel390.setName("jLabel390"); // NOI18N
         PanelMST.add(jLabel390);
-        jLabel390.setBounds(696, 40, 40, 23);
+        jLabel390.setBounds(701, 40, 40, 23);
 
         NilaiMST2.setEditable(false);
         NilaiMST2.setHighlighter(null);
         NilaiMST2.setName("NilaiMST2"); // NOI18N
         PanelMST.add(NilaiMST2);
-        NilaiMST2.setBounds(740, 40, 60, 23);
+        NilaiMST2.setBounds(745, 40, 60, 23);
 
         jLabel392.setText("Total Skor :");
         jLabel392.setName("jLabel392"); // NOI18N
         PanelMST.add(jLabel392);
-        jLabel392.setBounds(626, 70, 110, 23);
+        jLabel392.setBounds(631, 70, 110, 23);
 
         TotalMST.setEditable(false);
         TotalMST.setHighlighter(null);
         TotalMST.setName("TotalMST"); // NOI18N
         PanelMST.add(TotalMST);
-        TotalMST.setBounds(740, 70, 60, 23);
+        TotalMST.setBounds(745, 70, 60, 23);
 
         KategoriMST.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         KategoriMST.setText("Kategori : Tidak Berisiko Malnutrisi");
         KategoriMST.setName("KategoriMST"); // NOI18N
         PanelMST.add(KategoriMST);
-        KategoriMST.setBounds(10, 70, 230, 23);
+        KategoriMST.setBounds(0, 70, 230, 23);
 
         jLabel394.setText(":");
         jLabel394.setName("jLabel394"); // NOI18N
         PanelMST.add(jLabel394);
-        jLabel394.setBounds(0, 100, 174, 23);
+        jLabel394.setBounds(0, 100, 164, 23);
 
         jLabel395.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel395.setText("Pasien dengan diagnosis khusus");
         jLabel395.setName("jLabel395"); // NOI18N
         PanelMST.add(jLabel395);
-        jLabel395.setBounds(10, 100, 170, 23);
+        jLabel395.setBounds(0, 100, 170, 23);
 
         DiagnosisKhusus.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya" }));
         DiagnosisKhusus.setName("DiagnosisKhusus"); // NOI18N
@@ -5526,7 +5527,7 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
             }
         });
         PanelMST.add(DiagnosisKhusus);
-        DiagnosisKhusus.setBounds(178, 100, 80, 23);
+        DiagnosisKhusus.setBounds(168, 100, 80, 23);
 
         KetDiagnosisKhusus.setFocusTraversalPolicyProvider(true);
         KetDiagnosisKhusus.setName("KetDiagnosisKhusus"); // NOI18N
@@ -5536,10 +5537,11 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
             }
         });
         PanelMST.add(KetDiagnosisKhusus);
-        KetDiagnosisKhusus.setBounds(261, 100, 539, 23);
+        KetDiagnosisKhusus.setBounds(251, 100, 554, 23);
 
         TabSkriningGizi.addTab("Dewasa (MST)", PanelMST);
 
+        ScrollMNA.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 255)));
         ScrollMNA.setName("ScrollMNA"); // NOI18N
         ScrollMNA.setOpaque(true);
 
@@ -5552,72 +5554,72 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
         jLabel398.setText("1. Apakah asupan makan berkurang selama 3 bulan terakhir ?");
         jLabel398.setName("jLabel398"); // NOI18N
         PanelMNA.add(jLabel398);
-        jLabel398.setBounds(10, 10, 378, 23);
+        jLabel398.setBounds(0, 10, 378, 23);
 
         jLabel399.setText("Skor :");
         jLabel399.setName("jLabel399"); // NOI18N
         PanelMNA.add(jLabel399);
-        jLabel399.setBounds(676, 10, 40, 23);
+        jLabel399.setBounds(686, 10, 40, 23);
 
         jLabel401.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel401.setText("2. Penurunan berat badan selama 3 bulan terakhir");
         jLabel401.setName("jLabel401"); // NOI18N
         PanelMNA.add(jLabel401);
-        jLabel401.setBounds(10, 40, 378, 23);
+        jLabel401.setBounds(0, 40, 378, 23);
 
         jLabel402.setText("Skor :");
         jLabel402.setName("jLabel402"); // NOI18N
         PanelMNA.add(jLabel402);
-        jLabel402.setBounds(676, 40, 40, 23);
+        jLabel402.setBounds(686, 40, 40, 23);
 
         jLabel404.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel404.setText("3. Mobilitas");
         jLabel404.setName("jLabel404"); // NOI18N
         PanelMNA.add(jLabel404);
-        jLabel404.setBounds(10, 70, 378, 23);
+        jLabel404.setBounds(0, 70, 378, 23);
 
         jLabel405.setText("Skor :");
         jLabel405.setName("jLabel405"); // NOI18N
         PanelMNA.add(jLabel405);
-        jLabel405.setBounds(676, 70, 40, 23);
+        jLabel405.setBounds(686, 70, 40, 23);
 
         jLabel407.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel407.setText("4. Menderita tekanan psikologis atau penyakit berat dalam 3 bulan terakhir");
         jLabel407.setName("jLabel407"); // NOI18N
         PanelMNA.add(jLabel407);
-        jLabel407.setBounds(10, 100, 378, 23);
+        jLabel407.setBounds(0, 100, 378, 23);
 
         jLabel408.setText("Skor :");
         jLabel408.setName("jLabel408"); // NOI18N
         PanelMNA.add(jLabel408);
-        jLabel408.setBounds(676, 100, 40, 23);
+        jLabel408.setBounds(686, 100, 40, 23);
 
         jLabel410.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel410.setText("5. Gangguan neuropsikologis");
         jLabel410.setName("jLabel410"); // NOI18N
         PanelMNA.add(jLabel410);
-        jLabel410.setBounds(10, 130, 378, 23);
+        jLabel410.setBounds(0, 130, 378, 23);
 
         jLabel411.setText("Skor :");
         jLabel411.setName("jLabel411"); // NOI18N
         PanelMNA.add(jLabel411);
-        jLabel411.setBounds(676, 130, 40, 23);
+        jLabel411.setBounds(686, 130, 40, 23);
 
         jLabel413.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel413.setText("6. Indeks Masa Tubuh (IMT)/Lingkar betis");
         jLabel413.setName("jLabel413"); // NOI18N
         PanelMNA.add(jLabel413);
-        jLabel413.setBounds(10, 160, 378, 23);
+        jLabel413.setBounds(0, 160, 378, 23);
 
         jLabel414.setText("Skor :");
         jLabel414.setName("jLabel414"); // NOI18N
         PanelMNA.add(jLabel414);
-        jLabel414.setBounds(676, 160, 40, 23);
+        jLabel414.setBounds(686, 160, 40, 23);
 
         jLabel416.setText("Total Skor :");
         jLabel416.setName("jLabel416"); // NOI18N
         PanelMNA.add(jLabel416);
-        jLabel416.setBounds(606, 190, 110, 23);
+        jLabel416.setBounds(616, 190, 110, 23);
 
         SkalaMNA1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Penurunan Asupan Yang Besar", "Penurunan Asupan Sedang", "Tidak Ada Penurunan Asupan" }));
         SkalaMNA1.setName("SkalaMNA1"); // NOI18N
@@ -5713,60 +5715,60 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
         NilaiMNA1.setHighlighter(null);
         NilaiMNA1.setName("NilaiMNA1"); // NOI18N
         PanelMNA.add(NilaiMNA1);
-        NilaiMNA1.setBounds(720, 10, 60, 23);
+        NilaiMNA1.setBounds(730, 10, 60, 23);
 
         NilaiMNA2.setEditable(false);
         NilaiMNA2.setHighlighter(null);
         NilaiMNA2.setName("NilaiMNA2"); // NOI18N
         PanelMNA.add(NilaiMNA2);
-        NilaiMNA2.setBounds(720, 40, 60, 23);
+        NilaiMNA2.setBounds(730, 40, 60, 23);
 
         NilaiMNA3.setEditable(false);
         NilaiMNA3.setHighlighter(null);
         NilaiMNA3.setName("NilaiMNA3"); // NOI18N
         PanelMNA.add(NilaiMNA3);
-        NilaiMNA3.setBounds(720, 70, 60, 23);
+        NilaiMNA3.setBounds(730, 70, 60, 23);
 
         NilaiMNA4.setEditable(false);
         NilaiMNA4.setHighlighter(null);
         NilaiMNA4.setName("NilaiMNA4"); // NOI18N
         PanelMNA.add(NilaiMNA4);
-        NilaiMNA4.setBounds(720, 100, 60, 23);
+        NilaiMNA4.setBounds(730, 100, 60, 23);
 
         NilaiMNA5.setEditable(false);
         NilaiMNA5.setHighlighter(null);
         NilaiMNA5.setName("NilaiMNA5"); // NOI18N
         PanelMNA.add(NilaiMNA5);
-        NilaiMNA5.setBounds(720, 130, 60, 23);
+        NilaiMNA5.setBounds(730, 130, 60, 23);
 
         NilaiMNA6.setEditable(false);
         NilaiMNA6.setHighlighter(null);
         NilaiMNA6.setName("NilaiMNA6"); // NOI18N
         PanelMNA.add(NilaiMNA6);
-        NilaiMNA6.setBounds(720, 160, 60, 23);
+        NilaiMNA6.setBounds(730, 160, 60, 23);
 
         TotalMNA.setEditable(false);
         TotalMNA.setHighlighter(null);
         TotalMNA.setName("TotalMNA"); // NOI18N
         PanelMNA.add(TotalMNA);
-        TotalMNA.setBounds(720, 190, 60, 23);
+        TotalMNA.setBounds(730, 190, 60, 23);
 
         KategoriMNA.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         KategoriMNA.setText("Kategori : Malnutrisi");
         KategoriMNA.setName("KategoriMNA"); // NOI18N
         PanelMNA.add(KategoriMNA);
-        KategoriMNA.setBounds(10, 190, 500, 23);
+        KategoriMNA.setBounds(0, 190, 500, 23);
 
         jLabel901.setText(":");
         jLabel901.setName("jLabel901"); // NOI18N
         PanelMNA.add(jLabel901);
-        jLabel901.setBounds(0, 220, 174, 23);
+        jLabel901.setBounds(0, 220, 164, 23);
 
         jLabel902.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel902.setText("Pasien dengan diagnosis khusus");
         jLabel902.setName("jLabel902"); // NOI18N
         PanelMNA.add(jLabel902);
-        jLabel902.setBounds(10, 220, 170, 23);
+        jLabel902.setBounds(0, 220, 170, 23);
 
         DiagnosisKhususMNA.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya" }));
         DiagnosisKhususMNA.setName("DiagnosisKhususMNA"); // NOI18N
@@ -5776,7 +5778,7 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
             }
         });
         PanelMNA.add(DiagnosisKhususMNA);
-        DiagnosisKhususMNA.setBounds(178, 220, 80, 23);
+        DiagnosisKhususMNA.setBounds(168, 220, 80, 23);
 
         KetDiagnosisKhususMNA.setFocusTraversalPolicyProvider(true);
         KetDiagnosisKhususMNA.setName("KetDiagnosisKhususMNA"); // NOI18N
@@ -5786,7 +5788,7 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
             }
         });
         PanelMNA.add(KetDiagnosisKhususMNA);
-        KetDiagnosisKhususMNA.setBounds(261, 220, 519, 23);
+        KetDiagnosisKhususMNA.setBounds(251, 220, 539, 23);
 
         ScrollMNA.setViewportView(PanelMNA);
 

@@ -42,13 +42,10 @@
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
                     $no_rawat   = validTeks4(trim($_POST['no_rawat']),20);
-                    $gambar     = validTeks(str_replace(" ","_","pages/upload/".(isset($_FILES['gambar']['name'])?$_FILES['gambar']['name']:"")));
-                    if(is_file($gambar)){
-                        $gambar = dirname($gambar)."/".date("YmdHis")."_".basename($gambar);
-                    }
+                    $gambar     = validTeks(str_replace(" ","_","pages/upload/".(isset($_FILES['gambar']['name'])?namaUploadAcak($_FILES['gambar']['name']):"")));
                     if((strtolower(substr($gambar,-4))==".jpg")||(strtolower(substr($gambar,-5))==".jpeg")){
                         if(($_FILES['gambar']['type'] == 'image/jpeg')||($_FILES['gambar']['type'] == 'image/jpg')){
-                            if((@mime_content_type($_FILES['gambar']['tmp_name'])== 'image/jpeg')||(@mime_content_type($_FILES['gambar']['tmp_name'])== 'image/jpg')){
+                            if(((@mime_content_type($_FILES['gambar']['tmp_name'])== 'image/jpeg')||(@mime_content_type($_FILES['gambar']['tmp_name'])== 'image/jpg'))&&validIsiUpload($_FILES['gambar']['tmp_name'])){
                                 if ((!empty($no_rawat))&&(!empty($gambar))) {
                                     try {
                                         if(Tambah(" hasil_pemeriksaan_spirometri_gambar "," '$no_rawat','$gambar' "," Gambar Spirometri ")){

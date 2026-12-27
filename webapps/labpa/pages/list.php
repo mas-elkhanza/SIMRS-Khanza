@@ -59,13 +59,10 @@
                     $tanggal      = validTeks4(trim($_POST['tanggal']),14);
                     $jam          = validTeks4(trim($_POST['jam']),14);
                     $kd_jenis_prw = validTeks4(trim($_POST['kd_jenis_prw']),20);
-                    $gambar       = validTeks(str_replace(" ","_","pages/upload/".(isset($_FILES['gambar']['name'])?$_FILES['gambar']['name']:"")));
-                    if(is_file($gambar)){
-                        $gambar = dirname($gambar)."/".date("YmdHis")."_".basename($gambar);
-                    }
+                    $gambar       = validTeks(str_replace(" ","_","pages/upload/".(isset($_FILES['gambar']['name'])?namaUploadAcak($_FILES['gambar']['name']):"")));
                     if((strtolower(substr($gambar,-4))==".jpg")||(strtolower(substr($gambar,-5))==".jpeg")){
                         if(($_FILES['gambar']['type'] == 'image/jpeg')||($_FILES['gambar']['type'] == 'image/jpg')){
-                            if((@mime_content_type($_FILES['gambar']['tmp_name'])== 'image/jpeg')||(@mime_content_type($_FILES['gambar']['tmp_name'])== 'image/jpg')){
+                            if(((@mime_content_type($_FILES['gambar']['tmp_name'])== 'image/jpeg')||(@mime_content_type($_FILES['gambar']['tmp_name'])== 'image/jpg'))&&validIsiUpload($_FILES['gambar']['tmp_name'])){
                                 if ((!empty($no_rawat))&&(!empty($kd_jenis_prw))&&(!empty($gambar))) {
                                     try {
                                         if(Tambah(" detail_periksa_labpa_gambar "," '$no_rawat','$kd_jenis_prw','$tanggal','$jam','$gambar' "," Gambar Lab PA ")){

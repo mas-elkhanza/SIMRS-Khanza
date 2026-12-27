@@ -106,16 +106,13 @@
                 $tanggal            = validTeks(trim($_POST['ThnPenghargaan'])."-".trim($_POST['BlnPenghargaan'])."-".trim($_POST['TglPenghargaan']));
                 $instansi           = validTeks(trim($_POST['instansi']));
                 $pejabat_pemberi    = validTeks(trim($_POST['pejabat_pemberi']));
-                $dokumen            = validTeks(str_replace(" ","_","pages/riwayatpenghargaan/berkas/".(isset($_FILES['dokumen']['name'])?$_FILES['dokumen']['name']:"")));
-                if(is_file($dokumen)){
-                    $dokumen = dirname($dokumen)."/".date("YmdHis")."_".basename($dokumen);
-                }
+                $dokumen            = validTeks(str_replace(" ","_","pages/riwayatpenghargaan/berkas/".(isset($_FILES['dokumen']['name'])?namaUploadAcak($_FILES['dokumen']['name']):"")));
                 if ((!empty($id))&&(!empty($jenis))&&(!empty($nama_penghargaan))) {
                     switch($action) {
                         case "TAMBAH":
                             if((strtolower(substr($dokumen,-4))==".jpg")||(strtolower(substr($dokumen,-5))==".jpeg")){
                                 if(($_FILES['dokumen']['type'] == 'image/jpeg')||($_FILES['dokumen']['type'] == 'image/jpg')){
-                                    if((@mime_content_type($_FILES['dokumen']['tmp_name'])== 'image/jpeg')||(@mime_content_type($_FILES['dokumen']['tmp_name'])== 'image/jpg')){
+                                    if(((@mime_content_type($_FILES['dokumen']['tmp_name'])== 'image/jpeg')||(@mime_content_type($_FILES['dokumen']['tmp_name'])== 'image/jpg'))&&validIsiUpload($_FILES['dokumen']['tmp_name'])){
                                         try {
                                             if(Tambah(" riwayat_penghargaan "," '$id','$jenis','$nama_penghargaan','$tanggal','$instansi','$pejabat_pemberi','$dokumen' "," Riwayat Penghargaan ")){
                                                 move_uploaded_file($_FILES['dokumen']['tmp_name'],$dokumen);

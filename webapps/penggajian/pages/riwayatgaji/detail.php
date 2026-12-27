@@ -146,16 +146,13 @@
                 $tgl_sk             = validTeks(trim($_POST['ThnSK'])."-".trim($_POST['BlnSK'])."-".trim($_POST['TglSK']));
                 $masa_kerja         = validTeks(trim($_POST['masa_kerja']));
                 $bulan_kerja        = validTeks(trim($_POST['bulan_kerja']));
-                $dokumen            = validTeks(str_replace(" ","_","pages/riwayatgaji/berkas/".(isset($_FILES['dokumen']['name'])?$_FILES['dokumen']['name']:"")));
-                if(is_file($dokumen)){
-                    $dokumen = dirname($dokumen)."/".date("YmdHis")."_".basename($dokumen);
-                }
+                $dokumen            = validTeks(str_replace(" ","_","pages/riwayatgaji/berkas/".(isset($_FILES['dokumen']['name'])?namaUploadAcak($_FILES['dokumen']['name']):"")));
                 if ((!empty($id))&&(!empty($gapok))) {
                     switch($action) {
                         case "TAMBAH":
                             if((strtolower(substr($dokumen,-4))==".jpg")||(strtolower(substr($dokumen,-5))==".jpeg")){
                                 if(($_FILES['dokumen']['type'] == 'image/jpeg')||($_FILES['dokumen']['type'] == 'image/jpg')){
-                                    if((@mime_content_type($_FILES['dokumen']['tmp_name'])== 'image/jpeg')||(@mime_content_type($_FILES['dokumen']['tmp_name'])== 'image/jpg')){
+                                    if(((@mime_content_type($_FILES['dokumen']['tmp_name'])== 'image/jpeg')||(@mime_content_type($_FILES['dokumen']['tmp_name'])== 'image/jpg'))&&validIsiUpload($_FILES['dokumen']['tmp_name'])){
                                         try {
                                             if(Tambah(" riwayat_naik_gaji "," '$id','$jabatan','$gapok','$tmt_berkala','$tmt_berkala_yad','$no_sk','$tgl_sk','$masa_kerja','$bulan_kerja','$dokumen' "," Riwayat Gaji Berkala ")){
                                                 move_uploaded_file($_FILES['dokumen']['tmp_name'],$dokumen);

@@ -3753,7 +3753,7 @@ public final class RMSkriningInstrumenSDQ extends javax.swing.JDialog {
     }//GEN-LAST:event_SDQ15ItemStateChanged
 
     private void SDQ15KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_SDQ15KeyPressed
-        Valid.pindah(evt,SDQ16,SDQ17);
+        Valid.pindah(evt,SDQ14,SDQ16);
     }//GEN-LAST:event_SDQ15KeyPressed
 
     private void SDQ16ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SDQ16ItemStateChanged

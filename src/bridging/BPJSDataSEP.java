@@ -7205,7 +7205,7 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
                     "bridging_sep_internal.notelep,bridging_sep_internal.katarak,bridging_sep_internal.tglkkl,bridging_sep_internal.keterangankkl,bridging_sep_internal.suplesi,bridging_sep_internal.no_sep_suplesi,bridging_sep_internal.kdprop,"+
                     "bridging_sep_internal.nmprop,bridging_sep_internal.kdkab,bridging_sep_internal.nmkab,bridging_sep_internal.kdkec,bridging_sep_internal.nmkec,bridging_sep_internal.noskdp,bridging_sep_internal.kddpjp,bridging_sep_internal.nmdpdjp,"+
                     "bridging_sep_internal.tujuankunjungan,bridging_sep_internal.flagprosedur,bridging_sep_internal.penunjang,bridging_sep_internal.asesmenpelayanan,bridging_sep_internal.kddpjplayanan,bridging_sep_internal.nmdpjplayanan "+
-                    "from bridging_sep_internal where bridging_sep_internal.tglsep between ? and ? "+query+statuslanjut+(TCari.getText().trim().equals("")?"":" and (bridging_sep_internal.no_sep like ? or "+
+                    "from bridging_sep_internal where bridging_sep_internal.tglsep between ? and ? "+query+statuslanjut+(TCariInternal.getText().trim().equals("")?"":" and (bridging_sep_internal.no_sep like ? or "+
                     "bridging_sep_internal.nomr like ? or bridging_sep_internal.nama_pasien like ? or bridging_sep_internal.nmppkrujukan like ? or bridging_sep_internal.diagawal like ? or "+
                     "bridging_sep_internal.nmdiagnosaawal like ? or bridging_sep_internal.no_rawat like ? or bridging_sep_internal.no_kartu like ? or bridging_sep_internal.nmprop like ? or "+
                     "bridging_sep_internal.nmkab like ? or bridging_sep_internal.nmkec like ? or bridging_sep_internal.nmdpdjp like ? or bridging_sep_internal.asal_rujukan like ? or bridging_sep_internal.notelep like ? "+
@@ -7213,7 +7213,7 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
             try {
                 ps.setString(1,Valid.SetTgl(DTPCariInternal.getSelectedItem()+""));
                 ps.setString(2,Valid.SetTgl(DTPCariInternal2.getSelectedItem()+""));
-                if(!TCari.getText().trim().equals("")){
+                if(!TCariInternal.getText().trim().equals("")){
                     ps.setString(3,"%"+TCariInternal.getText().trim()+"%");
                     ps.setString(4,"%"+TCariInternal.getText().trim()+"%");
                     ps.setString(5,"%"+TCariInternal.getText().trim()+"%");

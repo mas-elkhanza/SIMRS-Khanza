@@ -920,7 +920,7 @@ public class DlgJumlahPorsiDiet extends javax.swing.JDialog {
                         jmlh12=jmlh12+h12;
                         jmlh13=jmlh13+h13;
                         jmlh14=jmlh14+h14;
-                        jmlh15=jmlh14+h14;
+                        jmlh15=jmlh15+h15;
                         jmlh16=jmlh16+h16;
                         jmlh17=jmlh17+h17;
                         jmlh18=jmlh18+h18;

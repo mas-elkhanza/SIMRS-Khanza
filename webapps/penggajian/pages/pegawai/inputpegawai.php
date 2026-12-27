@@ -598,11 +598,11 @@
                     $kode_resiko    = validTeks4(trim($_POST['kode_resiko']),3);
                     $kode_emergency = validTeks4(trim($_POST['kode_emergency']),3);
                     $mulai_kontrak  = validTeks(trim($_POST['ThnKontrak'])."-".trim($_POST['BlnKontrak'])."-".trim($_POST['TglKontrak']));
-                    $photo          = "pages/pegawai/photo/".validTeks((isset($_FILES['photo']['name'])?$_FILES['photo']['name']:""));
+                    $photo          = "pages/pegawai/photo/".validTeks((isset($_FILES['photo']['name'])?namaUploadAcak($_FILES['photo']['name']):""));
                     $no_ktp         = validTeks(trim($_POST['no_ktp']));
                     if((strtolower(substr($photo,-4))==".jpg")||(strtolower(substr($photo,-5))==".jpeg")){
                         if(($_FILES['photo']['type'] == 'image/jpeg')||($_FILES['photo']['type'] == 'image/jpg')){
-                            if((@mime_content_type($_FILES['photo']['tmp_name'])== 'image/jpeg')||(@mime_content_type($_FILES['photo']['tmp_name'])== 'image/jpg')){
+                            if(((@mime_content_type($_FILES['photo']['tmp_name'])== 'image/jpeg')||(@mime_content_type($_FILES['photo']['tmp_name'])== 'image/jpg'))&&validIsiUpload($_FILES['photo']['tmp_name'])){
                                 if ((!empty($nik))&&(!empty($jnj_jabatan))&&(!empty($departemen))&&(!empty($bidang))&&(!empty($stts_wp))&&(!empty($stts_kerja))&&
                                     (!empty($pendidikan))&&(!empty($tgl_lahir))&&(!empty($mulai_kerja))&&(!empty($indexins))&&(!empty($bpd))&&(!empty($kode_kelompok))&&
                                      (!empty($kode_resiko))&&(!empty($kode_emergency))) {

@@ -46,6 +46,10 @@
         if(preg_match($format,$url)) return true; else return false;
     }
     
+    function namaFileAcak($ext){
+        return bin2hex(random_bytes(16)).($ext==""?"":".".$ext);
+    }
+
     function validTeks($data){
         $save=str_replace("'","",$data??"");
         $save=str_replace("\\","",$save);

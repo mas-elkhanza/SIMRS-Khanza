@@ -110,16 +110,13 @@
                 $judul_jurnal       = validTeks(trim($_POST['judul_jurnal']));
                 $biaya_penelitian   = validTeks(trim($_POST['biaya_penelitian']));
                 $asal_dana          = validTeks(trim($_POST['asal_dana']));
-                $dokumen            = validTeks(str_replace(" ","_","pages/riwayatpenelitian/berkas/".(isset($_FILES['dokumen']['name'])?$_FILES['dokumen']['name']:"")));
-                if(is_file($dokumen)){
-                    $dokumen = dirname($dokumen)."/".date("YmdHis")."_".basename($dokumen);
-                }
+                $dokumen            = validTeks(str_replace(" ","_","pages/riwayatpenelitian/berkas/".(isset($_FILES['dokumen']['name'])?namaUploadAcak($_FILES['dokumen']['name']):"")));
                 if ((!empty($id))&&(!empty($jenis_penelitian))&&(!empty($judul_penelitian))) {
                     switch($action) {
                         case "TAMBAH":
                             if((strtolower(substr($dokumen,-4))==".jpg")||(strtolower(substr($dokumen,-5))==".jpeg")){
                                 if(($_FILES['dokumen']['type'] == 'image/jpeg')||($_FILES['dokumen']['type'] == 'image/jpg')){
-                                    if((@mime_content_type($_FILES['dokumen']['tmp_name'])== 'image/jpeg')||(@mime_content_type($_FILES['dokumen']['tmp_name'])== 'image/jpg')){
+                                    if(((@mime_content_type($_FILES['dokumen']['tmp_name'])== 'image/jpeg')||(@mime_content_type($_FILES['dokumen']['tmp_name'])== 'image/jpg'))&&validIsiUpload($_FILES['dokumen']['tmp_name'])){
                                         try {
                                             if(Tambah(" riwayat_penelitian "," '$id','$jenis_penelitian','$peranan','$judul_penelitian','$judul_jurnal','$tahun','$biaya_penelitian','$asal_dana','$dokumen' "," Riwayat Penelitian ")){
                                                 move_uploaded_file($_FILES['dokumen']['tmp_name'],$dokumen);

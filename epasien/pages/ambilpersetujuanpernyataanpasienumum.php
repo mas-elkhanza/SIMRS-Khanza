@@ -113,9 +113,6 @@
             
             $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
             if (isset($BtnSimpan)&&(getOne("select count(surat_pernyataan_pasien_umum_pembuat_pernyataan.no_surat) from surat_pernyataan_pasien_umum_pembuat_pernyataan where surat_pernyataan_pasien_umum_pembuat_pernyataan.no_surat='".$nopersetujuan."'")==0)) {
-                if(file_exists("../webapps/pernyataanumum/pages/upload/".$nopersetujuan.".jpeg")){
-                    @unlink("../webapps/pernyataanumum/pages/upload/".$nopersetujuan.".jpeg");
-                }
                 $img               = isset($_POST["image"])?$_POST["image"]:"";
                 $folderPath        = "../webapps/pernyataanumum/pages/upload/";
                 $image_parts       = explode(";base64,", $img);
@@ -123,16 +120,17 @@
                 if(($image_base64===false)||(substr($image_base64,0,3)!=="\xFF\xD8\xFF")){
                     $image_base64      = "";
                 }
-                $fileName          = $nopersetujuan.".jpeg";
+                $fileName          = namaFileAcak("jpeg");
                 $file              = $folderPath . $fileName;
 
                 if(($image_base64!=="")&&file_put_contents($file, $image_base64)){
-                    if(file_exists("../webapps/pernyataanumum/pages/upload/".$nopersetujuan.".jpeg")){
+                    if(file_exists($file)){
                         try{
                             if(Tambah3("surat_pernyataan_pasien_umum_pembuat_pernyataan","'".$nopersetujuan."','pages/upload/$fileName'")){
                                 JSRedirect("index.php?act=PersetujuanPernyataanPasienUmum&hal=Persetujuan");
                             }
                         } catch(mysqli_sql_exception $e) {
+                            @unlink($file);
                             if($e->getCode()==1062){
                                 echo "<div class='row clearfix'>
                                         <div class='col-lg-12 col-md-12 col-sm-12 col-xs-12'>

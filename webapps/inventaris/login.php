@@ -8,7 +8,6 @@
     if ($_GET['act']=="login"){
         if((USERHYBRIDWEB==$usere)&&(PASHYBRIDWEB==$passwordte)){
             session_start();
-            session_regenerate_id(true);
             $_SESSION['ses_admin_inventaris']="admin";
             $url = "index.php?act=List&no_inventaris=".validTeks4($_GET['no_inventaris'],30);			
         }else{

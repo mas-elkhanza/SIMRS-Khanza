@@ -1770,7 +1770,7 @@ public class DlgSetNota extends javax.swing.JDialog {
                     (chkHarian1.isSelected()==false)&&(chkRetur1.isSelected()==false)&&
                     (chkResepPulang1.isSelected()==false)){
                 JOptionPane.showMessageDialog(null,"Maaf, Minimal harus ada 1 pilihan biaya yang dipakai ...!!!!");
-                chkLaborat.requestFocus();
+                chkLaborat1.requestFocus();
             }else if(tabMode3.getRowCount()==0){
                 laborat="No";radiologi="No";operasi="No";obat="No";
                 ranap_dokter="No";ranap_paramedis="No";ralan_dokter="No";
@@ -1816,7 +1816,7 @@ public class DlgSetNota extends javax.swing.JDialog {
                 }
             }else if(tabMode3.getRowCount()>0){
                 JOptionPane.showMessageDialog(null,"Maaf, Hanya diijinkan satu Set Biaya Service Rawat Inap...!!!!");
-                NamaService.requestFocus();
+                NamaService1.requestFocus();
             }
         }
             
@@ -2071,7 +2071,7 @@ private void NotaRalanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                     (chkHarian1.isSelected()==false)&&(chkRetur1.isSelected()==false)&&
                     (chkResepPulang1.isSelected()==false)){
                 JOptionPane.showMessageDialog(null,"Maaf, Minimal harus ada 1 pilihan biaya yang dipakai ...!!!!");
-                chkLaborat.requestFocus();
+                chkLaborat1.requestFocus();
             }else{
                 laborat="No";radiologi="No";operasi="No";obat="No";
                 ranap_dokter="No";ranap_paramedis="No";ralan_dokter="No";

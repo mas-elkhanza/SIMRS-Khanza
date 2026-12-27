@@ -8,7 +8,6 @@
     if ($_GET['act']=="login"){
         if((USERHYBRIDWEB==$usere)&&(PASHYBRIDWEB==$passwordte)){
             session_start();
-            session_regenerate_id(true);
             $_SESSION['ses_admin_suratsurat']="admin";
             $url = "index.php?act=Input2&action=TAMBAH";			
         }else{

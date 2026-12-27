@@ -15,7 +15,7 @@
     if(($image_base64===false)||(substr($image_base64,0,3)!=="\xFF\xD8\xFF")){
         exit("<center><br><br><font face='tahoma' size='4' color='#545454'>Gambar belum diambil atau tidak valid, silahkan ulangi ..!!</font></center>");
     }
-    $fileName       = validTeks4($_SESSION["kdpj"],3).".jpeg";
+    $fileName       = namaFileAcak("jpeg");
     $file           = $folderPath . $fileName;
     file_put_contents($file, $image_base64);
     Ubah2("penjab_dokumen_kerjasama","photo='pages/upload/$fileName',kerjasama_berakhir='$ThnBerakhir-$BlnBerakhir-$TglBerakhir' where kd_pj='".validTeks4($_SESSION['kdpj'],3)."'");

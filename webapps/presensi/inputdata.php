@@ -107,7 +107,7 @@
                         if(($image_base64===false)||(substr($image_base64,0,3)!=="\xFF\xD8\xFF")){
                             $image_base64="";
                         }
-                        $file           = $hariini.$shift.$idpeg.".jpeg";
+                        $file           = namaFileAcak("jpeg");
                         if($image_base64!==""){
                             file_put_contents($file, $image_base64);
                         }

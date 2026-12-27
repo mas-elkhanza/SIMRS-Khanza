@@ -59,7 +59,7 @@
     if(($image_base64===false)||(substr($image_base64,0,3)!=="\xFF\xD8\xFF")){
         exit("<center><br><br><font face='tahoma' size='4' color='#545454'>Gambar belum diambil atau tidak valid, silahkan ulangi ..!!</font></center>");
     }
-    $fileName       = $nopernyataan."PP.jpeg";
+    $fileName       = namaFileAcak("jpeg");
     $file           = $folderPath . $fileName;
 
     $urlLanjutkan = '../login2.php?iyem='.encrypt_decrypt('{"usere":"'.USERHYBRIDWEB.'","passwordte":"'.PASHYBRIDWEB.'","nopernyataan":"'.$nopernyataan.'"}','e');

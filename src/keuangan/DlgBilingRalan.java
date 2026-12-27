@@ -3169,7 +3169,7 @@ private void BtnTambahPotonganActionPerformed(java.awt.event.ActionEvent evt) {/
 
 private void BtnSimpanPotonganActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanPotonganActionPerformed
    if(norawatpotongan.getText().trim().equals("")||(tbPotongan.getRowCount()<=0)){
-        Valid.textKosong(norawat,"Data");
+        Valid.textKosong(norawatpotongan,"Data");
     }else{
         for(r=0;r<tbPotongan.getRowCount();r++){
             if(Valid.SetAngka(tbPotongan.getValueAt(r,1).toString())>0){

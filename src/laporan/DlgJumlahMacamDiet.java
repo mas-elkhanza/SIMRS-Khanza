@@ -919,7 +919,7 @@ public class DlgJumlahMacamDiet extends javax.swing.JDialog {
                     jmlh12=jmlh12+h12;
                     jmlh13=jmlh13+h13;
                     jmlh14=jmlh14+h14;
-                    jmlh15=jmlh14+h14;
+                    jmlh15=jmlh15+h15;
                     jmlh16=jmlh16+h16;
                     jmlh17=jmlh17+h17;
                     jmlh18=jmlh18+h18;
@@ -933,7 +933,7 @@ public class DlgJumlahMacamDiet extends javax.swing.JDialog {
                     jmlh26=jmlh26+h26;
                     jmlh27=jmlh27+h27;
                     jmlh28=jmlh28+h28;
-                    jmlh29=jmlh28+h28;
+                    jmlh29=jmlh29+h29;
                     jmlh30=jmlh30+h30;
                     jmlh31=jmlh31+h31;    
                     tabMode.addRow(new Object[]{                        

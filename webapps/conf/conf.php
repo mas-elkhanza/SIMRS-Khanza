@@ -418,6 +418,38 @@
         return $save;
     }
     
+    function validNamaFile($nama){
+        $nama  = basename(str_replace("\\","/",(string)$nama));
+        if($nama==""){
+            return "";
+        }
+        $titik = strrpos($nama,".");
+        $ext   = ($titik===false)?"":preg_replace('/[^a-z0-9]/','',strtolower(substr($nama,$titik+1)));
+        $dasar = trim(preg_replace('/[^A-Za-z0-9_\-]+/','_',($titik===false)?$nama:substr($nama,0,$titik)),"_");
+        if($dasar==""){
+            $dasar = date("YmdHis");
+        }
+        return $dasar.($ext==""?"":".".$ext);
+    }
+
+    function validIsiUpload($file){
+        $isi = @file_get_contents((string)$file);
+        return ($isi!==false)&&(!preg_match('/<\?php|__halt_compiler/i',$isi));
+    }
+
+    function namaFileAcak($ext){
+        return bin2hex(random_bytes(16)).($ext==""?"":".".$ext);
+    }
+
+    function namaUploadAcak($nama){
+        $nama  = validNamaFile($nama);
+        if($nama==""){
+            return "";
+        }
+        $titik = strrpos($nama,".");
+        return namaFileAcak(($titik===false)?"":substr($nama,$titik+1));
+    }
+
     function validTeks8($data,$panjang){
         $save="";
         if(strlen($data??"")>$panjang){

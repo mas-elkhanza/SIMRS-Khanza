@@ -34,13 +34,10 @@
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
                     $no_inventaris = validTeks4(trim($_POST['no_inventaris']),30);
-                    $gambar        = validTeks(str_replace(" ","_","pages/upload/".(isset($_FILES['gambar']['name'])?$_FILES['gambar']['name']:"")));
-                    if(is_file($gambar)){
-                        $gambar = dirname($gambar)."/".date("YmdHis")."_".basename($gambar);
-                    }
+                    $gambar        = validTeks(str_replace(" ","_","pages/upload/".(isset($_FILES['gambar']['name'])?namaUploadAcak($_FILES['gambar']['name']):"")));
                     if((strtolower(substr($gambar,-4))==".jpg")||(strtolower(substr($gambar,-5))==".jpeg")){
                         if(($_FILES['gambar']['type'] == 'image/jpeg')||($_FILES['gambar']['type'] == 'image/jpg')){
-                            if((@mime_content_type($_FILES['gambar']['tmp_name'])== 'image/jpeg')||(@mime_content_type($_FILES['gambar']['tmp_name'])== 'image/jpg')){
+                            if(((@mime_content_type($_FILES['gambar']['tmp_name'])== 'image/jpeg')||(@mime_content_type($_FILES['gambar']['tmp_name'])== 'image/jpg'))&&validIsiUpload($_FILES['gambar']['tmp_name'])){
                                 if ((!empty($no_inventaris))&&(!empty($gambar))) {
                                     try {
                                         if(Tambah(" inventaris_gambar "," '$no_inventaris','$gambar' "," Gambar Inventaris ")){

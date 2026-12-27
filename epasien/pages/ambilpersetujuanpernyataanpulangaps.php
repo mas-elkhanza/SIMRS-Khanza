@@ -125,9 +125,6 @@
 
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)&&(getOne("select count(surat_pulang_atas_permintaan_sendiri_pembuat_pernyataan.no_surat) from surat_pulang_atas_permintaan_sendiri_pembuat_pernyataan where surat_pulang_atas_permintaan_sendiri_pembuat_pernyataan.no_surat='".$nopersetujuan."'")==0)) {
-                    if(file_exists("../webapps/pulangaps/pages/upload/".$nopersetujuan."PP.jpeg")){
-                        @unlink("../webapps/pulangaps/pages/upload/".$nopersetujuan."PP.jpeg");
-                    }
                     $img               = isset($_POST["image"])?$_POST["image"]:"";
                     $folderPath        = "../webapps/pulangaps/pages/upload/";
                     $image_parts       = explode(";base64,", $img);
@@ -135,16 +132,17 @@
                     if(($image_base64===false)||(substr($image_base64,0,3)!=="\xFF\xD8\xFF")){
                         $image_base64      = "";
                     }
-                    $fileName          = $nopersetujuan."PP.jpeg";
+                    $fileName          = namaFileAcak("jpeg");
                     $file              = $folderPath . $fileName;
 
                     if(($image_base64!=="")&&file_put_contents($file, $image_base64)){
-                        if(file_exists("../webapps/pulangaps/pages/upload/".$nopersetujuan."PP.jpeg")){
+                        if(file_exists($file)){
                             try{
                                 if(Tambah3("surat_pulang_atas_permintaan_sendiri_pembuat_pernyataan","'".$nopersetujuan."','pages/upload/$fileName'")){
                                     JSRedirect("index.php?act=AmbilPersetujuanPernyataanPulangAPS&iyem=".encrypt_decrypt("{\"nopersetujuan\":\"".$nopersetujuan."\",\"photo\":\"pages/upload/$fileName\",\"photo2\":\"\"}","e")."");
                                 }
                             } catch(mysqli_sql_exception $e) {
+                                @unlink($file);
                                 if($e->getCode()==1062){
                                     echo "<div class='row clearfix'>
                                             <div class='col-lg-12 col-md-12 col-sm-12 col-xs-12'>
@@ -252,9 +250,6 @@
 
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)&&(getOne("select count(surat_pulang_atas_permintaan_sendiri_saksi_keluarga.no_surat) from surat_pulang_atas_permintaan_sendiri_saksi_keluarga where surat_pulang_atas_permintaan_sendiri_saksi_keluarga.no_surat='".$nopersetujuan."'")==0)) {
-                    if(file_exists("../webapps/pulangaps/pages/upload/".$nopersetujuan."SK.jpeg")){
-                        @unlink("../webapps/pulangaps/pages/upload/".$nopersetujuan."SK.jpeg");
-                    }
                     $img               = isset($_POST["image"])?$_POST["image"]:"";
                     $folderPath        = "../webapps/pulangaps/pages/upload/";
                     $image_parts       = explode(";base64,", $img);
@@ -262,16 +257,17 @@
                     if(($image_base64===false)||(substr($image_base64,0,3)!=="\xFF\xD8\xFF")){
                         $image_base64      = "";
                     }
-                    $fileName          = $nopersetujuan."SK.jpeg";
+                    $fileName          = namaFileAcak("jpeg");
                     $file              = $folderPath . $fileName;
 
                     if(($image_base64!=="")&&file_put_contents($file, $image_base64)){
-                        if(file_exists("../webapps/pulangaps/pages/upload/".$nopersetujuan."SK.jpeg")){
+                        if(file_exists($file)){
                             try{
                                 if(Tambah3("surat_pulang_atas_permintaan_sendiri_saksi_keluarga","'".$nopersetujuan."','pages/upload/$fileName'")){
                                     JSRedirect("index.php?act=PersetujuanPernyataanPulangAPS&hal=Persetujuan");
                                 }
                             } catch(mysqli_sql_exception $e) {
+                                @unlink($file);
                                 if($e->getCode()==1062){
                                     echo "<div class='row clearfix'>
                                             <div class='col-lg-12 col-md-12 col-sm-12 col-xs-12'>
