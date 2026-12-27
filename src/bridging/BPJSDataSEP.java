@@ -7646,6 +7646,7 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
             if(nameNode.path("code").asText().equals("200")){
                 Sequel.meghapus("bridging_sep","no_sep",tbDataSEP.getValueAt(tbDataSEP.getSelectedRow(),0).toString());
                 tabMode.removeRow(tbDataSEP.getSelectedRow());
+                LCount.setText(""+tabMode.getRowCount());
                 emptTeks();
             }
         } catch (Exception e) {   
@@ -7716,6 +7717,7 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
                     tbDataSEPInternal.getValueAt(tbDataSEPInternal.getSelectedRow(),5).toString(),tbDataSEPInternal.getValueAt(tbDataSEPInternal.getSelectedRow(),15).toString()
                 });
                 tabModeInternal.removeRow(tbDataSEPInternal.getSelectedRow());
+                LCount.setText(""+tabModeInternal.getRowCount());
                 emptTeks();
             }
         } catch (Exception e) {   

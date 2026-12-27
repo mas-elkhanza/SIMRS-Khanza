@@ -6217,6 +6217,7 @@ public class DlgKamarInap extends javax.swing.JDialog {
                             }
                         }
                         tabMode.removeRow(tbKamIn.getSelectedRow());
+                        LCount.setText(""+tabMode.getRowCount());
                         try {
                             if(cmbStatus.getSelectedItem().equals("Meninggal")){
                                 DlgPasienMati dlgPasienMati=new DlgPasienMati(null,false);
@@ -7808,6 +7809,7 @@ public class DlgKamarInap extends javax.swing.JDialog {
                                 }
                             }
                             tabMode.removeRow(tbKamIn.getSelectedRow());
+                            LCount.setText(""+tabMode.getRowCount());
                         }
                     }                
                 }
@@ -8803,8 +8805,11 @@ public class DlgKamarInap extends javax.swing.JDialog {
         NoRawatGabung.setText("");
         NoRmBayi.setText("");
         NmBayi.setText("");    
-        if(tbKamIn.getSelectedRow()>-1){
-            tabMode.removeRow(tbKamIn.getSelectedRow()+1);
+        if((tbKamIn.getSelectedRow()>-1)&&((tbKamIn.getSelectedRow()+1)<tabMode.getRowCount())){
+            if(tbKamIn.getValueAt(tbKamIn.getSelectedRow()+1,0).toString().equals("")){
+                tabMode.removeRow(tbKamIn.getSelectedRow()+1);
+                LCount.setText(""+tabMode.getRowCount());
+            }
         }
     }//GEN-LAST:event_BtnHapusGabungActionPerformed
 
@@ -8855,6 +8860,7 @@ public class DlgKamarInap extends javax.swing.JDialog {
                         }
                     }
                     tabMode.removeRow(tbKamIn.getSelectedRow());
+                    LCount.setText(""+tabMode.getRowCount());
                 }
             }
         }

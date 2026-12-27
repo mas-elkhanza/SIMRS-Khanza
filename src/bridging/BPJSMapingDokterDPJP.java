@@ -533,6 +533,7 @@ public final class BPJSMapingDokterDPJP extends javax.swing.JDialog {
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
         if(Valid.hapusTabletf(tabMode,kdpoli,"maping_dokter_dpjpvclaim","kd_dokter")==true){
             tabMode.removeRow(tbJnsPerawatan.getSelectedRow());
+            LCount.setText(""+tabMode.getRowCount());
             emptTeks();
         }
 }//GEN-LAST:event_BtnHapusActionPerformed

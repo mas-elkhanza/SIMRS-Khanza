@@ -1050,8 +1050,8 @@ public final class DlgStokOpname extends javax.swing.JDialog {
             LTotalReal.setText(df2.format(totalreal));
             LTotalHilang.setText(df2.format(total));
             LTotalLebih.setText(df2.format(totallebih));
-            LCount.setText(""+tabMode.getRowCount());
             tabMode.removeRow(tbKamar.getSelectedRow());
+            LCount.setText(""+tabMode.getRowCount());
         }
 }//GEN-LAST:event_BtnHapusActionPerformed
 

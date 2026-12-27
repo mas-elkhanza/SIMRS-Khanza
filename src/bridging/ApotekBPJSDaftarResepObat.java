@@ -1750,6 +1750,7 @@ public final class ApotekBPJSDaftarResepObat extends javax.swing.JDialog {
                 Sequel.meghapus("bridging_resep_apotek_bpjs","no_sep_apotek",tbResep.getValueAt(tbResep.getSelectedRow(),1).toString());
                 Valid.tabelKosong(tabModeDetail);
                 tabMode.removeRow(tbResep.getSelectedRow());
+                LCount.setText(""+tabMode.getRowCount());
             }
         } catch (Exception e) {   
             sukses=false;

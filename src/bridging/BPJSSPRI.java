@@ -2412,6 +2412,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
             if(nameNode.path("code").asText().equals("200")){
                 Sequel.meghapus("bridging_surat_pri_bpjs","no_surat",NoSurat.getText());
                 tabMode.removeRow(tbObat.getSelectedRow());
+                LCount.setText(""+tabMode.getRowCount());
                 emptTeks();
             }else{
                 JOptionPane.showMessageDialog(null,nameNode.path("message").asText());

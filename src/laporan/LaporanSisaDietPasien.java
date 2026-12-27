@@ -764,6 +764,7 @@ public class LaporanSisaDietPasien extends javax.swing.JDialog {
                         "and waktu='"+WaktuDiet.getText()+"' " +
                         "and kd_kamar='"+Kamar.getText()+"'")==true){
                     tabMode.removeRow(tbDataDiet.getSelectedRow());
+                    LCount.setText(""+tabMode.getRowCount());
                     hitung();
                 }
             }

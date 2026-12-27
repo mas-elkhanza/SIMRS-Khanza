@@ -999,6 +999,7 @@ public final class DlgPengeluaranHarian extends javax.swing.JDialog {
                 Sequel.AutoComitTrue();
                 if(sukses==true){
                     tabMode.removeRow(tbResep.getSelectedRow());
+                    LCount.setText(""+tabMode.getRowCount());
                     emptTeks();
                     hitung();
                 }

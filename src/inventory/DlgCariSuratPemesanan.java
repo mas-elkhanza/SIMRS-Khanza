@@ -1520,7 +1520,6 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                         }
 
                         Valid.MyReportqry("rptSuratPemesanan.jasper","report","::[ Transaksi Pemesanan Barang ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
-                        this.setCursor(Cursor.getDefaultCursor());
                     }
                 } catch (Exception e) {
                     System.out.println("Notif : "+e);
@@ -1535,6 +1534,7 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
             } catch (Exception e) {
                 System.out.println("Notif : "+e);
             }
+            this.setCursor(Cursor.getDefaultCursor());
         }
     }//GEN-LAST:event_BtnPrint5ActionPerformed
 

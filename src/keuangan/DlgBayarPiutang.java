@@ -992,6 +992,7 @@ public final class DlgBayarPiutang extends javax.swing.JDialog {
                 
                 if(sukses==true){
                     tabMode.removeRow(tbKamar.getSelectedRow());
+                    LCount.setText(""+tabMode.getRowCount());
                     totalpiutang();
                     emptTeks();
                 }

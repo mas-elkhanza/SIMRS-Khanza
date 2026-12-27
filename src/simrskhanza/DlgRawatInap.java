@@ -4886,6 +4886,7 @@ public final class DlgRawatInap extends javax.swing.JDialog {
                             }
                         }
                     }
+                    LCount.setText(""+tabModePemeriksaan.getRowCount());
                 }   break;
             case 4:
                 if(tabModeObstetri.getRowCount()==0){
@@ -4911,6 +4912,7 @@ public final class DlgRawatInap extends javax.swing.JDialog {
                             }
                         }
                     }
+                    LCount.setText(""+tabModeObstetri.getRowCount());
                 }   break;
             case 5:
                 if(tabModeGinekologi.getRowCount()==0){
@@ -4937,6 +4939,7 @@ public final class DlgRawatInap extends javax.swing.JDialog {
                             }
                         }
                     }
+                    LCount.setText(""+tabModeGinekologi.getRowCount());
                 }   break;
             default:
                 break;
