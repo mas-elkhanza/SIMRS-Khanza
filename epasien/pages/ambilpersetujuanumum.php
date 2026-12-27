@@ -6,7 +6,7 @@
 </head>
 <body>
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
     
@@ -397,8 +397,8 @@
             
             $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
             if (isset($BtnSimpan)&&(getOne("select count(surat_persetujuan_umum_pembuat_pernyataan.no_surat) from surat_persetujuan_umum_pembuat_pernyataan where surat_persetujuan_umum_pembuat_pernyataan.no_surat='".$nopersetujuan."'")==0)) {
-                $pengobatan_kepada = validTeks4($_POST["pengobatan_kepada"],20);
-                $nilai_kepercayaan = validTeks4($_POST["nilai_kepercayaan"],50);
+                $pengobatan_kepada = validTeks4((isset($_POST["pengobatan_kepada"])?$_POST["pengobatan_kepada"]:""),20);
+                $nilai_kepercayaan = validTeks4((isset($_POST["nilai_kepercayaan"])?$_POST["nilai_kepercayaan"]:""),50);
                 $img               = isset($_POST["image"])?$_POST["image"]:"";
                 $folderPath        = "../webapps/persetujuanumum/pages/upload/";
                 $image_parts       = explode(";base64,", $img);

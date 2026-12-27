@@ -59,6 +59,14 @@
                     if(($kunci!="")&&hash_equals(hash_hmac('sha256',$iyem['norm'],$kunci),$iyem['tanda'])){
                         $konten = trim(file_get_contents("php://input"));
                         $decode = json_decode($konten, true);
+                        if(!is_array($decode)){
+                            $decode = array();
+                        }
+                        foreach($decode as $kuncijson=>$nilaijson){
+                            if(is_array($nilaijson)){
+                                $decode[$kuncijson]="";
+                            }
+                        }
 
                         if(empty($decode['tanggal'])) {
                             $response = array(

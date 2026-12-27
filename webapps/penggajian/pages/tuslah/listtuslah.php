@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
 
@@ -132,14 +132,14 @@
         $aksi=isset($_GET['action'])?$_GET['action']:NULL;
         if ($aksi=="HAPUSAKTE") {
             try {
-                Hapus(" set_tuslah  "," pendapatan_tuslah ='".validangka($_GET['bagian_kry'])."' and tahun='$tahun' and bulan='$bulan' ","?act=ListTuslah");
+                Hapus(" set_tuslah  "," pendapatan_tuslah ='".validangka(isset($_GET['bagian_kry'])?$_GET['bagian_kry']:"")."' and tahun='$tahun' and bulan='$bulan' ","?act=ListTuslah");
             } catch(mysqli_sql_exception $e) {
                 echo "<b style='color:red'>Gagal menghapus</b>";
             }
         }
         if ($aksi=="HAPUSPENERIMA") {
             try {
-                Hapus(" pembagian_tuslah "," id ='".validTeks($_GET['id'])."'","?act=ListTuslah");
+                Hapus(" pembagian_tuslah "," id ='".validTeks(isset($_GET['id'])?$_GET['id']:"")."'","?act=ListTuslah");
             } catch(mysqli_sql_exception $e) {
                 echo "<b style='color:red'>Gagal menghapus</b>";
             }

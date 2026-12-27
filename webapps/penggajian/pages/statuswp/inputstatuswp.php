@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
 ?>
@@ -14,12 +14,15 @@
             <?php
                 $action     = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $stts       = validTeks(str_replace("_"," ",isset($_GET['stts']))?str_replace("_"," ",$_GET['stts']):NULL);
-                if($action == "TAMBAH"){
+                if($action != "UBAH"){
                     $ktg    = "";
-                }else if($action == "UBAH"){
+                }else{
                     $_sql   = "SELECT * FROM stts_wp WHERE stts_wp.stts='$stts'";
                     $hasil  = bukaquery($_sql);
                     $baris  = mysqli_fetch_row($hasil);
+                    if(!$baris){
+                        $baris = array_fill(0,2,"");
+                    }
                     $stts   = $baris[0];
                     $ktg    = $baris[1];
                 }
@@ -45,8 +48,8 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $stts   = validTeks(trim($_POST['stts']));
-                    $ktg    = validTeks(trim($_POST['ktg']));
+                    $stts   = validTeks(trim(isset($_POST['stts'])?$_POST['stts']:""));
+                    $ktg    = validTeks(trim(isset($_POST['ktg'])?$_POST['ktg']:""));
                     if ((isset($stts))&&(isset($ktg))) {
                         switch($action) {
                             case "TAMBAH":

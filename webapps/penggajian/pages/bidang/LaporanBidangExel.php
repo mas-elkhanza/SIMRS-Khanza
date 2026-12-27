@@ -18,7 +18,7 @@
     </head>
     <body>
    <?php
-        $keyword = validTeks($_GET['keyword']);
+        $keyword = validTeks((isset($_GET['keyword'])?$_GET['keyword']:""));
         $_sql    = "SELECT bidang.nama FROM bidang where bidang.nama like '%".$keyword."%' ORDER BY bidang.nama ASC ";
         $hasil   = bukaquery($_sql);
         $jumlah  = mysqli_num_rows($hasil);

@@ -17,7 +17,7 @@
         $keyword = "";
         if (isset($cari["usere"])) {
             if(($cari["usere"]===USERHYBRIDWEB)&&($cari["passwordte"]===PASHYBRIDWEB)){
-                $keyword = validTeks($cari["keyword"]);
+                $keyword = validTeks(isset($cari["keyword"])?$cari["keyword"]:"");
                 $_sql    = "SELECT jnj_jabatan.kode,jnj_jabatan.nama,jnj_jabatan.tnj,jnj_jabatan.indek FROM jnj_jabatan where jnj_jabatan.kode like '%".$keyword."%' or jnj_jabatan.nama like '%".$keyword."%' ORDER BY jnj_jabatan.tnj DESC";
                 $hasil   = bukaquery($_sql);
                 $jumlah  = mysqli_num_rows($hasil);

@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"conf")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"conf")){
         exit(header("Location:../index.php"));
     }
     // fungsi untuk merubah format tanggal

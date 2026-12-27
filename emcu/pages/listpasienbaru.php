@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
     
@@ -119,9 +119,9 @@
             $propinsi         = validTeks(trim(isset($json['propinsi']))?$json['propinsi']:NULL);
             $propinsipj       = validTeks(trim(isset($json['propinsipj']))?$json['propinsipj']:NULL);
 
-            if(isset($json['jk'])=="L"){
+            if((isset($json['jk'])?$json['jk']:"")=="L"){
                 $jk="LAKI-LAKI";
-            }else if(isset($json['jk'])=="P"){
+            }else if((isset($json['jk'])?$json['jk']:"")=="P"){
                 $jk="PEREMPUAN";
             }
         }
@@ -561,7 +561,11 @@
                                     }else{
                                         if ((!empty($nm_pasien))&&(!empty($no_ktp))&&(!empty($jk))&&(!empty($tmp_lahir))&&(!empty($tgl_lahir))&&(!empty($nm_ibu))&&(!empty($alamat))&&(!empty($kelurahan))&&(!empty($kecamatan))&&(!empty($kabupaten))&&(!empty($propinsi))&&(!empty($gol_darah))&&(!empty($pekerjaan))&&(!empty($stts_nikah))&&(!empty($agama))&&(!empty($thnmcu))&&(!empty($blnmcu))&&(!empty($tglmcu))&&(!empty($no_tlp))&&(!empty($umur))&&(!empty($pnd))&&(!empty($keluarga))&&(!empty($namakeluarga))&&(!empty($pekerjaanpj))&&(!empty($alamatpj))&&(!empty($kelurahanpj))&&(!empty($kecamatanpj))&&(!empty($kabupatenpj))&&(!empty($propinsipj))&&(!empty($suku_bangsa))&&(!empty($bahasa_pasien))&&(!empty($cacat_fisik))&&(!empty($email))&&(!empty($nip))) {
                                             if(!empty($nopengajuanubah)){
-                                                $ubah        = Ubah2("booking_mcu_perusahaan_pasien_baru","nm_pasien='$nm_pasien',no_ktp='$no_ktp',jk='".substr($jk,0,1)."',tmp_lahir='$tmp_lahir',tgl_lahir='$thnlahir-$blnlahir-$tgllahir',nm_ibu='$nm_ibu',alamat='$alamat',kelurahan='$kelurahan',kecamatan='$kecamatan',kabupaten='$kabupaten',propinsi='$propinsi',gol_darah='$gol_darah',pekerjaan='$pekerjaan',stts_nikah='$stts_nikah',agama='$agama',tgl_mcu='$thnmcu-$blnmcu-$tglmcu',no_tlp='$no_tlp',umur='$umur',pnd='$pnd',keluarga='$keluarga',namakeluarga='$namakeluarga',pekerjaanpj='$pekerjaanpj',alamatpj='$alamatpj',kelurahanpj='$kelurahanpj',kecamatanpj='$kecamatanpj',kabupatenpj='$kabupatenpj',propinsipj='$propinsipj',perusahaan_pasien='$perusahaan',suku_bangsa='$suku_bangsa',bahasa_pasien='$bahasa_pasien',cacat_fisik='$cacat_fisik',email='$email',nip='$nip' where no_pengajuan='$nopengajuanubah' and perusahaan_pasien='$perusahaan'");
+                                                try{
+                                                    $ubah        = Ubah2("booking_mcu_perusahaan_pasien_baru","nm_pasien='$nm_pasien',no_ktp='$no_ktp',jk='".substr($jk,0,1)."',tmp_lahir='$tmp_lahir',tgl_lahir='$thnlahir-$blnlahir-$tgllahir',nm_ibu='$nm_ibu',alamat='$alamat',kelurahan='$kelurahan',kecamatan='$kecamatan',kabupaten='$kabupaten',propinsi='$propinsi',gol_darah='$gol_darah',pekerjaan='$pekerjaan',stts_nikah='$stts_nikah',agama='$agama',tgl_mcu='$thnmcu-$blnmcu-$tglmcu',no_tlp='$no_tlp',umur='$umur',pnd='$pnd',keluarga='$keluarga',namakeluarga='$namakeluarga',pekerjaanpj='$pekerjaanpj',alamatpj='$alamatpj',kelurahanpj='$kelurahanpj',kecamatanpj='$kecamatanpj',kabupatenpj='$kabupatenpj',propinsipj='$propinsipj',perusahaan_pasien='$perusahaan',suku_bangsa='$suku_bangsa',bahasa_pasien='$bahasa_pasien',cacat_fisik='$cacat_fisik',email='$email',nip='$nip' where no_pengajuan='$nopengajuanubah' and perusahaan_pasien='$perusahaan' and status<>'Sudah Dikonfirmasi'");
+                                                }catch(mysqli_sql_exception $e){
+                                                    $ubah = false;
+                                                }
                                                 if(!$ubah){
                                                     echo "<div class='row clearfix'>
                                                               <div class='col-lg-12 col-md-12 col-sm-12 col-xs-12'>
@@ -578,7 +582,11 @@
                                             }else{
                                                 $max         = getOne2("select ifnull(MAX(CONVERT(RIGHT(booking_mcu_perusahaan_pasien_baru.no_pengajuan,4),signed)),0)+1 from booking_mcu_perusahaan_pasien_baru where booking_mcu_perusahaan_pasien_baru.tgl_mcu='$thnmcu-$blnmcu-$tglmcu'");
                                                 $nopengajuan = "MPB"."$thnmcu$blnmcu$tglmcu".sprintf("%04s", $max);
-                                                $insert      = Tambah4("booking_mcu_perusahaan_pasien_baru","'$nopengajuan','$nm_pasien','$no_ktp','".substr($jk,0,1)."','$tmp_lahir','$thnlahir-$blnlahir-$tgllahir','$nm_ibu','$alamat','$kelurahan','$kecamatan','$kabupaten','$propinsi','$gol_darah','$pekerjaan','$stts_nikah','$agama','$thnmcu-$blnmcu-$tglmcu','$no_tlp','$umur','$pnd','$keluarga','$namakeluarga','$pekerjaanpj','$alamatpj','$kelurahanpj','$kecamatanpj','$kabupatenpj','$propinsipj','$perusahaan','$suku_bangsa','$bahasa_pasien','$cacat_fisik','$email','$nip','Menunggu Konfirmasi'");
+                                                try{
+                                                    $insert      = Tambah4("booking_mcu_perusahaan_pasien_baru","'$nopengajuan','$nm_pasien','$no_ktp','".substr($jk,0,1)."','$tmp_lahir','$thnlahir-$blnlahir-$tgllahir','$nm_ibu','$alamat','$kelurahan','$kecamatan','$kabupaten','$propinsi','$gol_darah','$pekerjaan','$stts_nikah','$agama','$thnmcu-$blnmcu-$tglmcu','$no_tlp','$umur','$pnd','$keluarga','$namakeluarga','$pekerjaanpj','$alamatpj','$kelurahanpj','$kecamatanpj','$kabupatenpj','$propinsipj','$perusahaan','$suku_bangsa','$bahasa_pasien','$cacat_fisik','$email','$nip','Menunggu Konfirmasi'");
+                                                }catch(mysqli_sql_exception $e){
+                                                    $insert = false;
+                                                }
                                                 if(!$insert){
                                                     echo "<div class='row clearfix'>
                                                               <div class='col-lg-12 col-md-12 col-sm-12 col-xs-12'>
@@ -635,7 +643,11 @@
                         </form>
                         <?php
                             if(!empty($nopengajuanhapus)){
-                                $hapus=Hapus2("booking_mcu_perusahaan_pasien_baru","no_pengajuan='".$nopengajuanhapus."' and perusahaan_pasien='".$perusahaan."'");
+                                try{
+                                    $hapus=Hapus2("booking_mcu_perusahaan_pasien_baru","no_pengajuan='".$nopengajuanhapus."' and perusahaan_pasien='".$perusahaan."' and status<>'Sudah Dikonfirmasi'");
+                                }catch(mysqli_sql_exception $e){
+                                    $hapus = false;
+                                }
                                 if(!$hapus){
                                     echo "<div class='row clearfix'>
                                               <div class='col-lg-12 col-md-12 col-sm-12 col-xs-12'>

@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"tampildatang.php")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"tampildatang.php")){
         exit(header("Location:index.php"));
     }
 ?>

@@ -746,14 +746,15 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             fileWriter.write(",\"template\":["+iyembuilder+"]");
             iyembuilder = new StringBuilder();
             ps=koneksi.prepareStatement(
-                "select periksa_lab.kd_jenis_prw,periksa_lab.tgl_periksa from periksa_lab where periksa_lab.tgl_periksa between ? and ?"
+                "select periksa_lab.kd_jenis_prw,month(periksa_lab.tgl_periksa) as bulan,count(periksa_lab.kd_jenis_prw) as jumlah from periksa_lab where periksa_lab.tgl_periksa between ? and ? "+
+                "group by periksa_lab.kd_jenis_prw,month(periksa_lab.tgl_periksa)"
             );
             try {
                 ps.setString(1,tahun+"-01-01");
                 ps.setString(2,tahun+"-12-31");
                 rs=ps.executeQuery();
                 while(rs.next()){
-                    iyembuilder.append("{\"Kode\":\"").append(String.valueOf(rs.getString("kd_jenis_prw")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Tanggal\":\"").append(rs.getString("tgl_periksa")).append("\"},");
+                    iyembuilder.append("{\"Kode\":\"").append(String.valueOf(rs.getString("kd_jenis_prw")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Bulan\":\"").append(rs.getString("bulan")).append("\",\"Jumlah\":\"").append(rs.getString("jumlah")).append("\"},");
                 }
             } catch (Exception e) {
                 System.out.println("Notifikasi : "+e);
@@ -857,8 +858,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                 for(JsonNode list:response){
                     data=rekap.get(list.path("Kode").asText().toLowerCase());
                     if(data!=null){
-                        data[Integer.parseInt(list.path("Tanggal").asText().substring(5,7))]++;
-                        data[0]++;
+                        data[list.path("Bulan").asInt()]=data[list.path("Bulan").asInt()]+list.path("Jumlah").asInt();
+                        data[0]=data[0]+list.path("Jumlah").asInt();
                     }
                 }
             }else{

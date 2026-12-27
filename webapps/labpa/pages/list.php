@@ -1,6 +1,6 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
-        if(!strpos($_SERVER['REQUEST_URI'],"pages/upload/")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
+        if(!strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages/upload/")){
             exit(header("Location:../index.php"));
         }
     }
@@ -55,10 +55,10 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $no_rawat     = validTeks4(trim($_POST['no_rawat']),20);
-                    $tanggal      = validTeks4(trim($_POST['tanggal']),14);
-                    $jam          = validTeks4(trim($_POST['jam']),14);
-                    $kd_jenis_prw = validTeks4(trim($_POST['kd_jenis_prw']),20);
+                    $no_rawat     = validTeks4(trim(isset($_POST['no_rawat'])?$_POST['no_rawat']:""),20);
+                    $tanggal      = validTeks4(trim(isset($_POST['tanggal'])?$_POST['tanggal']:""),14);
+                    $jam          = validTeks4(trim(isset($_POST['jam'])?$_POST['jam']:""),14);
+                    $kd_jenis_prw = validTeks4(trim(isset($_POST['kd_jenis_prw'])?$_POST['kd_jenis_prw']:""),20);
                     $gambar       = "pages/upload/".(isset($_FILES['gambar']['name'])?namaUploadAcak($_FILES['gambar']['name']):"");
                     if((strtolower(substr($gambar,-4))==".jpg")||(strtolower(substr($gambar,-5))==".jpeg")){
                         if(($_FILES['gambar']['type'] == 'image/jpeg')||($_FILES['gambar']['type'] == 'image/jpg')){
@@ -122,7 +122,7 @@
         <?php
             if ($action=="HAPUS") {
                 try {
-                    $kondisihapus = "no_rawat ='".validTeks4($_GET['no_rawat'],20)."' and tgl_periksa ='".validTeks4($_GET['tanggal'],14)."' and jam ='".validTeks4($_GET['jam'],14)."' and photo ='".validTeks($_GET['gambar'])."' and kd_jenis_prw ='".validTeks4($_GET['kd_jenis_prw'],20)."'";
+                    $kondisihapus = "no_rawat ='".validTeks4((isset($_GET['no_rawat'])?$_GET['no_rawat']:""),20)."' and tgl_periksa ='".validTeks4((isset($_GET['tanggal'])?$_GET['tanggal']:""),14)."' and jam ='".validTeks4((isset($_GET['jam'])?$_GET['jam']:""),14)."' and photo ='".validTeks(isset($_GET['gambar'])?$_GET['gambar']:"")."' and kd_jenis_prw ='".validTeks4((isset($_GET['kd_jenis_prw'])?$_GET['kd_jenis_prw']:""),20)."'";
                     $filehapus    = getOne("select detail_periksa_labpa_gambar.photo from detail_periksa_labpa_gambar where $kondisihapus");
                     Hapus(" detail_periksa_labpa_gambar ",$kondisihapus,"?act=List&action=TAMBAH&no_rawat=$no_rawat&tanggal=$tanggal&jam=$jam&kd_jenis_prw=$kd_jenis_prw");
                     if((!empty($filehapus))&&is_file($filehapus)){

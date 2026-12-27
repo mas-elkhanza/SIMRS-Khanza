@@ -14,17 +14,17 @@
             $usere      = trim(isset($_GET['usere']))?trim($_GET['usere']):NULL;
             $passwordte = trim(isset($_GET['passwordte']))?trim($_GET['passwordte']):NULL;
             if((USERHYBRIDWEB===$usere)&&(PASHYBRIDWEB===$passwordte)){
-                $nonota    = validTeks4(str_replace("_"," ",$_GET['nonota']),20);  
-                $kdptg     = validTeks4(str_replace("_"," ",$_GET['kdptg']),20); 
-                $muka      = validangka($_GET['muka']); 
-                $ongkir    = validangka($_GET['ongkir']); 
-                $besarppnobat = validangka($_GET['besarppnobat']);
-                $tagihanppn = validangka($_GET['tagihanppn']);
-                $sisapiutang = validangka($_GET['sisapiutang']);
-                $tanggal   = validTeks4($_GET['tanggal'],20); 
-                $nm_member = validTeks4(str_replace("_"," ",$_GET['nm_member']),60); 
-                $tgltempo  = validTeks4($_GET['tgltempo'],20); 
-                $catatan   = validTeks4(str_replace("_"," ",$_GET['catatan']),70); 
+                $nonota    = validTeks4(str_replace("_"," ",(isset($_GET['nonota'])?$_GET['nonota']:"")),20);  
+                $kdptg     = validTeks4(str_replace("_"," ",(isset($_GET['kdptg'])?$_GET['kdptg']:"")),20); 
+                $muka      = validangka((isset($_GET['muka'])?$_GET['muka']:"")); 
+                $ongkir    = validangka((isset($_GET['ongkir'])?$_GET['ongkir']:"")); 
+                $besarppnobat = validangka((isset($_GET['besarppnobat'])?$_GET['besarppnobat']:""));
+                $tagihanppn = validangka((isset($_GET['tagihanppn'])?$_GET['tagihanppn']:""));
+                $sisapiutang = validangka((isset($_GET['sisapiutang'])?$_GET['sisapiutang']:""));
+                $tanggal   = validTeks4((isset($_GET['tanggal'])?$_GET['tanggal']:""),20); 
+                $nm_member = validTeks4(str_replace("_"," ",(isset($_GET['nm_member'])?$_GET['nm_member']:"")),60); 
+                $tgltempo  = validTeks4((isset($_GET['tgltempo'])?$_GET['tgltempo']:""),20); 
+                $catatan   = validTeks4(str_replace("_"," ",(isset($_GET['catatan'])?$_GET['catatan']:"")),70); 
 
                 $_sql = "SELECT tamppiutang.kode_brng, tamppiutang.nama_brng, tamppiutang.satuan, tamppiutang.h_jual,tamppiutang.jumlah, tamppiutang.subtotal, tamppiutang.dis, tamppiutang.bsr_dis, tamppiutang.total from tamppiutang";            
                 $hasil=bukaquery($_sql);

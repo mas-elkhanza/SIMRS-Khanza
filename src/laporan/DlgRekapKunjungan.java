@@ -428,16 +428,17 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
             }
             iyembuilder = new StringBuilder();
             ps=koneksi.prepareStatement(
-                "select reg_periksa.tgl_registrasi,pasien.jk,reg_periksa.status_lanjut,reg_periksa.stts_daftar,reg_periksa.kd_poli "+
+                "select straight_join month(reg_periksa.tgl_registrasi) as bulan,pasien.jk,reg_periksa.status_lanjut,reg_periksa.stts_daftar,reg_periksa.kd_poli,count(reg_periksa.no_rawat) as jumlah "+
                 "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                "where reg_periksa.tgl_registrasi between ? and ? and reg_periksa.stts<>'Batal'"
+                "where reg_periksa.tgl_registrasi between ? and ? and reg_periksa.stts<>'Batal' "+
+                "group by month(reg_periksa.tgl_registrasi),pasien.jk,reg_periksa.status_lanjut,reg_periksa.stts_daftar,reg_periksa.kd_poli"
             );
             try {
                 ps.setString(1,tahun+"-01-01");
                 ps.setString(2,tahun+"-12-31");
                 rs=ps.executeQuery();
                 while(rs.next()){
-                    iyembuilder.append("{\"Tanggal\":\"").append(rs.getString("tgl_registrasi")).append("\",\"JK\":\"").append(rs.getString("jk")).append("\",\"Status\":\"").append(rs.getString("status_lanjut")).append("\",\"Daftar\":\"").append(rs.getString("stts_daftar")).append("\",\"Jiwa\":\"").append((polijiwa.contains(String.valueOf(rs.getString("kd_poli")).toLowerCase())?"Ya":"Tidak")).append("\"},");
+                    iyembuilder.append("{\"Bulan\":\"").append(rs.getString("bulan")).append("\",\"JK\":\"").append(rs.getString("jk")).append("\",\"Status\":\"").append(rs.getString("status_lanjut")).append("\",\"Daftar\":\"").append(rs.getString("stts_daftar")).append("\",\"Jiwa\":\"").append((polijiwa.contains(String.valueOf(rs.getString("kd_poli")).toLowerCase())?"Ya":"Tidak")).append("\",\"Jumlah\":\"").append(rs.getString("jumlah")).append("\"},");
                 }
             } catch (Exception e) {
                 System.out.println("Notifikasi : "+e);
@@ -482,16 +483,19 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
             response = root.path("rekapkunjungan");
             if(response.isArray()){
                 for(JsonNode list:response){
-                    i=Integer.parseInt(list.path("Tanggal").asText().substring(5,7));
+                    i=list.path("Bulan").asInt();
                     kolom=(list.path("JK").asText().equals("L")?1:(list.path("JK").asText().equals("P")?2:0));
                     if((kolom>0)&&(list.path("Daftar").asText().equals("Baru")||list.path("Daftar").asText().equals("Lama"))){
                         if(list.path("Daftar").asText().equals("Lama")){
                             kolom=kolom+2;
                         }
-                        jumlah[i][kolom+(list.path("Status").asText().equals("Ranap")?4:0)]++;
                         if(list.path("Jiwa").asText().equals("Ya")){
-                            jumlah[i][kolom+8]++;
+                            jumlah[i][kolom+8]=jumlah[i][kolom+8]+list.path("Jumlah").asInt();
                         }
+                        if(list.path("Status").asText().equals("Ranap")){
+                            kolom=kolom+4;
+                        }
+                        jumlah[i][kolom]=jumlah[i][kolom]+list.path("Jumlah").asInt();
                     }
                 }
             }else{

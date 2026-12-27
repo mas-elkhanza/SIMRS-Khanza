@@ -1,6 +1,6 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
-        if(!strpos($_SERVER['REQUEST_URI'],"pages/berkaspegawai/berkas/")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
+        if(!strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages/berkaspegawai/berkas/")){
             exit(header("Location:../index.php"));
         }
     }
@@ -55,10 +55,10 @@
         <?php
             $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
             if (isset($BtnSimpan)) {
-                $nik           = validTeks(trim($_POST['nik']));
-                $kategori      = validTeks(($_POST['kategori']));
-                $kode          = validTeks(trim($_POST['kode']));
-                $tgl_uploud    = validTeks(trim($_POST['ThnUploud'])."-".trim($_POST['BlnUploud'])."-".trim($_POST['TglUploud']));
+                $nik           = validTeks(trim(isset($_POST['nik'])?$_POST['nik']:""));
+                $kategori      = validTeks(isset($_POST['kategori'])?$_POST['kategori']:"");
+                $kode          = validTeks(trim(isset($_POST['kode'])?$_POST['kode']:""));
+                $tgl_uploud    = validTeks(trim(isset($_POST['ThnUploud'])?$_POST['ThnUploud']:"")."-".trim(isset($_POST['BlnUploud'])?$_POST['BlnUploud']:"")."-".trim(isset($_POST['TglUploud'])?$_POST['TglUploud']:""));
                 $dokumen       = "pages/berkaspegawai/berkas/".(isset($_FILES['dokumen']['name'])?namaUploadAcak($_FILES['dokumen']['name']):"");
                 if ((!empty($nik))&&(!empty($kode))&&(!empty($dokumen))) {
                     switch($action) {
@@ -157,7 +157,7 @@
         }
         if ($action=="HAPUS") {
             try {
-                $kondisihapus = "nik ='$nik' and kode_berkas ='".validTeks(str_replace("_"," ",$_GET['kode']))."'";
+                $kondisihapus = "nik ='$nik' and kode_berkas ='".validTeks(str_replace("_"," ",(isset($_GET['kode'])?$_GET['kode']:"")))."'";
                 $filehapus    = getOne("select berkas_pegawai.berkas from berkas_pegawai where $kondisihapus");
                 Hapus(" berkas_pegawai ",$kondisihapus,"?act=DetailBerkasPegawai&action=TAMBAH&nik=".str_replace(" ","_",$nik)."&kategori=".str_replace(" ","_",$kategori));
                 if((!empty($filehapus))&&is_file($filehapus)){

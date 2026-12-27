@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"homevedika")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"homevedika")){
         exit(header("Location:index.php"));
     }
 ?>

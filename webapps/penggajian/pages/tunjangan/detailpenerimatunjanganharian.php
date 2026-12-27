@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
 ?>
@@ -14,14 +14,17 @@
 		$_sql        = "SELECT pegawai.nik,pegawai.nama FROM pegawai where pegawai.id='$id'";
                 $hasil       = bukaquery($_sql);
                 $baris       = mysqli_fetch_row($hasil);
+                if(!$baris){
+                    $baris = array_fill(0,4,"");
+                }
                 $_sqlnext    = "SELECT pegawai.id FROM pegawai WHERE pegawai.id>'$id' order by pegawai.id asc limit 1";
                 $hasilnext   = bukaquery($_sqlnext);
                 $barisnext   = mysqli_fetch_row($hasilnext);
-                @$next       = $barisnext[0];
+                $next       = isset($barisnext[0])?$barisnext[0]:0;
                 $_sqlprev    = "SELECT pegawai.id FROM pegawai WHERE pegawai.id<'$id' order by pegawai.id desc limit 1";
                 $hasilprev   = bukaquery($_sqlprev);
                 $barisprev   = mysqli_fetch_row($hasilprev);
-                @$prev       = $barisprev[0];
+                $prev       = isset($barisprev[0])?$barisprev[0]:0;
                 if(empty($prev)){
                     $prev=$next;
                 }
@@ -64,8 +67,8 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-		    $id       = validTeks(trim($_POST['id']));
-                    $id_tnj   = validTeks(trim($_POST['id_tnj']));
+		    $id       = validTeks(trim(isset($_POST['id'])?$_POST['id']:""));
+                    $id_tnj   = validTeks(trim(isset($_POST['id_tnj'])?$_POST['id_tnj']:""));
                     if ((isset($id))&&(isset($id_tnj))) {
                         switch($action) {
                             case "TAMBAH":

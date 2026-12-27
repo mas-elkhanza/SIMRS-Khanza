@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
 ?>
@@ -15,13 +15,16 @@
                 echo "";
                 $action             = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $kode_emergency     = validTeks(str_replace("_"," ",isset($_GET['kode_emergency'])?$_GET['kode_emergency']:""));
-                if($action == "TAMBAH"){
+                if($action != "UBAH"){
                     $nama_emergency = "";
                     $indek          = "";
-                }else if($action == "UBAH"){
+                }else{
                     $_sql           = "SELECT * FROM emergency_index WHERE emergency_index.kode_emergency='$kode_emergency'";
                     $hasil          = bukaquery($_sql);
                     $baris          = mysqli_fetch_row($hasil);
+                    if(!$baris){
+                        $baris = array_fill(0,3,"");
+                    }
                     $kode_emergency = $baris[0];
                     $nama_emergency = $baris[1];
                     $indek          = $baris[2];
@@ -52,11 +55,11 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $kode_emergency    = trim($_POST['kode_emergency']);
+                    $kode_emergency    = trim(isset($_POST['kode_emergency'])?$_POST['kode_emergency']:"");
                     $kode_emergency    = validTeks4($kode_emergency,3);
-                    $nama_emergency    = trim($_POST['nama_emergency']);
+                    $nama_emergency    = trim(isset($_POST['nama_emergency'])?$_POST['nama_emergency']:"");
                     $nama_emergency    = validTeks6($nama_emergency,100);
-                    $indek             = validangka(trim($_POST['indek']));
+                    $indek             = validangka(trim(isset($_POST['indek'])?$_POST['indek']:""));
                     if ((isset($kode_emergency))&&(isset($nama_emergency))&&(isset($indek))) {
                         switch($action) {
                             case "TAMBAH":

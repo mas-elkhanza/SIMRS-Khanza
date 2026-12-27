@@ -15,14 +15,14 @@
             $usere      = trim(isset($_GET['usere']))?trim($_GET['usere']):NULL;
             $passwordte = trim(isset($_GET['passwordte']))?trim($_GET['passwordte']):NULL;
             if((USERHYBRIDWEB===$usere)&&(PASHYBRIDWEB===$passwordte)){
-                $nobukti                = validTeks4($_GET['kode'],20); 
-                $tanggal                = validTeks4($_GET['tanggal'],16);
-                $akunbayar              = validTeks4($_GET['akunbayar'],50);
-                $petugas                = validTeks4($_GET['petugas'],50);
-                $dibayarkankepada       = validTeks4($_GET['dibayarkankepada'],50);
-                $keterangan             = validTeks4($_GET['keterangan'],100);
-                $notagihan              = validTeks4($_GET['notagihan'],100);
-                $nominal                = validTeks4($_GET['nominal'],20);
+                $nobukti                = validTeks4((isset($_GET['kode'])?$_GET['kode']:""),20); 
+                $tanggal                = validTeks4((isset($_GET['tanggal'])?$_GET['tanggal']:""),16);
+                $akunbayar              = validTeks4((isset($_GET['akunbayar'])?$_GET['akunbayar']:""),50);
+                $petugas                = validTeks4((isset($_GET['petugas'])?$_GET['petugas']:""),50);
+                $dibayarkankepada       = validTeks4((isset($_GET['dibayarkankepada'])?$_GET['dibayarkankepada']:""),50);
+                $keterangan             = validTeks4((isset($_GET['keterangan'])?$_GET['keterangan']:""),100);
+                $notagihan              = validTeks4((isset($_GET['notagihan'])?$_GET['notagihan']:""),100);
+                $nominal                = validTeks4((isset($_GET['nominal'])?$_GET['nominal']:""),20);
                 $setting                = mysqli_fetch_array(bukaquery("select setting.nama_instansi,setting.alamat_instansi,setting.kabupaten,setting.propinsi,setting.kontak,setting.email,setting.logo from setting"));
                 $PNG_TEMP_DIR           = dirname(__FILE__).DIRECTORY_SEPARATOR.'temp'.DIRECTORY_SEPARATOR;
                 $PNG_WEB_DIR            = 'temp/';

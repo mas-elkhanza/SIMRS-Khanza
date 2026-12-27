@@ -19,6 +19,9 @@
 		$_sql       = "SELECT nik,nama FROM pegawai where id='$id'";
                 $hasil      = bukaquery($_sql);
                 $baris      = mysqli_fetch_row($hasil);
+                if(!$baris){
+                    $baris = array_fill(0,3,"");
+                }
 
             ?>
             <table width="100%" align="center">

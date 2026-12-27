@@ -1,6 +1,6 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
-        if(!strpos($_SERVER['REQUEST_URI'],"pages/pegawai/photo/")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
+        if(!strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages/pegawai/photo/")){
             exit(header("Location:../index.php"));
         }
     }

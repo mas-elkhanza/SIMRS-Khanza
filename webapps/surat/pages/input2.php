@@ -1,6 +1,6 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
-        if(!strpos($_SERVER['REQUEST_URI'],"pages/upload/")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
+        if(!strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages/upload/")){
             exit(header("Location:../index.php"));
         }
     }
@@ -11,7 +11,7 @@
             <?php
                 $action =isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $max    = getOne("select ifnull(MAX(CONVERT(RIGHT(surat_keluar.no_urut,3),signed)),0)+1 from surat_keluar where surat_keluar.tgl_kirim=current_date()");
-                $no_urut= "SK".str_replace("-","",getOne("select current_date()")).sprintf("%03s", $max);
+                $no_urut= "SK".str_replace("-","",(string)getOne("select current_date()")).sprintf("%03s", $max);
                 echo "<input type=hidden name=action value=$action>";
             ?>
             <div style="width: 100%; height: 90%; overflow: auto;">
@@ -245,23 +245,23 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $no_surat   = validTeks(trim($_POST['no_surat']));
-                    $tujuan     = validTeks(trim($_POST['tujuan']));
-                    $tgl_surat  = validTeks(trim($_POST['ThnSurat'])."-".trim($_POST['BlnSurat'])."-".trim($_POST['TglSurat']));
-                    $perihal    = validTeks(trim($_POST['perihal']));
-                    $tgl_kirim  = validTeks(trim($_POST['ThnKirim'])."-".trim($_POST['BlnKirim'])."-".trim($_POST['TglKirim']));
-                    $kd_lemari  = validTeks(trim($_POST['kd_lemari']));
-                    $kd_rak     = validTeks(trim($_POST['kd_rak']));
-                    $kd_map     = validTeks(trim($_POST['kd_map']));
-                    $kd_ruang   = validTeks(trim($_POST['kd_ruang']));
-                    $kd_sifat   = validTeks(trim($_POST['kd_sifat']));
-                    $lampiran   = validTeks(trim($_POST['lampiran']));
-                    $tembusan   = validTeks(trim($_POST['tembusan']));
-                    $tgl_deadline_balas= validTeks(trim($_POST['ThnDeadlineBalas'])."-".trim($_POST['BlnDeadlineBalas'])."-".trim($_POST['TglDeadlineBalas']));
-                    $kd_balas   = validTeks(trim($_POST['kd_balas']));
-                    $keterangan = validTeks(trim($_POST['keterangan']));
-                    $kd_status  = validTeks(trim($_POST['kd_status']));
-                    $kd_klasifikasi = validTeks(trim($_POST['kd_klasifikasi']));
+                    $no_surat   = validTeks(trim(isset($_POST['no_surat'])?$_POST['no_surat']:""));
+                    $tujuan     = validTeks(trim(isset($_POST['tujuan'])?$_POST['tujuan']:""));
+                    $tgl_surat  = validTeks(trim(isset($_POST['ThnSurat'])?$_POST['ThnSurat']:"")."-".trim(isset($_POST['BlnSurat'])?$_POST['BlnSurat']:"")."-".trim(isset($_POST['TglSurat'])?$_POST['TglSurat']:""));
+                    $perihal    = validTeks(trim(isset($_POST['perihal'])?$_POST['perihal']:""));
+                    $tgl_kirim  = validTeks(trim(isset($_POST['ThnKirim'])?$_POST['ThnKirim']:"")."-".trim(isset($_POST['BlnKirim'])?$_POST['BlnKirim']:"")."-".trim(isset($_POST['TglKirim'])?$_POST['TglKirim']:""));
+                    $kd_lemari  = validTeks(trim(isset($_POST['kd_lemari'])?$_POST['kd_lemari']:""));
+                    $kd_rak     = validTeks(trim(isset($_POST['kd_rak'])?$_POST['kd_rak']:""));
+                    $kd_map     = validTeks(trim(isset($_POST['kd_map'])?$_POST['kd_map']:""));
+                    $kd_ruang   = validTeks(trim(isset($_POST['kd_ruang'])?$_POST['kd_ruang']:""));
+                    $kd_sifat   = validTeks(trim(isset($_POST['kd_sifat'])?$_POST['kd_sifat']:""));
+                    $lampiran   = validTeks(trim(isset($_POST['lampiran'])?$_POST['lampiran']:""));
+                    $tembusan   = validTeks(trim(isset($_POST['tembusan'])?$_POST['tembusan']:""));
+                    $tgl_deadline_balas= validTeks(trim(isset($_POST['ThnDeadlineBalas'])?$_POST['ThnDeadlineBalas']:"")."-".trim(isset($_POST['BlnDeadlineBalas'])?$_POST['BlnDeadlineBalas']:"")."-".trim(isset($_POST['TglDeadlineBalas'])?$_POST['TglDeadlineBalas']:""));
+                    $kd_balas   = validTeks(trim(isset($_POST['kd_balas'])?$_POST['kd_balas']:""));
+                    $keterangan = validTeks(trim(isset($_POST['keterangan'])?$_POST['keterangan']:""));
+                    $kd_status  = validTeks(trim(isset($_POST['kd_status'])?$_POST['kd_status']:""));
+                    $kd_klasifikasi = validTeks(trim(isset($_POST['kd_klasifikasi'])?$_POST['kd_klasifikasi']:""));
                     $max        = getOne("select ifnull(MAX(CONVERT(RIGHT(no_urut,3),signed)),0)+1 from surat_keluar where tgl_kirim='$tgl_kirim'");
                     $no_urut    = "SK".str_replace("-","",$tgl_kirim).sprintf("%03s", $max);
                     $dokumen    = "pages/upload/".(isset($_FILES['dokumen']['name'])?namaUploadAcak($_FILES['dokumen']['name']):"");

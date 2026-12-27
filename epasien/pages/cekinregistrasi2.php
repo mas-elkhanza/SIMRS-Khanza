@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
     $normpasien = cleankar(encrypt_decrypt($_SESSION["ses_pasien"],"d"));
@@ -32,7 +32,11 @@
                   </div>";
             JSRedirect2("index.php?act=HomeUser&hal=Beranda",5);
         }else if($status == "batal"){
-            $update = Ubah2("booking_registrasi","status='Batal' where no_rkm_medis='$normpasien' and tanggal_periksa='$tanggal' and kd_dokter='$kd_dokter' and kd_poli='$kd_poli' and kd_pj='$kd_pj'");
+            try{
+                $update = Ubah2("booking_registrasi","status='Batal' where no_rkm_medis='$normpasien' and tanggal_periksa='$tanggal' and kd_dokter='$kd_dokter' and kd_poli='$kd_poli' and kd_pj='$kd_pj'");
+            }catch(mysqli_sql_exception $e){
+                $update = false;
+            }
             if($update){
                 echo "<div class='block-header'>
                             <h2><center>Pembatalan booking berhasil</center></h2>
@@ -127,7 +131,11 @@
                     }else{
                         $biayareg   = getOne2("select registrasilama from poliklinik where kd_poli='$kd_poli'");
                     }
-                    $insert     = Tambah4("reg_periksa","'$no_reg','$no_rawat','$tanggal',current_time(),'$kd_dokter','$normpasien','$kd_poli','".$rsquerypasien["namakeluarga"]."','".$rsquerypasien["alamatpj"]."','".$rsquerypasien["keluarga"]."','".$biayareg."','Belum','".$sttsdaftar."','Ralan','$kd_pj','$umur','$sttsumur','Belum Bayar','$statuspoli'");
+                    try{
+                        $insert     = Tambah4("reg_periksa","'$no_reg','$no_rawat','$tanggal',current_time(),'$kd_dokter','$normpasien','$kd_poli','".$rsquerypasien["namakeluarga"]."','".$rsquerypasien["alamatpj"]."','".$rsquerypasien["keluarga"]."','".$biayareg."','Belum','".$sttsdaftar."','Ralan','$kd_pj','$umur','$sttsumur','Belum Bayar','$statuspoli'");
+                    }catch(mysqli_sql_exception $e){
+                        $insert = false;
+                    }
                     if($insert){
                         Ubah3("skdp_bpjs","status='Sudah Periksa' where no_rkm_medis='$normpasien' and tanggal_datang='$tanggal'");
                         Ubah3("booking_registrasi","status='Terdaftar' where no_rkm_medis='$normpasien' and tanggal_periksa='$tanggal' and kd_dokter='$kd_dokter' and kd_poli='$kd_poli' and kd_pj='$kd_pj'");

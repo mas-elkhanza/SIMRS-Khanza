@@ -11,7 +11,7 @@
             ini_set("session.cookie_samesite","Lax");
             session_start();
             $_SESSION['ses_admin_suratsurat']="admin";
-            $url = "index.php?act=List&tgl1=".validTeks($_GET['tgl1'])."&tgl2=".validTeks($_GET['tgl2'])."&ruang=".validTeks($_GET['ruang'])."&sttssurat=".validTeks($_GET['sttssurat'])."&sttsbalas=".validTeks($_GET['sttsbalas'])."&keyword=".validTeks($_GET['keyword']);			
+            $url = "index.php?act=List&tgl1=".validTeks(isset($_GET['tgl1'])?$_GET['tgl1']:"")."&tgl2=".validTeks(isset($_GET['tgl2'])?$_GET['tgl2']:"")."&ruang=".validTeks(isset($_GET['ruang'])?$_GET['ruang']:"")."&sttssurat=".validTeks(isset($_GET['sttssurat'])?$_GET['sttssurat']:"")."&sttsbalas=".validTeks(isset($_GET['sttsbalas'])?$_GET['sttsbalas']:"")."&keyword=".validTeks(isset($_GET['keyword'])?$_GET['keyword']:"");			
         }else{
                 ini_set("session.cookie_httponly","1");
                 ini_set("session.cookie_samesite","Lax");

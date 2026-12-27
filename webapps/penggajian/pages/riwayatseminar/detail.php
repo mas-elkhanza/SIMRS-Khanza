@@ -1,6 +1,6 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
-        if(!strpos($_SERVER['REQUEST_URI'],"pages/riwayatseminar/berkas/")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
+        if(!strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages/riwayatseminar/berkas/")){
             exit(header("Location:../index.php"));
         }
     }
@@ -17,14 +17,17 @@
             $_sql               = "SELECT pegawai.nik,pegawai.nama FROM pegawai where pegawai.id='$id'";
             $hasil              = bukaquery($_sql);
             $baris              = mysqli_fetch_row($hasil);   
+            if(!$baris){
+                $baris = array_fill(0,8,"");
+            }
             $_sqlnext         	= "SELECT pegawai.id FROM pegawai WHERE pegawai.id>'$id' order by pegawai.id asc limit 1";
             $hasilnext        	= bukaquery($_sqlnext);
             $barisnext        	= mysqli_fetch_row($hasilnext);
-            @$next              = $barisnext[0];
+            $next              = isset($barisnext[0])?$barisnext[0]:0;
             $_sqlprev         	= "SELECT pegawai.id FROM pegawai WHERE pegawai.id<'$id' order by pegawai.id desc limit 1";
             $hasilprev        	= bukaquery($_sqlprev);
             $barisprev        	= mysqli_fetch_row($hasilprev);
-            @$prev              = $barisprev[0];
+            $prev              = isset($barisprev[0])?$barisprev[0]:0;
             if(empty($prev)){
                 $prev = $next;
             }
@@ -145,15 +148,15 @@
         <?php
             $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
             if (isset($BtnSimpan)) {
-                $id                 = validTeks(trim($_POST['id']));
-                $tingkat            = validTeks(trim($_POST['tingkat']));
-                $jenis              = validTeks(trim($_POST['jenis']));
-                $nama_seminar       = validTeks(trim($_POST['nama_seminar']));
-                $peranan            = validTeks(trim($_POST['peranan']));
-                $mulai              = validTeks(trim($_POST['ThnMulai'])."-".trim($_POST['BlnMulai'])."-".trim($_POST['TglMulai']));
-                $selesai            = validTeks(trim($_POST['ThnSelesai'])."-".trim($_POST['BlnSelesai'])."-".trim($_POST['TglSelesai']));
-                $penyelengara       = validTeks(trim($_POST['penyelengara']));
-                $tempat             = validTeks(trim($_POST['tempat']));
+                $id                 = validTeks(trim(isset($_POST['id'])?$_POST['id']:""));
+                $tingkat            = validTeks(trim(isset($_POST['tingkat'])?$_POST['tingkat']:""));
+                $jenis              = validTeks(trim(isset($_POST['jenis'])?$_POST['jenis']:""));
+                $nama_seminar       = validTeks(trim(isset($_POST['nama_seminar'])?$_POST['nama_seminar']:""));
+                $peranan            = validTeks(trim(isset($_POST['peranan'])?$_POST['peranan']:""));
+                $mulai              = validTeks(trim(isset($_POST['ThnMulai'])?$_POST['ThnMulai']:"")."-".trim(isset($_POST['BlnMulai'])?$_POST['BlnMulai']:"")."-".trim(isset($_POST['TglMulai'])?$_POST['TglMulai']:""));
+                $selesai            = validTeks(trim(isset($_POST['ThnSelesai'])?$_POST['ThnSelesai']:"")."-".trim(isset($_POST['BlnSelesai'])?$_POST['BlnSelesai']:"")."-".trim(isset($_POST['TglSelesai'])?$_POST['TglSelesai']:""));
+                $penyelengara       = validTeks(trim(isset($_POST['penyelengara'])?$_POST['penyelengara']:""));
+                $tempat             = validTeks(trim(isset($_POST['tempat'])?$_POST['tempat']:""));
                 $dokumen            = "pages/riwayatseminar/berkas/".(isset($_FILES['dokumen']['name'])?namaUploadAcak($_FILES['dokumen']['name']):"");
                 if ((!empty($id))&&(!empty($nama_seminar))&&(!empty($mulai))) {
                     switch($action) {
@@ -254,7 +257,7 @@
     <?php
         if ($action=="HAPUS") {
             try {
-                $kondisihapus = "id ='".validTeks($_GET['id'])."' and mulai ='".validTeks($_GET['mulai'])."' and nama_seminar ='".validTeks($_GET['nama_seminar'])."'";
+                $kondisihapus = "id ='".validTeks(isset($_GET['id'])?$_GET['id']:"")."' and mulai ='".validTeks(isset($_GET['mulai'])?$_GET['mulai']:"")."' and nama_seminar ='".validTeks(isset($_GET['nama_seminar'])?$_GET['nama_seminar']:"")."'";
                 $filehapus    = getOne("select riwayat_seminar.berkas from riwayat_seminar where $kondisihapus");
                 Hapus(" riwayat_seminar ",$kondisihapus,"?act=InputRiwayatSeminar&action=TAMBAH&id=$id");
                 if((!empty($filehapus))&&is_file($filehapus)){

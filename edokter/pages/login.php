@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
 ?>
@@ -95,8 +95,8 @@
                             $capcay = isset($_SESSION["Capcay"])?$_SESSION["Capcay"]:NULL;
                             unset($_SESSION["Capcay"]);
                             if((!empty($capcay))&&($capcay===preg_replace('/[^0-9]/','',(string)(isset($_POST["inputcaptcha"])?$_POST["inputcaptcha"]:"")))){
-                                $username  = validTeks4($_POST['username'],20);
-                                $password  = validTeks4($_POST['password'],40);
+                                $username  = validTeks4((isset($_POST['username'])?$_POST['username']:""),20);
+                                $password  = validTeks4((isset($_POST['password'])?$_POST['password']:""),40);
                                 if(getOne2("select count(*) from user where user.id_user=AES_ENCRYPT('$username','nur') and user.password=AES_ENCRYPT('$password','windi')")>0){
                                     if(getOne2("select count(*) from dokter where dokter.kd_dokter='$username'")>0){
                                        session_regenerate_id(true);

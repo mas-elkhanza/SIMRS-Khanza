@@ -14,14 +14,14 @@
         $usere      = trim(isset($_GET['usere']))?trim($_GET['usere']):NULL;
         $passwordte = trim(isset($_GET['passwordte']))?trim($_GET['passwordte']):NULL;
         if((USERHYBRIDWEB===$usere)&&(PASHYBRIDWEB===$passwordte)){
-            $petugas        = validTeks4(str_replace("_"," ",$_GET['petugas']),20); 
-            $tanggal        = validTeks4(str_replace("_"," ",$_GET['tanggal']),20); 
+            $petugas        = validTeks4(str_replace("_"," ",(isset($_GET['petugas'])?$_GET['petugas']:"")),20); 
+            $tanggal        = validTeks4(str_replace("_"," ",(isset($_GET['tanggal'])?$_GET['tanggal']:"")),20); 
             $PNG_TEMP_DIR   = dirname(__FILE__).DIRECTORY_SEPARATOR.'temp'.DIRECTORY_SEPARATOR;
             $PNG_WEB_DIR    = 'temp/';
             if (!file_exists($PNG_TEMP_DIR)) mkdir($PNG_TEMP_DIR);
 
             $setting=  mysqli_fetch_array(bukaquery("select setting.nama_instansi,setting.alamat_instansi,setting.kabupaten,setting.propinsi,setting.kontak,setting.email,setting.logo from setting"));
-            $nominal = getOne("select temporary_bayar_labkesling.temp5 from temporary_bayar_labkesling where temporary_bayar_labkesling.temp16='Total Tagihan' and temporary_bayar_labkesling.temp17='$petugas' and temporary_bayar_labkesling.temp1='Total Pembayaran'");
+            $nominal = (string)getOne("select temporary_bayar_labkesling.temp5 from temporary_bayar_labkesling where temporary_bayar_labkesling.temp16='Total Tagihan' and temporary_bayar_labkesling.temp17='$petugas' and temporary_bayar_labkesling.temp1='Total Pembayaran'");
             echo "<table width='".getOne("select set_nota.kwitansilabkesling from set_nota")."' bgcolor='#ffffff' align='left' border='0' padding='0' class='tbl_form' cellspacing='0' cellpadding='0'>
                     <tr class='isi12' padding='0' width='100%' height='350px' >
                      <td>
@@ -56,7 +56,7 @@
                                         <tr>
                                            <td width='25%'><font color='333333' size='3'  face='Tahoma'>No. Kwitansi</font></td>
                                            <td width='1%'><font color='333333' size='3'  face='Tahoma'>:</font></td>
-                                           <td width='74%'><font color='333333' size='3'  face='Tahoma'>".str_replace(": LKL","LAB/KESLING/",getOne("select temporary_bayar_labkesling.temp2 from temporary_bayar_labkesling where temporary_bayar_labkesling.temp16='Header' and temporary_bayar_labkesling.temp17='$petugas' and temporary_bayar_labkesling.temp1='No.Nota'"))."</font></td>
+                                           <td width='74%'><font color='333333' size='3'  face='Tahoma'>".str_replace(": LKL","LAB/KESLING/",(string)getOne("select temporary_bayar_labkesling.temp2 from temporary_bayar_labkesling where temporary_bayar_labkesling.temp16='Header' and temporary_bayar_labkesling.temp17='$petugas' and temporary_bayar_labkesling.temp1='No.Nota'"))."</font></td>
                                         </tr>
                                         <tr>
                                            <td><font color='333333' size='3'  face='Tahoma'>Telah terima dari</font></td>
@@ -76,7 +76,7 @@
                                         <tr valign='top'>
                                            <td><font color='333333' size='3'  face='Tahoma'>Untuk Pembayaran</font></td>
                                            <td><font color='333333' size='3'  face='Tahoma'>:</font></td>
-                                           <td><font color='333333' size='3'  face='Tahoma'>Pemeriksaan Sampel ".str_replace(": ","",getOne("select temporary_bayar_labkesling.temp2 from temporary_bayar_labkesling where temporary_bayar_labkesling.temp16='Header' and temporary_bayar_labkesling.temp17='$petugas' and temporary_bayar_labkesling.temp1='Jenis Sampel'"))." di ".$setting["nama_instansi"]." </font></td>
+                                           <td><font color='333333' size='3'  face='Tahoma'>Pemeriksaan Sampel ".str_replace(": ","",(string)getOne("select temporary_bayar_labkesling.temp2 from temporary_bayar_labkesling where temporary_bayar_labkesling.temp16='Header' and temporary_bayar_labkesling.temp17='$petugas' and temporary_bayar_labkesling.temp1='Jenis Sampel'"))." di ".$setting["nama_instansi"]." </font></td>
                                         </tr>    
                                         <tr>
                                            <td>&nbsp;</td>

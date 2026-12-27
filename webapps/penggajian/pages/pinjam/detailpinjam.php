@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
 ?>
@@ -25,11 +25,11 @@
                 $_sqlnext       = "SELECT pegawai.id FROM pegawai WHERE pegawai.id>'$id' order by pegawai.id asc limit 1";
                 $hasilnext      = bukaquery($_sqlnext);
                 $barisnext      = mysqli_fetch_row($hasilnext);
-                @$next          = $barisnext[0];
+                $next          = isset($barisnext[0])?$barisnext[0]:0;
                 $_sqlprev       = "SELECT pegawai.id FROM pegawai WHERE pegawai.id<'$id' order by pegawai.id desc limit 1";
                 $hasilprev      = bukaquery($_sqlprev);
                 $barisprev      = mysqli_fetch_row($hasilprev);
-                @$prev          = $barisprev[0];
+                $prev          = isset($barisprev[0])?$barisprev[0]:0;
                 if(empty($prev)){
                     $prev=$next;
                 }
@@ -60,26 +60,17 @@
                     <td width="67%">
                         <select name="Tgl" class="text" onkeydown="setDefault(this, document.getElementById('MsgIsi1'));" id="TxtIsi1" autofocus>
                             <?php
-                               if($action == "UBAH"){
-                                   echo "<option id='TxtIsi1' value=$Tgl>$Tgl</option>";
-                               }
                                loadTgl2();
                             ?>
                         </select>
                         <span id="MsgIsi1" style="color:#CC0000; font-size:10px;"></span>
 			<select name="Bln" class="text" onkeydown="setDefault(this, document.getElementById('MsgIsi1'));" id="TxtIsi1">
                             <?php
-                               if($action == "UBAH"){
-                                   echo "<option id='TxtIsi1' value=$Bln>$Bln</option>";
-                               }
                                loadBln2();
                             ?>
                         </select>
 			<select name="Thn" class="text" onkeydown="setDefault(this, document.getElementById('MsgIsi1'));" id="TxtIsi1">
                             <?php
-                               if($action == "UBAH"){
-                                   echo "<option id='TxtIsi1' value=$Thn>$Thn</option>";
-                               }
                                loadThn4();
                             ?>
                         </select>
@@ -103,17 +94,17 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $id                 = validTeks(trim($_POST['id']));
-                    $banyak_angsur      = validangka(trim($_POST['banyak_angsur']));
-                    $pinjaman           = validangka(trim($_POST['pinjaman']));
-                    @$pokok             = $pinjaman/$banyak_angsur;
+                    $id                 = validTeks(trim(isset($_POST['id'])?$_POST['id']:""));
+                    $banyak_angsur      = validangka(trim(isset($_POST['banyak_angsur'])?$_POST['banyak_angsur']:""));
+                    $pinjaman           = validangka(trim(isset($_POST['pinjaman'])?$_POST['pinjaman']:""));
+                    $pokok              = ($banyak_angsur>0)?($pinjaman/$banyak_angsur):0;
                     $jasa               = 0.01*$pinjaman;
-                    $Tgl                = validTeks(trim($_POST['Tgl']));
-                    $Bln                = validTeks(trim($_POST['Bln']));
-                    $Thn                = validTeks(trim($_POST['Thn']));
+                    $Tgl                = validTeks(trim(isset($_POST['Tgl'])?$_POST['Tgl']:""));
+                    $Bln                = validTeks(trim(isset($_POST['Bln'])?$_POST['Bln']:""));
+                    $Thn                = validTeks(trim(isset($_POST['Thn'])?$_POST['Thn']:""));
                     $tgl_pinjam         = $Thn.'-'.$Bln.'-'.$Tgl;
                     $status             = 'Belum Lunas';
-                    if ((isset($id))&&(isset($banyak_angsur))&&(isset($pinjaman))) {
+                    if ((!empty($id))&&($banyak_angsur>0)&&($pinjaman>0)) {
                         switch($action) {
                             case "TAMBAH":
                                 try {

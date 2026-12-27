@@ -49,7 +49,7 @@ print isset($header)?$header:NULL;*/
              <!-- awal hiden<tr>
              <td>
             ";
-        $id=validTeks($_GET['id']);
+        $id=validTeks((isset($_GET['id'])?$_GET['id']:""));
         
         $_sql = "select pegawai.id,pegawai.nik,pegawai.nama,pegawai.jbtn,pegawai.pendidikan,pegawai.mulai_kerja,pegawai.wajibmasuk,departemen.nama as departemen,
                 kelompok_jabatan.indek as indekkelompok,resiko_kerja.indek as indekresiko,emergency_index.indek as indekemergency,jnj_jabatan.nama as jnj_jabatan,
@@ -271,9 +271,9 @@ print isset($header)?$header:NULL;*/
                             
                             $ks   = isset($baris9[1])?$baris9[1]:0;
                             $bsrkasift=isset($baris9[2])?$baris9[2]:0;
-                            if(isset($baris9[1])!=0){
+                            if(isset($baris9[1])){
                                 $ks=$baris9[1];
-                            }else if(isset($baris9[1])==0){
+                            }else{
                                 $ks=$ttln;
                             }
 

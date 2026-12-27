@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
 ?>
@@ -15,13 +15,16 @@
                 echo "";
                 $action             = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $kode_pencapaian    = validTeks(str_replace("_"," ",isset($_GET['kode_pencapaian'])?$_GET['kode_pencapaian']:""));
-                if($action == "TAMBAH"){
+                if($action != "UBAH"){
                     $nama_pencapaian  = "";
                     $indek            = "";
-                }else if($action == "UBAH"){
+                }else{
                     $_sql             = "SELECT * FROM pencapaian_kinerja WHERE kode_pencapaian='$kode_pencapaian'";
                     $hasil            = bukaquery($_sql);
                     $baris            = mysqli_fetch_row($hasil);
+                    if(!$baris){
+                        $baris = array_fill(0,3,"");
+                    }
                     $kode_pencapaian  = $baris[0];
                     $nama_pencapaian  = $baris[1];
                     $indek            = $baris[2];
@@ -52,9 +55,9 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $kode_pencapaian    = validTeks(trim($_POST['kode_pencapaian']));
-                    $nama_pencapaian    = validTeks(trim($_POST['nama_pencapaian']));
-                    $indek              = validangka(trim($_POST['indek']));
+                    $kode_pencapaian    = validTeks(trim(isset($_POST['kode_pencapaian'])?$_POST['kode_pencapaian']:""));
+                    $nama_pencapaian    = validTeks(trim(isset($_POST['nama_pencapaian'])?$_POST['nama_pencapaian']:""));
+                    $indek              = validangka(trim(isset($_POST['indek'])?$_POST['indek']:""));
                     if ((isset($kode_pencapaian))&&(isset($nama_pencapaian))&&(isset($indek))) {
                         switch($action) {
                             case "TAMBAH":

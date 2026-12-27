@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
 ?>
@@ -73,9 +73,9 @@
             }
 
             $hapus=isset($_GET['action'])?$_GET['action']:NULL;
-            if ($hapus) {
+            if ($hapus=="HAPUS") {
                 try {
-                    Hapus(" pendidikan "," tingkat ='".validTeks($_GET['tingkat'])."' ","?act=ListPendidikan");
+                    Hapus(" pendidikan "," tingkat ='".validTeks(isset($_GET['tingkat'])?$_GET['tingkat']:"")."' ","?act=ListPendidikan");
                 } catch(mysqli_sql_exception $e) {
                     echo "<b style='color:red'>Gagal menghapus</b>";
                 }

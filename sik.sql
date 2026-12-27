@@ -23772,7 +23772,7 @@ CREATE TABLE `penilaian_awal_keperawatan_intensif_anak` (
   `dibaca_ahli_gizi` enum('Tidak','Ya') NOT NULL,
   `jam_dibaca_ahli_gizi` varchar(5) NOT NULL,
   `keluhan_nyeri` enum('Tidak','Ya') NOT NULL,
-  `alat_ukur_nyeri` enum('FLACC','Wong Baker Face','NRS','Comfort Scale') NOT NULL,
+  `alat_ukur_nyeri` enum('FLACC','WBF','NRS','CS') NOT NULL,
   `skala_nyeri` varchar(3) NOT NULL,
   `kategori_nyeri` enum('Tidak Nyeri','Nyeri Ringan','Nyeri Sedang','Nyeri Berat') NOT NULL,
   `lokasi_nyeri` varchar(100) NOT NULL,
@@ -51589,4 +51589,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-27 21:05:36
+-- Dump completed on 2026-12-28  6:52:38

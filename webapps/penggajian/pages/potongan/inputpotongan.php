@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
 
@@ -21,6 +21,9 @@
                 $_sqlkon     = "SELECT (To_days(NOW())-to_days(pegawai.mulai_kontrak)) as maskon FROM pegawai WHERE pegawai.id='$id'";
                 $hasilkon    = bukaquery($_sqlkon);
                 $bariskon    = mysqli_fetch_row($hasilkon);
+                if(!$bariskon){
+                    $bariskon = array_fill(0,1,"");
+                }
                 if(mysqli_num_rows($hasil)!=0) {
                     $action         = "UBAH";
                     $baris          = mysqli_fetch_row($hasil); 
@@ -109,16 +112,19 @@
                 $_sql2      = "SELECT pegawai.nik,pegawai.nama,pegawai.departemen FROM pegawai where pegawai.id='$id'";
                 $hasil2     = bukaquery($_sql2);
                 $baris2     = mysqli_fetch_row($hasil2);  		
+                if(!$baris2){
+                    $baris2 = array_fill(0,5,"");
+                }
 				
                 echo"<input type=hidden name=id  value=$id><input type=hidden name=action value=$action>";
                 $_sqlnext   = "SELECT pegawai.id FROM pegawai WHERE pegawai.id>'$id' order by pegawai.id asc limit 1";
                 $hasilnext  = bukaquery($_sqlnext);
                 $barisnext  = mysqli_fetch_row($hasilnext);
-                @$next      = $barisnext[0];
+                $next      = isset($barisnext[0])?$barisnext[0]:0;
                 $_sqlprev   = "SELECT pegawai.id FROM pegawai WHERE pegawai.id<'$id' order by pegawai.id desc limit 1";
                 $hasilprev  = bukaquery($_sqlprev);
                 $barisprev  = mysqli_fetch_row($hasilprev);
-                @$prev      = $barisprev[0];
+                $prev      = isset($barisprev[0])?$barisprev[0]:0;
                 if(empty($prev)){
                     $prev=$next;
                 }
@@ -218,18 +224,18 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $id        = validTeks(trim($_POST['id']));
-                    $bpjs      = validangka(trim($_POST['bpjs']));
-                    $jamsostek = validangka(trim($_POST['jamsostek']));
-                    $dansos    = validangka(trim($_POST['dansos']));
-                    $simwajib  = validangka(trim($_POST['simwajib']));
-                    $angkop    = validangka(trim($_POST['angkop']));
-                    $angla     = validangka(trim($_POST['angla']));
-                    $telpri    = validangka(trim($_POST['telpri']));
-                    $pajak     = validangka(trim($_POST['pajak']));
-                    $pribadi   = validangka(trim($_POST['pribadi']));
-                    $lain      = validangka(trim($_POST['lain']));
-                    $ktg       = validTeks(trim($_POST['ktg']));
+                    $id        = validTeks(trim(isset($_POST['id'])?$_POST['id']:""));
+                    $bpjs      = validangka(trim(isset($_POST['bpjs'])?$_POST['bpjs']:""));
+                    $jamsostek = validangka(trim(isset($_POST['jamsostek'])?$_POST['jamsostek']:""));
+                    $dansos    = validangka(trim(isset($_POST['dansos'])?$_POST['dansos']:""));
+                    $simwajib  = validangka(trim(isset($_POST['simwajib'])?$_POST['simwajib']:""));
+                    $angkop    = validangka(trim(isset($_POST['angkop'])?$_POST['angkop']:""));
+                    $angla     = validangka(trim(isset($_POST['angla'])?$_POST['angla']:""));
+                    $telpri    = validangka(trim(isset($_POST['telpri'])?$_POST['telpri']:""));
+                    $pajak     = validangka(trim(isset($_POST['pajak'])?$_POST['pajak']:""));
+                    $pribadi   = validangka(trim(isset($_POST['pribadi'])?$_POST['pribadi']:""));
+                    $lain      = validangka(trim(isset($_POST['lain'])?$_POST['lain']:""));
+                    $ktg       = validTeks(trim(isset($_POST['ktg'])?$_POST['ktg']:""));
                     if ((isset($id))&&(isset($bpjs))&&(isset($simwajib))&&(isset($jamsostek))&&
                            (isset($simwajib))&&(isset($angkop))&&(isset($angla))&&
                            (isset($telpri))&&(isset($pajak))&&(isset($pribadi))&&(isset($lain))) {
@@ -238,12 +244,8 @@
                                 try {
                                     Tambah(" potongan ","'$tahun','$bulan','$id','$bpjs','$jamsostek','$dansos','$simwajib','$angkop','$angla','$telpri','$pajak','$pribadi','$lain','$ktg' "," Potongan ");
                                     if($angkop>0){
-                                        if(strlen($bulan)==1){
-                                            $bulan="0".($bulan+1);
-                                        }else{
-                                            $bulan=$bulan+1;
-                                        }
-                                        InsertData(" angsuran_koperasi ","'$id','$tanggal_pinjam','$tahun-$bulan-05','".($angkop-$jasa)."','$jasa'");
+                                        $periodeangsur = date("Y-m",mktime(0,0,0,intval($bulan)+1,1,intval($tahun)));
+                                        InsertData(" angsuran_koperasi ","'$id','$tanggal_pinjam','$periodeangsur-05','".($angkop-$jasa)."','$jasa'");
                                         if($pinjaman<=getOne("select sum(pokok) from angsuran_koperasi where id='$id' and tanggal_pinjam='$tanggal_pinjam'  group by id")){
                                             EditData(" peminjaman_koperasi "," status='Lunas' WHERE id='$id' and tanggal='$tanggal_pinjam' ");
                                         }else{
@@ -265,13 +267,9 @@
                                         simwajib='$simwajib',angkop='$angkop',angla='$angla',telpri='$telpri',pajak='$pajak',
                                         pribadi='$pribadi',lain='$lain',ktg='$ktg' WHERE id='$id' and tahun='$tahun' and bulan='$bulan' "," Potongan ");
                                     if($angkop>0){
-                                        if(strlen($bulan)==1){
-                                            $bulan="0".($bulan+1);
-                                        }else{
-                                            $bulan=$bulan+1;
-                                        }
-                                        HapusAll(" angsuran_koperasi where id ='$id' and tanggal_angsur like '%$tahun-$bulan%' ");
-                                        InsertData(" angsuran_koperasi ","'$id','$tanggal_pinjam','$tahun-$bulan-05','".($angkop-$jasa)."','$jasa'");
+                                        $periodeangsur = date("Y-m",mktime(0,0,0,intval($bulan)+1,1,intval($tahun)));
+                                        HapusAll(" angsuran_koperasi where id ='$id' and tanggal_angsur like '%$periodeangsur%' ");
+                                        InsertData(" angsuran_koperasi ","'$id','$tanggal_pinjam','$periodeangsur-05','".($angkop-$jasa)."','$jasa'");
                                         if($pinjaman<=getOne("select sum(pokok) from angsuran_koperasi where id='$id' and tanggal_pinjam='$tanggal_pinjam'  group by id")){
                                             EditData(" peminjaman_koperasi "," status='Lunas' WHERE id='$id' and tanggal='$tanggal_pinjam' ");
                                         }else{

@@ -7,9 +7,9 @@
         exit(header("Location:../index.php"));
     }
     
-    $TglBerakhir    = validTeks4($_POST["TglBerakhir"],2);
-    $BlnBerakhir    = validTeks4($_POST["BlnBerakhir"],2);
-    $ThnBerakhir    = validTeks4($_POST["ThnBerakhir"],4);
+    $TglBerakhir    = validTeks4((isset($_POST["TglBerakhir"])?$_POST["TglBerakhir"]:""),2);
+    $BlnBerakhir    = validTeks4((isset($_POST["BlnBerakhir"])?$_POST["BlnBerakhir"]:""),2);
+    $ThnBerakhir    = validTeks4((isset($_POST["ThnBerakhir"])?$_POST["ThnBerakhir"]:""),4);
     $img            = isset($_POST["image"])?$_POST["image"]:"";
     $folderPath     = "upload/";
     $image_parts    = explode(";base64,", $img);

@@ -225,8 +225,8 @@
            }else{
                $BtnLogin=isset($_POST['BtnLogin'])?$_POST['BtnLogin']:NULL;
                 if (isset($BtnLogin)) {
-                    $usere      = validTeks4($_POST['usere'],30);
-                    $passworde  = validTeks4($_POST['passworde'],30);
+                    $usere      = validTeks4((isset($_POST['usere'])?$_POST['usere']:""),30);
+                    $passworde  = validTeks4((isset($_POST['passworde'])?$_POST['passworde']:""),30);
                     $capcay     = isset($_SESSION["Capcay"])?$_SESSION["Capcay"]:NULL;
                     unset($_SESSION["Capcay"]);
                     $capcayok   = (!empty($capcay))&&($capcay===preg_replace('/[^0-9]/','',(string)(isset($_POST["inputcaptcha"])?$_POST["inputcaptcha"]:"")));

@@ -14,13 +14,13 @@
             $usere      = trim(isset($_GET['usere']))?trim($_GET['usere']):NULL;
             $passwordte = trim(isset($_GET['passwordte']))?trim($_GET['passwordte']):NULL;
             if((USERHYBRIDWEB===$usere)&&(PASHYBRIDWEB===$passwordte)){
-                $KdKategori =validTeks4($_GET['kode'],20); 
-                $petugas    =validTeks4($_GET['petugas'],50); 
-                $tanggal    =validTeks4($_GET['Tanggal'],20); 
-                $keterangan =validTeks4($_GET['keterangan'],100); 
-                $kategori   =validTeks4($_GET['kategori'],40); 
-                $keperluan  =validTeks4($_GET['keperluan'],100); 
-                $nominal    =validTeks4($_GET['nom'],20); 
+                $KdKategori =validTeks4((isset($_GET['kode'])?$_GET['kode']:""),20); 
+                $petugas    =validTeks4((isset($_GET['petugas'])?$_GET['petugas']:""),50); 
+                $tanggal    =validTeks4((isset($_GET['Tanggal'])?$_GET['Tanggal']:""),20); 
+                $keterangan =validTeks4((isset($_GET['keterangan'])?$_GET['keterangan']:""),100); 
+                $kategori   =validTeks4((isset($_GET['kategori'])?$_GET['kategori']:""),40); 
+                $keperluan  =validTeks4((isset($_GET['keperluan'])?$_GET['keperluan']:""),100); 
+                $nominal    =validTeks4((isset($_GET['nom'])?$_GET['nom']:""),20); 
 
                 $setting=  mysqli_fetch_array(bukaquery("select setting.nama_instansi,setting.alamat_instansi,setting.kabupaten,setting.propinsi,setting.kontak,setting.email,setting.logo from setting"));
                 echo "<table width='100%' bgcolor='#ffffff' align='left' border='0' padding='0' class='tbl_form' cellspacing='0' cellpadding='0'>

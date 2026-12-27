@@ -1,6 +1,6 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
-        if(!strpos($_SERVER['REQUEST_URI'],"pages/upload/")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
+        if(!strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages/upload/")){
             exit(header("Location:../index.php"));
         }
     }
@@ -48,9 +48,9 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $no_rawat    = validTeks(trim($_POST['no_rawat']));
-                    $tanggal     = validTeks(trim($_POST['tanggal']));
-                    $jam         = validTeks(trim($_POST['jam']));
+                    $no_rawat    = validTeks(trim(isset($_POST['no_rawat'])?$_POST['no_rawat']:""));
+                    $tanggal     = validTeks(trim(isset($_POST['tanggal'])?$_POST['tanggal']:""));
+                    $jam         = validTeks(trim(isset($_POST['jam'])?$_POST['jam']:""));
                     $gambar     = "pages/upload/".(isset($_FILES['gambar']['name'])?namaUploadAcak($_FILES['gambar']['name']):"");
                     if((strtolower(substr($gambar,-4))==".jpg")||(strtolower(substr($gambar,-5))==".jpeg")){
                         if(($_FILES['gambar']['type'] == 'image/jpeg')||($_FILES['gambar']['type'] == 'image/jpg')){
@@ -122,7 +122,7 @@
         <?php
             if ($action=="HAPUS") {
                 try {
-                    $kondisihapus = "no_rawat ='".validTeks($_GET['no_rawat'])."' and tgl_periksa ='".validTeks($_GET['tanggal'])."' and jam ='".validTeks($_GET['jam'])."' and lokasi_gambar ='".validTeks($_GET['gambar'])."'";
+                    $kondisihapus = "no_rawat ='".validTeks(isset($_GET['no_rawat'])?$_GET['no_rawat']:"")."' and tgl_periksa ='".validTeks(isset($_GET['tanggal'])?$_GET['tanggal']:"")."' and jam ='".validTeks(isset($_GET['jam'])?$_GET['jam']:"")."' and lokasi_gambar ='".validTeks(isset($_GET['gambar'])?$_GET['gambar']:"")."'";
                     $filehapus    = getOne("select gambar_radiologi.lokasi_gambar from gambar_radiologi where $kondisihapus");
                     Hapus(" gambar_radiologi ",$kondisihapus,"?act=List&action=TAMBAH&no_rawat=$no_rawat&tanggal=$tanggal&jam=$jam");
                     if((!empty($filehapus))&&is_file($filehapus)){

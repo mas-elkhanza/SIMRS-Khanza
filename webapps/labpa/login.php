@@ -11,7 +11,7 @@
             ini_set("session.cookie_samesite","Lax");
             session_start();
             $_SESSION['ses_admin']="admin";
-            $url = "index.php?act=List&no_rawat=".validTeks4($_GET['no_rawat'],20)."&tanggal=".validTeks4($_GET['tanggal'],14)."&jam=".validTeks4($_GET['jam'],14)."&kd_jenis_prw=".validTeks4($_GET['kd_jenis_prw'],20);			
+            $url = "index.php?act=List&no_rawat=".validTeks4((isset($_GET['no_rawat'])?$_GET['no_rawat']:""),20)."&tanggal=".validTeks4((isset($_GET['tanggal'])?$_GET['tanggal']:""),14)."&jam=".validTeks4((isset($_GET['jam'])?$_GET['jam']:""),14)."&kd_jenis_prw=".validTeks4((isset($_GET['kd_jenis_prw'])?$_GET['kd_jenis_prw']:""),20);			
         }else{
             ini_set("session.cookie_httponly","1");
             ini_set("session.cookie_samesite","Lax");

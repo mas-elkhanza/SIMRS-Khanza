@@ -59,7 +59,7 @@ public final class LaporanRekapSkriningPernapasanRalanPerTahun extends javax.swi
     private ResultSet rs;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
-    private int i=0,bulan=0;
+    private int i=0,bulan=0,jumlah=0;
     private int[] data,total;
     private Object[] baris;
     private final Map<String,int[]> rekap=new LinkedHashMap<>();
@@ -711,14 +711,15 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             fileWriter.write("{\"master\":["+iyembuilder+"]");
             iyembuilder = new StringBuilder();
             ps=koneksi.prepareStatement(
-                "select skrining_rawat_jalan.pernapasan,skrining_rawat_jalan.tanggal from skrining_rawat_jalan where skrining_rawat_jalan.tanggal between ? and ?"
+                "select skrining_rawat_jalan.pernapasan,month(skrining_rawat_jalan.tanggal) as bulan,count(skrining_rawat_jalan.pernapasan) as jumlah from skrining_rawat_jalan where skrining_rawat_jalan.tanggal between ? and ? "+
+                "group by skrining_rawat_jalan.pernapasan,month(skrining_rawat_jalan.tanggal)"
             );
             try {
                 ps.setString(1,tahun+"-01-01");
                 ps.setString(2,tahun+"-12-31");
                 rs=ps.executeQuery();
                 while(rs.next()){
-                    iyembuilder.append("{\"Kode\":\"").append(String.valueOf(rs.getString("pernapasan")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Tanggal\":\"").append(rs.getString("tanggal")).append("\"},");
+                    iyembuilder.append("{\"Kode\":\"").append(String.valueOf(rs.getString("pernapasan")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Bulan\":\"").append(rs.getString("bulan")).append("\",\"Jumlah\":\"").append(rs.getString("jumlah")).append("\"},");
                 }
             } catch (Exception e) {
                 System.out.println("Notifikasi : "+e);
@@ -780,11 +781,12 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                 for(JsonNode list:response){
                     data=rekap.get(list.path("Kode").asText().toLowerCase());
                     if(data!=null){
-                        bulan=Integer.parseInt(list.path("Tanggal").asText().substring(5,7));
-                        data[bulan]++;
-                        data[0]++;
-                        total[bulan]++;
-                        total[0]++;
+                        bulan=list.path("Bulan").asInt();
+                        jumlah=list.path("Jumlah").asInt();
+                        data[bulan]=data[bulan]+jumlah;
+                        data[0]=data[0]+jumlah;
+                        total[bulan]=total[bulan]+jumlah;
+                        total[0]=total[0]+jumlah;
                     }
                 }
             }else{

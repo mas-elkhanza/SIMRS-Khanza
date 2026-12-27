@@ -1,6 +1,6 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
-        if(!strpos($_SERVER['REQUEST_URI'],"pages/upload/")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
+        if(!strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages/upload/")){
             exit(header("Location:../index.php"));
         }
     }
@@ -41,7 +41,7 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $no_rawat   = validTeks4(trim($_POST['no_rawat']),20);
+                    $no_rawat   = validTeks4(trim(isset($_POST['no_rawat'])?$_POST['no_rawat']:""),20);
                     $gambar     = "pages/upload/".(isset($_FILES['gambar']['name'])?namaUploadAcak($_FILES['gambar']['name']):"");
                     if((strtolower(substr($gambar,-4))==".jpg")||(strtolower(substr($gambar,-5))==".jpeg")){ 
                         if(($_FILES['gambar']['type'] == 'image/jpeg')||($_FILES['gambar']['type'] == 'image/jpg')){
@@ -112,7 +112,7 @@
         <?php
             if ($action=="HAPUS") {
                 try {
-                    $kondisihapus = "no_rawat ='".validTeks4($_GET['no_rawat'],20)."'";
+                    $kondisihapus = "no_rawat ='".validTeks4((isset($_GET['no_rawat'])?$_GET['no_rawat']:""),20)."'";
                     $filehapus    = getOne("select hasil_endoskopi_hidung_gambar.photo from hasil_endoskopi_hidung_gambar where $kondisihapus");
                     Hapus(" hasil_endoskopi_hidung_gambar ",$kondisihapus,"?act=List&action=TAMBAH&no_rawat=$no_rawat");
                     if((!empty($filehapus))&&is_file($filehapus)){

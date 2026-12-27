@@ -38,7 +38,7 @@
              <tr>
              <td>
             ";
-        $id= validTeks($_GET['id']);
+        $id= validTeks((isset($_GET['id'])?$_GET['id']:""));
         
         $_sql = "select pegawai.id,pegawai.nik,pegawai.nama,pegawai.jbtn,pegawai.pendidikan,pegawai.mulai_kerja,pegawai.wajibmasuk,departemen.nama as departemen,
                 kelompok_jabatan.indek as indekkelompok,resiko_kerja.indek as indekresiko,emergency_index.indek as indekemergency,jnj_jabatan.nama as jnj_jabatan,
@@ -260,9 +260,9 @@
                             $baris9   = mysqli_fetch_row($hasil9);
                             $ks   = isset($baris9[1])?$baris9[1]:0;
                                 $bsrkasift=isset($baris9[2])?$baris9[2]:0;
-                                if(isset($baris9[1])!=0){
+                                if(isset($baris9[1])){
                                     $ks=$baris9[1];
-                                }else if(isset($baris9[1])==0){
+                                }else{
                                     $ks=$ttln;
                                 }
                             $ttlkasift=$ks*$bsrkasift;
@@ -732,7 +732,7 @@
 				         $hasil30=bukaquery($_sql30);
 				         while($baris30 = mysqli_fetch_array($hasil30)) {
 					     echo "<TR class='isi6'>
-                                                   <td>".date("Y-m-d",$baris30[0])."</td>
+                                                   <td>".substr($baris30[0],0,10)."</td>
                                                     <td>$baris30[1]</td>
                                                     <td>$baris30[2]</td>
                                                     <td>$baris30[3]</td>

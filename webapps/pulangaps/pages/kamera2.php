@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
     
@@ -8,7 +8,7 @@
     $cari    = json_decode(encrypt_decrypt($cari,"d"),true);
     if (isset($cari["usere"])) {
         if(($cari["usere"]===USERHYBRIDWEB)&&($cari["passwordte"]===PASHYBRIDWEB)){
-            $nopernyataan=validTeks4($cari['nopernyataan'],20); 
+            $nopernyataan=validTeks4((isset($cari['nopernyataan'])?$cari['nopernyataan']:""),20); 
         }else{
             exit(header("Location:../index.php"));
         }

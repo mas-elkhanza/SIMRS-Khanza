@@ -6,7 +6,7 @@
     if(!isset($_SESSION['ses_admin_permohonanprivasi'])){
         exit(header("Location:../index.php"));
     }
-    $no_surat = validTeks4($_POST["no_surat"],20);
+    $no_surat = validTeks4((isset($_POST["no_surat"])?$_POST["no_surat"]:""),20);
     $img            = isset($_POST["image"])?$_POST["image"]:"";
     $folderPath     = "upload/";
     $image_parts    = explode(";base64,", $img);

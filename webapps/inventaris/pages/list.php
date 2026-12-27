@@ -1,6 +1,6 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
-        if(!strpos($_SERVER['REQUEST_URI'],"pages/upload/")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
+        if(!strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages/upload/")){
             exit(header("Location:../index.php"));
         }
     }
@@ -33,7 +33,7 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $no_inventaris = validTeks4(trim($_POST['no_inventaris']),30);
+                    $no_inventaris = validTeks4(trim(isset($_POST['no_inventaris'])?$_POST['no_inventaris']:""),30);
                     $gambar        = "pages/upload/".(isset($_FILES['gambar']['name'])?namaUploadAcak($_FILES['gambar']['name']):"");
                     if((strtolower(substr($gambar,-4))==".jpg")||(strtolower(substr($gambar,-5))==".jpeg")){
                         if(($_FILES['gambar']['type'] == 'image/jpeg')||($_FILES['gambar']['type'] == 'image/jpg')){
@@ -96,7 +96,7 @@
         <?php
             if ($action=="HAPUS") {
                 try {
-                    $kondisihapus = "no_inventaris ='".validTeks4($_GET['no_inventaris'],30)."'";
+                    $kondisihapus = "no_inventaris ='".validTeks4((isset($_GET['no_inventaris'])?$_GET['no_inventaris']:""),30)."'";
                     $filehapus    = getOne("select inventaris_gambar.photo from inventaris_gambar where $kondisihapus");
                     Hapus(" inventaris_gambar ",$kondisihapus,"?act=List&action=TAMBAH&no_inventaris=$no_inventaris");
                     if((!empty($filehapus))&&is_file($filehapus)){

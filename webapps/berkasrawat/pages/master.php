@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
 ?>
@@ -46,8 +46,8 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $kode   = trim($_POST['kode']);
-                    $nama   = trim($_POST['nama']);
+                    $kode   = trim(isset($_POST['kode'])?$_POST['kode']:"");
+                    $nama   = trim(isset($_POST['nama'])?$_POST['nama']:"");
                     $kode   = validTeks4($kode,10);
                     $nama   = validTeks4($nama,100);
                     if ((!empty($kode))&&(!empty($nama))) {

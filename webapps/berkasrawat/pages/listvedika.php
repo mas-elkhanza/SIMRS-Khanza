@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
 ?>
@@ -20,15 +20,15 @@
                 $status         = "";
                 $poli           = "";
                 if (isset($BtnCari)) {      
-                    $tahunawal      = validTeks4(trim($_POST['tahunawal']),4);
-                    $bulanawal      = validTeks4(trim($_POST['bulanawal']),2);
-                    $tanggalawal    = validTeks4(trim($_POST['tanggalawal']),2);
-                    $tahunakhir     = validTeks4(trim($_POST['tahunakhir']),4);
-                    $bulanakhir     = validTeks4(trim($_POST['bulanakhir']),2);
-                    $tanggalakhir   = validTeks4(trim($_POST['tanggalakhir']),2);    
-                    $keyword        = validTeks4(trim($_POST['keyword']),30);
-                    $status         = validTeks4(trim($_POST['status']),15);
-                    $poli           = validTeks4(trim($_POST['poli']),50);
+                    $tahunawal      = validTeks4(trim(isset($_POST['tahunawal'])?$_POST['tahunawal']:""),4);
+                    $bulanawal      = validTeks4(trim(isset($_POST['bulanawal'])?$_POST['bulanawal']:""),2);
+                    $tanggalawal    = validTeks4(trim(isset($_POST['tanggalawal'])?$_POST['tanggalawal']:""),2);
+                    $tahunakhir     = validTeks4(trim(isset($_POST['tahunakhir'])?$_POST['tahunakhir']:""),4);
+                    $bulanakhir     = validTeks4(trim(isset($_POST['bulanakhir'])?$_POST['bulanakhir']:""),2);
+                    $tanggalakhir   = validTeks4(trim(isset($_POST['tanggalakhir'])?$_POST['tanggalakhir']:""),2);    
+                    $keyword        = validTeks4(trim(isset($_POST['keyword'])?$_POST['keyword']:""),30);
+                    $status         = validTeks4(trim(isset($_POST['status'])?$_POST['status']:""),15);
+                    $poli           = validTeks4(trim(isset($_POST['poli'])?$_POST['poli']:""),50);
                 }
                 if(empty($tahunawal)){
                     $tahunawal=date('Y');

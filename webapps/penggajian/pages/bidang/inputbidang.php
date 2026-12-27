@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
 ?>
@@ -20,6 +20,9 @@
                     $_sql      = "SELECT bidang.nama FROM bidang WHERE bidang.nama='$nama'";
                     $hasil     = bukaquery($_sql);
                     $baris     = mysqli_fetch_row($hasil);
+                    if(!$baris){
+                        $baris = array_fill(0,1,"");
+                    }
                     $nama      = $baris[0];
                 }
                 echo"<input type=hidden name=nama value=$nama><input type=hidden name=action value=$action>";
@@ -54,7 +57,7 @@
                                 break;
                             case "UBAH":
                                 try {
-                                    Ubah(" bidang "," nama='$nama' WHERE nama='".validTeks($_GET['nama'])."' ","bidang");
+                                    Ubah(" bidang "," nama='$nama' WHERE nama='".validTeks(isset($_GET['nama'])?$_GET['nama']:"")."' ","bidang");
                                     echo"<html><head><title></title><meta http-equiv='refresh' content='2;URL=?act=ListBidang'></head><body></body></html>";
                                 } catch(mysqli_sql_exception $e) {
                                     echo "<b style='color:red'>Gagal mengubah</b>";

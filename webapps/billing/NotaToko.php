@@ -14,14 +14,14 @@
             $usere      = trim(isset($_GET['usere']))?trim($_GET['usere']):NULL;
             $passwordte = trim(isset($_GET['passwordte']))?trim($_GET['passwordte']):NULL;
             if((USERHYBRIDWEB===$usere)&&(PASHYBRIDWEB===$passwordte)){
-                $nonota     = validTeks4(str_replace("_"," ",$_GET['nonota']),20); 
-                $tanggal    = validTeks4($_GET['tanggal'],20); 
-                $catatan    = validTeks4(str_replace("_"," ",$_GET['catatan']),70); 
-                $petugas    = validTeks4(str_replace("_"," ",$_GET['petugas']),70); 
-                $nomember   = validTeks4(str_replace("_"," ",$_GET['nomember']),20);
-                $member     = validTeks4(str_replace("_"," ",$_GET['member']),70); 
-                $besarppn   = validTeks4(str_replace("_"," ",$_GET['besarppn']),20);
-                $ongkir     = validTeks4(str_replace("_"," ",$_GET['ongkir']),20);  
+                $nonota     = validTeks4(str_replace("_"," ",(isset($_GET['nonota'])?$_GET['nonota']:"")),20); 
+                $tanggal    = validTeks4((isset($_GET['tanggal'])?$_GET['tanggal']:""),20); 
+                $catatan    = validTeks4(str_replace("_"," ",(isset($_GET['catatan'])?$_GET['catatan']:"")),70); 
+                $petugas    = validTeks4(str_replace("_"," ",(isset($_GET['petugas'])?$_GET['petugas']:"")),70); 
+                $nomember   = validTeks4(str_replace("_"," ",(isset($_GET['nomember'])?$_GET['nomember']:"")),20);
+                $member     = validTeks4(str_replace("_"," ",(isset($_GET['member'])?$_GET['member']:"")),70); 
+                $besarppn   = validangka(validTeks4(str_replace("_"," ",(isset($_GET['besarppn'])?$_GET['besarppn']:"")),20));
+                $ongkir     = validangka(validTeks4(str_replace("_"," ",(isset($_GET['ongkir'])?$_GET['ongkir']:"")),20));  
 
                 $_sql = "SELECT temporary_toko.no,temporary_toko.temp1,temporary_toko.temp2,temporary_toko.temp3,temporary_toko.temp4,temporary_toko.temp5,temporary_toko.temp6,temporary_toko.temp7, temporary_toko.temp8, temporary_toko.temp9, temporary_toko.temp10, temporary_toko.temp11, temporary_toko.temp12, temporary_toko.temp13 from temporary_toko order by temporary_toko.no asc";            
                 $hasil=bukaquery($_sql);
@@ -118,7 +118,7 @@
                                               $ttlpesan=0;
                                               $i=1;
                                               while($barispesan = mysqli_fetch_array($hasil)) { 
-                                                  $ttlpesan=$ttlpesan+$barispesan["temp10"];
+                                                  $ttlpesan=$ttlpesan+validangka($barispesan["temp10"]);
                                                   echo "
                                                     <tr class='isi'>
                                                         <td><font color='000000' size='2'  face='Tahoma'>$i</font></td>

@@ -30,7 +30,7 @@
     <body>
 	
    <?php
-        $id=validTeks($_GET['id']);
+        $id=validTeks((isset($_GET['id'])?$_GET['id']:""));
         
         $_sqlthnini  = "SELECT DAY(LAST_DAY('$tahun-$bulan-01')) ";
         $hasilthnini = bukaquery($_sqlthnini);
@@ -47,6 +47,9 @@
                        and pegawai.departemen=departemen.dep_id where id='$id' ";
         $hasil       = bukaquery($_sql);
         $data        = mysqli_fetch_array($hasil);
+        if(!$data){
+            $data = array_fill(0,8,"");
+        }
         @$nik         = $data[0];
         @$nama        = $data[1];
         @$status      = $data[2]; 

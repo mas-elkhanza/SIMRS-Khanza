@@ -1,6 +1,6 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
-        if(!strpos($_SERVER['REQUEST_URI'],"pages/riwayatpenghargaan/berkas/")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
+        if(!strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages/riwayatpenghargaan/berkas/")){
             exit(header("Location:../index.php"));
         }
     }
@@ -17,14 +17,17 @@
             $_sql               = "SELECT pegawai.nik,pegawai.nama FROM pegawai where pegawai.id='$id'";
             $hasil              = bukaquery($_sql);
             $baris              = mysqli_fetch_row($hasil);   
+            if(!$baris){
+                $baris = array_fill(0,5,"");
+            }
             $_sqlnext         	= "SELECT pegawai.id FROM pegawai WHERE pegawai.id>'$id' order by pegawai.id asc limit 1";
             $hasilnext        	= bukaquery($_sqlnext);
             $barisnext        	= mysqli_fetch_row($hasilnext);
-            @$next              = $barisnext[0];
+            $next              = isset($barisnext[0])?$barisnext[0]:0;
             $_sqlprev         	= "SELECT pegawai.id FROM pegawai WHERE pegawai.id<'$id' order by pegawai.id desc limit 1";
             $hasilprev        	= bukaquery($_sqlprev);
             $barisprev        	= mysqli_fetch_row($hasilprev);
-            @$prev              = $barisprev[0];
+            $prev              = isset($barisprev[0])?$barisprev[0]:0;
             if(empty($prev)){
                 $prev = $next;
             }
@@ -100,12 +103,12 @@
         <?php
             $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
             if (isset($BtnSimpan)) {
-                $id                 = validTeks(trim($_POST['id']));
-                $jenis              = validTeks(trim($_POST['jenis']));
-                $nama_penghargaan   = validTeks(trim($_POST['nama_penghargaan']));
-                $tanggal            = validTeks(trim($_POST['ThnPenghargaan'])."-".trim($_POST['BlnPenghargaan'])."-".trim($_POST['TglPenghargaan']));
-                $instansi           = validTeks(trim($_POST['instansi']));
-                $pejabat_pemberi    = validTeks(trim($_POST['pejabat_pemberi']));
+                $id                 = validTeks(trim(isset($_POST['id'])?$_POST['id']:""));
+                $jenis              = validTeks(trim(isset($_POST['jenis'])?$_POST['jenis']:""));
+                $nama_penghargaan   = validTeks(trim(isset($_POST['nama_penghargaan'])?$_POST['nama_penghargaan']:""));
+                $tanggal            = validTeks(trim(isset($_POST['ThnPenghargaan'])?$_POST['ThnPenghargaan']:"")."-".trim(isset($_POST['BlnPenghargaan'])?$_POST['BlnPenghargaan']:"")."-".trim(isset($_POST['TglPenghargaan'])?$_POST['TglPenghargaan']:""));
+                $instansi           = validTeks(trim(isset($_POST['instansi'])?$_POST['instansi']:""));
+                $pejabat_pemberi    = validTeks(trim(isset($_POST['pejabat_pemberi'])?$_POST['pejabat_pemberi']:""));
                 $dokumen            = "pages/riwayatpenghargaan/berkas/".(isset($_FILES['dokumen']['name'])?namaUploadAcak($_FILES['dokumen']['name']):"");
                 if ((!empty($id))&&(!empty($jenis))&&(!empty($nama_penghargaan))) {
                     switch($action) {
@@ -197,7 +200,7 @@
     <?php
         if ($action=="HAPUS") {
             try {
-                $kondisihapus = "id ='".validTeks($_GET['id'])."' and tanggal ='".validTeks($_GET['tanggal'])."' and nama_penghargaan ='".validTeks($_GET['nama_penghargaan'])."'";
+                $kondisihapus = "id ='".validTeks(isset($_GET['id'])?$_GET['id']:"")."' and tanggal ='".validTeks(isset($_GET['tanggal'])?$_GET['tanggal']:"")."' and nama_penghargaan ='".validTeks(isset($_GET['nama_penghargaan'])?$_GET['nama_penghargaan']:"")."'";
                 $filehapus    = getOne("select riwayat_penghargaan.berkas from riwayat_penghargaan where $kondisihapus");
                 Hapus(" riwayat_penghargaan ",$kondisihapus,"?act=InputRiwayatPenghargaan&action=TAMBAH&id=$id");
                 if((!empty($filehapus))&&is_file($filehapus)){

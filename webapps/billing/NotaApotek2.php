@@ -15,19 +15,22 @@
             $usere      = trim(isset($_GET['usere']))?trim($_GET['usere']):NULL;
             $passwordte = trim(isset($_GET['passwordte']))?trim($_GET['passwordte']):NULL;
             if((USERHYBRIDWEB===$usere)&&(PASHYBRIDWEB===$passwordte)){
-                $nonota    = validTeks4(str_replace("_"," ",$_GET['nonota']),20); 
+                $nonota    = validTeks4(str_replace("_"," ",(isset($_GET['nonota'])?$_GET['nonota']:"")),20); 
 
                 $_sql      = "SELECT penjualan.tgl_jual,penjualan.nip,penjualan.no_rkm_medis,penjualan.nm_pasien,penjualan.keterangan,penjualan.ongkir,penjualan.ppn,penjualan.nama_bayar from penjualan where penjualan.nota_jual='$nonota'";            
                 $hasil     = mysqli_fetch_array(bukaquery($_sql));
+                if(!$hasil){
+                    $hasil = array_fill_keys(array("keterangan","nama_bayar","nip","nm_pasien","no_rkm_medis","ongkir","ppn","tgl_jual"),"");
+                }
 
                 $tanggal   = $hasil["tgl_jual"]; 
                 $catatan   = $hasil["keterangan"];
                 $petugas   = getOne("select petugas.nama from petugas where petugas.nip='".$hasil["nip"]."'"); 
                 $norm      = $hasil["no_rkm_medis"];
                 $pasien    = $hasil["nm_pasien"]; 
-                $ongkir    = $hasil["ongkir"];
-                $ppnobat   = $hasil["ppn"];
-                $ppn       = getOne("select akun_bayar.ppn from akun_bayar where akun_bayar.nama_bayar='$hasil[nama_bayar]'")/100;
+                $ongkir    = validangka($hasil["ongkir"]);
+                $ppnobat   = validangka($hasil["ppn"]);
+                $ppn       = validangka(getOne("select akun_bayar.ppn from akun_bayar where akun_bayar.nama_bayar='$hasil[nama_bayar]'"))/100;
                 $nilaippn  = 0;
 
                 $_sql = "select detailjual.kode_brng,databarang.nama_brng, detailjual.kode_sat,
@@ -133,7 +136,7 @@
                                               $ttlpesan=0;
                                               $i=1;
                                               while($barispesan = mysqli_fetch_array($hasil)) { 
-                                                  $ttlpesan=$ttlpesan+$barispesan["total"];
+                                                  $ttlpesan=$ttlpesan+validangka($barispesan["total"]);
                                                   echo "
                                                     <tr class='isi15'>
                                                         <td><font color='000000' size='2'  face='Tahoma'>$i</font></td>

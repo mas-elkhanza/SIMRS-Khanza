@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
 
@@ -125,17 +125,17 @@
     
     </div>
     <?php
-        $aksi = isset($_GET['action']);
+        $aksi = isset($_GET['action'])?$_GET['action']:NULL;
         if ($aksi=="HAPUSINSENTIF") {
             try {
-                Hapus(" set_insentif  "," pendapatan ='".validTeks($_GET['pendapatan'])."' and tahun='$tahun' and bulan='$bulan' ","?act=ListInsentif");
+                Hapus(" set_insentif  "," pendapatan ='".validTeks(isset($_GET['pendapatan'])?$_GET['pendapatan']:"")."' and tahun='$tahun' and bulan='$bulan' ","?act=ListInsentif");
             } catch(mysqli_sql_exception $e) {
                 echo "<b style='color:red'>Gagal menghapus</b>";
             }
         }
         if ($aksi=="HAPUSINDEX") {
             try {
-                Hapus(" indexins "," dep_id ='".validTeks($_GET['dep_id'])."'","?act=ListInsentif");
+                Hapus(" indexins "," dep_id ='".validTeks(isset($_GET['dep_id'])?$_GET['dep_id']:"")."'","?act=ListInsentif");
             } catch(mysqli_sql_exception $e) {
                 echo "<b style='color:red'>Gagal menghapus</b>";
             }

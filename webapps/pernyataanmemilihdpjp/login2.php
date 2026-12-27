@@ -10,7 +10,7 @@
             ini_set("session.cookie_httponly","1");
             ini_set("session.cookie_samesite","Lax");
             session_start();
-            $nopernyataan=validTeks($cari['nopernyataan']); 
+            $nopernyataan=validTeks(isset($cari['nopernyataan'])?$cari['nopernyataan']:""); 
             $_SESSION['ses_admin_pernyataanmemilihdpjp']="admin";
             $url = "index.php?act=Kamera2&iyem=".encrypt_decrypt("{\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".PASHYBRIDWEB."\",\"nopernyataan\":\"".$nopernyataan."\"}","e");
         }

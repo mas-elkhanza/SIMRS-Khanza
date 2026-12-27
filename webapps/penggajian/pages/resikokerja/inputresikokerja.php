@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
 ?>
@@ -15,13 +15,16 @@
             <?php
                 $action       = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $kode_resiko  = validTeks(str_replace("_"," ",isset($_GET['kode_resiko']))?str_replace("_"," ",$_GET['kode_resiko']):NULL);
-                if($action == "TAMBAH"){
+                if($action != "UBAH"){
                     $nama_resiko    = "";
                     $indek          = "";
-                }else if($action == "UBAH"){
+                }else{
                     $_sql           = "SELECT * FROM resiko_kerja WHERE resiko_kerja.kode_resiko='$kode_resiko'";
                     $hasil          = bukaquery($_sql);
                     $baris          = mysqli_fetch_row($hasil);
+                    if(!$baris){
+                        $baris = array_fill(0,3,"");
+                    }
                     $kode_resiko    = $baris[0];
                     $nama_resiko    = $baris[1];
                     $indek          = $baris[2];
@@ -52,9 +55,9 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $kode_resiko    = validTeks4(trim($_POST['kode_resiko']),3);
-                    $nama_resiko    = validTeks6(trim($_POST['nama_resiko']),100);
-                    $indek          = validangka(trim($_POST['indek']));
+                    $kode_resiko    = validTeks4(trim(isset($_POST['kode_resiko'])?$_POST['kode_resiko']:""),3);
+                    $nama_resiko    = validTeks6(trim(isset($_POST['nama_resiko'])?$_POST['nama_resiko']:""),100);
+                    $indek          = validangka(trim(isset($_POST['indek'])?$_POST['indek']:""));
                     if ((isset($kode_resiko))&&(isset($nama_resiko))&&(isset($indek))) {
                         switch($action) {
                             case "TAMBAH":

@@ -18,6 +18,9 @@
         $_sql2   = "SELECT pegawai.nik,pegawai.nama FROM pegawai where pegawai.id='$id'";
         $hasil2  = bukaquery($_sql2);
         $baris2  = mysqli_fetch_row($hasil2);
+        if(!$baris2){
+            $baris2 = array_fill(0,2,"");
+        }
     ?>
     <table width='100%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
        <caption><h1 class=title><font color='999999'>Laporan History Peminjaman</font></h1></caption>

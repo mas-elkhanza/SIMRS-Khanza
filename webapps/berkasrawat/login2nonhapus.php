@@ -10,7 +10,7 @@
             ini_set("session.cookie_samesite","Lax");
             session_start();
             $_SESSION['ses_admin_berkas_rawat']="admin";
-            $url = "index.php?act=Detail2NonHapus&action=TAMBAH&iyem=".encrypt_decrypt("{\"no_rawat\":\"".validTeks4($_GET['no_rawat'],20)."\"}","e");			
+            $url = "index.php?act=Detail2NonHapus&action=TAMBAH&iyem=".encrypt_decrypt("{\"no_rawat\":\"".validTeks4((isset($_GET['no_rawat'])?$_GET['no_rawat']:""),20)."\"}","e");			
         }else{
             ini_set("session.cookie_httponly","1");
             ini_set("session.cookie_samesite","Lax");

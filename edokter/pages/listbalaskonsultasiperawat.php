@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
     
@@ -106,9 +106,9 @@
                   </div>";
             $BtnSimpan = isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
             if (isset($BtnSimpan)) {
-                $respon         = validTeks4($_POST["respon"],80);
-                $instruksi      = validTeks4($_POST["instruksi"],500);
-                $rencana        = validTeks4($_POST["rencana"],500);
+                $respon         = validTeks4((isset($_POST["respon"])?$_POST["respon"]:""),80);
+                $instruksi      = validTeks4((isset($_POST["instruksi"])?$_POST["instruksi"]:""),500);
+                $rencana        = validTeks4((isset($_POST["rencana"])?$_POST["rencana"]:""),500);
                 $tgl            = date("Y-m-d H:i:s");
                 if ((!empty($nopermintaan))&&(!empty($respon))&&(!empty($instruksi))&&(!empty($rencana))) {
                     try {

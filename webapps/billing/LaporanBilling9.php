@@ -14,9 +14,9 @@
             $usere      = trim(isset($_GET['usere']))?trim($_GET['usere']):NULL;
             $passwordte = trim(isset($_GET['passwordte']))?trim($_GET['passwordte']):NULL;
             if((USERHYBRIDWEB===$usere)&&(PASHYBRIDWEB===$passwordte)){
-                $petugas       = validTeks4(str_replace("_"," ",$_GET['petugas']),20); 
-                $tanggal       = validTeks4(str_replace("_"," ",$_GET['tanggal']),20);
-                $nonota        = str_replace(": ","",getOne("select temporary_bayar_ralan.temp2 from temporary_bayar_ralan where temporary_bayar_ralan.temp9='$petugas' and temporary_bayar_ralan.temp1='No.Nota'"));
+                $petugas       = validTeks4(str_replace("_"," ",(isset($_GET['petugas'])?$_GET['petugas']:"")),20); 
+                $tanggal       = validTeks4(str_replace("_"," ",(isset($_GET['tanggal'])?$_GET['tanggal']:"")),20);
+                $nonota        = str_replace(": ","",(string)getOne("select temporary_bayar_ralan.temp2 from temporary_bayar_ralan where temporary_bayar_ralan.temp9='$petugas' and temporary_bayar_ralan.temp1='No.Nota'"));
                 $norawat       = getOne("select nota_inap.no_rawat from nota_inap where nota_inap.no_nota='$nonota'");
                 $kodecarabayar = getOne("select reg_periksa.kd_pj from reg_periksa where reg_periksa.no_rawat='$norawat'");
                 $carabayar     = getOne("select penjab.png_jawab from penjab where penjab.kd_pj='$kodecarabayar'");
@@ -63,7 +63,7 @@
                                         <td padding='0' width='20%'><font color='111111' size='1'  face='Tahoma'>".str_replace("  ","&nbsp;&nbsp;",$inapdrpasien[0])."</td> 
                                         <td padding='0' width='58%' colspan='6'><font color='111111' size='1'  face='Tahoma'>$inapdrpasien[1]</td>              
                                      </tr>";  
-                           }else if($z>8){			
+                           }else{			
                                 echo "<tr class='isi12' padding='0'>
                                         <td padding='0' width='20%'><font color='111111' size='1'  face='Tahoma'>".str_replace("   ","&nbsp;&nbsp;",$inapdrpasien[0])."</td> 
                                         <td padding='0' width='58%'><font color='111111' size='1'  face='Tahoma'>".str_replace("  ","&nbsp;&nbsp;",$inapdrpasien[1])."</td> 

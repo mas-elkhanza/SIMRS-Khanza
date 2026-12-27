@@ -6,7 +6,7 @@
 </head>
 <body>
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
     
@@ -170,7 +170,7 @@
 
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)&&(getOne("select count(bukti_persetujuan_penolakan_tindakan_penerimainformasi.no_pernyataan) from bukti_persetujuan_penolakan_tindakan_penerimainformasi where bukti_persetujuan_penolakan_tindakan_penerimainformasi.no_pernyataan='".$nopersetujuan."'")==0)) {
-                    $pilihansetuju          = validTeks4($_POST["pilihansetuju"],20);
+                    $pilihansetuju          = validTeks4((isset($_POST["pilihansetuju"])?$_POST["pilihansetuju"]:""),20);
                     $tindakan_konfirmasi    = "false";
                     $diagnosa_konfirmasi    = "false";
                     $indikasi_tindakan_konfirmasi ="false";

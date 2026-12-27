@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
 
@@ -108,14 +108,14 @@
         $aksi=isset($_GET['action'])?$_GET['action']:NULL;
         if ($aksi=="HAPUSAKTE") {
             try {
-                Hapus(" set_warung  "," pendapatan_warung ='".validangka($_GET['pendapatan_warung'])."' and tahun='$tahun' and bulan='$bulan' ","?act=ListWarung");
+                Hapus(" set_warung  "," pendapatan_warung ='".validangka(isset($_GET['pendapatan_warung'])?$_GET['pendapatan_warung']:"")."' and tahun='$tahun' and bulan='$bulan' ","?act=ListWarung");
             } catch(mysqli_sql_exception $e) {
                 echo "<b style='color:red'>Gagal menghapus</b>";
             }
         }
         if ($aksi=="HAPUSPENERIMA") {
             try {
-                Hapus(" pembagian_warung "," id ='". validTeks($_GET['id'])."'","?act=ListWarung");
+                Hapus(" pembagian_warung "," id ='". validTeks(isset($_GET['id'])?$_GET['id']:"")."'","?act=ListWarung");
             } catch(mysqli_sql_exception $e) {
                 echo "<b style='color:red'>Gagal menghapus</b>";
             }

@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
 ?>
@@ -16,8 +16,8 @@
             <?php
                 echo "";
                 $action   = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                @$tnj     = validTeks($_GET['tnj']);
-                @$tnj2    = validTeks($_GET['tnj2']);
+                $tnj     = validTeks(isset($_GET['tnj'])?$_GET['tnj']:"");
+                $tnj2    = validTeks(isset($_GET['tnj2'])?$_GET['tnj2']:"");
                 echo "<input type=hidden name=tnj  value=$tnj><input type=hidden name=tnj2  value=$tnj2><input type=hidden name=action value=$action>";
             ?>
             <table width="100%" align="center">
@@ -54,10 +54,10 @@
             </table>
             <div align="center"><input name=BtnSimpan type=submit class="button" value="SIMPAN">&nbsp<input name=BtnKosong type=reset class="button" value="KOSONG"></div><br>
             <?php
-                @$BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
+                $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    @$tnj     = validTeks(trim($_POST['tnj']));
-                    @$tnj2    = validTeks(trim($_POST['tnj2']));
+                    $tnj     = validTeks(trim(isset($_POST['tnj'])?$_POST['tnj']:""));
+                    $tnj2    = validTeks(trim(isset($_POST['tnj2'])?$_POST['tnj2']:""));
                     if ((isset($tnj))&&(isset($tnj2))) {
                         switch($action) {
                             case "TAMBAH":

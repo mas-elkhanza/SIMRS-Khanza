@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"ubah.php")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"ubah.php")){
         exit(header("Location:index.php"));
     }
 ?>
@@ -24,7 +24,7 @@
                 $jam_datang = validTeks2(isset($_GET['jam_datang'])?str_replace("_"," ",$_GET['jam_datang']):NULL);
 				$keterangan = "";
                 if($action == "TAMBAH"){
-                    $id      = validTeks($_GET['id']);
+                    $id      = validTeks(isset($_GET['id'])?$_GET['id']:"");
                 }else if($action == "UBAH"){
                     $_sql         = "SELECT id, keterangan FROM rekap_presensi WHERE id='$id' and jam_datang='$jam_datang'";
                     $hasil        = bukaquery($_sql);
@@ -49,9 +49,9 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $id           = validTeks(trim($_POST['id']));
-                    $keterangan   = validTeks(trim($_POST['keterangan']));    
-                    $jam_datang   = validTeks(trim($_POST['jam_datang']));   
+                    $id           = validTeks(trim(isset($_POST['id'])?$_POST['id']:""));
+                    $keterangan   = validTeks(trim(isset($_POST['keterangan'])?$_POST['keterangan']:""));    
+                    $jam_datang   = validTeks(trim(isset($_POST['jam_datang'])?$_POST['jam_datang']:""));   
 				    if ((!empty($id))&&(!empty($keterangan))) {
                                 Ubah(" rekap_presensi "," keterangan='$keterangan'  WHERE id='$id' and jam_datang='$jam_datang'  ", " Keterangan ");
                                 echo"<html><head><title></title><meta http-equiv='refresh' content='1;URL=?page=TampilPulang'></head><body></body></html>";

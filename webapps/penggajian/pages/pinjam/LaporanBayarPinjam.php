@@ -13,8 +13,8 @@
     </head>
     <body>
         <?php
-            $tanggal         = validTeks($_GET['tanggal']);
-            $id              = validTeks($_GET['id']);
+            $tanggal         = validTeks((isset($_GET['tanggal'])?$_GET['tanggal']:""));
+            $id              = validTeks((isset($_GET['id'])?$_GET['id']:""));
             $_sql2           = "SELECT peminjaman_koperasi.id,peminjaman_koperasi.banyak_angsur,peminjaman_koperasi.pinjaman,peminjaman_koperasi.pokok,peminjaman_koperasi.jasa,peminjaman_koperasi.tanggal,peminjaman_koperasi.status FROM peminjaman_koperasi where peminjaman_koperasi.id='$id' and peminjaman_koperasi.tanggal='$tanggal'";
             $hasil2          = bukaquery($_sql2);
             $baris2          = mysqli_fetch_row($hasil2);
@@ -93,21 +93,26 @@
         <?php
             $BtnGenerate=isset($_POST['BtnGenerate'])?$_POST['BtnGenerate']:NULL;
             if (isset($BtnGenerate)) {
-                $id            = validTeks(trim($_POST['id']));
-                $tanggal       = validTeks(trim($_POST['tanggal']));
-                $pokok         = validangka(trim($_POST['pokok']));
-                $jasa          = validangka(trim($_POST['jasa']));
-                $banyak_angsur = validangka(trim($_POST['banyak_angsur']));
+                $id            = validTeks(trim((isset($_POST['id'])?$_POST['id']:"")));
+                $tanggal       = validTeks(trim((isset($_POST['tanggal'])?$_POST['tanggal']:"")));
+                $pokok         = validangka(trim((isset($_POST['pokok'])?$_POST['pokok']:"")));
+                $jasa          = validangka(trim((isset($_POST['jasa'])?$_POST['jasa']:"")));
+                $banyak_angsur = validangka(trim((isset($_POST['banyak_angsur'])?$_POST['banyak_angsur']:"")));
                 $_sql          = "SELECT * FROM set_tahun";
                 $hasil         = bukaquery($_sql);
                 $baris         = mysqli_fetch_row($hasil);
-                $tahun         = $baris[0];
-                $bulan         = $baris[1];
-                if(strlen($bulan)==1){
-                    $bulan="0".($bulan+1);
-                }
+                $tahun         = empty($baris[0])?date("Y"):$baris[0];
+                $bulan         = empty($baris[1])?date("m"):$baris[1];
+                $periodeangsur = date("Y-m",mktime(0,0,0,intval($bulan)+1,1,intval($tahun)));
                 for($interval=1; $interval<=$banyak_angsur; $interval++){
-                    InsertData(" angsuran_koperasi ","'$id','$tanggal',DATE_SUB('$tahun-$bulan-05',INTERVAL $interval MONTH),'$pokok','$jasa'");
+                    try{
+                        InsertData(" angsuran_koperasi ","'$id','$tanggal',DATE_SUB('$periodeangsur-05',INTERVAL $interval MONTH),'$pokok','$jasa'");
+                    }catch(mysqli_sql_exception $e){
+                        if($e->getCode()!=1062){
+                            echo "<b style='color:red'>Gagal menyimpan angsuran</b>";
+                            break;
+                        }
+                    }
                 }
                 echo "<html><head><title></title><meta http-equiv='refresh' content='2;URL=?act=BayarPinjam&action=TAMBAH&id=$id&tanggal=$tanggal'></head><body></body></html>";
             }

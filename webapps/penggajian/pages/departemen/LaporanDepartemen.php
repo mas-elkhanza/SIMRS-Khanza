@@ -12,7 +12,7 @@
         $keyword = "";
         if (isset($cari["usere"])) {
             if(($cari["usere"]===USERHYBRIDWEB)&&($cari["passwordte"]===PASHYBRIDWEB)){
-                $keyword = validTeks($cari["keyword"]);
+                $keyword = validTeks(isset($cari["keyword"])?$cari["keyword"]:"");
                 $_sql    = "SELECT departemen.dep_id,departemen.nama FROM departemen where departemen.dep_id like '%".$keyword."%' or departemen.nama like '%".$keyword."%' ORDER BY departemen.dep_id ASC";
                 $hasil   = bukaquery($_sql);
                 $jumlah  = mysqli_num_rows($hasil);

@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
 ?>
@@ -37,8 +37,8 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $stts    = validTeks(trim($_POST['stts']));
-                    $wajib   = validangka(trim($_POST['wajib']));
+                    $stts    = validTeks(trim(isset($_POST['stts'])?$_POST['stts']:""));
+                    $wajib   = validangka(trim(isset($_POST['wajib'])?$_POST['wajib']:""));
                     if ((isset($stts))&&(isset($wajib))) {
                         switch($action) {
                             case "TAMBAH":

@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
 ?>
@@ -59,8 +59,8 @@
                                                     </div>
                                                </form>";
                                     }else{
-                                        $usere      = cleankar($_POST['norme']);
-                                        $passworde  = validTeks($_POST['passworde']);
+                                        $usere      = cleankar(isset($_POST['norme'])?$_POST['norme']:"");
+                                        $passworde  = validTeks(isset($_POST['passworde'])?$_POST['passworde']:"");
                                         if(strlen($usere)>30){
                                             header('Location: https://www.google.com');
                                         }else{

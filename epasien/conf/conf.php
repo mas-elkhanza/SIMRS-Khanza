@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"conf")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"conf")){
         exit(header("Location:../index.php"));
     }
     
@@ -13,6 +13,28 @@
     $time           = date('H:i:s');
     $date_time      = date('Y-m-d H:i:s');
     $stokdarah      = "aktif";
+    
+    foreach($_GET as $kunciinput=>$nilaiinput){
+        if(is_array($nilaiinput)){
+            $_GET[$kunciinput]="";
+        }
+    }
+    foreach($_POST as $kunciinput=>$nilaiinput){
+        if(is_array($nilaiinput)){
+            $_POST[$kunciinput]="";
+        }
+    }
+    foreach($_REQUEST as $kunciinput=>$nilaiinput){
+        if(is_array($nilaiinput)){
+            $_REQUEST[$kunciinput]="";
+        }
+    }
+    foreach($_COOKIE as $kunciinput=>$nilaiinput){
+        if(is_array($nilaiinput)){
+            $_COOKIE[$kunciinput]="";
+        }
+    }
+    unset($kunciinput,$nilaiinput);
     
     function host(){
         global $db_hostname;
@@ -104,7 +126,9 @@
     function validTeks3($data,$panjang){
         $save="";
         if(strlen($data??"")>$panjang){
-            header('Location: https://www.google.com');
+            if(!headers_sent()){
+                header('Location: https://www.google.com');
+            }
         }else{
             $save=str_replace("'","",$data??"");
             $save=str_replace("\\","",$save);
@@ -162,7 +186,9 @@
     function validTeks4($data,$panjang){
         $save="";
         if(strlen($data??"")>$panjang){
-            header('Location: https://www.google.com');
+            if(!headers_sent()){
+                header('Location: https://www.google.com');
+            }
         }else{
             $save=str_replace("'","",$data??"");
             $save=str_replace("\\","",$save);

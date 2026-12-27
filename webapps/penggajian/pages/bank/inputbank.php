@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
 ?>
@@ -19,6 +19,9 @@
                     $_sql         = "SELECT * FROM bank WHERE namabank='$namabank'";
                     $hasil        = bukaquery($_sql);
                     $baris        = mysqli_fetch_row($hasil);
+                    if(!$baris){
+                        $baris = array_fill(0,1,"");
+                    }
                     $namabank     = $baris[0];
                 }
                 echo"<input type=hidden name=namabank value=$namabank><input type=hidden name=action value=$action>";
@@ -35,7 +38,7 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $namabank    = trim($_POST['namabank']);
+                    $namabank    = trim(isset($_POST['namabank'])?$_POST['namabank']:"");
                     $namabank    = validTeks($namabank);   
                     if (!empty($namabank)) {
                         switch($action) {

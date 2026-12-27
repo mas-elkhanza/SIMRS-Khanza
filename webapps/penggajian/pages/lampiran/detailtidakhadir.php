@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
 
@@ -36,12 +36,12 @@
                 $_sqlnext         	= "SELECT id FROM pegawai WHERE id>'$id' order by id asc limit 1";
                 $hasilnext        	= bukaquery($_sqlnext);
                 $barisnext        	= mysqli_fetch_row($hasilnext);
-                @$next               = $barisnext[0];
+                $next               = isset($barisnext[0])?$barisnext[0]:0;
 
                 $_sqlprev         	= "SELECT id FROM pegawai WHERE id<'$id' order by id desc limit 1";
                 $hasilprev        	= bukaquery($_sqlprev);
                 $barisprev        	= mysqli_fetch_row($hasilprev);
-                @$prev               = $barisprev[0];
+                $prev               = isset($barisprev[0])?$barisprev[0]:0;
 
                 if(empty($prev)){
                     $prev=$next;
@@ -97,11 +97,11 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $id                 =validTeks(trim($_POST['id']));
+                    $id                 =validTeks(trim(isset($_POST['id'])?$_POST['id']:""));
                     $tgl                =$tahun."-".$bulan."-1";
-                    $ktg                = validTeks(trim($_POST['ktg']));
-                    $jns                = validTeks(trim($_POST['jns']));
-                    $jml                = validangka(trim($_POST['jml']));
+                    $ktg                = validTeks(trim(isset($_POST['ktg'])?$_POST['ktg']:""));
+                    $jns                = validTeks(trim(isset($_POST['jns'])?$_POST['jns']:""));
+                    $jml                = validangka(trim(isset($_POST['jml'])?$_POST['jml']:""));
                     if ((isset($id))&&(isset($tgl))&&(isset($jns))) {
                         switch($action) {
                             case "TAMBAH":
@@ -175,7 +175,7 @@
         <?php
             if ($action=="HAPUS") {
                 try {
-                    Hapus(" ketidakhadiran"," id ='".validTeks($_GET['id'])."' and tgl ='".validTeks($_GET['tgl'])."' and jns ='".validTeks($_GET['jns'])."'","?act=InputTidakHadir&action=TAMBAH&id=$id");
+                    Hapus(" ketidakhadiran"," id ='".validTeks(isset($_GET['id'])?$_GET['id']:"")."' and tgl ='".validTeks(isset($_GET['tgl'])?$_GET['tgl']:"")."' and jns ='".validTeks(isset($_GET['jns'])?$_GET['jns']:"")."'","?act=InputTidakHadir&action=TAMBAH&id=$id");
                 } catch(mysqli_sql_exception $e) {
                     echo "<b style='color:red'>Gagal menghapus</b>";
                 }

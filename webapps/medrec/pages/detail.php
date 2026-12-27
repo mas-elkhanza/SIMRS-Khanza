@@ -1,6 +1,6 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
-        if(!strpos($_SERVER['REQUEST_URI'],"pages/upload/")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
+        if(!strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages/upload/")){
             exit(header("Location:../index.php"));
         }
     }
@@ -45,25 +45,16 @@
                     <td width="67%">
                         <select name="TglTerakhir" class="text" onkeydown="setDefault(this, document.getElementById('MsgIsi1'));" id="TxtIsi1">
                              <?php
-                                if($action == "UBAH"){
-                                    echo "<option id='TxtIsi1' value=$TglTerakhir>$TglTerakhir</option>";
-                                }
                                 loadTgl2();
                              ?>
                         </select>
 			<select name="BlnTerakhir" class="text" onkeydown="setDefault(this, document.getElementById('MsgIsi1'));" id="TxtIsi1">
                              <?php
-                                if($action == "UBAH"){
-                                    echo "<option id='TxtIsi1' value=$BlnTerakhir>$BlnTerakhir</option>";
-                                }
                                 loadBln2();
                              ?>
                         </select>
 			<select name="ThnTerakhir" class="text" onkeydown="setDefault(this, document.getElementById('MsgIsi1'));" id="TxtIsi1">
                              <?php
-                                if($action == "UBAH"){
-                                    echo "<option id='TxtIsi1' value=$ThnTerakhir>$ThnTerakhir</option>";
-                                }
                                 loadThn4();
                              ?>
                         </select>
@@ -75,25 +66,16 @@
                     <td width="67%">
                         <select name="TglRetensi" class="text" onkeydown="setDefault(this, document.getElementById('MsgIsi2'));" id="TxtIsi2">
                              <?php
-                                if($action == "UBAH"){
-                                    echo "<option id='TxtIsi2' value=$TglRetensi>$TglRetensi</option>";
-                                }
                                 loadTglnow();
                              ?>
                         </select>
 			<select name="BlnRetensi" class="text" onkeydown="setDefault(this, document.getElementById('MsgIsi2'));" id="TxtIsi2">
                              <?php
-                                if($action == "UBAH"){
-                                    echo "<option id='TxtIsi2' value=$BlnRetensi>$BlnRetensi</option>";
-                                }
                                 loadBlnnow();
                              ?>
                         </select>
 			<select name="ThnRetensi" class="text" onkeydown="setDefault(this, document.getElementById('MsgIsi2'));" id="TxtIsi2">
                              <?php
-                                if($action == "UBAH"){
-                                    echo "<option id='TxtIsi2' value=$ThnRetensi>$ThnRetensi</option>";
-                                }
                                 loadThnnow();
                              ?>
                         </select>
@@ -112,9 +94,9 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $id                 = validTeks4(trim($_POST['id']),15);
-                    $terakhir_daftar    = validTeks4(trim($_POST['ThnTerakhir'])."-".trim($_POST['BlnTerakhir'])."-".trim($_POST['TglTerakhir']),20);
-                    $tgl_retensi        = validTeks4(trim($_POST['ThnRetensi'])."-".trim($_POST['BlnRetensi'])."-".trim($_POST['TglRetensi']),20);
+                    $id                 = validTeks4(trim(isset($_POST['id'])?$_POST['id']:""),15);
+                    $terakhir_daftar    = validTeks4(trim(isset($_POST['ThnTerakhir'])?$_POST['ThnTerakhir']:"")."-".trim(isset($_POST['BlnTerakhir'])?$_POST['BlnTerakhir']:"")."-".trim(isset($_POST['TglTerakhir'])?$_POST['TglTerakhir']:""),20);
+                    $tgl_retensi        = validTeks4(trim(isset($_POST['ThnRetensi'])?$_POST['ThnRetensi']:"")."-".trim(isset($_POST['BlnRetensi'])?$_POST['BlnRetensi']:"")."-".trim(isset($_POST['TglRetensi'])?$_POST['TglRetensi']:""),20);
                     $dokumen            = "pages/upload/".(isset($_FILES['dokumen']['name'])?namaUploadAcak($_FILES['dokumen']['name']):"");
                     if((strtolower(substr($dokumen,-4))==".jpg")||(strtolower(substr($dokumen,-4))==".pdf")||(strtolower(substr($dokumen,-5))==".jpeg")){
                         if(($_FILES['dokumen']['type'] == 'application/pdf')||($_FILES['dokumen']['type'] == 'image/jpeg')||($_FILES['dokumen']['type'] == 'image/jpg')){
@@ -193,7 +175,7 @@
         <?php
             if ($action=="HAPUS") {
                 try {
-                    $kondisihapus = "no_rkm_medis ='".validTeks($_GET['id'])."' and tgl_retensi ='".validTeks($_GET['tgl_retensi'])."'";
+                    $kondisihapus = "no_rkm_medis ='".validTeks(isset($_GET['id'])?$_GET['id']:"")."' and tgl_retensi ='".validTeks(isset($_GET['tgl_retensi'])?$_GET['tgl_retensi']:"")."'";
                     $filehapus    = getOne("select retensi_pasien.lokasi_pdf from retensi_pasien where $kondisihapus");
                     Hapus(" retensi_pasien ",$kondisihapus,"?act=Detail&action=TAMBAH&id=$id");
                     if((!empty($filehapus))&&is_file($filehapus)){

@@ -14,14 +14,17 @@
             $usere      = trim(isset($_GET['usere']))?trim($_GET['usere']):NULL;
             $passwordte = trim(isset($_GET['passwordte']))?trim($_GET['passwordte']):NULL;
             if((USERHYBRIDWEB===$usere)&&(PASHYBRIDWEB===$passwordte)){
-                $nopenyerahan  = validTeks4(str_replace("_"," ",$_GET['nopenyerahan']),20); 
+                $nopenyerahan  = validTeks4(str_replace("_"," ",(isset($_GET['nopenyerahan'])?$_GET['nopenyerahan']:"")),20); 
                 $_sql          = "SELECT tanggal,nip_cross,pengambil_darah,keterangan,besarppn from utd_penyerahan_darah where no_penyerahan='$nopenyerahan'";            
                 $hasil         = mysqli_fetch_array(bukaquery($_sql));
+                if(!$hasil){
+                    $hasil = array_fill_keys(array("besarppn","keterangan","nip_cross","pengambil_darah","tanggal"),"");
+                }
                 $tanggal   = $hasil["tanggal"]; 
                 $catatan   = $hasil["keterangan"];
                 $petugaspj = getOne("select petugas.nama from petugas where petugas.nip='".$hasil["nip_cross"]."'"); 
                 $pasien    = $hasil["pengambil_darah"]; 
-                $besarppn  = $hasil["besarppn"]; 
+                $besarppn  = validangka($hasil["besarppn"]); 
 
                 $_sql = "select utd_stok_darah.no_kantong,utd_komponen_darah.nama,
                                          utd_stok_darah.golongan_darah,utd_stok_darah.resus,utd_komponen_darah.total 
@@ -110,7 +113,7 @@
                                             $ttlpesan=0;
                                             $i=1;
                                             while($barispesan = mysqli_fetch_array($hasil)) { 
-                                                 $ttlpesan=$ttlpesan+$barispesan[4];
+                                                 $ttlpesan=$ttlpesan+validangka($barispesan[4]);
                                                echo "
                                                   <tr class='isi15'>
                                                       <td><font color='000000' size='2'  face='Tahoma'>$i</font></td>

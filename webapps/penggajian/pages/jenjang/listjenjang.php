@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
 ?>
@@ -73,7 +73,7 @@
         $aksi=isset($_GET['action'])?$_GET['action']:NULL;
         if ($aksi=="HAPUS") {
             try {
-                Hapus(" jnj_jabatan "," kode ='".validTeks($_GET['kode'])."' ","?act=ListJenjang");
+                Hapus(" jnj_jabatan "," kode ='".validTeks(isset($_GET['kode'])?$_GET['kode']:"")."' ","?act=ListJenjang");
             } catch(mysqli_sql_exception $e) {
                 echo "<b style='color:red'>Gagal menghapus</b>";
             }

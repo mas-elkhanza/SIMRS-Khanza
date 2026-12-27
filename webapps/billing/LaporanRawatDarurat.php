@@ -12,8 +12,8 @@
         $usere      = trim(isset($_GET['usere']))?trim($_GET['usere']):NULL;
         $passwordte = trim(isset($_GET['passwordte']))?trim($_GET['passwordte']):NULL;
         if((USERHYBRIDWEB===$usere)&&(PASHYBRIDWEB===$passwordte)){
-            $tanggal1      = validTeks4($_GET['tanggal1'],20); 
-            $tanggal2      = validTeks4($_GET['tanggal2'],20); 
+            $tanggal1      = validTeks4((isset($_GET['tanggal1'])?$_GET['tanggal1']:""),20); 
+            $tanggal2      = validTeks4((isset($_GET['tanggal2'])?$_GET['tanggal2']:""),20); 
             $_sql = "select poliklinik.kd_poli,poliklinik.nm_poli,(select count(rujuk_masuk.no_rawat) from reg_periksa inner join rujuk_masuk on rujuk_masuk.no_rawat=reg_periksa.no_rawat where reg_periksa.kd_poli=poliklinik.kd_poli and reg_periksa.tgl_registrasi between '$tanggal1' and '$tanggal2') as rujukan,
                      (select count(reg_periksa.no_rawat) from reg_periksa where reg_periksa.kd_poli=poliklinik.kd_poli and reg_periksa.tgl_registrasi between '$tanggal1' and '$tanggal2' and reg_periksa.no_rawat not in(select rujuk_masuk.no_rawat from rujuk_masuk)) as nonrujukan,
                      (select count(reg_periksa.no_rawat) from reg_periksa inner join kamar_inap on reg_periksa.no_rawat=kamar_inap.no_rawat where reg_periksa.kd_poli=poliklinik.kd_poli and reg_periksa.tgl_registrasi between '$tanggal1' and '$tanggal2') as dirawat,

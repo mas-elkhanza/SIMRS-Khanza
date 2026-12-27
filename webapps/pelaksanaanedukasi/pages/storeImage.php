@@ -6,8 +6,8 @@
     if(!isset($_SESSION['ses_admin_pelaksanaanedukasi'])){
         exit(header("Location:../index.php"));
     }
-    $norawat = validTeks4($_POST["norawat"],20);
-    $tanggal = validTeks5($_POST["tanggal"],20);
+    $norawat = validTeks4((isset($_POST["norawat"])?$_POST["norawat"]:""),20);
+    $tanggal = validTeks5((isset($_POST["tanggal"])?$_POST["tanggal"]:""),20);
     $img            = isset($_POST["image"])?$_POST["image"]:"";
     $folderPath     = "upload/";
     $image_parts    = explode(";base64,", $img);

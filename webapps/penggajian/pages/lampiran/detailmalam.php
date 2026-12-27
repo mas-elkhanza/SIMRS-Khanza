@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
 
@@ -34,12 +34,12 @@
                 $_sqlnext           = "SELECT id FROM pegawai WHERE id>'$id' order by id asc limit 1";
                 $hasilnext          = bukaquery($_sqlnext);
                 $barisnext          = mysqli_fetch_row($hasilnext);
-                @$next              = $barisnext[0];
+                $next              = isset($barisnext[0])?$barisnext[0]:0;
 
                 $_sqlprev           = "SELECT id FROM pegawai WHERE id<'$id' order by id desc limit 1";
                 $hasilprev          = bukaquery($_sqlprev);
                 $barisprev          = mysqli_fetch_row($hasilprev);
-                @$prev              = $barisprev[0];
+                $prev              = isset($barisprev[0])?$barisprev[0]:0;
 
                 if(empty($prev)){
                     $prev=$next;
@@ -76,9 +76,9 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $id                 = validTeks(trim($_POST['id']));
+                    $id                 = validTeks(trim(isset($_POST['id'])?$_POST['id']:""));
                     $tgl                = $tahun."-".$bulan."-01";
-                    $jml                = validangka(trim($_POST['jml']));
+                    $jml                = validangka(trim(isset($_POST['jml'])?$_POST['jml']:""));
                     
                     if ((isset($id))&&(isset($jml))) {
                         switch($action) {
@@ -129,7 +129,7 @@
         <?php
             if ($action=="HAPUS") {
                 try {
-                    Hapus(" jgmlm "," id ='".validTeks($_GET['id'])."' and tgl ='".validTeks($_GET['tgl'])."'","?act=InputJagaMalam&action=TAMBAH&id=$id");
+                    Hapus(" jgmlm "," id ='".validTeks(isset($_GET['id'])?$_GET['id']:"")."' and tgl ='".validTeks(isset($_GET['tgl'])?$_GET['tgl']:"")."'","?act=InputJagaMalam&action=TAMBAH&id=$id");
                 } catch(mysqli_sql_exception $e) {
                     echo "<b style='color:red'>Gagal menghapus</b>";
                 }

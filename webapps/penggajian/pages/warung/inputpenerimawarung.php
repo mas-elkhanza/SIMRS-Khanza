@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
 
@@ -25,6 +25,9 @@
                     $_sql        = "SELECT pembagian_warung.id,pembagian_warung.persen FROM pembagian_warung WHERE pembagian_warung.id='$id' ";
                     $hasil       = bukaquery($_sql);
                     $baris       = mysqli_fetch_row($hasil);
+                    if(!$baris){
+                        $baris = array_fill(0,2,"");
+                    }
                     $id          = $baris[0];
                     $persen      = $baris[1];
                 }
@@ -60,7 +63,7 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $id          = validTeks(trim($_POST['id']));
+                    $id          = validTeks(trim(isset($_POST['id'])?$_POST['id']:""));
                     $persen      = "100";
                     if ((isset($id))&&(isset($persen))) {
                         switch($action) {

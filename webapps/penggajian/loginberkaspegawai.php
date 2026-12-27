@@ -11,7 +11,7 @@
             ini_set("session.cookie_samesite","Lax");
             session_start();
             $_SESSION['ses_admin_kepegawaian']="admin";
-            $url = "index.php?act=DetailBerkasPegawai&action=TAMBAH&nik=".validTeks($_GET['nik'])."&kategori=".validTeks($_GET['kategori'])."";			
+            $url = "index.php?act=DetailBerkasPegawai&action=TAMBAH&nik=".validTeks(isset($_GET['nik'])?$_GET['nik']:"")."&kategori=".validTeks(isset($_GET['kategori'])?$_GET['kategori']:"")."";			
         }else{
             ini_set("session.cookie_httponly","1");
             ini_set("session.cookie_samesite","Lax");

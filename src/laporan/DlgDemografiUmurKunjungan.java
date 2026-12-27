@@ -16,6 +16,8 @@ import java.io.FileWriter;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.util.Map;
+import java.util.TreeMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import javax.swing.JOptionPane;
@@ -41,16 +43,11 @@ public class DlgDemografiUmurKunjungan extends javax.swing.JDialog {
     private final sekuel Sequel = new sekuel();
     private PreparedStatement ps;
     private ResultSet rs;
-    private String querytambahan,querydokter,querypoli,querycarabayar;
+    private String wilayah="",nama="",querywilayah="",queryrelasi="",querytambahan="";
     private StringBuilder htmlContent;
-    private int hr07l=0,hr07p=0,thk1l=0,thk1p=0,th14l=0,th14p=0,th59l=0,th59p=0,th1014l=0,th1014p=0,
-                th1519l=0,th1519p=0,th2044l=0,th2044p=0,th4554l=0,th4554p=0,th5559l=0,th5559p=0,
-                th6069l=0,th6069p=0,thl70l=0,thl70p=0,hr830l=0,hr830p=0,totall=0,totalp=0,totallp=0,
-                registrasibaru=0,registrasilama=0,polilama=0,polibaru=0,
-                ttlhr07l=0,ttlhr07p=0,ttlthk1l=0,ttlthk1p=0,ttlth14l=0,ttlth14p=0,ttlth59l=0,ttlth59p=0,ttlth1014l=0,ttlth1014p=0,
-                ttlth1519l=0,ttlth1519p=0,ttlth2044l=0,ttlth2044p=0,ttlth4554l=0,ttlth4554p=0,ttlth5559l=0,ttlth5559p=0,
-                ttlth6069l=0,ttlth6069p=0,ttlthl70l=0,ttlthl70p=0,ttlhr830l=0,ttlhr830p=0,ttltotall=0,ttltotalp=0,ttltotallp=0,
-                ttlregistrasibaru=0,ttlregistrasilama=0,ttlpolilama=0,ttlpolibaru=0;
+    private int golongan=0,kolom=0,jumlah=0;
+    private int[] data,total;
+    private final Map<String,int[]> rekap=new TreeMap<>(String.CASE_INSENSITIVE_ORDER);
     private DlgCariPoli poli;
     private DlgCariDokter dokter;
     private DlgCariCaraBayar penjab;
@@ -1217,1867 +1214,200 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
     private void prosesCari() {
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         try {
-            htmlContent = new StringBuilder();
-            querydokter="";
-            if(!nmdokter.getText().equals("")){
-                querydokter=" and reg_periksa.kd_dokter='"+kddokter.getText()+"' ";
-            }
-            querypoli="";
-            if(!nmpoli.getText().equals("")){
-                querypoli=" and reg_periksa.kd_poli='"+kdpoli.getText()+"' ";
-            }
-            querycarabayar="";
-            if(!nmpenjab.getText().equals("")){
-                querycarabayar=" and reg_periksa.kd_pj='"+kdpenjab.getText()+"' ";
-            }
-
-            querytambahan=querydokter+querypoli+querycarabayar;
-                    
             if(!nmkelurahan.getText().equals("")){
-                htmlContent.append("<tr class='isi'>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='2%' rowspan='3'>No.</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='15%' rowspan='3'>Desa/Alamat</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='55%' colspan='26'>Jumlah Kunjungan/Golongan Umur</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%' rowspan='3'>Total</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%' colspan='2'>Jenis Kunjungan</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='13%' colspan='3'>Jumlah Kunjungan/Kasus</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>0-7Hr</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>8-30hr</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>&lt;1Th</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>1-4Th</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>5-9Th</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>10-14Th</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>15-19Th</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>20-44Th</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>45-54Th</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>55-59Th</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>60-69Th</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>&gt;=70Th</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>Total<br>L|P</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Baru</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Lama</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Baru</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Lama</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Total</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
-                            append("</tr>");
-
-                ps=koneksi.prepareStatement("select pasien.alamat as nama,kelurahan.kd_kel,"+
-                          "kabupaten.kd_kab,kecamatan.kd_kec from reg_periksa "+
-                          "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                          "inner join kelurahan on pasien.kd_kel=kelurahan.kd_kel "+
-                          "inner join kecamatan on pasien.kd_kec=kecamatan.kd_kec "+
-                          "inner join kabupaten on pasien.kd_kab=kabupaten.kd_kab "+
-                          "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                          "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and kabupaten.nm_kab='"+nmkabupaten.getText()+"' "+
-                          "and kecamatan.nm_kec='"+nmkecamatan.getText()+"' and kelurahan.nm_kel='"+nmkelurahan.getText()+"' "+
-                          querytambahan+" group by kelurahan.nm_kel");
-                try {
-                    rs=ps.executeQuery();
-                    i=1;
-                    ttlhr07l=0;ttlhr07p=0;ttlthk1l=0;ttlthk1p=0;ttlth14l=0;ttlth14p=0;ttlth59l=0;ttlth59p=0;ttlth1014l=0;ttlth1014p=0;
-                    ttlth1519l=0;ttlth1519p=0;ttlth2044l=0;ttlth2044p=0;ttlth4554l=0;ttlth4554p=0;ttlth5559l=0;ttlth5559p=0;
-                    ttlth6069l=0;ttlth6069p=0;ttlthl70l=0;ttlthl70p=0;ttlhr830l=0;ttlhr830p=0;ttltotall=0;ttltotalp=0;ttltotallp=0;
-                    ttlregistrasibaru=0;ttlregistrasilama=0;ttlpolilama=0;ttlpolibaru=0;
-                    while(rs.next()){
-                        hr07l=0;hr07p=0;thk1l=0;thk1p=0;th14l=0;th14p=0;th59l=0;th59p=0;th1014l=0;th1014p=0;
-                        th1519l=0;th1519p=0;th2044l=0;th2044p=0;th4554l=0;th4554p=0;th5559l=0;th5559p=0;
-                        th6069l=0;th6069p=0;thl70l=0;thl70p=0;hr830l=0;hr830p=0;totall=0;totalp=0;totallp=0;
-                        registrasibaru=0;registrasilama=0;polilama=0;polibaru=0;
-
-                        hr07l=Sequel.cariInteger(
-                             "select count(pasien.alamat)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Hr' and umurdaftar between '0' and '7' "+
-                             "and pasien.kd_kel='"+rs.getString("kd_kel")+"' "+
-                             "and pasien.kd_kec='"+rs.getString("kd_kec")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.alamat='"+rs.getString("nama")+"' "+
-                             "and pasien.jk='L' "+querytambahan+" group by pasien.kd_kel");
-                        hr07p=Sequel.cariInteger(
-                             "select count(pasien.alamat)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Hr' and umurdaftar between '0' and '7' "+
-                             "and pasien.kd_kel='"+rs.getString("kd_kel")+"' "+
-                             "and pasien.kd_kec='"+rs.getString("kd_kec")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.alamat='"+rs.getString("nama")+"' "+
-                             "and pasien.jk='P' "+querytambahan+" group by pasien.kd_kel");
-                        hr830l=Sequel.cariInteger(
-                             "select count(pasien.alamat)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Hr' and umurdaftar between '8' and '31' "+
-                             "and pasien.kd_kel='"+rs.getString("kd_kel")+"' "+
-                             "and pasien.kd_kec='"+rs.getString("kd_kec")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.alamat='"+rs.getString("nama")+"' "+
-                             "and pasien.jk='L' "+querytambahan+" group by pasien.kd_kel");
-                        hr830p=Sequel.cariInteger(
-                             "select count(pasien.alamat)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Hr' and umurdaftar between '8' and '31' "+
-                             "and pasien.kd_kel='"+rs.getString("kd_kel")+"' "+
-                             "and pasien.kd_kec='"+rs.getString("kd_kec")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.alamat='"+rs.getString("nama")+"' "+
-                             "and pasien.jk='P' "+querytambahan+" group by pasien.kd_kel");
-                        thk1l=Sequel.cariInteger(
-                             "select count(pasien.alamat)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Bl' "+
-                             "and pasien.kd_kel='"+rs.getString("kd_kel")+"' "+
-                             "and pasien.kd_kec='"+rs.getString("kd_kec")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.alamat='"+rs.getString("nama")+"' "+
-                             "and pasien.jk='L' "+querytambahan+" group by pasien.kd_kel");
-                        thk1p=Sequel.cariInteger(
-                             "select count(pasien.alamat)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Bl' "+
-                             "and pasien.kd_kel='"+rs.getString("kd_kel")+"' "+
-                             "and pasien.kd_kec='"+rs.getString("kd_kec")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.alamat='"+rs.getString("nama")+"' "+
-                             "and pasien.jk='P' "+querytambahan+" group by pasien.kd_kel");
-                        th14l=Sequel.cariInteger(
-                             "select count(pasien.alamat)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '1' and '4' "+
-                             "and pasien.kd_kel='"+rs.getString("kd_kel")+"' "+
-                             "and pasien.kd_kec='"+rs.getString("kd_kec")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.alamat='"+rs.getString("nama")+"' "+
-                             "and pasien.jk='L' "+querytambahan+" group by pasien.kd_kel");
-                        th14p=Sequel.cariInteger(
-                             "select count(pasien.alamat)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '1' and '4' "+
-                             "and pasien.kd_kel='"+rs.getString("kd_kel")+"' "+
-                             "and pasien.kd_kec='"+rs.getString("kd_kec")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.alamat='"+rs.getString("nama")+"' "+
-                             "and pasien.jk='P' "+querytambahan+" group by pasien.kd_kel");
-                        th59l=Sequel.cariInteger(
-                             "select count(pasien.alamat)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '5' and '9' "+
-                             "and pasien.kd_kel='"+rs.getString("kd_kel")+"' "+
-                             "and pasien.kd_kec='"+rs.getString("kd_kec")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.alamat='"+rs.getString("nama")+"' "+
-                             "and pasien.jk='L' "+querytambahan+" group by pasien.kd_kel");
-                        th59p=Sequel.cariInteger(
-                             "select count(pasien.alamat)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '5' and '9' "+
-                             "and pasien.kd_kel='"+rs.getString("kd_kel")+"' "+
-                             "and pasien.kd_kec='"+rs.getString("kd_kec")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.alamat='"+rs.getString("nama")+"' "+
-                             "and pasien.jk='P' "+querytambahan+" group by pasien.kd_kel");
-                        th1014l=Sequel.cariInteger(
-                             "select count(pasien.alamat)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '10' and '14' "+
-                             "and pasien.kd_kel='"+rs.getString("kd_kel")+"' "+
-                             "and pasien.kd_kec='"+rs.getString("kd_kec")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.alamat='"+rs.getString("nama")+"' "+
-                             "and pasien.jk='L' "+querytambahan+" group by pasien.kd_kel");
-                        th1014p=Sequel.cariInteger(
-                             "select count(pasien.alamat)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '10' and '14' "+
-                             "and pasien.kd_kel='"+rs.getString("kd_kel")+"' "+
-                             "and pasien.kd_kec='"+rs.getString("kd_kec")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.alamat='"+rs.getString("nama")+"' "+
-                             "and pasien.jk='P' "+querytambahan+" group by pasien.kd_kel");
-                        th1519l=Sequel.cariInteger(
-                             "select count(pasien.alamat)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '15' and '19' "+
-                             "and pasien.kd_kel='"+rs.getString("kd_kel")+"' "+
-                             "and pasien.kd_kec='"+rs.getString("kd_kec")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.alamat='"+rs.getString("nama")+"' "+
-                             "and pasien.jk='L' "+querytambahan+" group by pasien.kd_kel");
-                        th1519p=Sequel.cariInteger(
-                             "select count(pasien.alamat)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '15' and '19' "+
-                             "and pasien.kd_kel='"+rs.getString("kd_kel")+"' "+
-                             "and pasien.kd_kec='"+rs.getString("kd_kec")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.alamat='"+rs.getString("nama")+"' "+
-                             "and pasien.jk='P' "+querytambahan+" group by pasien.kd_kel");
-                        th2044l=Sequel.cariInteger(
-                             "select count(pasien.alamat)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '20' and '44' "+
-                             "and pasien.kd_kel='"+rs.getString("kd_kel")+"' "+
-                             "and pasien.kd_kec='"+rs.getString("kd_kec")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.alamat='"+rs.getString("nama")+"' "+
-                             "and pasien.jk='L' "+querytambahan+" group by pasien.kd_kel");
-                        th2044p=Sequel.cariInteger(
-                             "select count(pasien.alamat)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '20' and '44' "+
-                             "and pasien.kd_kel='"+rs.getString("kd_kel")+"' "+
-                             "and pasien.kd_kec='"+rs.getString("kd_kec")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.alamat='"+rs.getString("nama")+"' "+
-                             "and pasien.jk='P' "+querytambahan+" group by pasien.kd_kel");
-                        th4554l=Sequel.cariInteger(
-                             "select count(pasien.alamat)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '45' and '54' "+
-                             "and pasien.kd_kel='"+rs.getString("kd_kel")+"' "+
-                             "and pasien.kd_kec='"+rs.getString("kd_kec")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.alamat='"+rs.getString("nama")+"' "+
-                             "and pasien.jk='L' "+querytambahan+" group by pasien.kd_kel");
-                        th4554p=Sequel.cariInteger(
-                             "select count(pasien.alamat)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '45' and '54' "+
-                             "and pasien.kd_kel='"+rs.getString("kd_kel")+"' "+
-                             "and pasien.kd_kec='"+rs.getString("kd_kec")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.alamat='"+rs.getString("nama")+"' "+
-                             "and pasien.jk='P' "+querytambahan+" group by pasien.kd_kel");
-                        th5559l=Sequel.cariInteger(
-                             "select count(pasien.alamat)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '55' and '59' "+
-                             "and pasien.kd_kel='"+rs.getString("kd_kel")+"' "+
-                             "and pasien.kd_kec='"+rs.getString("kd_kec")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.alamat='"+rs.getString("nama")+"' "+
-                             "and pasien.jk='L' "+querytambahan+" group by pasien.kd_kel");
-                        th5559p=Sequel.cariInteger(
-                             "select count(pasien.alamat)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '55' and '59' "+
-                             "and pasien.kd_kel='"+rs.getString("kd_kel")+"' "+
-                             "and pasien.kd_kec='"+rs.getString("kd_kec")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.alamat='"+rs.getString("nama")+"' "+
-                             "and pasien.jk='P' "+querytambahan+" group by pasien.kd_kel");
-                        th6069l=Sequel.cariInteger(
-                             "select count(pasien.alamat)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '60' and '69' "+
-                             "and pasien.kd_kel='"+rs.getString("kd_kel")+"' "+
-                             "and pasien.kd_kec='"+rs.getString("kd_kec")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.alamat='"+rs.getString("nama")+"' "+
-                             "and pasien.jk='L' "+querytambahan+" group by pasien.kd_kel");
-                        th6069p=Sequel.cariInteger(
-                             "select count(pasien.alamat)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '60' and '69' "+
-                             "and pasien.kd_kel='"+rs.getString("kd_kel")+"' "+
-                             "and pasien.kd_kec='"+rs.getString("kd_kec")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.alamat='"+rs.getString("nama")+"' "+
-                             "and pasien.jk='P' "+querytambahan+" group by pasien.kd_kel");
-                        thl70l=Sequel.cariInteger(
-                             "select count(pasien.alamat)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar >='70' "+
-                             "and pasien.kd_kel='"+rs.getString("kd_kel")+"' "+
-                             "and pasien.kd_kec='"+rs.getString("kd_kec")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.alamat='"+rs.getString("nama")+"' "+
-                             "and pasien.jk='L' "+querytambahan+" group by pasien.kd_kel");
-                        thl70p=Sequel.cariInteger(
-                             "select count(pasien.alamat)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar >='70' "+
-                             "and pasien.kd_kel='"+rs.getString("kd_kel")+"' "+
-                             "and pasien.kd_kec='"+rs.getString("kd_kec")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.alamat='"+rs.getString("nama")+"' "+
-                             "and pasien.jk='P' "+querytambahan+" group by pasien.kd_kel");
-                        totall=hr07l+thk1l+th14l+th59l+th1014l+th1519l+th2044l+th4554l+th5559l+th6069l+thl70l+hr830l;
-                        totalp=hr07p+thk1p+th14p+th59p+th1014p+th1519p+th2044p+th4554p+th5559p+th6069p+thl70p+hr830p;
-                        totallp=totall+totalp;
-                        registrasibaru=Sequel.cariInteger(
-                             "select count(pasien.alamat)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and pasien.kd_kel='"+rs.getString("kd_kel")+"' "+
-                             "and pasien.kd_kec='"+rs.getString("kd_kec")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.alamat='"+rs.getString("nama")+"' "+
-                             "and reg_periksa.stts_daftar='Baru' "+querytambahan+" group by pasien.kd_kel");
-                        registrasilama=Sequel.cariInteger(
-                             "select count(pasien.alamat)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and pasien.kd_kel='"+rs.getString("kd_kel")+"' "+
-                             "and pasien.kd_kec='"+rs.getString("kd_kec")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.alamat='"+rs.getString("nama")+"' "+
-                             "and reg_periksa.stts_daftar='Lama' "+querytambahan+" group by pasien.kd_kel");
-                        polibaru=Sequel.cariInteger(
-                             "select count(pasien.alamat)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and pasien.kd_kel='"+rs.getString("kd_kel")+"' "+
-                             "and pasien.kd_kec='"+rs.getString("kd_kec")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.alamat='"+rs.getString("nama")+"' "+
-                             "and reg_periksa.status_poli='Baru' "+querytambahan+" group by pasien.kd_kel");
-                        polilama=Sequel.cariInteger(
-                             "select count(pasien.alamat)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and pasien.kd_kel='"+rs.getString("kd_kel")+"' "+
-                             "and pasien.kd_kec='"+rs.getString("kd_kec")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.alamat='"+rs.getString("nama")+"' "+
-                             "and reg_periksa.status_poli='Lama' "+querytambahan+" group by pasien.kd_kel");
-
-                        ttlhr07l=ttlhr07l+hr07l;
-                        ttlhr07p=ttlhr07p+hr07p;
-                        ttlthk1l=ttlthk1l+thk1l;
-                        ttlthk1p=ttlthk1p+thk1p;
-                        ttlth14l=ttlth14l+th14l;
-                        ttlth14p=ttlth14p+th14p;
-                        ttlth59l=ttlth59l+th59l;
-                        ttlth59p=ttlth59p+th59p;
-                        ttlth1014l=ttlth1014l+th1014l;
-                        ttlth1014p=ttlth1014p+th1014p;
-                        ttlth1519l=ttlth1519l+th1519l;
-                        ttlth1519p=ttlth1519p+th1519p;
-                        ttlth2044l=ttlth2044l+th2044l;
-                        ttlth2044p=ttlth2044p+th2044p;
-                        ttlth4554l=ttlth4554l+th4554l;
-                        ttlth4554p=ttlth4554p+th4554p;
-                        ttlth5559l=ttlth5559l+th5559l;
-                        ttlth5559p=ttlth5559p+th5559p;
-                        ttlth6069l=ttlth6069l+th6069l;
-                        ttlth6069p=ttlth6069p+th6069p;
-                        ttlthl70l=ttlthl70l+thl70l;
-                        ttlthl70p=ttlthl70p+thl70p;
-                        ttlhr830l=ttlhr830l+hr830l;
-                        ttlhr830p=ttlhr830p+hr830p;
-                        ttltotall=ttltotall+totall;
-                        ttltotalp=ttltotalp+totalp;
-                        ttltotallp=ttltotallp+totallp;
-                        ttlregistrasibaru=ttlregistrasibaru+registrasibaru;
-                        ttlregistrasilama=ttlregistrasilama+registrasilama;
-                        ttlpolilama=ttlpolilama+polilama;
-                        ttlpolibaru=ttlpolibaru+polibaru;
-
-                        htmlContent.append("<tr class='isi'>").
-                                        append("<td valign='middle' align='center'>").append(i).append("</td>").
-                                        append("<td valign='middle' align='left'>").append(rs.getString("nama")).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(hr07l).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(hr07p).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(hr830l).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(hr830p).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(thk1l).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(thk1p).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th14l).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th14p).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th59l).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th59p).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th1014l).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th1014p).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th1519l).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th1519p).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th2044l).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th2044p).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th4554l).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th4554p).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th5559l).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th5559p).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th6069l).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th6069p).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(thl70l).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(thl70p).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(totall).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(totalp).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(totallp).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(registrasibaru).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(registrasilama).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(polibaru).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(polilama).append("</td>").
-                                        append("<td valign='middle' align='center'>").append((polibaru+polilama)).append("</td>").
-                                    append("</tr>");
-                        i++;
-                    }
-                    htmlContent.append("<tr class='isi'>").
-                                    append("<td valign='middle' align='center'></td>").
-                                    append("<td valign='middle' align='left'>TOTAL</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlhr07l).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlhr07p).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlhr830l).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlhr830p).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlthk1l).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlthk1p).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth14l).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth14p).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth59l).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth59p).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth1014l).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth1014p).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth1519l).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth1519p).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth2044l).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth2044p).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth4554l).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth4554p).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth5559l).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth5559p).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth6069l).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth6069p).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlthl70l).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlthl70p).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttltotall).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttltotalp).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttltotallp).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlregistrasibaru).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlregistrasilama).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlpolibaru).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlpolilama).append("</td>").
-                                    append("<td valign='middle' align='center'>").append((ttlpolibaru+ttlpolilama)).append("</td>").
-                                append("</tr>");
-                } catch (Exception e) {
-                    System.out.println("Notif : "+e);
-                } finally{
-                    if(rs!=null){
-                        rs.close();
-                    }
-                    if(ps!=null){
-                        ps.close();
-                    }
-                } 
+                wilayah="Desa/Alamat";
+                querywilayah="pasien.alamat";
+                queryrelasi="inner join kelurahan on pasien.kd_kel=kelurahan.kd_kel inner join kecamatan on pasien.kd_kec=kecamatan.kd_kec ";
+                querytambahan="and kabupaten.nm_kab=? and kecamatan.nm_kec=? and kelurahan.nm_kel=? ";
             }else if(!nmkecamatan.getText().equals("")){
-                htmlContent.append("<tr class='isi'>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='2%' rowspan='3'>No.</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='15%' rowspan='3'>Kelurahan</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='55%' colspan='26'>Jumlah Kunjungan/Golongan Umur</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%' rowspan='3'>Total</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%' colspan='2'>Jenis Kunjungan</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='13%' colspan='3'>Jumlah Kunjungan/Kasus</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>0-7Hr</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>8-30hr</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>&lt;1Th</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>1-4Th</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>5-9Th</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>10-14Th</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>15-19Th</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>20-44Th</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>45-54Th</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>55-59Th</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>60-69Th</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>&gt;=70Th</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>Total<br>L|P</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Baru</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Lama</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Baru</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Lama</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Total</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
-                            append("</tr>");
-
-                ps=koneksi.prepareStatement("select kelurahan.kd_kel as kode,kelurahan.nm_kel as nama,"+
-                          "kabupaten.kd_kab,kecamatan.kd_kec from reg_periksa "+
-                          "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                          "inner join kelurahan on pasien.kd_kel=kelurahan.kd_kel "+
-                          "inner join kecamatan on pasien.kd_kec=kecamatan.kd_kec "+
-                          "inner join kabupaten on pasien.kd_kab=kabupaten.kd_kab "+
-                          "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                          "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and kabupaten.nm_kab='"+nmkabupaten.getText()+"' "+
-                          "and kecamatan.nm_kec='"+nmkecamatan.getText()+"' "+querytambahan+" group by kelurahan.nm_kel");
-                try {
-                    rs=ps.executeQuery();
-                    i=1;
-                    ttlhr07l=0;ttlhr07p=0;ttlthk1l=0;ttlthk1p=0;ttlth14l=0;ttlth14p=0;ttlth59l=0;ttlth59p=0;ttlth1014l=0;ttlth1014p=0;
-                    ttlth1519l=0;ttlth1519p=0;ttlth2044l=0;ttlth2044p=0;ttlth4554l=0;ttlth4554p=0;ttlth5559l=0;ttlth5559p=0;
-                    ttlth6069l=0;ttlth6069p=0;ttlthl70l=0;ttlthl70p=0;ttlhr830l=0;ttlhr830p=0;ttltotall=0;ttltotalp=0;ttltotallp=0;
-                    ttlregistrasibaru=0;ttlregistrasilama=0;ttlpolilama=0;ttlpolibaru=0;
-                    while(rs.next()){
-                        hr07l=0;hr07p=0;thk1l=0;thk1p=0;th14l=0;th14p=0;th59l=0;th59p=0;th1014l=0;th1014p=0;
-                        th1519l=0;th1519p=0;th2044l=0;th2044p=0;th4554l=0;th4554p=0;th5559l=0;th5559p=0;
-                        th6069l=0;th6069p=0;thl70l=0;thl70p=0;hr830l=0;hr830p=0;totall=0;totalp=0;totallp=0;
-                        registrasibaru=0;registrasilama=0;polilama=0;polibaru=0;
-
-                        hr07l=Sequel.cariInteger(
-                             "select count(pasien.kd_kel)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Hr' and umurdaftar between '0' and '7' "+
-                             "and pasien.kd_kel='"+rs.getString("kode")+"' "+
-                             "and pasien.kd_kec='"+rs.getString("kd_kec")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.jk='L' "+querytambahan+" group by pasien.kd_kel");
-                        hr07p=Sequel.cariInteger(
-                             "select count(pasien.kd_kel)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Hr' and umurdaftar between '0' and '7' "+
-                             "and pasien.kd_kel='"+rs.getString("kode")+"' "+
-                             "and pasien.kd_kec='"+rs.getString("kd_kec")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.jk='P' "+querytambahan+" group by pasien.kd_kel");
-                        hr830l=Sequel.cariInteger(
-                             "select count(pasien.kd_kel)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Hr' and umurdaftar between '8' and '31' "+
-                             "and pasien.kd_kel='"+rs.getString("kode")+"' "+
-                             "and pasien.kd_kec='"+rs.getString("kd_kec")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.jk='L' "+querytambahan+" group by pasien.kd_kel");
-                        hr830p=Sequel.cariInteger(
-                             "select count(pasien.kd_kel)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Hr' and umurdaftar between '8' and '31' "+
-                             "and pasien.kd_kel='"+rs.getString("kode")+"' "+
-                             "and pasien.kd_kec='"+rs.getString("kd_kec")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.jk='P' "+querytambahan+" group by pasien.kd_kel");
-                        thk1l=Sequel.cariInteger(
-                             "select count(pasien.kd_kel)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Bl' "+
-                             "and pasien.kd_kel='"+rs.getString("kode")+"' "+
-                             "and pasien.kd_kec='"+rs.getString("kd_kec")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.jk='L' "+querytambahan+" group by pasien.kd_kel");
-                        thk1p=Sequel.cariInteger(
-                             "select count(pasien.kd_kel)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Bl' "+
-                             "and pasien.kd_kel='"+rs.getString("kode")+"' "+
-                             "and pasien.kd_kec='"+rs.getString("kd_kec")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.jk='P' "+querytambahan+" group by pasien.kd_kel");
-                        th14l=Sequel.cariInteger(
-                             "select count(pasien.kd_kel)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '1' and '4' "+
-                             "and pasien.kd_kel='"+rs.getString("kode")+"' "+
-                             "and pasien.kd_kec='"+rs.getString("kd_kec")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.jk='L' "+querytambahan+" group by pasien.kd_kel");
-                        th14p=Sequel.cariInteger(
-                             "select count(pasien.kd_kel)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '1' and '4' "+
-                             "and pasien.kd_kel='"+rs.getString("kode")+"' "+
-                             "and pasien.kd_kec='"+rs.getString("kd_kec")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.jk='P' "+querytambahan+" group by pasien.kd_kel");
-                        th59l=Sequel.cariInteger(
-                             "select count(pasien.kd_kel)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '5' and '9' "+
-                             "and pasien.kd_kel='"+rs.getString("kode")+"' "+
-                             "and pasien.kd_kec='"+rs.getString("kd_kec")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.jk='L' "+querytambahan+" group by pasien.kd_kel");
-                        th59p=Sequel.cariInteger(
-                             "select count(pasien.kd_kel)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '5' and '9' "+
-                             "and pasien.kd_kel='"+rs.getString("kode")+"' "+
-                             "and pasien.kd_kec='"+rs.getString("kd_kec")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.jk='P' "+querytambahan+" group by pasien.kd_kel");
-                        th1014l=Sequel.cariInteger(
-                             "select count(pasien.kd_kel)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '10' and '14' "+
-                             "and pasien.kd_kel='"+rs.getString("kode")+"' "+
-                             "and pasien.kd_kec='"+rs.getString("kd_kec")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.jk='L' "+querytambahan+" group by pasien.kd_kel");
-                        th1014p=Sequel.cariInteger(
-                             "select count(pasien.kd_kel)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '10' and '14' "+
-                             "and pasien.kd_kel='"+rs.getString("kode")+"' "+
-                             "and pasien.kd_kec='"+rs.getString("kd_kec")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.jk='P' "+querytambahan+" group by pasien.kd_kel");
-                        th1519l=Sequel.cariInteger(
-                             "select count(pasien.kd_kel)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '15' and '19' "+
-                             "and pasien.kd_kel='"+rs.getString("kode")+"' "+
-                             "and pasien.kd_kec='"+rs.getString("kd_kec")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.jk='L' "+querytambahan+" group by pasien.kd_kel");
-                        th1519p=Sequel.cariInteger(
-                             "select count(pasien.kd_kel)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '15' and '19' "+
-                             "and pasien.kd_kel='"+rs.getString("kode")+"' "+
-                             "and pasien.kd_kec='"+rs.getString("kd_kec")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.jk='P' "+querytambahan+" group by pasien.kd_kel");
-                        th2044l=Sequel.cariInteger(
-                             "select count(pasien.kd_kel)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '20' and '44' "+
-                             "and pasien.kd_kel='"+rs.getString("kode")+"' "+
-                             "and pasien.kd_kec='"+rs.getString("kd_kec")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.jk='L' "+querytambahan+" group by pasien.kd_kel");
-                        th2044p=Sequel.cariInteger(
-                             "select count(pasien.kd_kel)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '20' and '44' "+
-                             "and pasien.kd_kel='"+rs.getString("kode")+"' "+
-                             "and pasien.kd_kec='"+rs.getString("kd_kec")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.jk='P' "+querytambahan+" group by pasien.kd_kel");
-                        th4554l=Sequel.cariInteger(
-                             "select count(pasien.kd_kel)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '45' and '54' "+
-                             "and pasien.kd_kel='"+rs.getString("kode")+"' "+
-                             "and pasien.kd_kec='"+rs.getString("kd_kec")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.jk='L' "+querytambahan+" group by pasien.kd_kel");
-                        th4554p=Sequel.cariInteger(
-                             "select count(pasien.kd_kel)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '45' and '54' "+
-                             "and pasien.kd_kel='"+rs.getString("kode")+"' "+
-                             "and pasien.kd_kec='"+rs.getString("kd_kec")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.jk='P' "+querytambahan+" group by pasien.kd_kel");
-                        th5559l=Sequel.cariInteger(
-                             "select count(pasien.kd_kel)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '55' and '59' "+
-                             "and pasien.kd_kel='"+rs.getString("kode")+"' "+
-                             "and pasien.kd_kec='"+rs.getString("kd_kec")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.jk='L' "+querytambahan+" group by pasien.kd_kel");
-                        th5559p=Sequel.cariInteger(
-                             "select count(pasien.kd_kel)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '55' and '59' "+
-                             "and pasien.kd_kel='"+rs.getString("kode")+"' "+
-                             "and pasien.kd_kec='"+rs.getString("kd_kec")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.jk='P' "+querytambahan+" group by pasien.kd_kel");
-                        th6069l=Sequel.cariInteger(
-                             "select count(pasien.kd_kel)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '60' and '69' "+
-                             "and pasien.kd_kel='"+rs.getString("kode")+"' "+
-                             "and pasien.kd_kec='"+rs.getString("kd_kec")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.jk='L' "+querytambahan+" group by pasien.kd_kel");
-                        th6069p=Sequel.cariInteger(
-                             "select count(pasien.kd_kel)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '60' and '69' "+
-                             "and pasien.kd_kel='"+rs.getString("kode")+"' "+
-                             "and pasien.kd_kec='"+rs.getString("kd_kec")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.jk='P' "+querytambahan+" group by pasien.kd_kel");
-                        thl70l=Sequel.cariInteger(
-                             "select count(pasien.kd_kel)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar >='70' "+
-                             "and pasien.kd_kel='"+rs.getString("kode")+"' "+
-                             "and pasien.kd_kec='"+rs.getString("kd_kec")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.jk='L' "+querytambahan+" group by pasien.kd_kel");
-                        thl70p=Sequel.cariInteger(
-                             "select count(pasien.kd_kel)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar >='70' "+
-                             "and pasien.kd_kel='"+rs.getString("kode")+"' "+
-                             "and pasien.kd_kec='"+rs.getString("kd_kec")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.jk='P' "+querytambahan+" group by pasien.kd_kel");
-                        totall=hr07l+thk1l+th14l+th59l+th1014l+th1519l+th2044l+th4554l+th5559l+th6069l+thl70l+hr830l;
-                        totalp=hr07p+thk1p+th14p+th59p+th1014p+th1519p+th2044p+th4554p+th5559p+th6069p+thl70p+hr830p;
-                        totallp=totall+totalp;
-                        registrasibaru=Sequel.cariInteger(
-                             "select count(pasien.kd_kel)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and pasien.kd_kel='"+rs.getString("kode")+"' "+
-                             "and pasien.kd_kec='"+rs.getString("kd_kec")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and reg_periksa.stts_daftar='Baru' "+querytambahan+" group by pasien.kd_kel");
-                        registrasilama=Sequel.cariInteger(
-                             "select count(pasien.kd_kel)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and pasien.kd_kel='"+rs.getString("kode")+"' "+
-                             "and pasien.kd_kec='"+rs.getString("kd_kec")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and reg_periksa.stts_daftar='Lama' "+querytambahan+" group by pasien.kd_kel");
-                        polibaru=Sequel.cariInteger(
-                             "select count(pasien.kd_kel)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and pasien.kd_kel='"+rs.getString("kode")+"' "+
-                             "and pasien.kd_kec='"+rs.getString("kd_kec")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and reg_periksa.status_poli='Baru' "+querytambahan+" group by pasien.kd_kel");
-                        polilama=Sequel.cariInteger(
-                             "select count(pasien.kd_kel)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and pasien.kd_kel='"+rs.getString("kode")+"' "+
-                             "and pasien.kd_kec='"+rs.getString("kd_kec")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and reg_periksa.status_poli='Lama' "+querytambahan+" group by pasien.kd_kel");
-
-                        ttlhr07l=ttlhr07l+hr07l;
-                        ttlhr07p=ttlhr07p+hr07p;
-                        ttlthk1l=ttlthk1l+thk1l;
-                        ttlthk1p=ttlthk1p+thk1p;
-                        ttlth14l=ttlth14l+th14l;
-                        ttlth14p=ttlth14p+th14p;
-                        ttlth59l=ttlth59l+th59l;
-                        ttlth59p=ttlth59p+th59p;
-                        ttlth1014l=ttlth1014l+th1014l;
-                        ttlth1014p=ttlth1014p+th1014p;
-                        ttlth1519l=ttlth1519l+th1519l;
-                        ttlth1519p=ttlth1519p+th1519p;
-                        ttlth2044l=ttlth2044l+th2044l;
-                        ttlth2044p=ttlth2044p+th2044p;
-                        ttlth4554l=ttlth4554l+th4554l;
-                        ttlth4554p=ttlth4554p+th4554p;
-                        ttlth5559l=ttlth5559l+th5559l;
-                        ttlth5559p=ttlth5559p+th5559p;
-                        ttlth6069l=ttlth6069l+th6069l;
-                        ttlth6069p=ttlth6069p+th6069p;
-                        ttlthl70l=ttlthl70l+thl70l;
-                        ttlthl70p=ttlthl70p+thl70p;
-                        ttlhr830l=ttlhr830l+hr830l;
-                        ttlhr830p=ttlhr830p+hr830p;
-                        ttltotall=ttltotall+totall;
-                        ttltotalp=ttltotalp+totalp;
-                        ttltotallp=ttltotallp+totallp;
-                        ttlregistrasibaru=ttlregistrasibaru+registrasibaru;
-                        ttlregistrasilama=ttlregistrasilama+registrasilama;
-                        ttlpolilama=ttlpolilama+polilama;
-                        ttlpolibaru=ttlpolibaru+polibaru;
-
-                        htmlContent.append("<tr class='isi'>").
-                                        append("<td valign='middle' align='center'>").append(i).append("</td>").
-                                        append("<td valign='middle' align='left'>").append(rs.getString("nama")).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(hr07l).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(hr07p).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(hr830l).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(hr830p).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(thk1l).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(thk1p).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th14l).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th14p).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th59l).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th59p).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th1014l).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th1014p).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th1519l).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th1519p).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th2044l).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th2044p).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th4554l).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th4554p).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th5559l).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th5559p).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th6069l).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th6069p).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(thl70l).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(thl70p).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(totall).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(totalp).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(totallp).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(registrasibaru).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(registrasilama).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(polibaru).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(polilama).append("</td>").
-                                        append("<td valign='middle' align='center'>").append((polibaru+polilama)).append("</td>").
-                                    append("</tr>");
-                        i++;
-                    }
-                    htmlContent.append("<tr class='isi'>").
-                                    append("<td valign='middle' align='center'></td>").
-                                    append("<td valign='middle' align='left'>TOTAL</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlhr07l).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlhr07p).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlhr830l).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlhr830p).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlthk1l).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlthk1p).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth14l).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth14p).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth59l).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth59p).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth1014l).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth1014p).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth1519l).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth1519p).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth2044l).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth2044p).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth4554l).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth4554p).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth5559l).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth5559p).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth6069l).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth6069p).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlthl70l).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlthl70p).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttltotall).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttltotalp).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttltotallp).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlregistrasibaru).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlregistrasilama).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlpolibaru).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlpolilama).append("</td>").
-                                    append("<td valign='middle' align='center'>").append((ttlpolibaru+ttlpolilama)).append("</td>").
-                                append("</tr>");
-                } catch (Exception e) {
-                    System.out.println("Notif : "+e);
-                } finally{
-                    if(rs!=null){
-                        rs.close();
-                    }
-                    if(ps!=null){
-                        ps.close();
-                    }
-                } 
+                wilayah="Kelurahan";
+                querywilayah="kelurahan.nm_kel";
+                queryrelasi="inner join kelurahan on pasien.kd_kel=kelurahan.kd_kel inner join kecamatan on pasien.kd_kec=kecamatan.kd_kec ";
+                querytambahan="and kabupaten.nm_kab=? and kecamatan.nm_kec=? ";
             }else if(!nmkabupaten.getText().equals("")){
-                htmlContent.append("<tr class='isi'>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='2%' rowspan='3'>No.</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='15%' rowspan='3'>Kecamatan</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='55%' colspan='26'>Jumlah Kunjungan/Golongan Umur</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%' rowspan='3'>Total</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%' colspan='2'>Jenis Kunjungan</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='13%' colspan='3'>Jumlah Kunjungan/Kasus</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>0-7Hr</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>8-30hr</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>&lt;1Th</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>1-4Th</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>5-9Th</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>10-14Th</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>15-19Th</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>20-44Th</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>45-54Th</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>55-59Th</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>60-69Th</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>&gt;=70Th</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>Total<br>L|P</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Baru</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Lama</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Baru</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Lama</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Total</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
-                            append("</tr>");
-
-                ps=koneksi.prepareStatement("select kecamatan.kd_kec as kode,kecamatan.nm_kec as nama,kabupaten.kd_kab from reg_periksa "+
-                          "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                          "inner join kecamatan on pasien.kd_kec=kecamatan.kd_kec "+
-                          "inner join kabupaten on pasien.kd_kab=kabupaten.kd_kab "+
-                          "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                          "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and kabupaten.nm_kab='"+nmkabupaten.getText()+"' "+
-                          querytambahan+" group by kecamatan.nm_kec");
-                try {
-                    rs=ps.executeQuery();
-                    i=1;
-                    ttlhr07l=0;ttlhr07p=0;ttlthk1l=0;ttlthk1p=0;ttlth14l=0;ttlth14p=0;ttlth59l=0;ttlth59p=0;ttlth1014l=0;ttlth1014p=0;
-                    ttlth1519l=0;ttlth1519p=0;ttlth2044l=0;ttlth2044p=0;ttlth4554l=0;ttlth4554p=0;ttlth5559l=0;ttlth5559p=0;
-                    ttlth6069l=0;ttlth6069p=0;ttlthl70l=0;ttlthl70p=0;ttlhr830l=0;ttlhr830p=0;ttltotall=0;ttltotalp=0;ttltotallp=0;
-                    ttlregistrasibaru=0;ttlregistrasilama=0;ttlpolilama=0;ttlpolibaru=0;
-                    while(rs.next()){
-                        hr07l=0;hr07p=0;thk1l=0;thk1p=0;th14l=0;th14p=0;th59l=0;th59p=0;th1014l=0;th1014p=0;
-                        th1519l=0;th1519p=0;th2044l=0;th2044p=0;th4554l=0;th4554p=0;th5559l=0;th5559p=0;
-                        th6069l=0;th6069p=0;thl70l=0;thl70p=0;hr830l=0;hr830p=0;totall=0;totalp=0;totallp=0;
-                        registrasibaru=0;registrasilama=0;polilama=0;polibaru=0;
-
-                        hr07l=Sequel.cariInteger(
-                             "select count(pasien.kd_kec)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Hr' and umurdaftar between '0' and '7' "+
-                             "and pasien.kd_kec='"+rs.getString("kode")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.jk='L' "+querytambahan+" group by pasien.kd_kec");
-                        hr07p=Sequel.cariInteger(
-                             "select count(pasien.kd_kec)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Hr' and umurdaftar between '0' and '7' "+
-                             "and pasien.kd_kec='"+rs.getString("kode")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.jk='P' "+querytambahan+" group by pasien.kd_kec");
-                        hr830l=Sequel.cariInteger(
-                             "select count(pasien.kd_kec)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Hr' and umurdaftar between '8' and '31' "+
-                             "and pasien.kd_kec='"+rs.getString("kode")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.jk='L' "+querytambahan+" group by pasien.kd_kec");
-                        hr830p=Sequel.cariInteger(
-                             "select count(pasien.kd_kec)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Hr' and umurdaftar between '8' and '31' "+
-                             "and pasien.kd_kec='"+rs.getString("kode")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.jk='P' "+querytambahan+" group by pasien.kd_kec");
-                        thk1l=Sequel.cariInteger(
-                             "select count(pasien.kd_kec)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Bl' "+
-                             "and pasien.kd_kec='"+rs.getString("kode")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.jk='L' "+querytambahan+" group by pasien.kd_kec");
-                        thk1p=Sequel.cariInteger(
-                             "select count(pasien.kd_kec)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Bl' "+
-                             "and pasien.kd_kec='"+rs.getString("kode")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.jk='P' "+querytambahan+" group by pasien.kd_kec");
-                        th14l=Sequel.cariInteger(
-                             "select count(pasien.kd_kec)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '1' and '4' "+
-                             "and pasien.kd_kec='"+rs.getString("kode")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.jk='L' "+querytambahan+" group by pasien.kd_kec");
-                        th14p=Sequel.cariInteger(
-                             "select count(pasien.kd_kec)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '1' and '4' "+
-                             "and pasien.kd_kec='"+rs.getString("kode")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.jk='P' "+querytambahan+" group by pasien.kd_kec");
-                        th59l=Sequel.cariInteger(
-                             "select count(pasien.kd_kec)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '5' and '9' "+
-                             "and pasien.kd_kec='"+rs.getString("kode")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.jk='L' "+querytambahan+" group by pasien.kd_kec");
-                        th59p=Sequel.cariInteger(
-                             "select count(pasien.kd_kec)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '5' and '9' "+
-                             "and pasien.kd_kec='"+rs.getString("kode")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.jk='P' "+querytambahan+" group by pasien.kd_kec");
-                        th1014l=Sequel.cariInteger(
-                             "select count(pasien.kd_kec)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '10' and '14' "+
-                             "and pasien.kd_kec='"+rs.getString("kode")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.jk='L' "+querytambahan+" group by pasien.kd_kec");
-                        th1014p=Sequel.cariInteger(
-                             "select count(pasien.kd_kec)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '10' and '14' "+
-                             "and pasien.kd_kec='"+rs.getString("kode")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.jk='P' "+querytambahan+" group by pasien.kd_kec");
-                        th1519l=Sequel.cariInteger(
-                             "select count(pasien.kd_kec)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '15' and '19' "+
-                             "and pasien.kd_kec='"+rs.getString("kode")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.jk='L' "+querytambahan+" group by pasien.kd_kec");
-                        th1519p=Sequel.cariInteger(
-                             "select count(pasien.kd_kec)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '15' and '19' "+
-                             "and pasien.kd_kec='"+rs.getString("kode")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.jk='P' "+querytambahan+" group by pasien.kd_kec");
-                        th2044l=Sequel.cariInteger(
-                             "select count(pasien.kd_kec)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '20' and '44' "+
-                             "and pasien.kd_kec='"+rs.getString("kode")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.jk='L' "+querytambahan+" group by pasien.kd_kec");
-                        th2044p=Sequel.cariInteger(
-                             "select count(pasien.kd_kec)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '20' and '44' "+
-                             "and pasien.kd_kec='"+rs.getString("kode")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.jk='P' "+querytambahan+" group by pasien.kd_kec");
-                        th4554l=Sequel.cariInteger(
-                             "select count(pasien.kd_kec)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '45' and '54' "+
-                             "and pasien.kd_kec='"+rs.getString("kode")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.jk='L' "+querytambahan+" group by pasien.kd_kec");
-                        th4554p=Sequel.cariInteger(
-                             "select count(pasien.kd_kec)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '45' and '54' "+
-                             "and pasien.kd_kec='"+rs.getString("kode")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.jk='P' "+querytambahan+" group by pasien.kd_kec");
-                        th5559l=Sequel.cariInteger(
-                             "select count(pasien.kd_kec)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '55' and '59' "+
-                             "and pasien.kd_kec='"+rs.getString("kode")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.jk='L' "+querytambahan+" group by pasien.kd_kec");
-                        th5559p=Sequel.cariInteger(
-                             "select count(pasien.kd_kec)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '55' and '59' "+
-                             "and pasien.kd_kec='"+rs.getString("kode")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.jk='P' "+querytambahan+" group by pasien.kd_kec");
-                        th6069l=Sequel.cariInteger(
-                             "select count(pasien.kd_kec)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '60' and '69' "+
-                             "and pasien.kd_kec='"+rs.getString("kode")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.jk='L' "+querytambahan+" group by pasien.kd_kec");
-                        th6069p=Sequel.cariInteger(
-                             "select count(pasien.kd_kec)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '60' and '69' "+
-                             "and pasien.kd_kec='"+rs.getString("kode")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.jk='P' "+querytambahan+" group by pasien.kd_kec");
-                        thl70l=Sequel.cariInteger(
-                             "select count(pasien.kd_kec)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar >='70' "+
-                             "and pasien.kd_kec='"+rs.getString("kode")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.jk='L' "+querytambahan+" group by pasien.kd_kec");
-                        thl70p=Sequel.cariInteger(
-                             "select count(pasien.kd_kec)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar >='70' "+
-                             "and pasien.kd_kec='"+rs.getString("kode")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and pasien.jk='P' "+querytambahan+" group by pasien.kd_kec");
-                        totall=hr07l+thk1l+th14l+th59l+th1014l+th1519l+th2044l+th4554l+th5559l+th6069l+thl70l+hr830l;
-                        totalp=hr07p+thk1p+th14p+th59p+th1014p+th1519p+th2044p+th4554p+th5559p+th6069p+thl70p+hr830p;
-                        totallp=totall+totalp;
-                        registrasibaru=Sequel.cariInteger(
-                             "select count(pasien.kd_kec)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and pasien.kd_kec='"+rs.getString("kode")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and reg_periksa.stts_daftar='Baru' "+querytambahan+" group by pasien.kd_kec");
-                        registrasilama=Sequel.cariInteger(
-                             "select count(pasien.kd_kec)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and pasien.kd_kec='"+rs.getString("kode")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and reg_periksa.stts_daftar='Lama' "+querytambahan+" group by pasien.kd_kec");
-                        polibaru=Sequel.cariInteger(
-                             "select count(pasien.kd_kec)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and pasien.kd_kec='"+rs.getString("kode")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and reg_periksa.status_poli='Baru' "+querytambahan+" group by pasien.kd_kec");
-                        polilama=Sequel.cariInteger(
-                             "select count(pasien.kd_kec)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and pasien.kd_kec='"+rs.getString("kode")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kd_kab")+"' "+
-                             "and reg_periksa.status_poli='Lama' "+querytambahan+" group by pasien.kd_kec");
-
-                        ttlhr07l=ttlhr07l+hr07l;
-                        ttlhr07p=ttlhr07p+hr07p;
-                        ttlthk1l=ttlthk1l+thk1l;
-                        ttlthk1p=ttlthk1p+thk1p;
-                        ttlth14l=ttlth14l+th14l;
-                        ttlth14p=ttlth14p+th14p;
-                        ttlth59l=ttlth59l+th59l;
-                        ttlth59p=ttlth59p+th59p;
-                        ttlth1014l=ttlth1014l+th1014l;
-                        ttlth1014p=ttlth1014p+th1014p;
-                        ttlth1519l=ttlth1519l+th1519l;
-                        ttlth1519p=ttlth1519p+th1519p;
-                        ttlth2044l=ttlth2044l+th2044l;
-                        ttlth2044p=ttlth2044p+th2044p;
-                        ttlth4554l=ttlth4554l+th4554l;
-                        ttlth4554p=ttlth4554p+th4554p;
-                        ttlth5559l=ttlth5559l+th5559l;
-                        ttlth5559p=ttlth5559p+th5559p;
-                        ttlth6069l=ttlth6069l+th6069l;
-                        ttlth6069p=ttlth6069p+th6069p;
-                        ttlthl70l=ttlthl70l+thl70l;
-                        ttlthl70p=ttlthl70p+thl70p;
-                        ttlhr830l=ttlhr830l+hr830l;
-                        ttlhr830p=ttlhr830p+hr830p;
-                        ttltotall=ttltotall+totall;
-                        ttltotalp=ttltotalp+totalp;
-                        ttltotallp=ttltotallp+totallp;
-                        ttlregistrasibaru=ttlregistrasibaru+registrasibaru;
-                        ttlregistrasilama=ttlregistrasilama+registrasilama;
-                        ttlpolilama=ttlpolilama+polilama;
-                        ttlpolibaru=ttlpolibaru+polibaru;
-
-                        htmlContent.append("<tr class='isi'>").
-                                        append("<td valign='middle' align='center'>").append(i).append("</td>").
-                                        append("<td valign='middle' align='left'>").append(rs.getString("nama")).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(hr07l).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(hr07p).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(hr830l).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(hr830p).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(thk1l).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(thk1p).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th14l).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th14p).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th59l).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th59p).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th1014l).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th1014p).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th1519l).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th1519p).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th2044l).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th2044p).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th4554l).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th4554p).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th5559l).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th5559p).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th6069l).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th6069p).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(thl70l).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(thl70p).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(totall).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(totalp).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(totallp).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(registrasibaru).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(registrasilama).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(polibaru).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(polilama).append("</td>").
-                                        append("<td valign='middle' align='center'>").append((polibaru+polilama)).append("</td>").
-                                    append("</tr>");
-                        i++;
-                    }
-                    htmlContent.append("<tr class='isi'>").
-                                    append("<td valign='middle' align='center'></td>").
-                                    append("<td valign='middle' align='left'>TOTAL</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlhr07l).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlhr07p).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlhr830l).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlhr830p).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlthk1l).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlthk1p).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth14l).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth14p).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth59l).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth59p).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth1014l).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth1014p).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth1519l).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth1519p).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth2044l).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth2044p).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth4554l).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth4554p).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth5559l).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth5559p).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth6069l).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth6069p).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlthl70l).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlthl70p).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttltotall).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttltotalp).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttltotallp).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlregistrasibaru).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlregistrasilama).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlpolibaru).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlpolilama).append("</td>").
-                                    append("<td valign='middle' align='center'>").append((ttlpolibaru+ttlpolilama)).append("</td>").
-                                append("</tr>");
-                } catch (Exception e) {
-                    System.out.println("Notif : "+e);
-                } finally{
-                    if(rs!=null){
-                        rs.close();
-                    }
-                    if(ps!=null){
-                        ps.close();
-                    }
-                } 
-            }else if(nmkabupaten.getText().equals("")){
-                htmlContent.append("<tr class='isi'>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='2%' rowspan='3'>No.</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='15%' rowspan='3'>Kabupaten</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='55%' colspan='26'>Jumlah Kunjungan/Golongan Umur</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%' rowspan='3'>Total</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%' colspan='2'>Jenis Kunjungan</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='13%' colspan='3'>Jumlah Kunjungan/Kasus</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>0-7Hr</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>8-30hr</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>&lt;1Th</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>1-4Th</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>5-9Th</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>10-14Th</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>15-19Th</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>20-44Th</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>45-54Th</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>55-59Th</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>60-69Th</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>&gt;=70Th</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>Total<br>L|P</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Baru</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Lama</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Baru</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Lama</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Total</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
-                            append("</tr>");
-
-                ps=koneksi.prepareStatement("select kabupaten.kd_kab as kode,kabupaten.nm_kab as nama from reg_periksa "+
-                          "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                          "inner join kabupaten on pasien.kd_kab=kabupaten.kd_kab "+
-                          "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                          "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+querytambahan+" group by kabupaten.nm_kab");
-                try {
-                    rs=ps.executeQuery();
-                    i=1;
-                    ttlhr07l=0;ttlhr07p=0;ttlthk1l=0;ttlthk1p=0;ttlth14l=0;ttlth14p=0;ttlth59l=0;ttlth59p=0;ttlth1014l=0;ttlth1014p=0;
-                    ttlth1519l=0;ttlth1519p=0;ttlth2044l=0;ttlth2044p=0;ttlth4554l=0;ttlth4554p=0;ttlth5559l=0;ttlth5559p=0;
-                    ttlth6069l=0;ttlth6069p=0;ttlthl70l=0;ttlthl70p=0;ttlhr830l=0;ttlhr830p=0;ttltotall=0;ttltotalp=0;ttltotallp=0;
-                    ttlregistrasibaru=0;ttlregistrasilama=0;ttlpolilama=0;ttlpolibaru=0;
-                    while(rs.next()){
-                        hr07l=0;hr07p=0;thk1l=0;thk1p=0;th14l=0;th14p=0;th59l=0;th59p=0;th1014l=0;th1014p=0;
-                        th1519l=0;th1519p=0;th2044l=0;th2044p=0;th4554l=0;th4554p=0;th5559l=0;th5559p=0;
-                        th6069l=0;th6069p=0;thl70l=0;thl70p=0;hr830l=0;hr830p=0;totall=0;totalp=0;totallp=0;
-                        registrasibaru=0;registrasilama=0;polilama=0;polibaru=0;
-
-                        hr07l=Sequel.cariInteger(
-                             "select count(pasien.kd_kab)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Hr' and umurdaftar between '0' and '7' "+
-                             "and pasien.kd_kab='"+rs.getString("kode")+"' "+
-                             "and pasien.jk='L' "+querytambahan+" group by pasien.kd_kab");
-                        hr07p=Sequel.cariInteger(
-                             "select count(pasien.kd_kab)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Hr' and umurdaftar between '0' and '7' "+
-                             "and pasien.kd_kab='"+rs.getString("kode")+"' "+
-                             "and pasien.jk='P' "+querytambahan+" group by pasien.kd_kab");
-                        hr830l=Sequel.cariInteger(
-                             "select count(pasien.kd_kab)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Hr' and umurdaftar between '8' and '31' "+
-                             "and pasien.kd_kab='"+rs.getString("kode")+"' "+
-                             "and pasien.jk='L' "+querytambahan+" group by pasien.kd_kab");
-                        hr830p=Sequel.cariInteger(
-                             "select count(pasien.kd_kab)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Hr' and umurdaftar between '8' and '31' "+
-                             "and pasien.kd_kab='"+rs.getString("kode")+"' "+
-                             "and pasien.jk='P' "+querytambahan+" group by pasien.kd_kab");
-                        thk1l=Sequel.cariInteger(
-                             "select count(pasien.kd_kab)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Bl' "+
-                             "and pasien.kd_kab='"+rs.getString("kode")+"' "+
-                             "and pasien.jk='L' "+querytambahan+" group by pasien.kd_kab");
-                        thk1p=Sequel.cariInteger(
-                             "select count(pasien.kd_kab)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Bl' "+
-                             "and pasien.kd_kab='"+rs.getString("kode")+"' "+
-                             "and pasien.jk='P' "+querytambahan+" group by pasien.kd_kab");
-                        th14l=Sequel.cariInteger(
-                             "select count(pasien.kd_kab)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '1' and '4' "+
-                             "and pasien.kd_kab='"+rs.getString("kode")+"' "+
-                             "and pasien.jk='L' "+querytambahan+" group by pasien.kd_kab");
-                        th14p=Sequel.cariInteger(
-                             "select count(pasien.kd_kab)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '1' and '4' "+
-                             "and pasien.kd_kab='"+rs.getString("kode")+"' "+
-                             "and pasien.jk='P' "+querytambahan+" group by pasien.kd_kab");
-                        th59l=Sequel.cariInteger(
-                             "select count(pasien.kd_kab)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '5' and '9' "+
-                             "and pasien.kd_kab='"+rs.getString("kode")+"' "+
-                             "and pasien.jk='L' "+querytambahan+" group by pasien.kd_kab");
-                        th59p=Sequel.cariInteger(
-                             "select count(pasien.kd_kab)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '5' and '9' "+
-                             "and pasien.kd_kab='"+rs.getString("kode")+"' "+
-                             "and pasien.jk='P' "+querytambahan+" group by pasien.kd_kab");
-                        th1014l=Sequel.cariInteger(
-                             "select count(pasien.kd_kab)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '10' and '14' "+
-                             "and pasien.kd_kab='"+rs.getString("kode")+"' "+
-                             "and pasien.jk='L' "+querytambahan+" group by pasien.kd_kab");
-                        th1014p=Sequel.cariInteger(
-                             "select count(pasien.kd_kab)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '10' and '14' "+
-                             "and pasien.kd_kab='"+rs.getString("kode")+"' "+
-                             "and pasien.jk='P' "+querytambahan+" group by pasien.kd_kab");
-                        th1519l=Sequel.cariInteger(
-                             "select count(pasien.kd_kab)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '15' and '19' "+
-                             "and pasien.kd_kab='"+rs.getString("kode")+"' "+
-                             "and pasien.jk='L' "+querytambahan+" group by pasien.kd_kab");
-                        th1519p=Sequel.cariInteger(
-                             "select count(pasien.kd_kab)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '15' and '19' "+
-                             "and pasien.kd_kab='"+rs.getString("kode")+"' "+
-                             "and pasien.jk='P' "+querytambahan+" group by pasien.kd_kab");
-                        th2044l=Sequel.cariInteger(
-                             "select count(pasien.kd_kab)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '20' and '44' "+
-                             "and pasien.kd_kab='"+rs.getString("kode")+"' "+
-                             "and pasien.jk='L' "+querytambahan+" group by pasien.kd_kab");
-                        th2044p=Sequel.cariInteger(
-                             "select count(pasien.kd_kab)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '20' and '44' "+
-                             "and pasien.kd_kab='"+rs.getString("kode")+"' "+
-                             "and pasien.jk='P' "+querytambahan+" group by pasien.kd_kab");
-                        th4554l=Sequel.cariInteger(
-                             "select count(pasien.kd_kab)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '45' and '54' "+
-                             "and pasien.kd_kab='"+rs.getString("kode")+"' "+
-                             "and pasien.jk='L' "+querytambahan+" group by pasien.kd_kab");
-                        th4554p=Sequel.cariInteger(
-                             "select count(pasien.kd_kab)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '45' and '54' "+
-                             "and pasien.kd_kab='"+rs.getString("kode")+"' "+
-                             "and pasien.jk='P' "+querytambahan+" group by pasien.kd_kab");
-                        th5559l=Sequel.cariInteger(
-                             "select count(pasien.kd_kab)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '55' and '59' "+
-                             "and pasien.kd_kab='"+rs.getString("kode")+"' "+
-                             "and pasien.jk='L' "+querytambahan+" group by pasien.kd_kab");
-                        th5559p=Sequel.cariInteger(
-                             "select count(pasien.kd_kab)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '55' and '59' "+
-                             "and pasien.kd_kab='"+rs.getString("kode")+"' "+
-                             "and pasien.jk='P' "+querytambahan+" group by pasien.kd_kab");
-                        th6069l=Sequel.cariInteger(
-                             "select count(pasien.kd_kab)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '60' and '69' "+
-                             "and pasien.kd_kab='"+rs.getString("kode")+"' "+
-                             "and pasien.jk='L' "+querytambahan+" group by pasien.kd_kab");
-                        th6069p=Sequel.cariInteger(
-                             "select count(pasien.kd_kab)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar between '60' and '69' "+
-                             "and pasien.kd_kab='"+rs.getString("kode")+"' "+
-                             "and pasien.jk='P' "+querytambahan+" group by pasien.kd_kab");
-                        thl70l=Sequel.cariInteger(
-                             "select count(pasien.kd_kab)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar >='70' "+
-                             "and pasien.kd_kab='"+rs.getString("kode")+"' "+
-                             "and pasien.jk='L' "+querytambahan+" group by pasien.kd_kab");
-                        thl70p=Sequel.cariInteger(
-                             "select count(pasien.kd_kab)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and sttsumur='Th' and umurdaftar >='70' "+
-                             "and pasien.kd_kab='"+rs.getString("kode")+"' "+
-                             "and pasien.jk='P' "+querytambahan+" group by pasien.kd_kab");
-                        totall=hr07l+thk1l+th14l+th59l+th1014l+th1519l+th2044l+th4554l+th5559l+th6069l+thl70l+hr830l;
-                        totalp=hr07p+thk1p+th14p+th59p+th1014p+th1519p+th2044p+th4554p+th5559p+th6069p+thl70p+hr830p;
-                        totallp=totall+totalp;
-                        registrasibaru=Sequel.cariInteger(
-                             "select count(pasien.kd_kab)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kode")+"' "+
-                             "and reg_periksa.stts_daftar='Baru' "+querytambahan+" group by pasien.kd_kab");
-                        registrasilama=Sequel.cariInteger(
-                             "select count(pasien.kd_kab)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kode")+"' "+
-                             "and reg_periksa.stts_daftar='Lama' "+querytambahan+" group by pasien.kd_kab");
-                        polibaru=Sequel.cariInteger(
-                             "select count(pasien.kd_kab)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kode")+"' "+
-                             "and reg_periksa.status_poli='Baru' "+querytambahan+" group by pasien.kd_kab");
-                        polilama=Sequel.cariInteger(
-                             "select count(pasien.kd_kab)as jumlah from reg_periksa "+
-                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                             "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' "+
-                             "and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                             "and pasien.kd_kab='"+rs.getString("kode")+"' "+
-                             "and reg_periksa.status_poli='Lama' "+querytambahan+" group by pasien.kd_kab");
-
-                        ttlhr07l=ttlhr07l+hr07l;
-                        ttlhr07p=ttlhr07p+hr07p;
-                        ttlthk1l=ttlthk1l+thk1l;
-                        ttlthk1p=ttlthk1p+thk1p;
-                        ttlth14l=ttlth14l+th14l;
-                        ttlth14p=ttlth14p+th14p;
-                        ttlth59l=ttlth59l+th59l;
-                        ttlth59p=ttlth59p+th59p;
-                        ttlth1014l=ttlth1014l+th1014l;
-                        ttlth1014p=ttlth1014p+th1014p;
-                        ttlth1519l=ttlth1519l+th1519l;
-                        ttlth1519p=ttlth1519p+th1519p;
-                        ttlth2044l=ttlth2044l+th2044l;
-                        ttlth2044p=ttlth2044p+th2044p;
-                        ttlth4554l=ttlth4554l+th4554l;
-                        ttlth4554p=ttlth4554p+th4554p;
-                        ttlth5559l=ttlth5559l+th5559l;
-                        ttlth5559p=ttlth5559p+th5559p;
-                        ttlth6069l=ttlth6069l+th6069l;
-                        ttlth6069p=ttlth6069p+th6069p;
-                        ttlthl70l=ttlthl70l+thl70l;
-                        ttlthl70p=ttlthl70p+thl70p;
-                        ttlhr830l=ttlhr830l+hr830l;
-                        ttlhr830p=ttlhr830p+hr830p;
-                        ttltotall=ttltotall+totall;
-                        ttltotalp=ttltotalp+totalp;
-                        ttltotallp=ttltotallp+totallp;
-                        ttlregistrasibaru=ttlregistrasibaru+registrasibaru;
-                        ttlregistrasilama=ttlregistrasilama+registrasilama;
-                        ttlpolilama=ttlpolilama+polilama;
-                        ttlpolibaru=ttlpolibaru+polibaru;
-
-                        htmlContent.append("<tr class='isi'>").
-                                        append("<td valign='middle' align='center'>").append(i).append("</td>").
-                                        append("<td valign='middle' align='left'>").append(rs.getString("nama")).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(hr07l).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(hr07p).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(hr830l).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(hr830p).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(thk1l).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(thk1p).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th14l).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th14p).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th59l).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th59p).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th1014l).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th1014p).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th1519l).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th1519p).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th2044l).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th2044p).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th4554l).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th4554p).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th5559l).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th5559p).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th6069l).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(th6069p).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(thl70l).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(thl70p).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(totall).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(totalp).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(totallp).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(registrasibaru).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(registrasilama).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(polibaru).append("</td>").
-                                        append("<td valign='middle' align='center'>").append(polilama).append("</td>").
-                                        append("<td valign='middle' align='center'>").append((polibaru+polilama)).append("</td>").
-                                    append("</tr>");
-                        i++;
-                    }
-                    htmlContent.append("<tr class='isi'>").
-                                    append("<td valign='middle' align='center'></td>").
-                                    append("<td valign='middle' align='left'>TOTAL</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlhr07l).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlhr07p).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlhr830l).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlhr830p).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlthk1l).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlthk1p).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth14l).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth14p).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth59l).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth59p).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth1014l).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth1014p).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth1519l).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth1519p).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth2044l).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth2044p).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth4554l).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth4554p).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth5559l).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth5559p).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth6069l).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlth6069p).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlthl70l).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlthl70p).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttltotall).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttltotalp).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttltotallp).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlregistrasibaru).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlregistrasilama).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlpolibaru).append("</td>").
-                                    append("<td valign='middle' align='center'>").append(ttlpolilama).append("</td>").
-                                    append("<td valign='middle' align='center'>").append((ttlpolibaru+ttlpolilama)).append("</td>").
-                                append("</tr>");
-                } catch (Exception e) {
-                    System.out.println("Notif : "+e);
-                } finally{
-                    if(rs!=null){
-                        rs.close();
-                    }
-                    if(ps!=null){
-                        ps.close();
-                    }
-                } 
+                wilayah="Kecamatan";
+                querywilayah="kecamatan.nm_kec";
+                queryrelasi="inner join kecamatan on pasien.kd_kec=kecamatan.kd_kec ";
+                querytambahan="and kabupaten.nm_kab=? ";
+            }else{
+                wilayah="Kabupaten";
+                querywilayah="kabupaten.nm_kab";
+                queryrelasi="";
+                querytambahan="";
             }
-            
+
+            rekap.clear();
+            total=new int[32];
+            ps=koneksi.prepareStatement(
+                "select "+querywilayah+" as nama,pasien.jk,"+
+                "case when reg_periksa.sttsumur='Hr' and reg_periksa.umurdaftar between 0 and 7 then 0 when reg_periksa.sttsumur='Hr' and reg_periksa.umurdaftar between 8 and 31 then 1 "+
+                "when reg_periksa.sttsumur='Bl' then 2 when reg_periksa.sttsumur='Th' and reg_periksa.umurdaftar between 1 and 4 then 3 when reg_periksa.sttsumur='Th' and reg_periksa.umurdaftar between 5 and 9 then 4 "+
+                "when reg_periksa.sttsumur='Th' and reg_periksa.umurdaftar between 10 and 14 then 5 when reg_periksa.sttsumur='Th' and reg_periksa.umurdaftar between 15 and 19 then 6 "+
+                "when reg_periksa.sttsumur='Th' and reg_periksa.umurdaftar between 20 and 44 then 7 when reg_periksa.sttsumur='Th' and reg_periksa.umurdaftar between 45 and 54 then 8 "+
+                "when reg_periksa.sttsumur='Th' and reg_periksa.umurdaftar between 55 and 59 then 9 when reg_periksa.sttsumur='Th' and reg_periksa.umurdaftar between 60 and 69 then 10 "+
+                "when reg_periksa.sttsumur='Th' and reg_periksa.umurdaftar>=70 then 11 else -1 end as golongan,"+
+                "reg_periksa.stts_daftar,reg_periksa.status_poli,count(reg_periksa.no_rawat) as jumlah "+
+                "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
+                "inner join kabupaten on pasien.kd_kab=kabupaten.kd_kab "+queryrelasi+
+                "where reg_periksa.tgl_registrasi between ? and ? "+querytambahan+
+                (nmdokter.getText().equals("")?"":"and reg_periksa.kd_dokter=? ")+
+                (nmpoli.getText().equals("")?"":"and reg_periksa.kd_poli=? ")+
+                (nmpenjab.getText().equals("")?"":"and reg_periksa.kd_pj=? ")+
+                "group by "+querywilayah+",pasien.jk,golongan,reg_periksa.stts_daftar,reg_periksa.status_poli"
+            );
+            try {
+                ps.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                ps.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                i=3;
+                if(!wilayah.equals("Kabupaten")){
+                    ps.setString(i,nmkabupaten.getText());
+                    i++;
+                }
+                if(wilayah.equals("Kelurahan")||wilayah.equals("Desa/Alamat")){
+                    ps.setString(i,nmkecamatan.getText());
+                    i++;
+                }
+                if(wilayah.equals("Desa/Alamat")){
+                    ps.setString(i,nmkelurahan.getText());
+                    i++;
+                }
+                if(!nmdokter.getText().equals("")){
+                    ps.setString(i,kddokter.getText());
+                    i++;
+                }
+                if(!nmpoli.getText().equals("")){
+                    ps.setString(i,kdpoli.getText());
+                    i++;
+                }
+                if(!nmpenjab.getText().equals("")){
+                    ps.setString(i,kdpenjab.getText());
+                }
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    nama=(rs.getString("nama")==null?"":rs.getString("nama").trim());
+                    data=rekap.get(nama);
+                    if(data==null){
+                        data=new int[32];
+                        rekap.put(nama,data);
+                    }
+
+                    jumlah=rs.getInt("jumlah");
+                    golongan=rs.getInt("golongan");
+                    if(golongan>=0){
+                        if(String.valueOf(rs.getString("jk")).equals("L")){
+                            data[golongan*2]=data[golongan*2]+jumlah;
+                            data[24]=data[24]+jumlah;
+                            data[26]=data[26]+jumlah;
+                        }else if(String.valueOf(rs.getString("jk")).equals("P")){
+                            data[(golongan*2)+1]=data[(golongan*2)+1]+jumlah;
+                            data[25]=data[25]+jumlah;
+                            data[26]=data[26]+jumlah;
+                        }
+                    }
+
+                    if(rs.getString("stts_daftar").equals("Baru")){
+                        data[27]=data[27]+jumlah;
+                    }else if(rs.getString("stts_daftar").equals("Lama")){
+                        data[28]=data[28]+jumlah;
+                    }
+
+                    if(rs.getString("status_poli").equals("Baru")){
+                        data[29]=data[29]+jumlah;
+                    }else if(rs.getString("status_poli").equals("Lama")){
+                        data[30]=data[30]+jumlah;
+                    }
+                    data[31]=data[29]+data[30];
+                }
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+
+            htmlContent = new StringBuilder();
+            htmlContent.append("<tr class='isi'>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='2%' rowspan='3'>No.</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='15%' rowspan='3'>").append(wilayah).append("</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='55%' colspan='26'>Jumlah Kunjungan/Golongan Umur</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%' rowspan='3'>Total</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%' colspan='2'>Jenis Kunjungan</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='13%' colspan='3'>Jumlah Kunjungan/Kasus</td>").
+                        append("</tr>").
+                        append("<tr class='isi'>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>0-7Hr</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>8-30hr</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>&lt;1Th</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>1-4Th</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>5-9Th</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>10-14Th</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>15-19Th</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>20-44Th</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>45-54Th</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>55-59Th</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>60-69Th</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>&gt;=70Th</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>Total<br>L|P</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Baru</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Lama</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Baru</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Lama</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Total</td>").
+                        append("</tr>").
+                        append("<tr class='isi'>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                        append("</tr>");
+
+            i=1;
+            for(String kunci:rekap.keySet()){
+                data=rekap.get(kunci);
+                htmlContent.append("<tr class='isi'>").
+                                append("<td valign='middle' align='center'>").append(i).append("</td>").
+                                append("<td valign='middle' align='left'>").append(kunci).append("</td>");
+                for(kolom=0;kolom<32;kolom++){
+                    htmlContent.append("<td valign='middle' align='center'>").append(data[kolom]).append("</td>");
+                    total[kolom]=total[kolom]+data[kolom];
+                }
+                htmlContent.append("</tr>");
+                i++;
+            }
+            htmlContent.append("<tr class='isi'>").
+                            append("<td valign='middle' align='center'></td>").
+                            append("<td valign='middle' align='left'>TOTAL</td>");
+            for(kolom=0;kolom<32;kolom++){
+                htmlContent.append("<td valign='middle' align='center'>").append(total[kolom]).append("</td>");
+            }
+            htmlContent.append("</tr>");
+
             LoadHTML.setText(
                     "<html>"+
                       "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
@@ -3086,10 +1416,9 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                     "</html>");
             htmlContent=null;
         } catch (Exception e) {
-            System.out.println("laporan.DlgRL4A.prosesCari() 5 : "+e);
-        } 
+            System.out.println("Notif : "+e);
+        }
         this.setCursor(Cursor.getDefaultCursor());
-        
     }
     
     public void isCek(){

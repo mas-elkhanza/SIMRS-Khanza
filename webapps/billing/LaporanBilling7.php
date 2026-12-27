@@ -15,9 +15,9 @@
             $usere      = trim(isset($_GET['usere']))?trim($_GET['usere']):NULL;
             $passwordte = trim(isset($_GET['passwordte']))?trim($_GET['passwordte']):NULL;
             if((USERHYBRIDWEB===$usere)&&(PASHYBRIDWEB===$passwordte)){
-                $petugas        = validTeks4(str_replace("_"," ",$_GET['petugas']),20); 
-                $nonota         = validTeks4(str_replace("_"," ",$_GET['nonota']),20); 
-                $nonota2        = str_replace(": ","",getOne("select temp2 from temporary_bayar_ralan where temp9='$petugas' and temp1='No.Nota'"));
+                $petugas        = validTeks4(str_replace("_"," ",(isset($_GET['petugas'])?$_GET['petugas']:"")),20); 
+                $nonota         = validTeks4(str_replace("_"," ",(isset($_GET['nonota'])?$_GET['nonota']:"")),20); 
+                $nonota2        = str_replace(": ","",(string)getOne("select temp2 from temporary_bayar_ralan where temp9='$petugas' and temp1='No.Nota'"));
                 $norawat        = getOne("select no_rawat from nota_jalan where no_nota='$nonota2'");
                 $_sql           = "select temp1, temp2, temp3, temp4, temp5, temp6, temp7, temp8, temp9, temp10, temp11, temp12, temp13, temp14 from temporary_bayar_ralan where temp9='$petugas' order by no asc";   
                 $hasil          = bukaquery($_sql);
@@ -79,8 +79,8 @@
                                             <tr valign='top'>
                                                <td><font color='333333' size='3'  face='Tahoma'>Untuk Pembayaran</font></td>
                                                <td><font color='333333' size='3'  face='Tahoma'>:</font></td>
-                                               <td><font color='333333' size='3'  face='Tahoma'>Pelayanan Kesehatan Rawat Jalan di ".$setting["nama_instansi"]." a/n ".str_replace(":","",getOne("select temp2 from temporary_bayar_ralan where temp9='$petugas' and temp1='Nama Pasien'")).", 
-                                                   RM ".str_replace(":","",getOne("select temp2 from temporary_bayar_ralan where temp9='$petugas' and temp1='No.RM'"))."
+                                               <td><font color='333333' size='3'  face='Tahoma'>Pelayanan Kesehatan Rawat Jalan di ".$setting["nama_instansi"]." a/n ".str_replace(":","",(string)getOne("select temp2 from temporary_bayar_ralan where temp9='$petugas' and temp1='Nama Pasien'")).", 
+                                                   RM ".str_replace(":","",(string)getOne("select temp2 from temporary_bayar_ralan where temp9='$petugas' and temp1='No.RM'"))."
                                                    </font></td>
                                             </tr>                           
                                             <tr>

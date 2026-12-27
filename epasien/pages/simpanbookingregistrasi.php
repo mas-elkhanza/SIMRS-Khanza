@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
 
@@ -171,7 +171,11 @@
                     break;
             }
             
-            $insert = Tambah4("booking_registrasi","CURRENT_DATE(),CURRENT_TIME(),'$normpasien','$tanggal','$kd_dokter','$kd_poli','$nourut','$penjab','1','$tanggal 00:00:00','Belum'");
+            try{
+                $insert = Tambah4("booking_registrasi","CURRENT_DATE(),CURRENT_TIME(),'$normpasien','$tanggal','$kd_dokter','$kd_poli','$nourut','$penjab','1','$tanggal 00:00:00','Belum'");
+            }catch(mysqli_sql_exception $e){
+                $insert = false;
+            }
             if($insert){
                 echo "<div class='block-header'>
                             <h2><center>Proses booking berhasil</center></h2>

@@ -11,7 +11,7 @@
             ini_set("session.cookie_samesite","Lax");
             session_start();
             $_SESSION['ses_admin_photopasien']="admin";
-            $_SESSION['pasien']= validTeks($_GET['norm']);
+            $_SESSION['pasien']= validTeks(isset($_GET['norm'])?$_GET['norm']:"");
             $url = "index.php?act=Kamera";			
         }else{
             ini_set("session.cookie_httponly","1");

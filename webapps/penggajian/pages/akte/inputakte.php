@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
     
@@ -20,10 +20,17 @@
             <?php
                 $action          = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $pendapatan_akte = 0;
+                $persen_rs       = "";
+                $bagian_rs       = "";
+                $persen_kry      = "";
+                $bagian_kry      = "";
                 if($action == "UBAH"){
                     $_sql               = "SELECT set_akte.pendapatan_akte,set_akte.persen_rs,set_akte.bagian_rs,set_akte.persen_kry,set_akte.bagian_kry FROM set_akte WHERE set_akte.tahun='$tahun' and set_akte.bulan='$bulan'";
                     $hasil              = bukaquery($_sql);
                     $baris              = mysqli_fetch_row($hasil);
+                    if(!$baris){
+                        $baris = array_fill(0,5,"");
+                    }
                     $pendapatan_akte    = $baris[0];
                     $persen_rs          = $baris[1];
                     $bagian_rs          = $baris[2];
@@ -56,11 +63,11 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $pendapatan_akte    = trim($_POST['pendapatan_akte']);
+                    $pendapatan_akte    = trim(isset($_POST['pendapatan_akte'])?$_POST['pendapatan_akte']:"");
                     $pendapatan_akte    = validangka($pendapatan_akte);
-                    $persen_rs          = trim($_POST['persen_rs']);
+                    $persen_rs          = trim(isset($_POST['persen_rs'])?$_POST['persen_rs']:"");
                     $persen_rs          = validangka($persen_rs);
-                    $persen_kry         = trim($_POST['persen_kry']);
+                    $persen_kry         = trim(isset($_POST['persen_kry'])?$_POST['persen_kry']:"");
                     $persen_kry         = validangka($persen_kry);
                     if ((isset($pendapatan_akte))&&(isset($persen_rs))&&(isset($persen_kry))) {
                         @$bagian_rs          = ($persen_rs/100)*$pendapatan_akte;

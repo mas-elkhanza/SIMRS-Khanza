@@ -11,7 +11,7 @@
             ini_set("session.cookie_samesite","Lax");
             session_start();
             $_SESSION['ses_admin_radiologi']="admin";
-            $url = "index.php?act=List&no_rawat=".validTeks($_GET['no_rawat'])."&tanggal=".validTeks($_GET['tanggal'])."&jam=".validTeks($_GET['jam']);			
+            $url = "index.php?act=List&no_rawat=".validTeks(isset($_GET['no_rawat'])?$_GET['no_rawat']:"")."&tanggal=".validTeks(isset($_GET['tanggal'])?$_GET['tanggal']:"")."&jam=".validTeks(isset($_GET['jam'])?$_GET['jam']:"");			
         }else{
             ini_set("session.cookie_httponly","1");
             ini_set("session.cookie_samesite","Lax");

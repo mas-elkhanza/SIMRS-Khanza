@@ -11,7 +11,7 @@
             ini_set("session.cookie_samesite","Lax");
             session_start();
             $_SESSION['ses_admin_gambarpemeriksaanendoskopifaringlaring']="admin";
-            $url = "index.php?act=List&no_rawat=".validTeks4($_GET['no_rawat'],20);			
+            $url = "index.php?act=List&no_rawat=".validTeks4((isset($_GET['no_rawat'])?$_GET['no_rawat']:""),20);			
         }else{
             ini_set("session.cookie_httponly","1");
             ini_set("session.cookie_samesite","Lax");

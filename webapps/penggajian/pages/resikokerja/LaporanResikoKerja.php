@@ -12,7 +12,7 @@
         $keyword = "";
         if (isset($cari["usere"])) {
             if(($cari["usere"]===USERHYBRIDWEB)&&($cari["passwordte"]===PASHYBRIDWEB)){
-                $keyword = validTeks4($cari["keyword"],20);
+                $keyword = validTeks4((isset($cari["keyword"])?$cari["keyword"]:""),20);
                 $_sql    = "SELECT resiko_kerja.kode_resiko,resiko_kerja.nama_resiko,resiko_kerja.indek FROM resiko_kerja where resiko_kerja.kode_resiko like '%".$keyword."%' or resiko_kerja.nama_resiko like '%".$keyword."%' ORDER BY resiko_kerja.indek desc";
                 $hasil   = bukaquery($_sql);
                 $jumlah  = mysqli_num_rows($hasil);

@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
 ?>
@@ -16,13 +16,16 @@
                 echo "";
                 $action             = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $kode_evaluasi      = validTeks(str_replace("_"," ",isset($_GET['kode_evaluasi'])?$_GET['kode_evaluasi']:""));
-                if($action == "TAMBAH"){
+                if($action != "UBAH"){
                     $nama_evaluasi  = "";
                     $indek          = "";
-                }else if($action == "UBAH"){
+                }else{
                     $_sql           = "SELECT * FROM evaluasi_kinerja WHERE kode_evaluasi='$kode_evaluasi'";
                     $hasil          = bukaquery($_sql);
                     $baris          = mysqli_fetch_row($hasil);
+                    if(!$baris){
+                        $baris = array_fill(0,3,"");
+                    }
                     $kode_evaluasi  = $baris[0];
                     $nama_evaluasi  = $baris[1];
                     $indek          = $baris[2];
@@ -53,11 +56,11 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $kode_evaluasi    = trim($_POST['kode_evaluasi']);
+                    $kode_evaluasi    = trim(isset($_POST['kode_evaluasi'])?$_POST['kode_evaluasi']:"");
                     $kode_evaluasi    = validTeks($kode_evaluasi);
-                    $nama_evaluasi    = trim($_POST['nama_evaluasi']);
+                    $nama_evaluasi    = trim(isset($_POST['nama_evaluasi'])?$_POST['nama_evaluasi']:"");
                     $nama_evaluasi    = validTeks($nama_evaluasi);
-                    $indek            = validangka(trim($_POST['indek']));
+                    $indek            = validangka(trim(isset($_POST['indek'])?$_POST['indek']:""));
                     if ((isset($kode_evaluasi))&&(isset($nama_evaluasi))&&(isset($indek))) {
                         switch($action) {
                             case "TAMBAH":

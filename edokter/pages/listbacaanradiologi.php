@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
     
@@ -63,7 +63,7 @@
                                     <table width='100%' align='center' class='table table-hover js-basic-example dataTable'>";
                                     $lokasigambar=getOne("SELECT lokasi_gambar FROM gambar_radiologi WHERE no_rawat='$norawat' AND tgl_periksa='$tglperiksa' AND jam='$jam'");
                                     if(!empty($lokasigambar)){
-                                        $src = 'data: image/jpeg;base64,'.base64_encode(file_get_contents("http://".host()."/webapps/radiologi/".$lokasigambar));
+                                        $src = 'data: image/jpeg;base64,'.base64_encode((string)@file_get_contents("http://".host()."/webapps/radiologi/".$lokasigambar));
                                         echo "<tr>
                                                 <td valign='top' align='center' width='100%'><img alt='Gambar Radiologi' src='$src' style='max-width:100%; height:auto;'/></td>
                                               </tr>";
@@ -140,7 +140,7 @@
                   </script>";
             $BtnSimpan = isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
             if(isset($BtnSimpan)){
-                $hasil      = trim(str_replace("\r\n","\n",$_POST["hasil"]));
+                $hasil      = trim(str_replace("\r\n","\n",(isset($_POST["hasil"])?$_POST["hasil"]:"")));
                 if((!empty($norawat))&&(!empty($tglperiksa))&&(!empty($jam))&&(!empty($hasil))&&(mb_strlen($hasil,"UTF-8")<=5000)){
                     try {
                         $konektor = bukakoneksi();

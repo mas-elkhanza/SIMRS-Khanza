@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
 ?>
@@ -107,21 +107,26 @@
     <?php
          $BtnGenerate=isset($_POST['BtnGenerate'])?$_POST['BtnGenerate']:NULL;
          if (isset($BtnGenerate)) {
-            $id            = validTeks(trim($_POST['id']));
-            $tanggal       = validTeks(trim($_POST['tanggal']));
-            $pokok         = validangka(trim($_POST['pokok']));
-            $jasa          = validangka(trim($_POST['jasa']));
-            $banyak_angsur = validangka(trim($_POST['banyak_angsur']));
+            $id            = validTeks(trim(isset($_POST['id'])?$_POST['id']:""));
+            $tanggal       = validTeks(trim(isset($_POST['tanggal'])?$_POST['tanggal']:""));
+            $pokok         = validangka(trim(isset($_POST['pokok'])?$_POST['pokok']:""));
+            $jasa          = validangka(trim(isset($_POST['jasa'])?$_POST['jasa']:""));
+            $banyak_angsur = validangka(trim(isset($_POST['banyak_angsur'])?$_POST['banyak_angsur']:""));
             $_sql          = "SELECT * FROM set_tahun";
             $hasil         = bukaquery($_sql);
             $baris         = mysqli_fetch_row($hasil);
             $tahun         = empty($baris[0])?date("Y"):$baris[0];
             $bulan         = empty($baris[1])?date("m"):$baris[1];
-            if(strlen($bulan)==1){
-                $bulan="0".($bulan+1);
-            }
+            $periodeangsur = date("Y-m",mktime(0,0,0,intval($bulan)+1,1,intval($tahun)));
             for($interval=1; $interval<=$banyak_angsur; $interval++){
-                InsertData(" angsuran_koperasi ","'$id','$tanggal',DATE_SUB('$tahun-$bulan-05',INTERVAL $interval MONTH),'$pokok','$jasa'");
+                try{
+                    InsertData(" angsuran_koperasi ","'$id','$tanggal',DATE_SUB('$periodeangsur-05',INTERVAL $interval MONTH),'$pokok','$jasa'");
+                }catch(mysqli_sql_exception $e){
+                    if($e->getCode()!=1062){
+                        echo "<b style='color:red'>Gagal menyimpan angsuran</b>";
+                        break;
+                    }
+                }
             }
             echo "<html><head><title></title><meta http-equiv='refresh' content='2;URL=?act=BayarPinjam&action=TAMBAH&id=$id&tanggal=$tanggal'></head><body></body></html>";
          }
@@ -180,7 +185,7 @@
                 $tanggalpinjam = validTeks(isset($_GET["tanggal_pinjam"])?$_GET["tanggal_pinjam"]:"");
                 HapusAll(" angsuran_koperasi where id ='$idhapus' and tanggal_angsur='$tanggalangsur' ");	
                 EditData(" potongan "," angkop='0' WHERE id='$idhapus' and tahun=year('$tanggalangsur') and bulan=(MONTH('$tanggalangsur')-1) ");	
-                if(validangka($_GET["pinjaman"])<=getOne("select sum(pokok) from angsuran_koperasi where id ='$idhapus' and tanggal_pinjam='$tanggalpinjam'  group by id")){
+                if(validangka(isset($_GET["pinjaman"])?$_GET["pinjaman"]:"")<=getOne("select sum(pokok) from angsuran_koperasi where id ='$idhapus' and tanggal_pinjam='$tanggalpinjam'  group by id")){
                     Ubah(" peminjaman_koperasi "," status='Lunas' WHERE id ='$idhapus' and tanggal='$tanggalpinjam' "," Potongan ");
                 }else{
                     Ubah(" peminjaman_koperasi "," status='Belum Lunas' WHERE id ='$idhapus' and tanggal='$tanggalpinjam' "," Potongan ");

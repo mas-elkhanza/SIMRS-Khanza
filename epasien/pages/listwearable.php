@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
     $normpasien = encrypt_decrypt($_SESSION["ses_pasien"],"d");
@@ -13,6 +13,7 @@
     }
 
 
+    $alamatepasien = (((!empty($_SERVER["HTTPS"])&&($_SERVER["HTTPS"]!=="off"))||(isset($_SERVER["HTTP_X_FORWARDED_PROTO"])&&($_SERVER["HTTP_X_FORWARDED_PROTO"]==="https")))?"https://":"http://").htmlspecialchars((isset($_SERVER['HTTP_HOST'])?$_SERVER['HTTP_HOST']:""),ENT_QUOTES)."/epasien/";
     $tokenwearable = encrypt_decrypt("{\"norm\":\"".$normpasien."\",\"tanda\":\"".hash_hmac('sha256',$normpasien,(string)getOne2("select hex(personal_pasien.password) from personal_pasien where personal_pasien.no_rkm_medis='$normcari'"))."\"}","e",true);
 ?>
 <div class="block-header">
@@ -39,7 +40,7 @@
                                     <td><b>Token</b></td><td>: <?=$tokenwearable;?></td>
                                 </tr>
                                 <tr>
-                                    <td><b>URL</b></td><td>: <?="http://".$_SERVER['HTTP_HOST']."/epasien/service.php";?></td>
+                                    <td><b>URL</b></td><td>: <?=$alamatepasien."service.php";?></td>
                                 </tr>
                                 <tr>
                                     <td colspan="2"><small>Salin <b>kedua</b> baris di atas. Saat memasang Shortcut, Anda perlu memasukkan <b>Token</b> dan <b>URL</b> ini.</small></td>
@@ -52,7 +53,7 @@
                             </div>
                             <div class="body">
                                 <p>
-                                    <a href="<?="http://".$_SERVER['HTTP_HOST']."/epasien/downloadwearable.php";?>" class="btn btn-primary waves-effect">
+                                    <a href="<?=$alamatepasien."downloadwearable.php";?>" class="btn btn-primary waves-effect">
                                          <i class="material-icons">watch</i> UNDUH SHORTCUT
                                     </a>
                                 </p>
@@ -87,7 +88,7 @@
                             </div>
                             <div class="body">
                                 <ol>
-                                    <li>Method <b>POST</b>, URL arahkan ke: <code><?="http://".$_SERVER['HTTP_HOST']."/epasien/service.php";?></code></li>
+                                    <li>Method <b>POST</b>, URL arahkan ke: <code><?=$alamatepasien."service.php";?></code></li>
                                     <li>Tambah <b>Header</b> dengan key <code>token</code> berisi Token di atas.</li>
                                     <li>Request Body pilih <b>JSON</b>, isi dengan field <code>tanggal</code> dan variabel kesehatan.</li>
                                     <li>Field <code>tanggal</code> <b>wajib</b> dengan format <code>yyyy-mm-dd H:i:s</code>. Variabel lain opsional, kirim hanya yang tersedia.</li>
@@ -191,7 +192,7 @@
                                     <td><b>Token</b></td><td>: <?=$tokenwearable;?></td>
                                 </tr>
                                 <tr>
-                                    <td><b>URL</b></td><td>: <?="http://".$_SERVER['HTTP_HOST']."/epasien/service.php";?></td>
+                                    <td><b>URL</b></td><td>: <?=$alamatepasien."service.php";?></td>
                                 </tr>
                                 <tr>
                                     <td colspan="2"><small>Salin <b>kedua</b> baris di atas. Di aplikasi Android, masukkan <b>URL</b> dan <b>Token</b> ini lalu tekan Simpan.</small></td>
@@ -204,7 +205,7 @@
                             </div>
                             <div class="body">
                                 <p>
-                                    <a href="<?="http://".$_SERVER['HTTP_HOST']."/epasien/downloadwearable.php?jenis=apk";?>" class="btn btn-success waves-effect">
+                                    <a href="<?=$alamatepasien."downloadwearable.php?jenis=apk";?>" class="btn btn-success waves-effect">
                                          <i class="material-icons">android</i> UNDUH APLIKASI ANDROID
                                     </a>
                                 </p>

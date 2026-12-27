@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
 ?>
@@ -29,6 +29,9 @@
                                and reg_periksa.kd_pj=penjab.kd_pj and reg_periksa.kd_poli=poliklinik.kd_poli where reg_periksa.no_rawat='$norawat' ";
             $hasil        = bukaquery($_sql);
             $baris        = mysqli_fetch_array($hasil);
+            if(!$baris){
+                $baris = array_fill_keys(array("almt_pj","jam_reg","jk","nm_dokter","nm_pasien","nm_poli","no_rawat","no_rkm_medis","png_jawab","status_lanjut","sttsumur","tgl_lahir","tgl_registrasi","umurdaftar"),"");
+            }
             $no_rkm_medis = $baris["no_rkm_medis"];
             $nm_pasien    = $baris["nm_pasien"];
             $umurdaftar   = $baris["umurdaftar"];
@@ -65,7 +68,7 @@
             $jnsrawat="1";
             if($status_lanjut=="Ranap"){
                 $jnsrawat="1";
-                $tensi=explode("/", getOne("select pemeriksaan_ranap.tensi from pemeriksaan_ranap where pemeriksaan_ranap.no_rawat='".$baris["no_rawat"]."' order by pemeriksaan_ranap.tgl_perawatan desc,pemeriksaan_ranap.jam_rawat desc"));
+                $tensi=explode("/", (string)getOne("select pemeriksaan_ranap.tensi from pemeriksaan_ranap where pemeriksaan_ranap.no_rawat='".$baris["no_rawat"]."' order by pemeriksaan_ranap.tgl_perawatan desc,pemeriksaan_ranap.jam_rawat desc"));
                 if(!empty($tensi[0])){
                     $sistole=$tensi[0];
                 }
@@ -74,7 +77,7 @@
                 }
             }else{
                 $jnsrawat="2";
-                $tensi=explode("/", getOne("select pemeriksaan_ralan.tensi from pemeriksaan_ralan where pemeriksaan_ralan.no_rawat='".$baris["no_rawat"]."' order by pemeriksaan_ralan.tgl_perawatan desc,pemeriksaan_ralan.jam_rawat desc"));
+                $tensi=explode("/", (string)getOne("select pemeriksaan_ralan.tensi from pemeriksaan_ralan where pemeriksaan_ralan.no_rawat='".$baris["no_rawat"]."' order by pemeriksaan_ralan.tgl_perawatan desc,pemeriksaan_ralan.jam_rawat desc"));
                 if(!empty($tensi[0])){
                     $sistole=$tensi[0];
                 }
@@ -89,7 +92,7 @@
                 if(empty($nosep)){
                     $nosep=getOne("select bridging_sep.no_sep from bridging_sep where no_rawat='$norawat' and bridging_sep.jnspelayanan='2'");
                     if(empty($nosep)){
-                        $nosep=getOne("select bridging_sep_internal.no_sep from bridging_sep_internal where no_rawat='$norawat' order by MAX(CONVERT(RIGHT(bridging_sep_internal.no_sep,6),signed)) desc limit 1");
+                        $nosep=getOne("select bridging_sep_internal.no_sep from bridging_sep_internal where no_rawat='$norawat' order by CONVERT(RIGHT(bridging_sep_internal.no_sep,6),signed) desc limit 1");
                         if(empty($nosep)){
                             $nosep=getOne("select inacbg_klaim_baru2.no_sep from inacbg_klaim_baru2 where inacbg_klaim_baru2.no_rawat='$norawat'");
                         }
@@ -429,9 +432,9 @@
                                     $hasilprosedur=bukaquery("select prosedur_pasien.kode,prosedur_pasien.jumlah from prosedur_pasien where prosedur_pasien.no_rawat='".$norawat."' order by prosedur_pasien.prioritas asc");
                                     while($barisprosedur = mysqli_fetch_array($hasilprosedur)) {
                                         if($a==1){
-                                            $prosedur=$barisprosedur["kode"].str_replace("+1","","+".$barisprosedur["jumlah"]);
+                                            $prosedur=$barisprosedur["kode"].(($barisprosedur["jumlah"]=="1")?"":"+".$barisprosedur["jumlah"]);
                                         }else{
-                                            $prosedur=$prosedur."#".$barisprosedur["kode"].str_replace("+1","","+".$barisprosedur["jumlah"]);
+                                            $prosedur=$prosedur."#".$barisprosedur["kode"].(($barisprosedur["jumlah"]=="1")?"":"+".$barisprosedur["jumlah"]);
                                         }                
                                         $a++;
                                     } 
@@ -469,9 +472,9 @@
                                     $hasilprosedur=bukaquery("select prosedur_pasien.kode,prosedur_pasien.jumlah from prosedur_pasien inner join icd9 on prosedur_pasien.kode=icd9.kode where icd9.im='0' and prosedur_pasien.no_rawat='".$norawat."' order by prosedur_pasien.prioritas asc");
                                     while($barisprosedur = mysqli_fetch_array($hasilprosedur)) {
                                         if($a==1){
-                                            $prosedur=$barisprosedur["kode"].str_replace("+1","","+".$barisprosedur["jumlah"]);
+                                            $prosedur=$barisprosedur["kode"].(($barisprosedur["jumlah"]=="1")?"":"+".$barisprosedur["jumlah"]);
                                         }else{
-                                            $prosedur=$prosedur."#".$barisprosedur["kode"].str_replace("+1","","+".$barisprosedur["jumlah"]);
+                                            $prosedur=$prosedur."#".$barisprosedur["kode"].(($barisprosedur["jumlah"]=="1")?"":"+".$barisprosedur["jumlah"]);
                                         }                
                                         $a++;
                                     } 
@@ -833,57 +836,57 @@
         <?php
             $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
             if (isset($BtnSimpan)) {
-                $norawat           = validTeks(trim($_POST['no_rawat']));
-                $tgl_registrasi    = validTeks3(trim($_POST['tgl_registrasi']));
-                $codernik          = validTeks(trim($_POST['codernik']));
-                $nosep             = validTeks(trim($_POST['nosep']));
-                $nokartu           = validTeks(trim($_POST['nokartu']));
-                $nm_pasien         = validTeks(trim($_POST['nm_pasien']));
-                $keluar            = validTeks3(trim($_POST['keluar']));
-                $kelas_rawat       = validTeks(trim($_POST['kelas_rawat']));
-                $cara_masuk        = validTeks(trim($_POST['cara_masuk']));
-                $adl_sub_acute     = validTeks(trim($_POST['adl_sub_acute']));
-                $adl_chronic       = validTeks(trim($_POST['adl_chronic']));
-                $icu_indikator     = validTeks(trim($_POST['icu_indikator']));
-                $icu_los           = validTeks(trim($_POST['icu_los']));
-                $ventilator_hour   = validTeks(trim($_POST['ventilator_hour']));
-                $upgrade_class_ind = validTeks(trim($_POST['upgrade_class_ind']));
-                $upgrade_class_class = validTeks(trim($_POST['upgrade_class_class']));
-                $upgrade_class_los = validTeks(trim($_POST['upgrade_class_los']));
-                $add_payment_pct   = validTeks(trim($_POST['add_payment_pct']));
-                $birth_weight      = validTeks(trim($_POST['birth_weight']));
-                $discharge_status  = validTeks(trim($_POST['discharge_status']));
-                $diagnosa          = validTeks9(trim($_POST['diagnosa']),50);
-                $procedure         = validTeks9(trim($_POST['procedure']),50);
-                $diagnosainacbg    = validTeks9(trim($_POST['diagnosainacbg']),50);
-                $procedureinacbg   = validTeks9(trim($_POST['procedureinacbg']),50);
-                $prosedur_non_bedah = validTeks(trim($_POST['prosedur_non_bedah']));
-                $prosedur_bedah    = validTeks(trim($_POST['prosedur_bedah']));
-                $konsultasi        = validTeks(trim($_POST['konsultasi']));
-                $tenaga_ahli       = validTeks(trim($_POST['tenaga_ahli']));
-                $keperawatan       = validTeks(trim($_POST['keperawatan']));
-                $penunjang         = validTeks(trim($_POST['penunjang']));
-                $radiologi         = validTeks(trim($_POST['radiologi']));
-                $laboratorium      = validTeks(trim($_POST['laboratorium']));
-                $pelayanan_darah   = validTeks(trim($_POST['pelayanan_darah']));
-                $rehabilitasi      = validTeks(trim($_POST['rehabilitasi']));
-                $kamar             = validTeks(trim($_POST['kamar']));
-                $rawat_intensif    = validTeks(trim($_POST['rawat_intensif']));
-                $obat              = validTeks(trim($_POST['obat']));
-                $obat_kronis       = validTeks(trim($_POST['obat_kronis']));
-                $obat_kemoterapi   = validTeks(trim($_POST['obat_kemoterapi']));
-                $alkes             = validTeks(trim($_POST['alkes']));
-                $bmhp              = validTeks(trim($_POST['bmhp']));
-                $sewa_alat         = validTeks(trim($_POST['sewa_alat']));
-                $tarif_poli_eks    = validTeks(trim($_POST['tarif_poli_eks']));
-                $nama_dokter       = validTeks(trim($_POST['nama_dokter']));
-                $jk                = validTeks(trim($_POST['jk']));
-                $tgl_lahir         = validTeks(trim($_POST['tgl_lahir']));
-                $jnsrawat          = validTeks(trim($_POST['jnsrawat']));
-                $sistole           = validTeks(trim($_POST['sistole']));
-                $diastole          = validTeks(trim($_POST['diastole']));
-                $carabayar         = validTeks6(trim($_POST['carabayar']),30);
-                $statuskirim       = validTeks6(trim($_POST['statuskirim']),30);
+                $norawat           = validTeks(trim(isset($_POST['no_rawat'])?$_POST['no_rawat']:""));
+                $tgl_registrasi    = validTeks3(trim(isset($_POST['tgl_registrasi'])?$_POST['tgl_registrasi']:""));
+                $codernik          = validTeks(trim(isset($_POST['codernik'])?$_POST['codernik']:""));
+                $nosep             = validTeks(trim(isset($_POST['nosep'])?$_POST['nosep']:""));
+                $nokartu           = validTeks(trim(isset($_POST['nokartu'])?$_POST['nokartu']:""));
+                $nm_pasien         = validTeks(trim(isset($_POST['nm_pasien'])?$_POST['nm_pasien']:""));
+                $keluar            = validTeks3(trim(isset($_POST['keluar'])?$_POST['keluar']:""));
+                $kelas_rawat       = validTeks(trim(isset($_POST['kelas_rawat'])?$_POST['kelas_rawat']:""));
+                $cara_masuk        = validTeks(trim(isset($_POST['cara_masuk'])?$_POST['cara_masuk']:""));
+                $adl_sub_acute     = validTeks(trim(isset($_POST['adl_sub_acute'])?$_POST['adl_sub_acute']:""));
+                $adl_chronic       = validTeks(trim(isset($_POST['adl_chronic'])?$_POST['adl_chronic']:""));
+                $icu_indikator     = validTeks(trim(isset($_POST['icu_indikator'])?$_POST['icu_indikator']:""));
+                $icu_los           = validTeks(trim(isset($_POST['icu_los'])?$_POST['icu_los']:""));
+                $ventilator_hour   = validTeks(trim(isset($_POST['ventilator_hour'])?$_POST['ventilator_hour']:""));
+                $upgrade_class_ind = validTeks(trim(isset($_POST['upgrade_class_ind'])?$_POST['upgrade_class_ind']:""));
+                $upgrade_class_class = validTeks(trim(isset($_POST['upgrade_class_class'])?$_POST['upgrade_class_class']:""));
+                $upgrade_class_los = validTeks(trim(isset($_POST['upgrade_class_los'])?$_POST['upgrade_class_los']:""));
+                $add_payment_pct   = validTeks(trim(isset($_POST['add_payment_pct'])?$_POST['add_payment_pct']:""));
+                $birth_weight      = validTeks(trim(isset($_POST['birth_weight'])?$_POST['birth_weight']:""));
+                $discharge_status  = validTeks(trim(isset($_POST['discharge_status'])?$_POST['discharge_status']:""));
+                $diagnosa          = validTeks9(trim(isset($_POST['diagnosa'])?$_POST['diagnosa']:""),50);
+                $procedure         = validTeks9(trim(isset($_POST['procedure'])?$_POST['procedure']:""),50);
+                $diagnosainacbg    = validTeks9(trim(isset($_POST['diagnosainacbg'])?$_POST['diagnosainacbg']:""),50);
+                $procedureinacbg   = validTeks9(trim(isset($_POST['procedureinacbg'])?$_POST['procedureinacbg']:""),50);
+                $prosedur_non_bedah = validTeks(trim(isset($_POST['prosedur_non_bedah'])?$_POST['prosedur_non_bedah']:""));
+                $prosedur_bedah    = validTeks(trim(isset($_POST['prosedur_bedah'])?$_POST['prosedur_bedah']:""));
+                $konsultasi        = validTeks(trim(isset($_POST['konsultasi'])?$_POST['konsultasi']:""));
+                $tenaga_ahli       = validTeks(trim(isset($_POST['tenaga_ahli'])?$_POST['tenaga_ahli']:""));
+                $keperawatan       = validTeks(trim(isset($_POST['keperawatan'])?$_POST['keperawatan']:""));
+                $penunjang         = validTeks(trim(isset($_POST['penunjang'])?$_POST['penunjang']:""));
+                $radiologi         = validTeks(trim(isset($_POST['radiologi'])?$_POST['radiologi']:""));
+                $laboratorium      = validTeks(trim(isset($_POST['laboratorium'])?$_POST['laboratorium']:""));
+                $pelayanan_darah   = validTeks(trim(isset($_POST['pelayanan_darah'])?$_POST['pelayanan_darah']:""));
+                $rehabilitasi      = validTeks(trim(isset($_POST['rehabilitasi'])?$_POST['rehabilitasi']:""));
+                $kamar             = validTeks(trim(isset($_POST['kamar'])?$_POST['kamar']:""));
+                $rawat_intensif    = validTeks(trim(isset($_POST['rawat_intensif'])?$_POST['rawat_intensif']:""));
+                $obat              = validTeks(trim(isset($_POST['obat'])?$_POST['obat']:""));
+                $obat_kronis       = validTeks(trim(isset($_POST['obat_kronis'])?$_POST['obat_kronis']:""));
+                $obat_kemoterapi   = validTeks(trim(isset($_POST['obat_kemoterapi'])?$_POST['obat_kemoterapi']:""));
+                $alkes             = validTeks(trim(isset($_POST['alkes'])?$_POST['alkes']:""));
+                $bmhp              = validTeks(trim(isset($_POST['bmhp'])?$_POST['bmhp']:""));
+                $sewa_alat         = validTeks(trim(isset($_POST['sewa_alat'])?$_POST['sewa_alat']:""));
+                $tarif_poli_eks    = validTeks(trim(isset($_POST['tarif_poli_eks'])?$_POST['tarif_poli_eks']:""));
+                $nama_dokter       = validTeks(trim(isset($_POST['nama_dokter'])?$_POST['nama_dokter']:""));
+                $jk                = validTeks(trim(isset($_POST['jk'])?$_POST['jk']:""));
+                $tgl_lahir         = validTeks(trim(isset($_POST['tgl_lahir'])?$_POST['tgl_lahir']:""));
+                $jnsrawat          = validTeks(trim(isset($_POST['jnsrawat'])?$_POST['jnsrawat']:""));
+                $sistole           = validTeks(trim(isset($_POST['sistole'])?$_POST['sistole']:""));
+                $diastole          = validTeks(trim(isset($_POST['diastole'])?$_POST['diastole']:""));
+                $carabayar         = validTeks6(trim(isset($_POST['carabayar'])?$_POST['carabayar']:""),30);
+                $statuskirim       = validTeks6(trim(isset($_POST['statuskirim'])?$_POST['statuskirim']:""),30);
                 $gender            = "";
                 if($jk=="L"){
                     $gender="1";
@@ -892,22 +895,22 @@
                 }
                 
                 if($corona=="PasienCorona"){
-                    $pemulasaraan_jenazah       = validTeks(trim($_POST['pemulasaraan_jenazah']));
-                    $kantong_jenazah            = validTeks(trim($_POST['kantong_jenazah']));
-                    $peti_jenazah               = validTeks(trim($_POST['peti_jenazah']));
-                    $plastik_erat               = validTeks(trim($_POST['plastik_erat']));
-                    $desinfektan_jenazah        = validTeks(trim($_POST['desinfektan_jenazah']));
-                    $mobil_jenazah              = validTeks(trim($_POST['mobil_jenazah']));
-                    $desinfektan_mobil_jenazah  = validTeks(trim($_POST['desinfektan_mobil_jenazah']));
-                    $covid19_status_cd          = validTeks(trim($_POST['covid19_status_cd']));
-                    $nomor_kartu_t              = validTeks(trim($_POST['nomor_kartu_t']));
-                    $episodes1                  = validTeks(trim($_POST['episodes1']));
-                    $episodes2                  = validTeks(trim($_POST['episodes2']));
-                    $episodes3                  = validTeks(trim($_POST['episodes3']));
-                    $episodes4                  = validTeks(trim($_POST['episodes4']));
-                    $episodes5                  = validTeks(trim($_POST['episodes5']));
-                    $episodes6                  = validTeks(trim($_POST['episodes6']));
-                    $covid19_cc_ind             = validTeks(trim($_POST['covid19_cc_ind']));
+                    $pemulasaraan_jenazah       = validTeks(trim(isset($_POST['pemulasaraan_jenazah'])?$_POST['pemulasaraan_jenazah']:""));
+                    $kantong_jenazah            = validTeks(trim(isset($_POST['kantong_jenazah'])?$_POST['kantong_jenazah']:""));
+                    $peti_jenazah               = validTeks(trim(isset($_POST['peti_jenazah'])?$_POST['peti_jenazah']:""));
+                    $plastik_erat               = validTeks(trim(isset($_POST['plastik_erat'])?$_POST['plastik_erat']:""));
+                    $desinfektan_jenazah        = validTeks(trim(isset($_POST['desinfektan_jenazah'])?$_POST['desinfektan_jenazah']:""));
+                    $mobil_jenazah              = validTeks(trim(isset($_POST['mobil_jenazah'])?$_POST['mobil_jenazah']:""));
+                    $desinfektan_mobil_jenazah  = validTeks(trim(isset($_POST['desinfektan_mobil_jenazah'])?$_POST['desinfektan_mobil_jenazah']:""));
+                    $covid19_status_cd          = validTeks(trim(isset($_POST['covid19_status_cd'])?$_POST['covid19_status_cd']:""));
+                    $nomor_kartu_t              = validTeks(trim(isset($_POST['nomor_kartu_t'])?$_POST['nomor_kartu_t']:""));
+                    $episodes1                  = validTeks(trim(isset($_POST['episodes1'])?$_POST['episodes1']:""));
+                    $episodes2                  = validTeks(trim(isset($_POST['episodes2'])?$_POST['episodes2']:""));
+                    $episodes3                  = validTeks(trim(isset($_POST['episodes3'])?$_POST['episodes3']:""));
+                    $episodes4                  = validTeks(trim(isset($_POST['episodes4'])?$_POST['episodes4']:""));
+                    $episodes5                  = validTeks(trim(isset($_POST['episodes5'])?$_POST['episodes5']:""));
+                    $episodes6                  = validTeks(trim(isset($_POST['episodes6'])?$_POST['episodes6']:""));
+                    $covid19_cc_ind             = validTeks(trim(isset($_POST['covid19_cc_ind'])?$_POST['covid19_cc_ind']:""));
                     $episodes                   = ($episodes1==0?"":"1;$episodes1#").($episodes2==0?"":"2;$episodes2#").($episodes3==0?"":"3;$episodes3#").($episodes4==0?"":"4;$episodes4#").($episodes5==0?"":"5;$episodes5#").($episodes6==0?"":"6;$episodes6#");  
                     $episodes                   = substr($episodes, 0, -1); 
                     

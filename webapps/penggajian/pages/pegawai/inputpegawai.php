@@ -1,6 +1,6 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
-        if(!strpos($_SERVER['REQUEST_URI'],"pages/pegawai/photo/")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
+        if(!strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages/pegawai/photo/")){
             exit(header("Location:../index.php"));
         }
     }
@@ -20,6 +20,9 @@
                     $_sql           = "SELECT `id`, `nik`, `nama`, `jk`, `jbtn`, `jnj_jabatan`, `departemen`, `bidang`, `stts_wp`, `stts_kerja`, `npwp`, `pendidikan`, `gapok`, `tmp_lahir`, `tgl_lahir`, `alamat`, `kota`, `mulai_kerja`, `ms_kerja`, `indexins`, `bpd`, `rekening`, `stts_aktif`, `wajibmasuk`, `pengurang`, `indek`, `mulai_kontrak`, `cuti_diambil`,`photo`,no_ktp,`kode_kelompok`, `kode_resiko`, `kode_emergency` FROM pegawai WHERE id='$id'";
                     $hasil          = bukaquery($_sql);
                     $baris          = mysqli_fetch_row($hasil);
+                    if(!$baris){
+                        $baris = array_fill(0,33,"");
+                    }
 
                     $id             = $baris[0];
                     $nik            = $baris[1];
@@ -570,36 +573,36 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $id             = validTeks4(str_replace("'","`",trim($_POST['id'])),11);
-                    $nik            = validTeks4(str_replace("'","`",trim($_POST['nik'])),20);
-                    $nik2           = validTeks4(str_replace("'","`",trim($_POST['nik2'])),20);
-                    $nama           = validTeks6(str_replace("'","`",trim($_POST['nama'])),50);
-                    $jk             = validTeks4(str_replace("'","`",trim($_POST['jk'])),10);
-                    $jbtn           = validTeks4(str_replace("'","`",trim($_POST['jbtn'])),25);
-                    $jnj_jabatan    = validTeks4(str_replace("'","`",trim($_POST['jnj_jabatan'])),5);
-                    $departemen     = validTeks4(str_replace("'","`",trim($_POST['departemen'])),4);
-                    $bidang         = validTeks4(str_replace("'","`", trim($_POST['bidang'])),15);
-                    $stts_wp        = validTeks4(trim($_POST['stts_wp']),5);
-                    $stts_kerja     = validTeks4(trim($_POST['stts_kerja']),3);
-                    $npwp           = validTeks4(trim($_POST['npwp']),15);
-                    $pendidikan     = validTeks6(str_replace("'","`",trim($_POST['pendidikan'])),80);
-                    $tmp_lahir      = validTeks4(str_replace("'","`",trim($_POST['tmp_lahir'])),20);
-                    $tgl_lahir      = validTeks4(trim($_POST['Thnlahir'])."-".trim($_POST['Blnlahir'])."-".trim($_POST['Tgllahir']),20);
-                    $alamat         = validTeks6(str_replace("'","`",trim($_POST['alamat'])),60);
-                    $kota           = validTeks4(str_replace("'","`",trim($_POST['kota'])),20);
-                    $mulai_kerja    = validTeks4(trim($_POST['ThnMulai'])."-".trim($_POST['BlnMulai'])."-".trim($_POST['TglMulai']),20);
-                    $ms_kerja       = validTeks7(str_replace("'","`",trim($_POST['ms_kerja'])),6);
-                    $indexins       = validTeks4(trim($_POST['indexins']),4);
-                    $bpd            = validTeks4(str_replace("'","`",trim($_POST['bpd'])),50);
-                    $rekening       = validTeks4(str_replace("'","`",trim($_POST['rekening'])),25);
-                    $stts_aktif     = validTeks4(trim($_POST['stts_aktif']),15);
-                    $wajibmasuk     = validangka(trim($_POST['wajibmasuk']));
-                    $kode_kelompok  = validTeks4(trim($_POST['kode_kelompok']),3);
-                    $kode_resiko    = validTeks4(trim($_POST['kode_resiko']),3);
-                    $kode_emergency = validTeks4(trim($_POST['kode_emergency']),3);
-                    $mulai_kontrak  = validTeks(trim($_POST['ThnKontrak'])."-".trim($_POST['BlnKontrak'])."-".trim($_POST['TglKontrak']));
+                    $id             = validTeks4(str_replace("'","`",trim(isset($_POST['id'])?$_POST['id']:"")),11);
+                    $nik            = validTeks4(str_replace("'","`",trim(isset($_POST['nik'])?$_POST['nik']:"")),20);
+                    $nik2           = validTeks4(str_replace("'","`",trim(isset($_POST['nik2'])?$_POST['nik2']:"")),20);
+                    $nama           = validTeks6(str_replace("'","`",trim(isset($_POST['nama'])?$_POST['nama']:"")),50);
+                    $jk             = validTeks4(str_replace("'","`",trim(isset($_POST['jk'])?$_POST['jk']:"")),10);
+                    $jbtn           = validTeks4(str_replace("'","`",trim(isset($_POST['jbtn'])?$_POST['jbtn']:"")),25);
+                    $jnj_jabatan    = validTeks4(str_replace("'","`",trim(isset($_POST['jnj_jabatan'])?$_POST['jnj_jabatan']:"")),5);
+                    $departemen     = validTeks4(str_replace("'","`",trim(isset($_POST['departemen'])?$_POST['departemen']:"")),4);
+                    $bidang         = validTeks4(str_replace("'","`", trim(isset($_POST['bidang'])?$_POST['bidang']:"")),15);
+                    $stts_wp        = validTeks4(trim(isset($_POST['stts_wp'])?$_POST['stts_wp']:""),5);
+                    $stts_kerja     = validTeks4(trim(isset($_POST['stts_kerja'])?$_POST['stts_kerja']:""),3);
+                    $npwp           = validTeks4(trim(isset($_POST['npwp'])?$_POST['npwp']:""),15);
+                    $pendidikan     = validTeks6(str_replace("'","`",trim(isset($_POST['pendidikan'])?$_POST['pendidikan']:"")),80);
+                    $tmp_lahir      = validTeks4(str_replace("'","`",trim(isset($_POST['tmp_lahir'])?$_POST['tmp_lahir']:"")),20);
+                    $tgl_lahir      = validTeks4(trim(isset($_POST['Thnlahir'])?$_POST['Thnlahir']:"")."-".trim(isset($_POST['Blnlahir'])?$_POST['Blnlahir']:"")."-".trim(isset($_POST['Tgllahir'])?$_POST['Tgllahir']:""),20);
+                    $alamat         = validTeks6(str_replace("'","`",trim(isset($_POST['alamat'])?$_POST['alamat']:"")),60);
+                    $kota           = validTeks4(str_replace("'","`",trim(isset($_POST['kota'])?$_POST['kota']:"")),20);
+                    $mulai_kerja    = validTeks4(trim(isset($_POST['ThnMulai'])?$_POST['ThnMulai']:"")."-".trim(isset($_POST['BlnMulai'])?$_POST['BlnMulai']:"")."-".trim(isset($_POST['TglMulai'])?$_POST['TglMulai']:""),20);
+                    $ms_kerja       = validTeks7(str_replace("'","`",trim(isset($_POST['ms_kerja'])?$_POST['ms_kerja']:"")),6);
+                    $indexins       = validTeks4(trim(isset($_POST['indexins'])?$_POST['indexins']:""),4);
+                    $bpd            = validTeks4(str_replace("'","`",trim(isset($_POST['bpd'])?$_POST['bpd']:"")),50);
+                    $rekening       = validTeks4(str_replace("'","`",trim(isset($_POST['rekening'])?$_POST['rekening']:"")),25);
+                    $stts_aktif     = validTeks4(trim(isset($_POST['stts_aktif'])?$_POST['stts_aktif']:""),15);
+                    $wajibmasuk     = validangka(trim(isset($_POST['wajibmasuk'])?$_POST['wajibmasuk']:""));
+                    $kode_kelompok  = validTeks4(trim(isset($_POST['kode_kelompok'])?$_POST['kode_kelompok']:""),3);
+                    $kode_resiko    = validTeks4(trim(isset($_POST['kode_resiko'])?$_POST['kode_resiko']:""),3);
+                    $kode_emergency = validTeks4(trim(isset($_POST['kode_emergency'])?$_POST['kode_emergency']:""),3);
+                    $mulai_kontrak  = validTeks(trim(isset($_POST['ThnKontrak'])?$_POST['ThnKontrak']:"")."-".trim(isset($_POST['BlnKontrak'])?$_POST['BlnKontrak']:"")."-".trim(isset($_POST['TglKontrak'])?$_POST['TglKontrak']:""));
                     $photo          = "pages/pegawai/photo/".(isset($_FILES['photo']['name'])?namaUploadAcak($_FILES['photo']['name']):"");
-                    $no_ktp         = validTeks(trim($_POST['no_ktp']));
+                    $no_ktp         = validTeks(trim(isset($_POST['no_ktp'])?$_POST['no_ktp']:""));
                     $tanpaphoto     = ($action=="UBAH")&&($photo=="pages/pegawai/photo/");
                     if($tanpaphoto||(strtolower(substr($photo,-4))==".jpg")||(strtolower(substr($photo,-5))==".jpeg")){
                         if($tanpaphoto||($_FILES['photo']['type'] == 'image/jpeg')||($_FILES['photo']['type'] == 'image/jpg')){

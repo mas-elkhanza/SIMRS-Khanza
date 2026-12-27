@@ -1,6 +1,6 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
-        if(!strpos($_SERVER['REQUEST_URI'],"pages/riwayatsuratperingatan/berkas/")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
+        if(!strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages/riwayatsuratperingatan/berkas/")){
             exit(header("Location:../index.php"));
         }
     }
@@ -17,14 +17,17 @@
             $_sql               = "SELECT pegawai.nik,pegawai.nama FROM pegawai where pegawai.id='$id'";
             $hasil              = bukaquery($_sql);
             $baris              = mysqli_fetch_row($hasil);   
+            if(!$baris){
+                $baris = array_fill(0,3,"");
+            }
             $_sqlnext         	= "SELECT pegawai.id FROM pegawai WHERE pegawai.id>'$id' order by pegawai.id asc limit 1";
             $hasilnext        	= bukaquery($_sqlnext);
             $barisnext        	= mysqli_fetch_row($hasilnext);
-            @$next              = $barisnext[0];
+            $next              = isset($barisnext[0])?$barisnext[0]:0;
             $_sqlprev         	= "SELECT pegawai.id FROM pegawai WHERE pegawai.id<'$id' order by pegawai.id desc limit 1";
             $hasilprev        	= bukaquery($_sqlprev);
             $barisprev        	= mysqli_fetch_row($hasilprev);
-            @$prev              = $barisprev[0];
+            $prev              = isset($barisprev[0])?$barisprev[0]:0;
             if(empty($prev)){
                 $prev = $next;
             }
@@ -88,10 +91,10 @@
         <?php
             $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
             if (isset($BtnSimpan)) {
-                $id                 = validTeks(trim($_POST['id']));
-                $jenis              = validTeks(trim($_POST['jenis']));
-                $nama_peringatan   = validTeks(trim($_POST['nama_peringatan']));
-                $tanggal            = validTeks(trim($_POST['ThnPeringatan'])."-".trim($_POST['BlnPeringatan'])."-".trim($_POST['TglPeringatan']));
+                $id                 = validTeks(trim(isset($_POST['id'])?$_POST['id']:""));
+                $jenis              = validTeks(trim(isset($_POST['jenis'])?$_POST['jenis']:""));
+                $nama_peringatan   = validTeks(trim(isset($_POST['nama_peringatan'])?$_POST['nama_peringatan']:""));
+                $tanggal            = validTeks(trim(isset($_POST['ThnPeringatan'])?$_POST['ThnPeringatan']:"")."-".trim(isset($_POST['BlnPeringatan'])?$_POST['BlnPeringatan']:"")."-".trim(isset($_POST['TglPeringatan'])?$_POST['TglPeringatan']:""));
                 $dokumen            = "pages/riwayatsuratperingatan/berkas/".(isset($_FILES['dokumen']['name'])?namaUploadAcak($_FILES['dokumen']['name']):"");
                 if ((!empty($id))&&(!empty($jenis))&&(!empty($nama_peringatan))) {
                     switch($action) {
@@ -177,7 +180,7 @@
     <?php
         if ($action=="HAPUS") {
             try {
-                $kondisihapus = "id ='".validTeks($_GET['id'])."' and tanggal ='".validTeks($_GET['tanggal'])."' and nama_peringatan ='".validTeks($_GET['nama_peringatan'])."'";
+                $kondisihapus = "id ='".validTeks(isset($_GET['id'])?$_GET['id']:"")."' and tanggal ='".validTeks(isset($_GET['tanggal'])?$_GET['tanggal']:"")."' and nama_peringatan ='".validTeks(isset($_GET['nama_peringatan'])?$_GET['nama_peringatan']:"")."'";
                 $filehapus    = getOne("select riwayat_surat_peringatan.berkas from riwayat_surat_peringatan where $kondisihapus");
                 Hapus(" riwayat_surat_peringatan ",$kondisihapus,"?act=InputRiwayatSuratPeringatan&action=TAMBAH&id=$id");
                 if((!empty($filehapus))&&is_file($filehapus)){

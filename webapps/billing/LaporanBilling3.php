@@ -14,10 +14,10 @@
         $usere      = trim(isset($_GET['usere']))?trim($_GET['usere']):NULL;
         $passwordte = trim(isset($_GET['passwordte']))?trim($_GET['passwordte']):NULL;
         if((USERHYBRIDWEB===$usere)&&(PASHYBRIDWEB===$passwordte)){
-            $petugas        = validTeks4(str_replace("_"," ",$_GET['petugas']),20); 
-            $tanggal        = validTeks4(str_replace("_"," ",$_GET['tanggal']),20);
+            $petugas        = validTeks4(str_replace("_"," ",(isset($_GET['petugas'])?$_GET['petugas']:"")),20); 
+            $tanggal        = validTeks4(str_replace("_"," ",(isset($_GET['tanggal'])?$_GET['tanggal']:"")),20);
             reportsqlinjection(); 
-            $nonota         = str_replace(": ","",getOne("select temp2 from temporary_bayar_ranap where temp1='No.Nota'"));
+            $nonota         = str_replace(": ","",(string)getOne("select temp2 from temporary_bayar_ranap where temp1='No.Nota'"));
             $norawat        = getOne("select no_rawat from nota_inap where no_nota='$nonota'");
             $kodecarabayar  = getOne("select kd_pj from reg_periksa where no_rawat='$norawat'");
             $carabayar      = getOne("select png_jawab from penjab where kd_pj='$kodecarabayar'");
@@ -65,7 +65,7 @@
                                     <td padding='0' width='18%'><font color='111111' size='1'  face='Tahoma'>".str_replace("  ","&nbsp;&nbsp;",$inapdrpasien[0])."</td> 
                                     <td padding='0' width='40%' colspan='3'><font color='111111' size='1'  face='Tahoma'>$inapdrpasien[1]</td>              
                                  </tr>";  
-                       }else if($z>6){
+                       }else{
                                              if(empty($inapdrpasien[6])&&empty($inapdrpasien[0])){
                                                      echo "<tr class='isi12' padding='0'>
                                     <td padding='0' width='18%'><font color='111111' size='1'  face='Tahoma'>".str_replace("   ","&nbsp;&nbsp;",$inapdrpasien[0])."</td> 

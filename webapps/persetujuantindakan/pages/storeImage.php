@@ -6,7 +6,7 @@
     if(!isset($_SESSION['ses_admin_persetujuantindakan'])){
         exit(header("Location:../index.php"));
     }
-    $nopernyataan           = validTeks4($_POST["nopernyataan"],20);
+    $nopernyataan           = validTeks4((isset($_POST["nopernyataan"])?$_POST["nopernyataan"]:""),20);
     $tindakan_konfirmasi          = "false";
     $diagnosa_konfirmasi          = "false";
     $indikasi_tindakan_konfirmasi = "false";
@@ -53,7 +53,7 @@
         $biaya_konfirmasi = "true";
     }
     
-    $pilihansetuju  = validTeks4($_POST["pilihansetuju"],20);
+    $pilihansetuju  = validTeks4((isset($_POST["pilihansetuju"])?$_POST["pilihansetuju"]:""),20);
     $img            = isset($_POST["image"])?$_POST["image"]:"";
     $folderPath     = "upload/";
     $image_parts    = explode(";base64,", $img);

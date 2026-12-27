@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
 ?>
@@ -44,28 +44,20 @@
             <?php
                 $BtnSimpan = isset($_POST['BtnSimpan'])? $_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {                    
-                    $bulan     = validTeks(trim(isset($_POST['bulan'])) ? trim($_POST['bulan']):"01");
-                    $bln_leng  = validTeks(strlen(trim($_POST['bulan'])));
-                    if ($bln_leng==1){
-                        $bulan="0".$bulan;
+                    $bulan     = intval(isset($_POST['bulan'])?$_POST['bulan']:1);
+                    $tahun     = intval(isset($_POST['tahun'])?$_POST['tahun']:date("Y"));
+                    if(($bulan<1)||($bulan>12)||($tahun<1900)||($tahun>9999)){
+                        $bulan = date("m");
+                        $tahun = date("Y");
                     }
-                    $tahun     = validTeks(trim(isset($_POST['tahun']))?trim($_POST['tahun']):"2022");
+                    $bulan     = sprintf("%02d",$bulan);
                     $jumHari   = cal_days_in_month(CAL_GREGORIAN,$bulan,$tahun);
-                    $date1     = "01-".$bulan."-".$tahun;
-                    $date2     = $jumHari."-".$bulan."-".$tahun;
-                    $pecahTgl1 = explode("-", $date1);
-                    $tgl1      = $pecahTgl1[0];
-                    $bln1      = $pecahTgl1[1];
-                    $thn1      = $pecahTgl1[2];
-                    $i         = 0;
                     $sum       = 0;
-                    do{
-                        $tanggal = date("d-m-Y", mktime(0, 0, 0, $bln1, $tgl1+$i, $thn1));
-                        if (date("w", mktime(0, 0, 0, $bln1, $tgl1+$i, $thn1)) == 0){
+                    for($hari=1;$hari<=$jumHari;$hari++){
+                        if(date("w",mktime(0,0,0,$bulan,$hari,$tahun))==0){
                             $sum++;
                         }
-                        $i++;
-                    }while ($tanggal != $date2);
+                    }
                     $selisihhari=$jumHari-$sum;
                     if ((isset($tahun))&&(isset($bulan))) {
                         switch($action) {
@@ -160,9 +152,9 @@
                 }
 
                 if (isset($BtnSimpan2)) {                   
-                    $tanggal2    = validTeks(trim($_POST['tanggal2']));
+                    $tanggal2    = validTeks(trim(isset($_POST['tanggal2'])?$_POST['tanggal2']:""));
                     $tgl         = $tahun2."-".$bulan2."-".$tanggal2;
-                    $ktg         = validTeks(trim($_POST['ktg']));
+                    $ktg         = validTeks(trim(isset($_POST['ktg'])?$_POST['ktg']:""));
                     if ((isset($tahun2))&&(isset($bulan2))&&(isset($tanggal2))) {
                         switch($action) {
                             case "TAMBAH":
@@ -246,7 +238,7 @@
             }
             if ($action=="HAPUS2") {
                 try {
-                    Hapus(" set_hari_libur "," tanggal ='".validTeks($_GET['tanggal3'])."' ","?act=InputTahun&action=TAMBAH&bulan=$bulan&tahun=$tahun");
+                    Hapus(" set_hari_libur "," tanggal ='".validTeks(isset($_GET['tanggal3'])?$_GET['tanggal3']:"")."' ","?act=InputTahun&action=TAMBAH&bulan=$bulan&tahun=$tahun");
                 } catch(mysqli_sql_exception $e) {
                     echo "<b style='color:red'>Gagal menghapus</b>";
                 }

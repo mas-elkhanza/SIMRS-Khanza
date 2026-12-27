@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
 
@@ -336,9 +336,9 @@
                                 $baris9 = isset($baris["rk_ksid"])?array($baris["rk_ksid"],$baris["rk_ksjml"],$baris["rk_ksbsr"]):null;
                                 $ks   = isset($baris9[1])?$baris9[1]:0;
                                 $bsrkasift=isset($baris9[2])?$baris9[2]:0;
-                                if(isset($baris9[1])!=0){
+                                if(isset($baris9[1])){
                                     $ks=$baris9[1];
-                                }else if(isset($baris9[1])==0){
+                                }else{
                                     $ks=$ttln;
                                 }
                                 $ttlkasift=$ks*$bsrkasift;

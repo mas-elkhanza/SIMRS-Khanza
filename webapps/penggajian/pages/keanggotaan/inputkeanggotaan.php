@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
 ?>
@@ -25,17 +25,20 @@
                 $_sql2      = "SELECT pegawai.nik,pegawai.nama FROM pegawai where pegawai.id='$id'";
                 $hasil2     = bukaquery($_sql2);
                 $baris2     = mysqli_fetch_row($hasil2);
+                if(!$baris2){
+                    $baris2 = array_fill(0,2,"");
+                }
                 echo"<input type=hidden name=id  value=$id><input type=hidden name=action value=$action>";
 
                 $_sqlnext   = "SELECT pegawai.id FROM pegawai WHERE pegawai.id>'$id' order by pegawai.id asc limit 1";
                 $hasilnext  = bukaquery($_sqlnext);
                 $barisnext  = mysqli_fetch_row($hasilnext);
-                @$next      = $barisnext[0];
+                $next      = isset($barisnext[0])?$barisnext[0]:0;
 
                 $_sqlprev   = "SELECT pegawai.id FROM pegawai WHERE pegawai.id<'$id' order by pegawai.id desc limit 1";
                 $hasilprev  = bukaquery($_sqlprev);
                 $barisprev  = mysqli_fetch_row($hasilprev);
-                @$prev      = $barisprev[0];
+                $prev      = isset($barisprev[0])?$barisprev[0]:0;
 
                 if(empty($prev)){
                     $prev=$next;
@@ -114,10 +117,10 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $id        = validTeks(trim($_POST['id']));
-                    $koperasi  = validTeks(trim($_POST['koperasi']));
-                    $jamsostek = validTeks(trim($_POST['jamsostek']));
-                    $bpjs      = validTeks(trim($_POST['bpjs']));
+                    $id        = validTeks(trim(isset($_POST['id'])?$_POST['id']:""));
+                    $koperasi  = validTeks(trim(isset($_POST['koperasi'])?$_POST['koperasi']:""));
+                    $jamsostek = validTeks(trim(isset($_POST['jamsostek'])?$_POST['jamsostek']:""));
+                    $bpjs      = validTeks(trim(isset($_POST['bpjs'])?$_POST['bpjs']:""));
                     if ((!empty($id))&&(!empty($koperasi))&&(!empty($jamsostek))&&(!empty($bpjs))) {
                         switch($action) {
                             case "TAMBAH":
@@ -134,7 +137,7 @@
                                 break;
                             case "UBAH":
                                 try {
-                                    Ubah(" keanggotaan "," koperasi='$koperasi',jamsostek='$jamsostek',bpjs='$bpjs' WHERE id='".validTeks($_GET['id'])."' "," Keanggotaan ");
+                                    Ubah(" keanggotaan "," koperasi='$koperasi',jamsostek='$jamsostek',bpjs='$bpjs' WHERE id='".validTeks(isset($_GET['id'])?$_GET['id']:"")."' "," Keanggotaan ");
                                     echo"<html><head><title></title><meta http-equiv='refresh' content='2;URL=?act=InputKeanggotaan&id=$id'></head><body></body></html>";
                                 } catch(mysqli_sql_exception $e) {
                                     echo "<b style='color:red'>Gagal mengubah</b>";

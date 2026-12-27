@@ -40,7 +40,7 @@
              <tr>
              <td>
             ";
-        $id=validTeks($_GET['id']);
+        $id=validTeks((isset($_GET['id'])?$_GET['id']:""));
         
         $_sql = "select pegawai.id,pegawai.nik,pegawai.nama,pegawai.jbtn,pegawai.pendidikan,pegawai.mulai_kerja,pegawai.wajibmasuk,departemen.nama as departemen,
                 kelompok_jabatan.indek as indekkelompok,resiko_kerja.indek as indekresiko,emergency_index.indek as indekemergency,jnj_jabatan.nama as jnj_jabatan,
@@ -266,9 +266,9 @@
                             $baris9   = mysqli_fetch_row($hasil9);
                             $ks   = isset($baris9[1])?$baris9[1]:0;
                                 $bsrkasift=isset($baris9[2])?$baris9[2]:0;
-                                if(isset($baris9[1])!=0){
+                                if(isset($baris9[1])){
                                     $ks=$baris9[1];
-                                }else if(isset($baris9[1])==0){
+                                }else{
                                     $ks=$ttln;
                                 }
                             $ttlkasift=$ks*$bsrkasift;
@@ -616,28 +616,28 @@
 				}
                             
                                 
-                                 if(isset($baris27[0])!=0){
+                                 if(isset($baris27[0])){
                                      echo"
                                       <TR class='isi6'>
                                          <TD width='130px'>Pembagian Akte</TD><td width='3px'>:</td><td width='140px'>".formatDuit($baris27[0])."</td>
 				      </TR>";
                                  }
                                  
-                                 if(isset($baris28[0])!=0){
+                                 if(isset($baris28[0])){
                                      echo"
                                       <TR class='isi6'>
                                          <TD width='130px'>Pembagian Resume</TD><td width='3px'>:</td><td width='140px'>".formatDuit($baris28[0])."</td>
 				      </TR>";
                                  }
                                  
-                                 if(isset($baris29[0])!=0){
+                                 if(isset($baris29[0])){
                                      echo"
                                       <TR class='isi6'>
                                          <TD width='130px'>Pembagian Tuslah</TD><td width='3px'>:</td><td width='140px'>".formatDuit($baris29[0])."</td>
 				      </TR>";
                                  }
                                  
-                                 if(isset($baris31[0])!=0){
+                                 if(isset($baris31[0])){
                                      echo"
                                       <TR class='isi6'>
                                          <TD width='130px'>Pembagian Warung</TD><td width='3px'>:</td><td width='140px'>".formatDuit($baris31[0])."</td>

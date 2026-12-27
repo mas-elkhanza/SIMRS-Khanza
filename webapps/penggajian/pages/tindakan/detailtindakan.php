@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
 ?>
@@ -57,10 +57,10 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-		    $id        = validTeks(trim($_POST['id']));
-                    $nama      = validTeks(trim($_POST['nama']));
-                    $jm        = validangka(trim($_POST['jm']));
-                    $jns       = validTeks(trim($_POST['jns']));
+		    $id        = validTeks(trim(isset($_POST['id'])?$_POST['id']:""));
+                    $nama      = validTeks(trim(isset($_POST['nama'])?$_POST['nama']:""));
+                    $jm        = validangka(trim(isset($_POST['jm'])?$_POST['jm']:""));
+                    $jns       = validTeks(trim(isset($_POST['jns'])?$_POST['jns']:""));
                     if ((isset($nama))&&(isset($jm))) {
                         switch($action) {
                             case "TAMBAH":
@@ -132,7 +132,7 @@
         <?php
             if ($action=="HAPUS") {
                 try {
-                    Hapus(" master_tindakan "," id ='".validTeks($_GET['id'])."' ","?act=DetailTindakan&action=TAMBAH&nama=$nama");
+                    Hapus(" master_tindakan "," id ='".validTeks(isset($_GET['id'])?$_GET['id']:"")."' ","?act=DetailTindakan&action=TAMBAH&nama=$nama");
                 } catch(mysqli_sql_exception $e) {
                     echo "<b style='color:red'>Gagal menghapus</b>";
                 }

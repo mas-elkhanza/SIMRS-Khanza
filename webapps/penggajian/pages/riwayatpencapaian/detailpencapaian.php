@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
 ?><div id="post">
@@ -18,11 +18,11 @@
                 $_sqlnext           = "SELECT pegawai.id FROM pegawai WHERE pegawai.id>'$id' order by pegawai.id asc limit 1";
                 $hasilnext          = bukaquery($_sqlnext);
                 $barisnext          = mysqli_fetch_row($hasilnext);
-                @$next              = $barisnext[0];
+                $next              = isset($barisnext[0])?$barisnext[0]:0;
                 $_sqlprev           = "SELECT pegawai.id FROM pegawai WHERE pegawai.id<'$id' order by pegawai.id desc limit 1";
                 $hasilprev          = bukaquery($_sqlprev);
                 $barisprev          = mysqli_fetch_row($hasilprev);
-                @$prev              = $barisprev[0];
+                $prev              = isset($barisprev[0])?$barisprev[0]:0;
                 if(empty($next)){
                     $next=$prev;
                 }
@@ -93,11 +93,11 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $id                 = validTeks(trim($_POST['id']));
-                    $tahun              = validTeks(trim($_POST['tahun']));
-                    $bulan              = validTeks(trim($_POST['bulan']));
-                    $kode_pencapaian    = validTeks(trim($_POST['kode_pencapaian']));
-                    $keterangan         = validTeks(trim($_POST['keterangan']));
+                    $id                 = validTeks(trim(isset($_POST['id'])?$_POST['id']:""));
+                    $tahun              = validTeks(trim(isset($_POST['tahun'])?$_POST['tahun']:""));
+                    $bulan              = validTeks(trim(isset($_POST['bulan'])?$_POST['bulan']:""));
+                    $kode_pencapaian    = validTeks(trim(isset($_POST['kode_pencapaian'])?$_POST['kode_pencapaian']:""));
+                    $keterangan         = validTeks(trim(isset($_POST['keterangan'])?$_POST['keterangan']:""));
                     if ((isset($id))&&(isset($kode_pencapaian))) {
                         switch($action) {
                             case "TAMBAH":
@@ -166,7 +166,7 @@
         <?php
             if ($action=="HAPUS") {
                 try {
-                    Hapus(" pencapaian_kinerja_pegawai "," id ='".validTeks($_GET['id'])."' and tahun ='".validTeks($_GET['tahun'])."' and bulan ='".validTeks($_GET['bulan'])."' and kode_pencapaian ='".validTeks($_GET['kode_pencapaian'])."'","?act=InputRiwayatPencapaian&action=TAMBAH&id=$id");
+                    Hapus(" pencapaian_kinerja_pegawai "," id ='".validTeks(isset($_GET['id'])?$_GET['id']:"")."' and tahun ='".validTeks(isset($_GET['tahun'])?$_GET['tahun']:"")."' and bulan ='".validTeks(isset($_GET['bulan'])?$_GET['bulan']:"")."' and kode_pencapaian ='".validTeks(isset($_GET['kode_pencapaian'])?$_GET['kode_pencapaian']:"")."'","?act=InputRiwayatPencapaian&action=TAMBAH&id=$id");
                 } catch(mysqli_sql_exception $e) {
                     echo "<b style='color:red'>Gagal menghapus</b>";
                 }

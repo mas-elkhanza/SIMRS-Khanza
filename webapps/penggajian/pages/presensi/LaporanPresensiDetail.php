@@ -24,10 +24,13 @@
         }else{
             $bulan    = $bulan;
         }
-        $id           = validTeks($_GET['id']);
+        $id           = validTeks((isset($_GET['id'])?$_GET['id']:""));
         $_sqlc        = "SELECT pegawai.nik,pegawai.nama FROM pegawai where pegawai.id='$id'";
         $hasilc       = bukaquery($_sqlc);
         $barisc       = mysqli_fetch_row($hasilc);
+        if(!$barisc){
+            $barisc = array_fill(0,2,"");
+        }
         $_sql         = "SELECT presensi.tgl,presensi.id,presensi.jns,presensi.lembur from presensi where presensi.id='$id' and presensi.tgl like '%".$tahun."-".$bulan."%' ORDER BY presensi.tgl ASC ";
         $hasil        = bukaquery($_sql);
         $jumlah       = mysqli_num_rows($hasil);

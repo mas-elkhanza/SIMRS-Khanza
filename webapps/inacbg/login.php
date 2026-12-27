@@ -11,12 +11,13 @@
             ini_set("session.cookie_samesite","Lax");
             session_start();
             $_SESSION['ses_admin_casemix']="admin";
-            $codernik= validTeks4($_GET['codernik'],30);
-            if(($_GET['page']=="KlaimBaruOtomatis")){
+            $codernik= validTeks4((isset($_GET['codernik'])?$_GET['codernik']:""),30);
+            $page    = isset($_GET['page'])?$_GET['page']:"";
+            if(($page=="KlaimBaruOtomatis")){
                 $url = "index.php?act=KlaimBaruOtomatis&codernik=".$codernik;	
-            }else if(($_GET['page']=="KlaimBaruManual")){
+            }else if(($page=="KlaimBaruManual")){
                 $url = "index.php?act=KlaimBaruManual&action=no&codernik=".$codernik;	
-            }else if(($_GET['page']=="KlaimBaruManual2")){
+            }else if(($page=="KlaimBaruManual2")){
                 $url = "index.php?act=KlaimBaruManual2&action=no&codernik=".$codernik;	
             }                 		
         }else{

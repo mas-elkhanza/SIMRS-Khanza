@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
     
@@ -75,32 +75,32 @@
                                     echo "<tr>
                                             <td valign='top' align='center'></td>
                                             <td valign='top'>".$rsquerydetailperiksalab["Pemeriksaan"]."</td>
-                                            <td valign='top' style='color:#0000FF'>".str_replace(array("\r\n","\r","\n","\\r","\\n","\\r\\n"),"<br/>",str_replace(">","&gt;",str_replace("<","&lt;",$rsquerydetailperiksalab["nilai"])))." ".$rsquerydetailperiksalab["satuan"]."</td>
-                                            <td valign='top'>".str_replace(array("\r\n","\r","\n","\\r","\\n","\\r\\n"),"<br/>",str_replace(">","&gt;",str_replace("<","&lt;",$rsquerydetailperiksalab["nilai_rujukan"])))."</td>
+                                            <td valign='top' style='color:#0000FF'>".str_replace(array("\r\n","\r","\n","\\r\\n","\\r","\\n"),"<br/>",str_replace(">","&gt;",str_replace("<","&lt;",$rsquerydetailperiksalab["nilai"])))." ".$rsquerydetailperiksalab["satuan"]."</td>
+                                            <td valign='top'>".str_replace(array("\r\n","\r","\n","\\r\\n","\\r","\\n"),"<br/>",str_replace(">","&gt;",str_replace("<","&lt;",$rsquerydetailperiksalab["nilai_rujukan"])))."</td>
                                           </tr>"; 
                                     break;
                                 case "h":
                                     echo "<tr>
                                             <td valign='top' align='center'></td>
                                             <td valign='top'>".$rsquerydetailperiksalab["Pemeriksaan"]."</td>
-                                            <td valign='top' style='color:#FF0000'>".str_replace(array("\r\n","\r","\n","\\r","\\n","\\r\\n"),"<br/>",str_replace(">","&gt;",str_replace("<","&lt;",$rsquerydetailperiksalab["nilai"])))." ".$rsquerydetailperiksalab["satuan"]."</td>
-                                            <td valign='top'>".str_replace(array("\r\n","\r","\n","\\r","\\n","\\r\\n"),"<br/>",str_replace(">","&gt;",str_replace("<","&lt;",$rsquerydetailperiksalab["nilai_rujukan"])))."</td>
+                                            <td valign='top' style='color:#FF0000'>".str_replace(array("\r\n","\r","\n","\\r\\n","\\r","\\n"),"<br/>",str_replace(">","&gt;",str_replace("<","&lt;",$rsquerydetailperiksalab["nilai"])))." ".$rsquerydetailperiksalab["satuan"]."</td>
+                                            <td valign='top'>".str_replace(array("\r\n","\r","\n","\\r\\n","\\r","\\n"),"<br/>",str_replace(">","&gt;",str_replace("<","&lt;",$rsquerydetailperiksalab["nilai_rujukan"])))."</td>
                                           </tr>"; 
                                     break;
                                 case "t":
                                     echo "<tr>
                                             <td valign='top' align='center'></td>
                                             <td valign='top'>".$rsquerydetailperiksalab["Pemeriksaan"]."</td>
-                                            <td valign='top'><b>".str_replace(array("\r\n","\r","\n","\\r","\\n","\\r\\n"),"<br/>",str_replace(">","&gt;",str_replace("<","&lt;",$rsquerydetailperiksalab["nilai"])))." ".$rsquerydetailperiksalab["satuan"]."</b></td>
-                                            <td valign='top'>".str_replace(array("\r\n","\r","\n","\\r","\\n","\\r\\n"),"<br/>",str_replace(">","&gt;",str_replace("<","&lt;",$rsquerydetailperiksalab["nilai_rujukan"])))."</td>
+                                            <td valign='top'><b>".str_replace(array("\r\n","\r","\n","\\r\\n","\\r","\\n"),"<br/>",str_replace(">","&gt;",str_replace("<","&lt;",$rsquerydetailperiksalab["nilai"])))." ".$rsquerydetailperiksalab["satuan"]."</b></td>
+                                            <td valign='top'>".str_replace(array("\r\n","\r","\n","\\r\\n","\\r","\\n"),"<br/>",str_replace(">","&gt;",str_replace("<","&lt;",$rsquerydetailperiksalab["nilai_rujukan"])))."</td>
                                           </tr>"; 
                                     break;
                                 default:
                                     echo "<tr>
                                             <td valign='top' align='center'></td>
                                             <td valign='top'>".$rsquerydetailperiksalab["Pemeriksaan"]."</td>
-                                            <td valign='top'>".str_replace(array("\r\n","\r","\n","\\r","\\n","\\r\\n"),"<br/>",str_replace(">","&gt;",str_replace("<","&lt;",$rsquerydetailperiksalab["nilai"])))." ".$rsquerydetailperiksalab["satuan"]."</td>
-                                            <td valign='top'>".str_replace(array("\r\n","\r","\n","\\r","\\n","\\r\\n"),"<br/>",str_replace(">","&gt;",str_replace("<","&lt;",$rsquerydetailperiksalab["nilai_rujukan"])))."</td>
+                                            <td valign='top'>".str_replace(array("\r\n","\r","\n","\\r\\n","\\r","\\n"),"<br/>",str_replace(">","&gt;",str_replace("<","&lt;",$rsquerydetailperiksalab["nilai"])))." ".$rsquerydetailperiksalab["satuan"]."</td>
+                                            <td valign='top'>".str_replace(array("\r\n","\r","\n","\\r\\n","\\r","\\n"),"<br/>",str_replace(">","&gt;",str_replace("<","&lt;",$rsquerydetailperiksalab["nilai_rujukan"])))."</td>
                                           </tr>"; 
                             }
                         }

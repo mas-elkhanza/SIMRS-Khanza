@@ -6,8 +6,6 @@
  header("Cache-Control: post-check=0, pre-check=0", false);
  header("Pragma: no-cache"); // HTTP/1.0
  date_default_timezone_set("Asia/Bangkok");
- $tanggal= mktime(date("m"),date("d"),date("Y"));
- $jam=date("H:i");
 ?>
  <div class="col s12 row">
             <div class="col s7">

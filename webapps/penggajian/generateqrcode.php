@@ -3,7 +3,9 @@
     include '../phpqrcode/qrlib.php'; 
     
     $kodedokter = validTeks(str_replace("_"," ",(isset($_GET['kodedokter'])?$_GET['kodedokter']:"")));
-    $nmdokter   = empty($kodedokter)?"":getOne("select dokter.nm_dokter from dokter where dokter.kd_dokter='$kodedokter'");
+    $usere      = isset($_GET['usere'])?$_GET['usere']:NULL;
+    $passwordte = isset($_GET['passwordte'])?$_GET['passwordte']:NULL;
+    $nmdokter   = ((USERHYBRIDWEB!==$usere)||(PASHYBRIDWEB!==$passwordte)||empty($kodedokter))?"":getOne("select dokter.nm_dokter from dokter where dokter.kd_dokter='$kodedokter'");
     if(!empty($nmdokter)){
         $PNG_TEMP_DIR   = dirname(__FILE__).DIRECTORY_SEPARATOR.'temp'.DIRECTORY_SEPARATOR;
         $PNG_WEB_DIR    = 'temp/';

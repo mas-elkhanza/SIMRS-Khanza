@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
 
@@ -19,15 +19,18 @@
             <?php
                 $action            = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $pendapatan_tuslah = validangka(str_replace("_"," ",isset($_GET['pendapatan_tuslah']))?str_replace("_"," ",$_GET['pendapatan_tuslah']):NULL);
-                if($action == "TAMBAH"){
+                if($action != "UBAH"){
                     $persen_rs         = "";
 		    $bagian_rs         = "";
                     $persen_kry        = "";
 		    $bagian_kry        = "";
-                }else if($action == "UBAH"){
+                }else{
                     $_sql              = "SELECT set_tuslah.pendapatan_tuslah,set_tuslah.persen_rs,set_tuslah.bagian_rs,set_tuslah.persen_kry,set_tuslah.bagian_kry FROM set_tuslah WHERE set_tuslah.tahun='$tahun' and set_tuslah.bulan='$bulan'";
                     $hasil             = bukaquery($_sql);
                     $baris             = mysqli_fetch_row($hasil);
+                    if(!$baris){
+                        $baris = array_fill(0,5,"");
+                    }
                     $pendapatan_tuslah = $baris[0];
                     $persen_rs         = $baris[1];
 		    $bagian_rs         = $baris[2];
@@ -63,12 +66,12 @@
             <?php
                 $BtnSimpan = isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $pendapatan_tuslah  = trim($_POST['pendapatan_tuslah']);
+                    $pendapatan_tuslah  = trim(isset($_POST['pendapatan_tuslah'])?$_POST['pendapatan_tuslah']:"");
                     $pendapatan_tuslah  = validangka($pendapatan_tuslah);
-                    $persen_rs          = trim($_POST['persen_rs']);
+                    $persen_rs          = trim(isset($_POST['persen_rs'])?$_POST['persen_rs']:"");
                     $persen_rs          = validangka($persen_rs);
 		    $bagian_rs          = ($persen_rs/100)*$pendapatan_tuslah;
-                    $persen_kry         = trim($_POST['persen_kry']);
+                    $persen_kry         = trim(isset($_POST['persen_kry'])?$_POST['persen_kry']:"");
                     $persen_kry         = validangka($persen_kry);
 		    $bagian_kry         = ($persen_kry/100)*$pendapatan_tuslah;
                     if (isset($pendapatan_tuslah)) {

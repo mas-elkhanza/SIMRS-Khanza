@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
 ?>
@@ -28,15 +28,15 @@
             if (isset($BtnCari)) {    
                     $keyword        =isset($_POST['keyword'])?trim($_POST['keyword']):NULL;
                     $keyword        = validTeks4($keyword,20);
-                    $tahunawal      = validTeks4(trim($_POST['tahunawal']),4);
-                    $bulanawal      = validTeks4(trim($_POST['bulanawal']),2);
-                    $tanggalawal    = validTeks4(trim($_POST['tanggalawal']),2);
-                    $tahunakhir     = validTeks4(trim($_POST['tahunakhir']),4);
-                    $bulanakhir     = validTeks4(trim($_POST['bulanakhir']),2);
-                    $tanggalakhir   = validTeks4(trim($_POST['tanggalakhir']),2);
-                    $codernik       = validTeks4(trim($_POST['codernik']),30); 
-                    $carabayar      = validTeks4((str_replace("_"," ",isset($_POST['carabayar']))?str_replace("_"," ",trim($_POST['carabayar'])):NULL),40);
-                    $statuskirim    = validTeks4((str_replace("_"," ",isset($_POST['statuskirim']))?str_replace("_"," ",trim($_POST['statuskirim'])):NULL),40);
+                    $tahunawal      = validTeks4(trim(isset($_POST['tahunawal'])?$_POST['tahunawal']:""),4);
+                    $bulanawal      = validTeks4(trim(isset($_POST['bulanawal'])?$_POST['bulanawal']:""),2);
+                    $tanggalawal    = validTeks4(trim(isset($_POST['tanggalawal'])?$_POST['tanggalawal']:""),2);
+                    $tahunakhir     = validTeks4(trim(isset($_POST['tahunakhir'])?$_POST['tahunakhir']:""),4);
+                    $bulanakhir     = validTeks4(trim(isset($_POST['bulanakhir'])?$_POST['bulanakhir']:""),2);
+                    $tanggalakhir   = validTeks4(trim(isset($_POST['tanggalakhir'])?$_POST['tanggalakhir']:""),2);
+                    $codernik       = validTeks4(trim(isset($_POST['codernik'])?$_POST['codernik']:""),30); 
+                    $carabayar      = validTeks4((str_replace("_"," ",isset($_POST['carabayar']))?str_replace("_"," ",trim(isset($_POST['carabayar'])?$_POST['carabayar']:"")):NULL),40);
+                    $statuskirim    = validTeks4((str_replace("_"," ",isset($_POST['statuskirim']))?str_replace("_"," ",trim(isset($_POST['statuskirim'])?$_POST['statuskirim']:"")):NULL),40);
             }
             if(empty($tahunawal)){
                 $tahunawal=date('Y');
@@ -58,7 +58,10 @@
             }
             $_sql = "select reg_periksa.no_reg,reg_periksa.no_rawat,reg_periksa.tgl_registrasi,reg_periksa.jam_reg,
                     reg_periksa.kd_dokter,dokter.nm_dokter,reg_periksa.no_rkm_medis,pasien.nm_pasien,if(pasien.jk='L','Laki-Laki','Perempuan') as jk,pasien.umur,poliklinik.nm_poli,
-                    reg_periksa.p_jawab,reg_periksa.almt_pj,reg_periksa.hubunganpj,reg_periksa.biaya_reg,reg_periksa.status_bayar,penjab.png_jawab 
+                    reg_periksa.p_jawab,reg_periksa.almt_pj,reg_periksa.hubunganpj,reg_periksa.biaya_reg,reg_periksa.status_bayar,penjab.png_jawab,
+                    (select count(inacbg_klaim_baru2.no_rawat) from inacbg_klaim_baru2 where inacbg_klaim_baru2.no_rawat=reg_periksa.no_rawat) as jmlterkirim,
+                    (select group_concat(diagnosa_pasien.kd_penyakit order by diagnosa_pasien.prioritas asc,diagnosa_pasien.kd_penyakit asc,diagnosa_pasien.status asc separator ', ') from diagnosa_pasien where diagnosa_pasien.no_rawat=reg_periksa.no_rawat) as rk_penyakit,
+                    (select group_concat(concat(prosedur_pasien.kode,if(prosedur_pasien.jumlah=1,'',concat('+',prosedur_pasien.jumlah))) order by prosedur_pasien.prioritas asc,prosedur_pasien.kode asc,prosedur_pasien.status asc separator ', ') from prosedur_pasien where prosedur_pasien.no_rawat=reg_periksa.no_rawat) as rk_prosedur 
                     from reg_periksa inner join dokter on reg_periksa.kd_dokter=dokter.kd_dokter inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis
                     inner join poliklinik on reg_periksa.kd_poli=poliklinik.kd_poli inner join penjab on reg_periksa.kd_pj=penjab.kd_pj where  
                     reg_periksa.stts<>'Batal' ".(!empty($carabayar)?"and penjab.png_jawab like '%".$carabayar."%'":"")." and tgl_registrasi between '".$tahunawal."-".$bulanawal."-".$tanggalawal."' and '".$tahunakhir."-".$bulanakhir."-".$tanggalakhir."' ".
@@ -76,6 +79,8 @@
                             <td width='18%'><div align='center'>Diagnosa</div></td>
                             <td width='12%'><div align='center'>Status</div></td>
                         </tr>";
+                        $carabayarurl = str_replace(" ","_",(string)$carabayar);
+                        $statuskirimurl = str_replace(" ","_",(string)$statuskirim);
                         while($baris = mysqli_fetch_array($hasil)) {
                             $statuscovid="Bukan Corona";
                             $aksi="BukanCorona";
@@ -84,47 +89,21 @@
                                 $aksi="PasienCorona";
                             }*/
 
-                            $carabayar =str_replace(" ","_",$carabayar)?str_replace(" ","_",$carabayar):NULL;
-                            $statuskirim =str_replace(" ","_",$statuskirim)?str_replace(" ","_",$statuskirim):NULL;
-                            $status="<a href='?act=DetailKirim&corona=$aksi&norawat=".$baris["no_rawat"]."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&codernik=$codernik&keyword=$keyword&carabayar=$carabayar&statuskirim=$statuskirim'>[Kirim]</a>";
+                            $status="<a href='?act=DetailKirim&corona=$aksi&norawat=".$baris["no_rawat"]."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&codernik=$codernik&keyword=$keyword&carabayar=$carabayarurl&statuskirim=$statuskirimurl'>[Kirim]</a>";
                             $statusdata="Belum Terkirim";
-                            if(getOne("select count(inacbg_klaim_baru2.no_rawat) from inacbg_klaim_baru2 where inacbg_klaim_baru2.no_rawat='".$baris["no_rawat"]."'")>0){
-                                $status="<a href='?act=DetailKirim&corona=$aksi&norawat=".$baris["no_rawat"]."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&codernik=$codernik&keyword=$keyword&carabayar=$carabayar&statuskirim=$statuskirim'>[Kirim Ulang]</a>";
+                            if($baris["jmlterkirim"]>0){
+                                $status="<a href='?act=DetailKirim&corona=$aksi&norawat=".$baris["no_rawat"]."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&codernik=$codernik&keyword=$keyword&carabayar=$carabayarurl&statuskirim=$statuskirimurl'>[Kirim Ulang]</a>";
                                 $statusdata="Sudah Terkirim";
                             }
-                            $carabayar =str_replace("_"," ",$carabayar)?str_replace("_"," ",$carabayar):NULL;
-                            $statuskirim =str_replace("_"," ",$statuskirim)?str_replace("_"," ",$statuskirim):NULL;
                             if(($statuskirim=="Semua")||($statuskirim==$statusdata)){
                                 echo "<tr class='isi' title='".$baris["no_rawat"].", ".$baris["no_rkm_medis"].", ".$baris["nm_pasien"]."'>
                                         <td bgcolor='#FFFFFF' valign='middle'>".$baris["no_rkm_medis"]." ".$baris["nm_pasien"]."<br>".$baris["almt_pj"]."<br>".$baris["jk"].", Usia ".$baris["umur"]."</td>
                                         <td bgcolor='#FFFFFF' valign='middle'>".$baris["no_rawat"]." ".$baris["no_reg"]."<br>".$baris["tgl_registrasi"]." ".$baris["jam_reg"]."<br>Status : ".str_replace("Bayar","Closing",$baris["status_bayar"])."</td>
                                         <td bgcolor='#FFFFFF' valign='middle'>".$baris["nm_dokter"]."<br>".$baris["nm_poli"]."<br>Cara Bayar : ".$baris["png_jawab"]."</td>
                                         <td valign='middle'>";
-                                        $penyakit="";
-                                        $a=1;
-                                        $hasilpenyakit=bukaquery("select diagnosa_pasien.kd_penyakit from diagnosa_pasien where diagnosa_pasien.no_rawat='".$baris["no_rawat"]."' order by diagnosa_pasien.prioritas asc");
-                                        while($barispenyakit = mysqli_fetch_array($hasilpenyakit)) {
-                                            if($a==1){
-                                                $penyakit=$barispenyakit["kd_penyakit"];
-                                            }else{
-                                                $penyakit=$penyakit.", ".$barispenyakit["kd_penyakit"];
-                                            }                
-                                            $a++;
-                                        }
-                                        echo $penyakit."<br>";
+                                        echo $baris["rk_penyakit"]."<br>";
 
-                                        $prosedur="";
-                                        $a=1;
-                                        $hasilprosedur=bukaquery("select prosedur_pasien.kode,prosedur_pasien.jumlah from prosedur_pasien where prosedur_pasien.no_rawat='".$baris["no_rawat"]."' order by prosedur_pasien.prioritas asc");
-                                        while($barisprosedur = mysqli_fetch_array($hasilprosedur)) {
-                                            if($a==1){
-                                                $prosedur=$barisprosedur["kode"].str_replace("+1","","+".$barisprosedur["jumlah"]);
-                                            }else{
-                                                $prosedur=$prosedur.", ".$barisprosedur["kode"].str_replace("+1","","+".$barisprosedur["jumlah"]);
-                                            }                
-                                            $a++;
-                                        } 
-                                        echo $prosedur;
+                                        echo $baris["rk_prosedur"];
                                  echo  "</td>
                                         <td valign='center' align='center'>
                                             <!-- <a href='?act=KlaimBaruManual2&action=InputCorona&norawat=".$baris["no_rawat"]."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&codernik=$codernik&keyword=$keyword&carabayar=$carabayar&statuskirim=$statuskirim'>[$statuscovid]</a><br> -->

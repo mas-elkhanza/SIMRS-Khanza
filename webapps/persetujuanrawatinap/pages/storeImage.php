@@ -6,7 +6,7 @@
     if(!isset($_SESSION['ses_admin_persetujuanrawatinap'])){
         exit(header("Location:../index.php"));
     }
-    $nopersetujuan = validTeks4($_POST["nopersetujuan"],20);
+    $nopersetujuan = validTeks4((isset($_POST["nopersetujuan"])?$_POST["nopersetujuan"]:""),20);
     $img            = isset($_POST["image"])?$_POST["image"]:"";
     $folderPath     = "upload/";
     $image_parts    = explode(";base64,", $img);

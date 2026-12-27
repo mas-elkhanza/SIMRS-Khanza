@@ -31,7 +31,7 @@
         $keyword = "";
         if (isset($cari["usere"])) {
             if(($cari["usere"]===USERHYBRIDWEB)&&($cari["passwordte"]===PASHYBRIDWEB)){
-                $keyword = validTeks($cari["keyword"]);
+                $keyword = validTeks(isset($cari["keyword"])?$cari["keyword"]:"");
                 $_sql = "select pegawai.id,pegawai.nik,pegawai.nama,pegawai.jbtn,pegawai.pendidikan,pegawai.mulai_kerja,pegawai.wajibmasuk,departemen.nama as departemen,
                         kelompok_jabatan.indek as indekkelompok,resiko_kerja.indek as indekresiko,emergency_index.indek as indekemergency,jnj_jabatan.nama as jnj_jabatan,
                         jnj_jabatan.indek as indekjabatan,jnj_jabatan.tnj,pegawai.indexins,CONCAT(FLOOR(PERIOD_DIFF(DATE_FORMAT('$tahun-$bulan-$hari', '%Y%m'),
@@ -248,9 +248,9 @@
                                     $baris9 = isset($baris["rk_ksid"])?array($baris["rk_ksid"],$baris["rk_ksjml"],$baris["rk_ksbsr"]):null;
                                     $ks   = isset($baris9[1])?$baris9[1]:0;
                                     $bsrkasift=isset($baris9[2])?$baris9[2]:0;
-                                    if(isset($baris9[1])!=0){
+                                    if(isset($baris9[1])){
                                         $ks=$baris9[1];
-                                    }else if(isset($baris9[1])==0){
+                                    }else{
                                         $ks=$ttln;
                                     }
                                     $ttlkasift=$ks*$bsrkasift;

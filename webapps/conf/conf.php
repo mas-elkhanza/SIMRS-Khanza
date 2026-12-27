@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"conf")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"conf")){
         exit(header("Location:../index.php"));
     }
     
@@ -10,6 +10,33 @@
     define('USERHYBRIDWEB', 'yanghack');
     define('PASHYBRIDWEB', 'sialselamanya');
 
+    foreach($_GET as $kunciinput=>$nilaiinput){
+        if(is_array($nilaiinput)){
+            $_GET[$kunciinput]="";
+        }
+    }
+    foreach($_POST as $kunciinput=>$nilaiinput){
+        if(is_array($nilaiinput)){
+            $_POST[$kunciinput]="";
+        }
+    }
+    foreach($_REQUEST as $kunciinput=>$nilaiinput){
+        if(is_array($nilaiinput)){
+            $_REQUEST[$kunciinput]="";
+        }
+    }
+    foreach($_COOKIE as $kunciinput=>$nilaiinput){
+        if(is_array($nilaiinput)){
+            $_COOKIE[$kunciinput]="";
+        }
+    }
+    foreach($_FILES as $kunciinput=>$nilaiinput){
+        if(!is_array($nilaiinput)||is_array(isset($nilaiinput["name"])?$nilaiinput["name"]:"")){
+            unset($_FILES[$kunciinput]);
+        }
+    }
+    unset($kunciinput,$nilaiinput);
+    
     function host(){
         global $db_hostname;
         return $db_hostname;
@@ -196,7 +223,9 @@
     function validTeks4($data,$panjang){
         $save="";
         if(strlen($data??"")>$panjang){
-            header('Location: https://www.google.com');
+            if(!headers_sent()){
+                header('Location: https://www.google.com');
+            }
         }else{
             $save=str_replace("'","",$data??"");
             $save=str_replace("\\","",$save);
@@ -254,7 +283,9 @@
     function validTeks5($data,$panjang){
         $save="";
         if(strlen($data??"")>$panjang){
-            header('Location: https://www.google.com');
+            if(!headers_sent()){
+                header('Location: https://www.google.com');
+            }
         }else{
             $save=str_replace("'","",$data??"");
             $save=str_replace("\\","",$save);
@@ -311,7 +342,9 @@
     function validTeks6($data,$panjang){
         $save="";
         if(strlen($data??"")>$panjang){
-            header('Location: https://www.google.com');
+            if(!headers_sent()){
+                header('Location: https://www.google.com');
+            }
         }else{
             $save=str_replace("'","",$data??"");
             $save=str_replace("\\","",$save);
@@ -365,7 +398,9 @@
     function validTeks7($data,$panjang){
         $save="";
         if(strlen($data??"")>$panjang){
-            header('Location: https://www.google.com');
+            if(!headers_sent()){
+                header('Location: https://www.google.com');
+            }
         }else{
             $save=str_replace("'","",$data??"");
             $save=str_replace("\\","",$save);
@@ -477,7 +512,9 @@
     function validTeks8($data,$panjang){
         $save="";
         if(strlen($data??"")>$panjang){
-            header('Location: https://www.google.com');
+            if(!headers_sent()){
+                header('Location: https://www.google.com');
+            }
         }else{
             $save=str_replace("'","",$data??"");
             $save=str_replace("\\","",$save);
@@ -530,7 +567,9 @@
     function validTeks9($data,$panjang){
         $save="";
         if(strlen($data??"")>$panjang){
-            header('Location: https://www.google.com');
+            if(!headers_sent()){
+                header('Location: https://www.google.com');
+            }
         }else{
             $save=str_replace("'","",$data??"");
             $save=str_replace("\\","",$save);

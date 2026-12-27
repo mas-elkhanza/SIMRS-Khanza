@@ -29,7 +29,7 @@
         $keyword = "";
         if (isset($cari["usere"])) {
             if(($cari["usere"]===USERHYBRIDWEB)&&($cari["passwordte"]===PASHYBRIDWEB)){
-                $keyword = validTeks($cari["keyword"]);
+                $keyword = validTeks(isset($cari["keyword"])?$cari["keyword"]:"");
                 $_sqlthnini  = "SELECT DAY(LAST_DAY('$tahun-$bulan-01')) ";
                 $hasilthnini = bukaquery($_sqlthnini);
                 $datathnini  = mysqli_fetch_array($hasilthnini);        

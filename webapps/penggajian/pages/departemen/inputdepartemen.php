@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
 ?>
@@ -15,12 +15,15 @@
                 echo "";
                 $action     = isset($_GET['action'])?validTeks($_GET['action']):null;
                 $dep_id     = validTeks(str_replace("_"," ",isset($_GET['dep_id']))?str_replace("_"," ",$_GET['dep_id']):NULL);
-                if($action == "TAMBAH"){
+                if($action != "UBAH"){
                     $nama      = "";
-                }else if($action == "UBAH"){
+                }else{
                     $_sql         = "SELECT * FROM departemen WHERE departemen.dep_id='$dep_id'";
                     $hasil        = bukaquery($_sql);
                     $baris        = mysqli_fetch_row($hasil);
+                    if(!$baris){
+                        $baris = array_fill(0,2,"");
+                    }
                     $dep_id       = $baris[0];
                     $nama         = $baris[1];
                 }
@@ -44,9 +47,9 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $dep_id  = trim($_POST['dep_id']);
+                    $dep_id  = trim(isset($_POST['dep_id'])?$_POST['dep_id']:"");
                     $dep_id  = validTeks($dep_id);
-                    $nama    = trim($_POST['nama']);
+                    $nama    = trim(isset($_POST['nama'])?$_POST['nama']:"");
                     $nama    = validTeks($nama);
                     if ((isset($dep_id))&&(isset($nama))) {
                         switch($action) {

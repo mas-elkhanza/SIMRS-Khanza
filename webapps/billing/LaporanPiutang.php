@@ -14,13 +14,13 @@
         $usere      = trim(isset($_GET['usere']))?trim($_GET['usere']):NULL;
         $passwordte = trim(isset($_GET['passwordte']))?trim($_GET['passwordte']):NULL;
         if((USERHYBRIDWEB===$usere)&&(PASHYBRIDWEB===$passwordte)){
-            $petugas      = validTeks4(str_replace("_"," ",$_GET['petugas']),20); 
-            $tanggal      = validTeks4(str_replace("_"," ",$_GET['tanggal']),20); 
-            $nonota       = str_replace(": ","",getOne("select temporary.temp2 from temporary where temporary.temp1='No.Nota'"));
+            $petugas      = validTeks4(str_replace("_"," ",(isset($_GET['petugas'])?$_GET['petugas']:"")),20); 
+            $tanggal      = validTeks4(str_replace("_"," ",(isset($_GET['tanggal'])?$_GET['tanggal']:"")),20); 
+            $nonota       = str_replace(": ","",(string)getOne("select temporary.temp2 from temporary where temporary.temp1='No.Nota'"));
             $norawat      = getOne("select nota_jalan.no_rawat from nota_jalan where nota_jalan.no_nota='$nonota'");
             $kodecarabayar = getOne("select reg_periksa.kd_pj from reg_periksa where reg_periksa.no_rawat='$norawat'");
             $carabayar    = getOne("select penjab.png_jawab from penjab where penjab.kd_pj='$kodecarabayar'");
-            $alamatip     = str_replace("_"," ", validTeks($_GET['alamatip'])); 
+            $alamatip     = str_replace("_"," ", validTeks((isset($_GET['alamatip'])?$_GET['alamatip']:""))); 
             $PNG_TEMP_DIR = dirname(__FILE__).DIRECTORY_SEPARATOR.'temp'.DIRECTORY_SEPARATOR;
             $PNG_WEB_DIR  = 'temp/';
             if (!file_exists($PNG_TEMP_DIR)) mkdir($PNG_TEMP_DIR); 

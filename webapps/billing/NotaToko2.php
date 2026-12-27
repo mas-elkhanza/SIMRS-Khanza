@@ -15,15 +15,18 @@
             $usere      = trim(isset($_GET['usere']))?trim($_GET['usere']):NULL;
             $passwordte = trim(isset($_GET['passwordte']))?trim($_GET['passwordte']):NULL;
             if((USERHYBRIDWEB===$usere)&&(PASHYBRIDWEB===$passwordte)){
-                $nonota    = validTeks4(str_replace("_"," ",$_GET['nonota']),20); 
+                $nonota    = validTeks4(str_replace("_"," ",(isset($_GET['nonota'])?$_GET['nonota']:"")),20); 
                 $_sql      = "SELECT tokopenjualan.tgl_jual,tokopenjualan.nip,tokopenjualan.no_member,tokopenjualan.nm_member,tokopenjualan.keterangan,tokopenjualan.ongkir,tokopenjualan.ppn from tokopenjualan where tokopenjualan.nota_jual='$nonota'";  
                 $hasil     = mysqli_fetch_array(bukaquery($_sql));
+                if(!$hasil){
+                    $hasil = array_fill_keys(array("keterangan","nip","nm_member","no_member","ongkir","ppn","tgl_jual"),"");
+                }
                 $tanggal   = $hasil["tgl_jual"]; 
                 $catatan   = $hasil["keterangan"];
                 $nomember  = $hasil["no_member"];
                 $member    = $hasil["nm_member"]; 
-                $ongkir    = $hasil["ongkir"];
-                $besarppn  = $hasil["ppn"];
+                $ongkir    = validangka($hasil["ongkir"]);
+                $besarppn  = validangka($hasil["ppn"]);
                 $petugas   = getOne("select petugas.nama from petugas where petugas.nip='".$hasil["nip"]."'"); 
                 $_sql      = "select toko_detail_jual.kode_brng,tokobarang.nama_brng, toko_detail_jual.kode_sat,
                                 kodesatuan.satuan,toko_detail_jual.h_jual, toko_detail_jual.jumlah, 
@@ -127,7 +130,7 @@
                                         $ttlpesan=0;
                                         $i=1;
                                         while($barispesan = mysqli_fetch_array($hasil)) { 
-                                            $ttlpesan=$ttlpesan+$barispesan["total"];
+                                            $ttlpesan=$ttlpesan+validangka($barispesan["total"]);
                                             echo "
                                               <tr class='isi'>
                                                   <td><font color='000000' size='2'  face='Tahoma'>$i</font></td>
