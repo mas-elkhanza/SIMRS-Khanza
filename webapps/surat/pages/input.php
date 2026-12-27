@@ -9,7 +9,7 @@
     <div class="entry">        
         <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
-                $action =isset($_GET['action'])?$_GET['action']:NULL;
+                $action =isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $max    = getOne("select ifnull(MAX(CONVERT(RIGHT(surat_masuk.no_urut,3),signed)),0)+1 from surat_masuk where surat_masuk.tgl_terima=current_date()");
                 $no_urut= "SM".str_replace("-","",getOne("select current_date()")).sprintf("%03s", $max);
                 echo "<input type=hidden name=action value=$action>";

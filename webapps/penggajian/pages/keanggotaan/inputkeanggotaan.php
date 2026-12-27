@@ -8,7 +8,7 @@
         <form name="frm_lokasi" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
                 $id     = validTeks(isset($_GET['id'])?$_GET['id']:NULL);
-                $action = isset($_GET['action'])?$_GET['action']:NULL;
+                $action = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $_sql   = "SELECT keanggotaan.id,keanggotaan.koperasi,keanggotaan.jamsostek,keanggotaan.bpjs FROM keanggotaan WHERE keanggotaan.id='$id'";
                 $hasil  = bukaquery($_sql);
                 if(mysqli_num_rows($hasil)!=0) {

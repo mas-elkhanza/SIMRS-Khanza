@@ -41,7 +41,7 @@
                         <div class="table-responsive">
                             <table class="table dataTable">
                                 <tr>
-                                    <td><b>Token</b></td><td>: <?=encrypt_decrypt("{\"norm\":\"".encrypt_decrypt($_SESSION["ses_pasien"],"d")."\",\"password\":\"".getOne2("select AES_DECRYPT(personal_pasien.password,'windi') from personal_pasien where personal_pasien.no_rkm_medis='".cleankar(encrypt_decrypt($_SESSION["ses_pasien"],"d"))."'")."\"}","e");?></td>
+                                    <td><b>Token</b></td><td>: <?=encrypt_decrypt("{\"norm\":\"".encrypt_decrypt($_SESSION["ses_pasien"],"d")."\",\"password\":\"".getOne2("select AES_DECRYPT(personal_pasien.password,'windi') from personal_pasien where personal_pasien.no_rkm_medis='".cleankar(encrypt_decrypt($_SESSION["ses_pasien"],"d"))."'")."\"}","e",true);?></td>
                                 </tr>
                                 <tr>
                                     <td><b>URL</b></td><td>: <?="http://".$_SERVER['HTTP_HOST']."/epasien/service.php";?></td>
@@ -193,7 +193,7 @@
                         <div class="table-responsive">
                             <table class="table dataTable">
                                 <tr>
-                                    <td><b>Token</b></td><td>: <?=encrypt_decrypt("{\"norm\":\"".encrypt_decrypt($_SESSION["ses_pasien"],"d")."\",\"password\":\"".getOne2("select AES_DECRYPT(personal_pasien.password,'windi') from personal_pasien where personal_pasien.no_rkm_medis='".cleankar(encrypt_decrypt($_SESSION["ses_pasien"],"d"))."'")."\"}","e");?></td>
+                                    <td><b>Token</b></td><td>: <?=encrypt_decrypt("{\"norm\":\"".encrypt_decrypt($_SESSION["ses_pasien"],"d")."\",\"password\":\"".getOne2("select AES_DECRYPT(personal_pasien.password,'windi') from personal_pasien where personal_pasien.no_rkm_medis='".cleankar(encrypt_decrypt($_SESSION["ses_pasien"],"d"))."'")."\"}","e",true);?></td>
                                 </tr>
                                 <tr>
                                     <td><b>URL</b></td><td>: <?="http://".$_SERVER['HTTP_HOST']."/epasien/service.php";?></td>

@@ -13,7 +13,7 @@
         <form name="frm_ruang" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
                 echo "";
-                $action      = isset($_GET['action'])?$_GET['action']:NULL;
+                $action      = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $nama        = validTeks(isset($_GET['nama'])?$_GET['nama']:NULL);
                 if($action == "TAMBAH"){
                     $nama      = validTeks(isset($_GET['nama'])?$_GET['nama']:NULL);

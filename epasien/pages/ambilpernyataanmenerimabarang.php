@@ -137,8 +137,7 @@
                   </div>";
             
             $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
-            if (isset($BtnSimpan)) {
-                $nopernyataan     = validTeks4($_POST["nopernyataan"],20);
+            if (isset($BtnSimpan)&&(getOne("select count(surat_serah_terima_barang_anggota_tubuh_bukti.no_pernyataan) from surat_serah_terima_barang_anggota_tubuh_bukti where surat_serah_terima_barang_anggota_tubuh_bukti.no_pernyataan='".$nopernyataan."'")==0)) {
                 if(file_exists("../webapps/pernyataanmenerimabarang/pages/upload/".$nopernyataan.".jpeg")){
                     @unlink("../webapps/pernyataanmenerimabarang/pages/upload/".$nopernyataan.".jpeg");
                 }
@@ -202,6 +201,16 @@
                              </div>
                           </div>";
                 }
+            }else if(isset($BtnSimpan)){
+                echo "<div class='row clearfix'>
+                                        <div class='col-lg-12 col-md-12 col-sm-12 col-xs-12'>
+                                           <div class='card'>
+                                               <div class='body'>
+                                                   <center>Data bukti pernyataan sudah ada</center>
+                                               </div>
+                                           </div>
+                                        </div>
+                                      </div>";
             }
         }else{
             echo "<div class='block-header'>

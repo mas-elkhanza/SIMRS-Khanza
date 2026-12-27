@@ -6010,9 +6010,6 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-        if(! TCari.getText().trim().equals("")){
-            BtnCariActionPerformed(evt);
-        }
         switch (TabRawat.getSelectedIndex()) {
             case 0:
                 if(tabModeDr.getRowCount()==0){
@@ -8663,7 +8660,7 @@ private void BtnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                                         cmbKontraksi.setSelectedIndex(0);TKualitas_mnt.setText("");TKualitas_dtk.setText("");cmbFluksus.setSelectedIndex(0);
                                         cmbAlbus.setSelectedIndex(0);TVulva.setText("");TPortio.setText("");cmbDalam.setSelectedIndex(0);TTebal.setText("");
                                         cmbArah.setSelectedIndex(0);TPembukaan.setText("");TPenurunan.setText("");TDenominator.setText("");cmbKetuban.setSelectedIndex(0);
-                                        cmbFeto.getSelectedItem().toString();
+                                        cmbFeto.setSelectedIndex(0);
                                 }
                             }else{
                                 if(Sequel.cekTanggal48jam(tbPemeriksaanObstetri.getValueAt(tbPemeriksaanObstetri.getSelectedRow(),4)+" "+tbPemeriksaanObstetri.getValueAt(tbPemeriksaanObstetri.getSelectedRow(),5),Sequel.ambiltanggalsekarang())==true){
@@ -8712,7 +8709,7 @@ private void BtnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                                                 cmbKontraksi.setSelectedIndex(0);TKualitas_mnt.setText("");TKualitas_dtk.setText("");cmbFluksus.setSelectedIndex(0);
                                                 cmbAlbus.setSelectedIndex(0);TVulva.setText("");TPortio.setText("");cmbDalam.setSelectedIndex(0);TTebal.setText("");
                                                 cmbArah.setSelectedIndex(0);TPembukaan.setText("");TPenurunan.setText("");TDenominator.setText("");cmbKetuban.setSelectedIndex(0);
-                                                cmbFeto.getSelectedItem().toString();
+                                                cmbFeto.setSelectedIndex(0);
                                         }
                                     }
                                 }
@@ -8770,7 +8767,7 @@ private void BtnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                                         TPortioInspekulo.setText(""); TSondage.setText(""); TPortioDalam.setText("");
                                         TBentuk.setText(""); TCavumUteri.setText(""); cmbMobilitas.setSelectedIndex(0);
                                         TUkuran.setText(""); cmbNyeriTekan.setSelectedIndex(0);
-                                        TAdnexaKanan.setText(""); TAdnexaKiri.setText(""); TCavumDouglas.getText();
+                                        TAdnexaKanan.setText(""); TAdnexaKiri.setText(""); TCavumDouglas.setText("");
                                 }  
                             }else{
                                 if(Sequel.cekTanggal48jam(tbPemeriksaanGinekologi.getValueAt(tbPemeriksaanGinekologi.getSelectedRow(),4)+" "+tbPemeriksaanGinekologi.getValueAt(tbPemeriksaanGinekologi.getSelectedRow(),5),Sequel.ambiltanggalsekarang())==true){
@@ -8816,7 +8813,7 @@ private void BtnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                                                 TPortioInspekulo.setText(""); TSondage.setText(""); TPortioDalam.setText("");
                                                 TBentuk.setText(""); TCavumUteri.setText(""); cmbMobilitas.setSelectedIndex(0);
                                                 TUkuran.setText(""); cmbNyeriTekan.setSelectedIndex(0);
-                                                TAdnexaKanan.setText(""); TAdnexaKiri.setText(""); TCavumDouglas.getText();
+                                                TAdnexaKanan.setText(""); TAdnexaKiri.setText(""); TCavumDouglas.setText("");
                                         }  
                                     }
                                 }
@@ -18030,14 +18027,14 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                             cmbKontraksi.setSelectedIndex(0);TKualitas_mnt.setText("");TKualitas_dtk.setText("");cmbFluksus.setSelectedIndex(0);
                             cmbAlbus.setSelectedIndex(0);TVulva.setText("");TPortio.setText("");cmbDalam.setSelectedIndex(0);TTebal.setText("");
                             cmbArah.setSelectedIndex(0);TPembukaan.setText("");TPenurunan.setText("");TDenominator.setText("");cmbKetuban.setSelectedIndex(0);
-                            cmbFeto.getSelectedItem().toString();
+                            cmbFeto.setSelectedIndex(0);
                             LCount.setText(""+tabModeObstetri.getRowCount());
                     }
                 }  
                 break;
             case 5:
                 if ((!TInspeksi.getText().trim().equals(""))||(!TInspeksiVulva.getText().trim().equals(""))||
-                        (!TInspekuloGine.getText().trim().equals(""))||(!TUkuran.getText().trim().equals(""))||
+                        (!TInspekuloGine.getText().trim().equals(""))||(!TVulvaInspekulo.getText().trim().equals(""))||
                         (!TPortioInspekulo.getText().trim().equals(""))||(!TSondage.getText().trim().equals(""))||
                         (!TPortioDalam.getText().trim().equals(""))||(!TBentuk.getText().trim().equals(""))||
                         (!TCavumUteri.getText().trim().equals(""))||(!TUkuran.getText().trim().equals(""))||
@@ -18062,7 +18059,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                             TPortioInspekulo.setText(""); TSondage.setText(""); TPortioDalam.setText("");
                             TBentuk.setText(""); TCavumUteri.setText(""); cmbMobilitas.setSelectedIndex(0);
                             TUkuran.setText(""); cmbNyeriTekan.setSelectedIndex(0);
-                            TAdnexaKanan.setText(""); TAdnexaKiri.setText(""); TCavumDouglas.getText();
+                            TAdnexaKanan.setText(""); TAdnexaKiri.setText(""); TCavumDouglas.setText("");
                             LCount.setText(""+tabModeGinekologi.getRowCount());
                     }
                 }

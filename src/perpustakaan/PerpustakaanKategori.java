@@ -411,8 +411,8 @@ public class PerpustakaanKategori extends javax.swing.JDialog {
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
         Valid.hapusTable(tabMode,TKd,"perpustakaan_kategori","id_kategori");
-        runBackground(() ->tampil());
         emptTeks();
+        runBackground(() ->tampil());
 }//GEN-LAST:event_BtnHapusActionPerformed
 
     private void BtnHapusKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnHapusKeyPressed
@@ -632,7 +632,7 @@ public class PerpustakaanKategori extends javax.swing.JDialog {
         TNm.setText("");
         TCari.setText("");
         TKd.requestFocus();
-        Valid.autoNomer(tabMode,"KK",3,TKd);
+        Valid.autoNomer("perpustakaan_kategori","KK",3,TKd);
         TKd.requestFocus();
     }
 

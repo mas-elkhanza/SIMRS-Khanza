@@ -28,6 +28,7 @@ import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.event.WindowEvent;
+import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -52,6 +53,9 @@ import javax.swing.WindowConstants;
 public final class InventarisBarang extends javax.swing.JDialog {
     private final DefaultTableModel tabMode;
     private sekuel Sequel=new sekuel();
+    private Connection koneksi=koneksiDB.condb();
+    private PreparedStatement ps;
+    private ResultSet rs;
     private validasi Valid=new validasi();
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
@@ -700,8 +704,8 @@ public final class InventarisBarang extends javax.swing.JDialog {
                         id_kategori.getText()+"','"+id_jenis.getText()+"'","Kode Barang");
                 //----------------------------------------------------------
                 kode_barang.requestFocus();
-            runBackground(() ->tampil());
             emptTeks();
+            runBackground(() ->tampil());
         }
 }//GEN-LAST:event_BtnSimpanActionPerformed
 
@@ -762,8 +766,8 @@ public final class InventarisBarang extends javax.swing.JDialog {
                         id_kategori.getText()+"',id_jenis='"+id_jenis.getText()+"'");
                 //----------------------------------------------------------
                 kode_barang.requestFocus();
-            runBackground(() ->tampil());
             emptTeks();
+            runBackground(() ->tampil());
         }
 }//GEN-LAST:event_BtnEditActionPerformed
 
@@ -787,9 +791,6 @@ public final class InventarisBarang extends javax.swing.JDialog {
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-        if(! TCari.getText().trim().equals("")){
-            BtnCariActionPerformed(evt);
-        }
         if(tabMode.getRowCount()==0){
             JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             BtnBatal.requestFocus();
@@ -1426,40 +1427,57 @@ private void btnJenisActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
     // End of variables declaration//GEN-END:variables
 
     private void tampil() {
-        String sql="select inventaris_barang.kode_barang, inventaris_barang.nama_barang, inventaris_barang.jml_barang, "+
-                   "inventaris_produsen.nama_produsen, inventaris_merk.nama_merk, inventaris_barang.thn_produksi, inventaris_barang.isbn,"+
-                   "inventaris_kategori.nama_kategori, inventaris_jenis.nama_jenis from inventaris_barang inner join inventaris_produsen "+
-                   "inner join inventaris_jenis inner join inventaris_kategori inner join inventaris_merk "+
-                   "on inventaris_barang.kode_produsen=inventaris_produsen.kode_produsen and inventaris_barang.id_merk=inventaris_merk.id_merk "+
-                   "and inventaris_barang.id_kategori=inventaris_kategori.id_kategori and inventaris_barang.id_jenis=inventaris_jenis.id_jenis "+
-                   "where inventaris_barang.kode_barang like '%"+TCari.getText().trim()+"%' "+
-                    "or inventaris_barang.nama_barang like '%"+TCari.getText().trim()+"%' "+
-                    "or inventaris_barang.jml_barang like '%"+TCari.getText().trim()+"%' "+
-                    "or inventaris_produsen.nama_produsen like '%"+TCari.getText().trim()+"%' "+
-                    "or inventaris_merk.nama_merk like '%"+TCari.getText().trim()+"%' "+
-                    "or inventaris_barang.thn_produksi like '%"+TCari.getText().trim()+"%' "+
-                    "or inventaris_barang.isbn like '%"+TCari.getText().trim()+"%' "+
-                    "or inventaris_kategori.nama_kategori like '%"+TCari.getText().trim()+"%' "+
-                    "or inventaris_jenis.nama_jenis like '%"+TCari.getText().trim()+"%' order by inventaris_barang.kode_barang";
-        prosesCari(sql);
-    }
-
-    private void prosesCari(String sql) {
         Valid.tabelKosong(tabMode);
         try{
-            ResultSet rs=koneksiDB.condb().prepareStatement(sql).executeQuery();
-            while(rs.next()){
-                tabMode.addRow(new Object[]{rs.getString("kode_barang"),
-                               rs.getString("nama_barang"),
-                               rs.getString("jml_barang"),
-                               rs.getString("nama_produsen"),
-                               rs.getString("nama_merk"),
-                               rs.getString("thn_produksi").substring(0,4),
-                               rs.getString("isbn"),
-                               rs.getString("nama_kategori"),
-                               rs.getString("nama_jenis")});
+            ps=koneksi.prepareStatement(
+                "select inventaris_barang.kode_barang,inventaris_barang.nama_barang,inventaris_barang.jml_barang,"+
+                "inventaris_produsen.nama_produsen,inventaris_merk.nama_merk,inventaris_barang.thn_produksi,inventaris_barang.isbn,"+
+                "inventaris_kategori.nama_kategori,inventaris_jenis.nama_jenis from inventaris_barang "+
+                "inner join inventaris_produsen on inventaris_barang.kode_produsen=inventaris_produsen.kode_produsen "+
+                "inner join inventaris_merk on inventaris_barang.id_merk=inventaris_merk.id_merk "+
+                "inner join inventaris_kategori on inventaris_barang.id_kategori=inventaris_kategori.id_kategori "+
+                "inner join inventaris_jenis on inventaris_barang.id_jenis=inventaris_jenis.id_jenis "+
+                (TCari.getText().trim().equals("")?"":"where inventaris_barang.kode_barang like ? or "+
+                "inventaris_barang.nama_barang like ? or "+
+                "inventaris_barang.jml_barang like ? or "+
+                "inventaris_produsen.nama_produsen like ? or "+
+                "inventaris_merk.nama_merk like ? or "+
+                "inventaris_barang.thn_produksi like ? or "+
+                "inventaris_barang.isbn like ? or "+
+                "inventaris_kategori.nama_kategori like ? or "+
+                "inventaris_jenis.nama_jenis like ? ")+
+                "order by inventaris_barang.kode_barang");
+            try {
+                if(!TCari.getText().trim().equals("")){
+                    ps.setString(1,"%"+TCari.getText().trim()+"%");
+                    ps.setString(2,"%"+TCari.getText().trim()+"%");
+                    ps.setString(3,"%"+TCari.getText().trim()+"%");
+                    ps.setString(4,"%"+TCari.getText().trim()+"%");
+                    ps.setString(5,"%"+TCari.getText().trim()+"%");
+                    ps.setString(6,"%"+TCari.getText().trim()+"%");
+                    ps.setString(7,"%"+TCari.getText().trim()+"%");
+                    ps.setString(8,"%"+TCari.getText().trim()+"%");
+                    ps.setString(9,"%"+TCari.getText().trim()+"%");
+                }
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    tabMode.addRow(new Object[]{
+                        rs.getString("kode_barang"),rs.getString("nama_barang"),rs.getString("jml_barang"),
+                        rs.getString("nama_produsen"),rs.getString("nama_merk"),rs.getString("thn_produksi").substring(0,4),
+                        rs.getString("isbn"),rs.getString("nama_kategori"),rs.getString("nama_jenis")
+                    });
+                }
+            } catch (Exception e) {
+                System.out.println("Notifikasi : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
             }
-        }catch(SQLException e){
+        }catch(Exception e){
             System.out.println("Notifikasi : "+e);
         }
         LCount.setText(""+tabMode.getRowCount());

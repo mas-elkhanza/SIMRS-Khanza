@@ -5,7 +5,7 @@
 
     $btnBooking=isset($_POST['btnBooking'])?$_POST['btnBooking']:NULL;
     if (isset($btnBooking)) {
-        if(@$_SESSION["Capcay"]!= getOne2("select aes_encrypt(".cleankar2($_POST["inputcaptcha"]).",'windi')")){
+        if(@$_SESSION["Capcay"]!= getOne2("select aes_encrypt(".intval($_POST["inputcaptcha"]).",'windi')")){
             echo "<section id='news' data-stellar-background-ratio='2.5'>
                             <div class='container'>
                                  <div class='row'>

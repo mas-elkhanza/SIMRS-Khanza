@@ -2,7 +2,7 @@
      <div class="entry">
         <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
-                $action      = isset($_GET['action'])?$_GET['action']:NULL;
+                $action      = isset($_GET['action'])?validTeks($_GET['action']):NULL;
 		$id          = validTeks(isset($_GET['id'])?$_GET['id']:NULL);
                 $id_tnj      = validTeks(isset($_GET['id_tnj'])?$_GET['id_tnj']:NULL);
                 echo "<input type=hidden name=id  value=$id><input type=hidden name=action value=$action>";

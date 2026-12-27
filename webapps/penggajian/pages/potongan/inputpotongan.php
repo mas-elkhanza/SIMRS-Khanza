@@ -10,7 +10,7 @@
         <form name="frm_lokasi" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
                 $id          = validTeks(isset($_GET['id'])?$_GET['id']:NULL);
-                $action      = isset($_GET['action'])?$_GET['action']:NULL; 
+                $action      = isset($_GET['action'])?validTeks($_GET['action']):NULL; 
                 $_sql        = "SELECT potongan.id,potongan.bpjs,potongan.jamsostek,potongan.dansos,potongan.simwajib,potongan.angkop,potongan.angla,potongan.telpri,potongan.pajak,
                                 potongan.pribadi,potongan.lain,potongan.ktg FROM potongan WHERE potongan.id='$id' AND potongan.tahun='$tahun' and potongan.bulan='$bulan'";
                 $hasil       = bukaquery($_sql);

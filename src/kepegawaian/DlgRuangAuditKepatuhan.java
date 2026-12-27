@@ -411,8 +411,8 @@ public class DlgRuangAuditKepatuhan extends javax.swing.JDialog {
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
         Valid.hapusTable(tabMode,TKd,"ruang_audit_kepatuhan","id_ruang");
-        runBackground(() ->tampil());
         emptTeks();
+        runBackground(() ->tampil());
 }//GEN-LAST:event_BtnHapusActionPerformed
 
     private void BtnHapusKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnHapusKeyPressed
@@ -629,7 +629,7 @@ public class DlgRuangAuditKepatuhan extends javax.swing.JDialog {
         TNm.setText("");
         TCari.setText("");
         TKd.requestFocus();
-        Valid.autoNomer(tabMode,"RA",3,TKd);
+        Valid.autoNomer("ruang_audit_kepatuhan","RA",3,TKd);
         TKd.requestFocus();
     }
 

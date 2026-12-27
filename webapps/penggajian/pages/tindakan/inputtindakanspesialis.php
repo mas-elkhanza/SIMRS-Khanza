@@ -15,7 +15,7 @@
 <div id="post">
     <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
         <?php
-            $action             = isset($_GET['action'])?$_GET['action']:NULL;
+            $action             = isset($_GET['action'])?validTeks($_GET['action']):NULL;
             $id                 = validTeks(isset($_GET['id'])?$_GET['id']:NULL);
             $TglPres            = validTeks(isset($_GET['tgl'])?substr($_GET['tgl'],8,10):date('d'));
             $JamDatang          = validTeks(isset($_GET['JamDatang'])?$_GET['JamDatang']:"00");

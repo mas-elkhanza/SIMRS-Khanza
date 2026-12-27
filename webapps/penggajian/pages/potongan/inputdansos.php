@@ -7,7 +7,7 @@
     <div class="entry">
         <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
-                $action     = isset($_GET['action'])?$_GET['action']:NULL;
+                $action     = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $dana       = validangka(isset($_GET['dana'])?$_GET['dana']:NULL);
                 $stts       = validTeks(isset($_GET['stts'])?$_GET['stts']:NULL);
                 echo "<input type=hidden name=stts  value=$stts><input type=hidden name=action value=$action>";

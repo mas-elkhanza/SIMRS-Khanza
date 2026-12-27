@@ -10,7 +10,7 @@
         <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
                 echo "";
-                $action       = isset($_GET['action'])?$_GET['action']:NULL;
+                $action       = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $norawat      = trim(isset($_GET['iyem']))?trim($_GET['iyem']):NULL;
                 $norawat      = json_decode(encrypt_decrypt($norawat,"d"),true); 
                 if (isset($norawat["no_rawat"])) {

@@ -437,8 +437,8 @@ public class MasterRencanaKeperawatanNeonatus extends javax.swing.JDialog {
             Valid.textKosong(namarencana,"Pengkajian");
         }else{
             Sequel.menyimpan("master_rencana_keperawatan_neonatus","'"+kdmasalah.getText()+"','"+kdrencana.getText()+"','"+namarencana.getText()+"'","Kode");
-            runBackground(() ->tampil());
             emptTeks();
+            runBackground(() ->tampil());
         }
 }//GEN-LAST:event_BtnSimpanActionPerformed
 
@@ -751,7 +751,7 @@ public class MasterRencanaKeperawatanNeonatus extends javax.swing.JDialog {
         namarencana.setText("");
         TCari.setText("");
         kdrencana.requestFocus();
-        Valid.autoNomer(tabMode,"",3,kdrencana);
+        Valid.autoNomer("master_rencana_keperawatan_neonatus","",3,kdrencana);
         kdrencana.requestFocus();
     }
 

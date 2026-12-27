@@ -465,8 +465,8 @@ public final class DlgRuangOperasi extends javax.swing.JDialog {
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
         if(tbBangsal.getSelectedRow()>-1){
             Sequel.meghapus("ruang_ok","kd_ruang_ok",tbBangsal.getValueAt(tbBangsal.getSelectedRow(),0).toString());
-            runBackground(() ->tampil());
             emptTeks();
+            runBackground(() ->tampil());
         }
 }//GEN-LAST:event_BtnHapusActionPerformed
 
@@ -512,9 +512,6 @@ public final class DlgRuangOperasi extends javax.swing.JDialog {
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-        if(! TCari.getText().trim().equals("")){
-            BtnCariActionPerformed(evt);
-        }
         if(tabMode.getRowCount()==0){
             JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             BtnBatal.requestFocus();

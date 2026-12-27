@@ -671,7 +671,7 @@ public class DlgParkirJenis extends javax.swing.JDialog {
         TBiaya.setText("0");
         TCari.setText("");
         TKd.requestFocus();
-        Valid.autoNomer(tabMode,"P",4,TKd);
+        Valid.autoNomer("parkir_jenis","P",4,TKd);
         TKd.requestFocus();
     }
 

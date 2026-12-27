@@ -15,7 +15,7 @@
         <?php
                 antisqlinjection("?page=ListPesan");
                 echo "";                
-                $action       = isset($_GET['action'])?$_GET['action']:NULL;
+                $action       = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $keyword      = validTeks(isset($_GET['keyword'])?$_GET['keyword']:NULL);
                 $Thnawal      = validTeks(isset($_GET['Thnawal'])?$_GET['Thnawal']:NULL);                
                 if($Thnawal==""){

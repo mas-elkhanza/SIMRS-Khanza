@@ -17,7 +17,7 @@
    }else{
 	$bulan=$baris[1];
    }
-   $action      =$_GET['action'];
+   $action      =validTeks($_GET['action']);
 
     $_sqllibur = "select `tanggal`, `ktg`
                         from set_hari_libur
@@ -33,7 +33,7 @@
     <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
         <?php
                 echo "";
-                $action      =$_GET['action'];
+                $action      =validTeks($_GET['action']);
                 $keyword     =validTeks($_GET['keyword']);
                 echo "<input type=hidden name=keyword value=$keyword><input type=hidden name=action value=$action>";
         ?>

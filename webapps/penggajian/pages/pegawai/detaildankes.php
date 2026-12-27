@@ -10,7 +10,7 @@
         <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
                 echo "";
-                $action             =isset($_GET['action'])?$_GET['action']:NULL;
+                $action             =isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $id                 =validTeks(isset($_GET['id'])?$_GET['id']:NULL);
                 echo "<input type=hidden name=id  value=$id><input type=hidden name=action value=$action>";
 		$_sql  = "SELECT nik,nama FROM pegawai where id='$id'";

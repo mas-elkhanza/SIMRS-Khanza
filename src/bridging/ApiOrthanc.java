@@ -101,7 +101,6 @@ public class ApiOrthanc {
                  headers = new HttpHeaders();
                  headers.add("Authorization", "Basic "+authEncrypt);
                  headers.add("Accept","image/png");
-                 headers.setAccept(Collections.singletonList(MediaType.APPLICATION_OCTET_STREAM));
                  headers.setAccept(Collections.singletonList(MediaType.IMAGE_JPEG));
                  HttpEntity<String> entity = new HttpEntity<>(headers);
                  ResponseEntity<byte[]> response = getRest().exchange(koneksiDB.URLORTHANC()+":"+koneksiDB.PORTORTHANC()+"/instances/"+list.asText()+"/preview", HttpMethod.GET, entity, byte[].class);
@@ -133,7 +132,6 @@ public class ApiOrthanc {
                  headers = new HttpHeaders();
                  headers.add("Authorization", "Basic "+authEncrypt);
                  headers.add("Accept","image/jpeg");
-                 headers.setAccept(Collections.singletonList(MediaType.APPLICATION_OCTET_STREAM));
                  headers.setAccept(Collections.singletonList(MediaType.IMAGE_JPEG));
                  HttpEntity<String> entity = new HttpEntity<>(headers);
                  ResponseEntity<byte[]> response = getRest().exchange(koneksiDB.URLORTHANC()+":"+koneksiDB.PORTORTHANC()+"/instances/"+list.asText()+"/preview", HttpMethod.GET, entity, byte[].class);
@@ -163,7 +161,6 @@ public class ApiOrthanc {
                  headers = new HttpHeaders();
                  headers.add("Authorization", "Basic "+authEncrypt);
                  headers.add("Accept","image/jpeg");
-                 headers.setAccept(Collections.singletonList(MediaType.APPLICATION_OCTET_STREAM));
                  headers.setAccept(Collections.singletonList(MediaType.IMAGE_JPEG));
                  HttpEntity<String> entity = new HttpEntity<>(headers);
                  ResponseEntity<byte[]> response = getRest().exchange(koneksiDB.URLORTHANC()+":"+koneksiDB.PORTORTHANC()+"/instances/"+list.asText()+"/preview", HttpMethod.GET, entity, byte[].class);
@@ -193,7 +190,6 @@ public class ApiOrthanc {
                  headers = new HttpHeaders();
                  headers.add("Authorization", "Basic "+authEncrypt);
                  headers.add("Accept","image/bmp");
-                 headers.setAccept(Collections.singletonList(MediaType.APPLICATION_OCTET_STREAM));
                  headers.setAccept(Collections.singletonList(MediaType.IMAGE_JPEG));
                  HttpEntity<String> entity = new HttpEntity<>(headers);
                  ResponseEntity<byte[]> response = getRest().exchange(koneksiDB.URLORTHANC()+":"+koneksiDB.PORTORTHANC()+"/instances/"+list.asText()+"/preview", HttpMethod.GET, entity, byte[].class);
@@ -224,7 +220,6 @@ public class ApiOrthanc {
                  System.out.println("Mengambil Gambar DCM "+koneksiDB.URLORTHANC()+":"+koneksiDB.PORTORTHANC()+"/instances/"+list.asText()+"/file");
                  headers = new HttpHeaders();
                  headers.add("Authorization", "Basic "+authEncrypt);
-                 headers.setAccept(Collections.singletonList(MediaType.APPLICATION_OCTET_STREAM));
                  headers.setAccept(Collections.singletonList(MediaType.IMAGE_JPEG));
                  HttpEntity<String> entity = new HttpEntity<>(headers);
                  ResponseEntity<byte[]> response = getRest().exchange(koneksiDB.URLORTHANC()+":"+koneksiDB.PORTORTHANC()+"/instances/"+list.asText()+"/file", HttpMethod.GET, entity, byte[].class);

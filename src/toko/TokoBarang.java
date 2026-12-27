@@ -733,8 +733,8 @@ public final class TokoBarang extends javax.swing.JDialog {
             if(Sequel.menyimpantf("tokobarang","?,?,?,?,?,?,?,?,?,?,'1'","Kode Barang",10,new String[]{
                 kode_brng.getText(),nama_brng.getText(), kode_sat.getText(), kdjenis.getText(),stok.getText(),dasar.getText(),beli.getText(),distributor.getText(),grosir.getText(),retail.getText()
             })==true){
-                runBackground(() ->tampil());
                 emptTeks();
+                runBackground(() ->tampil());
             }   
         }
 }//GEN-LAST:event_BtnSimpanActionPerformed
@@ -799,8 +799,8 @@ public final class TokoBarang extends javax.swing.JDialog {
                 if(Sequel.mengedittf("tokobarang","kode_brng=?","kode_brng=?,nama_brng=?,kode_sat=?,jenis=?,stok=?,dasar=?,h_beli=?,distributor=?,grosir=?,retail=?",11,new String[]{
                     kode_brng.getText(),nama_brng.getText(), kode_sat.getText(), kdjenis.getText(),stok.getText(),dasar.getText(),beli.getText(),distributor.getText(),grosir.getText(),retail.getText(),tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),0).toString()
                 })==true){
-                    runBackground(() ->tampil());
                     emptTeks();
+                    runBackground(() ->tampil());
                 }
             }
         }

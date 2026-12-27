@@ -13,7 +13,7 @@
     <div class="entry">
         <form name="frm_pelatihan" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
-                $action       = isset($_GET['action'])?$_GET['action']:NULL;
+                $action       = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $kode_resiko  = validTeks(str_replace("_"," ",isset($_GET['kode_resiko']))?str_replace("_"," ",$_GET['kode_resiko']):NULL);
                 if($action == "TAMBAH"){
                     $kode_resiko    = validTeks(str_replace("_"," ",isset($_GET['kode_resiko']))?str_replace("_"," ",$_GET['kode_resiko']):NULL);

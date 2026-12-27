@@ -24,7 +24,7 @@
          $konektor=mysqli_connect($db_hostname,$db_username,$db_password)
          or die ("<font color=red><h3>Not Connected ..!!</h3></font>");
          $db_select=mysqli_select_db($konektor, $db_name)
-         or die("<font color=red><h3>Cannot chose database..!!</h3></font>". mysqli_error());
+         or die("<font color=red><h3>Cannot chose database..!!</h3></font>". mysqli_error($konektor));
 	return $konektor;
     }
      
@@ -75,14 +75,6 @@
             @exit;
         }
         
-    }
-    
-    function mysql_safe_query($format) {
-        $args = array_slice(func_get_args(),1);
-        $args = array_map('mysql_safe_string',$args);
-        $query = vsprintf($format,$args);
-        $konektor=bukakoneksi();
-        return mysqli_query($konektor,$query);
     }
     
     function validUrl($url){
@@ -277,7 +269,7 @@
     function bukaquery($sql){    
         $konektor=bukakoneksi();
         $result=mysqli_query($konektor, $sql)
-        or die (mysqli_error($konektor)."<br/><font color=red><b>Terjadi Kesalahan</b></font>".JSRedirect2("index.php?act=Home",4));
+        or die (/*mysqli_error($konektor)*/"<br/><font color=red><b>Terjadi Kesalahan</b></font>".JSRedirect2("index.php?act=Home",4));
         mysqli_close($konektor);
         return $result;
     }
@@ -711,19 +703,42 @@
           return Terbilang($x / 1000000) . " juta" . Terbilang($x % 1000000);
     }
     
-    function encrypt_decrypt($string,$action){
+    function encrypt_decrypt($string,$action,$statis=false){
         $secret_key     = 'Bar12345Bar12345'; 
         $secret_iv      = 'sayangsamakhanza';
         $output         = FALSE;
         $encrypt_method = "AES-256-CBC";
+        if(!$statis){
+            if(session_status()!==PHP_SESSION_ACTIVE){
+                return FALSE;
+            }
+            if(empty($_SESSION["kunci_iyem"])){
+                $_SESSION["kunci_iyem"]=bin2hex(random_bytes(16));
+            }
+            $secret_key = $secret_key.$_SESSION["kunci_iyem"];
+        }
         $key            = hash('sha256', $secret_key);
         $iv             = substr(hash('sha256', $secret_iv), 0, 16);
  
         switch ($action){
              case "e":
                 $output = base64_encode(openssl_encrypt($string, $encrypt_method, $key, 0, $iv));
+                if(!$statis){
+                    $output = $output.substr(hash_hmac('sha256',$output,$key),0,32);
+                }
                 break;
              case "d":
+                if(!$statis){
+                    $string = (string)$string;
+                    if(strlen($string)<=32){
+                        return FALSE;
+                    }
+                    $tanda  = substr($string,-32);
+                    $string = substr($string,0,-32);
+                    if(!hash_equals(substr(hash_hmac('sha256',$string,$key),0,32),$tanda)){
+                        return FALSE;
+                    }
+                }
                 $output = openssl_decrypt(base64_decode($string), $encrypt_method, $key, 0, $iv);
                 break;
         }

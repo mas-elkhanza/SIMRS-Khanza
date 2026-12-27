@@ -311,8 +311,8 @@ public class DlgSatuanPolri extends javax.swing.JDialog {
             Valid.textKosong(Nama,"Satuan POLRI");
         }else{
             Sequel.menyimpan("satuan_polri","'0','"+Nama.getText()+"'","Satuan POLRI");
-            runBackground(() ->tampil());
             emptTeks();
+            runBackground(() ->tampil());
         }
 }//GEN-LAST:event_BtnSimpanActionPerformed
 
@@ -339,8 +339,8 @@ public class DlgSatuanPolri extends javax.swing.JDialog {
             Valid.textKosong(Nama,"Satuan POLRI");
         }else{
             Sequel.meghapus("satuan_polri","id",tbkecamatan.getValueAt(tbkecamatan.getSelectedRow(),0).toString());  
-            runBackground(() ->tampil());
             emptTeks();
+            runBackground(() ->tampil());
         }
             
 }//GEN-LAST:event_BtnHapusActionPerformed

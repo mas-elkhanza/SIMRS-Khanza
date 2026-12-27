@@ -6,7 +6,7 @@
         <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
                 echo "";
-                $action    = isset($_GET['action']) ? $_GET['action']:NULL ;
+                $action    = isset($_GET['action']) ? validTeks($_GET['action']):NULL ;
                 $tahun     = validTeks(isset($_GET['tahun']) ? $_GET['tahun']:date("y"));
                 $bulan     = validTeks(isset($_GET['bulan']) ? $_GET['bulan']:date("m"));
                 echo "<input type=hidden name=tahun value=$tahun><input type=hidden name=action value=$action>";
@@ -63,7 +63,7 @@
                     }while ($tanggal != $date2);
                     $selisihhari=$jumHari-$sum;
                     if ((isset($tahun))&&(isset($bulan))) {
-                        $action      =isset($_GET['action']) ? $_GET['action']:"TAMBAH" ;
+                        $action      =isset($_GET['action']) ? validTeks($_GET['action']):"TAMBAH" ;
                         switch($action) {
                             case "TAMBAH":
                                     try {
@@ -160,7 +160,7 @@
                     $tgl         = $tahun2."-".$bulan2."-".$tanggal2;
                     $ktg         = ValidTeks(trim($_POST['ktg']));
                     if ((isset($tahun2))&&(isset($bulan2))&&(isset($tanggal2))) {
-                        $action      =isset($_GET['action']) ? $_GET['action']:"TAMBAH" ;
+                        $action      =isset($_GET['action']) ? validTeks($_GET['action']):"TAMBAH" ;
                         switch($action) {
                             case "TAMBAH":
                                 try {

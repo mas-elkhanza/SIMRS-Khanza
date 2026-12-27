@@ -139,7 +139,7 @@ public final class RMPenilaianAwalKeperawatanMata extends javax.swing.JDialog {
                 column.setPreferredWidth(100);
             }else if(i==24){
                 column.setPreferredWidth(60);
-            }else if(i==20){
+            }else if(i==25){
                 column.setPreferredWidth(90);
             }else if(i==26){
                 column.setPreferredWidth(60);
@@ -217,7 +217,7 @@ public final class RMPenilaianAwalKeperawatanMata extends javax.swing.JDialog {
                 column.setPreferredWidth(50);
             }else if(i==63){
                 column.setPreferredWidth(90);
-            }else if(i==58){
+            }else if(i==64){
                 column.setPreferredWidth(90);
             }else if(i==65){
                 column.setPreferredWidth(90);

@@ -6013,7 +6013,7 @@ public final class BPJSCekSKDP extends javax.swing.JDialog {
                     KdPoli.setText(rs.getString("kd_poli_bpjs"));
                     NmPoli.setText(rs.getString("nm_poli_bpjs"));
                     KdDPJP.setText(rs.getString("kddpjp"));
-                    KdDPJP.setText(rs.getString("nmdpdjp"));                   
+                    NmDPJP.setText(rs.getString("nmdpdjp"));
                 }
             } catch (Exception e) {
                 System.out.println("Notif : "+e);

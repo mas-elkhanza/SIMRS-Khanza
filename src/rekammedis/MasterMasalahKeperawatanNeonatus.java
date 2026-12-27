@@ -633,7 +633,7 @@ public class MasterMasalahKeperawatanNeonatus extends javax.swing.JDialog {
         TNm.setText("");
         TCari.setText("");
         TKd.requestFocus();
-        Valid.autoNomer(tabMode,"",3,TKd);
+        Valid.autoNomer("master_masalah_keperawatan_neonatus","",3,TKd);
         TKd.requestFocus();
     }
 

@@ -633,7 +633,7 @@ public class MasterImunisasi extends javax.swing.JDialog {
         TNm.setText("");
         TCari.setText("");
         TKd.requestFocus();
-        Valid.autoNomer(tabMode,"",2,TKd);
+        Valid.autoNomer("master_imunisasi","",2,TKd);
         TKd.requestFocus();
     }
 

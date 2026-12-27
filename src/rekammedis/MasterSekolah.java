@@ -632,7 +632,7 @@ public class MasterSekolah extends javax.swing.JDialog {
         TNm.setText("");
         TCari.setText("");
         TKd.requestFocus();
-        Valid.autoNomer(tabMode,"",3,TKd);
+        Valid.autoNomer("master_sekolah","",3,TKd);
         TKd.requestFocus();
     }
 

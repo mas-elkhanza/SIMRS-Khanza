@@ -12,7 +12,7 @@
     <div class="entry">
         <form name="frm_pelatihan" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
-                $action      = isset($_GET['action'])?$_GET['action']:null;
+                $action      = isset($_GET['action'])?validTeks($_GET['action']):null;
                 $namabank    = validTeks(str_replace("_"," ",isset($_GET['namabank']))?str_replace("_"," ",$_GET['namabank']):NULL);
                 if($action == "TAMBAH"){
                     $namabank     = validTeks(str_replace("_"," ",isset($_GET['namabank']))?str_replace("_"," ",$_GET['namabank']):NULL);

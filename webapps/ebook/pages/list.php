@@ -8,7 +8,7 @@
 <div id="post">        
     <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype="multipart/form-data">
         <?php
-            $action             = isset($_GET['action'])?$_GET['action']:NULL;
+            $action             = isset($_GET['action'])?validTeks($_GET['action']):NULL;
             $keyword            = validTeks(str_replace("_"," ",isset($_GET['keyword']))?str_replace("_"," ",$_GET['keyword']):NULL);
             $kode_ebook         = validTeks4((str_replace("_"," ",isset($_GET['kode_ebook']))?str_replace("_"," ",$_GET['kode_ebook']):NULL),10);
             $kode_ebook2        = "";

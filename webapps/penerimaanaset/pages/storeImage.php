@@ -1,6 +1,9 @@
 <?php
     require_once('../../conf/conf.php');
     session_start();
+    if(!isset($_SESSION['ses_admin_penerimaanaset'])){
+        exit(header("Location:../index.php"));
+    }
     
     if(file_exists(host()."/webapps/penerimaanaset/pages/upload/".$_SESSION["nofaktur"].".jpeg")){
         @unlink(host()."/webapps/penerimaanaset/pages/upload/".$_SESSION["nofaktur"].".jpeg");

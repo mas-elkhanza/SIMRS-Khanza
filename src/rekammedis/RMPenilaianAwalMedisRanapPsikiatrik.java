@@ -196,8 +196,6 @@ public final class RMPenilaianAwalMedisRanapPsikiatrik extends javax.swing.JDial
                 column.setPreferredWidth(82);
             }else if(i==44){
                 column.setPreferredWidth(82);
-            }else if(i==44){
-                column.setPreferredWidth(82);
             }else if(i==45){
                 column.setPreferredWidth(160);
             }else if(i==46){

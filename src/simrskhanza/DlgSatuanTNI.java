@@ -311,8 +311,8 @@ public class DlgSatuanTNI extends javax.swing.JDialog {
             Valid.textKosong(Nama,"Satuan TNI");
         }else{
             Sequel.menyimpan("satuan_tni","'0','"+Nama.getText()+"'","Satuan TNI");
-            runBackground(() ->tampil());
             emptTeks();
+            runBackground(() ->tampil());
         }
 }//GEN-LAST:event_BtnSimpanActionPerformed
 
@@ -339,8 +339,8 @@ public class DlgSatuanTNI extends javax.swing.JDialog {
             Valid.textKosong(Nama,"Satuan TNI");
         }else{
             Sequel.meghapus("satuan_tni","id",tbkecamatan.getValueAt(tbkecamatan.getSelectedRow(),0).toString());  
-            runBackground(() ->tampil());
             emptTeks();
+            runBackground(() ->tampil());
         }
             
 }//GEN-LAST:event_BtnHapusActionPerformed

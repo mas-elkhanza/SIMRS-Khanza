@@ -2156,9 +2156,9 @@ public final class InventoryCariResepLuar extends javax.swing.JDialog {
 
     public void setNoRm(String norwt,Date tgl1) {
         TCari.setText(norwt);
-        runBackground(() ->tampil());
         Valid.SetTgl2(DTPCari1,format.format(tgl1)+" 00:00:00");
         Valid.SetTgl2(DTPCari2,format.format(tgl1)+" 23:59:59");
+        runBackground(() ->tampil());
     }
     
     public void isCek(){

@@ -437,8 +437,8 @@ public class MasterTriaseSkala5 extends javax.swing.JDialog {
             Valid.textKosong(namaskala,"Pengkajian");
         }else{
             Sequel.menyimpan("master_triase_skala5","'"+kdpemeriksaan.getText()+"','"+kdskala.getText()+"','"+namaskala.getText()+"'","Kode");
-            runBackground(() ->tampil());
             emptTeks();
+            runBackground(() ->tampil());
         }
 }//GEN-LAST:event_BtnSimpanActionPerformed
 
@@ -751,7 +751,7 @@ public class MasterTriaseSkala5 extends javax.swing.JDialog {
         namaskala.setText("");
         TCari.setText("");
         kdskala.requestFocus();
-        Valid.autoNomer(tabMode,"",3,kdskala);
+        Valid.autoNomer("master_triase_skala5","",3,kdskala);
         kdskala.requestFocus();
     }
 

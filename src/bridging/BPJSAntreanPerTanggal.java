@@ -108,7 +108,7 @@ public final class BPJSAntreanPerTanggal extends javax.swing.JDialog {
                 column.setPreferredWidth(120);
             }else if(i==15){
                 column.setPreferredWidth(120);
-            }else if(i==15){
+            }else if(i==16){
                 column.setPreferredWidth(90);
             }
         }

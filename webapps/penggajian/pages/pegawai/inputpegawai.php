@@ -9,7 +9,7 @@
     <div class="entry">
         <form name="frm_unit" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
-                $action      =isset($_GET['action'])?$_GET['action']:NULL;
+                $action      =isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $id          =validTeks4((isset($_GET['id'])?$_GET['id']:NULL),11);
                 $nik2        =validTeks4((isset($_GET['nik'])?$_GET['nik']:NULL),20);
 

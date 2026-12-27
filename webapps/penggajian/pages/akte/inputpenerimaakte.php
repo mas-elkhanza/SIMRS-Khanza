@@ -19,7 +19,7 @@
         <form name="frm_pelatihan" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
                 echo "";
-                $action      = isset($_GET['action'])?$_GET['action']:NULL;
+                $action      = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $id          = validTeks(str_replace("_"," ",isset($_GET['id']))?str_replace("_"," ",$_GET['id']):NULL);
                 if($action == "TAMBAH"){
                     $id          = validTeks(str_replace("_"," ",isset($_GET['id']))?str_replace("_"," ",$_GET['id']):NULL);

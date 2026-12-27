@@ -10,7 +10,7 @@
     <div class="entry">
         <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
-                $action            = isset($_GET['action'])?$_GET['action']:NULL;
+                $action            = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $id                = validTeks(isset($_GET['id'])?$_GET['id']:NULL);
                 $jmlks             = validangka(isset($_GET['jmlks'])?$_GET['jmlks']:NULL);
                 $bsr               = validangka(isset($_GET['bsr'])?$_GET['bsr']:NULL);

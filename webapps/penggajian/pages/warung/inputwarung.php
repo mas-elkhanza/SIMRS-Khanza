@@ -14,7 +14,7 @@
     <div class="entry">
         <form name="frm_pelatihan" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
-                $action            = isset($_GET['action'])?$_GET['action']:NULL;
+                $action            = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $pendapatan_warung = validTeks(str_replace("_"," ",isset($_GET['pendapatan_warung']))?str_replace("_"," ",$_GET['pendapatan_warung']):NULL);
                 if($action == "TAMBAH"){
                     $pendapatan_warung = validTeks(str_replace("_"," ",isset($_GET['pendapatan_warung']))?str_replace("_"," ",$_GET['pendapatan_warung']):NULL);

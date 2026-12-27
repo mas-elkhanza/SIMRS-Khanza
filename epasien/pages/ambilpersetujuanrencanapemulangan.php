@@ -177,8 +177,7 @@
                   </div>";
             
             $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
-            if (isset($BtnSimpan)) {
-                $norawat           = validTeks4($_POST["norawat"],20);
+            if (isset($BtnSimpan)&&(getOne("select count(bukti_perencanaan_pemulangan_saksikeluarga.no_rawat) from bukti_perencanaan_pemulangan_saksikeluarga where bukti_perencanaan_pemulangan_saksikeluarga.no_rawat='".$norawat."'")==0)) {
                 if(file_exists("../webapps/perencanaanpemulangan/pages/upload/".str_replace("/","",$norawat).".jpeg")){
                     @unlink("../webapps/perencanaanpemulangan/pages/upload/".str_replace("/","",$norawat).".jpeg");
                 }
@@ -232,6 +231,16 @@
                              </div>
                           </div>";
                 }
+            }else if(isset($BtnSimpan)){
+                echo "<div class='row clearfix'>
+                                        <div class='col-lg-12 col-md-12 col-sm-12 col-xs-12'>
+                                           <div class='card'>
+                                               <div class='body'>
+                                                   <center>Data bukti pelayanan sudah ada</center>
+                                               </div>
+                                           </div>
+                                        </div>
+                                      </div>";
             }
         }else{
             echo "<div class='block-header'>

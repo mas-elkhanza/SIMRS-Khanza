@@ -1489,10 +1489,12 @@ private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
     }//GEN-LAST:event_TanggalPenugasanItemStateChanged
 
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
-        runBackground(() ->tampil());
-        for(i=0;i<tbPermintaan.getRowCount();i++){
-            tbPermintaan.setValueAt(true,i,0);
-        }
+        runBackground(() ->{
+            tampil();
+            for(i=0;i<tbPermintaan.getRowCount();i++){
+                tbPermintaan.setValueAt(true,i,0);
+            }
+        });
         if(koneksiDB.CARICEPAT().equals("aktif")){
             TCariPeriksa.getDocument().addDocumentListener(new javax.swing.event.DocumentListener(){
                 @Override

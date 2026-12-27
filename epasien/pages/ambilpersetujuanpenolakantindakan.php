@@ -169,8 +169,7 @@
                       </div>";
 
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
-                if (isset($BtnSimpan)) {
-                    $nopersetujuan          = validTeks4($_POST["nopersetujuan"],20);
+                if (isset($BtnSimpan)&&(getOne("select count(bukti_persetujuan_penolakan_tindakan_penerimainformasi.no_pernyataan) from bukti_persetujuan_penolakan_tindakan_penerimainformasi where bukti_persetujuan_penolakan_tindakan_penerimainformasi.no_pernyataan='".$nopersetujuan."'")==0)) {
                     $pilihansetuju          = validTeks4($_POST["pilihansetuju"],20);
                     $tindakan_konfirmasi    = "false";
                     $diagnosa_konfirmasi    = "false";
@@ -286,6 +285,16 @@
                                  </div>
                               </div>";
                     }
+                }else if(isset($BtnSimpan)){
+                    echo "<div class='row clearfix'>
+                                            <div class='col-lg-12 col-md-12 col-sm-12 col-xs-12'>
+                                               <div class='card'>
+                                                   <div class='body'>
+                                                       <center>Data bukti pelayanan sudah ada</center>
+                                                   </div>
+                                               </div>
+                                            </div>
+                                          </div>";
                 }
             }else{
                 echo "<div class='block-header'>
@@ -338,8 +347,7 @@
                       </div>";
 
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
-                if (isset($BtnSimpan)) {
-                    $nopersetujuan     = validTeks4($_POST["nopersetujuan"],20);
+                if (isset($BtnSimpan)&&(getOne("select count(bukti_persetujuan_penolakan_tindakan_saksikeluarga.no_pernyataan) from bukti_persetujuan_penolakan_tindakan_saksikeluarga where bukti_persetujuan_penolakan_tindakan_saksikeluarga.no_pernyataan='".$nopersetujuan."'")==0)) {
                     if(file_exists("../webapps/persetujuantindakan/pages/upload/".$nopersetujuan."SK.jpeg")){
                         @unlink("../webapps/persetujuantindakan/pages/upload/".$nopersetujuan."SK.jpeg");
                     }
@@ -403,6 +411,16 @@
                                  </div>
                               </div>";
                     }
+                }else if(isset($BtnSimpan)){
+                    echo "<div class='row clearfix'>
+                                            <div class='col-lg-12 col-md-12 col-sm-12 col-xs-12'>
+                                               <div class='card'>
+                                                   <div class='body'>
+                                                       <center>Data bukti pelayanan sudah ada</center>
+                                                   </div>
+                                               </div>
+                                            </div>
+                                          </div>";
                 }
             }else{
                 echo "<div class='block-header'>

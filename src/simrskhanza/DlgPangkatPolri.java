@@ -311,8 +311,8 @@ public class DlgPangkatPolri extends javax.swing.JDialog {
             Valid.textKosong(Nama,"Pangkat POLRI");
         }else{
             Sequel.menyimpan("pangkat_polri","'0','"+Nama.getText()+"'","Pangkat POLRI");
-            runBackground(() ->tampil());
             emptTeks();
+            runBackground(() ->tampil());
         }
 }//GEN-LAST:event_BtnSimpanActionPerformed
 

@@ -311,8 +311,8 @@ public class DlgSuku extends javax.swing.JDialog {
             Valid.textKosong(Nama,"Suku Bangsa");
         }else{
             Sequel.menyimpan("suku_bangsa","'0','"+Nama.getText()+"'","Suku Bangsa");
-            runBackground(() ->tampil());
             emptTeks();
+            runBackground(() ->tampil());
         }
 }//GEN-LAST:event_BtnSimpanActionPerformed
 

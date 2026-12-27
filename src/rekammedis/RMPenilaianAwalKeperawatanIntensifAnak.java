@@ -1287,8 +1287,8 @@ public final class RMPenilaianAwalKeperawatanIntensifAnak extends javax.swing.JD
         HambatanPendengaran = new widget.ComboBox();
         jLabel324 = new widget.Label();
         HambatanPenglihatan = new widget.ComboBox();
-        jLabel325 = new widget.Label();
         HambatanEmosi = new widget.ComboBox();
+        jLabel325 = new widget.Label();
         jLabel326 = new widget.Label();
         HambatanButaHuruf = new widget.ComboBox();
         jLabel327 = new widget.Label();
@@ -1951,7 +1951,7 @@ public final class RMPenilaianAwalKeperawatanIntensifAnak extends javax.swing.JD
         jLabel11.setBounds(740, 10, 30, 23);
 
         TglAsuhan.setForeground(new java.awt.Color(50, 70, 50));
-        TglAsuhan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "24-10-2026 09:08:57" }));
+        TglAsuhan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "27-12-2026 08:46:50" }));
         TglAsuhan.setDisplayFormat("dd-MM-yyyy HH:mm:ss");
         TglAsuhan.setName("TglAsuhan"); // NOI18N
         TglAsuhan.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -4653,7 +4653,7 @@ public final class RMPenilaianAwalKeperawatanIntensifAnak extends javax.swing.JD
         jLabel319.setText("Hambatan Edukasi :");
         jLabel319.setName("jLabel319"); // NOI18N
         FormInput.add(jLabel319);
-        jLabel319.setBounds(44, 1990, 400, 23);
+        jLabel319.setBounds(44, 1990, 160, 23);
 
         jLabel320.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel320.setText("Bahasa");
@@ -4669,7 +4669,7 @@ public final class RMPenilaianAwalKeperawatanIntensifAnak extends javax.swing.JD
             }
         });
         FormInput.add(HambatanBahasa);
-        HambatanBahasa.setBounds(146, 2010, 70, 23);
+        HambatanBahasa.setBounds(145, 2010, 70, 23);
 
         jLabel321.setText("Cemas :");
         jLabel321.setName("jLabel321"); // NOI18N
@@ -4731,12 +4731,6 @@ public final class RMPenilaianAwalKeperawatanIntensifAnak extends javax.swing.JD
         FormInput.add(HambatanPenglihatan);
         HambatanPenglihatan.setBounds(784, 2010, 70, 23);
 
-        jLabel325.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel325.setText("Emosi");
-        jLabel325.setName("jLabel325"); // NOI18N
-        FormInput.add(jLabel325);
-        jLabel325.setBounds(99, 2040, 45, 23);
-
         HambatanEmosi.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya" }));
         HambatanEmosi.setName("HambatanEmosi"); // NOI18N
         HambatanEmosi.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -4745,7 +4739,13 @@ public final class RMPenilaianAwalKeperawatanIntensifAnak extends javax.swing.JD
             }
         });
         FormInput.add(HambatanEmosi);
-        HambatanEmosi.setBounds(140, 2040, 70, 23);
+        HambatanEmosi.setBounds(139, 2040, 70, 23);
+
+        jLabel325.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel325.setText("Emosi");
+        jLabel325.setName("jLabel325"); // NOI18N
+        FormInput.add(jLabel325);
+        jLabel325.setBounds(99, 2040, 45, 23);
 
         jLabel326.setText("Buta Huruf :");
         jLabel326.setName("jLabel326"); // NOI18N
@@ -4863,7 +4863,7 @@ public final class RMPenilaianAwalKeperawatanIntensifAnak extends javax.swing.JD
         jLabel334.setText("Membaca :");
         jLabel334.setName("jLabel334"); // NOI18N
         FormInput.add(jLabel334);
-        jLabel334.setBounds(277, 2120, 64, 23);
+        jLabel334.setBounds(590, 2090, 64, 23);
 
         BelajarMembaca.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya" }));
         BelajarMembaca.setName("BelajarMembaca"); // NOI18N
@@ -4873,7 +4873,7 @@ public final class RMPenilaianAwalKeperawatanIntensifAnak extends javax.swing.JD
             }
         });
         FormInput.add(BelajarMembaca);
-        BelajarMembaca.setBounds(345, 2120, 70, 23);
+        BelajarMembaca.setBounds(660, 2090, 70, 23);
 
         jLabel335.setText("Audio/Visual :");
         jLabel335.setName("jLabel335"); // NOI18N
@@ -5275,7 +5275,7 @@ public final class RMPenilaianAwalKeperawatanIntensifAnak extends javax.swing.JD
         jSeparator12.setBounds(0, 2470, 880, 1);
 
         jLabel367.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel367.setText("XI. SKRINING GIZI (STRONGkids)");
+        jLabel367.setText("XI. SKRINING GIZI (STRONG Kids)");
         jLabel367.setName("jLabel367"); // NOI18N
         FormInput.add(jLabel367);
         jLabel367.setBounds(10, 2470, 380, 23);
@@ -6281,12 +6281,12 @@ public final class RMPenilaianAwalKeperawatanIntensifAnak extends javax.swing.JD
         jLabel909.setText(":");
         jLabel909.setName("jLabel909"); // NOI18N
         FormInput.add(jLabel909);
-        jLabel909.setBounds(0, 2010, 142, 23);
+        jLabel909.setBounds(0, 2010, 141, 23);
 
         jLabel910.setText(":");
         jLabel910.setName("jLabel910"); // NOI18N
         FormInput.add(jLabel910);
-        jLabel910.setBounds(0, 2040, 136, 23);
+        jLabel910.setBounds(0, 2040, 135, 23);
 
         jLabel911.setText(":");
         jLabel911.setName("jLabel911"); // NOI18N
@@ -6378,7 +6378,7 @@ public final class RMPenilaianAwalKeperawatanIntensifAnak extends javax.swing.JD
         panelGlass9.add(jLabel19);
 
         DTPCari1.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "24-10-2026" }));
+        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "27-12-2026" }));
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
         DTPCari1.setPreferredSize(new java.awt.Dimension(90, 23));
@@ -6391,7 +6391,7 @@ public final class RMPenilaianAwalKeperawatanIntensifAnak extends javax.swing.JD
         panelGlass9.add(jLabel21);
 
         DTPCari2.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "24-10-2026" }));
+        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "27-12-2026" }));
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
         DTPCari2.setPreferredSize(new java.awt.Dimension(90, 23));

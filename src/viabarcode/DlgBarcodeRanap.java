@@ -935,8 +935,6 @@ public final class DlgBarcodeRanap extends javax.swing.JDialog {
                 public void changedUpdate(DocumentEvent e) {
                     if(TCariObat.getText().length()>2){
                         runBackground(() ->tampilobat());
-                    }if(TCariObat.getText().length()>2){
-                        runBackground(() ->tampilobat());
                     }
                 }
             });

@@ -7,7 +7,7 @@
     <div class="entry">
         <form name="frm_pendidikan" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
-                $action      = isset($_GET['action'])?$_GET['action']:NULL;
+                $action      = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $tingkat     = validTeks(str_replace("_"," ",isset($_GET['tingkat']))?str_replace("_"," ",$_GET['tingkat']):NULL);
                 $tingkatx    = "";
                 if($action == "TAMBAH"){

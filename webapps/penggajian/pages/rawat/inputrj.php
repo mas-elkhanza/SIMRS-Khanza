@@ -17,7 +17,7 @@
         <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
                 echo "";
-                $action      = isset($_GET['action'])?$_GET['action']:NULL;
+                $action      = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $id          = validTeks(isset($_GET['id'])?$_GET['id']:NULL);
                 $tgl         = $tahun."-".$bulan."-01 00:00:00";
                 $tnd         = validTeks(isset($_GET['tnd'])?$_GET['tnd']:NULL);

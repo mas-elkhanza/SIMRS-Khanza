@@ -334,8 +334,8 @@ public class DlgCacatFisik extends javax.swing.JDialog {
             Valid.textKosong(Nama,"Cacat Fisik");
         }else{
             Sequel.menyimpan("cacat_fisik","'0','"+Nama.getText()+"'","Cacat Fisik");
-            runBackground(() ->tampil());
             emptTeks();
+            runBackground(() ->tampil());
         }
 }//GEN-LAST:event_BtnSimpanActionPerformed
 

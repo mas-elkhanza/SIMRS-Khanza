@@ -9,7 +9,7 @@
     <div class="entry">
         <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
-                $action   = isset($_GET['action'])?$_GET['action']:NULL;				
+                $action   = isset($_GET['action'])?validTeks($_GET['action']):NULL;				
 		$id       = validTeks(isset($_GET['id'])?$_GET['id']:NULL);
 		$nama     = validTeks(str_replace("_"," ",isset($_GET['nama']))?str_replace("_"," ",$_GET['nama']):NULL);
 		$jm       = validangka(isset($_GET['jm'])?$_GET['jm']:NULL);

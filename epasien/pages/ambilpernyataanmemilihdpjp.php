@@ -127,8 +127,7 @@
                       </div>";
 
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
-                if (isset($BtnSimpan)) {
-                    $nopernyataan          = validTeks4($_POST["nopernyataan"],20);
+                if (isset($BtnSimpan)&&(getOne("select count(bukti_surat_pernyataan_memilih_dpjp.no_pernyataan) from bukti_surat_pernyataan_memilih_dpjp where bukti_surat_pernyataan_memilih_dpjp.no_pernyataan='".$nopernyataan."'")==0)) {
                     if(file_exists("../webapps/pernyataanmemilihdpjp/pages/upload/".$nopernyataan."PP.jpeg")){
                         @unlink("../webapps/pernyataanmemilihdpjp/pages/upload/".$nopernyataan."PP.jpeg");
                     }
@@ -192,6 +191,16 @@
                                  </div>
                               </div>";
                     }
+                }else if(isset($BtnSimpan)){
+                    echo "<div class='row clearfix'>
+                                            <div class='col-lg-12 col-md-12 col-sm-12 col-xs-12'>
+                                               <div class='card'>
+                                                   <div class='body'>
+                                                       <center>Data bukti pelayanan sudah ada</center>
+                                                   </div>
+                                               </div>
+                                            </div>
+                                          </div>";
                 }
             }else{
                 echo "<div class='block-header'>
@@ -244,8 +253,7 @@
                       </div>";
 
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
-                if (isset($BtnSimpan)) {
-                    $nopernyataan     = validTeks4($_POST["nopernyataan"],20);
+                if (isset($BtnSimpan)&&(getOne("select count(bukti_surat_pernyataan_memilih_dpjp_saksikeluarga.no_pernyataan) from bukti_surat_pernyataan_memilih_dpjp_saksikeluarga where bukti_surat_pernyataan_memilih_dpjp_saksikeluarga.no_pernyataan='".$nopernyataan."'")==0)) {
                     if(file_exists("../webapps/pernyataanmemilihdpjp/pages/upload/".$nopernyataan."SK.jpeg")){
                         @unlink("../webapps/pernyataanmemilihdpjp/pages/upload/".$nopernyataan."SK.jpeg");
                     }
@@ -309,6 +317,16 @@
                                  </div>
                               </div>";
                     }
+                }else if(isset($BtnSimpan)){
+                    echo "<div class='row clearfix'>
+                                            <div class='col-lg-12 col-md-12 col-sm-12 col-xs-12'>
+                                               <div class='card'>
+                                                   <div class='body'>
+                                                       <center>Data bukti pelayanan sudah ada</center>
+                                                   </div>
+                                               </div>
+                                            </div>
+                                          </div>";
                 }
             }else{
                 echo "<div class='block-header'>

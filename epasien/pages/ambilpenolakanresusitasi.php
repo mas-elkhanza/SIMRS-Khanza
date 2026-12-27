@@ -129,8 +129,7 @@
                       </div>";
 
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
-                if (isset($BtnSimpan)) {
-                    $nopersetujuan     = validTeks4($_POST["nopersetujuan"],20);
+                if (isset($BtnSimpan)&&(getOne("select count(bukti_surat_penolakan_resusitasi.no_pernyataan) from bukti_surat_penolakan_resusitasi where bukti_surat_penolakan_resusitasi.no_pernyataan='".$nopersetujuan."'")==0)) {
                     if(file_exists("../webapps/penolakanresusitasi/pages/upload/".$nopersetujuan."PP.jpeg")){
                         @unlink("../webapps/penolakanresusitasi/pages/upload/".$nopersetujuan."PP.jpeg");
                     }
@@ -194,6 +193,16 @@
                                  </div>
                               </div>";
                     }
+                }else if(isset($BtnSimpan)){
+                    echo "<div class='row clearfix'>
+                                            <div class='col-lg-12 col-md-12 col-sm-12 col-xs-12'>
+                                               <div class='card'>
+                                                   <div class='body'>
+                                                       <center>Data bukti permintaan sudah ada</center>
+                                                   </div>
+                                               </div>
+                                            </div>
+                                          </div>";
                 }
             }else{
                 echo "<div class='block-header'>
@@ -246,8 +255,7 @@
                       </div>";
 
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
-                if (isset($BtnSimpan)) {
-                    $nopersetujuan     = validTeks4($_POST["nopersetujuan"],20);
+                if (isset($BtnSimpan)&&(getOne("select count(bukti_surat_penolakan_resusitasi_saksikeluarga.no_pernyataan) from bukti_surat_penolakan_resusitasi_saksikeluarga where bukti_surat_penolakan_resusitasi_saksikeluarga.no_pernyataan='".$nopersetujuan."'")==0)) {
                     if(file_exists("../webapps/penolakanresusitasi/pages/upload/".$nopersetujuan."SK.jpeg")){
                         @unlink("../webapps/penolakanresusitasi/pages/upload/".$nopersetujuan."SK.jpeg");
                     }
@@ -311,6 +319,16 @@
                                  </div>
                               </div>";
                     }
+                }else if(isset($BtnSimpan)){
+                    echo "<div class='row clearfix'>
+                                            <div class='col-lg-12 col-md-12 col-sm-12 col-xs-12'>
+                                               <div class='card'>
+                                                   <div class='body'>
+                                                       <center>Data bukti pernyataan sudah ada</center>
+                                                   </div>
+                                               </div>
+                                            </div>
+                                          </div>";
                 }
             }else{
                 echo "<div class='block-header'>

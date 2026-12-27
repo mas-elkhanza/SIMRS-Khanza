@@ -80,17 +80,6 @@
                     @$terlambat1     = $barisketerlambatan[1];
                     @$terlambat2     = $barisketerlambatan[2];
                     
-                    if(file_exists(host()."/webapps/presensi/".$hariini.$shift.$idpeg.".jpeg")){
-                        @unlink(host()."/webapps/presensi/".$hariini.$shift.$idpeg.".jpeg");
-                    }
-                    
-                    @$img            = $_POST["image"];
-                    @$image_parts    = explode(";base64,", $img);
-                    @$image_type_aux = explode("image/", $image_parts[0]);
-                    @$image_type     = $image_type_aux[1];
-                    @$image_base64   = base64_decode($image_parts[1]);
-                    @$file           = $hariini.$shift.$idpeg.".jpeg";
-                    @file_put_contents($file, $image_base64);
                     
                     //echo "Jam Masuk : ".$jam_masuk." ID : ".$idpeg."departemen : $departemen  Shift : $shift";
                     
@@ -107,6 +96,13 @@
                     if(!empty($idvalid)){
                         echo"<font size='9'>Anda sudah presensi untuk tanggal ".date('Y-m-d')."</font> <html><head><title></title><meta http-equiv='refresh' content='5;URL=?page=Input'></head><body></body></html>";
                     }elseif((!empty($idpeg))&&(!empty($shift))&&(empty($idvalid))) {
+                        @$img            = $_POST["image"];
+                        @$image_parts    = explode(";base64,", $img);
+                        @$image_type_aux = explode("image/", $image_parts[0]);
+                        @$image_type     = $image_type_aux[1];
+                        @$image_base64   = base64_decode($image_parts[1]);
+                        @$file           = $hariini.$shift.$idpeg.".jpeg";
+                        @file_put_contents($file, $image_base64);
                         $_sqlcek        = "select id, shift, jam_datang, jam_pulang, status, keterlambatan, durasi, photo from temporary_presensi where id='$idpeg'";
                         $hasilcek       = bukaquery($_sqlcek);
                         @$bariscek       = mysqli_fetch_array($hasilcek);  

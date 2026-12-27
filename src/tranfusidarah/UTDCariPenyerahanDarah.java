@@ -1410,8 +1410,8 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                         }
                         Sequel.meghapus("utd_penggunaan_medis_penyerahan_darah","no_penyerahan",tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString());
                         
-                        runBackground(() ->tampil());
                         emptTeks();
+                        runBackground(() ->tampil());
                     } catch (Exception e) {
                         System.out.println("Notifikasi : "+e);
                     }
@@ -1456,8 +1456,8 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                         }
                         Sequel.meghapus("utd_penggunaan_penunjang_penyerahan_darah","no_penyerahan",tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString());
                         
-                        runBackground(() ->tampil());
                         emptTeks();
+                        runBackground(() ->tampil());
                     } catch (Exception e) {
                         System.out.println("Notifikasi : "+e);
                     }
@@ -1522,8 +1522,8 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                         Sequel.meghapus("utd_penggunaan_medis_penyerahan_darah","no_penyerahan",tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString());                        
                         Sequel.meghapus("utd_penggunaan_penunjang_penyerahan_darah","no_penyerahan",tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString());
                         
-                        runBackground(() ->tampil());
                         emptTeks();
+                        runBackground(() ->tampil());
                     } catch (Exception e) {
                         System.out.println("Notifikasi : "+e);
                     }

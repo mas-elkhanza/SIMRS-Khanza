@@ -312,8 +312,8 @@ public class DlgBahasa extends javax.swing.JDialog {
             Valid.textKosong(Nama,"Bahasa");
         }else{
             Sequel.menyimpan("bahasa_pasien","'0','"+Nama.getText()+"'","Bahasa");
-            runBackground(() ->tampil());
             emptTeks();
+            runBackground(() ->tampil());
         }
 }//GEN-LAST:event_BtnSimpanActionPerformed
 

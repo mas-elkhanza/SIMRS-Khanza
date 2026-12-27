@@ -635,7 +635,7 @@ public class MasterTriasePemeriksaan extends javax.swing.JDialog {
         TNm.setText("");
         TCari.setText("");
         TKd.requestFocus();
-        Valid.autoNomer(tabMode,"",3,TKd);
+        Valid.autoNomer("master_triase_pemeriksaan","",3,TKd);
         TKd.requestFocus();
     }
 

@@ -427,8 +427,8 @@ public class INACBGCoderNIK extends javax.swing.JDialog {
             Valid.textKosong(CoderNIK,"Coder NIK");
         }else{
             Sequel.menyimpan("inacbg_coder_nik","'"+NIK.getText()+"','"+CoderNIK.getText()+"'","NIP");
-            runBackground(() ->tampil());
             emptTeks();
+            runBackground(() ->tampil());
         }
 }//GEN-LAST:event_BtnSimpanActionPerformed
 
@@ -452,8 +452,8 @@ public class INACBGCoderNIK extends javax.swing.JDialog {
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
         Valid.hapusTable(tabMode,NIK,"inacbg_coder_nik","nik");
-        runBackground(() ->tampil());
         emptTeks();
+        runBackground(() ->tampil());
 }//GEN-LAST:event_BtnHapusActionPerformed
 
     private void BtnHapusKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnHapusKeyPressed

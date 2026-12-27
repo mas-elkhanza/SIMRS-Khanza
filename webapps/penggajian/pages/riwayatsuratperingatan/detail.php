@@ -9,7 +9,7 @@
     <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
         <?php
             echo "";
-            $action             = isset($_GET['action'])?$_GET['action']:NULL;
+            $action             = isset($_GET['action'])?validTeks($_GET['action']):NULL;
             $id                 = validTeks(isset($_GET['id'])?$_GET['id']:NULL);
             $jenis              = validTeks(isset($_GET['jenis'])?$_GET['jenis']:NULL);
             $nama_peringatan    = validTeks(isset($_GET['nama_peringatan'])?$_GET['nama_peringatan']:NULL);

@@ -14,7 +14,7 @@
         <form name="frm_pelatihan" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
                 echo "";
-                $action             = isset($_GET['action'])?$_GET['action']:NULL;
+                $action             = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $kode_evaluasi      = validTeks(str_replace("_"," ",isset($_GET['kode_evaluasi'])?$_GET['kode_evaluasi']:NULL));
                 if($action == "TAMBAH"){
                     $kode_evaluasi  = validTeks(str_replace("_"," ",isset($_GET['kode_evaluasi']))?str_replace("_"," ",$_GET['kode_evaluasi']):NULL);

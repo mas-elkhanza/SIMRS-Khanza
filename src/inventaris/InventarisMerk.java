@@ -20,8 +20,8 @@ import fungsi.akses;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.sql.Connection;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-import java.sql.SQLException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import javax.swing.JTable;
@@ -39,6 +39,8 @@ import java.awt.Cursor;
 public class InventarisMerk extends javax.swing.JDialog {
     private final DefaultTableModel tabMode;
     private Connection koneksi=koneksiDB.condb();
+    private PreparedStatement ps;
+    private ResultSet rs;
     private sekuel Sequel=new sekuel();
     private validasi Valid=new validasi();
     private int i=0;
@@ -378,8 +380,8 @@ public class InventarisMerk extends javax.swing.JDialog {
             Valid.textKosong(TNm,"Nama Merk");
         }else{
             Sequel.menyimpan("inventaris_merk","'"+TKd.getText()+"','"+TNm.getText()+"'","ID Merk");
-            runBackground(() ->tampil());
             emptTeks();
+            runBackground(() ->tampil());
         }
 }//GEN-LAST:event_BtnSimpanActionPerformed
 
@@ -403,8 +405,8 @@ public class InventarisMerk extends javax.swing.JDialog {
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
         Valid.hapusTable(tabMode,TKd,"inventaris_merk","id_merk");
-        runBackground(() ->tampil());
         emptTeks();
+        runBackground(() ->tampil());
 }//GEN-LAST:event_BtnHapusActionPerformed
 
     private void BtnHapusKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnHapusKeyPressed
@@ -460,8 +462,7 @@ public class InventarisMerk extends javax.swing.JDialog {
 }//GEN-LAST:event_TCariKeyPressed
 
     private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCariActionPerformed
-        prosesCari("select * from inventaris_merk where id_merk like '%"+TCari.getText().trim()+"%' "+
-                "or nama_merk like '%"+TCari.getText().trim()+"%' ");
+        runBackground(() ->tampil());
 }//GEN-LAST:event_BtnCariActionPerformed
 
     private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnCariKeyPressed
@@ -473,8 +474,8 @@ public class InventarisMerk extends javax.swing.JDialog {
 }//GEN-LAST:event_BtnCariKeyPressed
 
     private void BtnAllActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnAllActionPerformed
-        prosesCari("select * from inventaris_merk order by id_merk");
         emptTeks();
+        runBackground(() ->tampil());
 }//GEN-LAST:event_BtnAllActionPerformed
 
     private void BtnAllKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnAllKeyPressed
@@ -586,19 +587,35 @@ public class InventarisMerk extends javax.swing.JDialog {
     // End of variables declaration//GEN-END:variables
 
     private void tampil() {
-        String sql="select * from inventaris_merk order by id_merk";
-        prosesCari(sql);
-    }
-
-    private void prosesCari(String sql) {
         Valid.tabelKosong(tabMode);
         try{
-            ResultSet rs=koneksi.prepareStatement(sql).executeQuery();
-            while(rs.next()){
-                String[] data={rs.getString(1),rs.getString(2)};
-                tabMode.addRow(data);
-             }
-        }catch(SQLException e){
+            ps=koneksi.prepareStatement(
+                "select inventaris_merk.id_merk,inventaris_merk.nama_merk from inventaris_merk "+
+                (TCari.getText().trim().equals("")?"":"where inventaris_merk.id_merk like ? or "+
+                "inventaris_merk.nama_merk like ? ")+
+                "order by inventaris_merk.id_merk");
+            try {
+                if(!TCari.getText().trim().equals("")){
+                    ps.setString(1,"%"+TCari.getText().trim()+"%");
+                    ps.setString(2,"%"+TCari.getText().trim()+"%");
+                }
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    tabMode.addRow(new Object[]{
+                        rs.getString("id_merk"),rs.getString("nama_merk")
+                    });
+                }
+            } catch (Exception e) {
+                System.out.println("Notifikasi : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+        }catch(Exception e){
             System.out.println("Notifikasi : "+e);
         }
         LCount.setText(""+tabMode.getRowCount());
@@ -609,7 +626,7 @@ public class InventarisMerk extends javax.swing.JDialog {
         TNm.setText("");
         TCari.setText("");
         TKd.requestFocus();
-        Valid.autoNomer(tabMode,"MI",5,TKd);
+        Valid.autoNomer("inventaris_merk","MI",5,TKd);
         TKd.requestFocus();
     }
 

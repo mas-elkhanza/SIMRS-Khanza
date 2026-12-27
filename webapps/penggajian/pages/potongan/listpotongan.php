@@ -14,7 +14,7 @@
         </div>
 	<form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
-               $action      = isset($_GET['action'])?$_GET['action']:NULL;
+               $action      = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                $keyword     = validTeks(isset($_GET['keyword'])?$_GET['keyword']:NULL);
                echo "<input type=hidden name=keyword value=$keyword><input type=hidden name=action value=$action>";
             ?>

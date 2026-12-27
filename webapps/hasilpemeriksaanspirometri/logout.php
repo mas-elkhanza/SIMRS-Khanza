@@ -4,7 +4,7 @@
 	require_once "conf/command.php";
 	if (cekSessiAdmin())
 	{
-	    session_unregister("ses_admin_gambarpemeriksaanspirometri");
+	    unset($_SESSION["ses_admin_gambarpemeriksaanspirometri"]);
 	}
        
 	header("Location:index.php");

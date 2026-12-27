@@ -559,9 +559,6 @@ public class DlgParkirBarcode extends javax.swing.JDialog {
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         /*this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-        if((! TCari.getText().trim().equals(""))&&(CmbCrGd.getSelectedItem().equals("SHOW ALL"))&&(CmbCrStts.getSelectedItem().equals("SHOW ALL"))&&(cmbCrJk.getSelectedItem().equals("SHOW ALL"))){
-            BtnCariActionPerformed(evt);
-        }
         if(tabMode.getRowCount()==0){
             JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             BtnBatal.requestFocus();
@@ -738,7 +735,7 @@ public class DlgParkirBarcode extends javax.swing.JDialog {
         barcode.setText("");
         TCari.setText("");
         barcode.requestFocus();
-        Valid.autoNomer(tabMode,"K",4,nomer_kartu);
+        Valid.autoNomer("parkir_barcode","K",4,nomer_kartu);
         barcode.requestFocus();
     }
 

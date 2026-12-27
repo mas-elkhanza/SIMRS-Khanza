@@ -14,7 +14,7 @@
             session_start();
             session_destroy();
             if (cekSessiAdmin()){
-                session_unregister("ses_admin_gambarpemeriksaanusgtestis");
+                unset($_SESSION["ses_admin_gambarpemeriksaanusgtestis"]);
             }
             $url = "index.php?act=HomeAdmin";
         }

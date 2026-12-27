@@ -311,8 +311,8 @@ public class DlgPangkatTNI extends javax.swing.JDialog {
             Valid.textKosong(Nama,"Pangkat TNI");
         }else{
             Sequel.menyimpan("pangkat_tni","'0','"+Nama.getText()+"'","Pangkat TNI");
-            runBackground(() ->tampil());
             emptTeks();
+            runBackground(() ->tampil());
         }
 }//GEN-LAST:event_BtnSimpanActionPerformed
 

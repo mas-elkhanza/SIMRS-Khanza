@@ -88,7 +88,7 @@
                     <?php 
                         $BtnLogin=isset($_POST['BtnLogin'])?$_POST['BtnLogin']:NULL;
                         if (isset($BtnLogin)) {
-                            if(@$_SESSION["Capcay"]==getOne2("select aes_encrypt(".validTeks4($_POST["inputcaptcha"],10).",'windi')")){
+                            if(@$_SESSION["Capcay"]==getOne2("select aes_encrypt(".intval($_POST["inputcaptcha"]).",'windi')")){
                                 unset($_SESSION['Capcay']);
                                 $username  = validTeks4($_POST['username'],20);
                                 $password  = validTeks4($_POST['password'],40);

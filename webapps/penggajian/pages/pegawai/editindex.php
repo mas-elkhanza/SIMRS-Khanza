@@ -3,7 +3,7 @@
         <form name="frm_unit" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
                 echo "";
-                $action      = isset($_GET['action'])?$_GET['action']:NULL;
+                $action      = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $id          = validTeks(isset($_GET['id'])?$_GET['id']:NULL);
                 if($action == "TAMBAH"){
                     $id    	   = validTeks(isset($_GET['id'])?$_GET['id']:NULL);

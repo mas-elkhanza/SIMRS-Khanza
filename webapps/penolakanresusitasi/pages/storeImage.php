@@ -1,10 +1,10 @@
 <?php
     require_once('../../conf/conf.php');
-    $nopernyataan = validTeks4($_POST["nopernyataan"],20);
-    if(file_exists(host()."/webapps/penolakanresusitasi/pages/upload/".$nopernyataan."PP.jpeg")){
-        @unlink(host()."/webapps/penolakanresusitasi/pages/upload/".$nopernyataan."PP.jpeg");
+    session_start();
+    if(!isset($_SESSION['ses_admin_penolakanresusitasi'])){
+        exit(header("Location:../index.php"));
     }
-
+    $nopernyataan = validTeks4($_POST["nopernyataan"],20);
     $img            = $_POST["image"];
     $folderPath     = "upload/";
     $image_parts    = explode(";base64,", $img);
@@ -13,13 +13,13 @@
     $image_base64   = base64_decode($image_parts[1]);
     $fileName       = $nopernyataan."PP.jpeg";
     $file           = $folderPath . $fileName;
-    file_put_contents($file, $image_base64);
 
     $urlLanjutkan = '../login2.php?iyem='.encrypt_decrypt('{"usere":"'.USERHYBRIDWEB.'","passwordte":"'.PASHYBRIDWEB.'","nopernyataan":"'.$nopernyataan.'"}','e');
     $htmlHead     = "<head><title>SIMKES Khanza</title><link rel='stylesheet' href='../css/bootstrap.min.css'/><style>#results { padding:0px; background:#EEFFEE; width:490; height:390 }</style></head>";
 
     try {
         Tambah3("bukti_surat_penolakan_resusitasi","'".$nopernyataan."','pages/upload/$fileName'");
+        file_put_contents($file, $image_base64);
         echo $htmlHead."<body><center>Proses pengambilan pernyataan Pembuat Pernyataan sudah selesai ..!! <br/>Silahkan lanjutkan untuk Pengambilan Saksi 1 Keluarga<br/><a href='".$urlLanjutkan."' class='btn btn-secondary'>Lanjutkan</a></center></body>";
     } catch (mysqli_sql_exception $e) {
         if($e->getCode() == 1062){

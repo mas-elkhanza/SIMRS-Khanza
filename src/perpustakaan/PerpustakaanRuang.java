@@ -380,8 +380,8 @@ public class PerpustakaanRuang extends javax.swing.JDialog {
             Valid.textKosong(TNm,"Nama Ruang");
         }else{
             Sequel.menyimpan("perpustakaan_ruang","'"+TKd.getText()+"','"+TNm.getText()+"'","Kode Ruang");
-            runBackground(() ->tampil());
             emptTeks();
+            runBackground(() ->tampil());
         }
 }//GEN-LAST:event_BtnSimpanActionPerformed
 
@@ -405,8 +405,8 @@ public class PerpustakaanRuang extends javax.swing.JDialog {
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
         Valid.hapusTable(tabMode,TKd,"perpustakaan_ruang","kd_ruang");
-        runBackground(() ->tampil());
         emptTeks();
+        runBackground(() ->tampil());
 }//GEN-LAST:event_BtnHapusActionPerformed
 
     private void BtnHapusKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnHapusKeyPressed
@@ -624,7 +624,7 @@ public class PerpustakaanRuang extends javax.swing.JDialog {
         TNm.setText("");
         TCari.setText("");
         TKd.requestFocus();
-        Valid.autoNomer(tabMode,"RP",3,TKd);
+        Valid.autoNomer("perpustakaan_ruang","RP",3,TKd);
         TKd.requestFocus();
     }
 

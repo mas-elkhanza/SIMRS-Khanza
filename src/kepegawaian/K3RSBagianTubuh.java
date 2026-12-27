@@ -411,8 +411,8 @@ public class K3RSBagianTubuh extends javax.swing.JDialog {
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
         Valid.hapusTable(tabMode,TKd,"k3rs_bagian_tubuh","kode_bagian");
-        runBackground(() ->tampil());
         emptTeks();
+        runBackground(() ->tampil());
 }//GEN-LAST:event_BtnHapusActionPerformed
 
     private void BtnHapusKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnHapusKeyPressed
@@ -631,7 +631,7 @@ public class K3RSBagianTubuh extends javax.swing.JDialog {
         TNm.setText("");
         TCari.setText("");
         TKd.requestFocus();
-        Valid.autoNomer(tabMode,"BK",3,TKd);
+        Valid.autoNomer("k3rs_bagian_tubuh","BK",3,TKd);
         TKd.requestFocus();
     }
 

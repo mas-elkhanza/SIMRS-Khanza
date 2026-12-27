@@ -14,7 +14,7 @@
         <form name="frm_ruang" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
                 echo "";
-                $action     = isset($_GET['action'])?$_GET['action']:NULL;
+                $action     = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $id         = validTeks(isset($_GET['id'])?str_replace("_"," ",$_GET['id']):NULL);
                 $jam_datang = validTeks2(isset($_GET['jam_datang'])?str_replace("_"," ",$_GET['jam_datang']):NULL);
 				$keterangan = "";

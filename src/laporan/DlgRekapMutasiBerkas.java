@@ -694,7 +694,6 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                 ps.setString(14,Valid.SetTgl(Tgl2.getSelectedItem()+""));
                 ps.setString(15,"%"+TCari.getText().trim()+"%");
                 rs=ps.executeQuery();
-                rs=ps.executeQuery();
                 while(rs.next()){
                     tabMode.addRow(new Object[]{
                         rs.getString("no_rawat"),rs.getString("no_rkm_medis"),rs.getString("nm_pasien"),rs.getString("status"),

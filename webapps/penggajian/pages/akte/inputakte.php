@@ -18,7 +18,7 @@
     <div class="entry">
         <form name="frm_pelatihan" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
-                $action          = isset($_GET['action'])?$_GET['action']:NULL;
+                $action          = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $pendapatan_akte = 0;
                 if($action == "UBAH"){
                     $_sql               = "SELECT set_akte.pendapatan_akte,set_akte.persen_rs,set_akte.bagian_rs,set_akte.persen_kry,set_akte.bagian_kry FROM set_akte WHERE set_akte.tahun='$tahun' and set_akte.bulan='$bulan'";

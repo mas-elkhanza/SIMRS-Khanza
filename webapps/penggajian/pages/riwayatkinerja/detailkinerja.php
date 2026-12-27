@@ -8,7 +8,7 @@
         <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
                 echo "";
-                $action             = isset($_GET['action'])?$_GET['action']:NULL;
+                $action             = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $id                 = validTeks(isset($_GET['id'])?$_GET['id']:NULL);
                 $kode_evaluasi      = validTeks(isset($_GET['kode_evaluasi'])?$_GET['kode_evaluasi']:NULL);
                 $keterangan         = validTeks(isset($_GET['keterangan'])?$_GET['keterangan']:NULL);

@@ -11,12 +11,12 @@
 </head>
 <body>
     <div class="container">
-        <h5 class="text-danger"><center>Pengambilan photo teman NIK : <?=$_GET['nik'];?></center></h5>
+        <h5 class="text-danger"><center>Pengambilan photo teman NIK : <?=htmlspecialchars(isset($_GET['nik'])?$_GET['nik']:'',ENT_QUOTES);?></center></h5>
         <form method="POST" action="storeImage.php" onsubmit="return validasiIsi();" enctype=multipart/form-data>
             <div class="row">
                 <div class="col-md-6">
                     <div id="my_camera"></div>
-                    <input type="hidden" name="nik" value="<?=$_GET['nik'];?>">
+                    <input type="hidden" name="nik" value="<?=htmlspecialchars(isset($_GET['nik'])?$_GET['nik']:'',ENT_QUOTES);?>">
                     <input type="hidden" name="image" class="image-tag" onkeydown="setDefault(this, document.getElementById('MsgIsi1'));" id="TxtIsi1">
                 </div>
                 <div class="col-md-6">

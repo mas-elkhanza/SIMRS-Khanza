@@ -90,9 +90,7 @@
                   </div>";
             
             $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
-            if (isset($BtnSimpan)) {
-                $norawat           = validTeks4($_POST["norawat"],20);
-                $tanggal           = validTeks4($_POST["tanggal"],20);
+            if (isset($BtnSimpan)&&(getOne("select count(bukti_persetujuan_transfer_pasien_antar_ruang.no_rawat) from bukti_persetujuan_transfer_pasien_antar_ruang where bukti_persetujuan_transfer_pasien_antar_ruang.no_rawat='".$norawat."' and bukti_persetujuan_transfer_pasien_antar_ruang.tanggal_masuk='".$tanggal."'")==0)) {
                 if(file_exists("../webapps/persetujuantransferruang/pages/upload/".str_replace("/","",$norawat).str_replace(":","",str_replace("-","",str_replace(" ","",$tanggal))).".jpeg")){
                     @unlink("../webapps/persetujuantransferruang/pages/upload/".str_replace("/","",$norawat).str_replace(":","",str_replace("-","",str_replace(" ","",$tanggal))).".jpeg");
                 }
@@ -146,6 +144,16 @@
                              </div>
                           </div>";
                 }
+            }else if(isset($BtnSimpan)){
+                echo "<div class='row clearfix'>
+                                        <div class='col-lg-12 col-md-12 col-sm-12 col-xs-12'>
+                                           <div class='card'>
+                                               <div class='body'>
+                                                   <center>Data bukti pelayanan sudah ada</center>
+                                               </div>
+                                           </div>
+                                        </div>
+                                      </div>";
             }
         }else{
             echo "<div class='block-header'>

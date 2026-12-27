@@ -1,6 +1,9 @@
 <?php
     require_once('../../conf/conf.php');
     session_start();
+    if(!isset($_SESSION['ses_admin_photopasien'])){
+        exit(header("Location:../index.php"));
+    }
     
     if(file_exists(host()."/webapps/photopasien/pages/upload/".$_SESSION["pasien"].".jpeg")){
         @unlink(host()."/webapps/photopasien/pages/upload/".$_SESSION["pasien"].".jpeg");

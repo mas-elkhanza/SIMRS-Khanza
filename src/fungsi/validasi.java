@@ -94,11 +94,13 @@ public final class validasi {
 
     public void autoNomer(String tabel,String strAwal,Integer pnj,javax.swing.JTextField teks){
         try {
-            ps=connect.prepareStatement("select * from "+tabel);
+            ps=connect.prepareStatement("select count(*) from "+tabel);
             try{
                rs=ps.executeQuery();
-               rs.last();
-               s=Integer.toString(rs.getRow()+1);
+               s="1";
+               if(rs.next()){
+                   s=Integer.toString(rs.getInt(1)+1);
+               }
                j=s.length();
                s1="";
                for(i = 1;i<=pnj-j;i++){

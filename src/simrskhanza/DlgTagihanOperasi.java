@@ -3091,11 +3091,13 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                     for(int r=0;r<tbtindakan.getRowCount();r++){
                         tbtindakan.setValueAt(false,r,0);
                     }
-                    runBackground(() ->tampil());
                     for(int r=0;r<tbObat.getRowCount();r++){
                         tbObat.setValueAt("",r,0);
                     }
-                    runBackground(() ->tampil2());
+                    runBackground(() ->{
+                        tampil();
+                        tampil2();
+                    });
                     LTotal.setText("Total Biaya : 0");
                     PreOp.setText("");
                     PostOp.setText("");

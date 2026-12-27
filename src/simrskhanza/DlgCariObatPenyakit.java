@@ -1029,7 +1029,6 @@ private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
     
     public void setNoRm(String norwt,String penyakit) {
         PenyakitCari.setText(penyakit);
-        runBackground(() ->tampil());
         TNoRw.setText(norwt);
         Sequel.cariIsi("select reg_periksa.no_rkm_medis from reg_periksa where reg_periksa.no_rawat=? ",Kd2,TNoRw.getText());
         Sequel.cariIsi("select pasien.nm_pasien from pasien where pasien.no_rkm_medis=? ",TPasien,Kd2.getText());
@@ -1043,6 +1042,7 @@ private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
             }
             bangsal=lokasidepoutama.getDepoDefault();
         }
+        runBackground(() ->tampil());
     }
     
     private void jam(){

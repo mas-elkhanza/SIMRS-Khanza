@@ -440,8 +440,8 @@ public class DlgBiayaSekaliMasuk extends javax.swing.JDialog {
             Valid.textKosong(kdkamar,"Kamar");
         }else{
             Sequel.menyimpan("biaya_sekali","'"+kdkamar.getText()+"','"+NmBiaya.getText()+"','"+BiayaHarian.getText()+"'","Nama Biaya");
-            runBackground(() ->tampil());
             emptTeks();
+            runBackground(() ->tampil());
         }
 }//GEN-LAST:event_BtnSimpanActionPerformed
 
@@ -465,8 +465,8 @@ public class DlgBiayaSekaliMasuk extends javax.swing.JDialog {
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
         Valid.hapusTable(tabMode,NmBiaya,"biaya_sekali","kd_kamar='"+kdkamar.getText()+"' and nama_biaya");
-        runBackground(() ->tampil());
         emptTeks();
+        runBackground(() ->tampil());
 }//GEN-LAST:event_BtnHapusActionPerformed
 
     private void BtnHapusKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnHapusKeyPressed

@@ -1,7 +1,7 @@
 <div id="post">
     <div class="entry">
         <?php
-            $action         = $_GET['action'];
+            $action         = validTeks($_GET['action']);
             $tanggal        = validTeks($_GET['tanggal']);
             $id             = validTeks($_GET['id']);
             $_sql2          = "SELECT peminjaman_koperasi.id,peminjaman_koperasi.banyak_angsur,peminjaman_koperasi.pinjaman,peminjaman_koperasi.pokok,peminjaman_koperasi.jasa,

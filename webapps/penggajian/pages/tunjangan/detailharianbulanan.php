@@ -10,7 +10,7 @@
         <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
                 echo "";
-                $action   = isset($_GET['action'])?$_GET['action']:NULL;
+                $action   = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 @$tnj     = validTeks($_GET['tnj']);
                 @$tnj2    = validTeks($_GET['tnj2']);
                 echo "<input type=hidden name=tnj  value=$tnj><input type=hidden name=tnj2  value=$tnj2><input type=hidden name=action value=$action>";

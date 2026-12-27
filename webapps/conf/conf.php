@@ -20,7 +20,7 @@
          $konektor=mysqli_connect($db_hostname,$db_username,$db_password)
          or die ("<font color=red><h3>Not Connected ..!!</h3></font>");
          $db_select=mysqli_select_db($konektor, $db_name)
-         or die("<font color=red><h3>Cannot chose database..!!</h3></font>". mysqli_error());
+         or die("<font color=red><h3>Cannot chose database..!!</h3></font>". mysqli_error($konektor));
 	return $konektor;
     }
      
@@ -31,13 +31,6 @@
 	$clean = mysqli_real_escape_string($konektor,$dirty);	
 	mysqli_close($konektor);
 	return preg_replace('/[^a-zA-Z0-9\s_,@. ]/', '',$clean);
-    }
-    
-    function mysql_safe_query($format) {
-        $args = array_slice(func_get_args(),1);
-        $args = array_map('mysql_safe_string',$args);
-        $query = vsprintf($format,$args);
-        return mysqli_query($query);
     }
     
     function validUrl($url){
@@ -666,7 +659,7 @@
     function bukainput($sql){
         $konektor=bukakoneksi();
         $result=mysqli_query($konektor,$sql)
-        or die(mysqli_error()."<br/><font color=red><b>Gagal..!!</b>");
+        or die(mysqli_error($konektor)."<br/><font color=red><b>Gagal..!!</b>");
         mysqli_close($konektor);
         return $result;
     }

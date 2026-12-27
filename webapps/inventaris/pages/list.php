@@ -9,7 +9,7 @@
     <div class="entry">        
         <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
-                $action             = isset($_GET['action'])?$_GET['action']:NULL;
+                $action             = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $no_inventaris      = validTeks4(str_replace("_"," ",$_GET['no_inventaris']),30);
                 $gambar             = validTeks(str_replace("_"," ",isset($_GET['gambar']))?str_replace("_"," ",isset($_GET['gambar'])):NULL);
                 echo "<input type=hidden name=no_inventaris value=$no_inventaris>

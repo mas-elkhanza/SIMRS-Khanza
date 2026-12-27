@@ -366,14 +366,13 @@ private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
     private void getData() {
         int row=tbKamar.getSelectedRow();
         if(row!= -1){
-            if((!tbKamar.getValueAt(row,1).toString().equals(""))
-                    &&(!tbKamar.getValueAt(row,2).toString().equals(""))
+            if((!tbKamar.getValueAt(row,2).toString().equals(""))
                     &&(!tbKamar.getValueAt(row,3).toString().equals(""))
                     &&(!tbKamar.getValueAt(row,4).toString().equals(""))
                     &&(!tbKamar.getValueAt(row,5).toString().equals(""))
                     &&(!tbKamar.getValueAt(row,6).toString().equals(""))
                     &&(!tbKamar.getValueAt(row,7).toString().equals(""))
-                    &&(!tbKamar.getValueAt(row,2).toString().equals(""))){
+                    &&(!tbKamar.getValueAt(row,8).toString().equals(""))){
                tbKamar.setValueAt(Valid.SetAngka(tbKamar.getValueAt(row,2).toString())+
                        Valid.SetAngka(tbKamar.getValueAt(row,3).toString())+
                        Valid.SetAngka(tbKamar.getValueAt(row,4).toString())+

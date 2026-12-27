@@ -311,8 +311,8 @@ public class DlgGolonganPolri extends javax.swing.JDialog {
             Valid.textKosong(Nama,"Golongan POLRI");
         }else{
             Sequel.menyimpan("golongan_polri","'0','"+Nama.getText()+"'","Golongan POLRI");
-            runBackground(() ->tampil());
             emptTeks();
+            runBackground(() ->tampil());
         }
 }//GEN-LAST:event_BtnSimpanActionPerformed
 

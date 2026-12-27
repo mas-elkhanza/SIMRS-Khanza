@@ -17,8 +17,8 @@ import fungsi.validasi;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.sql.Connection;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-import java.sql.SQLException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.RejectedExecutionException;
@@ -36,6 +36,8 @@ import java.awt.Cursor;
 public class InformasiJadwal extends javax.swing.JDialog {
     private final DefaultTableModel tabMode;
     private Connection koneksi=koneksiDB.condb();
+    private PreparedStatement ps;
+    private ResultSet rs;
     private validasi Valid=new validasi();
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
@@ -218,18 +220,7 @@ public class InformasiJadwal extends javax.swing.JDialog {
 }//GEN-LAST:event_TCariKeyPressed
 
     private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCariActionPerformed
-        String sql=" jadwal.kd_dokter=dokter.kd_dokter "+
-                "and jadwal.kd_poli=poliklinik.kd_poli ";
-        prosesCari("select jadwal.kd_dokter,nm_dokter,hari_kerja, "+
-                "jam_mulai,jam_selesai,nm_poli from jadwal,poliklinik,dokter "+
-                "where "+
-                sql+"and jadwal.kd_dokter like '%"+TCari.getText().trim()+"%' or "+
-                sql+"and nm_dokter like '%"+TCari.getText().trim()+"%' or "+
-                sql+"and hari_kerja like '%"+TCari.getText().trim()+"%' or "+
-                sql+"and jam_mulai like '%"+TCari.getText().trim()+"%' or "+
-                sql+"and jam_selesai like '%"+TCari.getText().trim()+"%' or "+
-                sql+"and nm_poli like '%"+TCari.getText().trim()+"%' "+
-                "order by jadwal.kd_dokter ");
+        runBackground(() ->tampil());
 }//GEN-LAST:event_BtnCariActionPerformed
 
     private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnCariKeyPressed
@@ -241,14 +232,14 @@ public class InformasiJadwal extends javax.swing.JDialog {
 }//GEN-LAST:event_BtnCariKeyPressed
 
     private void BtnAllActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnAllActionPerformed
-        runBackground(() ->tampil());
         TCari.setText("");
+        runBackground(() ->tampil());
 }//GEN-LAST:event_BtnAllActionPerformed
 
     private void BtnAllKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnAllKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_SPACE){
-            runBackground(() ->tampil());
             TCari.setText("");
+            runBackground(() ->tampil());
         }else{
             Valid.pindah(evt, BtnCari,BtnKeluar);
         }
@@ -319,27 +310,46 @@ public class InformasiJadwal extends javax.swing.JDialog {
     // End of variables declaration//GEN-END:variables
 
     private void tampil() {
-        String sql="select nm_dokter,hari_kerja, "+
-                "jam_mulai,jam_selesai,nm_poli from jadwal,poliklinik,dokter "+
-                "where jadwal.kd_dokter=dokter.kd_dokter "+
-                "and jadwal.kd_poli=poliklinik.kd_poli "+
-                " order by jadwal.kd_dokter";
-        prosesCari(sql);
-    }
-
-    private void prosesCari(String sql) {
         Valid.tabelKosong(tabMode);
         try{
-            ResultSet rs=koneksi.prepareStatement(sql).executeQuery();
-            while(rs.next()){
-                String[] data={rs.getString(1),
-                               rs.getString(2),
-                               rs.getString(3),
-                               rs.getString(4),
-                               rs.getString(5)};
-                tabMode.addRow(data);
+            ps=koneksi.prepareStatement(
+                "select dokter.nm_dokter,jadwal.hari_kerja,jadwal.jam_mulai,jadwal.jam_selesai,poliklinik.nm_poli from jadwal "+
+                "inner join dokter on jadwal.kd_dokter=dokter.kd_dokter "+
+                "inner join poliklinik on jadwal.kd_poli=poliklinik.kd_poli "+
+                (TCari.getText().trim().equals("")?"":"where jadwal.kd_dokter like ? or "+
+                "dokter.nm_dokter like ? or "+
+                "jadwal.hari_kerja like ? or "+
+                "jadwal.jam_mulai like ? or "+
+                "jadwal.jam_selesai like ? or "+
+                "poliklinik.nm_poli like ? ")+
+                "order by jadwal.kd_dokter");
+            try {
+                if(!TCari.getText().trim().equals("")){
+                    ps.setString(1,"%"+TCari.getText().trim()+"%");
+                    ps.setString(2,"%"+TCari.getText().trim()+"%");
+                    ps.setString(3,"%"+TCari.getText().trim()+"%");
+                    ps.setString(4,"%"+TCari.getText().trim()+"%");
+                    ps.setString(5,"%"+TCari.getText().trim()+"%");
+                    ps.setString(6,"%"+TCari.getText().trim()+"%");
+                }
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    tabMode.addRow(new Object[]{
+                        rs.getString("nm_dokter"),rs.getString("hari_kerja"),rs.getString("jam_mulai"),
+                        rs.getString("jam_selesai"),rs.getString("nm_poli")
+                    });
+                }
+            } catch (Exception e) {
+                System.out.println("Notifikasi : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
             }
-        }catch(SQLException e){
+        }catch(Exception e){
             System.out.println("Notifikasi : "+e);
         }
         LCount.setText(""+tabMode.getRowCount());

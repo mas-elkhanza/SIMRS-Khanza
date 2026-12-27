@@ -721,7 +721,7 @@ public class MasterTemplateInformasiEdukasi extends javax.swing.JDialog {
         Template.setText("");
         Metode.setSelectedIndex(0);
         KodeEdukasi.requestFocus();
-        Valid.autoNomer(tabMode,"E",3,KodeEdukasi);
+        Valid.autoNomer("template_pelaksanaan_informasi_edukasi","E",3,KodeEdukasi);
         KodeEdukasi.requestFocus();
     }
 

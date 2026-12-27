@@ -3222,7 +3222,6 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
                         if(!KdTACC.getText().equals("")){
                             if(!KdTACC.getText().equals("-1")){
                                 kdtacc=KdTACC.getText();
-                                NmTACC.getText();
                                 alasantacc="\""+AlasanTACC.getText()+"\"";
                             }
                         }
@@ -9022,7 +9021,6 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
                             }else if(!KdTACC.getText().trim().equals("")){
                                 if(!KdTACC.getText().equals("-1")){
                                     kdtacc=KdTACC.getText();
-                                    NmTACC.getText();
                                     alasantacc="\""+AlasanTACC.getText()+"\"";
                                 }
                                 if(ChkInternal.isSelected()==true){
@@ -9824,7 +9822,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
 
                         try {
                             PesanKirim.append("MEMULAI PENGIRIMAN DATA\n");
-                            runBackground(() ->tampil());
+                            tampil();
                             PesanKirim.append("Pengiriman data pendaftaran PCare dimulai\n");
                             for(i=0;i<tbPendaftaran.getRowCount();i++){
                                 if(tbPendaftaran.getValueAt(i,20).toString().equals("Gagal")){

@@ -439,8 +439,8 @@ public class PerpustakaanDenda extends javax.swing.JDialog {
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
         Valid.hapusTable(tabMode,KodeDenda,"perpustakaan_denda","kode_denda");
-        runBackground(() ->tampil());
         emptTeks();
+        runBackground(() ->tampil());
 }//GEN-LAST:event_BtnHapusActionPerformed
 
     private void BtnHapusKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnHapusKeyPressed
@@ -670,7 +670,7 @@ public class PerpustakaanDenda extends javax.swing.JDialog {
         BesarDenda.setText("0");
         TCari.setText("");
         KodeDenda.requestFocus();
-        Valid.autoNomer(tabMode,"JD",3,KodeDenda);
+        Valid.autoNomer("perpustakaan_denda","JD",3,KodeDenda);
         KodeDenda.requestFocus();
     }
 

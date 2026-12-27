@@ -311,8 +311,8 @@ public class DlgJabatanPolri extends javax.swing.JDialog {
             Valid.textKosong(Nama,"Jabatan POLRI");
         }else{
             Sequel.menyimpan("jabatan_polri","'0','"+Nama.getText()+"'","Jabatan POLRI");
-            runBackground(() ->tampil());
             emptTeks();
+            runBackground(() ->tampil());
         }
 }//GEN-LAST:event_BtnSimpanActionPerformed
 

@@ -19,7 +19,7 @@
     if ($method == 'POST') {
         if ((!empty($header['token']))) {
             $iyem = trim(isset($header['token']))?trim($header['token']):NULL;
-            $iyem = json_decode(encrypt_decrypt($iyem,"d"),true);
+            $iyem = json_decode(encrypt_decrypt($iyem,"d",true),true);
             if (!isset($iyem["norm"])) {
                 $response = array(
                     'metadata' => array(

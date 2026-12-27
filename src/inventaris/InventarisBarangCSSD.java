@@ -452,8 +452,8 @@ public class InventarisBarangCSSD extends javax.swing.JDialog {
             Valid.textKosong(no_inventaris,"Barang");
         }else{
             Sequel.menyimpan("cssd_barang","'"+no_inventaris.getText()+"','"+KategoriBarang.getSelectedItem().toString()+"'","Barang");
-            runBackground(() ->tampil());
             emptTeks();
+            runBackground(() ->tampil());
         }
 }//GEN-LAST:event_BtnSimpanActionPerformed
 
@@ -477,8 +477,8 @@ public class InventarisBarangCSSD extends javax.swing.JDialog {
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
         Valid.hapusTable(tabMode,no_inventaris,"cssd_barang","no_inventaris");
-        runBackground(() ->tampil());
         emptTeks();
+        runBackground(() ->tampil());
 }//GEN-LAST:event_BtnHapusActionPerformed
 
     private void BtnHapusKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnHapusKeyPressed

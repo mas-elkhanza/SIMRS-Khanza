@@ -700,8 +700,8 @@ public final class PerpustakaanKoleksi extends javax.swing.JDialog {
                         KodeKategori.getText()+"','"+IdJenis.getText()+"'","Kode Koleksi");
                 //----------------------------------------------------------
                 KodeBuku.requestFocus();
-            runBackground(() ->tampil());
             emptTeks();
+            runBackground(() ->tampil());
         }
 }//GEN-LAST:event_BtnSimpanActionPerformed
 
@@ -763,8 +763,8 @@ public final class PerpustakaanKoleksi extends javax.swing.JDialog {
                         KodeKategori.getText()+"',id_jenis='"+IdJenis.getText()+"'");
                 //----------------------------------------------------------
                 KodeBuku.requestFocus();
-                runBackground(() ->tampil());
                 emptTeks();
+                runBackground(() ->tampil());
             }
         }
 }//GEN-LAST:event_BtnEditActionPerformed
@@ -789,9 +789,6 @@ public final class PerpustakaanKoleksi extends javax.swing.JDialog {
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-        if(! TCari.getText().trim().equals("")){
-            BtnCariActionPerformed(evt);
-        }
         if(tabMode.getRowCount()==0){
             JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             BtnBatal.requestFocus();
@@ -1064,8 +1061,8 @@ public final class PerpustakaanKoleksi extends javax.swing.JDialog {
 
     private void BtnAllKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnAllKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_SPACE){
-            runBackground(() ->tampil());
             TCari.setText("");
+            runBackground(() ->tampil());
         }else{
             Valid.pindah(evt, BtnPrint,BtnKeluar);
         }

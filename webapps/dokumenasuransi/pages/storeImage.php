@@ -1,6 +1,9 @@
 <?php
     require_once('../../conf/conf.php');
     session_start();
+    if(!isset($_SESSION['ses_admin_dokumenasuransi'])){
+        exit(header("Location:../index.php"));
+    }
     
     if(file_exists(host()."/webapps/dokumenasuransi/pages/upload/".validTeks4($_SESSION["kdpj"],3).".jpeg")){
         @unlink(host()."/webapps/dokumenasuransi/pages/upload/".validTeks4($_SESSION["kdpj"],3).".jpeg");

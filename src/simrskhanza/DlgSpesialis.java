@@ -619,7 +619,7 @@ public class DlgSpesialis extends javax.swing.JDialog {
         TNm.setText("");
         TCari.setText("");
         TKd.requestFocus();
-        Valid.autoNomer(tabMode,"S",4,TKd);
+        Valid.autoNomer("spesialis","S",4,TKd);
         TKd.requestFocus();
     }
 

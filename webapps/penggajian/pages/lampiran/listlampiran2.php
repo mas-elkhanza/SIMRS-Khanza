@@ -16,7 +16,7 @@
    }
 
    $bulanindex = empty($baristahun[1])?date("m"):$baristahun[1];
-   $action      =isset($_GET['action'])?$_GET['action']:NULL;
+   $action      =isset($_GET['action'])?validTeks($_GET['action']):NULL;
 
    $_sqllibur = "select `tanggal`, `ktg` from set_hari_libur  where tanggal like '%".$tahun."-".$bulan."%' ORDER BY tanggal";
    $hasillibur=bukaquery($_sqllibur);
@@ -29,7 +29,7 @@
         <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
         <?php
                 echo "";
-                $action  = isset($_GET['action'])?$_GET['action']:NULL;
+                $action  = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $keyword = trim(isset($_POST['keyword']))?trim($_POST['keyword']):NULL;
                 $keyword = validTeks($keyword);
                 echo "<input type=hidden name=keyword value=$keyword><input type=hidden name=action value=CARI>";

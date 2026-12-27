@@ -475,8 +475,8 @@ public class DlgSetHargaKamar extends javax.swing.JDialog {
             Sequel.menyimpan("set_harga_kamar","?,?,?","Kamar dan Cara Bayar",3,new String[]{
                 kdkamar.getText(),kdpj.getText(),Tarif.getText()
             });
-            runBackground(() ->tampil());
             emptTeks();
+            runBackground(() ->tampil());
         }
 }//GEN-LAST:event_BtnSimpanActionPerformed
 
@@ -500,8 +500,8 @@ public class DlgSetHargaKamar extends javax.swing.JDialog {
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
         Valid.hapusTable(tabMode,kdkamar,"set_harga_kamar","kd_pj='"+kdpj.getText()+"' and kd_kamar");
-        runBackground(() ->tampil());
         emptTeks();
+        runBackground(() ->tampil());
 }//GEN-LAST:event_BtnHapusActionPerformed
 
     private void BtnHapusKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnHapusKeyPressed
@@ -526,8 +526,8 @@ public class DlgSetHargaKamar extends javax.swing.JDialog {
                     tabMode.getValueAt(tbSpesialis.getSelectedRow(),0).toString(),
                     tabMode.getValueAt(tbSpesialis.getSelectedRow(),3).toString()
                 });
-                runBackground(() ->tampil());
                 emptTeks();
+                runBackground(() ->tampil());
             }
         }
 }//GEN-LAST:event_BtnEditActionPerformed
