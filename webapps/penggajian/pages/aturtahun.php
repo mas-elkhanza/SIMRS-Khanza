@@ -163,7 +163,7 @@
                 if (isset($BtnSimpan2)) {                   
                     $tanggal2    = validTeks(trim($_POST['tanggal2']));
                     $tgl         = $tahun2."-".$bulan2."-".$tanggal2;
-                    $ktg         = ValidTeks(trim($_POST['ktg']));
+                    $ktg         = validTeks(trim($_POST['ktg']));
                     if ((isset($tahun2))&&(isset($bulan2))&&(isset($tanggal2))) {
                         $action      =isset($_GET['action']) ? validTeks($_GET['action']):"TAMBAH" ;
                         switch($action) {

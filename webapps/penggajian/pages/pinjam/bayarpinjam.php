@@ -6,9 +6,9 @@
 <div id="post">
     <div class="entry">
         <?php
-            $action         = validTeks($_GET['action']);
-            $tanggal        = validTeks($_GET['tanggal']);
-            $id             = validTeks($_GET['id']);
+            $action         = validTeks(isset($_GET['action'])?$_GET['action']:NULL);
+            $tanggal        = validTeks(isset($_GET['tanggal'])?$_GET['tanggal']:NULL);
+            $id             = validTeks(isset($_GET['id'])?$_GET['id']:NULL);
             $_sql2          = "SELECT peminjaman_koperasi.id,peminjaman_koperasi.banyak_angsur,peminjaman_koperasi.pinjaman,peminjaman_koperasi.pokok,peminjaman_koperasi.jasa,
                                peminjaman_koperasi.tanggal,peminjaman_koperasi.status FROM peminjaman_koperasi where peminjaman_koperasi.id='$id' and peminjaman_koperasi.tanggal='$tanggal'";
             $hasil2         = bukaquery($_sql2);
@@ -175,14 +175,17 @@
     <?php
         if ($action=="HAPUS") {
             try {
-                HapusAll(" angsuran_koperasi where id ='".validTeks($_GET["id"])."' and tanggal_angsur='".validTeks($_GET["tanggal_angsur"])."' ");	
-                EditData(" potongan "," angkop='0' WHERE id='".validTeks($_GET["id"])."' and tahun=year('".validTeks($_GET["tanggal_angsur"])."') and bulan=(MONTH('".validTeks($_GET["tanggal_angsur"])."')-1) ");	
-                if(validangka($_GET["pinjaman"])<=getOne("select sum(pokok) from angsuran_koperasi where id ='".validTeks($_GET["id"])."' and tanggal_pinjam='".validTeks($_GET["tanggal_pinjam"])."'  group by id")){
-                    Ubah(" peminjaman_koperasi "," status='Lunas' WHERE id ='".validTeks($_GET["id"])."' and tanggal='".validTeks($_GET["tanggal_pinjam"])."' "," Potongan ");
+                $idhapus       = validTeks(isset($_GET["id"])?$_GET["id"]:"");
+                $tanggalangsur = validTeks(isset($_GET["tanggal_angsur"])?$_GET["tanggal_angsur"]:"");
+                $tanggalpinjam = validTeks(isset($_GET["tanggal_pinjam"])?$_GET["tanggal_pinjam"]:"");
+                HapusAll(" angsuran_koperasi where id ='$idhapus' and tanggal_angsur='$tanggalangsur' ");	
+                EditData(" potongan "," angkop='0' WHERE id='$idhapus' and tahun=year('$tanggalangsur') and bulan=(MONTH('$tanggalangsur')-1) ");	
+                if(validangka($_GET["pinjaman"])<=getOne("select sum(pokok) from angsuran_koperasi where id ='$idhapus' and tanggal_pinjam='$tanggalpinjam'  group by id")){
+                    Ubah(" peminjaman_koperasi "," status='Lunas' WHERE id ='$idhapus' and tanggal='$tanggalpinjam' "," Potongan ");
                 }else{
-                    Ubah(" peminjaman_koperasi "," status='Belum Lunas' WHERE id ='".validTeks($_GET["id"])."' and tanggal='".validTeks($_GET["tanggal_pinjam"])."' "," Potongan ");
+                    Ubah(" peminjaman_koperasi "," status='Belum Lunas' WHERE id ='$idhapus' and tanggal='$tanggalpinjam' "," Potongan ");
                 }
-                echo "<html><head><title></title><meta http-equiv='refresh' content='2;URL=?act=BayarPinjam&action=TAMBAH&id=".validTeks($_GET["id"])."&tanggal=".validTeks($_GET["tanggal_pinjam"])."'></head><body></body></html>";
+                echo "<html><head><title></title><meta http-equiv='refresh' content='2;URL=?act=BayarPinjam&action=TAMBAH&id=$idhapus&tanggal=$tanggalpinjam'></head><body></body></html>";
             } catch(mysqli_sql_exception $e) {
                 echo "<b style='color:red'>Gagal menghapus</b>";
             }

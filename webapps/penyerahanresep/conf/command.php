@@ -39,7 +39,7 @@
     }	
 
     function formProtek() {
-        $aksi=isset($_GET['act'])?$_GET['act']:NULL;
+        $aksi=isset($_REQUEST['act'])?$_REQUEST['act']:NULL;
         if (!cekUser()) {
             $form = array ('Kamera');
             foreach ($form as $page) {

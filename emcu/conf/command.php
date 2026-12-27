@@ -31,7 +31,7 @@
 
 
     function formProtek() {
-        $aksi=isset($_GET['act'])?$_GET['act']:NULL;
+        $aksi=isset($_REQUEST['act'])?$_REQUEST['act']:NULL;
         if (!cekSessiAdmin()) {
             $form = array ('HomeUser','Pasien','UpdatePassword','BookingMCU','HasilMCU','RiwayatMCU','PasienBaru','ResumeHasilMCU','ResumePenyakit','GrafikPemeriksaan');
             foreach ($form as $page) {

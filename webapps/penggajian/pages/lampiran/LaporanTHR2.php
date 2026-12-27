@@ -124,8 +124,7 @@
                         if(($status=="FT")||($status=="T")||($status=="CPT")||($status=="CK")||($status=="CT")){
                             $_sqlgp    = "SELECT `gapok1`, `kenaikan`, `maksimal`
                                         from pendidikan  where tingkat like '%".$pendidikan."%' order by gapok1 desc limit 1 ";
-                            $hasilgp   = bukaquery($_sqlgp);
-                            $barisgp   = mysqli_fetch_array($hasilgp);
+                            $barisgp = getBarisCache($_sqlgp);
                             $gapokgp    = 0;
                             @$gapok1    = $barisgp["gapok1"];
                             @$kenaikan  = $barisgp["kenaikan"];
@@ -143,8 +142,7 @@
                         }else if($status=="PT"){
                             $_sqlgp    = "SELECT `gapok1`, `kenaikan`, `maksimal`
                                         from pendidikan  where tingkat like '%".$pendidikan."%' order by gapok1 desc limit 1 ";
-                            $hasilgp   = bukaquery($_sqlgp);
-                            $barisgp   = mysqli_fetch_array($hasilgp);
+                            $barisgp = getBarisCache($_sqlgp);
                             $gapokgp    = 0;
                             @$gapok1    = $barisgp["gapok1"];
                             @$kenaikan  = $barisgp["kenaikan"];

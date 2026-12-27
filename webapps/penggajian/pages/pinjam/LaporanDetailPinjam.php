@@ -1,4 +1,5 @@
 <?php
+ ini_set("session.cookie_httponly","1");
  session_start();
  if(!isset($_SESSION['ses_admin_kepegawaian'])){
      exit(header("Location:../../index.php"));
@@ -35,8 +36,6 @@
                       peminjaman_koperasi.jasa,peminjaman_koperasi.status from peminjaman_koperasi where peminjaman_koperasi.id='$id' order by peminjaman_koperasi.tanggal ";
         $hasil     = bukaquery($_sql);
         $jumlah    = mysqli_num_rows($hasil);
-        $ttllembur = 0;
-        $ttlhr     = 0;
         if(mysqli_num_rows($hasil)!=0) {
             echo "<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                     <tr class='head'>

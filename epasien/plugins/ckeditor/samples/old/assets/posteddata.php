@@ -1,4 +1,6 @@
-<!DOCTYPE html>
+<?php
+    exit(header("Location:../index.php"));
+?><!DOCTYPE html>
 <?php
 /*
 Copyright (c) 2003-2016, CKSource - Frederico Knabben. All rights reserved.

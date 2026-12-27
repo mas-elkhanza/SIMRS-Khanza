@@ -157,8 +157,13 @@
                             $status         = $bariscek["status"];
                             $keterlambatan  = $bariscek["keterlambatan"];
                             $durasi         = $bariscek["durasi"];
+                            $fotomasuk      = $bariscek["photo"];
+                            if($image_base64===""){
+                                $file       = $fotomasuk;
+                            }
                             Tambah2("rekap_presensi","'$idcek','$shift','$jam_datang','$jam_pulang','$status','$keterlambatan','$durasi','','$file'", " Presensi Pulang jam $jam_pulang" );
                             hapusinput(" delete from temporary_presensi where id ='$idcek' ");
+                            hapusBerkasLama("",$fotomasuk,"rekap_presensi","photo");
                             echo"<html><head><title></title><meta http-equiv='refresh' content='3;URL=?page=Input'></head><body></body></html>";
                         } 
                     }elseif (empty($idpeg)||empty($shift)){

@@ -1,5 +1,6 @@
 <?php
     require_once('../../conf/conf.php');
+    ini_set("session.cookie_httponly","1");
     session_start();
     if(!isset($_SESSION['ses_admin_photopasien'])){
         exit(header("Location:../index.php"));
@@ -14,8 +15,12 @@
     }
     $fileName       = namaFileAcak("jpeg");
     $file           = $folderPath . $fileName;
-    file_put_contents($file, $image_base64);
-    Ubah2("personal_pasien","gambar='pages/upload/$fileName' where no_rkm_medis='".$_SESSION['pasien']."'");
+    $norm           = $_SESSION['pasien'];
+    $lama           = getOne("select personal_pasien.gambar from personal_pasien where personal_pasien.no_rkm_medis='$norm'");
+    if(file_put_contents($file, $image_base64)!==false){
+        Ubah2("personal_pasien","gambar='pages/upload/$fileName' where no_rkm_medis='$norm'");
+        hapusBerkasLama($folderPath,$lama,"personal_pasien","gambar");
+    }
 ?>
 <html xmlns="http://www.w3.org/1999/xhtml">
 <body>

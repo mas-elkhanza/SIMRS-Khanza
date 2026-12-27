@@ -51,7 +51,7 @@
                     $no_rawat    = validTeks(trim($_POST['no_rawat']));
                     $tanggal     = validTeks(trim($_POST['tanggal']));
                     $jam         = validTeks(trim($_POST['jam']));
-                    $gambar     = validTeks(str_replace(" ","_","pages/upload/".(isset($_FILES['gambar']['name'])?namaUploadAcak($_FILES['gambar']['name']):"")));
+                    $gambar     = "pages/upload/".(isset($_FILES['gambar']['name'])?namaUploadAcak($_FILES['gambar']['name']):"");
                     if((strtolower(substr($gambar,-4))==".jpg")||(strtolower(substr($gambar,-5))==".jpeg")){
                         if(($_FILES['gambar']['type'] == 'image/jpeg')||($_FILES['gambar']['type'] == 'image/jpg')){
                             if(((@mime_content_type($_FILES['gambar']['tmp_name'])== 'image/jpeg')||(@mime_content_type($_FILES['gambar']['tmp_name'])== 'image/jpg'))&&validIsiUpload($_FILES['gambar']['tmp_name'])){
@@ -87,8 +87,6 @@
                 $_sql = "SELECT * from gambar_radiologi where gambar_radiologi.no_rawat='$no_rawat' and gambar_radiologi.tgl_periksa='$tanggal' and gambar_radiologi.jam='$jam' ";
                 $hasil=bukaquery($_sql);
                 $jumlah=mysqli_num_rows($hasil);
-                $ttllembur=0;
-                $ttlhr=0;
 
                 if(mysqli_num_rows($hasil)!=0) {
                     echo "<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
@@ -124,8 +122,9 @@
         <?php
             if ($action=="HAPUS") {
                 try {
-                    $filehapus = getOne("select gambar_radiologi.lokasi_gambar from gambar_radiologi where no_rawat ='".validTeks($_GET['no_rawat'])."' and tgl_periksa ='".validTeks($_GET['tanggal'])."' and jam ='".validTeks($_GET['jam'])."' and lokasi_gambar ='".validTeks($_GET['gambar'])."'");
-                    Hapus(" gambar_radiologi "," no_rawat ='".validTeks($_GET['no_rawat'])."' and tgl_periksa ='".validTeks($_GET['tanggal'])."' and jam ='".validTeks($_GET['jam'])."' and lokasi_gambar ='".validTeks($_GET['gambar'])."'","?act=List&action=TAMBAH&no_rawat=$no_rawat&tanggal=$tanggal&jam=$jam");
+                    $kondisihapus = "no_rawat ='".validTeks($_GET['no_rawat'])."' and tgl_periksa ='".validTeks($_GET['tanggal'])."' and jam ='".validTeks($_GET['jam'])."' and lokasi_gambar ='".validTeks($_GET['gambar'])."'";
+                    $filehapus    = getOne("select gambar_radiologi.lokasi_gambar from gambar_radiologi where $kondisihapus");
+                    Hapus(" gambar_radiologi ",$kondisihapus,"?act=List&action=TAMBAH&no_rawat=$no_rawat&tanggal=$tanggal&jam=$jam");
                     if((!empty($filehapus))&&is_file($filehapus)){
                         unlink($filehapus);
                     }

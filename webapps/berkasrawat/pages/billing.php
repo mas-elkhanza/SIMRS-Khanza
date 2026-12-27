@@ -1,5 +1,6 @@
 <?php
      require_once("../../conf/conf.php");
+     ini_set("session.cookie_httponly","1");
      session_start();
      header("Expires: Mon, 26 Jul 1997 05:00:00 GMT"); 
      header("Last-Modified: ".gmdate("D, d M Y H:i:s")." GMT"); 
@@ -17,8 +18,8 @@
     <?php
         $norawat      = trim(isset($_GET['iyem']))?trim($_GET['iyem']):NULL;
         $norawat      = json_decode(encrypt_decrypt($norawat,"d"),true); 
-        if (isset($norawat["no_rawat"])&&isset($_SESSION['ses_vedika'])&&(getOne("select count(reg_periksa.no_rawat) from reg_periksa where reg_periksa.no_rawat='".validTeks4($norawat["no_rawat"],20)."' and reg_periksa.kd_pj='".validTeks4(encrypt_decrypt($_SESSION["carabayar"],"d"),3)."'")>0)) {
-            $no_rawat = validTeks4($norawat["no_rawat"],20);
+        $no_rawat     = validTeks4(isset($norawat["no_rawat"])?$norawat["no_rawat"]:"",20);
+        if (($no_rawat!="")&&isset($_SESSION['ses_vedika'])&&(getOne("select count(reg_periksa.no_rawat) from reg_periksa where reg_periksa.no_rawat='$no_rawat' and reg_periksa.kd_pj='".validTeks4(encrypt_decrypt($_SESSION["carabayar"],"d"),3)."'")>0)) {
             $_sql     = "select billing.no,billing.nm_perawatan,billing.pemisah,if(billing.biaya=0,'',billing.biaya),if(billing.jumlah=0,'',billing.jumlah),if(billing.tambahan=0,'',billing.tambahan),if(billing.totalbiaya=0,'',billing.totalbiaya),billing.totalbiaya from billing where billing.no_rawat='$no_rawat' ";   
             $hasil    = bukaquery($_sql);
             if(mysqli_num_rows($hasil)!=0) { 

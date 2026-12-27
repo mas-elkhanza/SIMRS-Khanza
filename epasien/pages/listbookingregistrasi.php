@@ -57,10 +57,11 @@
                                 </thead>
                                 <tbody>
                                 <?php 
-                                    $queryjadwal = bukaquery("Select dokter.nm_dokter,poliklinik.nm_poli,jadwal.jam_mulai,jadwal.jam_selesai,poliklinik.kd_poli,jadwal.kuota,dokter.kd_dokter from jadwal inner join dokter on dokter.kd_dokter=jadwal.kd_dokter inner join poliklinik on jadwal.kd_poli=poliklinik.kd_poli where jadwal.hari_kerja like '%".konversiHari($hari)."%'");
+                                    $normcari    = cleankar($normpasien);
+                                    $queryjadwal = bukaquery("Select dokter.nm_dokter,poliklinik.nm_poli,jadwal.jam_mulai,jadwal.jam_selesai,poliklinik.kd_poli,jadwal.kuota,dokter.kd_dokter,(select count(booking_registrasi.no_rkm_medis) from booking_registrasi where booking_registrasi.tanggal_periksa='$thncari-$blncari-$tglcari' and booking_registrasi.kd_dokter=jadwal.kd_dokter and booking_registrasi.kd_poli=jadwal.kd_poli) as daftar,(select count(booking_registrasi.no_rkm_medis) from booking_registrasi where booking_registrasi.tanggal_periksa='$thncari-$blncari-$tglcari' and booking_registrasi.kd_dokter=jadwal.kd_dokter and booking_registrasi.kd_poli=jadwal.kd_poli and booking_registrasi.no_rkm_medis='$normcari') as terdaftar from jadwal inner join dokter on dokter.kd_dokter=jadwal.kd_dokter inner join poliklinik on jadwal.kd_poli=poliklinik.kd_poli where jadwal.hari_kerja like '%".konversiHari($hari)."%'");
                                     while($rsqueryjadwal = mysqli_fetch_array($queryjadwal)) {
-                                        $daftar     = getOne("select count(no_rkm_medis) from booking_registrasi where tanggal_periksa='$thncari-$blncari-$tglcari' and kd_dokter='".$rsqueryjadwal["kd_dokter"]."' and kd_poli='".$rsqueryjadwal["kd_poli"]."'" ); 
-                                        $terdaftar  = getOne("select count(no_rkm_medis) from booking_registrasi where tanggal_periksa='$thncari-$blncari-$tglcari' and kd_dokter='".$rsqueryjadwal["kd_dokter"]."' and kd_poli='".$rsqueryjadwal["kd_poli"]."' and no_rkm_medis='".cleankar($normpasien)."'" );
+                                        $daftar     = $rsqueryjadwal["daftar"];
+                                        $terdaftar  = $rsqueryjadwal["terdaftar"];
                                         if(($rsqueryjadwal["kuota"]>0)&&($daftar>=$rsqueryjadwal["kuota"])){
                                             if($terdaftar>0){
                                                 echo "<tr>

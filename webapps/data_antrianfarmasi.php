@@ -28,7 +28,8 @@
             <?php  
               $_sql="select resep_obat.no_resep,resep_obat.no_rawat,pasien.nm_pasien,resep_obat.jam_peresepan,
                     if(resep_obat.jam='00:00:00','',resep_obat.jam) as jam_validasi,
-                    if(resep_obat.jam_penyerahan='00:00:00','',resep_obat.jam_penyerahan) as jam_penyerahan,dokter.nm_dokter
+                    if(resep_obat.jam_penyerahan='00:00:00','',resep_obat.jam_penyerahan) as jam_penyerahan,dokter.nm_dokter,
+                    if(exists(select resep_dokter_racikan.no_resep from resep_dokter_racikan where resep_dokter_racikan.no_resep=resep_obat.no_resep),'Racikan','Non Racikan') as jenisresep
                     from resep_obat inner join reg_periksa on resep_obat.no_rawat=reg_periksa.no_rawat 
                     inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis 
                     inner join dokter on resep_obat.kd_dokter=dokter.kd_dokter
@@ -41,7 +42,7 @@
                           <td>".$data['no_resep']."</td>
                           <td>".$data['no_rawat']."</td>
                           <td>".$data['nm_pasien']."</td>
-                          <td>".(getOne("select count(resep_dokter_racikan.no_resep) from resep_dokter_racikan where resep_dokter_racikan.no_resep='".$data['no_resep']."'")>0?"Racikan":"Non Racikan")."</td>
+                          <td>".$data['jenisresep']."</td>
                           <td>".$data['nm_dokter']."</td>
                           <td>".$data['jam_peresepan']."</td>
                           <td>".$data['jam_validasi']."</td>

@@ -37,7 +37,7 @@
                 );
                 http_response_code(201);
             }else {
-                if (strpos($iyem['norm'], "'") || strpos($iyem['norm'], "\\")) {
+                if ((strpos($iyem['norm'],"'")!==false) || (strpos($iyem['norm'],"\\")!==false)) {
                     $response = array(
                         'metadata' => array(
                             'message' => 'token salah..!!',
@@ -45,7 +45,7 @@
                         )
                     );
                     http_response_code(201);
-                } else if (strpos($iyem['password'], "'") || strpos($iyem['password'], "\\")) {
+                } else if ((strpos($iyem['password'],"'")!==false) || (strpos($iyem['password'],"\\")!==false)) {
                     $response = array(
                         'metadata' => array(
                             'message' => 'token salah..!!',

@@ -1,5 +1,6 @@
 <?php
     require_once('../../conf/conf.php');
+    ini_set("session.cookie_httponly","1");
     session_start();
     if(!isset($_SESSION['ses_admin_dokumenasuransi'])){
         exit(header("Location:../index.php"));
@@ -17,8 +18,12 @@
     }
     $fileName       = namaFileAcak("jpeg");
     $file           = $folderPath . $fileName;
-    file_put_contents($file, $image_base64);
-    Ubah2("penjab_dokumen_kerjasama","photo='pages/upload/$fileName',kerjasama_berakhir='$ThnBerakhir-$BlnBerakhir-$TglBerakhir' where kd_pj='".validTeks4($_SESSION['kdpj'],3)."'");
+    $kdpj           = validTeks4($_SESSION['kdpj'],3);
+    $lama           = getOne("select penjab_dokumen_kerjasama.photo from penjab_dokumen_kerjasama where penjab_dokumen_kerjasama.kd_pj='$kdpj'");
+    if(file_put_contents($file, $image_base64)!==false){
+        Ubah2("penjab_dokumen_kerjasama","photo='pages/upload/$fileName',kerjasama_berakhir='$ThnBerakhir-$BlnBerakhir-$TglBerakhir' where kd_pj='$kdpj'");
+        hapusBerkasLama($folderPath,$lama,"penjab_dokumen_kerjasama","photo");
+    }
 ?>
 <html xmlns="http://www.w3.org/1999/xhtml">
 <body>

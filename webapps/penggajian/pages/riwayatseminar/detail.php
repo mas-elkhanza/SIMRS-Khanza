@@ -154,7 +154,7 @@
                 $selesai            = validTeks(trim($_POST['ThnSelesai'])."-".trim($_POST['BlnSelesai'])."-".trim($_POST['TglSelesai']));
                 $penyelengara       = validTeks(trim($_POST['penyelengara']));
                 $tempat             = validTeks(trim($_POST['tempat']));
-                $dokumen            = validTeks(str_replace(" ","_","pages/riwayatseminar/berkas/".(isset($_FILES['dokumen']['name'])?namaUploadAcak($_FILES['dokumen']['name']):"")));
+                $dokumen            = "pages/riwayatseminar/berkas/".(isset($_FILES['dokumen']['name'])?namaUploadAcak($_FILES['dokumen']['name']):"");
                 if ((!empty($id))&&(!empty($nama_seminar))&&(!empty($mulai))) {
                     switch($action) {
                         case "TAMBAH":
@@ -254,8 +254,9 @@
     <?php
         if ($action=="HAPUS") {
             try {
-                $filehapus = getOne("select riwayat_seminar.berkas from riwayat_seminar where id ='".validTeks($_GET['id'])."' and mulai ='".validTeks($_GET['mulai'])."' and nama_seminar ='".validTeks($_GET['nama_seminar'])."'");
-                Hapus(" riwayat_seminar "," id ='".validTeks($_GET['id'])."' and mulai ='".validTeks($_GET['mulai'])."' and nama_seminar ='".validTeks($_GET['nama_seminar'])."'","?act=InputRiwayatSeminar&action=TAMBAH&id=$id");
+                $kondisihapus = "id ='".validTeks($_GET['id'])."' and mulai ='".validTeks($_GET['mulai'])."' and nama_seminar ='".validTeks($_GET['nama_seminar'])."'";
+                $filehapus    = getOne("select riwayat_seminar.berkas from riwayat_seminar where $kondisihapus");
+                Hapus(" riwayat_seminar ",$kondisihapus,"?act=InputRiwayatSeminar&action=TAMBAH&id=$id");
                 if((!empty($filehapus))&&is_file($filehapus)){
                     unlink($filehapus);
                 }

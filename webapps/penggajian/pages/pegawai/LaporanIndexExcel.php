@@ -1,6 +1,7 @@
 <?php
+ ini_set("session.cookie_httponly","1");
  session_start();
- if(!isset($_SESSION['ses_admin_kepegawaian'])){
+ if(!isset($_SESSION['ses_admin_kepegawaian'])||($_SESSION['ses_admin_kepegawaian']!="admin")){
      exit(header("Location:../../index.php"));
  }
     include '../../../conf/conf.php';
@@ -82,8 +83,7 @@
                     while($baris = mysqli_fetch_array($hasil)) {
                         $_sql4    = "SELECT `gapok1`, `kenaikan`, `maksimal`
                         from pendidikan  where tingkat='".$baris["pendidikan"]."' ";
-                        $hasil4   = bukaquery($_sql4);
-                        $baris4   = mysqli_fetch_array($hasil4);
+                        $baris4   = getBarisCache($_sql4);
                         $gapok     = 0;
                         @$gapok1    = $baris4["gapok1"];
                         @$kenaikan  = $baris4["kenaikan"];

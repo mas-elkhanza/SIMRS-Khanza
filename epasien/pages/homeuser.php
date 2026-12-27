@@ -105,7 +105,7 @@
                         </thead>
                         <tbody>
                         <?php 
-                            $queryjadwal = bukaquery("Select dokter.nm_dokter,poliklinik.nm_poli,jadwal.jam_mulai,jadwal.jam_selesai,poliklinik.kd_poli,jadwal.kuota,dokter.kd_dokter from jadwal inner join dokter on dokter.kd_dokter=jadwal.kd_dokter inner join poliklinik on jadwal.kd_poli=poliklinik.kd_poli where jadwal.hari_kerja like '%".konversiHari($hari)."%'");
+                            $queryjadwal = bukaquery("Select dokter.nm_dokter,poliklinik.nm_poli,jadwal.jam_mulai,jadwal.jam_selesai,poliklinik.kd_poli,jadwal.kuota,dokter.kd_dokter,(select count(*) from reg_periksa where reg_periksa.kd_poli=jadwal.kd_poli and reg_periksa.kd_dokter=jadwal.kd_dokter and reg_periksa.tgl_registrasi='".date("Y-m-d")."') as cekin from jadwal inner join dokter on dokter.kd_dokter=jadwal.kd_dokter inner join poliklinik on jadwal.kd_poli=poliklinik.kd_poli where jadwal.hari_kerja like '%".konversiHari($hari)."%'");
                             while($rsqueryjadwal = mysqli_fetch_array($queryjadwal)) {
                                 echo "<tr>
                                         <td align='left'>".$rsqueryjadwal["nm_dokter"]."</td>
@@ -113,7 +113,7 @@
                                         <td align='center'>".$rsqueryjadwal["jam_mulai"]."</td>
                                         <td align='center'>".$rsqueryjadwal["jam_selesai"]."</td>
                                         <td align='center'>".$rsqueryjadwal["kuota"]."</td>
-                                        <td align='center'>".getOne("select count(*) from reg_periksa where kd_poli='".$rsqueryjadwal["kd_poli"]."' and kd_dokter='".$rsqueryjadwal["kd_dokter"]."' and tgl_registrasi='".date("Y-m-d")."'")."</td>
+                                        <td align='center'>".$rsqueryjadwal["cekin"]."</td>
                                       </tr>";
                             }
                         ?>

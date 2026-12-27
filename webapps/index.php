@@ -1,5 +1,6 @@
 <?php
     header("X-Robots-Tag: noindex", true);
+    ini_set("session.cookie_httponly","1");
     session_start();
     require_once('conf/conf.php');
     header("Expires: Mon, 26 Jul 1997 05:00:00 GMT"); 
@@ -9,6 +10,7 @@
     header("Pragma: no-cache"); // HTTP/1.0
     $action      = isset($_GET['aksi'])?$_GET['aksi']:NULL;
     if($action=="Keluar"){
+        ini_set("session.cookie_httponly","1");
         session_start();
         $_SESSION["ses_admin_login"]=null;
         unset($_SESSION["ses_admin_login"]); 

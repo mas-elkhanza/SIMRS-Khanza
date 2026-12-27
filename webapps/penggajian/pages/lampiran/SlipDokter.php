@@ -1,5 +1,6 @@
 <?php
  include '../../../conf/conf.php';
+ ini_set("session.cookie_httponly","1");
  session_start();
  if(!isset($_SESSION['ses_admin_kepegawaian'])){
      exit(header("Location:../../index.php"));
@@ -122,8 +123,7 @@
                     while($baris = mysqli_fetch_array($hasil)) {
                         $_sqlgp    = "SELECT `gapok1`, `kenaikan`, `maksimal`
                           from pendidikan  where tingkat='".$baris["pendidikan"]."' ";
-                          $hasilgp    = bukaquery($_sqlgp);
-                          $barisgp    = mysqli_fetch_array($hasilgp);
+                          $barisgp = getBarisCache($_sqlgp);
                           $gapokgp    = 0;
                           @$gapok1    = $barisgp["gapok1"];
                           @$kenaikan  = $barisgp["kenaikan"];
@@ -307,8 +307,7 @@
                             $ttltmbhjgmlm=$ttltmbhjgmlm+$tmbhjgmlm;
 
 			    $_sql18  ="SELECT tnj from set_jgtambah where pendidikan='".$baris["pendidikan"]."'";
-			    $hasil18 =bukaquery($_sql18);
-			    $baris18 = mysqli_fetch_array($hasil18);
+			    $baris18 = getBarisCache($_sql18);
 			    $tmbahanjg =0;
                 $alpha=(isset($baris18[0])?$baris18[0]:0)*$ttla;
                                 if(($tmbh>0)){
@@ -347,8 +346,7 @@
                             $_sql22  ="SELECT ($ttln/sum(n))*100 from indekref where kdindex='".$baris["indexins"]."'";
                             
                             
-			    $hasil22 =bukaquery($_sql22);
-			    $baris22 = mysqli_fetch_array($hasil22);
+			    $baris22 = getBarisCache($_sql22);
                 $indexjaga=round((isset($baris22[0])?$baris22[0]:0),2);
 
                             /*if($baris[0]=="1"){
@@ -501,8 +499,7 @@
                                                     indextotal.kdindex='".$baris["indexins"]."'";
 
                                             
-                                            $hasil23=bukaquery($_sql23);
-                                            $baris23 = mysqli_fetch_array($hasil23);
+                                            $baris23 = getBarisCache($_sql23);
                                             $ttlinsentif=$baris23[0];
                                             $ttlttlinsentif=$ttlttlinsentif+$ttlinsentif;
                                             $jmltmb=$ttlinsentif+$jm+$jl;

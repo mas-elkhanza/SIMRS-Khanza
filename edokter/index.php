@@ -1,6 +1,7 @@
 <?php
     header("X-Robots-Tag: noindex", true);
     ob_start();
+    ini_set("session.cookie_httponly","1");
     session_start();
     date_default_timezone_set('Asia/Jakarta');
     require_once('conf/command.php');

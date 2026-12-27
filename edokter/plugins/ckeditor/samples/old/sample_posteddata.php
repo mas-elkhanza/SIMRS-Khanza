@@ -1,4 +1,6 @@
-<?php /* <body><pre>
+<?php
+    exit(header("Location:../index.php"));
+?><?php /* <body><pre>
 
 -------------------------------------------------------------------------------------------
   CKEditor - Posted Data

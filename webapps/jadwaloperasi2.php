@@ -1,4 +1,5 @@
 <?php
+ ini_set("session.cookie_httponly","1");
  session_start();
  require_once('conf/conf.php');
  header("Expires: Mon, 26 Jul 1997 05:00:00 GMT"); 

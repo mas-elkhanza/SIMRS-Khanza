@@ -106,7 +106,7 @@
                 $tanggal            = validTeks(trim($_POST['ThnPenghargaan'])."-".trim($_POST['BlnPenghargaan'])."-".trim($_POST['TglPenghargaan']));
                 $instansi           = validTeks(trim($_POST['instansi']));
                 $pejabat_pemberi    = validTeks(trim($_POST['pejabat_pemberi']));
-                $dokumen            = validTeks(str_replace(" ","_","pages/riwayatpenghargaan/berkas/".(isset($_FILES['dokumen']['name'])?namaUploadAcak($_FILES['dokumen']['name']):"")));
+                $dokumen            = "pages/riwayatpenghargaan/berkas/".(isset($_FILES['dokumen']['name'])?namaUploadAcak($_FILES['dokumen']['name']):"");
                 if ((!empty($id))&&(!empty($jenis))&&(!empty($nama_penghargaan))) {
                     switch($action) {
                         case "TAMBAH":
@@ -144,8 +144,6 @@
             $_sql       = "SELECT riwayat_penghargaan.jenis,riwayat_penghargaan.nama_penghargaan,riwayat_penghargaan.tanggal,riwayat_penghargaan.instansi,riwayat_penghargaan.pejabat_pemberi,riwayat_penghargaan.berkas from riwayat_penghargaan where riwayat_penghargaan.id='$id' ORDER BY riwayat_penghargaan.tanggal ASC ";
             $hasil      = bukaquery($_sql);
             $jumlah     = mysqli_num_rows($hasil);
-            $ttllembur  = 0;
-            $ttlhr      = 0;
             if(mysqli_num_rows($hasil)!=0) {
                 echo "<table width='99.8%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                         <tr class='head3'>
@@ -199,8 +197,9 @@
     <?php
         if ($action=="HAPUS") {
             try {
-                $filehapus = getOne("select riwayat_penghargaan.berkas from riwayat_penghargaan where id ='".validTeks($_GET['id'])."' and tanggal ='".validTeks($_GET['tanggal'])."' and nama_penghargaan ='".validTeks($_GET['nama_penghargaan'])."'");
-                Hapus(" riwayat_penghargaan "," id ='".validTeks($_GET['id'])."' and tanggal ='".validTeks($_GET['tanggal'])."' and nama_penghargaan ='".validTeks($_GET['nama_penghargaan'])."'","?act=InputRiwayatPenghargaan&action=TAMBAH&id=$id");
+                $kondisihapus = "id ='".validTeks($_GET['id'])."' and tanggal ='".validTeks($_GET['tanggal'])."' and nama_penghargaan ='".validTeks($_GET['nama_penghargaan'])."'";
+                $filehapus    = getOne("select riwayat_penghargaan.berkas from riwayat_penghargaan where $kondisihapus");
+                Hapus(" riwayat_penghargaan ",$kondisihapus,"?act=InputRiwayatPenghargaan&action=TAMBAH&id=$id");
                 if((!empty($filehapus))&&is_file($filehapus)){
                     unlink($filehapus);
                 }

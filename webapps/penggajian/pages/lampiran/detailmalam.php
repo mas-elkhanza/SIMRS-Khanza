@@ -105,8 +105,6 @@
                 $_sql = "SELECT tgl,id,jml from jgmlm  where id='$id' and tgl like '%".$tahun."-".$bulan."%' ORDER BY tgl ASC ";
                 $hasil=bukaquery($_sql);
                 $jumlah=mysqli_num_rows($hasil);
-                $ttllembur=0;
-                $ttlhr=0;
 
                 echo "<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                         <tr class='head'>

@@ -70,7 +70,7 @@
                     </thead>
                     <tbody>
                       <?php  
-                          $_sql="Select kelas from kamar where statusdata='1' group by kelas" ;  
+                          $_sql="Select kamar.kelas,count(kamar.kelas) as jumlah,sum(kamar.status='ISI') as isi,sum(kamar.status='KOSONG') as kosong from kamar where kamar.statusdata='1' group by kamar.kelas" ;  
                           $hasil=bukaquery($_sql);
 
                           while ($data = mysqli_fetch_array ($hasil)){
@@ -78,20 +78,17 @@
                                 <td align='left'><b>".$data['kelas']."</b></td>
                                 <td align='center'><b>
                                      ";
-                                       $data2=mysqli_fetch_array(bukaquery("select count(kelas) from kamar where statusdata='1' and kelas='".$data['kelas']."'"));
-                                       echo $data2[0];
+                                       echo $data['jumlah'];
                                 echo "
                                 </b></td>
                                 <td align='center'><b>
                                      ";
-                                     $data2=mysqli_fetch_array(bukaquery("select count(kelas) from kamar where statusdata='1' and kelas='".$data['kelas']."' and status='ISI'"));
-                                     echo $data2[0];
+                                     echo $data['isi'];
                                 echo "
                                 </b></td>
                                 <td align='center'><b>
                                       ";
-                                     $data2=mysqli_fetch_array(bukaquery("select count(kelas) from kamar where statusdata='1' and kelas='".$data['kelas']."' and status='KOSONG'"));
-                                     echo $data2[0];
+                                     echo $data['kosong'];
                                 echo "
                                 </b></td>
                               </tr> ";

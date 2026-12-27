@@ -14,7 +14,11 @@
         if((USERHYBRIDWEB==$usere)&&(PASHYBRIDWEB==$passwordte)){
             $tanggal1      = validTeks4($_GET['tanggal1'],20); 
             $tanggal2      = validTeks4($_GET['tanggal2'],20); 
-            $_sql = "select poliklinik.kd_poli,poliklinik.nm_poli from poliklinik ";            
+            $_sql = "select poliklinik.kd_poli,poliklinik.nm_poli,(select count(rujuk_masuk.no_rawat) from reg_periksa inner join rujuk_masuk on rujuk_masuk.no_rawat=reg_periksa.no_rawat where reg_periksa.kd_poli=poliklinik.kd_poli and reg_periksa.tgl_registrasi between '$tanggal1' and '$tanggal2') as rujukan,
+                     (select count(reg_periksa.no_rawat) from reg_periksa where reg_periksa.kd_poli=poliklinik.kd_poli and reg_periksa.tgl_registrasi between '$tanggal1' and '$tanggal2' and reg_periksa.no_rawat not in(select rujuk_masuk.no_rawat from rujuk_masuk)) as nonrujukan,
+                     (select count(reg_periksa.no_rawat) from reg_periksa inner join kamar_inap on reg_periksa.no_rawat=kamar_inap.no_rawat where reg_periksa.kd_poli=poliklinik.kd_poli and reg_periksa.tgl_registrasi between '$tanggal1' and '$tanggal2') as dirawat,
+                     (select count(rujuk.no_rawat) from reg_periksa inner join rujuk on rujuk.no_rawat=reg_periksa.no_rawat where reg_periksa.kd_poli=poliklinik.kd_poli and reg_periksa.tgl_registrasi between '$tanggal1' and '$tanggal2') as dirujuk,
+                     (select count(reg_periksa.no_rkm_medis) from pasien_mati inner join reg_periksa on reg_periksa.no_rkm_medis=pasien_mati.no_rkm_medis where reg_periksa.kd_poli=poliklinik.kd_poli and reg_periksa.tgl_registrasi between '$tanggal1' and '$tanggal2') as meninggal from poliklinik ";            
             $hasil=bukaquery($_sql);
 
             if(mysqli_num_rows($hasil)!=0) { 
@@ -44,16 +48,11 @@
                      $totalpulang=0;
                      $totalmeninggal=0;
                      while($baris = mysqli_fetch_array($hasil)) { 
-                       $rujukan=getOne("select count(rujuk_masuk.no_rawat) from reg_periksa inner join rujuk_masuk on rujuk_masuk.no_rawat=reg_periksa.no_rawat
-                                            where reg_periksa.kd_poli='$baris[0]' and reg_periksa.tgl_registrasi between '$tanggal1' and '$tanggal2'");
-                       $nonrujukan=getOne("select count(reg_periksa.no_rawat) from reg_periksa where reg_periksa.kd_poli='$baris[0]' and reg_periksa.tgl_registrasi between '$tanggal1' and '$tanggal2' 
-                                             and reg_periksa.no_rawat not in(select rujuk_masuk.no_rawat from rujuk_masuk)");
-                       $dirawat=getOne("select count(reg_periksa.no_rawat) from reg_periksa inner join kamar_inap on reg_periksa.no_rawat=kamar_inap.no_rawat
-                                             where reg_periksa.kd_poli='$baris[0]' and reg_periksa.tgl_registrasi between '$tanggal1' and '$tanggal2' ");
-                       $dirujuk=getOne("select count(rujuk.no_rawat) from reg_periksa inner join rujuk on rujuk.no_rawat=reg_periksa.no_rawat
-                                             where reg_periksa.kd_poli='$baris[0]' and reg_periksa.tgl_registrasi between '$tanggal1' and '$tanggal2'");
-                       $meninggal=getOne("select count(reg_periksa.no_rkm_medis) from pasien_mati inner join reg_periksa on reg_periksa.no_rkm_medis=pasien_mati.no_rkm_medis
-                                             where reg_periksa.kd_poli='$baris[0]' and reg_periksa.tgl_registrasi between '$tanggal1' and '$tanggal2'");
+                       $rujukan=$baris["rujukan"];
+                       $nonrujukan=$baris["nonrujukan"];
+                       $dirawat=$baris["dirawat"];
+                       $dirujuk=$baris["dirujuk"];
+                       $meninggal=$baris["meninggal"];
                        $pulang=($rujukan+$nonrujukan)-($dirawat+$dirujuk+$meninggal);
                                        $totalrujukan=$totalrujukan+$rujukan;
                        $totalnonrujukan=$totalnonrujukan+$nonrujukan;

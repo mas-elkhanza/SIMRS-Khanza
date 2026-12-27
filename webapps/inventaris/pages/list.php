@@ -34,7 +34,7 @@
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
                     $no_inventaris = validTeks4(trim($_POST['no_inventaris']),30);
-                    $gambar        = validTeks(str_replace(" ","_","pages/upload/".(isset($_FILES['gambar']['name'])?namaUploadAcak($_FILES['gambar']['name']):"")));
+                    $gambar        = "pages/upload/".(isset($_FILES['gambar']['name'])?namaUploadAcak($_FILES['gambar']['name']):"");
                     if((strtolower(substr($gambar,-4))==".jpg")||(strtolower(substr($gambar,-5))==".jpeg")){
                         if(($_FILES['gambar']['type'] == 'image/jpeg')||($_FILES['gambar']['type'] == 'image/jpg')){
                             if(((@mime_content_type($_FILES['gambar']['tmp_name'])== 'image/jpeg')||(@mime_content_type($_FILES['gambar']['tmp_name'])== 'image/jpg'))&&validIsiUpload($_FILES['gambar']['tmp_name'])){
@@ -96,8 +96,9 @@
         <?php
             if ($action=="HAPUS") {
                 try {
-                    $filehapus = getOne("select inventaris_gambar.photo from inventaris_gambar where no_inventaris ='".validTeks4($_GET['no_inventaris'],30)."' ");
-                    Hapus(" inventaris_gambar "," no_inventaris ='".validTeks4($_GET['no_inventaris'],30)."' ","?act=List&action=TAMBAH&no_inventaris=$no_inventaris");
+                    $kondisihapus = "no_inventaris ='".validTeks4($_GET['no_inventaris'],30)."'";
+                    $filehapus    = getOne("select inventaris_gambar.photo from inventaris_gambar where $kondisihapus");
+                    Hapus(" inventaris_gambar ",$kondisihapus,"?act=List&action=TAMBAH&no_inventaris=$no_inventaris");
                     if((!empty($filehapus))&&is_file($filehapus)){
                         unlink($filehapus);
                     }

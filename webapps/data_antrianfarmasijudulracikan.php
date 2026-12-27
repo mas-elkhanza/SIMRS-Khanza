@@ -20,10 +20,10 @@
                         <td>Panggilan Validasi Resep</td><td>:</td>
                         <td>
                         <?php 
-                            $_sql="select * from antriapotek2 where antriapotek2.no_resep in(select distinct resep_dokter_racikan.no_resep from resep_dokter_racikan)" ;  
+                            $_sql="select antriapotek2.no_resep,antriapotek2.status,concat(reg_periksa.no_rawat,' ',pasien.nm_pasien) as pasien from antriapotek2 left join reg_periksa on reg_periksa.no_rawat=antriapotek2.no_rawat left join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis where antriapotek2.no_resep in(select distinct resep_dokter_racikan.no_resep from resep_dokter_racikan)" ;  
                             $hasil=bukaquery($_sql);
                             while ($data = mysqli_fetch_array ($hasil)){
-                                echo $data['no_resep']." ".getOne("select concat(reg_periksa.no_rawat,' ',pasien.nm_pasien) from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis where reg_periksa.no_rawat='".$data['no_rawat']."'");
+                                echo $data['no_resep']." ".$data['pasien'];
                                 if($data['status']=="1"){
                                     echo "<audio autoplay='true' src='bell.wav'>";
                                     bukaquery2("update antriapotek2 set antriapotek2.status='0'");
@@ -36,10 +36,10 @@
                         <td>Panggilan Penyerahan Resep</td><td>:</td>
                         <td>
                         <?php 
-                            $_sql="select * from antriapotek3 where antriapotek3.no_resep in(select distinct resep_dokter_racikan.no_resep from resep_dokter_racikan)" ;  
+                            $_sql="select antriapotek3.no_resep,antriapotek3.status,concat(reg_periksa.no_rawat,' ',pasien.nm_pasien) as pasien from antriapotek3 left join reg_periksa on reg_periksa.no_rawat=antriapotek3.no_rawat left join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis where antriapotek3.no_resep in(select distinct resep_dokter_racikan.no_resep from resep_dokter_racikan)" ;  
                             $hasil=bukaquery($_sql);
                             while ($data = mysqli_fetch_array ($hasil)){
-                                echo $data['no_resep']." ".getOne("select concat(reg_periksa.no_rawat,' ',pasien.nm_pasien) from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis where reg_periksa.no_rawat='".$data['no_rawat']."'");
+                                echo $data['no_resep']." ".$data['pasien'];
                                 if($data['status']=="1"){
                                     echo "<audio autoplay='true' src='bell2.wav'>";
                                     bukaquery2("update antriapotek3 set antriapotek3.status='0'");

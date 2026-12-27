@@ -106,8 +106,7 @@
                     </tr>";
                     while($baris = mysqli_fetch_array($hasil)) {
                         $_sql4     = "SELECT pendidikan.gapok1,pendidikan.kenaikan,pendidikan.maksimal from pendidikan  where pendidikan.tingkat='".$baris["pendidikan"]."' ";
-                        $hasil4    = bukaquery($_sql4);
-                        $baris4    = mysqli_fetch_array($hasil4);
+                        $baris4   = getBarisCache($_sql4);
                         $gapok     = 0;
                         @$gapok1   = $baris4["gapok1"];
                         @$kenaikan = $baris4["kenaikan"];

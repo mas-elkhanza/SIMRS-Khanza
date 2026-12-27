@@ -28,7 +28,7 @@
     }
 
     function formProtek() {
-            $aksi=isset($_GET['act'])?$_GET['act']:NULL;
+            $aksi=isset($_REQUEST['act'])?$_REQUEST['act']:NULL;
             if (!cekUser()) {
                     $form = array ('HomeAdmin','Pengguna','olahpengguna','InputBidang','InputLokasi',
                                   'ListLokasi','ListBidang','InputBidang','ListPendidikan','InputPendidikan',
@@ -52,7 +52,8 @@
                                   'InputKelompokJabatan','InputResikoKerja','ListResikoKerja','InputEmergencyIndex','ListEmergencyIndex',
                                   'InputPencapaianKinerja','ListPencapaianKinerja','InputEvaluasiKinerja','ListEvaluasiKinerja',
                                   'DetailEvaluasiKinerja','DetailPencapaianKinerja','ListCariRiwayatKinerja','InputRiwayatSuratPeringatan',
-                                  'ListRiwayatSuratPeringatan'
+                                  'ListRiwayatSuratPeringatan','ListPeg','InputRj','DetailTindakanRj','InputRiwayatGaji','ListPerpustakaanPenelitian',
+                                  'InputRiwayatKinerja','ListCariRiwayatPencapaian','InputRiwayatPencapaian'
                              );
 
                             foreach ($form as $page) {
@@ -62,7 +63,24 @@
                                         break;
                                 }
                             }
-                    }		
+                    }else if($_SESSION['ses_admin_kepegawaian']=="paijo"){
+                        $formuser = array ('BayarPinjam','DetailBpjs','DetailHarianBulanan','DetailJamsostek','DetailKoperasi',
+                                      'DetailPenerimaTunjanganBulanan','DetailPenerimaTunjanganHarian','DetailPinjam','DetailPresensi',
+                                      'DetailTindakan','DetailTindakanRj','DetailTunjanganBulanan','DetailTunjanganHarian','Home','HomeAdmin',
+                                      'InputAkte','InputDansos','InputIndex','InputInsentif','InputJagaMalam','InputJasLa','InputJasaLain',
+                                      'InputKeanggotaan','InputPasien','InputPenerimaAkte','InputPenerimaResume','InputPenerimaTuslah',
+                                      'InputPenerimaWarung','InputPotongan','InputResume','InputRj','InputSetJagaMalam','InputSetLemburHB',
+                                      'InputSetLemburHR','InputSetTambahJaga','InputSetTunjanganHadir','InputTahun','InputTambahJaga',
+                                      'InputTidakHadir','InputTindakan','InputTindakanDokter','InputTindakanSpesialis','InputTuslah','InputWarung',
+                                      'Kontak','ListAkte','ListInsentif','ListJasLa','ListKS','ListKeanggotaan','ListLampiran','ListPinjam',
+                                      'ListPotongan','ListPresensi','ListResume','ListRj','ListTindakan','ListTindakanDokter',
+                                      'ListTindakanSpesialis','ListTunjangan','ListTuslah','ListWarung'
+                                 );
+                        if (($aksi!==NULL)&&(!in_array($aksi,$formuser,true))) {
+                                echo "<META HTTP-EQUIV = 'Refresh' Content = '0; URL = ?act=HomeAdmin'>";
+                                exit;
+                        }
+                    }
 
     }
 

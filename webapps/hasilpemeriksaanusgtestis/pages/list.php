@@ -42,7 +42,7 @@
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
                     $no_rawat   = validTeks4(trim($_POST['no_rawat']),20);
-                    $gambar     = validTeks(str_replace(" ","_","pages/upload/".(isset($_FILES['gambar']['name'])?namaUploadAcak($_FILES['gambar']['name']):"")));
+                    $gambar     = "pages/upload/".(isset($_FILES['gambar']['name'])?namaUploadAcak($_FILES['gambar']['name']):"");
                     if((strtolower(substr($gambar,-4))==".jpg")||(strtolower(substr($gambar,-5))==".jpeg")){
                         if(($_FILES['gambar']['type'] == 'image/jpeg')||($_FILES['gambar']['type'] == 'image/jpg')){
                             if(((@mime_content_type($_FILES['gambar']['tmp_name'])== 'image/jpeg')||(@mime_content_type($_FILES['gambar']['tmp_name'])== 'image/jpg'))&&validIsiUpload($_FILES['gambar']['tmp_name'])){
@@ -78,8 +78,6 @@
                 $_sql = "SELECT * from hasil_pemeriksaan_usg_testis_gambar where hasil_pemeriksaan_usg_testis_gambar.no_rawat='$no_rawat'";
                 $hasil=bukaquery($_sql);
                 $jumlah=mysqli_num_rows($hasil);
-                $ttllembur=0;
-                $ttlhr=0;
 
                 if(mysqli_num_rows($hasil)!=0) {
                     echo "<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
@@ -114,8 +112,9 @@
         <?php
             if ($action=="HAPUS") {
                 try {
-                    $filehapus = getOne("select hasil_pemeriksaan_usg_testis_gambar.photo from hasil_pemeriksaan_usg_testis_gambar where no_rawat ='".validTeks4($_GET['no_rawat'],20)."'");
-                    Hapus(" hasil_pemeriksaan_usg_testis_gambar "," no_rawat ='".validTeks4($_GET['no_rawat'],20)."'","?act=List&action=TAMBAH&no_rawat=$no_rawat");
+                    $kondisihapus = "no_rawat ='".validTeks4($_GET['no_rawat'],20)."'";
+                    $filehapus    = getOne("select hasil_pemeriksaan_usg_testis_gambar.photo from hasil_pemeriksaan_usg_testis_gambar where $kondisihapus");
+                    Hapus(" hasil_pemeriksaan_usg_testis_gambar ",$kondisihapus,"?act=List&action=TAMBAH&no_rawat=$no_rawat");
                     if((!empty($filehapus))&&is_file($filehapus)){
                         unlink($filehapus);
                     }

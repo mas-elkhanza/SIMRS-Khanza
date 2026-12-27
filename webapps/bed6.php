@@ -1,5 +1,6 @@
 <?php
  //fitur update kamar aplicare ini adalah penyempurnaan dari kontribusi Mas Tirta dari RSUK Ciracas Jakarta Timur
+ ini_set("session.cookie_httponly","1");
  session_start();
  require_once('conf/conf.php');
  header("Expires: Mon, 26 Jul 1997 05:00:00 GMT"); 
@@ -125,7 +126,7 @@
                    </tr>
                 </thead>
                 <?php  
-                  $_sql="Select kelas from kamar where statusdata='1' group by kelas" ;  
+                  $_sql="Select kamar.kelas,count(kamar.kelas) as jumlah,sum(kamar.status='ISI') as isi,sum(kamar.status='KOSONG') as kosong from kamar where kamar.statusdata='1' group by kamar.kelas" ;  
                   $hasil=bukaquery($_sql);
 
                   while ($data = mysqli_fetch_array ($hasil)){
@@ -134,24 +135,21 @@
                         <td align='center'>
                              <font color='gren'>
                               <b>";
-                               $data2=mysqli_fetch_array(bukaquery("select count(kelas) from kamar where statusdata='1' and kelas='".$data['kelas']."'"));
-                               echo $data2[0];
+                               echo $data['jumlah'];
                         echo "</b>
                               </font>
                         </td>
                         <td align='center'>
                              <font color='red'>
                               <b>";
-                             $data2=mysqli_fetch_array(bukaquery("select count(kelas) from kamar where statusdata='1' and kelas='".$data['kelas']."' and status='ISI'"));
-                             echo $data2[0];
+                             echo $data['isi'];
                         echo "</b>
                               </font>
                         </td>
                         <td align='center'>
                               <font color='#FF8C00'>
                               <b>";
-                             $data2=mysqli_fetch_array(bukaquery("select count(kelas) from kamar where statusdata='1' and kelas='".$data['kelas']."' and status='KOSONG'"));
-                             echo $data2[0];
+                             echo $data['kosong'];
                         echo "</b>
                              </font>
                         </td>

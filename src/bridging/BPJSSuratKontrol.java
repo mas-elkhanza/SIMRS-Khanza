@@ -127,7 +127,7 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
                 "No.Rawat","No.SEP","No.Kartu","No.RM","Nama Pasien","Tgl.Lahir","J.K.","Diagnosa","Tgl.Surat",
                 "No.Surat","Tgl.Kontrol","Kode Dokter","Nama Dokter/Sepesialis","Kode Poli","Nama Poli/Unit","Status PRB",
                 "HBA1C","GDP","GD2JPP","eGFR","TD Sis","TD Dias","LDL","Rerata TD Sis","Rerata TD Dias","Jantung Koroner",
-                "Stroke","Vaskular Perifer","Aritmia","Atrial Fibrilasi","RR Istirahat","Sesak Napas 3 Bulan",
+                "Stroke","Vaskular Perifer","Aritmia","Atrial Fibrilasi","Nadi Istirahat","Sesak Napas 3 Bulan",
                 "Nyeri Dada 3 Bulan","Sesak Napas Aktivitas","Nyeri Dada Aktivitas","Terkontrol","Gejala 2x Minggu",
                 "Bangun Malam","Keterbatasan Fisik","Fungsi Paru","Skor MMRC","Eksaserbasi 1 Tahun","Mampu Aktivitas",
                 "Epileptik 6 Bulan","Efek Samping OAB","Hamil Menyusui","Remisi","Terapi Rumatan","Usia","Asam Urat",
@@ -1365,7 +1365,7 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
         FormInput.add(Stroke);
         Stroke.setBounds(637, 210, 90, 23);
 
-        jLabel35.setText("RR Istirahat :");
+        jLabel35.setText("Nadi Istirahat :");
         jLabel35.setName("jLabel35"); // NOI18N
         FormInput.add(jLabel35);
         jLabel35.setBounds(593, 240, 80, 23);
@@ -1936,7 +1936,7 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Vaskular Perifer</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Aritmia</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Atrial Fibrilasi</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>RR Istirahat</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nadi Istirahat</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Sesak Napas 3 Bulan</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nyeri Dada 3 Bulan</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Sesak Napas Aktivitas</b></td>").
@@ -2075,7 +2075,7 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Vaskular Perifer</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Aritmia</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Atrial Fibrilasi</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>RR Istirahat</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nadi Istirahat</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Sesak Napas 3 Bulan</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nyeri Dada 3 Bulan</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Sesak Napas Aktivitas</b></td>").
@@ -2214,7 +2214,7 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Vaskular Perifer</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Aritmia</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Atrial Fibrilasi</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>RR Istirahat</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nadi Istirahat</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Sesak Napas 3 Bulan</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nyeri Dada 3 Bulan</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Sesak Napas Aktivitas</b></td>").
@@ -2315,7 +2315,7 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
                     case "Laporan 4 (CSV)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
-                            "\"No.Rawat\";\"No.SEP\";\"No.Kartu\";\"No.RM\";\"Nama Pasien\";\"Tgl.Lahir\";\"J.K.\";\"Diagnosa\";\"Tgl.Surat\";\"No.Surat\";\"Tgl.Kontrol\";\"Kode Dokter\";\"Nama Dokter/Sepesialis\";\"Kode Poli\";\"Nama Poli/Unit\";\"Status PRB\";\"HBA1C\";\"GDP\";\"GD2JPP\";\"eGFR\";\"TD Sis\";\"TD Dias\";\"LDL\";\"Rerata TD Sis\";\"Rerata TD Dias\";\"Jantung Koroner\";\"Stroke\";\"Vaskular Perifer\";\"Aritmia\";\"Atrial Fibrilasi\";\"RR Istirahat\";\"Sesak Napas 3 Bulan\";\"Nyeri Dada 3 Bulan\";\"Sesak Napas Aktivitas\";\"Nyeri Dada Aktivitas\";\"Terkontrol\";\"Gejala 2x Minggu\";\"Bangun Malam\";\"Keterbatasan Fisik\";\"Fungsi Paru\";\"Skor MMRC\";\"Eksaserbasi 1 Tahun\";\"Mampu Aktivitas\";\"Epileptik 6 Bulan\";\"Efek Samping OAB\";\"Hamil Menyusui\";\"Remisi\";\"Terapi Rumatan\";\"Usia\";\"Asam Urat\";\"Remisi SLE\";\"Hamil\"\n"
+                            "\"No.Rawat\";\"No.SEP\";\"No.Kartu\";\"No.RM\";\"Nama Pasien\";\"Tgl.Lahir\";\"J.K.\";\"Diagnosa\";\"Tgl.Surat\";\"No.Surat\";\"Tgl.Kontrol\";\"Kode Dokter\";\"Nama Dokter/Sepesialis\";\"Kode Poli\";\"Nama Poli/Unit\";\"Status PRB\";\"HBA1C\";\"GDP\";\"GD2JPP\";\"eGFR\";\"TD Sis\";\"TD Dias\";\"LDL\";\"Rerata TD Sis\";\"Rerata TD Dias\";\"Jantung Koroner\";\"Stroke\";\"Vaskular Perifer\";\"Aritmia\";\"Atrial Fibrilasi\";\"Nadi Istirahat\";\"Sesak Napas 3 Bulan\";\"Nyeri Dada 3 Bulan\";\"Sesak Napas Aktivitas\";\"Nyeri Dada Aktivitas\";\"Terkontrol\";\"Gejala 2x Minggu\";\"Bangun Malam\";\"Keterbatasan Fisik\";\"Fungsi Paru\";\"Skor MMRC\";\"Eksaserbasi 1 Tahun\";\"Mampu Aktivitas\";\"Epileptik 6 Bulan\";\"Efek Samping OAB\";\"Hamil Menyusui\";\"Remisi\";\"Terapi Rumatan\";\"Usia\";\"Asam Urat\";\"Remisi SLE\";\"Hamil\"\n"
                         );
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append("\"").append(tbObat.getValueAt(i,0).toString()).append("\";\"").append(tbObat.getValueAt(i,1).toString()).append("\";\"").append(tbObat.getValueAt(i,2).toString()).append("\";\"").append(tbObat.getValueAt(i,3).toString()).append("\";\"").append(tbObat.getValueAt(i,4).toString()).append("\";\"").append(tbObat.getValueAt(i,5).toString()).append("\";\"").append(tbObat.getValueAt(i,6).toString()).append("\";\"").append(tbObat.getValueAt(i,7).toString()).append("\";\"").append(tbObat.getValueAt(i,8).toString()).append("\";\"").append(tbObat.getValueAt(i,9).toString()).append("\";\"").append(tbObat.getValueAt(i,10).toString()).append("\";\"").append(tbObat.getValueAt(i,11).toString()).append("\";\"").append(tbObat.getValueAt(i,12).toString()).append("\";\"").append(tbObat.getValueAt(i,13).toString()).append("\";\"").append(tbObat.getValueAt(i,14).toString()).append("\";\"").append(tbObat.getValueAt(i,15).toString()).append("\";\"").append(tbObat.getValueAt(i,16).toString()).append("\";\"").append(tbObat.getValueAt(i,17).toString()).append("\";\"").append(tbObat.getValueAt(i,18).toString()).append("\";\"").append(tbObat.getValueAt(i,19).toString()).append("\";\"").append(tbObat.getValueAt(i,20).toString()).append("\";\"").append(tbObat.getValueAt(i,21).toString()).append("\";\"").append(tbObat.getValueAt(i,22).toString()).append("\";\"").append(tbObat.getValueAt(i,23).toString()).append("\";\"").append(tbObat.getValueAt(i,24).toString()).append("\";\"").append(tbObat.getValueAt(i,25).toString()).append("\";\"").append(tbObat.getValueAt(i,26).toString()).append("\";\"").append(tbObat.getValueAt(i,27).toString()).append("\";\"").append(tbObat.getValueAt(i,28).toString()).append("\";\"").append(tbObat.getValueAt(i,29).toString()).append("\";\"").append(tbObat.getValueAt(i,30).toString()).append("\";\"").append(tbObat.getValueAt(i,31).toString()).append("\";\"").append(tbObat.getValueAt(i,32).toString()).append("\";\"").append(tbObat.getValueAt(i,33).toString()).append("\";\"").append(tbObat.getValueAt(i,34).toString()).append("\";\"").append(tbObat.getValueAt(i,35).toString()).append("\";\"").append(tbObat.getValueAt(i,36).toString()).append("\";\"").append(tbObat.getValueAt(i,37).toString()).append("\";\"").append(tbObat.getValueAt(i,38).toString()).append("\";\"").append(tbObat.getValueAt(i,39).toString()).append("\";\"").append(tbObat.getValueAt(i,40).toString()).append("\";\"").append(tbObat.getValueAt(i,41).toString()).append("\";\"").append(tbObat.getValueAt(i,42).toString()).append("\";\"").append(tbObat.getValueAt(i,43).toString()).append("\";\"").append(tbObat.getValueAt(i,44).toString()).append("\";\"").append(tbObat.getValueAt(i,45).toString()).append("\";\"").append(tbObat.getValueAt(i,46).toString()).append("\";\"").append(tbObat.getValueAt(i,47).toString()).append("\";\"").append(tbObat.getValueAt(i,48).toString()).append("\";\"").append(tbObat.getValueAt(i,49).toString()).append("\";\"").append(tbObat.getValueAt(i,50).toString()).append("\";\"").append(tbObat.getValueAt(i,51).toString()).append("\"\n");

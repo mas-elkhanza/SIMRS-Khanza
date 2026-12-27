@@ -20,7 +20,7 @@
          $konektor=mysqli_connect($db_hostname,$db_username,$db_password)
          or die ("<font color=red><h3>Not Connected ..!!</h3></font>");
          $db_select=mysqli_select_db($konektor, $db_name)
-         or die("<font color=red><h3>Cannot chose database..!!</h3></font>". mysqli_error($konektor));
+         or die("<font color=red><h3>Cannot chose database..!!</h3></font>");
 	return $konektor;
     }
      
@@ -433,8 +433,22 @@
     }
 
     function validIsiUpload($file){
-        $isi = @file_get_contents((string)$file);
-        return ($isi!==false)&&(!preg_match('/<\?php|__halt_compiler/i',$isi));
+        $fp = @fopen((string)$file,"rb");
+        if($fp===false){
+            return false;
+        }
+        $aman = true;
+        $sisa = "";
+        while(!feof($fp)){
+            $blok = $sisa.fread($fp,1048576);
+            if(preg_match('/<\?php|__halt_compiler/i',$blok)){
+                $aman = false;
+                break;
+            }
+            $sisa = substr($blok,-15);
+        }
+        fclose($fp);
+        return $aman;
     }
 
     function namaFileAcak($ext){
@@ -448,6 +462,16 @@
         }
         $titik = strrpos($nama,".");
         return namaFileAcak(($titik===false)?"":substr($nama,$titik+1));
+    }
+
+    function hapusBerkasLama($folder,$lama,$tabel,$kolom){
+        $lama   = (string)$lama;
+        $berkas = $folder.basename($lama);
+        if(($lama!="")&&preg_match('/\.(jpe?g|pdf)$/i',$berkas)&&is_file($berkas)){
+            if(getOne("select count(*) from ".$tabel." where ".$kolom."='".str_replace(array("\\","'"),array("\\\\","\\'"),$lama)."'")==0){
+                @unlink($berkas);
+            }
+        }
     }
 
     function validTeks8($data,$panjang){
@@ -669,7 +693,7 @@
     function bukaquery($sql){    
         $konektor=bukakoneksi();
         $result=mysqli_query($konektor, $sql)
-        or die (mysqli_error($konektor)."Silahkan hubungi administrator..!");
+        or die ("<font color=red><b>Terjadi Kesalahan</b></font>, Silahkan hubungi administrator..!");
         mysqli_close($konektor);
         return $result;
     }
@@ -689,7 +713,7 @@
     function bukainput($sql){
         $konektor=bukakoneksi();
         $result=mysqli_query($konektor,$sql)
-        or die(mysqli_error($konektor)."<br/><font color=red><b>Gagal..!!</b>");
+        or die("<br/><font color=red><b>Gagal..!!</b>");
         mysqli_close($konektor);
         return $result;
     }
@@ -840,6 +864,19 @@
         $hasil=bukaquery($sql);
         list($result) =mysqli_fetch_array($hasil);
         return $result;
+    }
+    
+    function getBarisCache($sql) {
+        static $cache = array();
+        if(!array_key_exists($sql,$cache)){
+            $cache[$sql] = mysqli_fetch_array(bukaquery($sql));
+        }
+        return $cache[$sql];
+    }
+    
+    function getOneCache($sql) {
+        $baris = getBarisCache($sql);
+        return isset($baris[0])?$baris[0]:NULL;
     }
     
     function getOne3($sql,$string) {

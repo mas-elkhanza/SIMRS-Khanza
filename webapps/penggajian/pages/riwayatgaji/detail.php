@@ -146,7 +146,7 @@
                 $tgl_sk             = validTeks(trim($_POST['ThnSK'])."-".trim($_POST['BlnSK'])."-".trim($_POST['TglSK']));
                 $masa_kerja         = validTeks(trim($_POST['masa_kerja']));
                 $bulan_kerja        = validTeks(trim($_POST['bulan_kerja']));
-                $dokumen            = validTeks(str_replace(" ","_","pages/riwayatgaji/berkas/".(isset($_FILES['dokumen']['name'])?namaUploadAcak($_FILES['dokumen']['name']):"")));
+                $dokumen            = "pages/riwayatgaji/berkas/".(isset($_FILES['dokumen']['name'])?namaUploadAcak($_FILES['dokumen']['name']):"");
                 if ((!empty($id))&&(!empty($gapok))) {
                     switch($action) {
                         case "TAMBAH":
@@ -184,8 +184,6 @@
             $_sql       = "SELECT riwayat_naik_gaji.pangkatjabatan,riwayat_naik_gaji.gapok,riwayat_naik_gaji.tmt_berkala,riwayat_naik_gaji.tmt_berkala_yad,riwayat_naik_gaji.no_sk,riwayat_naik_gaji.tgl_sk,riwayat_naik_gaji.masa_kerja,riwayat_naik_gaji.bulan_kerja,riwayat_naik_gaji.berkas from riwayat_naik_gaji where riwayat_naik_gaji.id='$id' ORDER BY riwayat_naik_gaji.tmt_berkala ASC ";
             $hasil      = bukaquery($_sql);
             $jumlah     = mysqli_num_rows($hasil);
-            $ttllembur  = 0;
-            $ttlhr      = 0;
             if(mysqli_num_rows($hasil)!=0) {
                 echo "<table width='99.8%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                         <tr class='head'>
@@ -246,8 +244,9 @@
     <?php
         if ($action=="HAPUS") {
             try {
-                $filehapus = getOne("select riwayat_naik_gaji.berkas from riwayat_naik_gaji where id ='".validTeks($_GET['id'])."' and pangkatjabatan ='".validTeks($_GET['pangkatjabatan'])."' and gapok ='".validTeks($_GET['gapok'])."'");
-                Hapus(" riwayat_naik_gaji "," id ='".validTeks($_GET['id'])."' and pangkatjabatan ='".validTeks($_GET['pangkatjabatan'])."' and gapok ='".validTeks($_GET['gapok'])."'","?act=InputRiwayatGaji&action=TAMBAH&id=$id");
+                $kondisihapus = "id ='".validTeks($_GET['id'])."' and pangkatjabatan ='".validTeks($_GET['pangkatjabatan'])."' and gapok ='".validTeks($_GET['gapok'])."'";
+                $filehapus    = getOne("select riwayat_naik_gaji.berkas from riwayat_naik_gaji where $kondisihapus");
+                Hapus(" riwayat_naik_gaji ",$kondisihapus,"?act=InputRiwayatGaji&action=TAMBAH&id=$id");
                 if((!empty($filehapus))&&is_file($filehapus)){
                     unlink($filehapus);
                 }

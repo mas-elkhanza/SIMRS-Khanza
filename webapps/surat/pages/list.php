@@ -122,8 +122,9 @@
         
         if ($action=="HAPUS") {
             try {
-                $filehapus = getOne("select surat_masuk.file_url from surat_masuk where no_urut ='".validTeks($_GET['no_urut'])."' ");
-                Hapus(" surat_masuk "," no_urut ='".validTeks($_GET['no_urut'])."' ","?act=List&tgl1=".validTeks($_GET['tgl1'])."&tgl2=".validTeks($_GET['tgl2'])."&ruang=".validTeks($_GET['ruang'])."&sttssurat=".validTeks($_GET['sttssurat'])."&sttsbalas=".validTeks($_GET['sttsbalas'])."&keyword=".validTeks($_GET['keyword']));
+                $kondisihapus = "no_urut ='".validTeks($_GET['no_urut'])."'";
+                $filehapus    = getOne("select surat_masuk.file_url from surat_masuk where $kondisihapus");
+                Hapus(" surat_masuk ",$kondisihapus,"?act=List&tgl1=".validTeks($_GET['tgl1'])."&tgl2=".validTeks($_GET['tgl2'])."&ruang=".validTeks($_GET['ruang'])."&sttssurat=".validTeks($_GET['sttssurat'])."&sttsbalas=".validTeks($_GET['sttsbalas'])."&keyword=".validTeks($_GET['keyword']));
                 if((!empty($filehapus))&&is_file($filehapus)){
                     unlink($filehapus);
                 }

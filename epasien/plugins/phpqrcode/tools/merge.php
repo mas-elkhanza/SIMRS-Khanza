@@ -1,4 +1,6 @@
 <?php
+    exit(header("Location:../index.php"));
+?><?php
 
 /*
  * PHP QR Code encoder

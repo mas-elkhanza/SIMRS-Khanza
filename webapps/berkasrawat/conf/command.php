@@ -52,7 +52,7 @@
     }	
 
     function formProtek() {
-        $aksi=isset($_GET['act'])?$_GET['act']:NULL;
+        $aksi=isset($_REQUEST['act'])?$_REQUEST['act']:NULL;
         if (!cekUser()) {
             $form = array ('List','ListNonHapus','Detail','Detail2','DetailNonHapus','Detail2NonHapus','MasterBerkas','ListVedika');
             foreach ($form as $page) {

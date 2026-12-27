@@ -43,7 +43,7 @@
     }	
 
     function formProtek() {
-            $aksi=isset($_GET['act'])?$_GET['act']:NULL;
+            $aksi=isset($_REQUEST['act'])?$_REQUEST['act']:NULL;
             if (!cekUser()) {
                 $form = array ('HomeAdmin','List','List2');
                 foreach ($form as $page) {

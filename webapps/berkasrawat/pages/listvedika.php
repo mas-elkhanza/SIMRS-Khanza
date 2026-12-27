@@ -52,7 +52,9 @@
                 $_sql   = "select reg_periksa.no_reg,reg_periksa.no_rawat,reg_periksa.tgl_registrasi,reg_periksa.jam_reg,
                             reg_periksa.kd_dokter,dokter.nm_dokter,reg_periksa.no_rkm_medis,pasien.nm_pasien,if(pasien.jk='L','Laki-Laki','Perempuan') as jk,
                             pasien.umur,poliklinik.nm_poli,reg_periksa.status_lanjut,reg_periksa.umurdaftar,reg_periksa.sttsumur,pasien.no_peserta,
-                            reg_periksa.p_jawab,reg_periksa.almt_pj,reg_periksa.hubunganpj,reg_periksa.biaya_reg,reg_periksa.stts_daftar,penjab.png_jawab 
+                            reg_periksa.p_jawab,reg_periksa.almt_pj,reg_periksa.hubunganpj,reg_periksa.biaya_reg,reg_periksa.stts_daftar,penjab.png_jawab,
+                            (select bridging_sep.no_sep from bridging_sep where bridging_sep.no_rawat=reg_periksa.no_rawat limit 1) as no_sep,
+                            (select concat(diagnosa_pasien.kd_penyakit,' ',penyakit.nm_penyakit) from diagnosa_pasien inner join penyakit on diagnosa_pasien.kd_penyakit=penyakit.kd_penyakit where diagnosa_pasien.no_rawat=reg_periksa.no_rawat and diagnosa_pasien.prioritas='1' and diagnosa_pasien.status=reg_periksa.status_lanjut limit 1) as diagnosautama 
                             from reg_periksa inner join dokter inner join pasien inner join poliklinik inner join penjab 
                             on reg_periksa.kd_dokter=dokter.kd_dokter and reg_periksa.no_rkm_medis=pasien.no_rkm_medis 
                             and reg_periksa.kd_pj=penjab.kd_pj and reg_periksa.kd_poli=poliklinik.kd_poli  where  
@@ -66,7 +68,7 @@
                             reg_periksa.status_lanjut like '%".$status."%' and poliklinik.nm_poli like '%".$poli."%' and  reg_periksa.kd_pj='".$carabayar."' and tgl_registrasi between '".$tahunawal."-".$bulanawal."-".$tanggalawal."' and '".$tahunakhir."-".$bulanakhir."-".$tanggalakhir."' and  reg_periksa.almt_pj like '%".$keyword."%' or 
                             reg_periksa.status_lanjut like '%".$status."%' and poliklinik.nm_poli like '%".$poli."%' and  reg_periksa.kd_pj='".$carabayar."' and tgl_registrasi between '".$tahunawal."-".$bulanawal."-".$tanggalawal."' and '".$tahunakhir."-".$bulanakhir."-".$tanggalakhir."' and  pasien.nm_pasien like '%".$keyword."%' or 
                             reg_periksa.status_lanjut like '%".$status."%' and poliklinik.nm_poli like '%".$poli."%' and  reg_periksa.kd_pj='".$carabayar."' and tgl_registrasi between '".$tahunawal."-".$bulanawal."-".$tanggalawal."' and '".$tahunakhir."-".$bulanakhir."-".$tanggalakhir."' and  poliklinik.nm_poli like '%".$keyword."%' or 
-                            reg_periksa.status_lanjut like '%".$status."%' and poliklinik.nm_poli like '%".$poli."%' and  reg_periksa.kd_pj='".$carabayar."' and tgl_registrasi between '".$tahunawal."-".$bulanawal."-".$tanggalawal."' and '".$tahunakhir."-".$bulanakhir."-".$tanggalakhir."' and  penjab.png_jawab like '%".$keyword."%' order by reg_periksa.tgl_registrasi,reg_periksa.jam_reg desc ";
+                            reg_periksa.status_lanjut like '%".$status."%' and poliklinik.nm_poli like '%".$poli."%' and  reg_periksa.kd_pj='".$carabayar."' and tgl_registrasi between '".$tahunawal."-".$bulanawal."-".$tanggalawal."' and '".$tahunakhir."-".$bulanakhir."-".$tanggalakhir."' and  penjab.png_jawab like '%".$keyword."%' order by reg_periksa.tgl_registrasi,reg_periksa.jam_reg desc,reg_periksa.no_rawat desc ";
                 $hasil  = bukaquery($_sql);
                 $jumlah = mysqli_num_rows($hasil);
                 if(mysqli_num_rows($hasil)!=0) {
@@ -122,13 +124,13 @@
                                        <td bgcolor='#FFFFFF' valign='top'>
                                           <table width='100%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                                             <tr class='isi8'>
-                                              <td width='27%'>No.Kunjungan</td><td width='73%'>: ".getOne("select no_sep from bridging_sep where no_rawat='".$baris["no_rawat"]."'")."</td>
+                                              <td width='27%'>No.Kunjungan</td><td width='73%'>: ".$baris["no_sep"]."</td>
                                             </tr>
                                             <tr class='isi8'>
                                               <td width='27%'>No.Kartu</td><td width='73%'>: ".$baris["no_peserta"]."</td>
                                             </tr>
                                             <tr class='isi8'>
-                                              <td width='27%'>D.U.</td><td width='73%'>: ".getOne("select concat(diagnosa_pasien.kd_penyakit,' ',penyakit.nm_penyakit) from diagnosa_pasien inner join penyakit on diagnosa_pasien.kd_penyakit=penyakit.kd_penyakit where diagnosa_pasien.no_rawat='".$baris["no_rawat"]."' and diagnosa_pasien.prioritas='1' and diagnosa_pasien.status='".$baris["status_lanjut"]."'")." </td>
+                                              <td width='27%'>D.U.</td><td width='73%'>: ".$baris["diagnosautama"]." </td>
                                             </tr>
                                           </table>
                                        </td>

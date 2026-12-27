@@ -1,4 +1,5 @@
 <?php	
+     ini_set("session.cookie_httponly","1");
      session_start();
      $_SESSION["ses_admin_berkas_rawat"]=null;
      unset($_SESSION["ses_admin_berkas_rawat"]); 

@@ -110,7 +110,7 @@
                 $judul_jurnal       = validTeks(trim($_POST['judul_jurnal']));
                 $biaya_penelitian   = validTeks(trim($_POST['biaya_penelitian']));
                 $asal_dana          = validTeks(trim($_POST['asal_dana']));
-                $dokumen            = validTeks(str_replace(" ","_","pages/riwayatpenelitian/berkas/".(isset($_FILES['dokumen']['name'])?namaUploadAcak($_FILES['dokumen']['name']):"")));
+                $dokumen            = "pages/riwayatpenelitian/berkas/".(isset($_FILES['dokumen']['name'])?namaUploadAcak($_FILES['dokumen']['name']):"");
                 if ((!empty($id))&&(!empty($jenis_penelitian))&&(!empty($judul_penelitian))) {
                     switch($action) {
                         case "TAMBAH":
@@ -148,8 +148,6 @@
             $_sql       = "SELECT riwayat_penelitian.jenis_penelitian,riwayat_penelitian.peranan,riwayat_penelitian.judul_penelitian,riwayat_penelitian.judul_jurnal,riwayat_penelitian.tahun,riwayat_penelitian.biaya_penelitian,riwayat_penelitian.asal_dana,riwayat_penelitian.berkas from riwayat_penelitian where riwayat_penelitian.id='$id' ORDER BY riwayat_penelitian.tahun ASC ";
             $hasil      = bukaquery($_sql);
             $jumlah     = mysqli_num_rows($hasil);
-            $ttllembur  = 0;
-            $ttlhr      = 0;
             if(mysqli_num_rows($hasil)!=0) {
                 echo "<table width='99.8%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                         <tr class='head3'>
@@ -202,8 +200,9 @@
     <?php
         if ($action=="HAPUS") {
             try {
-                $filehapus = getOne("select riwayat_penelitian.berkas from riwayat_penelitian where id ='".validTeks($_GET['id'])."' and tahun ='".validTeks($_GET['tahun'])."' and judul_penelitian ='".validTeks($_GET['judul_penelitian'])."'");
-                Hapus(" riwayat_penelitian "," id ='".validTeks($_GET['id'])."' and tahun ='".validTeks($_GET['tahun'])."' and judul_penelitian ='".validTeks($_GET['judul_penelitian'])."'","?act=InputRiwayatPenelitian&action=TAMBAH&id=$id");
+                $kondisihapus = "id ='".validTeks($_GET['id'])."' and tahun ='".validTeks($_GET['tahun'])."' and judul_penelitian ='".validTeks($_GET['judul_penelitian'])."'";
+                $filehapus    = getOne("select riwayat_penelitian.berkas from riwayat_penelitian where $kondisihapus");
+                Hapus(" riwayat_penelitian ",$kondisihapus,"?act=InputRiwayatPenelitian&action=TAMBAH&id=$id");
                 if((!empty($filehapus))&&is_file($filehapus)){
                     unlink($filehapus);
                 }

@@ -29,7 +29,7 @@
             <?php  
               $_sql="SELECT referensi_mobilejkn_bpjs.norm,referensi_mobilejkn_bpjs.nomorkartu,referensi_mobilejkn_bpjs.kodedokter,referensi_mobilejkn_bpjs.jampraktek,
                     referensi_mobilejkn_bpjs.jeniskunjungan,referensi_mobilejkn_bpjs.nomorreferensi,referensi_mobilejkn_bpjs.status,referensi_mobilejkn_bpjs.validasi,
-                    referensi_mobilejkn_bpjs.nobooking FROM referensi_mobilejkn_bpjs WHERE referensi_mobilejkn_bpjs.tanggalperiksa='".date("Y-m-d", $tanggal)."' 
+                    referensi_mobilejkn_bpjs.nobooking,(select maping_dokter_dpjpvclaim.nm_dokter_bpjs from maping_dokter_dpjpvclaim where maping_dokter_dpjpvclaim.kd_dokter_bpjs=referensi_mobilejkn_bpjs.kodedokter limit 1) as nm_dokter_bpjs FROM referensi_mobilejkn_bpjs WHERE referensi_mobilejkn_bpjs.tanggalperiksa='".date("Y-m-d", $tanggal)."' 
                     order by referensi_mobilejkn_bpjs.validasi" ;  
               $hasil=bukaquery($_sql);
 
@@ -37,7 +37,7 @@
                 echo "<tr class='isi7' >
                           <td>".$data['norm']."</td>
                           <td>".$data['nomorkartu']."</td>
-                          <td>". getOne("select maping_dokter_dpjpvclaim.nm_dokter_bpjs from maping_dokter_dpjpvclaim where maping_dokter_dpjpvclaim.kd_dokter_bpjs='".$data['kodedokter']."'")."</td>
+                          <td>".$data['nm_dokter_bpjs']."</td>
                           <td>".$data['jampraktek']."</td>
                           <td>".$data['jeniskunjungan']."</td>
                           <td>".$data['nomorreferensi']."</td>

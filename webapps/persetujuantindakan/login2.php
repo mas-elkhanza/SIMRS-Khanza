@@ -7,6 +7,7 @@
     $url     = "index.php?act=Home";
     if (isset($cari["usere"])) {
         if(($cari["usere"]==USERHYBRIDWEB)&&($cari["passwordte"]==PASHYBRIDWEB)){
+            ini_set("session.cookie_httponly","1");
             session_start();
             $nopernyataan=validTeks($cari['nopernyataan']); 
             $_SESSION['ses_admin_persetujuantindakan']="admin";

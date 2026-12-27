@@ -598,11 +598,12 @@
                     $kode_resiko    = validTeks4(trim($_POST['kode_resiko']),3);
                     $kode_emergency = validTeks4(trim($_POST['kode_emergency']),3);
                     $mulai_kontrak  = validTeks(trim($_POST['ThnKontrak'])."-".trim($_POST['BlnKontrak'])."-".trim($_POST['TglKontrak']));
-                    $photo          = "pages/pegawai/photo/".validTeks((isset($_FILES['photo']['name'])?namaUploadAcak($_FILES['photo']['name']):""));
+                    $photo          = "pages/pegawai/photo/".(isset($_FILES['photo']['name'])?namaUploadAcak($_FILES['photo']['name']):"");
                     $no_ktp         = validTeks(trim($_POST['no_ktp']));
-                    if((strtolower(substr($photo,-4))==".jpg")||(strtolower(substr($photo,-5))==".jpeg")){
-                        if(($_FILES['photo']['type'] == 'image/jpeg')||($_FILES['photo']['type'] == 'image/jpg')){
-                            if(((@mime_content_type($_FILES['photo']['tmp_name'])== 'image/jpeg')||(@mime_content_type($_FILES['photo']['tmp_name'])== 'image/jpg'))&&validIsiUpload($_FILES['photo']['tmp_name'])){
+                    $tanpaphoto     = ($action=="UBAH")&&($photo=="pages/pegawai/photo/");
+                    if($tanpaphoto||(strtolower(substr($photo,-4))==".jpg")||(strtolower(substr($photo,-5))==".jpeg")){
+                        if($tanpaphoto||($_FILES['photo']['type'] == 'image/jpeg')||($_FILES['photo']['type'] == 'image/jpg')){
+                            if($tanpaphoto||(((@mime_content_type($_FILES['photo']['tmp_name'])== 'image/jpeg')||(@mime_content_type($_FILES['photo']['tmp_name'])== 'image/jpg'))&&validIsiUpload($_FILES['photo']['tmp_name']))){
                                 if ((!empty($nik))&&(!empty($jnj_jabatan))&&(!empty($departemen))&&(!empty($bidang))&&(!empty($stts_wp))&&(!empty($stts_kerja))&&
                                     (!empty($pendidikan))&&(!empty($tgl_lahir))&&(!empty($mulai_kerja))&&(!empty($indexins))&&(!empty($bpd))&&(!empty($kode_kelompok))&&
                                      (!empty($kode_resiko))&&(!empty($kode_emergency))) {
@@ -626,10 +627,12 @@
                                             break;
                                         case "UBAH":
                                             try {
+                                                $photolama = "";
                                                 if($photo=="pages/pegawai/photo/"){
                                                     $ph="";
                                                 }else if($photo<>"pages/pegawai/photo/"){
                                                     $ph=",photo='$photo'";
+                                                    $photolama = getOne("select pegawai.photo from pegawai where pegawai.id='$id'");
                                                 }
 
                                                 Ubah2(" dokter ","nm_dokter='$nama',jk='".str_replace("Wanita","P",str_replace("Pria","L",$jk))."',
@@ -642,8 +645,8 @@
                                                    mulai_kerja='$mulai_kerja',ms_kerja='$ms_kerja',indexins='$indexins',bpd='$bpd',rekening='$rekening',
                                                    stts_aktif='$stts_aktif',no_ktp='$no_ktp',wajibmasuk='$wajibmasuk',kode_kelompok='$kode_kelompok',
                                                    kode_resiko='$kode_resiko',kode_emergency='$kode_emergency' ".$ph." WHERE id='$id' "," pegawai ")){
-                                                    if($photo<>"pages/pegawai/photo/"){
-                                                        move_uploaded_file($_FILES['photo']['tmp_name'],$photo);
+                                                    if(($photo<>"pages/pegawai/photo/")&&move_uploaded_file($_FILES['photo']['tmp_name'],$photo)){
+                                                        hapusBerkasLama("pages/pegawai/photo/",$photolama,"pegawai","photo");
                                                     }
                                                 }
                                                 echo"<html><head><title></title><meta http-equiv='refresh' content='1;URL=?act=InputPegawai&action=UBAH&id=$id'></head><body></body></html>";

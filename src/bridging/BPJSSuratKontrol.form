@@ -1714,7 +1714,7 @@
                     </Component>
                     <Component class="widget.Label" name="jLabel35">
                       <Properties>
-                        <Property name="text" type="java.lang.String" value="RR Istirahat :"/>
+                        <Property name="text" type="java.lang.String" value="Nadi Istirahat :"/>
                         <Property name="name" type="java.lang.String" value="jLabel35" noResource="true"/>
                       </Properties>
                       <Constraints>

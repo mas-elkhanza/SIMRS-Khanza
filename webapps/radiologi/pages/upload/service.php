@@ -18,7 +18,7 @@
 
     if ($method == 'POST') {
         if ((!empty($header['username'])) && (!empty($header['password']))) {
-            if (strpos($header['username'], "'") || strpos($header['username'], "\\")) {
+            if ((strpos($header['username'],"'")!==false) || (strpos($header['username'],"\\")!==false)) {
                 $response = array(
                     'metadata' => array(
                         'message' => 'Username salah..!!',
@@ -26,7 +26,7 @@
                     )
                 );
                 http_response_code(201);
-            } else if (strpos($header['password'], "'") || strpos($header['password'], "\\")) {
+            } else if ((strpos($header['password'],"'")!==false) || (strpos($header['password'],"\\")!==false)) {
                 $response = array(
                     'metadata' => array(
                         'message' => 'Password salah..!!',
@@ -87,7 +87,7 @@
                             )
                         );
                         http_response_code(201);
-                    } else if(strpos($decode['jam'],"'")||strpos($decode['jam'],"\\")){
+                    } else if((strpos($decode['jam'],"'")!==false)||(strpos($decode['jam'],"\\")!==false)){
                         $response = array(
                             'metadata' => array(
                                 'message' => 'Jam salah',

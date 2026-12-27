@@ -5,13 +5,15 @@
     $usere      = trim(isset($_GET['usere']))?trim($_GET['usere']):NULL;
     $passwordte = trim(isset($_GET['passwordte']))?trim($_GET['passwordte']):NULL;
     $url        = "index.php?act=Home";
-    if ($_GET['act']=="login"){
+    if (isset($_GET['act'])&&($_GET['act']=="login")){
         if((USERHYBRIDWEB==$usere)&&(PASHYBRIDWEB==$passwordte)){
+            ini_set("session.cookie_httponly","1");
             session_start();
             $_SESSION['ses_admin_penerimaanapotek'] = "admin";
             $_SESSION['nofaktur']  = validTeks($_GET['nofaktur']);
             $url = "index.php?act=Kamera";			
         }else{
+            ini_set("session.cookie_httponly","1");
             session_start();
             session_destroy();
             if (cekSessiAdmin()){

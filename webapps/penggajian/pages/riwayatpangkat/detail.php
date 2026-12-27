@@ -153,7 +153,7 @@
                 $dasar_peraturan    = validTeks(trim($_POST['dasar_peraturan']));
                 $masa_kerja         = validTeks(trim($_POST['masa_kerja']));
                 $bln_kerja          = validTeks(trim($_POST['bln_kerja']));
-                $dokumen            = validTeks(str_replace(" ","_","pages/riwayatpangkat/berkas/".(isset($_FILES['dokumen']['name'])?namaUploadAcak($_FILES['dokumen']['name']):"")));
+                $dokumen            = "pages/riwayatpangkat/berkas/".(isset($_FILES['dokumen']['name'])?namaUploadAcak($_FILES['dokumen']['name']):"");
                 if ((!empty($id))&&(!empty($jabatan))) {
                     switch($action) {
                         case "TAMBAH":
@@ -191,8 +191,6 @@
             $_sql      = "SELECT riwayat_jabatan.jabatan,riwayat_jabatan.tmt_pangkat,riwayat_jabatan.tmt_pangkat_yad,riwayat_jabatan.pejabat_penetap,riwayat_jabatan.nomor_sk,riwayat_jabatan.tgl_sk,riwayat_jabatan.dasar_peraturan,riwayat_jabatan.masa_kerja,riwayat_jabatan.bln_kerja,riwayat_jabatan.berkas from riwayat_jabatan where riwayat_jabatan.id='$id' ORDER BY riwayat_jabatan.jabatan ASC ";
             $hasil     = bukaquery($_sql);
             $jumlah    = mysqli_num_rows($hasil);
-            $ttllembur = 0;
-            $ttlhr     = 0;
             if(mysqli_num_rows($hasil)!=0) {
                 echo "<table width='99.8%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                         <tr class='head3'>
@@ -256,8 +254,9 @@
     <?php
         if ($action=="HAPUS") {
             try {
-                $filehapus = getOne("select riwayat_jabatan.berkas from riwayat_jabatan where id ='".validTeks($_GET['id'])."' and jabatan ='".validTeks($_GET['jabatan'])."'");
-                Hapus(" riwayat_jabatan "," id ='".validTeks($_GET['id'])."' and jabatan ='".validTeks($_GET['jabatan'])."'","?act=InputRiwayatPangkat&action=TAMBAH&id=$id");
+                $kondisihapus = "id ='".validTeks($_GET['id'])."' and jabatan ='".validTeks($_GET['jabatan'])."'";
+                $filehapus    = getOne("select riwayat_jabatan.berkas from riwayat_jabatan where $kondisihapus");
+                Hapus(" riwayat_jabatan ",$kondisihapus,"?act=InputRiwayatPangkat&action=TAMBAH&id=$id");
                 if((!empty($filehapus))&&is_file($filehapus)){
                     unlink($filehapus);
                 }

@@ -1,5 +1,6 @@
 <?php
     ob_start();
+    ini_set("session.cookie_httponly","1");
     session_start();
     require_once('../conf/conf.php');
     if(!isset($_SESSION["ses_pasien"])){

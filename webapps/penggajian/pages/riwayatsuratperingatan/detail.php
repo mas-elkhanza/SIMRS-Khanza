@@ -92,7 +92,7 @@
                 $jenis              = validTeks(trim($_POST['jenis']));
                 $nama_peringatan   = validTeks(trim($_POST['nama_peringatan']));
                 $tanggal            = validTeks(trim($_POST['ThnPeringatan'])."-".trim($_POST['BlnPeringatan'])."-".trim($_POST['TglPeringatan']));
-                $dokumen            = validTeks(str_replace(" ","_","pages/riwayatsuratperingatan/berkas/".(isset($_FILES['dokumen']['name'])?namaUploadAcak($_FILES['dokumen']['name']):"")));
+                $dokumen            = "pages/riwayatsuratperingatan/berkas/".(isset($_FILES['dokumen']['name'])?namaUploadAcak($_FILES['dokumen']['name']):"");
                 if ((!empty($id))&&(!empty($jenis))&&(!empty($nama_peringatan))) {
                     switch($action) {
                         case "TAMBAH":
@@ -130,8 +130,6 @@
             $_sql       = "SELECT riwayat_surat_peringatan.jenis,riwayat_surat_peringatan.nama_peringatan,riwayat_surat_peringatan.tanggal,riwayat_surat_peringatan.berkas from riwayat_surat_peringatan where riwayat_surat_peringatan.id='$id' ORDER BY riwayat_surat_peringatan.tanggal ASC ";
             $hasil      = bukaquery($_sql);
             $jumlah     = mysqli_num_rows($hasil);
-            $ttllembur  = 0;
-            $ttlhr      = 0;
             if(mysqli_num_rows($hasil)!=0) {
                 echo "<table width='99.8%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                         <tr class='head3'>
@@ -179,8 +177,9 @@
     <?php
         if ($action=="HAPUS") {
             try {
-                $filehapus = getOne("select riwayat_surat_peringatan.berkas from riwayat_surat_peringatan where id ='".validTeks($_GET['id'])."' and tanggal ='".validTeks($_GET['tanggal'])."' and nama_peringatan ='".validTeks($_GET['nama_peringatan'])."'");
-                Hapus(" riwayat_surat_peringatan "," id ='".validTeks($_GET['id'])."' and tanggal ='".validTeks($_GET['tanggal'])."' and nama_peringatan ='".validTeks($_GET['nama_peringatan'])."'","?act=InputRiwayatSuratPeringatan&action=TAMBAH&id=$id");
+                $kondisihapus = "id ='".validTeks($_GET['id'])."' and tanggal ='".validTeks($_GET['tanggal'])."' and nama_peringatan ='".validTeks($_GET['nama_peringatan'])."'";
+                $filehapus    = getOne("select riwayat_surat_peringatan.berkas from riwayat_surat_peringatan where $kondisihapus");
+                Hapus(" riwayat_surat_peringatan ",$kondisihapus,"?act=InputRiwayatSuratPeringatan&action=TAMBAH&id=$id");
                 if((!empty($filehapus))&&is_file($filehapus)){
                     unlink($filehapus);
                 }

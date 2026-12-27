@@ -1,5 +1,6 @@
 <?php
  include '../../../conf/conf.php';
+ ini_set("session.cookie_httponly","1");
  session_start();
  if(!isset($_SESSION['ses_admin_kepegawaian'])){
      exit(header("Location:../../index.php"));
@@ -37,8 +38,6 @@
 			and tgl like '%".$tahun."-".$bulan."%' ORDER BY tgl ASC ";
                 $hasil=bukaquery($_sql);
                 $jumlah=mysqli_num_rows($hasil);
-                $ttllembur=0;
-                $ttlhr=0;
 
                 if(mysqli_num_rows($hasil)!=0) {
                     echo "<table width='100%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>

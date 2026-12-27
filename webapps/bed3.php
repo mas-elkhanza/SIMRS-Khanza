@@ -1,5 +1,6 @@
 <?php
  //fitur update kamar aplicare ini adalah penyempurnaan dari kontribusi Mas Tirta dari RSUK Ciracas Jakarta Timur
+ ini_set("session.cookie_httponly","1");
  session_start();
  require_once('conf/conf.php');
  header("Expires: Mon, 26 Jul 1997 05:00:00 GMT"); 
@@ -81,7 +82,7 @@
          </tr>
 
 	<?php  
-		$_sql="Select * From bangsal where status='1' and kd_bangsal in(select kd_bangsal from kamar)" ;  
+		$_sql="Select bangsal.*,(select count(kamar.kd_bangsal) from kamar where kamar.statusdata='1' and kamar.kd_bangsal=bangsal.kd_bangsal) as jumlah,(select count(kamar.kd_bangsal) from kamar where kamar.statusdata='1' and kamar.kd_bangsal=bangsal.kd_bangsal and kamar.status='ISI') as isi,(select count(kamar.kd_bangsal) from kamar where kamar.statusdata='1' and kamar.kd_bangsal=bangsal.kd_bangsal and kamar.status='KOSONG') as kosong From bangsal where status='1' and kd_bangsal in(select kd_bangsal from kamar)" ;  
 		$hasil=bukaquery($_sql);
 
 		while ($data = mysqli_fetch_array ($hasil)){
@@ -90,24 +91,21 @@
 					<td align='center'>
 					     <font size='6' color='red' face='Tahoma'>
 					      <b>";
-					       $data2=mysqli_fetch_array(bukaquery("select count(kd_bangsal) from kamar where kamar.statusdata='1' and kd_bangsal='".$data['kd_bangsal']."'"));
-					       echo $data2[0];
+					       echo $data['jumlah'];
 					echo "</b>
 					      </font>
 					</td>
 					<td align='center'>
 					     <font color='#DDDD00' size='6'  face='Tahoma'>
 					      <b>";
-						   $data2=mysqli_fetch_array(bukaquery("select count(kd_bangsal) from kamar where kamar.statusdata='1' and kd_bangsal='".$data['kd_bangsal']."' and status='ISI'"));
-						   echo $data2[0];
+						   echo $data['isi'];
 					echo "</b>
 					      </font>
 					</td>
 					<td align='center'>
 					      <font color='gren' size='6'  face='Tahoma'>
 					      <b>";
-						   $data2=mysqli_fetch_array(bukaquery("select count(kd_bangsal) from kamar where kamar.statusdata='1' and kd_bangsal='".$data['kd_bangsal']."' and status='KOSONG'"));
-						   echo $data2[0];
+						   echo $data['kosong'];
 					echo "</b>
 					     </font>
 					</td>

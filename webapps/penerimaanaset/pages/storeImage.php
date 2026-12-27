@@ -1,5 +1,6 @@
 <?php
     require_once('../../conf/conf.php');
+    ini_set("session.cookie_httponly","1");
     session_start();
     if(!isset($_SESSION['ses_admin_penerimaanaset'])){
         exit(header("Location:../index.php"));
@@ -14,8 +15,12 @@
     }
     $fileName       = namaFileAcak("jpeg");
     $file           = $folderPath . $fileName;
-    file_put_contents($file, $image_base64);
-    Ubah2("inventaris_bukti_pemesanan","photo='pages/upload/$fileName' where no_faktur='".validTeks($_SESSION['nofaktur'])."'");
+    $nofaktur       = validTeks($_SESSION['nofaktur']);
+    $lama           = getOne("select inventaris_bukti_pemesanan.photo from inventaris_bukti_pemesanan where inventaris_bukti_pemesanan.no_faktur='$nofaktur'");
+    if(file_put_contents($file, $image_base64)!==false){
+        Ubah2("inventaris_bukti_pemesanan","photo='pages/upload/$fileName' where no_faktur='$nofaktur'");
+        hapusBerkasLama($folderPath,$lama,"inventaris_bukti_pemesanan","photo");
+    }
 ?>
 <html xmlns="http://www.w3.org/1999/xhtml">
 <body>

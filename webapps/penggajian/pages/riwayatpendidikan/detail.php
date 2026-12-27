@@ -138,7 +138,7 @@
                 $pendanaan          = validTeks(trim($_POST['pendanaan']));
                 $keterangan         = validTeks(trim($_POST['keterangan']));
                 $status             = validTeks(trim($_POST['status']));                    
-                $dokumen            = validTeks(str_replace(" ","_","pages/riwayatpendidikan/berkas/".(isset($_FILES['dokumen']['name'])?namaUploadAcak($_FILES['dokumen']['name']):"")));
+                $dokumen            = "pages/riwayatpendidikan/berkas/".(isset($_FILES['dokumen']['name'])?namaUploadAcak($_FILES['dokumen']['name']):"");
                 if ((!empty($id))&&(!empty($pendidikan))&&(!empty($sekolah))) {
                     switch($action) {
                         case "TAMBAH":
@@ -237,8 +237,9 @@
     <?php
         if ($action=="HAPUS") {
             try {
-                $filehapus = getOne("select riwayat_pendidikan.berkas from riwayat_pendidikan where id ='".validTeks($_GET['id'])."' and pendidikan ='".validTeks($_GET['pendidikan'])."' and sekolah ='".validTeks($_GET['sekolah'])."'");
-                Hapus(" riwayat_pendidikan "," id ='".validTeks($_GET['id'])."' and pendidikan ='".validTeks($_GET['pendidikan'])."' and sekolah ='".validTeks($_GET['sekolah'])."'","?act=InputRiwayatPendidikan&action=TAMBAH&id=$id");
+                $kondisihapus = "id ='".validTeks($_GET['id'])."' and pendidikan ='".validTeks($_GET['pendidikan'])."' and sekolah ='".validTeks($_GET['sekolah'])."'";
+                $filehapus    = getOne("select riwayat_pendidikan.berkas from riwayat_pendidikan where $kondisihapus");
+                Hapus(" riwayat_pendidikan ",$kondisihapus,"?act=InputRiwayatPendidikan&action=TAMBAH&id=$id");
                 if((!empty($filehapus))&&is_file($filehapus)){
                     unlink($filehapus);
                 }

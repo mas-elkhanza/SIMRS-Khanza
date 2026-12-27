@@ -5,12 +5,14 @@
     $usere      = trim(isset($_GET['usere']))?trim($_GET['usere']):NULL;
     $passwordte = trim(isset($_GET['passwordte']))?trim($_GET['passwordte']):NULL;
     $url        = "index.php?act=HomeAdmin";
-    if ($_GET['act']=="login"){
+    if (isset($_GET['act'])&&($_GET['act']=="login")){
         if((USERHYBRIDWEB==$usere)&&(PASHYBRIDWEB==$passwordte)){
+            ini_set("session.cookie_httponly","1");
             session_start();
             $_SESSION['ses_admin_gambarpemeriksaanendoskopihidung']="admin";
             $url = "index.php?act=List&no_rawat=".validTeks4($_GET['no_rawat'],20);			
         }else{
+            ini_set("session.cookie_httponly","1");
             session_start();
             session_destroy();
             if (cekSessiAdmin()){

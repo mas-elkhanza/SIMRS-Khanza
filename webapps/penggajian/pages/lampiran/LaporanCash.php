@@ -99,10 +99,13 @@
                             $_sql21      = "SELECT set_lemburhr.tnj from set_lemburhr";
                             $hasil21     = bukaquery($_sql21);
                             $baris21     = mysqli_fetch_array($hasil21);
+                            $_sqlpassum = "select sum(jumpasien.jml) from jumpasien where jumpasien.thn='".$tahun."' and jumpasien.bln='".$bulanindex."'";
+                            $hasilpassum = bukaquery($_sqlpassum);
+                            $barispassum = mysqli_fetch_array($hasilpassum);
+                            $indexpassum = $barispassum[0];
                             while($baris = mysqli_fetch_array($hasil)) {
                                 $_sqlgp    = "SELECT pendidikan.gapok1,pendidikan.kenaikan,pendidikan.maksimal from pendidikan where pendidikan.tingkat='".$baris["pendidikan"]."' ";
-                                $hasilgp    = bukaquery($_sqlgp);
-                                $barisgp    = mysqli_fetch_array($hasilgp);
+                                $barisgp = getBarisCache($_sqlgp);
                                 $gapokgp    = 0;
                                 @$gapok1    = $barisgp["gapok1"];
                                 @$kenaikan  = $barisgp["kenaikan"];
@@ -259,8 +262,7 @@
                                 $ttltmbhjgmlm = $ttltmbhjgmlm+$tmbhjgmlm;
 
                                 $_sql18       = "SELECT set_jgtambah.tnj from set_jgtambah where set_jgtambah.pendidikan='".$baris["pendidikan"]."'";
-                                $hasil18      = bukaquery($_sql18);
-                                $baris18      = mysqli_fetch_array($hasil18);
+                                $baris18 = getBarisCache($_sql18);
                                 $tmbahanjg    = 0;
                                 $alpha        = (isset($baris18[0])?$baris18[0]:0)*$ttla;
                                 if(($tmbh>0)){
@@ -287,16 +289,11 @@
                                 $ttllemburhr = $ttllemburhr+$lemburhr;
 
                                 $_sql22      = "SELECT ($ttln/sum(indekref.n))*100 from indekref where indekref.kdindex='".$baris["indexins"]."'";
-                                $hasil22     = bukaquery($_sql22);
-                                $baris22     = mysqli_fetch_array($hasil22);
+                                $baris22 = getBarisCache($_sql22);
                                 $indexjaga   = round((isset($baris22[0])?$baris22[0]:0),2);
 
                                 $ttlindexjaga= $ttlindexjaga+$indexjaga;
 
-                                $_sqlpassum  = "select sum(jumpasien.jml) from jumpasien where jumpasien.thn='".$tahun."' and jumpasien.bln='".$bulanindex."'";
-                                $hasilpassum = bukaquery($_sqlpassum);
-                                $barispassum = mysqli_fetch_array($hasilpassum);
-                                $indexpassum = $barispassum[0];
                                 $indexpas    = 0;
                                 if(!empty ($indexpassum)){
                                     $_sqlpas  = "select (jumpasien.jml/$indexpassum)*100 from jumpasien where jumpasien.id='$baris[0]' and jumpasien.thn='".$tahun."' and jumpasien.bln='".$bulanindex."'";
@@ -396,8 +393,7 @@
                                                             indextotal.kdindex='".$baris["indexins"]."'";
 
 
-                                                    $hasil23=bukaquery($_sql23);
-                                                    $baris23 = mysqli_fetch_array($hasil23);
+                                                    $baris23 = getBarisCache($_sql23);
                                                     $ttlinsentif=$baris23[0];
                                                     $ttlttlinsentif=$ttlttlinsentif+$ttlinsentif;
                                                     $jmltmb=$ttlinsentif+$jm+$jl;
