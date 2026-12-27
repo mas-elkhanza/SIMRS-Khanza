@@ -3,8 +3,9 @@
         exit(header("Location:../index.php"));
     }
     
-    $namars        = getOne("select setting.nama_instansi from setting");
-    $kotars        = getOne("select setting.kabupaten from setting");
+    $setting       = mysqli_fetch_array(bukaquery("select setting.nama_instansi,setting.kabupaten from setting"));
+    $namars        = $setting["nama_instansi"];
+    $kotars        = $setting["kabupaten"];
     $nopersetujuan = "";
     $norawat       = "";
     

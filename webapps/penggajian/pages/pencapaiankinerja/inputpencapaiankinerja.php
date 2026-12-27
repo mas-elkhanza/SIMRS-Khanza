@@ -1,3 +1,8 @@
+<?php
+    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+        exit(header("Location:../index.php"));
+    }
+?>
 <div id="post">
     <div align="center" class="link">
         <a href=?act=InputPencapaianKinerja&action=TAMBAH>| Input Data |</a>
@@ -9,9 +14,8 @@
             <?php
                 echo "";
                 $action             = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $kode_pencapaian    = validTeks(str_replace("_"," ",isset($_GET['kode_pencapaian'])?$_GET['kode_pencapaian']:NULL));
+                $kode_pencapaian    = validTeks(str_replace("_"," ",isset($_GET['kode_pencapaian'])?$_GET['kode_pencapaian']:""));
                 if($action == "TAMBAH"){
-                    $kode_pencapaian  = validTeks(str_replace("_"," ",isset($_GET['kode_pencapaian'])?$_GET['kode_pencapaian']:NULL));
                     $nama_pencapaian  = "";
                     $indek            = "";
                 }else if($action == "UBAH"){

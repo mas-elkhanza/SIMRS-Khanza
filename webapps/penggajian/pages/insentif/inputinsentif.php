@@ -22,7 +22,6 @@
                 $action      = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $pendapatan  = validangka(str_replace("_"," ",isset($_GET['pendapatan']))?str_replace("_"," ",$_GET['pendapatan']):NULL);
                 if($action == "TAMBAH"){
-                    $pendapatan      = validangka(str_replace("_"," ",isset($_GET['pendapatan']))?str_replace("_"," ",$_GET['pendapatan']):NULL);
                     $persen          = "";
 		    $total_insentif  = "";
                 }else if($action == "UBAH"){

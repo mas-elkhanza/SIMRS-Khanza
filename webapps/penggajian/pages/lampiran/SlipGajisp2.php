@@ -128,6 +128,7 @@ print isset($header)?$header:NULL;*/
                 $ttljasalain=0;
         if(mysqli_num_rows($hasil)!=0) {	
                     mysqli_data_seek($hasil,0);
+                    $kabupaten = getOne("select setting.kabupaten from setting");
                     while($baris = mysqli_fetch_array($hasil)) {
                         $_sqlgp    = "SELECT `gapok1`, `kenaikan`, `maksimal`
                           from pendidikan  where tingkat='".$baris["pendidikan"]."' ";
@@ -691,7 +692,7 @@ print isset($header)?$header:NULL;*/
                                          <TD width='130px' colspan='3'>&nbsp;&nbsp;&nbsp;<i>". Terbilang($ttlditerima)."</i></td>
 				      </TR>
                                        <TR class='isi6'>
-                                         <TD width='130px'></TD><td></td><td><center>".getOne("select setting.kabupaten from setting").", ".date('d-m-Y')."</center> </td>
+                                         <TD width='130px'></TD><td></td><td><center>".$kabupaten.", ".date('d-m-Y')."</center> </td>
 				      </TR>
 				      <TR class='isi6'>
                                          <TD width='130px'><center>Penerima</center></TD>
@@ -782,7 +783,7 @@ print isset($header)?$header:NULL;*/
 					 <td colspan=3>".Terbilang($jmrj+$ttlditerima)."</td>
 				      </TR>
 				      <TR class='isi6'>
-                                         <TD width='130px'></TD><td></td><td><center>".getOne("select setting.kabupaten from setting").", ".date('d-m-Y')."</center> </td>
+                                         <TD width='130px'></TD><td></td><td><center>".$kabupaten.", ".date('d-m-Y')."</center> </td>
 				      </TR>
 				      <TR class='isi6'>
                                          <TD width='130px'><center>Penerima</center></TD>

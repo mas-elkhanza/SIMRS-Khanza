@@ -4318,8 +4318,6 @@ public final class RMCatatanAnastesiSedasi extends javax.swing.JDialog {
             TPasien.setText(tbObat.getValueAt(tbObat.getSelectedRow(),2).toString());
             TglLahir.setText(tbObat.getValueAt(tbObat.getSelectedRow(),3).toString());
             Jk.setText(tbObat.getValueAt(tbObat.getSelectedRow(),4).toString().replaceAll("L","Laki-laki").replaceAll("P","Perempuan"));
-            KdDokterAnestesi.setText(tbObat.getValueAt(tbObat.getSelectedRow(),5).toString());
-            NmDokterAnastesi.setText(tbObat.getValueAt(tbObat.getSelectedRow(),6).toString());
             KdPetugasAnastesi.setText(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString());
             NmPetugasAnastesi.setText(tbObat.getValueAt(tbObat.getSelectedRow(),8).toString());
             KdDokterBedah.setText(tbObat.getValueAt(tbObat.getSelectedRow(),9).toString());

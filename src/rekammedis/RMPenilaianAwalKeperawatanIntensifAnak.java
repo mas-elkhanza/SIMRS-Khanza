@@ -10556,10 +10556,7 @@ public final class RMPenilaianAwalKeperawatanIntensifAnak extends javax.swing.JD
                             "penilaian_awal_keperawatan_intensif_anak.keluhan_nyeri,penilaian_awal_keperawatan_intensif_anak.alat_ukur_nyeri,penilaian_awal_keperawatan_intensif_anak.skala_nyeri,penilaian_awal_keperawatan_intensif_anak.kategori_nyeri,"+
                             "penilaian_awal_keperawatan_intensif_anak.lokasi_nyeri,penilaian_awal_keperawatan_intensif_anak.lama_nyeri,penilaian_awal_keperawatan_intensif_anak.peringan_nyeri_kompres,penilaian_awal_keperawatan_intensif_anak.peringan_nyeri_digendong,"+
                             "penilaian_awal_keperawatan_intensif_anak.peringan_nyeri_minum_obat,penilaian_awal_keperawatan_intensif_anak.peringan_nyeri_berubah_posisi,penilaian_awal_keperawatan_intensif_anak.peringan_nyeri_lainnya,penilaian_awal_keperawatan_intensif_anak.rencana "+
-                            "from reg_periksa "+
-                            "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                            "inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien "+
-                            "inner join penjab on penjab.kd_pj=reg_periksa.kd_pj "+
+                            "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien inner join penjab on penjab.kd_pj=reg_periksa.kd_pj "+
                             "inner join penilaian_awal_keperawatan_intensif_anak on reg_periksa.no_rawat=penilaian_awal_keperawatan_intensif_anak.no_rawat "+
                             "inner join petugas on penilaian_awal_keperawatan_intensif_anak.nip=petugas.nip "+
                             "inner join dokter on penilaian_awal_keperawatan_intensif_anak.kd_dokter=dokter.kd_dokter "+
@@ -10692,10 +10689,7 @@ public final class RMPenilaianAwalKeperawatanIntensifAnak extends javax.swing.JD
                                 "penilaian_awal_keperawatan_intensif_anak.keluhan_nyeri,penilaian_awal_keperawatan_intensif_anak.alat_ukur_nyeri,penilaian_awal_keperawatan_intensif_anak.skala_nyeri,penilaian_awal_keperawatan_intensif_anak.kategori_nyeri,"+
                                 "penilaian_awal_keperawatan_intensif_anak.lokasi_nyeri,penilaian_awal_keperawatan_intensif_anak.lama_nyeri,penilaian_awal_keperawatan_intensif_anak.peringan_nyeri_kompres,penilaian_awal_keperawatan_intensif_anak.peringan_nyeri_digendong,"+
                                 "penilaian_awal_keperawatan_intensif_anak.peringan_nyeri_minum_obat,penilaian_awal_keperawatan_intensif_anak.peringan_nyeri_berubah_posisi,penilaian_awal_keperawatan_intensif_anak.peringan_nyeri_lainnya,penilaian_awal_keperawatan_intensif_anak.rencana "+
-                                "from reg_periksa "+
-                                "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                                "inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien "+
-                                "inner join penjab on penjab.kd_pj=reg_periksa.kd_pj "+
+                                "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien inner join penjab on penjab.kd_pj=reg_periksa.kd_pj "+
                                 "inner join penilaian_awal_keperawatan_intensif_anak on reg_periksa.no_rawat=penilaian_awal_keperawatan_intensif_anak.no_rawat "+
                                 "inner join petugas on penilaian_awal_keperawatan_intensif_anak.nip=petugas.nip "+
                                 "inner join dokter on penilaian_awal_keperawatan_intensif_anak.kd_dokter=dokter.kd_dokter "+
@@ -10918,10 +10912,7 @@ public final class RMPenilaianAwalKeperawatanIntensifAnak extends javax.swing.JD
                             "penilaian_awal_keperawatan_intensif_anak.keluhan_nyeri,penilaian_awal_keperawatan_intensif_anak.alat_ukur_nyeri,penilaian_awal_keperawatan_intensif_anak.skala_nyeri,penilaian_awal_keperawatan_intensif_anak.kategori_nyeri,"+
                             "penilaian_awal_keperawatan_intensif_anak.lokasi_nyeri,penilaian_awal_keperawatan_intensif_anak.lama_nyeri,penilaian_awal_keperawatan_intensif_anak.peringan_nyeri_kompres,penilaian_awal_keperawatan_intensif_anak.peringan_nyeri_digendong,"+
                             "penilaian_awal_keperawatan_intensif_anak.peringan_nyeri_minum_obat,penilaian_awal_keperawatan_intensif_anak.peringan_nyeri_berubah_posisi,penilaian_awal_keperawatan_intensif_anak.peringan_nyeri_lainnya,penilaian_awal_keperawatan_intensif_anak.rencana "+
-                            "from reg_periksa "+
-                            "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                            "inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien "+
-                            "inner join penjab on penjab.kd_pj=reg_periksa.kd_pj "+
+                            "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien inner join penjab on penjab.kd_pj=reg_periksa.kd_pj "+
                             "inner join penilaian_awal_keperawatan_intensif_anak on reg_periksa.no_rawat=penilaian_awal_keperawatan_intensif_anak.no_rawat "+
                             "inner join petugas on penilaian_awal_keperawatan_intensif_anak.nip=petugas.nip "+
                             "inner join dokter on penilaian_awal_keperawatan_intensif_anak.kd_dokter=dokter.kd_dokter "+
@@ -11908,10 +11899,7 @@ public final class RMPenilaianAwalKeperawatanIntensifAnak extends javax.swing.JD
                         "penilaian_awal_keperawatan_intensif_anak.keluhan_nyeri,penilaian_awal_keperawatan_intensif_anak.alat_ukur_nyeri,penilaian_awal_keperawatan_intensif_anak.skala_nyeri,penilaian_awal_keperawatan_intensif_anak.kategori_nyeri,"+
                         "penilaian_awal_keperawatan_intensif_anak.lokasi_nyeri,penilaian_awal_keperawatan_intensif_anak.lama_nyeri,penilaian_awal_keperawatan_intensif_anak.peringan_nyeri_kompres,penilaian_awal_keperawatan_intensif_anak.peringan_nyeri_digendong,"+
                         "penilaian_awal_keperawatan_intensif_anak.peringan_nyeri_minum_obat,penilaian_awal_keperawatan_intensif_anak.peringan_nyeri_berubah_posisi,penilaian_awal_keperawatan_intensif_anak.peringan_nyeri_lainnya,penilaian_awal_keperawatan_intensif_anak.rencana "+
-                        "from reg_periksa "+
-                        "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                        "inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien "+
-                        "inner join penjab on penjab.kd_pj=reg_periksa.kd_pj "+
+                        "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien inner join penjab on penjab.kd_pj=reg_periksa.kd_pj "+
                         "inner join penilaian_awal_keperawatan_intensif_anak on reg_periksa.no_rawat=penilaian_awal_keperawatan_intensif_anak.no_rawat "+
                         "inner join petugas on penilaian_awal_keperawatan_intensif_anak.nip=petugas.nip "+
                         "inner join dokter on penilaian_awal_keperawatan_intensif_anak.kd_dokter=dokter.kd_dokter "+
@@ -11974,10 +11962,7 @@ public final class RMPenilaianAwalKeperawatanIntensifAnak extends javax.swing.JD
                         "penilaian_awal_keperawatan_intensif_anak.keluhan_nyeri,penilaian_awal_keperawatan_intensif_anak.alat_ukur_nyeri,penilaian_awal_keperawatan_intensif_anak.skala_nyeri,penilaian_awal_keperawatan_intensif_anak.kategori_nyeri,"+
                         "penilaian_awal_keperawatan_intensif_anak.lokasi_nyeri,penilaian_awal_keperawatan_intensif_anak.lama_nyeri,penilaian_awal_keperawatan_intensif_anak.peringan_nyeri_kompres,penilaian_awal_keperawatan_intensif_anak.peringan_nyeri_digendong,"+
                         "penilaian_awal_keperawatan_intensif_anak.peringan_nyeri_minum_obat,penilaian_awal_keperawatan_intensif_anak.peringan_nyeri_berubah_posisi,penilaian_awal_keperawatan_intensif_anak.peringan_nyeri_lainnya,penilaian_awal_keperawatan_intensif_anak.rencana "+
-                        "from reg_periksa "+
-                        "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                        "inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien "+
-                        "inner join penjab on penjab.kd_pj=reg_periksa.kd_pj "+
+                        "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien inner join penjab on penjab.kd_pj=reg_periksa.kd_pj "+
                         "inner join penilaian_awal_keperawatan_intensif_anak on reg_periksa.no_rawat=penilaian_awal_keperawatan_intensif_anak.no_rawat "+
                         "inner join petugas on penilaian_awal_keperawatan_intensif_anak.nip=petugas.nip "+
                         "inner join dokter on penilaian_awal_keperawatan_intensif_anak.kd_dokter=dokter.kd_dokter "+
@@ -12276,8 +12261,6 @@ public final class RMPenilaianAwalKeperawatanIntensifAnak extends javax.swing.JD
             Bahasa.setText(tbObat.getValueAt(tbObat.getSelectedRow(),6).toString());
             Pekerjaan.setText(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString());
             CaraBayar.setText(tbObat.getValueAt(tbObat.getSelectedRow(),8).toString());
-            KdPetugas.setText(tbObat.getValueAt(tbObat.getSelectedRow(),10).toString());
-            NmPetugas.setText(tbObat.getValueAt(tbObat.getSelectedRow(),11).toString());
             KdDokter.setText(tbObat.getValueAt(tbObat.getSelectedRow(),12).toString());
             NmDokter.setText(tbObat.getValueAt(tbObat.getSelectedRow(),13).toString());
             CaraMasuk.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),14).toString());
@@ -12516,12 +12499,13 @@ public final class RMPenilaianAwalKeperawatanIntensifAnak extends javax.swing.JD
     private void isRawat() {
         try {
             ps=koneksi.prepareStatement(
-                    "select reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.jk,pasien.tgl_lahir,pasien.agama,pasien.pekerjaanpj,bahasa_pasien.nama_bahasa,penjab.png_jawab,"+
-                    "reg_periksa.tgl_registrasi,reg_periksa.jam_reg,reg_periksa.umurdaftar,reg_periksa.sttsumur,alergi_pasien.alergi,dpjp_ranap.kd_dokter,dokter.nm_dokter "+
-                    "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien "+
-                    "inner join penjab on penjab.kd_pj=reg_periksa.kd_pj left join alergi_pasien on alergi_pasien.no_rkm_medis=pasien.no_rkm_medis "+
-                    "left join dpjp_ranap on dpjp_ranap.no_rawat=reg_periksa.no_rawat left join dokter on dpjp_ranap.kd_dokter=dokter.kd_dokter "+
-                    "where reg_periksa.no_rawat=?");
+                "select reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.jk,pasien.tgl_lahir,pasien.agama,pasien.pekerjaanpj,bahasa_pasien.nama_bahasa,penjab.png_jawab,"+
+                "reg_periksa.tgl_registrasi,reg_periksa.jam_reg,reg_periksa.umurdaftar,reg_periksa.sttsumur,alergi_pasien.alergi,dpjp_ranap.kd_dokter,dokter.nm_dokter "+
+                "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien "+
+                "inner join penjab on penjab.kd_pj=reg_periksa.kd_pj left join alergi_pasien on alergi_pasien.no_rkm_medis=pasien.no_rkm_medis "+
+                "left join dpjp_ranap on dpjp_ranap.no_rawat=reg_periksa.no_rawat left join dokter on dpjp_ranap.kd_dokter=dokter.kd_dokter "+
+                "where reg_periksa.no_rawat=?"
+            );
             try {
                 ps.setString(1,TNoRw.getText());
                 rs=ps.executeQuery();

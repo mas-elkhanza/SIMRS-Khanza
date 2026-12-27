@@ -33,7 +33,6 @@
     <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
         <?php
                 echo "";
-                $action      =validTeks(isset($_GET['action'])?$_GET['action']:"");
                 $keyword     =validTeks(isset($_GET['keyword'])?$_GET['keyword']:"");
                 echo "<input type=hidden name=keyword value=$keyword><input type=hidden name=action value=$action>";
         ?>
@@ -109,10 +108,10 @@
                          <td width='100px'><div align='center'><font size='2' face='Tahoma'><strong>Mulai Kontrak</strong></font></div></td>
                          <td width='100px'><div align='center'><font size='2' face='Tahoma'><strong>Photo</strong></font></div></td>
                     </tr>";
+                    $_sql2         = "SELECT normal-$jumlahlibur,jmlhr FROM set_tahun";
+                    $hasil2        = bukaquery($_sql2);
+                    $baris2        = mysqli_fetch_row($hasil2);
                     while($baris = mysqli_fetch_array($hasil)) {
-                         $_sql2         = "SELECT normal-$jumlahlibur,jmlhr FROM set_tahun";
-			 $hasil2        = bukaquery($_sql2);
-			 $baris2        = mysqli_fetch_row($hasil2);
 			 $jmlmsk         = $baris2[0];
 			 if($baris["wajibmasuk"]==-1){
 			     $jmlmsk=0;

@@ -1,3 +1,8 @@
+<?php
+    if(strpos($_SERVER['REQUEST_URI'],"tampildatang.php")){
+        exit(header("Location:index.php"));
+    }
+?>
 
 
 <div id="post">

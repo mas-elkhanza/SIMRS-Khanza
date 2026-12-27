@@ -22,7 +22,6 @@
                 $action      = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $dep_id      = validTeks(str_replace("_"," ",isset($_GET['dep_id']))?str_replace("_"," ",$_GET['dep_id']):NULL);
                 if($action == "TAMBAH"){
-                    $dep_id       = validTeks(str_replace("_"," ",isset($_GET['dep_id']))?str_replace("_"," ",$_GET['dep_id']):NULL);
                     $persen       = "";
                 }else if($action == "UBAH"){
                     $_sql         = "SELECT indexins.dep_id,indexins.persen FROM indexins WHERE indexins.dep_id='$dep_id' ";

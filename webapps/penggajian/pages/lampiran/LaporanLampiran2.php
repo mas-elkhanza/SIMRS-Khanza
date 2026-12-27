@@ -29,7 +29,6 @@
      echo  "<center><h2><font color='999999'>Laporan Penggajian Perbidang/Perbagian Karyawan Tahun ".$tahun." Bulan ".$bulan."</font></h2></center><br>";
 
      $_sqlbid="select * from bidang";
-     $hasilbid=bukaquery($_sqlbid);
      $hasilcaribid=bukaquery($_sqlbid);
      $semuanya=0;
      while($barisbid = mysqli_fetch_array($hasilcaribid)) {
@@ -49,9 +48,9 @@
                         from pegawai inner join pendidikan inner join stts_kerja inner join kelompok_jabatan inner join resiko_kerja inner join emergency_index
                         inner join jnj_jabatan inner join departemen on pegawai.departemen=departemen.dep_id and pegawai.pendidikan=pendidikan.tingkat and pegawai.stts_kerja=stts_kerja.stts and pegawai.jnj_jabatan=jnj_jabatan.kode
                         and pegawai.kode_kelompok=kelompok_jabatan.kode_kelompok and pegawai.kode_resiko=resiko_kerja.kode_resiko and pegawai.kode_emergency=emergency_index.kode_emergency
-                        where pegawai.stts_aktif='AKTIF' and pegawai.nik like '%".$keyword."%' or pegawai.stts_aktif='AKTIF' and pegawai.nama like '%".$keyword."%' 
-                        or pegawai.stts_aktif='AKTIF' and pegawai.jbtn like '%".$keyword."%' or pegawai.stts_aktif='AKTIF' and pegawai.pendidikan like '%".$keyword."%' 
-                        or pegawai.stts_aktif='AKTIF' and jnj_jabatan.nama like '%".$keyword."%' or pegawai.stts_aktif='AKTIF' and departemen.nama like '%".$keyword."%' order by pegawai.id ASC ";
+                        where pegawai.stts_aktif='AKTIF' and pegawai.bidang='".$barisbid[0]."' and (pegawai.nik like '%".$keyword."%' or pegawai.nama like '%".$keyword."%'
+                        or pegawai.jbtn like '%".$keyword."%' or pegawai.pendidikan like '%".$keyword."%'
+                        or jnj_jabatan.nama like '%".$keyword."%' or departemen.nama like '%".$keyword."%') order by pegawai.id ASC ";
                 $hasil=bukaquery($_sql);
                 $jumlah=mysqli_num_rows($hasil);
 
@@ -95,6 +94,21 @@
                                  <td width='870px'><div align='center'>Potongan Gaji</div></td>
                                  <td width='100px'><div align='center'>Total Gaji Diterima</div></td>
                             </tr>";
+                            $_sql2         = "SELECT normal-$jumlahlibur,jmlhr,normal FROM set_tahun";
+                            $hasil2        = bukaquery($_sql2);
+                            $baris2        = mysqli_fetch_row($hasil2);
+                            $_sql17  ="SELECT tnj from set_jgmlm ";
+                            $hasil17 =bukaquery($_sql17);
+                            $baris17 = mysqli_fetch_array($hasil17);
+                            $_sql19  ="SELECT tnj from set_hadir ";
+                            $hasil19 =bukaquery($_sql19);
+                            $baris19 = mysqli_fetch_array($hasil19);
+                            $_sql20  ="SELECT tnj from set_lemburhb";
+                            $hasil20 =bukaquery($_sql20);
+                            $baris20 = mysqli_fetch_array($hasil20);
+                            $_sql21  ="SELECT tnj from set_lemburhr";
+                            $hasil21 =bukaquery($_sql21);
+                            $baris21 = mysqli_fetch_array($hasil21);
                             while($baris = mysqli_fetch_array($hasil)) {
                                 $_sqlgp    = "SELECT `gapok1`, `kenaikan`, `maksimal`
                                   from pendidikan  where tingkat='".$baris["pendidikan"]."' ";
@@ -158,9 +172,6 @@
                                   } 
                                   $ttltotal=$ttltotal+$total;
 
-                                 $_sql2         = "SELECT normal-$jumlahlibur,jmlhr,normal FROM set_tahun";
-                                 $hasil2        = bukaquery($_sql2);
-                                 $baris2        = mysqli_fetch_row($hasil2);
                                  $jmlmsk         = isset($baris2[0])?$baris2[0]:0;
                                      if($baris["wajibmasuk"]==-1){
                                          $jmlmsk=0;
@@ -276,9 +287,6 @@
                                     }
                                     $ttltnjjbtn=$ttltnjjbtn+$tnjjbtn;
 
-                                    $_sql17  ="SELECT tnj from set_jgmlm ";
-                                    $hasil17 =bukaquery($_sql17);
-                                    $baris17 = mysqli_fetch_array($hasil17);
                                     $tmbhjgmlm = $sisamlm*$baris17[0];
                                     $ttltmbhjgmlm=$ttltmbhjgmlm+$tmbhjgmlm;
 
@@ -292,9 +300,6 @@
                         }
                                     $ttltmbahanjg=$ttltmbahanjg+$tmbahanjg;
 
-                                    $_sql19  ="SELECT tnj from set_hadir ";
-                                    $hasil19 =bukaquery($_sql19);
-                                    $baris19 = mysqli_fetch_array($hasil19);
                                     $tnjhadir =0;
                                     if(($ttln>=$jmlmsk)&&($jmlmsk!=0)){
                             $tnjhadir=(isset($baris19[0])?$baris19[0]:0);
@@ -307,15 +312,9 @@
                                         $ptg_krghadir=25000;
                                     }
 
-                                    $_sql20  ="SELECT tnj from set_lemburhb";
-                                    $hasil20 =bukaquery($_sql20);
-                                    $baris20 = mysqli_fetch_array($hasil20);
                         $lemburhb=$hb*(isset($baris20[0])?$baris20[0]:0);
                                     $ttllemburhb=$ttllemburhb+$lemburhb;
 
-                                    $_sql21  ="SELECT tnj from set_lemburhr";
-                                    $hasil21 =bukaquery($_sql21);
-                                    $baris21 = mysqli_fetch_array($hasil21);
                         $lemburhr=$hr*(isset($baris21[0])?$baris21[0]:0);
                                     $ttllemburhr=$ttllemburhr+$lemburhr;
 

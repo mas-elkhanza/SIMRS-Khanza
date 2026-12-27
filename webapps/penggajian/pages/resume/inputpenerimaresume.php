@@ -1,4 +1,8 @@
 <?php
+    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+        exit(header("Location:../index.php"));
+    }
+
    $_sql      = "SELECT * FROM set_tahun";
    $hasil     = bukaquery($_sql);
    $baristh   = mysqli_fetch_row($hasil);
@@ -14,9 +18,8 @@
         <form name="frm_pelatihan" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
                 $action   = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $id       = validTeks(str_replace("_"," ",isset($_GET['id'])?str_replace("_"," ",$_GET['id']):NULL));
+                $id       = validTeks(str_replace("_"," ",isset($_GET['id'])?str_replace("_"," ",$_GET['id']):""));
                 if($action == "TAMBAH"){
-                    $id          = validTeks(str_replace("_"," ",isset($_GET['id'])?str_replace("_"," ",$_GET['id']):NULL));
                     $persen      = "";
                 }else if($action == "UBAH"){
                     $_sql        = "SELECT pembagian_resume.id,pembagian_resume.persen FROM pembagian_resume WHERE pembagian_resume.id='$id' ";

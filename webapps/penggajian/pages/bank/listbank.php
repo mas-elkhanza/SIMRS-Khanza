@@ -30,8 +30,6 @@
     </form>
     <div style="width: 100%; height: 78%; overflow: auto;">
     <?php
-        $keyword = trim(isset($_POST['keyword']))?trim($_POST['keyword']):NULL;
-        $keyword = validTeks($keyword);
         $_sql = "SELECT bank.namabank FROM bank where bank.namabank like '%".$keyword."%' ORDER BY bank.namabank ";
         $hasil=bukaquery($_sql);
         $jumlah=mysqli_num_rows($hasil);

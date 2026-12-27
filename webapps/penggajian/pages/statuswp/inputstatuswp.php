@@ -1,3 +1,8 @@
+<?php
+    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+        exit(header("Location:../index.php"));
+    }
+?>
 <div id="post">
     <div align="center" class="link">
         <a href=?act=InputSttswp&action=TAMBAH>| Input Data |</a>
@@ -10,7 +15,6 @@
                 $action     = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $stts       = validTeks(str_replace("_"," ",isset($_GET['stts']))?str_replace("_"," ",$_GET['stts']):NULL);
                 if($action == "TAMBAH"){
-                    $stts   = validTeks(str_replace("_"," ",isset($_GET['stts']))?str_replace("_"," ",$_GET['stts']):NULL);
                     $ktg    = "";
                 }else if($action == "UBAH"){
                     $_sql   = "SELECT * FROM stts_wp WHERE stts_wp.stts='$stts'";

@@ -95,12 +95,12 @@ public final class RMChecklistKriteriaMasukNICU extends javax.swing.JDialog {
         tabMode=new DefaultTableModel(null,new Object[]{
             "No.Rawat","No.RM","Nama Pasien","Tgl.Lahir","J.K.","Tanggal","Distres Napas Berat (Grunting, Retraksi, Takipnea > 70x/menit)",
             "Apnea Berulang/Apnea Dengan Bradikardia","Kebutuhan CPAP Atau Ventilasi Mekanik","Saturasi O₂ < 90% Dengan Oksigen Suplementasi",
-            "Berat Lahir < 2000 g (Khususnya < 1500 g : VLBW)","Usia Kehamilan < 35 minggu (Khususnya < 32 minggu)","Hipotermia (< 36°C) Yang Tidak Membaik Dengan Penghangatan Biasa",
-            "Syok Refrakter Resusitasi Awal","Bradikardia Berat (< 80x/menit)","Sianosis Sentral Menetap","Kejang","GCS/Kesadaran Bayi Sangat Rendah",
-            "Ensefalopati Hipoksik Iskemik Sedang–Berat","Hipoglikemia (< 40 mg/dL) Atau Hiperglikemia Berat","Dugaan Atau Terkonfirmasi Sepsis Neonatal",
-            "Asidosis Metabolik Berat (pH < 7,2)","Kelainan Kongenital Berat Memerlukan Stabilisasi Intensif","Dari Ibu Dengan Riwayat Komplikasi Perinatal Berat",
-            "Pasca Operasi Besar Neonatus","Ikterus Berat Memerlukan Fototerapi Intensif Atau Transfusi Tukar",
-            "Keputusan","Keterangan/Catatan","NIP/Kode Dokter","DPJP/Dokter Jaga/IGD"
+            "Berat Lahir < 2000 g (Khususnya < 1500 g : VLBW)","Usia Kehamilan < 35 minggu (Khususnya < 32 minggu)",
+            "Hipotermia (< 36°C) Yang Tidak Membaik Dengan Penghangatan Biasa","Syok Refrakter Resusitasi Awal","Bradikardia Berat (< 80x/menit)",
+            "Sianosis Sentral Menetap","Kejang","GCS/Kesadaran Bayi Sangat Rendah","Ensefalopati Hipoksik Iskemik Sedang–Berat",
+            "Hipoglikemia (< 40 mg/dL) Atau Hiperglikemia Berat","Dugaan Atau Terkonfirmasi Sepsis Neonatal","Asidosis Metabolik Berat (pH < 7,2)",
+            "Kelainan Kongenital Berat Memerlukan Stabilisasi Intensif","Dari Ibu Dengan Riwayat Komplikasi Perinatal Berat","Pasca Operasi Besar Neonatus",
+            "Ikterus Berat Memerlukan Fototerapi Intensif Atau Transfusi Tukar","Keputusan","Keterangan/Catatan","NIP/Kode Dokter","DPJP/Dokter Jaga/IGD"
         }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };

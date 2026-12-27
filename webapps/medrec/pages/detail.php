@@ -13,6 +13,7 @@
                 $action  = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $id      = validTeks4((isset($_GET['id'])?$_GET['id']:NULL),15);
                 echo "<input type=hidden name=id  value=$id><input type=hidden name=action value=$action>";
+                $datapasien = mysqli_fetch_array(bukaquery("select pasien.nm_pasien,if(pasien.jk='L','Laki-Laki','Perempuan') as jk,pasien.tgl_lahir,pasien.nm_ibu from pasien where pasien.no_rkm_medis='$id'"));
                 echo "<div align='center' class='link'>
                           <a href=?act=List>| List Retensi |</a>
                       </div>";
@@ -25,19 +26,19 @@
                 </tr>
 		        <tr class="head">
                     <td width="31%">Nama Pasien</td><td width="">:</td>
-                    <td width="67%"><?php echo getOne("select pasien.nm_pasien from pasien where pasien.no_rkm_medis='$id'");?></td>
+                    <td width="67%"><?php echo ($datapasien?$datapasien["nm_pasien"]:"");?></td>
                 </tr>
                 <tr class="head">
                     <td width="31%">Jenis Kelamin</td><td width="">:</td>
-                    <td width="67%"><?php echo getOne("select if(pasien.jk='L','Laki-Laki','Perempuan') from pasien where pasien.no_rkm_medis='$id'");?></td>
+                    <td width="67%"><?php echo ($datapasien?$datapasien["jk"]:"");?></td>
                 </tr>
                 <tr class="head">
                     <td width="31%">Tanggal Lahir</td><td width="">:</td>
-                    <td width="67%"><?php echo getOne("select pasien.tgl_lahir from pasien where pasien.no_rkm_medis='$id'");?></td>
+                    <td width="67%"><?php echo ($datapasien?$datapasien["tgl_lahir"]:"");?></td>
                 </tr>
                 <tr class="head">
                     <td width="31%">Nama Ibu</td><td width="">:</td>
-                    <td width="67%"><?php echo getOne("select pasien.nm_ibu from pasien where pasien.no_rkm_medis='$id'");?></td>
+                    <td width="67%"><?php echo ($datapasien?$datapasien["nm_ibu"]:"");?></td>
                 </tr>
                 <tr class="head">
                     <td width="31%" >Terakhir Daftar</td><td width="">:</td>

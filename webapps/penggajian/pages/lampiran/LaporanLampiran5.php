@@ -101,6 +101,21 @@
                                  <td valign='top'  width='920px'><div align='center'><font >Potongan Gaji</font></div></td>
                                  <td valign='top'  width='100px'><div align='center'><font  color='green'>Total Gaji Diterima</font></div></td>
                             </tr>";
+                            $_sql2         = "SELECT normal-$jumlahlibur,jmlhr,normal FROM set_tahun";
+                            $hasil2        = bukaquery($_sql2);
+                            $baris2        = mysqli_fetch_row($hasil2);
+                            $_sql17  ="SELECT tnj from set_jgmlm ";
+                            $hasil17 =bukaquery($_sql17);
+                            $baris17 = mysqli_fetch_array($hasil17);
+                            $_sql19  ="SELECT tnj from set_hadir ";
+                            $hasil19 =bukaquery($_sql19);
+                            $baris19 = mysqli_fetch_array($hasil19);
+                            $_sql20  ="SELECT tnj from set_lemburhb";
+                            $hasil20 =bukaquery($_sql20);
+                            $baris20 = mysqli_fetch_array($hasil20);
+                            $_sql21  ="SELECT tnj from set_lemburhr";
+                            $hasil21 =bukaquery($_sql21);
+                            $baris21 = mysqli_fetch_array($hasil21);
                             while($baris = mysqli_fetch_array($hasil)) {
                                 $_sqlgp    = "SELECT `gapok1`, `kenaikan`, `maksimal`
                                   from pendidikan  where tingkat='".$baris["pendidikan"]."' ";
@@ -164,9 +179,6 @@
                                   } 
                                   $ttltotal=$ttltotal+$total;
 
-                                 $_sql2         = "SELECT normal-$jumlahlibur,jmlhr,normal FROM set_tahun";
-                                 $hasil2        = bukaquery($_sql2);
-                                 $baris2        = mysqli_fetch_row($hasil2);
                                  $jmlmsk         = isset($baris2[0])?$baris2[0]:0;
                                      if($baris["wajibmasuk"]==-1){
                                          $jmlmsk=0;
@@ -284,9 +296,6 @@
                                     }
                                     $ttltnjjbtn=$ttltnjjbtn+$tnjjbtn;
 
-                                    $_sql17  ="SELECT tnj from set_jgmlm ";
-                                    $hasil17 =bukaquery($_sql17);
-                                    $baris17 = mysqli_fetch_array($hasil17);
                                     $tmbhjgmlm = $sisamlm*$baris17[0];
                                     $ttltmbhjgmlm=$ttltmbhjgmlm+$tmbhjgmlm;
 
@@ -301,9 +310,6 @@
 
                                     $ttltmbahanjg=$ttltmbahanjg+$tmbahanjg;
 
-                                    $_sql19  ="SELECT tnj from set_hadir ";
-                                    $hasil19 =bukaquery($_sql19);
-                                    $baris19 = mysqli_fetch_array($hasil19);
                                     $tnjhadir =0;
                                     if(($ttln>=$jmlmsk)&&($jmlmsk!=0)){
                             $tnjhadir=(isset($baris19[0])?$baris19[0]:0);
@@ -316,15 +322,9 @@
                                         $ptg_krghadir=25000;
                                     }
 
-                                    $_sql20  ="SELECT tnj from set_lemburhb";
-                                    $hasil20 =bukaquery($_sql20);
-                                    $baris20 = mysqli_fetch_array($hasil20);
                         $lemburhb=$hb*(isset($baris20[0])?$baris20[0]:0);
                                     $ttllemburhb=$ttllemburhb+$lemburhb;
 
-                                    $_sql21  ="SELECT tnj from set_lemburhr";
-                                    $hasil21 =bukaquery($_sql21);
-                                    $baris21 = mysqli_fetch_array($hasil21);
                         $lemburhr=$hr*(isset($baris21[0])?$baris21[0]:0);
                                     $ttllemburhr=$ttllemburhr+$lemburhr;
 

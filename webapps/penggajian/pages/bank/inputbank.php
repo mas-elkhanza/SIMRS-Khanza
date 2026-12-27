@@ -15,7 +15,6 @@
                 $action      = isset($_GET['action'])?validTeks($_GET['action']):null;
                 $namabank    = validTeks(str_replace("_"," ",isset($_GET['namabank']))?str_replace("_"," ",$_GET['namabank']):NULL);
                 if($action == "TAMBAH"){
-                    $namabank     = validTeks(str_replace("_"," ",isset($_GET['namabank']))?str_replace("_"," ",$_GET['namabank']):NULL);
                 }else if($action == "UBAH"){
                     $_sql         = "SELECT * FROM bank WHERE namabank='$namabank'";
                     $hasil        = bukaquery($_sql);

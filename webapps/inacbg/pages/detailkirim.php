@@ -18,7 +18,6 @@
             $bulanakhir     = validTeks(isset($_GET['bulanakhir'])?$_GET['bulanakhir']:NULL);
             $tanggalakhir   = validTeks(isset($_GET['tanggalakhir'])?$_GET['tanggalakhir']:NULL);  
             $action         = validTeks(isset($_GET['action'])?$_GET['action']:NULL);
-            $codernik       = validTeks(isset($_GET['codernik'])?$_GET['codernik']:NULL);
             $carabayar      = validTeks(str_replace("_"," ",isset($_GET['carabayar']))?str_replace("_"," ",$_GET['carabayar']):NULL);
             $statuskirim    = validTeks(str_replace("_"," ",isset($_GET['statuskirim']))?str_replace("_"," ",$_GET['statuskirim']):NULL);
             $_sql           = "select reg_periksa.no_reg,reg_periksa.no_rawat,reg_periksa.tgl_registrasi,reg_periksa.jam_reg,
@@ -104,14 +103,17 @@
                 }
             }
             
-            $naikkelas=getOne("select bridging_sep.klsnaik from bridging_sep where bridging_sep.no_sep='$nosep'");
-            if(empty($naikkelas)){
-                $naikkelas=getOne("select bridging_sep_internal.klsnaik from bridging_sep_internal where bridging_sep_internal.no_rawat='$norawat'");
-            }
-            
-            $asalrujukan=getOne("select bridging_sep.asal_rujukan from bridging_sep where bridging_sep.no_sep='$nosep'");
-            if(empty($asalrujukan)){
-                $asalrujukan=getOne("select bridging_sep_internal.asal_rujukan from bridging_sep_internal where bridging_sep_internal.no_rawat='$norawat'");
+            $datasep     = mysqli_fetch_array(bukaquery("select bridging_sep.klsnaik,bridging_sep.asal_rujukan,bridging_sep.klsrawat from bridging_sep where bridging_sep.no_sep='$nosep'"));
+            $naikkelas   = ($datasep?$datasep["klsnaik"]:"");
+            $asalrujukan = ($datasep?$datasep["asal_rujukan"]:"");
+            if(empty($naikkelas)||empty($asalrujukan)){
+                $datasepinternal = mysqli_fetch_array(bukaquery("select bridging_sep_internal.klsnaik,bridging_sep_internal.asal_rujukan from bridging_sep_internal where bridging_sep_internal.no_rawat='$norawat'"));
+                if(empty($naikkelas)){
+                    $naikkelas   = ($datasepinternal?$datasepinternal["klsnaik"]:"");
+                }
+                if(empty($asalrujukan)){
+                    $asalrujukan = ($datasepinternal?$datasepinternal["asal_rujukan"]:"");
+                }
             }
             
             if($asalrujukan=="1. Faskes 1"){
@@ -250,7 +252,7 @@
                                   echo "<option value='3'>Kelas Reguler</option>
                                         <option value='1'>Kelas Eksekutif</option>";                            
                               }else{
-                                  $kelas=getOne("select bridging_sep.klsrawat from bridging_sep where bridging_sep.no_sep='$nosep'");
+                                  $kelas=($datasep?$datasep["klsrawat"]:"");
                                   echo "<option value='$kelas'>Kelas $kelas</option>
                                         <option value='1'>Kelas 1</option>
                                         <option value='2'>Kelas 2</option>

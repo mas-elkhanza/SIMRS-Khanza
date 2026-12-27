@@ -1,4 +1,8 @@
 <?php
+    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+        exit(header("Location:../index.php"));
+    }
+
     $_sql      = "SELECT * FROM set_tahun";
     $hasil     = bukaquery($_sql);
     $baris     = mysqli_fetch_row($hasil);

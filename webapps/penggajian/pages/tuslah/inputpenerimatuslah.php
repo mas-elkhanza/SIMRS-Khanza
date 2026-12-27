@@ -1,4 +1,8 @@
 <?php
+    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+        exit(header("Location:../index.php"));
+    }
+
    $_sql         = "SELECT * FROM set_tahun";
    $hasil        = bukaquery($_sql);
    $baristh      = mysqli_fetch_row($hasil);
@@ -17,7 +21,6 @@
                 $action      = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $id          = validTeks(str_replace("_"," ",isset($_GET['id']))?str_replace("_"," ",$_GET['id']):NULL);
                 if($action == "TAMBAH"){
-                    $id          = validTeks(str_replace("_"," ",isset($_GET['id']))?str_replace("_"," ",$_GET['id']):NULL);
                     $persen      = "";
                 }else if($action == "UBAH"){
                     $_sql        = "SELECT pembagian_tuslah.id,pembagian_tuslah.persen FROM pembagian_tuslah WHERE pembagian_tuslah.id='$id' ";

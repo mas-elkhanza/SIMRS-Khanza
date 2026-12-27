@@ -1,4 +1,8 @@
 <?php 
+    if(strpos($_SERVER['REQUEST_URI'],"indexuser.php")){
+        exit(header("Location:index.php"));
+    }
+
     if(isset($_SESSION["ses_pasien"])){
         $halaman                            = isset($_GET["hal"])?$_GET["hal"]:NULL;
         $subhalaman                         = isset($_GET["act"])?$_GET["act"]:NULL;

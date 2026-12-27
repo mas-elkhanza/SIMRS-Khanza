@@ -14,7 +14,6 @@
                 $nik2        =validTeks4((isset($_GET['nik'])?$_GET['nik']:NULL),20);
 
                 if($action == "TAMBAH"){
-                    $id    	= validTeks(isset($_GET['id'])?$_GET['id']:NULL);
                     $nik        ='';
                     $goto       =validTeks(isset($_GET['id'])?$_GET['id']:NULL);
                 }else if($action == "UBAH"){

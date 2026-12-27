@@ -700,11 +700,10 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     private void siapkanTabelIGDPrimer() {
         tabModeIGDPrimer=new DefaultTableModel(null,new String[]{
                 "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter","Petugas/Dokter/Praktisi","No.KTP Praktisi","Tanggal","Cara Masuk","ID Observation Cara Masuk",
-                "Alat Transportasi","ID Observation Alat Transportasi","Alasan Kedatangan","Keterangan Kedatangan","ID Observation Alasan Kedatangan",
-                "Macam Kasus","ID Observation Macam Kasus","TD","ID Observation TD","Nadi","ID Observation Nadi","RR","ID Observation RR","Suhu","ID Observation Suhu",
-                "Saturasi O²","ID Observation Saturasi O²","Nyeri","ID Observation Nyeri","Keluhan Utama","ID Observation Keluhan Utama",
-                "Kebutuhan Khusus","ID Observation Kebutuhan Khusus","Catatan","ID Observation Catatan","Plan/Keputusan","ID Careplan Keputusan",
-                "ID Observation Skala","ID Composition"
+                "Alat Transportasi","ID Observation Alat Transportasi","Alasan Kedatangan","Keterangan Kedatangan","ID Observation Alasan Kedatangan","Macam Kasus",
+                "ID Observation Macam Kasus","TD","ID Observation TD","Nadi","ID Observation Nadi","RR","ID Observation RR","Suhu","ID Observation Suhu",
+                "Saturasi O²","ID Observation Saturasi O²","Nyeri","ID Observation Nyeri","Keluhan Utama","ID Observation Keluhan Utama","Kebutuhan Khusus",
+                "ID Observation Kebutuhan Khusus","Catatan","ID Observation Catatan","Plan/Keputusan","ID Careplan Keputusan","ID Observation Skala","ID Composition"
             }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){
                 boolean a = false;
@@ -16102,8 +16101,8 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 "Intervensi Kontrol Rutin Oleh Perawat/Bidan","ID Observation Intervensi Kontrol Rutin Oleh Perawat/Bidan","Intervensi Pasang Tanda Risiko Jatuh Pada Box/Inkubator","ID Observation Intervensi Pasang Tanda Risiko Jatuh Pada Box/Inkubator",
                 "Edukasi Tempatkan Bayi Pada Tempat Yang Aman","ID Observation Edukasi Tempatkan Bayi Pada Tempat Yang Aman","Edukasi Segera Istirahat Apabila Merasa Lelah & Tempatkan Bayi Pada Boxnya",
                 "ID Observation Edukasi Segera Istirahat Apabila Merasa Lelah & Tempatkan Bayi Pada Boxnya","Edukasi Cara Membedong Bayi","ID Observation Edukasi Cara Membedong Bayi","Edukasi Libatkan Keluarga Untuk Mendampingi/Segera Panggil Perawat/Bidan",
-                "ID Observation Edukasi Libatkan Keluarga Untuk Mendampingi/Segera Panggil Perawat/Bidan","Edukasi Teknik Menggendong Bayi","ID Observation Edukasi Teknik Menggendong Bayi","Sasaran Edukasi Bapak","ID Observation Sasaran Edukasi Bapak","Sasaran Edukasi Ibu",
-                "ID Observation Sasaran Edukasi Ibu","Sasaran Edukasi Keluarga","ID Observation Sasaran Edukasi Keluarga","Sasaran Edukasi Wali Lainnya","ID Observation Sasaran Edukasi Wali Lainnya","Evaluasi Memahami & Mampu Menjelaskan Kembali",
+                "ID Observation Edukasi Libatkan Keluarga Untuk Mendampingi/Segera Panggil Perawat/Bidan","Edukasi Teknik Menggendong Bayi","ID Observation Edukasi Teknik Menggendong Bayi","Sasaran Edukasi Bapak","ID Observation Sasaran Edukasi Bapak",
+                "Sasaran Edukasi Ibu","ID Observation Sasaran Edukasi Ibu","Sasaran Edukasi Keluarga","ID Observation Sasaran Edukasi Keluarga","Sasaran Edukasi Wali Lainnya","ID Observation Sasaran Edukasi Wali Lainnya","Evaluasi Memahami & Mampu Menjelaskan Kembali",
                 "ID Observation Evaluasi Memahami & Mampu Menjelaskan Kembali","Evaluasi Perlu Edukasi Ulang","ID Observation Evaluasi Perlu Edukasi Ulang","Evaluasi Mampu Mendemonstrasikan","ID Observation Evaluasi Mampu Mendemonstrasikan","ID Composition"
             }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){
@@ -19315,20 +19314,20 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
 
     private void siapkanTabelChecklistKesiapanAnestesi() {
         tabModeChecklistKesiapanAnestesi=new DefaultTableModel(null,new String[]{
-                "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter","Petugas","No.KTP Praktisi","Tanggal","Kd Dokter","ID Observation Dokter Anestesi","Tindakan","ID Observation Tindakan","Teknik Anestesi","ID Observation Teknik Anestesi","Listrik1",
-                "ID Observation Listrik - Mesin anestesi terhubung sumber listrik, indikator (+) menyala","Listrik2","ID Observation Listrik - Layar pemantauan terhubung sumber listrik, indikator (+)","Listrik3",
-                "ID Observation Listrik - Syringe pump terhubung sumber listrik, indikator (+)","Listrik4","ID Observation Listrik - Defibrilator terhubung sumber listrik, indikator (+)","Gasmedis1",
+                "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter","Petugas","No.KTP Praktisi","Tanggal","Kd Dokter","ID Observation Dokter Anestesi","Tindakan","ID Observation Tindakan","Teknik Anestesi",
+                "ID Observation Teknik Anestesi","Listrik1","ID Observation Listrik - Mesin anestesi terhubung sumber listrik, indikator (+) menyala","Listrik2","ID Observation Listrik - Layar pemantauan terhubung sumber listrik, indikator (+)",
+                "Listrik3","ID Observation Listrik - Syringe pump terhubung sumber listrik, indikator (+)","Listrik4","ID Observation Listrik - Defibrilator terhubung sumber listrik, indikator (+)","Gasmedis1",
                 "ID Observation Gas Medis - Selang oksigen terhubung antara sumber gas dengan mesin anestesi","Gasmedis2","ID Observation Gas Medis - Flow meter O2 berfungsi, aliran gas keluar dapat dirasakan","Gasmedis3",
                 "ID Observation Gas Medis - Compressed air terhubung antara sumber gas dengan mesin anestesi","Gasmedis4","ID Observation Gas Medis - Flow meter Air berfungsi, aliran gas keluar dapat dirasakan","Gasmedis5",
-                "ID Observation Gas Medis - N2O terhubung antara sumber gas dengan mesin anestesi","Gasmedis6","ID Observation Gas Medis - Flow meter N2O berfungsi, aliran gas keluar dapat dirasakan","Mesinanes1","ID Observation Mesin Anestesi - Power ON","Mesinanes2",
-                "ID Observation Mesin Anestesi - Absorber CO2 dalam kondisi baik","Mesinanes3","ID Observation Mesin Anestesi - Self calibration DONE","Mesinanes4","ID Observation Mesin Anestesi - Zat volatil terisi","Mesinanes5",
+                "ID Observation Gas Medis - N2O terhubung antara sumber gas dengan mesin anestesi","Gasmedis6","ID Observation Gas Medis - Flow meter N2O berfungsi, aliran gas keluar dapat dirasakan","Mesinanes1","ID Observation Mesin Anestesi - Power ON",
+                "Mesinanes2","ID Observation Mesin Anestesi - Absorber CO2 dalam kondisi baik","Mesinanes3","ID Observation Mesin Anestesi - Self calibration DONE","Mesinanes4","ID Observation Mesin Anestesi - Zat volatil terisi","Mesinanes5",
                 "ID Observation Mesin Anestesi - Tidak ada kebocoran sirkuit nafas","Jalannapas1","ID Observation Jalan Napas - Sungkup muka dalam ukuran yang benar","Jalannapas2","ID Observation Jalan Napas - Batang laringoskop berisi baterai","Jalannapas3",
-                "ID Observation Jalan Napas - Oropharyngeal airway (Guedel) dalam ukuran yang benar","Jalannapas4","ID Observation Jalan Napas - Stilet (introduser)","Jalannapas5","ID Observation Jalan Napas - Bilah laringoskop dalam ukuran yang benar","Jalannapas6",
-                "ID Observation Jalan Napas - Semprit untuk mengembangkan cuff","Jalannapas7","ID Observation Jalan Napas - Gagang dan bilah laringoskop berfungsi baik","Jalannapas8","ID Observation Jalan Napas - Forceps Magill","Jalannapas9",
-                "ID Observation Jalan Napas - ETT atau LMA dalam ukuran yang benar, tidak bocor","Lainlain1","ID Observation Lain-lain - Stetoskop tersedia","Lainlain2","ID Observation Lain-lain - Suction berfungsi baik","Lainlain3",
-                "ID Observation Lain-lain - Plester untuk fiksasi","Lainlain4","ID Observation Lain-lain - Blanket roll dilapisi alas","Lainlain5","ID Observation Lain-lain - Lidocaine spray/jelly","Lainlain6","ID Observation Lain-lain - Defibrillator jelly","Lainlain7",
-                "ID Observation Lain-lain - Selang suction terhubung, kateter suction dalam ukuran yang benar","Lainlain8","ID Observation Lain-lain - Blanket roll hemotherm/radiant heater terhubung sumber listrik, berfungsi baik","Obatobat1",
-                "ID Observation Obat-obatan - Epinefrin","Obatobat2","ID Observation Obat-obatan - Atropin","Obatobat3","ID Observation Obat-obatan - Antibiotika","Obatobat4","ID Observation Obat-obatan - Pelumpuh otot","Obatobat5",
+                "ID Observation Jalan Napas - Oropharyngeal airway (Guedel) dalam ukuran yang benar","Jalannapas4","ID Observation Jalan Napas - Stilet (introduser)","Jalannapas5","ID Observation Jalan Napas - Bilah laringoskop dalam ukuran yang benar",
+                "Jalannapas6","ID Observation Jalan Napas - Semprit untuk mengembangkan cuff","Jalannapas7","ID Observation Jalan Napas - Gagang dan bilah laringoskop berfungsi baik","Jalannapas8","ID Observation Jalan Napas - Forceps Magill",
+                "Jalannapas9","ID Observation Jalan Napas - ETT atau LMA dalam ukuran yang benar, tidak bocor","Lainlain1","ID Observation Lain-lain - Stetoskop tersedia","Lainlain2","ID Observation Lain-lain - Suction berfungsi baik","Lainlain3",
+                "ID Observation Lain-lain - Plester untuk fiksasi","Lainlain4","ID Observation Lain-lain - Blanket roll dilapisi alas","Lainlain5","ID Observation Lain-lain - Lidocaine spray/jelly","Lainlain6","ID Observation Lain-lain - Defibrillator jelly",
+                "Lainlain7","ID Observation Lain-lain - Selang suction terhubung, kateter suction dalam ukuran yang benar","Lainlain8","ID Observation Lain-lain - Blanket roll hemotherm/radiant heater terhubung sumber listrik, berfungsi baik",
+                "Obatobat1","ID Observation Obat-obatan - Epinefrin","Obatobat2","ID Observation Obat-obatan - Atropin","Obatobat3","ID Observation Obat-obatan - Antibiotika","Obatobat4","ID Observation Obat-obatan - Pelumpuh otot","Obatobat5",
                 "ID Observation Obat-obatan - Sedatif (midazolam/propofol/etomidat/ketamin/tiopental)","Obatobat6","ID Observation Obat-obatan - Opiat/opioid","Keterangan Lainnya","ID Observation Keterangan Lainnya","ID Composition"
             }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){
@@ -27254,22 +27253,22 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 "Faktor Risiko Awal4","Nilai Risiko Awal4","ID Observation Faktor Awal 4 - Merokok Atau Terpapar Asap Rokok","Faktor Risiko Awal5","Nilai Risiko Awal5","ID Observation Faktor Awal 5 - Mengkonsumsi Alkohol","Faktor Risiko Awal6","Nilai Risiko Awal6",
                 "ID Observation Faktor Awal 6 - Tinggal Di Daerah Tinggi Polusi","Faktor Risiko Awal7","Nilai Risiko Awal7","ID Observation Faktor Awal 7 - Sering Mengkonsumsi Makanan Dibakar, Digoreng, Diasap, Diasinkan, Diawetkan, Berlemak Dan Cepat Saji",
                 "Faktor Risiko Awal8","Nilai Risiko Awal8","ID Observation Faktor Awal 8 - Menarche Di Usia Sangat Muda","Faktor Risiko Awal9","Nilai Risiko Awal9","ID Observation Faktor Awal 9 - Selisih Kehamilan Pertama Dengan Haid Pertama Lebih Dari 15 Tahun",
-                "Faktor Risiko Awal10","Nilai Risiko Awal10","ID Observation Faktor Awal 10 - Menopause Di Usia Lebih Dari 50 Tahun","Faktor Risiko Awal11","Nilai Risiko Awal11","ID Observation Faktor Awal 11 - Ras Kulit Putih (Kaukasia)","Faktor Risiko Awal12",
-                "Nilai Risiko Awal12","ID Observation Faktor Awal 12 - Mutasi Gen BRCA 1 Dan BRCA 2","Faktor Risiko Awal13","Nilai Risiko Awal13","ID Observation Faktor Awal 13 - Berjenis Kelamin Perempuan","Faktor Risiko Awal14","Nilai Risiko Awal14",
-                "ID Observation Faktor Awal 14 - Obesitas","Faktor Risiko Tinggi1","Nilai Risiko Tinggi1","ID Observation Faktor Risiko Tinggi 1 - Tidak Mempunyai Anak","Faktor Risiko Tinggi2","Nilai Risiko Tinggi2",
-                "ID Observation Faktor Risiko Tinggi 2 - Menyusui Anak Kurang Dari 6 Bulan","Faktor Risiko Tinggi3","Nilai Risiko Tinggi3","ID Observation Faktor Risiko Tinggi 3 - Memakai Hormonal Kontrasepsi Atau Terapi Sulih Hormon","Faktor Risiko Tinggi4",
-                "Nilai Risiko Tinggi4","ID Observation Faktor Risiko Tinggi 4 - Terkena Radiasi Sinar-X Lebih Dari 1 Kali Dalam Setahun","Faktor Risiko Tinggi5","Nilai Risiko Tinggi5","ID Observation Faktor Risiko Tinggi 5 - Pernah Menjalani Pembedahan Payudara",
-                "Faktor Risiko Tinggi6","Nilai Risiko Tinggi6","ID Observation Faktor Risiko Tinggi 6 - Trauma Payudara Akibat Aktifitas Seksual Berlebihan","Faktor Risiko Tinggi7","Nilai Risiko Tinggi7",
-                "ID Observation Faktor Risiko Tinggi 7 - Sakit Tidak Kontrol Atau Tidak Tuntas Berobat","Faktor Risiko Tinggi8","Nilai Risiko Tinggi8","ID Observation Faktor Risiko Tinggi 8 - Berusia Di Atas 25 Tahun","Faktor Risiko Tinggi9","Nilai Risiko Tinggi9",
-                "ID Observation Faktor Risiko Tinggi 9 - Pernah Memiliki Tumor (Benjolan) Payudara","Faktor Risiko Tinggi10","Nilai Risiko Tinggi10","ID Observation Faktor Risiko Tinggi 10 - Menderita Kanker Pada Salah Satu Payudara","Faktor Risiko Tinggi11",
-                "Nilai Risiko Tinggi11","ID Observation Faktor Risiko Tinggi 11 - Riwayat Kanker Endometrium","Faktor Risiko Tinggi12","Nilai Risiko Tinggi12","ID Observation Faktor Risiko Tinggi 12 - Hasil Radiologis Densitas Sangat Tinggi","Faktor Risiko Tinggi13",
-                "Nilai Risiko Tinggi13","ID Observation Faktor Risiko Tinggi 13 - Silsilah Keluarga Menderita Kanker","Faktor Kecurigaan Ganas1","Nilai Kecurigaan Ganas1","ID Observation Kecurigaan Keganasan 1 - Benjolan/Tumor Di Payudara","Faktor Kecurigaan Ganas2",
-                "Nilai Kecurigaan Ganas2","ID Observation Kecurigaan Keganasan 2 - Kulit/Puting Susu Tertarik Ke Dalam","Faktor Kecurigaan Ganas3","Nilai Kecurigaan Ganas3",
-                "ID Observation Kecurigaan Keganasan 3 - Areola Merah Muda/Kecoklatan, Oedema, Kulit Jeruk, Mengkerut Atau Ulkus","Faktor Kecurigaan Ganas4","Nilai Kecurigaan Ganas4",
+                "Faktor Risiko Awal10","Nilai Risiko Awal10","ID Observation Faktor Awal 10 - Menopause Di Usia Lebih Dari 50 Tahun","Faktor Risiko Awal11","Nilai Risiko Awal11","ID Observation Faktor Awal 11 - Ras Kulit Putih (Kaukasia)",
+                "Faktor Risiko Awal12","Nilai Risiko Awal12","ID Observation Faktor Awal 12 - Mutasi Gen BRCA 1 Dan BRCA 2","Faktor Risiko Awal13","Nilai Risiko Awal13","ID Observation Faktor Awal 13 - Berjenis Kelamin Perempuan","Faktor Risiko Awal14",
+                "Nilai Risiko Awal14","ID Observation Faktor Awal 14 - Obesitas","Faktor Risiko Tinggi1","Nilai Risiko Tinggi1","ID Observation Faktor Risiko Tinggi 1 - Tidak Mempunyai Anak","Faktor Risiko Tinggi2","Nilai Risiko Tinggi2",
+                "ID Observation Faktor Risiko Tinggi 2 - Menyusui Anak Kurang Dari 6 Bulan","Faktor Risiko Tinggi3","Nilai Risiko Tinggi3","ID Observation Faktor Risiko Tinggi 3 - Memakai Hormonal Kontrasepsi Atau Terapi Sulih Hormon",
+                "Faktor Risiko Tinggi4","Nilai Risiko Tinggi4","ID Observation Faktor Risiko Tinggi 4 - Terkena Radiasi Sinar-X Lebih Dari 1 Kali Dalam Setahun","Faktor Risiko Tinggi5","Nilai Risiko Tinggi5",
+                "ID Observation Faktor Risiko Tinggi 5 - Pernah Menjalani Pembedahan Payudara","Faktor Risiko Tinggi6","Nilai Risiko Tinggi6","ID Observation Faktor Risiko Tinggi 6 - Trauma Payudara Akibat Aktifitas Seksual Berlebihan",
+                "Faktor Risiko Tinggi7","Nilai Risiko Tinggi7","ID Observation Faktor Risiko Tinggi 7 - Sakit Tidak Kontrol Atau Tidak Tuntas Berobat","Faktor Risiko Tinggi8","Nilai Risiko Tinggi8",
+                "ID Observation Faktor Risiko Tinggi 8 - Berusia Di Atas 25 Tahun","Faktor Risiko Tinggi9","Nilai Risiko Tinggi9","ID Observation Faktor Risiko Tinggi 9 - Pernah Memiliki Tumor (Benjolan) Payudara","Faktor Risiko Tinggi10","Nilai Risiko Tinggi10",
+                "ID Observation Faktor Risiko Tinggi 10 - Menderita Kanker Pada Salah Satu Payudara","Faktor Risiko Tinggi11","Nilai Risiko Tinggi11","ID Observation Faktor Risiko Tinggi 11 - Riwayat Kanker Endometrium","Faktor Risiko Tinggi12",
+                "Nilai Risiko Tinggi12","ID Observation Faktor Risiko Tinggi 12 - Hasil Radiologis Densitas Sangat Tinggi","Faktor Risiko Tinggi13","Nilai Risiko Tinggi13","ID Observation Faktor Risiko Tinggi 13 - Silsilah Keluarga Menderita Kanker",
+                "Faktor Kecurigaan Ganas1","Nilai Kecurigaan Ganas1","ID Observation Kecurigaan Keganasan 1 - Benjolan/Tumor Di Payudara","Faktor Kecurigaan Ganas2","Nilai Kecurigaan Ganas2","ID Observation Kecurigaan Keganasan 2 - Kulit/Puting Susu Tertarik Ke Dalam",
+                "Faktor Kecurigaan Ganas3","Nilai Kecurigaan Ganas3","ID Observation Kecurigaan Keganasan 3 - Areola Merah Muda/Kecoklatan, Oedema, Kulit Jeruk, Mengkerut Atau Ulkus","Faktor Kecurigaan Ganas4","Nilai Kecurigaan Ganas4",
                 "ID Observation Kecurigaan Keganasan 4 - Puting Susu Mengeluarkan Cairan Tidak Normal, Darah Atau Nanah","Faktor Kecurigaan Ganas5","Nilai Kecurigaan Ganas5","ID Observation Kecurigaan Keganasan 5 - Benjolan Di Ketiak Diameter Lebih Dari 2,5 cm",
                 "Faktor Kecurigaan Ganas6","Nilai Kecurigaan Ganas6","ID Observation Kecurigaan Keganasan 6 - Benjolan Di Sekitar Tulang Belikat","Faktor Kecurigaan Ganas7","Nilai Kecurigaan Ganas7","ID Observation Kecurigaan Keganasan 7 - Lengan Bengkak",
-                "Faktor Kecurigaan Ganas8","Nilai Kecurigaan Ganas8","ID Observation Kecurigaan Keganasan 8 - Erosi Atau Luka Tidak Sembuh Pada Puting Susu","Total Skor","ID Observation Total Skor","Hasil Sadanis","ID Observation Hasil Pemeriksaan SADANIS",
-                "Tindak Lanjut Sadanis","ID Observation Tindak Lanjut SADANIS","Hasil Skrining","Keterangan","ID Observation Hasil Skrining","Nip","ID Observation Petugas","ID Composition"
+                "Faktor Kecurigaan Ganas8","Nilai Kecurigaan Ganas8","ID Observation Kecurigaan Keganasan 8 - Erosi Atau Luka Tidak Sembuh Pada Puting Susu","Total Skor","ID Observation Total Skor","Hasil Sadanis",
+                "ID Observation Hasil Pemeriksaan SADANIS","Tindak Lanjut Sadanis","ID Observation Tindak Lanjut SADANIS","Hasil Skrining","Keterangan","ID Observation Hasil Skrining","Nip","ID Observation Petugas","ID Composition"
             }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){
                 boolean a = false;
@@ -29082,24 +29081,24 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
 
     private void siapkanTabelSkriningInstrumenSDQ() {
         tabModeSkriningInstrumenSDQ=new DefaultTableModel(null,new String[]{
-                "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter","Petugas","No.KTP Praktisi","Tanggal","Pernyataansdq1","Nilai Sdq1","ID Observation Pernyataan 1 - Saya berusaha baik kepada orang lain. Saya peduli dengan perasaan mereka.","Pernyataansdq2",
-                "Nilai Sdq2","ID Observation Pernyataan 2 - Saya gelisah. Saya tidak dapat diam untuk waktu lama.","Pernyataansdq3","Nilai Sdq3","ID Observation Pernyataan 3 - Saya sering sakit kepala, sakit perut atau macam-macam sakit lainnya.","Pernyataansdq4",
-                "Nilai Sdq4","ID Observation Pernyataan 4 - Kalau Saya memiliki mainan, CD, atau makanan, Saya biasanya berbagi dengan orang lain.","Pernyataansdq5","Nilai Sdq5",
-                "ID Observation Pernyataan 5 - Saya menjadi sangat marah dan sering tidak dapat mengendalikan kemarahan Saya.","Pernyataansdq6","Nilai Sdq6","ID Observation Pernyataan 6 - Saya lebih suka sendiri daripada bersama dengan orang yang seusiaku.","Pernyataansdq7",
-                "Nilai Sdq7","ID Observation Pernyataan 7 - Saya biasanya melakukan apa yang diperintahkan oleh orang lain.","Pernyataansdq8","Nilai Sdq8","ID Observation Pernyataan 8 - Saya banyak merasa cemas atau khawatir terhadap apapun.","Pernyataansdq9","Nilai Sdq9",
-                "ID Observation Pernyataan 9 - Saya selalu siap menolong jika seseorang terluka, kecewa atau merasa sakit.","Pernyataansdq10","Nilai Sdq10","ID Observation Pernyataan 10 - Bila sedang gelisah atau cemas badan Saya sering bergerak-gerak tanpa Saya sadari.",
-                "Pernyataansdq11","Nilai Sdq11","ID Observation Pernyataan 11 - Saya mempunyai satu orang teman baik atau lebih.","Pernyataansdq12","Nilai Sdq12",
-                "ID Observation Pernyataan 12 - Saya sering bertengkar dengan orang lain. Saya dapat memaksa orang lain melakukan yang Saya inginkan.","Pernyataansdq13","Nilai Sdq13","ID Observation Pernyataan 13 - Saya sering merasa tidak bahagia, sedih atau menangis.",
-                "Pernyataansdq14","Nilai Sdq14","ID Observation Pernyataan 14 - Orang lain seusia Saya umumnya menyukai Saya.","Pernyataansdq15","Nilai Sdq15","ID Observation Pernyataan 15 - Perhatian Saya mudah teralih, Saya sulit untuk memusatkan perhatian pada apapun.",
-                "Pernyataansdq16","Nilai Sdq16","ID Observation Pernyataan 16 - Saya merasa gugup dalam situasi baru, Saya mudah kehilangan rasa percaya diri.","Pernyataansdq17","Nilai Sdq17",
-                "ID Observation Pernyataan 17 - Saya bersikap baik terhadap anak-anak yang lebih muda dari Saya.","Pernyataansdq18","Nilai Sdq18","ID Observation Pernyataan 18 - Saya sering dituduh berbohong atau berbuat curang.","Pernyataansdq19","Nilai Sdq19",
-                "ID Observation Pernyataan 19 - Saya sering diganggu atau dipermainkan oleh anak-anak atau remaja lainnya.","Pernyataansdq20","Nilai Sdq20","ID Observation Pernyataan 20 - Saya sering menawarkan diri untuk membantu orang lain (orang tua, guru, anak-anak).",
-                "Pernyataansdq21","Nilai Sdq21","ID Observation Pernyataan 21 - Saya berpikir terlebih dulu akibat yang akan terjadi, sebelum berbuat atau melakukan sesuatu.","Pernyataansdq22","Nilai Sdq22",
-                "ID Observation Pernyataan 22 - Saya mengambil barang yang bukan milik Saya dari rumah, sekolah atau dari mana saja.","Pernyataansdq23","Nilai Sdq23",
+                "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter","Petugas","No.KTP Praktisi","Tanggal","Pernyataansdq1","Nilai Sdq1","ID Observation Pernyataan 1 - Saya berusaha baik kepada orang lain. Saya peduli dengan perasaan mereka.",
+                "Pernyataansdq2","Nilai Sdq2","ID Observation Pernyataan 2 - Saya gelisah. Saya tidak dapat diam untuk waktu lama.","Pernyataansdq3","Nilai Sdq3","ID Observation Pernyataan 3 - Saya sering sakit kepala, sakit perut atau macam-macam sakit lainnya.",
+                "Pernyataansdq4","Nilai Sdq4","ID Observation Pernyataan 4 - Kalau Saya memiliki mainan, CD, atau makanan, Saya biasanya berbagi dengan orang lain.","Pernyataansdq5","Nilai Sdq5",
+                "ID Observation Pernyataan 5 - Saya menjadi sangat marah dan sering tidak dapat mengendalikan kemarahan Saya.","Pernyataansdq6","Nilai Sdq6","ID Observation Pernyataan 6 - Saya lebih suka sendiri daripada bersama dengan orang yang seusiaku.",
+                "Pernyataansdq7","Nilai Sdq7","ID Observation Pernyataan 7 - Saya biasanya melakukan apa yang diperintahkan oleh orang lain.","Pernyataansdq8","Nilai Sdq8","ID Observation Pernyataan 8 - Saya banyak merasa cemas atau khawatir terhadap apapun.",
+                "Pernyataansdq9","Nilai Sdq9","ID Observation Pernyataan 9 - Saya selalu siap menolong jika seseorang terluka, kecewa atau merasa sakit.","Pernyataansdq10","Nilai Sdq10",
+                "ID Observation Pernyataan 10 - Bila sedang gelisah atau cemas badan Saya sering bergerak-gerak tanpa Saya sadari.","Pernyataansdq11","Nilai Sdq11","ID Observation Pernyataan 11 - Saya mempunyai satu orang teman baik atau lebih.",
+                "Pernyataansdq12","Nilai Sdq12","ID Observation Pernyataan 12 - Saya sering bertengkar dengan orang lain. Saya dapat memaksa orang lain melakukan yang Saya inginkan.","Pernyataansdq13","Nilai Sdq13",
+                "ID Observation Pernyataan 13 - Saya sering merasa tidak bahagia, sedih atau menangis.","Pernyataansdq14","Nilai Sdq14","ID Observation Pernyataan 14 - Orang lain seusia Saya umumnya menyukai Saya.","Pernyataansdq15","Nilai Sdq15",
+                "ID Observation Pernyataan 15 - Perhatian Saya mudah teralih, Saya sulit untuk memusatkan perhatian pada apapun.","Pernyataansdq16","Nilai Sdq16","ID Observation Pernyataan 16 - Saya merasa gugup dalam situasi baru, Saya mudah kehilangan rasa percaya diri.",
+                "Pernyataansdq17","Nilai Sdq17","ID Observation Pernyataan 17 - Saya bersikap baik terhadap anak-anak yang lebih muda dari Saya.","Pernyataansdq18","Nilai Sdq18","ID Observation Pernyataan 18 - Saya sering dituduh berbohong atau berbuat curang.",
+                "Pernyataansdq19","Nilai Sdq19","ID Observation Pernyataan 19 - Saya sering diganggu atau dipermainkan oleh anak-anak atau remaja lainnya.","Pernyataansdq20","Nilai Sdq20",
+                "ID Observation Pernyataan 20 - Saya sering menawarkan diri untuk membantu orang lain (orang tua, guru, anak-anak).","Pernyataansdq21","Nilai Sdq21","ID Observation Pernyataan 21 - Saya berpikir terlebih dulu akibat yang akan terjadi, sebelum berbuat atau melakukan sesuatu.",
+                "Pernyataansdq22","Nilai Sdq22","ID Observation Pernyataan 22 - Saya mengambil barang yang bukan milik Saya dari rumah, sekolah atau dari mana saja.","Pernyataansdq23","Nilai Sdq23",
                 "ID Observation Pernyataan 23 - Saya lebih mudah berteman dengan orang dewasa daripada dengan orang seusia Saya.","Pernyataansdq24","Nilai Sdq24","ID Observation Pernyataan 24 - Banyak yang Saya takuti, Saya mudah menjadi takut.","Pernyataansdq25",
-                "Nilai Sdq25","ID Observation Pernyataan 25 - Memiliki perhatian yang baik terhadap apapun, mampu menyelesaikan tugas atau pekerjaan rumah sampai selesai.","Gejala Emosional","Nilai Gejala Emosional","ID Observation Gejala Emosional (E)","Masalah Perilaku",
-                "Nilai Masalah Perilaku","ID Observation Masalah Perilaku (C)","Hiperaktivitas","Nilai Hiperaktivitas","ID Observation Hiperaktivitas (H)","Teman Sebaya","Nilai Teman Sebaya","ID Observation Masalah Teman Sebaya (P)","Kekuatan","Nilai Kekuatan",
-                "ID Observation Kekuatan Prososial (Pr)","Kesulitan","Nilai Kesulitan","ID Observation Total Kesulitan","Nilai Total Sdq","ID Observation Total Skor","Keterangan","ID Observation Keterangan","Nip","ID Observation Petugas","ID Composition"
+                "Nilai Sdq25","ID Observation Pernyataan 25 - Memiliki perhatian yang baik terhadap apapun, mampu menyelesaikan tugas atau pekerjaan rumah sampai selesai.","Gejala Emosional","Nilai Gejala Emosional","ID Observation Gejala Emosional (E)",
+                "Masalah Perilaku","Nilai Masalah Perilaku","ID Observation Masalah Perilaku (C)","Hiperaktivitas","Nilai Hiperaktivitas","ID Observation Hiperaktivitas (H)","Teman Sebaya","Nilai Teman Sebaya","ID Observation Masalah Teman Sebaya (P)","Kekuatan",
+                "Nilai Kekuatan","ID Observation Kekuatan Prososial (Pr)","Kesulitan","Nilai Kesulitan","ID Observation Total Kesulitan","Nilai Total Sdq","ID Observation Total Skor","Keterangan","ID Observation Keterangan","Nip","ID Observation Petugas","ID Composition"
             }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){
                 boolean a = false;
@@ -29582,11 +29581,11 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
 
     private void siapkanTabelSkriningInstrumenACRS() {
         tabModeSkriningInstrumenACRS=new DefaultTableModel(null,new String[]{
-                "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter","Petugas","No.KTP Praktisi","Tanggal","Pernyataanacrs1","Nilai Acrs1","ID Observation Pernyataan 1 - Tidak Kenal Lelah Atau Aktivitas Berlebihan","Pernyataanacrs2","Nilai Acrs2",
-                "ID Observation Pernyataan 2 - Mudah Gembira, Impulsif","Pernyataanacrs3","Nilai Acrs3","ID Observation Pernyataan 3 - Mengganggu Anak-Anak Lain","Pernyataanacrs4","Nilai Acrs4",
-                "ID Observation Pernyataan 4 - Gagal Menyelesaikan Kegiatan, Rentang Perhatian Pendek","Pernyataanacrs5","Nilai Acrs5","ID Observation Pernyataan 5 - Menggerak-Gerakkan Anggota Badan Atau Kepala Terus-Menerus","Pernyataanacrs6","Nilai Acrs6",
-                "ID Observation Pernyataan 6 - Kurang Perhatian, Mudah Teralihkan","Pernyataanacrs7","Nilai Acrs7","ID Observation Pernyataan 7 - Permintaan Harus Segera Dipenuhi, Mudah Frustasi","Pernyataanacrs8","Nilai Acrs8",
-                "ID Observation Pernyataan 8 - Sering Dan Mudah Menangis","Pernyataanacrs9","Nilai Acrs9","ID Observation Pernyataan 9 - Suasana Hati Mudah Berubah Cepat Dan Drastis","Pernyataanacrs10","Nilai Acrs10",
+                "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter","Petugas","No.KTP Praktisi","Tanggal","Pernyataanacrs1","Nilai Acrs1","ID Observation Pernyataan 1 - Tidak Kenal Lelah Atau Aktivitas Berlebihan",
+                "Pernyataanacrs2","Nilai Acrs2","ID Observation Pernyataan 2 - Mudah Gembira, Impulsif","Pernyataanacrs3","Nilai Acrs3","ID Observation Pernyataan 3 - Mengganggu Anak-Anak Lain","Pernyataanacrs4","Nilai Acrs4",
+                "ID Observation Pernyataan 4 - Gagal Menyelesaikan Kegiatan, Rentang Perhatian Pendek","Pernyataanacrs5","Nilai Acrs5","ID Observation Pernyataan 5 - Menggerak-Gerakkan Anggota Badan Atau Kepala Terus-Menerus","Pernyataanacrs6",
+                "Nilai Acrs6","ID Observation Pernyataan 6 - Kurang Perhatian, Mudah Teralihkan","Pernyataanacrs7","Nilai Acrs7","ID Observation Pernyataan 7 - Permintaan Harus Segera Dipenuhi, Mudah Frustasi","Pernyataanacrs8",
+                "Nilai Acrs8","ID Observation Pernyataan 8 - Sering Dan Mudah Menangis","Pernyataanacrs9","Nilai Acrs9","ID Observation Pernyataan 9 - Suasana Hati Mudah Berubah Cepat Dan Drastis","Pernyataanacrs10","Nilai Acrs10",
                 "ID Observation Pernyataan 10 - Ledakan Kekesalan, Tingkah Laku Eksplosif Dan Tak Terduga","Nilai Total Acrs","ID Observation Total Skor","Kesimpulan","ID Observation Kesimpulan","Nip","ID Observation Petugas","ID Composition"
             }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){
@@ -29858,11 +29857,10 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     private void siapkanTabelSkriningInstrumenESAT() {
         tabModeSkriningInstrumenESAT=new DefaultTableModel(null,new String[]{
                 "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter","Petugas","No.KTP Praktisi","Tanggal","Pernyataanesat1","ID Observation Pernyataan 1 - Suka Bermain Cilukba Atau Permainan Interaktif","Pernyataanesat2",
-                "ID Observation Pernyataan 2 - Sering Kontak Mata Saat Berbicara Atau Bermain","Pernyataanesat3","ID Observation Pernyataan 3 - Tersenyum Sebagai Respons Terhadap Senyum","Pernyataanesat4",
-                "ID Observation Pernyataan 4 - Meniru Suara, Ekspresi Wajah, Atau Gerakan","Pernyataanesat5","ID Observation Pernyataan 5 - Menunjukkan Benda Yang Menarik","Pernyataanesat6","ID Observation Pernyataan 6 - Tertarik Bermain Dengan Anak Lain","Pernyataanesat7",
-                "ID Observation Pernyataan 7 - Memperhatikan Bila Orang Tua Menunjuk Sesuatu","Pernyataanesat8","ID Observation Pernyataan 8 - Menggunakan Jari Untuk Menunjuk Yang Diinginkan","Pernyataanesat9",
-                "ID Observation Pernyataan 9 - Memperhatikan Wajah Orang Saat Mendengar Suara Baru","Pernyataanesat10","ID Observation Pernyataan 10 - Tampak Tidak Peduli Terhadap Orang Lain","Kesimpulan","ID Observation Kesimpulan","Catatan","ID Observation Catatan","Nip",
-                "ID Observation Petugas","ID Composition"
+                "ID Observation Pernyataan 2 - Sering Kontak Mata Saat Berbicara Atau Bermain","Pernyataanesat3","ID Observation Pernyataan 3 - Tersenyum Sebagai Respons Terhadap Senyum","Pernyataanesat4","ID Observation Pernyataan 4 - Meniru Suara, Ekspresi Wajah, Atau Gerakan",
+                "Pernyataanesat5","ID Observation Pernyataan 5 - Menunjukkan Benda Yang Menarik","Pernyataanesat6","ID Observation Pernyataan 6 - Tertarik Bermain Dengan Anak Lain","Pernyataanesat7","ID Observation Pernyataan 7 - Memperhatikan Bila Orang Tua Menunjuk Sesuatu",
+                "Pernyataanesat8","ID Observation Pernyataan 8 - Menggunakan Jari Untuk Menunjuk Yang Diinginkan","Pernyataanesat9","ID Observation Pernyataan 9 - Memperhatikan Wajah Orang Saat Mendengar Suara Baru",
+                "Pernyataanesat10","ID Observation Pernyataan 10 - Tampak Tidak Peduli Terhadap Orang Lain","Kesimpulan","ID Observation Kesimpulan","Catatan","ID Observation Catatan","Nip","ID Observation Petugas","ID Composition"
             }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){
                 boolean a = false;
@@ -30475,17 +30473,16 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
 
     private void siapkanTabelChecklistPemberianFibrinolitik() {
         tabModeChecklistPemberianFibrinolitik=new DefaultTableModel(null,new String[]{
-                "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter","Petugas","No.KTP Praktisi","Tanggal","Kontra Indikasi1","Keterangan Kontra Indikasi1","ID Observation Kontra Indikasi 1 - TD Sistolik >180-200 mmHg Atau Diastolik >100-110 mmHg",
-                "Kontra Indikasi2","Keterangan Kontra Indikasi2","ID Observation Kontra Indikasi 2 - Perbedaan TD Sistolik Lengan Kanan Dan Kiri >15 mmHg","Kontra Indikasi3","Keterangan Kontra Indikasi3",
-                "ID Observation Kontra Indikasi 3 - Riwayat Penyakit Sistem Saraf Pusat Struktural","Kontra Indikasi4","Keterangan Kontra Indikasi4","ID Observation Kontra Indikasi 4 - Riwayat Trauma Tertutup Signifikan Pada Kepala / Wajah Dalam 3 Minggu Terakhir",
-                "Kontra Indikasi5","Keterangan Kontra Indikasi5","ID Observation Kontra Indikasi 5 - Stroke Iskemik >3 Jam Atau <3 Bulan","Kontra Indikasi6","Keterangan Kontra Indikasi6",
-                "ID Observation Kontra Indikasi 6 - Trauma Mayor, Pembedahan, Perdarahan Gigi/Gusi Dalam 2-4 Minggu Terakhir","Kontra Indikasi7","Keterangan Kontra Indikasi7","ID Observation Kontra Indikasi 7 - Riwayat Perdarahan Intrakranial","Kontra Indikasi8",
-                "Keterangan Kontra Indikasi8","ID Observation Kontra Indikasi 8 - Perdarahan, Masalah Pembekuan/Penggunaan Antikoagulan","Kontra Indikasi9","Keterangan Kontra Indikasi9","ID Observation Kontra Indikasi 9 - Wanita Hamil","Kontra Indikasi10",
-                "Keterangan Kontra Indikasi10","ID Observation Kontra Indikasi 10 - Penyakit Sistemik Serius (Kanker Tingkat Lanjut, Penyakit Hati, Gagal Ginjal Berat)","Risiko Tinggi1","Keterangan Risiko Tinggi1",
-                "ID Observation Risiko Tinggi 1 - HR >100x/menit Dan TD Sistolik <100 mmHg","Risiko Tinggi2","Keterangan Risiko Tinggi2","ID Observation Risiko Tinggi 2 - Edema Paru (Rales)","Risiko Tinggi3","Keterangan Risiko Tinggi3",
-                "ID Observation Risiko Tinggi 3 - Tanda-tanda Syok (Dingin, Lembab)","Risiko Tinggi4","Keterangan Risiko Tinggi4","ID Observation Risiko Tinggi 4 - Kontradiksi Terapi Fibrinolitik","Risiko Tinggi5","Keterangan Risiko Tinggi5",
-                "ID Observation Risiko Tinggi 5 - Memerlukan RJP","Kesimpulan","ID Observation Kesimpulan","Persyaratan Ekg Pre Streptase","ID Observation Persyaratan EKG Pre Streptase","Persyaratan Ekg Post Streptase","ID Observation Persyaratan EKG Post Streptase",
-                "Cek Troponin","ID Observation Persyaratan Cek Troponin","Nip","ID Observation Petugas","ID Composition"
+                "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter","Petugas","No.KTP Praktisi","Tanggal","Kontra Indikasi1","Keterangan Kontra Indikasi1","ID Observation Kontra Indikasi 1 - TD Sistolik >180-200 mmHg Atau Diastolik >100-110 mmHg","Kontra Indikasi2",
+                "Keterangan Kontra Indikasi2","ID Observation Kontra Indikasi 2 - Perbedaan TD Sistolik Lengan Kanan Dan Kiri >15 mmHg","Kontra Indikasi3","Keterangan Kontra Indikasi3","ID Observation Kontra Indikasi 3 - Riwayat Penyakit Sistem Saraf Pusat Struktural",
+                "Kontra Indikasi4","Keterangan Kontra Indikasi4","ID Observation Kontra Indikasi 4 - Riwayat Trauma Tertutup Signifikan Pada Kepala / Wajah Dalam 3 Minggu Terakhir","Kontra Indikasi5","Keterangan Kontra Indikasi5",
+                "ID Observation Kontra Indikasi 5 - Stroke Iskemik >3 Jam Atau <3 Bulan","Kontra Indikasi6","Keterangan Kontra Indikasi6","ID Observation Kontra Indikasi 6 - Trauma Mayor, Pembedahan, Perdarahan Gigi/Gusi Dalam 2-4 Minggu Terakhir","Kontra Indikasi7",
+                "Keterangan Kontra Indikasi7","ID Observation Kontra Indikasi 7 - Riwayat Perdarahan Intrakranial","Kontra Indikasi8","Keterangan Kontra Indikasi8","ID Observation Kontra Indikasi 8 - Perdarahan, Masalah Pembekuan/Penggunaan Antikoagulan","Kontra Indikasi9",
+                "Keterangan Kontra Indikasi9","ID Observation Kontra Indikasi 9 - Wanita Hamil","Kontra Indikasi10","Keterangan Kontra Indikasi10","ID Observation Kontra Indikasi 10 - Penyakit Sistemik Serius (Kanker Tingkat Lanjut, Penyakit Hati, Gagal Ginjal Berat)",
+                "Risiko Tinggi1","Keterangan Risiko Tinggi1","ID Observation Risiko Tinggi 1 - HR >100x/menit Dan TD Sistolik <100 mmHg","Risiko Tinggi2","Keterangan Risiko Tinggi2","ID Observation Risiko Tinggi 2 - Edema Paru (Rales)",
+                "Risiko Tinggi3","Keterangan Risiko Tinggi3","ID Observation Risiko Tinggi 3 - Tanda-tanda Syok (Dingin, Lembab)","Risiko Tinggi4","Keterangan Risiko Tinggi4","ID Observation Risiko Tinggi 4 - Kontradiksi Terapi Fibrinolitik",
+                "Risiko Tinggi5","Keterangan Risiko Tinggi5","ID Observation Risiko Tinggi 5 - Memerlukan RJP","Kesimpulan","ID Observation Kesimpulan","Persyaratan Ekg Pre Streptase","ID Observation Persyaratan EKG Pre Streptase",
+                "Persyaratan Ekg Post Streptase","ID Observation Persyaratan EKG Post Streptase","Cek Troponin","ID Observation Persyaratan Cek Troponin","Nip","ID Observation Petugas","ID Composition"
             }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){
                 boolean a = false;

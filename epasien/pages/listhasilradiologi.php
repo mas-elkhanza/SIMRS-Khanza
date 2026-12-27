@@ -53,41 +53,40 @@
                                         <td valign='top'>".$rsqueryradiologi["nama"]."</td>
                                     </tr>"; 
                     }
+                    $s++;
+                }
 
-                    $querydetailradiologi = bukaquery(
-                        "select hasil_radiologi.hasil from hasil_radiologi where hasil_radiologi.no_rawat='".$norawat."' and hasil_radiologi.tgl_periksa='".$tglperiksa."' and hasil_radiologi.jam='".$jam."'"
+                $querydetailradiologi = bukaquery(
+                    "select hasil_radiologi.hasil from hasil_radiologi where hasil_radiologi.no_rawat='".$norawat."' and hasil_radiologi.tgl_periksa='".$tglperiksa."' and hasil_radiologi.jam='".$jam."'"
+                );
+                if(mysqli_num_rows($querydetailradiologi)!=0) {
+                    echo "      <tr>
+                                    <td valign='top' align='center'></td>
+                                    <td valign='top' align='center' bgcolor='#FCFCFC' colspan='3'>Hasil Pemeriksaan</td>
+                                </tr>";
+                    while($rsquerydetailradiologi = mysqli_fetch_array($querydetailradiologi)){
+                        echo "  <tr>
+                                    <td valign='top' align='center'></td>
+                                    <td valign='top' colspan='3'>".$rsquerydetailradiologi["hasil"]."</td>
+                                </tr>"; 
+                    }
+                    $querygambarradiologi = bukaquery(
+                        "select gambar_radiologi.tgl_periksa,gambar_radiologi.jam,gambar_radiologi.lokasi_gambar from gambar_radiologi where gambar_radiologi.no_rawat='".$norawat."' ".
+                        "and gambar_radiologi.tgl_periksa='".$tglperiksa."' and gambar_radiologi.jam='".$jam."' order by gambar_radiologi.tgl_periksa,gambar_radiologi.jam"
                     );
-                    if(mysqli_num_rows($querydetailradiologi)!=0) {
-                        echo "      <tr>
-                                        <td valign='top' align='center'></td>
-                                        <td valign='top' align='center' bgcolor='#FCFCFC' colspan='3'>Hasil Pemeriksaan</td>
-                                    </tr>";
-                        while($rsquerydetailradiologi = mysqli_fetch_array($querydetailradiologi)){
-                            echo "  <tr>
-                                        <td valign='top' align='center'></td>
-                                        <td valign='top' colspan='3'>".$rsquerydetailradiologi["hasil"]."</td>
-                                    </tr>"; 
-                            $querygambarradiologi = bukaquery(
-                                "select gambar_radiologi.tgl_periksa,gambar_radiologi.jam,gambar_radiologi.lokasi_gambar from gambar_radiologi where gambar_radiologi.no_rawat='".$norawat."' ".
-                                "and gambar_radiologi.tgl_periksa='".$tglperiksa."' and gambar_radiologi.jam='".$jam."' order by gambar_radiologi.tgl_periksa,gambar_radiologi.jam"
-                            );
-                            if(mysqli_num_rows($querygambarradiologi)!=0) {
-                                echo "<tr>
-                                        <td valign='top' align='center'></td>
-                                        <td valign='top' align='center' bgcolor='#FCFCFC' colspan='3'>Gambar Radiologi</td>
-                                      </tr>";
-                                while($rsquerygambarradiologi= mysqli_fetch_array($querygambarradiologi)){
-                                    $src = 'data: image/jpeg;base64,'.base64_encode(file_get_contents("http://".host()."/webapps/radiologi/".$rsquerygambarradiologi["lokasi_gambar"]));
-                                    echo "<tr>
-                                            <td valign='top' align='center'></td>
-                                            <td valign='top' colspan='3' align='center'><img alt='Gambar Radiologi' src='$src' width='100%' height='500px'/></td>
-                                          </tr>";
-                                }
-                            }
-                                
+                    if(mysqli_num_rows($querygambarradiologi)!=0) {
+                        echo "<tr>
+                                <td valign='top' align='center'></td>
+                                <td valign='top' align='center' bgcolor='#FCFCFC' colspan='3'>Gambar Radiologi</td>
+                              </tr>";
+                        while($rsquerygambarradiologi= mysqli_fetch_array($querygambarradiologi)){
+                            $src = 'data: image/jpeg;base64,'.base64_encode(file_get_contents("http://".host()."/webapps/radiologi/".$rsquerygambarradiologi["lokasi_gambar"]));
+                            echo "<tr>
+                                    <td valign='top' align='center'></td>
+                                    <td valign='top' colspan='3' align='center'><img alt='Gambar Radiologi' src='$src' width='100%' height='500px'/></td>
+                                  </tr>";
                         }
                     }
-                    $s++;
                 }
                 $w++;
             }

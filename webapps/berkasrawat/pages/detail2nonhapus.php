@@ -100,7 +100,7 @@
                                     switch($action) {
                                         case "TAMBAH":
                                             try {
-                                                if(Tambah3(" berkas_digital_perawatan "," '$no_rawat','$kode','$dokumen' "," Berkas Digital Perawatan ")){
+                                                if(Tambah3(" berkas_digital_perawatan "," '$no_rawat','$kode','$dokumen' ")){
                                                     move_uploaded_file($_FILES['dokumen']['tmp_name'],$dokumen);
                                                 }
                                                 echo "<meta http-equiv='refresh' content='1;URL=$urlDetail'>";

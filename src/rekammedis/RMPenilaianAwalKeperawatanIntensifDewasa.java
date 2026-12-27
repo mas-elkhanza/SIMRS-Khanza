@@ -1074,8 +1074,8 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
         PenyertaKekakuanSendi = new widget.ComboBox();
         PenyertaBengkak = new widget.ComboBox();
         jLabel169 = new widget.Label();
-        jLabel170 = new widget.Label();
         PenyertaKeterbatasanGerak = new widget.ComboBox();
+        jLabel170 = new widget.Label();
         jLabel171 = new widget.Label();
         FaktorPencetus = new widget.ComboBox();
         jLabel172 = new widget.Label();
@@ -2031,7 +2031,7 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
         jLabel11.setBounds(740, 10, 30, 23);
 
         TglAsuhan.setForeground(new java.awt.Color(50, 70, 50));
-        TglAsuhan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "27-12-2026 11:41:57" }));
+        TglAsuhan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "27-12-2026 13:09:31" }));
         TglAsuhan.setDisplayFormat("dd-MM-yyyy HH:mm:ss");
         TglAsuhan.setName("TglAsuhan"); // NOI18N
         TglAsuhan.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -2800,7 +2800,7 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
         jLabel165.setText("Nyeri :");
         jLabel165.setName("jLabel165"); // NOI18N
         FormInput.add(jLabel165);
-        jLabel165.setBounds(744, 620, 36, 23);
+        jLabel165.setBounds(320, 620, 36, 23);
 
         PenyertaNyeri.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya" }));
         PenyertaNyeri.setName("PenyertaNyeri"); // NOI18N
@@ -2810,12 +2810,12 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
             }
         });
         FormInput.add(PenyertaNyeri);
-        PenyertaNyeri.setBounds(784, 620, 70, 23);
+        PenyertaNyeri.setBounds(360, 620, 70, 23);
 
         jLabel166.setText("Deformitas :");
         jLabel166.setName("jLabel166"); // NOI18N
         FormInput.add(jLabel166);
-        jLabel166.setBounds(422, 590, 64, 23);
+        jLabel166.setBounds(315, 590, 70, 23);
 
         PenyertaDeformitas.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya" }));
         PenyertaDeformitas.setName("PenyertaDeformitas"); // NOI18N
@@ -2825,7 +2825,7 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
             }
         });
         FormInput.add(PenyertaDeformitas);
-        PenyertaDeformitas.setBounds(490, 590, 70, 23);
+        PenyertaDeformitas.setBounds(389, 590, 70, 23);
 
         jLabel167.setText("Hilang Fungsi :");
         jLabel167.setName("jLabel167"); // NOI18N
@@ -2845,7 +2845,7 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
         jLabel168.setText("Kekakuan Sendi :");
         jLabel168.setName("jLabel168"); // NOI18N
         FormInput.add(jLabel168);
-        jLabel168.setBounds(430, 620, 88, 23);
+        jLabel168.setBounds(500, 590, 88, 23);
 
         PenyertaKekakuanSendi.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya" }));
         PenyertaKekakuanSendi.setName("PenyertaKekakuanSendi"); // NOI18N
@@ -2855,7 +2855,7 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
             }
         });
         FormInput.add(PenyertaKekakuanSendi);
-        PenyertaKekakuanSendi.setBounds(522, 620, 70, 23);
+        PenyertaKekakuanSendi.setBounds(592, 590, 70, 23);
 
         PenyertaBengkak.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya" }));
         PenyertaBengkak.setName("PenyertaBengkak"); // NOI18N
@@ -2865,19 +2865,13 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
             }
         });
         FormInput.add(PenyertaBengkak);
-        PenyertaBengkak.setBounds(209, 590, 70, 23);
+        PenyertaBengkak.setBounds(207, 590, 70, 23);
 
         jLabel169.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel169.setText("Bengkak/Hematoma");
         jLabel169.setName("jLabel169"); // NOI18N
         FormInput.add(jLabel169);
-        jLabel169.setBounds(99, 590, 103, 23);
-
-        jLabel170.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel170.setText("Keterbatasan Gerak");
-        jLabel170.setName("jLabel170"); // NOI18N
-        FormInput.add(jLabel170);
-        jLabel170.setBounds(99, 620, 101, 23);
+        jLabel169.setBounds(99, 590, 130, 23);
 
         PenyertaKeterbatasanGerak.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya" }));
         PenyertaKeterbatasanGerak.setName("PenyertaKeterbatasanGerak"); // NOI18N
@@ -2887,7 +2881,13 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
             }
         });
         FormInput.add(PenyertaKeterbatasanGerak);
-        PenyertaKeterbatasanGerak.setBounds(207, 620, 70, 23);
+        PenyertaKeterbatasanGerak.setBounds(206, 620, 70, 23);
+
+        jLabel170.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel170.setText("Keterbatasan Gerak");
+        jLabel170.setName("jLabel170"); // NOI18N
+        FormInput.add(jLabel170);
+        jLabel170.setBounds(99, 620, 120, 23);
 
         jLabel171.setText(":");
         jLabel171.setName("jLabel171"); // NOI18N
@@ -3220,7 +3220,7 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
         jLabel201.setText("Penglihatan");
         jLabel201.setName("jLabel201"); // NOI18N
         FormInput.add(jLabel201);
-        jLabel201.setBounds(44, 1660, 62, 23);
+        jLabel201.setBounds(44, 1660, 80, 23);
 
         Penglihatan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Normal", "Kabur", "Kacamata", "Lensa Kontak", "Tuna Netra" }));
         Penglihatan.setName("Penglihatan"); // NOI18N
@@ -3235,7 +3235,7 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
         jLabel202.setText("Penciuman :");
         jLabel202.setName("jLabel202"); // NOI18N
         FormInput.add(jLabel202);
-        jLabel202.setBounds(346, 1660, 64, 23);
+        jLabel202.setBounds(260, 1660, 68, 23);
 
         Penciuman.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Normal", "Tidak Normal" }));
         Penciuman.setName("Penciuman"); // NOI18N
@@ -3245,7 +3245,7 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
             }
         });
         FormInput.add(Penciuman);
-        Penciuman.setBounds(414, 1660, 105, 23);
+        Penciuman.setBounds(332, 1660, 105, 23);
 
         jLabel203.setText("Pendengaran :");
         jLabel203.setName("jLabel203"); // NOI18N
@@ -3265,7 +3265,7 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
         jLabel205.setText("Kognitif :");
         jLabel205.setName("jLabel205"); // NOI18N
         FormInput.add(jLabel205);
-        jLabel205.setBounds(647, 1660, 48, 23);
+        jLabel205.setBounds(461, 1660, 70, 23);
 
         Kognitif.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Orientasi Penuh", "Pelupa", "Bingung", "Tidak Dapat Dimengerti" }));
         Kognitif.setName("Kognitif"); // NOI18N
@@ -3275,7 +3275,7 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
             }
         });
         FormInput.add(Kognitif);
-        Kognitif.setBounds(699, 1660, 155, 23);
+        Kognitif.setBounds(535, 1660, 155, 23);
 
         jLabel206.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel206.setText("Aktivitas Sehari-hari");
@@ -3834,7 +3834,7 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
             }
         });
         FormInput.add(TekananIntrakranial);
-        TekananIntrakranial.setBounds(212, 1170, 642, 23);
+        TekananIntrakranial.setBounds(212, 1170, 280, 23);
 
         jLabel255.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel255.setText("Sistem Perkemihan :");
@@ -4134,12 +4134,12 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
             }
         });
         FormInput.add(Diet);
-        Diet.setBounds(130, 1390, 313, 23);
+        Diet.setBounds(130, 1390, 209, 23);
 
         jLabel281.setText("Porsi Makan :");
         jLabel281.setName("jLabel281"); // NOI18N
         FormInput.add(jLabel281);
-        jLabel281.setBounds(467, 1390, 70, 23);
+        jLabel281.setBounds(360, 1390, 74, 23);
 
         PorsiMakan.setFocusTraversalPolicyProvider(true);
         PorsiMakan.setName("PorsiMakan"); // NOI18N
@@ -4149,7 +4149,7 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
             }
         });
         FormInput.add(PorsiMakan);
-        PorsiMakan.setBounds(541, 1390, 313, 23);
+        PorsiMakan.setBounds(438, 1390, 209, 23);
 
         jLabel282.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel282.setText("Sistem Muskuloskeletal & Integumen :");
@@ -4323,7 +4323,7 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
             }
         });
         FormInput.add(Luka);
-        Luka.setBounds(132, 1530, 722, 23);
+        Luka.setBounds(132, 1530, 249, 23);
 
         jLabel296.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel296.setText("Luka");
@@ -4586,7 +4586,7 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
             }
         });
         FormInput.add(KebutuhanTidur);
-        KebutuhanTidur.setBounds(135, 1830, 719, 23);
+        KebutuhanTidur.setBounds(135, 1830, 327, 23);
 
         jLabel318.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel318.setText("Kebutuhan Tidur");
@@ -6019,7 +6019,7 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
         jLabel436.setText("Selama :");
         jLabel436.setName("jLabel436"); // NOI18N
         FormInput.add(jLabel436);
-        jLabel436.setBounds(688, 2860, 70, 23);
+        jLabel436.setBounds(626, 2860, 70, 23);
 
         DurasiNyeri.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "< 30 Menit", "> 30 Menit" }));
         DurasiNyeri.setName("DurasiNyeri"); // NOI18N
@@ -6029,7 +6029,7 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
             }
         });
         FormInput.add(DurasiNyeri);
-        DurasiNyeri.setBounds(762, 2860, 92, 23);
+        DurasiNyeri.setBounds(700, 2860, 92, 23);
 
         jLabel437.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel437.setText("Rasa Nyeri :");
@@ -6496,12 +6496,12 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
         jLabel162.setText(":");
         jLabel162.setName("jLabel162"); // NOI18N
         FormInput.add(jLabel162);
-        jLabel162.setBounds(0, 590, 205, 23);
+        jLabel162.setBounds(0, 590, 203, 23);
 
         jLabel456.setText(":");
         jLabel456.setName("jLabel456"); // NOI18N
         FormInput.add(jLabel456);
-        jLabel456.setBounds(0, 620, 203, 23);
+        jLabel456.setBounds(0, 620, 202, 23);
 
         jLabel457.setText(":");
         jLabel457.setName("jLabel457"); // NOI18N
@@ -11197,10 +11197,7 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
                             "penilaian_awal_keperawatan_intensif_dewasa.rasa_nyeri_dibakar,penilaian_awal_keperawatan_intensif_dewasa.rasa_nyeri_berdenyut,penilaian_awal_keperawatan_intensif_dewasa.rasa_nyeri_ditikam,penilaian_awal_keperawatan_intensif_dewasa.rasa_nyeri_kram,"+
                             "penilaian_awal_keperawatan_intensif_dewasa.peringan_nyeri_kompres,penilaian_awal_keperawatan_intensif_dewasa.peringan_nyeri_aktivitas,penilaian_awal_keperawatan_intensif_dewasa.peringan_nyeri_minum_obat,"+
                             "penilaian_awal_keperawatan_intensif_dewasa.peringan_nyeri_berubah_posisi,penilaian_awal_keperawatan_intensif_dewasa.peringan_nyeri_lainnya,penilaian_awal_keperawatan_intensif_dewasa.rencana "+
-                            "from reg_periksa "+
-                            "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                            "inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien "+
-                            "inner join penjab on penjab.kd_pj=reg_periksa.kd_pj "+
+                            "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien inner join penjab on penjab.kd_pj=reg_periksa.kd_pj "+
                             "inner join penilaian_awal_keperawatan_intensif_dewasa on reg_periksa.no_rawat=penilaian_awal_keperawatan_intensif_dewasa.no_rawat "+
                             "left join penilaian_awal_keperawatan_intensif_dewasa_mst on penilaian_awal_keperawatan_intensif_dewasa.no_rawat=penilaian_awal_keperawatan_intensif_dewasa_mst.no_rawat "+
                             "left join penilaian_awal_keperawatan_intensif_dewasa_mna on penilaian_awal_keperawatan_intensif_dewasa.no_rawat=penilaian_awal_keperawatan_intensif_dewasa_mna.no_rawat "+
@@ -11347,10 +11344,7 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
                                 "penilaian_awal_keperawatan_intensif_dewasa.rasa_nyeri_dibakar,penilaian_awal_keperawatan_intensif_dewasa.rasa_nyeri_berdenyut,penilaian_awal_keperawatan_intensif_dewasa.rasa_nyeri_ditikam,penilaian_awal_keperawatan_intensif_dewasa.rasa_nyeri_kram,"+
                                 "penilaian_awal_keperawatan_intensif_dewasa.peringan_nyeri_kompres,penilaian_awal_keperawatan_intensif_dewasa.peringan_nyeri_aktivitas,penilaian_awal_keperawatan_intensif_dewasa.peringan_nyeri_minum_obat,"+
                                 "penilaian_awal_keperawatan_intensif_dewasa.peringan_nyeri_berubah_posisi,penilaian_awal_keperawatan_intensif_dewasa.peringan_nyeri_lainnya,penilaian_awal_keperawatan_intensif_dewasa.rencana "+
-                                "from reg_periksa "+
-                                "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                                "inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien "+
-                                "inner join penjab on penjab.kd_pj=reg_periksa.kd_pj "+
+                                "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien inner join penjab on penjab.kd_pj=reg_periksa.kd_pj "+
                                 "inner join penilaian_awal_keperawatan_intensif_dewasa on reg_periksa.no_rawat=penilaian_awal_keperawatan_intensif_dewasa.no_rawat "+
                                 "left join penilaian_awal_keperawatan_intensif_dewasa_mst on penilaian_awal_keperawatan_intensif_dewasa.no_rawat=penilaian_awal_keperawatan_intensif_dewasa_mst.no_rawat "+
                                 "left join penilaian_awal_keperawatan_intensif_dewasa_mna on penilaian_awal_keperawatan_intensif_dewasa.no_rawat=penilaian_awal_keperawatan_intensif_dewasa_mna.no_rawat "+
@@ -11587,10 +11581,7 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
                             "penilaian_awal_keperawatan_intensif_dewasa.rasa_nyeri_dibakar,penilaian_awal_keperawatan_intensif_dewasa.rasa_nyeri_berdenyut,penilaian_awal_keperawatan_intensif_dewasa.rasa_nyeri_ditikam,penilaian_awal_keperawatan_intensif_dewasa.rasa_nyeri_kram,"+
                             "penilaian_awal_keperawatan_intensif_dewasa.peringan_nyeri_kompres,penilaian_awal_keperawatan_intensif_dewasa.peringan_nyeri_aktivitas,penilaian_awal_keperawatan_intensif_dewasa.peringan_nyeri_minum_obat,"+
                             "penilaian_awal_keperawatan_intensif_dewasa.peringan_nyeri_berubah_posisi,penilaian_awal_keperawatan_intensif_dewasa.peringan_nyeri_lainnya,penilaian_awal_keperawatan_intensif_dewasa.rencana "+
-                            "from reg_periksa "+
-                            "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                            "inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien "+
-                            "inner join penjab on penjab.kd_pj=reg_periksa.kd_pj "+
+                            "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien inner join penjab on penjab.kd_pj=reg_periksa.kd_pj "+
                             "inner join penilaian_awal_keperawatan_intensif_dewasa on reg_periksa.no_rawat=penilaian_awal_keperawatan_intensif_dewasa.no_rawat "+
                             "left join penilaian_awal_keperawatan_intensif_dewasa_mst on penilaian_awal_keperawatan_intensif_dewasa.no_rawat=penilaian_awal_keperawatan_intensif_dewasa_mst.no_rawat "+
                             "left join penilaian_awal_keperawatan_intensif_dewasa_mna on penilaian_awal_keperawatan_intensif_dewasa.no_rawat=penilaian_awal_keperawatan_intensif_dewasa_mna.no_rawat "+
@@ -12611,10 +12602,7 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
                         "penilaian_awal_keperawatan_intensif_dewasa.rasa_nyeri_dibakar,penilaian_awal_keperawatan_intensif_dewasa.rasa_nyeri_berdenyut,penilaian_awal_keperawatan_intensif_dewasa.rasa_nyeri_ditikam,penilaian_awal_keperawatan_intensif_dewasa.rasa_nyeri_kram,"+
                         "penilaian_awal_keperawatan_intensif_dewasa.peringan_nyeri_kompres,penilaian_awal_keperawatan_intensif_dewasa.peringan_nyeri_aktivitas,penilaian_awal_keperawatan_intensif_dewasa.peringan_nyeri_minum_obat,"+
                         "penilaian_awal_keperawatan_intensif_dewasa.peringan_nyeri_berubah_posisi,penilaian_awal_keperawatan_intensif_dewasa.peringan_nyeri_lainnya,penilaian_awal_keperawatan_intensif_dewasa.rencana "+
-                        "from reg_periksa "+
-                        "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                        "inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien "+
-                        "inner join penjab on penjab.kd_pj=reg_periksa.kd_pj "+
+                        "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien inner join penjab on penjab.kd_pj=reg_periksa.kd_pj "+
                         "inner join penilaian_awal_keperawatan_intensif_dewasa on reg_periksa.no_rawat=penilaian_awal_keperawatan_intensif_dewasa.no_rawat "+
                         "left join penilaian_awal_keperawatan_intensif_dewasa_mst on penilaian_awal_keperawatan_intensif_dewasa.no_rawat=penilaian_awal_keperawatan_intensif_dewasa_mst.no_rawat "+
                         "left join penilaian_awal_keperawatan_intensif_dewasa_mna on penilaian_awal_keperawatan_intensif_dewasa.no_rawat=penilaian_awal_keperawatan_intensif_dewasa_mna.no_rawat "+
@@ -12690,10 +12678,7 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
                         "penilaian_awal_keperawatan_intensif_dewasa.rasa_nyeri_dibakar,penilaian_awal_keperawatan_intensif_dewasa.rasa_nyeri_berdenyut,penilaian_awal_keperawatan_intensif_dewasa.rasa_nyeri_ditikam,penilaian_awal_keperawatan_intensif_dewasa.rasa_nyeri_kram,"+
                         "penilaian_awal_keperawatan_intensif_dewasa.peringan_nyeri_kompres,penilaian_awal_keperawatan_intensif_dewasa.peringan_nyeri_aktivitas,penilaian_awal_keperawatan_intensif_dewasa.peringan_nyeri_minum_obat,"+
                         "penilaian_awal_keperawatan_intensif_dewasa.peringan_nyeri_berubah_posisi,penilaian_awal_keperawatan_intensif_dewasa.peringan_nyeri_lainnya,penilaian_awal_keperawatan_intensif_dewasa.rencana "+
-                        "from reg_periksa "+
-                        "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                        "inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien "+
-                        "inner join penjab on penjab.kd_pj=reg_periksa.kd_pj "+
+                        "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien inner join penjab on penjab.kd_pj=reg_periksa.kd_pj "+
                         "inner join penilaian_awal_keperawatan_intensif_dewasa on reg_periksa.no_rawat=penilaian_awal_keperawatan_intensif_dewasa.no_rawat "+
                         "left join penilaian_awal_keperawatan_intensif_dewasa_mst on penilaian_awal_keperawatan_intensif_dewasa.no_rawat=penilaian_awal_keperawatan_intensif_dewasa_mst.no_rawat "+
                         "left join penilaian_awal_keperawatan_intensif_dewasa_mna on penilaian_awal_keperawatan_intensif_dewasa.no_rawat=penilaian_awal_keperawatan_intensif_dewasa_mna.no_rawat "+
@@ -13031,8 +13016,6 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
             Bahasa.setText(tbObat.getValueAt(tbObat.getSelectedRow(),6).toString());
             Pekerjaan.setText(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString());
             CaraBayar.setText(tbObat.getValueAt(tbObat.getSelectedRow(),8).toString());
-            KdPetugas.setText(tbObat.getValueAt(tbObat.getSelectedRow(),10).toString());
-            NmPetugas.setText(tbObat.getValueAt(tbObat.getSelectedRow(),11).toString());
             KdDokter.setText(tbObat.getValueAt(tbObat.getSelectedRow(),12).toString());
             NmDokter.setText(tbObat.getValueAt(tbObat.getSelectedRow(),13).toString());
             CaraMasuk.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),14).toString());
@@ -13312,12 +13295,13 @@ public final class RMPenilaianAwalKeperawatanIntensifDewasa extends javax.swing.
     private void isRawat() {
         try {
             ps=koneksi.prepareStatement(
-                    "select reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.jk,pasien.tgl_lahir,pasien.agama,pasien.pekerjaan,bahasa_pasien.nama_bahasa,penjab.png_jawab,"+
-                    "reg_periksa.tgl_registrasi,reg_periksa.jam_reg,reg_periksa.umurdaftar,reg_periksa.sttsumur,alergi_pasien.alergi,dpjp_ranap.kd_dokter,dokter.nm_dokter "+
-                    "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien "+
-                    "inner join penjab on penjab.kd_pj=reg_periksa.kd_pj left join alergi_pasien on alergi_pasien.no_rkm_medis=pasien.no_rkm_medis "+
-                    "left join dpjp_ranap on dpjp_ranap.no_rawat=reg_periksa.no_rawat left join dokter on dpjp_ranap.kd_dokter=dokter.kd_dokter "+
-                    "where reg_periksa.no_rawat=?");
+                "select reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.jk,pasien.tgl_lahir,pasien.agama,pasien.pekerjaan,bahasa_pasien.nama_bahasa,penjab.png_jawab,"+
+                "reg_periksa.tgl_registrasi,reg_periksa.jam_reg,reg_periksa.umurdaftar,reg_periksa.sttsumur,alergi_pasien.alergi,dpjp_ranap.kd_dokter,dokter.nm_dokter "+
+                "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien "+
+                "inner join penjab on penjab.kd_pj=reg_periksa.kd_pj left join alergi_pasien on alergi_pasien.no_rkm_medis=pasien.no_rkm_medis "+
+                "left join dpjp_ranap on dpjp_ranap.no_rawat=reg_periksa.no_rawat left join dokter on dpjp_ranap.kd_dokter=dokter.kd_dokter "+
+                "where reg_periksa.no_rawat=?"
+            );
             try {
                 ps.setString(1,TNoRw.getText());
                 rs=ps.executeQuery();

@@ -62,6 +62,7 @@
                                  <td width='10%'><div align='center'>Rekening</div></td>
                                  <td width='10%'><div align='center'><font color='green'>THR</font></div></td>
                             </tr>";
+                    $ttlgapok=0;
                     while($data = mysqli_fetch_array($hasil6)) {   
                         $nik         = $data[0];
                         $nama        = $data[1];
@@ -74,7 +75,6 @@
 
                         $gapok=0;     
                         $wajibmasuk=0;
-                        $ttlgapok=0;
                         if($departemen=="POM"){
                             $wajibmasuk=24; 
                         }elseif($departemen=="RNP"){

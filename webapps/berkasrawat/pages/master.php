@@ -54,7 +54,7 @@
                         switch($action) {
                             case "TAMBAH":
                                 try {
-                                    Tambah3(" master_berkas_digital "," '$kode','$nama' "," Master Berkas Digital ");
+                                    Tambah3(" master_berkas_digital "," '$kode','$nama' ");
                                     echo "<meta http-equiv='refresh' content='1;URL=$urlDetail'>";
                                 } catch(mysqli_sql_exception $e) {
                                     if($e->getCode()==1062)

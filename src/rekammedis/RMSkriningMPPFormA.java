@@ -2788,8 +2788,6 @@ public final class RMSkriningMPPFormA extends javax.swing.JDialog {
             Assemen.setText(tbObat.getValueAt(tbObat.getSelectedRow(),15).toString());
             Identifikasi.setText(tbObat.getValueAt(tbObat.getSelectedRow(),16).toString());
             Perencanaan.setText(tbObat.getValueAt(tbObat.getSelectedRow(),17).toString());
-            KdPetugas.setText(tbObat.getValueAt(tbObat.getSelectedRow(),18).toString());
-            NmPetugas.setText(tbObat.getValueAt(tbObat.getSelectedRow(),19).toString());
             Valid.SetTgl2(TglEvaluasi,tbObat.getValueAt(tbObat.getSelectedRow(),6).toString());
             
             try {

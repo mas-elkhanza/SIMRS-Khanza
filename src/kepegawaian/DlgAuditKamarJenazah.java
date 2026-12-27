@@ -86,8 +86,7 @@ public final class DlgAuditKamarJenazah extends javax.swing.JDialog {
         setSize(628,674);
 
         tabMode=new DefaultTableModel(null,new Object[]{
-            "Tanggal Audit","1.Tersedia Tempat Limbah Infeksius Dan Limbah Non Infeksius",
-            "2.Tersedia Tempat Linen Infeksius Dan Linen Non Infeksius",
+            "Tanggal Audit","1.Tersedia Tempat Limbah Infeksius Dan Limbah Non Infeksius","2.Tersedia Tempat Linen Infeksius Dan Linen Non Infeksius",
             "3.Tersedia APD Yang Lengkap (Masker, Sarung Tangan, Apron, Sepatu Boot, Kacamata Google, Tutup Kepala)",
             "4.Petugas Menggunakan APD Sesuai Indikasi (Jenazah Infeksius Dan Non Infeksius)",
             "5.Tersedia Wastafel Cuci Tangan, Dan Dilengkapi Dengan Tisu, Tempat Sampah Dan Sabun","6.Tersedia Handrub",

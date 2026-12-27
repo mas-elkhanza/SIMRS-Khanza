@@ -1,3 +1,8 @@
+<?php
+    if(strpos($_SERVER['REQUEST_URI'],"indexpengunjung.php")){
+        exit(header("Location:index.php"));
+    }
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>

@@ -94,8 +94,7 @@ public final class DlgAuditPembuanganLimbahCairInfeksius extends javax.swing.JDi
         tabMode=new DefaultTableModel(null,new Object[]{
             "Tanggal Audit","ID Ruang","Ruang/Unit","1.Petugas melakukan kebersihan tangan sebelum membuang limbah cair infeksius",
             "2.Menggunakan APD minimal sarung tangan dan masker sebelum membuang limbah cair infeksius",
-            "3.Limbah cair medis infeksius dibuang dalam spoelhock atau WC diruang perawatan",
-            "4.Limbah cair infeksius disiram menggunakan air mengalir dan banyak",
+            "3.Limbah cair medis infeksius dibuang dalam spoelhock atau WC diruang perawatan","4.Limbah cair infeksius disiram menggunakan air mengalir dan banyak",
             "5.APD yang sudah dipakai dilepaskan sesuia prosedur setelah pembuangan limbah cair infeksius",
             "6.Melakukan kebersihan tangan sesuai prosedur setelah pembuangan limbah cair infeksius","Ttl.Nilai(%)"
         }){

@@ -1,4 +1,8 @@
 <?php 
+    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+        exit(header("Location:../index.php"));
+    }
+
     if(isset($_SESSION["ses_dokter"])){
         $halaman = isset($_GET["act"])?$_GET["act"]:NULL;
         if(!isset($_SESSION["nm_dokter"])){

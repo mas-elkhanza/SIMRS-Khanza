@@ -3,6 +3,7 @@
         exit(header("Location:../index.php"));
     }
     $normpasien = encrypt_decrypt($_SESSION["ses_pasien"],"d");
+    $jumlahperiksa = mysqli_fetch_array(bukaquery("select count(reg_periksa.no_rkm_medis),ifnull(sum(reg_periksa.status_lanjut='Ralan'),0),ifnull(sum(reg_periksa.status_lanjut='Ranap'),0),ifnull(sum(reg_periksa.tgl_registrasi like '%".date('Y-m')."%'),0) from reg_periksa where reg_periksa.no_rkm_medis='".cleankar($normpasien)."'"));
 
     $querypengumuman = bukaquery("select pegawai.nama,date_format(pengumuman_epasien.tanggal,'%d/%m/%Y')as tanggal,pengumuman_epasien.pengumuman from pengumuman_epasien inner join pegawai on pengumuman_epasien.nik=pegawai.nik order by pengumuman_epasien.tanggal desc limit 1");
     if($pengumuman = mysqli_fetch_array($querypengumuman)) {
@@ -37,7 +38,7 @@
             </div>
             <div class="content">
                 <div class="text">KUNJUNGAN</div>
-                <div class="number count-to" data-from="0" data-to="<?=getOne("SELECT count(reg_periksa.no_rkm_medis) FROM reg_periksa WHERE reg_periksa.no_rkm_medis = '".cleankar($normpasien)."'");?>" data-speed="3000" data-fresh-interval="20"></div>
+                <div class="number count-to" data-from="0" data-to="<?=$jumlahperiksa[0];?>" data-speed="3000" data-fresh-interval="20"></div>
             </div>
         </div>
     </div>
@@ -48,7 +49,7 @@
             </div>
             <div class="content">
                 <div class="text">RAWAT JALAN</div>
-                <div class="number count-to" data-from="0" data-to="<?=getOne("SELECT count(reg_periksa.no_rkm_medis) FROM reg_periksa WHERE reg_periksa.no_rkm_medis = '".cleankar($normpasien)."' AND reg_periksa.status_lanjut = 'Ralan'");?>" data-speed="2000" data-fresh-interval="20"></div>
+                <div class="number count-to" data-from="0" data-to="<?=$jumlahperiksa[1];?>" data-speed="2000" data-fresh-interval="20"></div>
             </div>
         </div>
     </div>
@@ -59,7 +60,7 @@
             </div>
             <div class="content">
                 <div class="text">RAWAT INAP</div>
-                <div class="number count-to" data-from="0" data-to="<?=getOne("SELECT count(reg_periksa.no_rkm_medis) FROM reg_periksa WHERE reg_periksa.no_rkm_medis = '".cleankar($normpasien)."' AND reg_periksa.status_lanjut = 'Ranap'");?>" data-speed="1000" data-fresh-interval="20"></div>
+                <div class="number count-to" data-from="0" data-to="<?=$jumlahperiksa[2];?>" data-speed="1000" data-fresh-interval="20"></div>
             </div>
         </div>
     </div>
@@ -70,7 +71,7 @@
             </div>
             <div class="content">
                 <div class="text">BULAN INI</div>
-                <div class="number count-to" data-from="0" data-to="<?=getOne("SELECT count(reg_periksa.no_rkm_medis) FROM reg_periksa WHERE reg_periksa.tgl_registrasi LIKE '%".date('Y-m')."%' AND reg_periksa.no_rkm_medis = '".cleankar($normpasien)."'");?>" data-speed="1000" data-fresh-interval="20"></div>
+                <div class="number count-to" data-from="0" data-to="<?=$jumlahperiksa[3];?>" data-speed="1000" data-fresh-interval="20"></div>
             </div>
         </div>
     </div>

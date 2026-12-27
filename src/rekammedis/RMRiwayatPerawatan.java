@@ -3957,7 +3957,6 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                     System.out.println("Membuat ulang File RPP"+NoRawat.getText().trim().replaceAll("/","")+".pdf untuk dikirim ke server");
                     File f = new File("RPP"+NoRawat.getText().trim().replaceAll("/","")+".pdf");
                     try {
-                        CloseableHttpClient httpClient = HttpClients.createDefault();
                         HttpPost post = new HttpPost(koneksiDB.URLAKSESFILEESIGN());
                         post.setHeader("Content-Type", "application/json");
                         post.addHeader("username", koneksiDB.USERNAMEAPIESIGN());
@@ -3980,7 +3979,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
 
                         System.out.println("URL Akses file :"+koneksiDB.URLAKSESFILEESIGN());
                         post.setEntity(new StringEntity(json));
-                        try (httpClient; CloseableHttpResponse response = httpClient.execute(post)) {
+                        try (CloseableHttpClient httpClient = HttpClients.createDefault(); CloseableHttpResponse response = httpClient.execute(post)) {
                             System.out.println("Response Status : " + response.getCode());
                             json=EntityUtils.toString(response.getEntity());
                             root = mapper.readTree(json);
@@ -4150,7 +4149,6 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                     );
                     File f = new File("RPP"+NoRawat.getText().trim().replaceAll("/","")+".pdf");
                     try {
-                        CloseableHttpClient httpClient = HttpClients.createDefault();
                         HttpPost post = new HttpPost(koneksiDB.URLAPISERTISIGN());
                         post.addHeader("apikey",koneksiDB.APIKEYSERTISIGN());
                         post.addHeader("Accept","application/json");
@@ -4167,7 +4165,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                         HttpEntity entity = entityBuilder.build();
                         post.setEntity(entity);
                         System.out.println("URL Kirim File : "+koneksiDB.URLAPISERTISIGN());
-                        try (httpClient; CloseableHttpResponse response = httpClient.execute(post)) {
+                        try (CloseableHttpClient httpClient = HttpClients.createDefault(); CloseableHttpResponse response = httpClient.execute(post)) {
                             if (response.getCode() == 200) {
                                 json=EntityUtils.toString(response.getEntity());
                                 System.out.println("Respon Kirim File : " + json);

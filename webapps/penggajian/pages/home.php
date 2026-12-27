@@ -1,3 +1,8 @@
+<?php
+    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+        exit(header("Location:../index.php"));
+    }
+?>
 <div id="navcontainer">
 <?php 
    if ($_SESSION['ses_admin_kepegawaian']=="admin"){

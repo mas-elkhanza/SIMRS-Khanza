@@ -16,7 +16,6 @@
                 $action     = isset($_GET['action'])?validTeks($_GET['action']):null;
                 $dep_id     = validTeks(str_replace("_"," ",isset($_GET['dep_id']))?str_replace("_"," ",$_GET['dep_id']):NULL);
                 if($action == "TAMBAH"){
-                    $dep_id    = validTeks(str_replace("_"," ",isset($_GET['dep_id']))?str_replace("_"," ",$_GET['dep_id']):NULL);
                     $nama      = "";
                 }else if($action == "UBAH"){
                     $_sql         = "SELECT * FROM departemen WHERE departemen.dep_id='$dep_id'";

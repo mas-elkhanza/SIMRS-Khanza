@@ -14,6 +14,7 @@
             $tanggal         = validTeks($_GET['tanggal']);
             $id              = validTeks($_GET['id']);
             $_sql2           = "SELECT peminjaman_koperasi.id,peminjaman_koperasi.banyak_angsur,peminjaman_koperasi.pinjaman,peminjaman_koperasi.pokok,peminjaman_koperasi.jasa,peminjaman_koperasi.tanggal,peminjaman_koperasi.status FROM peminjaman_koperasi where peminjaman_koperasi.id='$id' and peminjaman_koperasi.tanggal='$tanggal'";
+            $hasil2          = bukaquery($_sql2);
             $baris2          = mysqli_fetch_row($hasil2);
             @$id             = $baris2[0];
             @$banyak_angsur  = $baris2[1];

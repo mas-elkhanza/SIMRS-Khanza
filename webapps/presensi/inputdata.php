@@ -1,3 +1,8 @@
+<?php
+    if(strpos($_SERVER['REQUEST_URI'],"inputdata.php")){
+        exit(header("Location:index.php"));
+    }
+?>
 
         <div id="post">
             <h1 class="title">::[ Input Presensi Pegawai (foto diambil saat memilih shift) ]::</h1>

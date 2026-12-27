@@ -1,3 +1,8 @@
+<?php
+    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+        exit(header("Location:../index.php"));
+    }
+?>
 <div id="post">
     <div class="entry">
         <form name="frm_unit" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
@@ -6,7 +11,6 @@
                 $action      = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $id          = validTeks(isset($_GET['id'])?$_GET['id']:NULL);
                 if($action == "TAMBAH"){
-                    $id    	   = validTeks(isset($_GET['id'])?$_GET['id']:NULL);
                     $nik       = '';
                 }else if($action == "UBAH"){
                     $_sql      = "SELECT id,nik,nama,indek,pengurang, cuti_diambil,dankes FROM pegawai WHERE id='$id'";

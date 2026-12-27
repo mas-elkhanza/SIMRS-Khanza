@@ -2752,8 +2752,6 @@ public final class RMEdukasiPasienKeluargaRawatJalan extends javax.swing.JDialog
             RencanaTindakan.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),29).toString());
             PengobatanProsedur.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),30).toString());
             HasilLayanan.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),31).toString());
-            KdPetugas.setText(tbObat.getValueAt(tbObat.getSelectedRow(),32).toString());
-            NmPetugas.setText(tbObat.getValueAt(tbObat.getSelectedRow(),33).toString());
             Jam.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),5).toString().substring(11,13));
             Menit.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),5).toString().substring(14,16));
             Detik.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),5).toString().substring(17,19));

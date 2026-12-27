@@ -16,7 +16,6 @@
                 $action      = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $kode        = validTeks(str_replace("_"," ",isset($_GET['kode']))?str_replace("_"," ",$_GET['kode']):NULL);
                 if($action == "TAMBAH"){
-                    $kode      = validTeks(str_replace("_"," ",isset($_GET['kode']))?str_replace("_"," ",$_GET['kode']):NULL);
                     $nama      = "";
                     $tnj       = "";
                     $indek     = "";

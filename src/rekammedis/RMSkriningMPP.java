@@ -2673,8 +2673,6 @@ public final class RMSkriningMPP extends javax.swing.JDialog {
             }else{
                 Param16Tidak.setSelected(true);
             }
-            KdPetugas.setText(tbObat.getValueAt(tbObat.getSelectedRow(),23).toString());
-            NmPetugas.setText(tbObat.getValueAt(tbObat.getSelectedRow(),24).toString());  
         }
     }
 

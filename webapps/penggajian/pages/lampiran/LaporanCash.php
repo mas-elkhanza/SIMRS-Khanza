@@ -84,6 +84,21 @@
                                  <td width='10%'><div align='center'>BPD</div></td>
                                  <td width='30%'><div align='center'><font color='green'>Total Gaji Diterima</font></div></td>
                             </tr>";
+                            $_sql2    = "SELECT set_tahun.normal-$jumlahlibur,set_tahun.jmlhr,set_tahun.normal FROM set_tahun";
+                            $hasil2   = bukaquery($_sql2);
+                            $baris2   = mysqli_fetch_row($hasil2);
+                            $_sql17       = "SELECT set_jgmlm.tnj from set_jgmlm ";
+                            $hasil17      = bukaquery($_sql17);
+                            $baris17      = mysqli_fetch_array($hasil17);
+                            $_sql19       = "SELECT set_hadir.tnj from set_hadir ";
+                            $hasil19      = bukaquery($_sql19);
+                            $baris19      = mysqli_fetch_array($hasil19);
+                            $_sql20      = "SELECT set_lemburhb.tnj from set_lemburhb";
+                            $hasil20     = bukaquery($_sql20);
+                            $baris20     = mysqli_fetch_array($hasil20);
+                            $_sql21      = "SELECT set_lemburhr.tnj from set_lemburhr";
+                            $hasil21     = bukaquery($_sql21);
+                            $baris21     = mysqli_fetch_array($hasil21);
                             while($baris = mysqli_fetch_array($hasil)) {
                                 $_sqlgp    = "SELECT pendidikan.gapok1,pendidikan.kenaikan,pendidikan.maksimal from pendidikan where pendidikan.tingkat='".$baris["pendidikan"]."' ";
                                 $hasilgp    = bukaquery($_sqlgp);
@@ -146,9 +161,6 @@
                                 } 
                                 $ttltotal=$ttltotal+$total;
 
-                                $_sql2    = "SELECT set_tahun.normal-$jumlahlibur,set_tahun.jmlhr,set_tahun.normal FROM set_tahun";
-                                $hasil2   = bukaquery($_sql2);
-                                $baris2   = mysqli_fetch_row($hasil2);
                                 $jmlmsk   = isset($baris2[0])?$baris2[0]:0;
                                 if($baris["wajibmasuk"]==-1){
                                     $jmlmsk=0;
@@ -243,9 +255,6 @@
                                 }
                                 $ttltnjjbtn=$ttltnjjbtn+$tnjjbtn;
 
-                                $_sql17       = "SELECT set_jgmlm.tnj from set_jgmlm ";
-                                $hasil17      = bukaquery($_sql17);
-                                $baris17      = mysqli_fetch_array($hasil17);
                                 $tmbhjgmlm    = $sisamlm*$baris17[0];
                                 $ttltmbhjgmlm = $ttltmbhjgmlm+$tmbhjgmlm;
 
@@ -259,9 +268,6 @@
                                 }
                                 $ttltmbahanjg=$ttltmbahanjg+$tmbahanjg;
 
-                                $_sql19       = "SELECT set_hadir.tnj from set_hadir ";
-                                $hasil19      = bukaquery($_sql19);
-                                $baris19      = mysqli_fetch_array($hasil19);
                                 $tnjhadir     = 0;
                                 if(($ttln>=$jmlmsk)&&($jmlmsk!=0)){
                                     $tnjhadir=(isset($baris19[0])?$baris19[0]:0);
@@ -274,15 +280,9 @@
                                     $ptg_krghadir=25000;
                                 }
 
-                                $_sql20      = "SELECT set_lemburhb.tnj from set_lemburhb";
-                                $hasil20     = bukaquery($_sql20);
-                                $baris20     = mysqli_fetch_array($hasil20);
                                 $lemburhb    = $hb*$baris20[0];
                                 $ttllemburhb = $ttllemburhb+$lemburhb;
 
-                                $_sql21      = "SELECT set_lemburhr.tnj from set_lemburhr";
-                                $hasil21     = bukaquery($_sql21);
-                                $baris21     = mysqli_fetch_array($hasil21);
                                 $lemburhr    = $hr*$baris21[0];
                                 $ttllemburhr = $ttllemburhr+$lemburhr;
 

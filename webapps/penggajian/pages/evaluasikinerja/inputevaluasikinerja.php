@@ -15,9 +15,8 @@
             <?php
                 echo "";
                 $action             = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $kode_evaluasi      = validTeks(str_replace("_"," ",isset($_GET['kode_evaluasi'])?$_GET['kode_evaluasi']:NULL));
+                $kode_evaluasi      = validTeks(str_replace("_"," ",isset($_GET['kode_evaluasi'])?$_GET['kode_evaluasi']:""));
                 if($action == "TAMBAH"){
-                    $kode_evaluasi  = validTeks(str_replace("_"," ",isset($_GET['kode_evaluasi']))?str_replace("_"," ",$_GET['kode_evaluasi']):NULL);
                     $nama_evaluasi  = "";
                     $indek          = "";
                 }else if($action == "UBAH"){

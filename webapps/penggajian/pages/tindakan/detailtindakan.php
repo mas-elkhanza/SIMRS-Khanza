@@ -1,3 +1,8 @@
+<?php
+    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+        exit(header("Location:../index.php"));
+    }
+?>
 <div id="post">
      <div align="center" class="link">
         <a href=?act=DetailTindakan&action=TAMBAH>| Master Tindakan |</a>

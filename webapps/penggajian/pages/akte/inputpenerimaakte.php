@@ -22,7 +22,6 @@
                 $action      = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $id          = validTeks(str_replace("_"," ",isset($_GET['id']))?str_replace("_"," ",$_GET['id']):NULL);
                 if($action == "TAMBAH"){
-                    $id          = validTeks(str_replace("_"," ",isset($_GET['id']))?str_replace("_"," ",$_GET['id']):NULL);
                     $persen      = "";
                 }else if($action == "UBAH"){
                     $_sql         = "SELECT pembagian_akte.id,pembagian_akte.persen FROM pembagian_akte WHERE pembagian_akte.id='$id' ";

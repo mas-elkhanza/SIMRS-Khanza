@@ -138,10 +138,10 @@
                              <td width='100px'><div align='center'>No.KTP</div></td>
                         </tr>";
 
+                        $_sql2         = "SELECT set_tahun.normal-$jumlahlibur,set_tahun.jmlhr,set_tahun.normal FROM set_tahun";
+                        $hasil2        = bukaquery($_sql2);
+                        $baris2        = mysqli_fetch_row($hasil2);
                         while($baris = mysqli_fetch_array($hasil)) {
-                            $_sql2         = "SELECT set_tahun.normal-$jumlahlibur,set_tahun.jmlhr,set_tahun.normal FROM set_tahun";
-                             $hasil2        = bukaquery($_sql2);
-                             $baris2        = mysqli_fetch_row($hasil2);
                              $jmlmsk         = empty($baris2[0])?date("d"):$baris2[0];
                              if($baris["wajibmasuk"]==-1){
                                  $jmlmsk=0;

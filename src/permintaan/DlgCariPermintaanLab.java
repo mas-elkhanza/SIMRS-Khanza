@@ -69,6 +69,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.net.URI;
 import java.net.URL;
+import java.net.URLDecoder;
 import java.nio.channels.Channels;
 import java.nio.channels.ReadableByteChannel;
 import java.util.Base64;
@@ -7019,9 +7020,9 @@ private void tbLabRalanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:even
                                 if(engine.getLocation().contains("SuksesKirim")){
                                     WindowTerkirim.setLocationRelativeTo(null);
                                     WindowTerkirim.setVisible(true);
-                                }else if(engine.getLocation().contains("json")){
+                                }else if(engine.getLocation().contains("json=")){
                                     json="";
-                                    json=engine.getLocation().replaceAll("http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/json=","").replaceAll("_"," ");
+                                    json=URLDecoder.decode(engine.getLocation().substring(engine.getLocation().indexOf("json=")+5),"UTF-8");
                                     if(!json.equals("")){
                                         try {
                                             root=mapper.readTree(json);

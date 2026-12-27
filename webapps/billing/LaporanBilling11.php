@@ -102,13 +102,13 @@
                                                <td align='center'><font color='333333' size='3'  face='Tahoma'>";
                                         $namapetugas = getOne("select petugas.nama from petugas where petugas.nip='$petugas'");
                                         if($namapetugas!==null){
-                                            $filename               = $PNG_TEMP_DIR.$petugas.'.png';
+                                            $filename               = $PNG_TEMP_DIR.basename($petugas).'.png';
                                             $errorCorrectionLevel   = 'L';
                                             $matrixPointSize        = 4;
                                             QRcode::png("Dikeluarkan di ".$setting["nama_instansi"].", Kabupaten/Kota ".$setting["kabupaten"]."\nDitandatangani secara elektronik oleh ".$namapetugas."\nID  ".getOne3("select ifnull(sha1(sidikjari.sidikjari),'".$petugas."') from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik='".$petugas."'",$petugas)."\n".date('d-m-Y'), $filename, $errorCorrectionLevel, $matrixPointSize, 2);
                                             echo "<img width='50' height='50' src='".$PNG_WEB_DIR.basename($filename)."'/><br>( ".$namapetugas." )";    
                                         }else{
-                                            $filename               = $PNG_TEMP_DIR.$petugas.'.png';
+                                            $filename               = $PNG_TEMP_DIR.basename($petugas).'.png';
                                             $errorCorrectionLevel   = 'L';
                                             $matrixPointSize        = 4;
                                             QRcode::png("Dikeluarkan di ".$setting["nama_instansi"].", Kabupaten/Kota ".$setting["kabupaten"]."\nDitandatangani secara elektronik oleh Admin Utama\nID ADMIN\n".date('d-m-Y'), $filename, $errorCorrectionLevel, $matrixPointSize, 2);

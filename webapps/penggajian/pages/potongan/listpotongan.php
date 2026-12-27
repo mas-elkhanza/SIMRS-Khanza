@@ -1,4 +1,8 @@
 <?php
+    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+        exit(header("Location:../index.php"));
+    }
+
    $_sql         = "SELECT * FROM set_tahun";
    $hasil        = bukaquery($_sql);
    $baris        = mysqli_fetch_row($hasil);
@@ -30,13 +34,13 @@
             <?php
                 $_sqlcari  = "select pegawai.id from pegawai";
                 $hasilcari = bukaquery($_sqlcari);
+                $_sqldansos     = "SELECT dansos.dana FROM dansos";
+                $hasildansos    = bukaquery($_sqldansos);
+                $barisdansos    = mysqli_fetch_row($hasildansos);
                 while($bariscari = mysqli_fetch_array($hasilcari)) {
                     $_sqlkon        = "SELECT pegawai.stts_kerja FROM pegawai WHERE pegawai.id='$bariscari[0]'";
                     $hasilkon       = bukaquery($_sqlkon);
                     $bariskon       = mysqli_fetch_row($hasilkon);
-                    $_sqldansos     = "SELECT dansos.dana FROM dansos";
-                    $hasildansos    = bukaquery($_sqldansos);
-                    $barisdansos    = mysqli_fetch_row($hasildansos);
                     $dansos         = 0;
                     if($bariskon[0]!="Poc"){
                         $dansos     = isset($barisdansos[0])?$barisdansos[0]:0;

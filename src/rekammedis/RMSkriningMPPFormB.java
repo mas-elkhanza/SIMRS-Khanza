@@ -1400,8 +1400,6 @@ public final class RMSkriningMPPFormB extends javax.swing.JDialog {
             TMasalah.setText(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString());
             TTinjut.setText(tbObat.getValueAt(tbObat.getSelectedRow(),8).toString());
             TEvaluasi.setText(tbObat.getValueAt(tbObat.getSelectedRow(),9).toString());
-            KdPetugas.setText(tbObat.getValueAt(tbObat.getSelectedRow(),10).toString());
-            NmPetugas.setText(tbObat.getValueAt(tbObat.getSelectedRow(),11).toString());   
             isRawat();  
         }
     }

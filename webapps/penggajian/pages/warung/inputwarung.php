@@ -1,4 +1,8 @@
 <?php
+    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+        exit(header("Location:../index.php"));
+    }
+
    $_sql         = "SELECT * FROM set_tahun";
    $hasil        = bukaquery($_sql);
    $baris        = mysqli_fetch_row($hasil);
@@ -17,7 +21,6 @@
                 $action            = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $pendapatan_warung = validTeks(str_replace("_"," ",isset($_GET['pendapatan_warung']))?str_replace("_"," ",$_GET['pendapatan_warung']):NULL);
                 if($action == "TAMBAH"){
-                    $pendapatan_warung = validTeks(str_replace("_"," ",isset($_GET['pendapatan_warung']))?str_replace("_"," ",$_GET['pendapatan_warung']):NULL);
                     $persen_rs       = "";
 		    $bagian_rs       = "";
                     $persen_kry      = "";

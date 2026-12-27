@@ -14,9 +14,8 @@
             <?php
                 echo "";
                 $action             = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $kode_emergency     = validTeks(str_replace("_"," ",isset($_GET['kode_emergency'])?$_GET['kode_emergency']:NULL));
+                $kode_emergency     = validTeks(str_replace("_"," ",isset($_GET['kode_emergency'])?$_GET['kode_emergency']:""));
                 if($action == "TAMBAH"){
-                    $kode_emergency = validTeks(str_replace("_"," ",isset($_GET['kode_emergency'])?$_GET['kode_emergency']:NULL));
                     $nama_emergency = "";
                     $indek          = "";
                 }else if($action == "UBAH"){

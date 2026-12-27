@@ -92,8 +92,7 @@ public final class DlgAuditPenempatanPasien extends javax.swing.JDialog {
         setSize(628,674);
 
         tabMode=new DefaultTableModel(null,new Object[]{
-            "Tanggal Audit","ID Ruang","Ruang/Unit","1.Petugas Melakukan Kebersihan Tangan",
-            "2.Petugas Menggunakan APD Sesuai Dengan Pola Transmisi Infeksi Pasien",
+            "Tanggal Audit","ID Ruang","Ruang/Unit","1.Petugas Melakukan Kebersihan Tangan","2.Petugas Menggunakan APD Sesuai Dengan Pola Transmisi Infeksi Pasien",
             "3.Petugas Menempatkan Pasien Sesuai Dengan Pola Transmisi Infeksi Penyakit Pasien (Kontak, Udara, Droplet)",
             "4.Petugas Menempatkan Pasien Dengan Sesuai Kecurigaan Penularan Udara Di Ruang Isolasi Dengan Ventilasi Negatif (-)",
             "5.Petugas Memberi Informasi Kepada Penunggu Pasien Pintu Ruang Isolasi Harus Selalu Tertutup",

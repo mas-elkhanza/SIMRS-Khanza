@@ -96,9 +96,9 @@ public final class DlgAuditPengelolaanLinenKotor extends javax.swing.JDialog {
             "Tanggal Audit","ID Ruang","Ruang/Unit","1.Petugas Ruangan Segera Mengambil Linen Kotor Untuk Dimasukkan Ke Dalam Bak Setelah Pasien Pulang",
             "2.Petugas Laundry Mengambil Linen Kotor Untuk Dimasukkan Ke Dalam Bak Linen Kotor Dengan Cara Yang Benar",
             "3.Petugas Ruangan menempatkan Linen Kotor Sesuai Dengan Wadah Yang Ditentukan",
-            "4.Petugas Memasukkan Linen Kotor Ke Dalam Bak Linen Kotor Dengan Benar",
-            "5.Fasilitas Bak Penampung Linen Kotor Tersedia Dengan Baik Di Ruangan","6.Plastik Untuk Linen Kotor Tersedia Dengan Baik Di Ruangan",
-            "7.Petugas Linen Laundry Mengambil Linen Kotor Sesuai Jadwal","8.Sudah Tersedia Trolli Khusus Untuk Linen Infeksius Dan Non Infeksius","Ttl.Nilai(%)"
+            "4.Petugas Memasukkan Linen Kotor Ke Dalam Bak Linen Kotor Dengan Benar","5.Fasilitas Bak Penampung Linen Kotor Tersedia Dengan Baik Di Ruangan",
+            "6.Plastik Untuk Linen Kotor Tersedia Dengan Baik Di Ruangan","7.Petugas Linen Laundry Mengambil Linen Kotor Sesuai Jadwal",
+            "8.Sudah Tersedia Trolli Khusus Untuk Linen Infeksius Dan Non Infeksius","Ttl.Nilai(%)"
         }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };

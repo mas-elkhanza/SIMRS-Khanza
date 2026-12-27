@@ -14,9 +14,8 @@
             <?php
                 echo "";
                 $action         = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $kode_kelompok  = validTeks(str_replace("_"," ",isset($_GET['kode_kelompok'])?$_GET['kode_kelompok']:NULL));
+                $kode_kelompok  = validTeks(str_replace("_"," ",isset($_GET['kode_kelompok'])?$_GET['kode_kelompok']:""));
                 if($action == "TAMBAH"){
-                    $kode_kelompok  = validTeks(str_replace("_"," ",isset($_GET['kode_kelompok'])?$_GET['kode_kelompok']:NULL));
                     $nama_kelompok  = "";
                     $indek          = "";
                 }else if($action == "UBAH"){

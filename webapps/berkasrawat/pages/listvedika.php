@@ -177,7 +177,7 @@
                         &nbsp;Periode : 
                         <select name="tanggalawal" class="text" onkeydown="setDefault(this, document.getElementById('MsgIsi3'));" id="TxtIsi3">
                              <?php
-                                if(!$tanggalawal==""){
+                                if($tanggalawal!=""){
                                     echo "<option id='TxtIsi3' value=$tanggalawal>$tanggalawal</option>";
                                 }                                    
                                 loadTglnow();
@@ -185,7 +185,7 @@
                         </select>                        
                         <select name="bulanawal" class="text" onkeydown="setDefault(this, document.getElementById('MsgIsi2'));" id="TxtIsi2">
                              <?php
-                                if(!$bulanawal==""){
+                                if($bulanawal!=""){
                                     echo "<option id='TxtIsi2' value=$bulanawal>$bulanawal</option>";
                                 }                                    
                                 loadBlnnow();
@@ -193,7 +193,7 @@
                         </select>                        
                         <select name="tahunawal" class="text" onkeydown="setDefault(this, document.getElementById('MsgIsi1'));" id="TxtIsi1">
                              <?php
-                                if(!$tahunawal==""){
+                                if($tahunawal!=""){
                                     echo "<option id='TxtIsi1' value=$tahunawal>$tahunawal</option>";
                                 }                                    
                                 loadThnnow();
@@ -202,7 +202,7 @@
                         &nbsp;s.d.&nbsp;
                         <select name="tanggalakhir" class="text" onkeydown="setDefault(this, document.getElementById('MsgIsi6'));" id="TxtIsi6">
                              <?php
-                                if(!$tanggalakhir==""){
+                                if($tanggalakhir!=""){
                                     echo "<option id='TxtIsi6' value=$tanggalakhir>$tanggalakhir</option>";
                                 }                                    
                                 loadTglnow();
@@ -210,7 +210,7 @@
                         </select>                        
                         <select name="bulanakhir" class="text" onkeydown="setDefault(this, document.getElementById('MsgIsi5'));" id="TxtIsi5">
                              <?php
-                                if(!$bulanakhir==""){
+                                if($bulanakhir!=""){
                                     echo "<option id='TxtIsi5' value=$bulanakhir>$bulanakhir</option>";
                                 }                                    
                                 loadBlnnow();
@@ -218,7 +218,7 @@
                         </select>
                         <select name="tahunakhir" class="text" onkeydown="setDefault(this, document.getElementById('MsgIsi4'));" id="TxtIsi4">
                              <?php
-                                if(!$tahunakhir==""){
+                                if($tahunakhir!=""){
                                     echo "<option id='TxtIsi4' value=$tahunakhir>$tahunakhir</option>";
                                 }                                    
                                 loadThnnow();

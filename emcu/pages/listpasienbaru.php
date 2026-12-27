@@ -456,68 +456,28 @@
                             <label for="kelurahanpj">Kelurahan Penanggung Jawab / Keluarga</label>
                             <div class="form-group">
                                 <div class="form-line">
-                                    <input class="form-control" list="kelurahanpj" type="text" onkeydown="setDefault(this, document.getElementById('MsgIsi24'));" id="TxtIsi24" name="kelurahanpj" pattern="[A-Z ]{1,60}" title="A-Z (Maksimal 60 karakter)" placeholder="A-Z (Maksimal 60 karakter)" class="form-control" value="<?=$kelurahanpj;?>" size="60" maxlength="60" autocomplete="off" required/>
-                                    <datalist id="kelurahanpj">
-                                    <?php
-                                        $querykelurahan = bukaquery(
-                                            "select kelurahan.nm_kel from kelurahan"
-                                        );
-                                        while($rsquerykelurahan = mysqli_fetch_array($querykelurahan)) {
-                                            echo "<option>".$rsquerykelurahan["nm_kel"]."</option>";
-                                        }
-                                    ?>
-                                    </datalist>
+                                    <input class="form-control" list="kelurahan" type="text" onkeydown="setDefault(this, document.getElementById('MsgIsi24'));" id="TxtIsi24" name="kelurahanpj" pattern="[A-Z ]{1,60}" title="A-Z (Maksimal 60 karakter)" placeholder="A-Z (Maksimal 60 karakter)" class="form-control" value="<?=$kelurahanpj;?>" size="60" maxlength="60" autocomplete="off" required/>
                                     <span id="MsgIsi24" style="color:#CC0000; font-size:10px;"></span>
                                 </div>
                             </div>
                             <label for="kecamatanpj">Kecamatan Penanggung Jawab / Keluarga</label>
                             <div class="form-group">
                                 <div class="form-line">
-                                    <input class="form-control" list="kecamatanpj" type="text" onkeydown="setDefault(this, document.getElementById('MsgIsi25'));" id="TxtIsi25" name="kecamatanpj" pattern="[A-Z ]{1,60}" title="A-Z (Maksimal 60 karakter)" placeholder="A-Z (Maksimal 60 karakter)" class="form-control" value="<?=$kecamatanpj;?>" size="60" maxlength="60" autocomplete="off" required/>
-                                    <datalist id="kecamatanpj">
-                                    <?php
-                                        $querykecamatan = bukaquery(
-                                            "select kecamatan.nm_kec from kecamatan"
-                                        );
-                                        while($rsquerykecamatan = mysqli_fetch_array($querykecamatan)) {
-                                            echo "<option>".$rsquerykecamatan["nm_kec"]."</option>";
-                                        }
-                                    ?>
-                                    </datalist>
+                                    <input class="form-control" list="kecamatan" type="text" onkeydown="setDefault(this, document.getElementById('MsgIsi25'));" id="TxtIsi25" name="kecamatanpj" pattern="[A-Z ]{1,60}" title="A-Z (Maksimal 60 karakter)" placeholder="A-Z (Maksimal 60 karakter)" class="form-control" value="<?=$kecamatanpj;?>" size="60" maxlength="60" autocomplete="off" required/>
                                     <span id="MsgIsi25" style="color:#CC0000; font-size:10px;"></span>
                                 </div>
                             </div>
                             <label for="kabupatenpj">Kabupaten Penanggung Jawab / Keluarga</label>
                             <div class="form-group">
                                 <div class="form-line">
-                                    <input class="form-control" list="kabupatenpj" type="text" onkeydown="setDefault(this, document.getElementById('MsgIsi26'));" id="TxtIsi26" name="kabupatenpj" pattern="[A-Z ]{1,60}" title="A-Z (Maksimal 60 karakter)" placeholder="A-Z (Maksimal 60 karakter)" class="form-control" value="<?=$kabupatenpj;?>" size="60" maxlength="60" autocomplete="off" required/>
-                                    <datalist id="kabupatenpj">
-                                    <?php
-                                        $querykabupaten = bukaquery(
-                                            "select kabupaten.nm_kab from kabupaten"
-                                        );
-                                        while($rsquerykabupaten = mysqli_fetch_array($querykabupaten)) {
-                                            echo "<option>".$rsquerykabupaten["nm_kab"]."</option>";
-                                        }
-                                    ?>
-                                    </datalist>
+                                    <input class="form-control" list="kabupaten" type="text" onkeydown="setDefault(this, document.getElementById('MsgIsi26'));" id="TxtIsi26" name="kabupatenpj" pattern="[A-Z ]{1,60}" title="A-Z (Maksimal 60 karakter)" placeholder="A-Z (Maksimal 60 karakter)" class="form-control" value="<?=$kabupatenpj;?>" size="60" maxlength="60" autocomplete="off" required/>
                                     <span id="MsgIsi26" style="color:#CC0000; font-size:10px;"></span>
                                 </div>
                             </div>
                             <label for="propinsipj">Propinsi Penanggung Jawab / Keluarga</label>
                             <div class="form-group">
                                 <div class="form-line">
-                                    <input class="form-control" list="propinsipj" type="text" onkeydown="setDefault(this, document.getElementById('MsgIsi27'));" id="TxtIsi27" name="propinsipj" pattern="[A-Z ]{1,60}" title="A-Z (Maksimal 60 karakter)" placeholder="A-Z (Maksimal 60 karakter)" class="form-control" value="<?=$propinsipj;?>" size="60" maxlength="60" autocomplete="off" required/>
-                                    <datalist id="propinsipj">
-                                    <?php
-                                        $querypropinsi = bukaquery(
-                                            "select propinsi.nm_prop from propinsi"
-                                        );
-                                        while($rsquerypropinsi = mysqli_fetch_array($querypropinsi)) {
-                                            echo "<option>".$rsquerypropinsi["nm_prop"]."</option>";
-                                        }
-                                    ?>
-                                    </datalist>
+                                    <input class="form-control" list="propinsi" type="text" onkeydown="setDefault(this, document.getElementById('MsgIsi27'));" id="TxtIsi27" name="propinsipj" pattern="[A-Z ]{1,60}" title="A-Z (Maksimal 60 karakter)" placeholder="A-Z (Maksimal 60 karakter)" class="form-control" value="<?=$propinsipj;?>" size="60" maxlength="60" autocomplete="off" required/>
                                     <span id="MsgIsi27" style="color:#CC0000; font-size:10px;"></span>
                                 </div>
                             </div>

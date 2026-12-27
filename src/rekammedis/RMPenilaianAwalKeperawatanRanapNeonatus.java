@@ -10936,8 +10936,6 @@ public final class RMPenilaianAwalKeperawatanRanapNeonatus extends javax.swing.J
             TPasien.setText(tbObat.getValueAt(tbObat.getSelectedRow(),2).toString());
             TglLahir.setText(tbObat.getValueAt(tbObat.getSelectedRow(),3).toString());
             Jk.setText(tbObat.getValueAt(tbObat.getSelectedRow(),4).toString().replaceAll("L","Laki-Laki").replaceAll("P","Perempuan"));
-            KdPetugas.setText(tbObat.getValueAt(tbObat.getSelectedRow(),5).toString());
-            NmPetugas.setText(tbObat.getValueAt(tbObat.getSelectedRow(),6).toString());
             KdPetugas2.setText(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString());
             NmPetugas2.setText(tbObat.getValueAt(tbObat.getSelectedRow(),8).toString());
             KdDokter.setText(tbObat.getValueAt(tbObat.getSelectedRow(),9).toString());

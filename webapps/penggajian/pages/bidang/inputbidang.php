@@ -16,7 +16,6 @@
                 $action      = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $nama        = validTeks(isset($_GET['nama'])?$_GET['nama']:NULL);
                 if($action == "TAMBAH"){
-                    $nama      = validTeks(isset($_GET['nama'])?$_GET['nama']:NULL);
                 }else if($action == "UBAH"){
                     $_sql      = "SELECT bidang.nama FROM bidang WHERE bidang.nama='$nama'";
                     $hasil     = bukaquery($_sql);
