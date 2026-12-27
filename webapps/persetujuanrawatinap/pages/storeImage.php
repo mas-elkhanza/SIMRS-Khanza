@@ -1,6 +1,7 @@
 <?php
     require_once('../../conf/conf.php');
     ini_set("session.cookie_httponly","1");
+    ini_set("session.cookie_samesite","Lax");
     session_start();
     if(!isset($_SESSION['ses_admin_persetujuanrawatinap'])){
         exit(header("Location:../index.php"));

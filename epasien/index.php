@@ -1,7 +1,10 @@
 <?php
     header("X-Robots-Tag: noindex", true);
+    header("X-Frame-Options: SAMEORIGIN");
+    header("X-Content-Type-Options: nosniff");
     ob_start();
     ini_set("session.cookie_httponly","1");
+    ini_set("session.cookie_samesite","Lax");
     session_start();
     date_default_timezone_set('Asia/Jakarta');
     require_once('conf/command.php');

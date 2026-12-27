@@ -8,11 +8,13 @@
     if (isset($_GET['act'])&&($_GET['act']=="login")){
         if((USERHYBRIDWEB==$usere)&&(PASHYBRIDWEB==$passwordte)){
             ini_set("session.cookie_httponly","1");
+            ini_set("session.cookie_samesite","Lax");
             session_start();
             $_SESSION['ses_admin_radiologi']="admin";
             $url = "index.php?act=List&no_rawat=".validTeks($_GET['no_rawat'])."&tanggal=".validTeks($_GET['tanggal'])."&jam=".validTeks($_GET['jam']);			
         }else{
             ini_set("session.cookie_httponly","1");
+            ini_set("session.cookie_samesite","Lax");
             session_start();
             session_destroy();
             if (cekSessiAdmin()){

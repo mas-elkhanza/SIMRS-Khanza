@@ -1,6 +1,7 @@
 <?php
  //fitur update kamar aplicare ini adalah penyempurnaan dari kontribusi Mas Tirta dari RSUK Ciracas Jakarta Timur
  ini_set("session.cookie_httponly","1");
+ ini_set("session.cookie_samesite","Lax");
  session_start();
  require_once('conf/conf.php');
  header("Expires: Mon, 26 Jul 1997 05:00:00 GMT"); 

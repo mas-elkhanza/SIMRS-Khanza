@@ -1,5 +1,6 @@
 <?php
  ini_set("session.cookie_httponly","1");
+ ini_set("session.cookie_samesite","Lax");
  session_start();
  if(!isset($_SESSION['ses_admin_kepegawaian'])||($_SESSION['ses_admin_kepegawaian']!="admin")){
      exit(header("Location:../../index.php"));

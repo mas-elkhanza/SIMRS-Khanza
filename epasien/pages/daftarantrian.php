@@ -1,6 +1,7 @@
 <?php
     ob_start();
     ini_set("session.cookie_httponly","1");
+    ini_set("session.cookie_samesite","Lax");
     session_start();
     require_once('../conf/conf.php');
     if(!isset($_SESSION["ses_pasien"],$_SESSION["kd_poli"],$_SESSION["kd_dokter"],$_SESSION["tgl_registrasi"],$_SESSION["no_reg"])){

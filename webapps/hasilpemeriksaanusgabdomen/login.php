@@ -8,11 +8,13 @@
     if (isset($_GET['act'])&&($_GET['act']=="login")){
         if((USERHYBRIDWEB==$usere)&&(PASHYBRIDWEB==$passwordte)){
             ini_set("session.cookie_httponly","1");
+            ini_set("session.cookie_samesite","Lax");
             session_start();
             $_SESSION['ses_admin_gambarpemeriksaanusgabdomen']="admin";
             $url = "index.php?act=List&no_rawat=".validTeks4($_GET['no_rawat'],20);			
         }else{
             ini_set("session.cookie_httponly","1");
+            ini_set("session.cookie_samesite","Lax");
             session_start();
             session_destroy();
             if (cekSessiAdmin()){

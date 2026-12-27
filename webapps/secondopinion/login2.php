@@ -8,6 +8,7 @@
     if (isset($cari["usere"])) {
         if(($cari["usere"]==USERHYBRIDWEB)&&($cari["passwordte"]==PASHYBRIDWEB)){
             ini_set("session.cookie_httponly","1");
+            ini_set("session.cookie_samesite","Lax");
             session_start();
             $nopernyataan=validTeks($cari['nopernyataan']); 
             $_SESSION['ses_admin_secondopinion']="admin";

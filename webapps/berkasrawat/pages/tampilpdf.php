@@ -1,6 +1,7 @@
 <?php
      require_once("../../conf/conf.php");
      ini_set("session.cookie_httponly","1");
+     ini_set("session.cookie_samesite","Lax");
      session_start();
      header("Expires: Mon, 26 Jul 1997 05:00:00 GMT"); 
      header("Last-Modified: ".gmdate("D, d M Y H:i:s")." GMT"); 

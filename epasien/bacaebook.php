@@ -2,6 +2,7 @@
     // Proxy ebook: browser tidak bisa menjangkau server RS, jadi file diambil
     // oleh server web lewat host() (tunnel) lalu diteruskan ke browser.
     ini_set("session.cookie_httponly","1");
+    ini_set("session.cookie_samesite","Lax");
     session_start();
     require_once('conf/conf.php');
 

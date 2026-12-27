@@ -7,11 +7,13 @@
     if (isset($_GET['act'])&&($_GET['act']=="login")){
         if((USERHYBRIDWEB==$usere)&&(PASHYBRIDWEB==$passwordte)){
             ini_set("session.cookie_httponly","1");
+            ini_set("session.cookie_samesite","Lax");
             session_start();
             $_SESSION['ses_admin_berkas_rawat']="admin";
             $url = "index.php?act=Detail2NonHapus&action=TAMBAH&iyem=".encrypt_decrypt("{\"no_rawat\":\"".validTeks4($_GET['no_rawat'],20)."\"}","e");			
         }else{
             ini_set("session.cookie_httponly","1");
+            ini_set("session.cookie_samesite","Lax");
             session_start();
             session_destroy();
             if (cekSessiAdmin()){

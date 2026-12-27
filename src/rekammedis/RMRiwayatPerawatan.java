@@ -38970,22 +38970,20 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                                         append("<td width='100%' colspan='4' border='0'>Terapi Komplementer : ").
                                                             append("<table width='99%' border='0' align='right' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                                 append("<tr>").
-                                                                    append("<td width='25%' border='0'>Jamu/Herbal : ").append(rs2.getString("komplementer_jamu_herbal")).append("</td>").
-                                                                    append("<td width='25%' border='0'>Akupunktur : ").append(rs2.getString("komplementer_akupunktur")).append("</td>").
-                                                                    append("<td width='25%' border='0'>Pijat/Massage : ").append(rs2.getString("komplementer_pijat_massage")).append("</td>").
-                                                                    append("<td width='25%' border='0'>Lain-lain : ").append(rs2.getString("komplementer_lainnya")).append("</td>").
+                                                                    append("<td width='20%' border='0'>Jamu/Herbal : ").append(rs2.getString("komplementer_jamu_herbal")).append("</td>").
+                                                                    append("<td width='20%' border='0'>Akupunktur : ").append(rs2.getString("komplementer_akupunktur")).append("</td>").
+                                                                    append("<td width='20%' border='0'>Pijat/Massage : ").append(rs2.getString("komplementer_pijat_massage")).append("</td>").
+                                                                    append("<td width='40%' border='0'>Lain-lain : ").append(rs2.getString("komplementer_lainnya")).append("</td>").
                                                                 append("</tr>").
                                                             append("</table>").
                                                         append("</td>").
                                                     append("</tr>").
                                                     append("<tr>").
-                                                        append("<td width='25%' border='0'>Riwayat Alergi Obat/Makanan : ").append(rs2.getString("alergi")).append("</td>").
-                                                        append("<td width='25%' border='0'>Kebiasaan Merokok : ").append(rs2.getString("merokok")).append("</td>").
-                                                        append("<td width='50%' colspan='2' border='0'>Batang/Hari : ").append(rs2.getString("jumlah_rokok")).append("</td>").
+                                                        append("<td width='50%' colspan='2' border='0'>Riwayat Alergi Obat/Makanan : ").append(rs2.getString("alergi")).append("</td>").
+                                                        append("<td width='50%' colspan='2' border='0'>Kebiasaan Merokok : ").append(rs2.getString("merokok")).append((rs2.getString("jumlah_rokok").equals("")?"":", "+rs2.getString("jumlah_rokok")+" Batang/Hari")).append("</td>").
                                                     append("</tr>").
                                                     append("<tr>").
-                                                        append("<td width='25%' border='0'>Riwayat/Kebiasaan Konsumsi Alkohol : ").append(rs2.getString("alkohol")).append("</td>").
-                                                        append("<td width='25%' border='0'>Gelas/Hari : ").append(rs2.getString("jumlah_alkohol")).append("</td>").
+                                                        append("<td width='50%' colspan='2' border='0'>Riwayat/Kebiasaan Konsumsi Alkohol : ").append(rs2.getString("alkohol")).append((rs2.getString("jumlah_alkohol").equals("")?"":", "+rs2.getString("jumlah_alkohol")+" Gelas/Hari")).append("</td>").
                                                         append("<td width='25%' border='0'>Obat Tidur/Narkoba : ").append(rs2.getString("obat_tidur_narkoba")).append("</td>").
                                                         append("<td width='25%' border='0'>Olahraga : ").append(rs2.getString("olahraga")).append("</td>").
                                                     append("</tr>").
@@ -39206,8 +39204,8 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                                     append("<tr>").
                                                         append("<td width='25%' border='0'>Aktivitas Sehari-hari : ").append(rs2.getString("aktivitas_sehari_hari")).append("</td>").
                                                         append("<td width='25%' border='0'>Berjalan : ").append(rs2.getString("berjalan")).append("</td>").
-                                                        append("<td width='25%' border='0'>Pendengaran : ").append(rs2.getString("pendengaran")).append("</td>").
-                                                        append("<td width='25%' border='0'>Penglihatan : ").append(rs2.getString("penglihatan")).append("</td>").
+                                                        append("<td width='30%' border='0'>Pendengaran : ").append(rs2.getString("pendengaran")).append("</td>").
+                                                        append("<td width='20%' border='0'>Penglihatan : ").append(rs2.getString("penglihatan")).append("</td>").
                                                     append("</tr>").
                                                     append("<tr>").
                                                         append("<td width='25%' border='0'>Penciuman : ").append(rs2.getString("penciuman")).append("</td>").

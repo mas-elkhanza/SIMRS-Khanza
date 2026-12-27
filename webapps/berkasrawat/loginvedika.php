@@ -1,5 +1,6 @@
 <?php
     ini_set("session.cookie_httponly","1");
+    ini_set("session.cookie_samesite","Lax");
     session_start();
     include_once "../conf/conf.php";
     include_once "conf/command.php";
