@@ -520,6 +520,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
         chkPenilaianLevelKecemasanRanapAnak = new widget.CekBox();
         chkPenilaianPasienPenyakitMenular = new widget.CekBox();
         chkPenilaianPasienImunitasRendah = new widget.CekBox();
+        chkPenilaianDerajatDehidrasi = new widget.CekBox();
         chkPenilaianPasienKeracunan = new widget.CekBox();
         chkResume = new widget.CekBox();
         chkTindakanRalanDokter = new widget.CekBox();
@@ -986,7 +987,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
         FormMenu.setBackground(new java.awt.Color(255, 255, 255));
         FormMenu.setBorder(null);
         FormMenu.setName("FormMenu"); // NOI18N
-        FormMenu.setPreferredSize(new java.awt.Dimension(255, 5177));
+        FormMenu.setPreferredSize(new java.awt.Dimension(255, 5200));
         FormMenu.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 1, 1));
 
         chkSemua.setSelected(true);
@@ -2248,7 +2249,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
         FormMenu.add(chkSkriningPSI);
 
         chkSkriningCRUB65.setSelected(true);
-        chkSkriningCRUB65.setText("Skrining CRUB-65");
+        chkSkriningCRUB65.setText("Skrining CURB-65");
         chkSkriningCRUB65.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         chkSkriningCRUB65.setName("chkSkriningCRUB65"); // NOI18N
         chkSkriningCRUB65.setPreferredSize(new java.awt.Dimension(245, 22));
@@ -2448,6 +2449,13 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
         chkPenilaianPasienImunitasRendah.setName("chkPenilaianPasienImunitasRendah"); // NOI18N
         chkPenilaianPasienImunitasRendah.setPreferredSize(new java.awt.Dimension(245, 22));
         FormMenu.add(chkPenilaianPasienImunitasRendah);
+
+        chkPenilaianDerajatDehidrasi.setSelected(true);
+        chkPenilaianDerajatDehidrasi.setText("Pengkajian Derajat Dehidrasi");
+        chkPenilaianDerajatDehidrasi.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        chkPenilaianDerajatDehidrasi.setName("chkPenilaianDerajatDehidrasi"); // NOI18N
+        chkPenilaianDerajatDehidrasi.setPreferredSize(new java.awt.Dimension(245, 22));
+        FormMenu.add(chkPenilaianDerajatDehidrasi);
 
         chkPenilaianPasienKeracunan.setSelected(true);
         chkPenilaianPasienKeracunan.setText("Pengkajian Pasien Keracunan");
@@ -3401,6 +3409,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
             chkHasilPemeriksaanEndoskopiHidung.setSelected(true);
             chkHasilPemeriksaanEndoskopiTelinga.setSelected(true);
             chkPenilaianPasienImunitasRendah.setSelected(true);
+            chkPenilaianDerajatDehidrasi.setSelected(true);
             chkCatatanKeseimbanganCairan.setSelected(true);
             chkCatatanObservasiCHBP.setSelected(true);
             chkCatatanObservasiInduksiPersalinan.setSelected(true);
@@ -3626,6 +3635,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
             chkHasilPemeriksaanEndoskopiHidung.setSelected(false);
             chkHasilPemeriksaanEndoskopiTelinga.setSelected(false);
             chkPenilaianPasienImunitasRendah.setSelected(false);
+            chkPenilaianDerajatDehidrasi.setSelected(false);
             chkCatatanKeseimbanganCairan.setSelected(false);
             chkCatatanObservasiCHBP.setSelected(false);
             chkCatatanObservasiInduksiPersalinan.setSelected(false);
@@ -4475,6 +4485,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
     private widget.CekBox chkPengkajianRestrain;
     private widget.CekBox chkPenilaianBayiBaruLahir;
     private widget.CekBox chkPenilaianBishop;
+    private widget.CekBox chkPenilaianDerajatDehidrasi;
     private widget.CekBox chkPenilaianGRACEScore;
     private widget.CekBox chkPenilaianKorbanKekerasan;
     private widget.CekBox chkPenilaianLevelKecemasanRanapAnak;
@@ -31158,7 +31169,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
 
     private void menampilkanPenilaianDerajatDehidrasi(String norawat) {
         try {
-            if(chkAsuhanLanjutanRisikoJatuhDewasa.isSelected()==true){
+            if(chkPenilaianDerajatDehidrasi.isSelected()==true){
                 try {
                     rs2=koneksi.prepareStatement(
                             "select penilaian_dehidrasi.tanggal,penilaian_dehidrasi.penilaian1,penilaian_dehidrasi.penilaian_nilai1,penilaian_dehidrasi.penilaian2,penilaian_dehidrasi.penilaian_nilai2,"+
