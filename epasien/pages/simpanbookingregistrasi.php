@@ -3,8 +3,8 @@
         exit(header("Location:../index.php"));
     }
 
-    function Proses(){
-        if(getOne2("select count(pasien.no_rkm_medis) from pasien inner join reg_periksa on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join kamar_inap on reg_periksa.no_rawat=kamar_inap.no_rawat where kamar_inap.stts_pulang='-' and pasien.no_rkm_medis='".cleankar(encrypt_decrypt($_SESSION["ses_pasien"],"d"))."'")>0){
+    function Proses($normpasien){
+        if(getOne2("select count(pasien.no_rkm_medis) from pasien inner join reg_periksa on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join kamar_inap on reg_periksa.no_rawat=kamar_inap.no_rawat where kamar_inap.stts_pulang='-' and pasien.no_rkm_medis='$normpasien'")>0){
             echo "<div class='block-header'>
                         <h2><center>Gagal melakukan booking</center></h2>
                   </div>
@@ -138,6 +138,7 @@
         }
     }
     
+    $normpasien = cleankar(encrypt_decrypt($_SESSION["ses_pasien"],"d"));
     $BtnSimpan = isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
     if (isset($BtnSimpan)) {
         $penjab     = validTeks(isset($_POST['penjab'])?$_POST['penjab']:NULL);
@@ -170,7 +171,7 @@
                     break;
             }
             
-            $insert = Tambah4("booking_registrasi","CURRENT_DATE(),CURRENT_TIME(),'".cleankar(encrypt_decrypt($_SESSION["ses_pasien"],"d"))."','$tanggal','$kd_dokter','$kd_poli','$nourut','$penjab','1','$tanggal 00:00:00','Belum'");
+            $insert = Tambah4("booking_registrasi","CURRENT_DATE(),CURRENT_TIME(),'$normpasien','$tanggal','$kd_dokter','$kd_poli','$nourut','$penjab','1','$tanggal 00:00:00','Belum'");
             if($insert){
                 echo "<div class='block-header'>
                             <h2><center>Proses booking berhasil</center></h2>
@@ -221,7 +222,7 @@
     }else{
         $validasiregistrasi = getOne2("select wajib_closing_kasir from set_validasi_registrasi");
         if($validasiregistrasi == "Yes"){
-            if(getOne("select count(no_rkm_medis) from reg_periksa where no_rkm_medis='".cleankar(encrypt_decrypt($_SESSION["ses_pasien"],"d"))."' and status_bayar='Belum Bayar' and stts<>'Batal'" )>0){
+            if(getOne("select count(no_rkm_medis) from reg_periksa where no_rkm_medis='$normpasien' and status_bayar='Belum Bayar' and stts<>'Batal'" )>0){
                 echo "<div class='block-header'>
                             <h2><center>Gagal melakukan booking</center></h2>
                       </div>
@@ -237,10 +238,10 @@
                       </div>";
                 JSRedirect2("index.php?act=BookingRegistrasi&hal=Booking",9);
             }else{
-                Proses();
+                Proses($normpasien);
             }
         }else{
-            Proses();
+            Proses($normpasien);
         }
     }
         

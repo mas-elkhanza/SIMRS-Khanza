@@ -167,7 +167,7 @@ print isset($header)?$header:NULL;*/
                           
                           $indexevaluasi= getOne("select evaluasi_kinerja.indek from evaluasi_kinerja inner join evaluasi_kinerja_pegawai 
                                         on evaluasi_kinerja_pegawai.kode_evaluasi=evaluasi_kinerja.kode_evaluasi where 
-                                        evaluasi_kinerja_pegawai.id='$baris[0]' order by evaluasi_kinerja_pegawai.tahun,
+                                        evaluasi_kinerja_pegawai.id='$baris[0]' order by evaluasi_kinerja_pegawai.tahun desc,
                                         evaluasi_kinerja_pegawai.bulan desc limit 1");
                           if(empty($indexevaluasi)){
                             $indexevaluasi=0;
@@ -175,7 +175,7 @@ print isset($header)?$header:NULL;*/
 
                           $indexpencapaian= getOne("select pencapaian_kinerja.indek from pencapaian_kinerja inner join pencapaian_kinerja_pegawai 
                                                 on pencapaian_kinerja_pegawai.kode_pencapaian=pencapaian_kinerja.kode_pencapaian where 
-                                                pencapaian_kinerja_pegawai.id='$baris[0]' order by pencapaian_kinerja_pegawai.tahun,
+                                                pencapaian_kinerja_pegawai.id='$baris[0]' order by pencapaian_kinerja_pegawai.tahun desc,
                                                 pencapaian_kinerja_pegawai.bulan desc limit 1");
                           if(empty($indexpencapaian)){
                             $indexpencapaian=0;

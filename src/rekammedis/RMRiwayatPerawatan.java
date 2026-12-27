@@ -17732,7 +17732,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                                     append("</tr>").
                                                     append("<tr>").
                                                         append("<td align='right' colspan='2'>Total :</td>").
-                                                        append("<td align='center'>").append(rs2.getString("penilaian_jatuhsydney_nilai11")).append("</td>").
+                                                        append("<td align='center'>").append(rs2.getString("penilaian_jatuhsydney_totalnilai")).append("</td>").
                                                     append("</tr>").
                                                     append("<tr>").
                                                         append("<td align='center' colspan='3'>");
@@ -19288,39 +19288,39 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                             htmlContent.append("<tr>").
                                             append("<td valign='middle' align='center' rowspan='8'>").append(w).append("</td>").
                                             append("<td valign='middle' align='center' rowspan='8'>").append(rs2.getString("tanggal")).append("<br>").append(rs2.getString("nip")).append(" ").append(rs2.getString("nama")).append("</td>").
-                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_laju_respirasi").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","ORANGE").replaceAll("3","RED").replaceAll("7","BLUE")).append("' style='color:").append(rs2.getString("skor_laju_respirasi").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("3","WHITE").replaceAll("7","WHITE")).append("'>1. Laju Respirasi/Menit</td>").
-                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_laju_respirasi").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","ORANGE").replaceAll("3","RED").replaceAll("7","BLUE")).append("' style='color:").append(rs2.getString("skor_laju_respirasi").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("3","WHITE").replaceAll("7","WHITE")).append("'>").append(rs2.getString("parameter_laju_respirasi")).append("</td>").
-                                            append("<td valign='middle' align='center' bgcolor='").append(rs2.getString("skor_laju_respirasi").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","ORANGE").replaceAll("3","RED").replaceAll("7","BLUE")).append("' style='color:").append(rs2.getString("skor_laju_respirasi").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("3","WHITE").replaceAll("7","WHITE")).append("'>").append(rs2.getString("skor_laju_respirasi")).append("</td>").
+                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_laju_respirasi").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","ORANGE").replaceAll("3","RED").replaceAll("7","BLUE")).append("' style='color:").append(rs2.getString("skor_laju_respirasi").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("3","WHITE").replaceAll("7","WHITE").replaceAll("0","#323232")).append("'>1. Laju Respirasi/Menit</td>").
+                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_laju_respirasi").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","ORANGE").replaceAll("3","RED").replaceAll("7","BLUE")).append("' style='color:").append(rs2.getString("skor_laju_respirasi").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("3","WHITE").replaceAll("7","WHITE").replaceAll("0","#323232")).append("'>").append(rs2.getString("parameter_laju_respirasi")).append("</td>").
+                                            append("<td valign='middle' align='center' bgcolor='").append(rs2.getString("skor_laju_respirasi").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","ORANGE").replaceAll("3","RED").replaceAll("7","BLUE")).append("' style='color:").append(rs2.getString("skor_laju_respirasi").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("3","WHITE").replaceAll("7","WHITE").replaceAll("0","#323232")).append("'>").append(rs2.getString("skor_laju_respirasi")).append("</td>").
                                         append("</tr>").
                                         append("<tr>").
-                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_saturasi_oksigen").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","ORANGE").replaceAll("3","RED").replaceAll("7","BLUE")).append("' style='color:").append(rs2.getString("skor_saturasi_oksigen").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("3","WHITE").replaceAll("7","WHITE")).append("'>2. Saturasi Oksigen</td>").
-                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_saturasi_oksigen").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","ORANGE").replaceAll("3","RED").replaceAll("7","BLUE")).append("' style='color:").append(rs2.getString("skor_saturasi_oksigen").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("3","WHITE").replaceAll("7","WHITE")).append("'>").append(rs2.getString("parameter_saturasi_oksigen")).append("</td>").
-                                            append("<td valign='middle' align='center' bgcolor='").append(rs2.getString("skor_saturasi_oksigen").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","ORANGE").replaceAll("3","RED").replaceAll("7","BLUE")).append("' style='color:").append(rs2.getString("skor_saturasi_oksigen").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("3","WHITE").replaceAll("7","WHITE")).append("'>").append(rs2.getString("skor_saturasi_oksigen")).append("</td>").
+                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_saturasi_oksigen").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","ORANGE").replaceAll("3","RED").replaceAll("7","BLUE")).append("' style='color:").append(rs2.getString("skor_saturasi_oksigen").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("3","WHITE").replaceAll("7","WHITE").replaceAll("0","#323232")).append("'>2. Saturasi Oksigen</td>").
+                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_saturasi_oksigen").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","ORANGE").replaceAll("3","RED").replaceAll("7","BLUE")).append("' style='color:").append(rs2.getString("skor_saturasi_oksigen").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("3","WHITE").replaceAll("7","WHITE").replaceAll("0","#323232")).append("'>").append(rs2.getString("parameter_saturasi_oksigen")).append("</td>").
+                                            append("<td valign='middle' align='center' bgcolor='").append(rs2.getString("skor_saturasi_oksigen").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","ORANGE").replaceAll("3","RED").replaceAll("7","BLUE")).append("' style='color:").append(rs2.getString("skor_saturasi_oksigen").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("3","WHITE").replaceAll("7","WHITE").replaceAll("0","#323232")).append("'>").append(rs2.getString("skor_saturasi_oksigen")).append("</td>").
                                         append("</tr>").
                                         append("<tr>").
-                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_suplemen_oksigen").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","ORANGE").replaceAll("3","RED").replaceAll("7","BLUE")).append("' style='color:").append(rs2.getString("skor_suplemen_oksigen").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("3","WHITE").replaceAll("7","WHITE")).append("'>3. Suplemen Oksigen</td>").
-                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_suplemen_oksigen").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","ORANGE").replaceAll("3","RED").replaceAll("7","BLUE")).append("' style='color:").append(rs2.getString("skor_suplemen_oksigen").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("3","WHITE").replaceAll("7","WHITE")).append("'>").append(rs2.getString("parameter_suplemen_oksigen")).append("</td>").
-                                            append("<td valign='middle' align='center' bgcolor='").append(rs2.getString("skor_suplemen_oksigen").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","ORANGE").replaceAll("3","RED").replaceAll("7","BLUE")).append("' style='color:").append(rs2.getString("skor_suplemen_oksigen").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("3","WHITE").replaceAll("7","WHITE")).append("'>").append(rs2.getString("skor_suplemen_oksigen")).append("</td>").
+                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_suplemen_oksigen").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","ORANGE").replaceAll("3","RED").replaceAll("7","BLUE")).append("' style='color:").append(rs2.getString("skor_suplemen_oksigen").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("3","WHITE").replaceAll("7","WHITE").replaceAll("0","#323232")).append("'>3. Suplemen Oksigen</td>").
+                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_suplemen_oksigen").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","ORANGE").replaceAll("3","RED").replaceAll("7","BLUE")).append("' style='color:").append(rs2.getString("skor_suplemen_oksigen").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("3","WHITE").replaceAll("7","WHITE").replaceAll("0","#323232")).append("'>").append(rs2.getString("parameter_suplemen_oksigen")).append("</td>").
+                                            append("<td valign='middle' align='center' bgcolor='").append(rs2.getString("skor_suplemen_oksigen").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","ORANGE").replaceAll("3","RED").replaceAll("7","BLUE")).append("' style='color:").append(rs2.getString("skor_suplemen_oksigen").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("3","WHITE").replaceAll("7","WHITE").replaceAll("0","#323232")).append("'>").append(rs2.getString("skor_suplemen_oksigen")).append("</td>").
                                         append("</tr>").
                                         append("<tr>").
-                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_tekanan_darah_sistolik").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","ORANGE").replaceAll("3","RED").replaceAll("7","BLUE")).append("' style='color:").append(rs2.getString("skor_tekanan_darah_sistolik").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("3","WHITE").replaceAll("7","WHITE")).append("'>4. Tekanan Darah Sistolik</td>").
-                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_tekanan_darah_sistolik").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","ORANGE").replaceAll("3","RED").replaceAll("7","BLUE")).append("' style='color:").append(rs2.getString("skor_tekanan_darah_sistolik").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("3","WHITE").replaceAll("7","WHITE")).append("'>").append(rs2.getString("parameter_tekanan_darah_sistolik")).append("</td>").
-                                            append("<td valign='middle' align='center' bgcolor='").append(rs2.getString("skor_tekanan_darah_sistolik").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","ORANGE").replaceAll("3","RED").replaceAll("7","BLUE")).append("' style='color:").append(rs2.getString("skor_tekanan_darah_sistolik").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("3","WHITE").replaceAll("7","WHITE")).append("'>").append(rs2.getString("skor_tekanan_darah_sistolik")).append("</td>").
+                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_tekanan_darah_sistolik").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","ORANGE").replaceAll("3","RED").replaceAll("7","BLUE")).append("' style='color:").append(rs2.getString("skor_tekanan_darah_sistolik").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("3","WHITE").replaceAll("7","WHITE").replaceAll("0","#323232")).append("'>4. Tekanan Darah Sistolik</td>").
+                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_tekanan_darah_sistolik").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","ORANGE").replaceAll("3","RED").replaceAll("7","BLUE")).append("' style='color:").append(rs2.getString("skor_tekanan_darah_sistolik").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("3","WHITE").replaceAll("7","WHITE").replaceAll("0","#323232")).append("'>").append(rs2.getString("parameter_tekanan_darah_sistolik")).append("</td>").
+                                            append("<td valign='middle' align='center' bgcolor='").append(rs2.getString("skor_tekanan_darah_sistolik").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","ORANGE").replaceAll("3","RED").replaceAll("7","BLUE")).append("' style='color:").append(rs2.getString("skor_tekanan_darah_sistolik").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("3","WHITE").replaceAll("7","WHITE").replaceAll("0","#323232")).append("'>").append(rs2.getString("skor_tekanan_darah_sistolik")).append("</td>").
                                         append("</tr>").
                                         append("<tr>").
-                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_laju_jantung").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","ORANGE").replaceAll("3","RED").replaceAll("7","BLUE")).append("' style='color:").append(rs2.getString("skor_laju_jantung").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("3","WHITE").replaceAll("7","WHITE")).append("'>5. Laju Jatung/Menit</td>").
-                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_laju_jantung").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","ORANGE").replaceAll("3","RED").replaceAll("7","BLUE")).append("' style='color:").append(rs2.getString("skor_laju_jantung").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("3","WHITE").replaceAll("7","WHITE")).append("'>").append(rs2.getString("parameter_laju_jantung")).append("</td>").
-                                            append("<td valign='middle' align='center' bgcolor='").append(rs2.getString("skor_laju_jantung").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","ORANGE").replaceAll("3","RED").replaceAll("7","BLUE")).append("' style='color:").append(rs2.getString("skor_laju_jantung").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("3","WHITE").replaceAll("7","WHITE")).append("'>").append(rs2.getString("skor_laju_jantung")).append("</td>").
+                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_laju_jantung").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","ORANGE").replaceAll("3","RED").replaceAll("7","BLUE")).append("' style='color:").append(rs2.getString("skor_laju_jantung").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("3","WHITE").replaceAll("7","WHITE").replaceAll("0","#323232")).append("'>5. Laju Jatung/Menit</td>").
+                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_laju_jantung").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","ORANGE").replaceAll("3","RED").replaceAll("7","BLUE")).append("' style='color:").append(rs2.getString("skor_laju_jantung").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("3","WHITE").replaceAll("7","WHITE").replaceAll("0","#323232")).append("'>").append(rs2.getString("parameter_laju_jantung")).append("</td>").
+                                            append("<td valign='middle' align='center' bgcolor='").append(rs2.getString("skor_laju_jantung").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","ORANGE").replaceAll("3","RED").replaceAll("7","BLUE")).append("' style='color:").append(rs2.getString("skor_laju_jantung").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("3","WHITE").replaceAll("7","WHITE").replaceAll("0","#323232")).append("'>").append(rs2.getString("skor_laju_jantung")).append("</td>").
                                         append("</tr>").
                                         append("<tr>").
-                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_kesadaran").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","ORANGE").replaceAll("3","RED").replaceAll("7","BLUE")).append("' style='color:").append(rs2.getString("skor_kesadaran").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("3","WHITE").replaceAll("7","WHITE")).append("'>6. Kesadaran</td>").
-                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_kesadaran").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","ORANGE").replaceAll("3","RED").replaceAll("7","BLUE")).append("' style='color:").append(rs2.getString("skor_kesadaran").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("3","WHITE").replaceAll("7","WHITE")).append("'>").append(rs2.getString("parameter_kesadaran")).append("</td>").
-                                            append("<td valign='middle' align='center' bgcolor='").append(rs2.getString("skor_kesadaran").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","ORANGE").replaceAll("3","RED").replaceAll("7","BLUE")).append("' style='color:").append(rs2.getString("skor_kesadaran").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("3","WHITE").replaceAll("7","WHITE")).append("'>").append(rs2.getString("skor_kesadaran")).append("</td>").
+                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_kesadaran").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","ORANGE").replaceAll("3","RED").replaceAll("7","BLUE")).append("' style='color:").append(rs2.getString("skor_kesadaran").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("3","WHITE").replaceAll("7","WHITE").replaceAll("0","#323232")).append("'>6. Kesadaran</td>").
+                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_kesadaran").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","ORANGE").replaceAll("3","RED").replaceAll("7","BLUE")).append("' style='color:").append(rs2.getString("skor_kesadaran").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("3","WHITE").replaceAll("7","WHITE").replaceAll("0","#323232")).append("'>").append(rs2.getString("parameter_kesadaran")).append("</td>").
+                                            append("<td valign='middle' align='center' bgcolor='").append(rs2.getString("skor_kesadaran").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","ORANGE").replaceAll("3","RED").replaceAll("7","BLUE")).append("' style='color:").append(rs2.getString("skor_kesadaran").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("3","WHITE").replaceAll("7","WHITE").replaceAll("0","#323232")).append("'>").append(rs2.getString("skor_kesadaran")).append("</td>").
                                         append("</tr>").
                                         append("<tr>").
-                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_temperatur").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","ORANGE").replaceAll("3","RED").replaceAll("7","BLUE")).append("' style='color:").append(rs2.getString("skor_temperatur").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("3","WHITE").replaceAll("7","WHITE")).append("'>7. Temperatur</td>").
-                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_temperatur").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","ORANGE").replaceAll("3","RED").replaceAll("7","BLUE")).append("' style='color:").append(rs2.getString("skor_temperatur").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("3","WHITE").replaceAll("7","WHITE")).append("'>").append(rs2.getString("parameter_temperatur")).append("</td>").
-                                            append("<td valign='middle' align='center' bgcolor='").append(rs2.getString("skor_temperatur").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","ORANGE").replaceAll("3","RED").replaceAll("7","BLUE")).append("' style='color:").append(rs2.getString("skor_temperatur").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("3","WHITE").replaceAll("7","WHITE")).append("'>").append(rs2.getString("skor_temperatur")).append("</td>").
+                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_temperatur").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","ORANGE").replaceAll("3","RED").replaceAll("7","BLUE")).append("' style='color:").append(rs2.getString("skor_temperatur").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("3","WHITE").replaceAll("7","WHITE").replaceAll("0","#323232")).append("'>7. Temperatur</td>").
+                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_temperatur").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","ORANGE").replaceAll("3","RED").replaceAll("7","BLUE")).append("' style='color:").append(rs2.getString("skor_temperatur").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("3","WHITE").replaceAll("7","WHITE").replaceAll("0","#323232")).append("'>").append(rs2.getString("parameter_temperatur")).append("</td>").
+                                            append("<td valign='middle' align='center' bgcolor='").append(rs2.getString("skor_temperatur").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","ORANGE").replaceAll("3","RED").replaceAll("7","BLUE")).append("' style='color:").append(rs2.getString("skor_temperatur").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("3","WHITE").replaceAll("7","WHITE").replaceAll("0","#323232")).append("'>").append(rs2.getString("skor_temperatur")).append("</td>").
                                         append("</tr>");
                             if(Integer.parseInt(rs2.getString("skor_total"))>8){
                                 htmlContent.append("<tr>").
@@ -19402,54 +19402,54 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                             htmlContent.append("<tr>").
                                             append("<td valign='middle' align='center' rowspan='12'>").append(w).append("</td>").
                                             append("<td valign='middle' align='center' rowspan='12'>").append(rs2.getString("tanggal")).append("<br>").append(rs2.getString("nip")).append(" ").append(rs2.getString("nama")).append("</td>").
-                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_pernapasan").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor_pernapasan").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE")).append("'>1. Pernapasan</td>").
-                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_pernapasan").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor_pernapasan").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE")).append("'>").append(rs2.getString("parameter_pernapasan")).append("</td>").
-                                            append("<td valign='middle' align='center' bgcolor='").append(rs2.getString("skor_pernapasan").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor_pernapasan").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE")).append("'>").append(rs2.getString("skor_pernapasan")).append("</td>").
+                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_pernapasan").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor_pernapasan").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("0","#323232")).append("'>1. Pernapasan</td>").
+                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_pernapasan").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor_pernapasan").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("0","#323232")).append("'>").append(rs2.getString("parameter_pernapasan")).append("</td>").
+                                            append("<td valign='middle' align='center' bgcolor='").append(rs2.getString("skor_pernapasan").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor_pernapasan").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("0","#323232")).append("'>").append(rs2.getString("skor_pernapasan")).append("</td>").
                                         append("</tr>").
                                         append("<tr>").
-                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_saturasi").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor_saturasi").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE")).append("'>2. Saturasi Oksigen</td>").
-                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_saturasi").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor_saturasi").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE")).append("'>").append(rs2.getString("parameter_saturasi")).append("</td>").
-                                            append("<td valign='middle' align='center' bgcolor='").append(rs2.getString("skor_saturasi").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor_saturasi").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE")).append("'>").append(rs2.getString("skor_saturasi")).append("</td>").
+                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_saturasi").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor_saturasi").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("0","#323232")).append("'>2. Saturasi Oksigen</td>").
+                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_saturasi").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor_saturasi").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("0","#323232")).append("'>").append(rs2.getString("parameter_saturasi")).append("</td>").
+                                            append("<td valign='middle' align='center' bgcolor='").append(rs2.getString("skor_saturasi").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor_saturasi").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("0","#323232")).append("'>").append(rs2.getString("skor_saturasi")).append("</td>").
                                         append("</tr>").
                                         append("<tr>").
-                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_temperatur").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor_temperatur").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE")).append("'>3. Temperatur</td>").
-                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_temperatur").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor_temperatur").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE")).append("'>").append(rs2.getString("parameter_temperatur")).append("</td>").
-                                            append("<td valign='middle' align='center' bgcolor='").append(rs2.getString("skor_temperatur").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor_temperatur").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE")).append("'>").append(rs2.getString("skor_temperatur")).append("</td>").
+                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_temperatur").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor_temperatur").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("0","#323232")).append("'>3. Temperatur</td>").
+                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_temperatur").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor_temperatur").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("0","#323232")).append("'>").append(rs2.getString("parameter_temperatur")).append("</td>").
+                                            append("<td valign='middle' align='center' bgcolor='").append(rs2.getString("skor_temperatur").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor_temperatur").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("0","#323232")).append("'>").append(rs2.getString("skor_temperatur")).append("</td>").
                                         append("</tr>").
                                         append("<tr>").
-                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_tekanan_darah_sistole").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor_tekanan_darah_sistole").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE")).append("'>4. Tekanan Darah Sistolik</td>").
-                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_tekanan_darah_sistole").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor_tekanan_darah_sistole").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE")).append("'>").append(rs2.getString("parameter_tekanan_darah_sistole")).append("</td>").
-                                            append("<td valign='middle' align='center' bgcolor='").append(rs2.getString("skor_tekanan_darah_sistole").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor_tekanan_darah_sistole").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE")).append("'>").append(rs2.getString("skor_tekanan_darah_sistole")).append("</td>").
+                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_tekanan_darah_sistole").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor_tekanan_darah_sistole").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("0","#323232")).append("'>4. Tekanan Darah Sistolik</td>").
+                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_tekanan_darah_sistole").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor_tekanan_darah_sistole").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("0","#323232")).append("'>").append(rs2.getString("parameter_tekanan_darah_sistole")).append("</td>").
+                                            append("<td valign='middle' align='center' bgcolor='").append(rs2.getString("skor_tekanan_darah_sistole").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor_tekanan_darah_sistole").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("0","#323232")).append("'>").append(rs2.getString("skor_tekanan_darah_sistole")).append("</td>").
                                         append("</tr>").
                                         append("<tr>").
-                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_tekanan_darah_diastole").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor_tekanan_darah_diastole").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE")).append("'>5. Tekanan Darah Diastole</td>").
-                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_tekanan_darah_diastole").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor_tekanan_darah_diastole").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE")).append("'>").append(rs2.getString("parameter_tekanan_darah_diastole")).append("</td>").
-                                            append("<td valign='middle' align='center' bgcolor='").append(rs2.getString("skor_tekanan_darah_diastole").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor_tekanan_darah_diastole").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE")).append("'>").append(rs2.getString("skor_tekanan_darah_diastole")).append("</td>").
+                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_tekanan_darah_diastole").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor_tekanan_darah_diastole").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("0","#323232")).append("'>5. Tekanan Darah Diastole</td>").
+                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_tekanan_darah_diastole").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor_tekanan_darah_diastole").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("0","#323232")).append("'>").append(rs2.getString("parameter_tekanan_darah_diastole")).append("</td>").
+                                            append("<td valign='middle' align='center' bgcolor='").append(rs2.getString("skor_tekanan_darah_diastole").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor_tekanan_darah_diastole").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("0","#323232")).append("'>").append(rs2.getString("skor_tekanan_darah_diastole")).append("</td>").
                                         append("</tr>").
                                         append("<tr>").
-                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_denyut_jantung").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor_denyut_jantung").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE")).append("'>6. Denyut Jantung</td>").
-                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_denyut_jantung").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor_denyut_jantung").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE")).append("'>").append(rs2.getString("parameter_denyut_jantung")).append("</td>").
-                                            append("<td valign='middle' align='center' bgcolor='").append(rs2.getString("skor_denyut_jantung").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor_denyut_jantung").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE")).append("'>").append(rs2.getString("skor_denyut_jantung")).append("</td>").
+                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_denyut_jantung").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor_denyut_jantung").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("0","#323232")).append("'>6. Denyut Jantung</td>").
+                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_denyut_jantung").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor_denyut_jantung").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("0","#323232")).append("'>").append(rs2.getString("parameter_denyut_jantung")).append("</td>").
+                                            append("<td valign='middle' align='center' bgcolor='").append(rs2.getString("skor_denyut_jantung").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor_denyut_jantung").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("0","#323232")).append("'>").append(rs2.getString("skor_denyut_jantung")).append("</td>").
                                         append("</tr>").
                                         append("<tr>").
-                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_kesadaran").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor_temperatur").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE")).append("'>7. Kesadaran</td>").
-                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_kesadaran").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor_temperatur").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE")).append("'>").append(rs2.getString("parameter_kesadaran")).append("</td>").
-                                            append("<td valign='middle' align='center' bgcolor='").append(rs2.getString("skor_kesadaran").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor_kesadaran").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE")).append("'>").append(rs2.getString("skor_kesadaran")).append("</td>").
+                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_kesadaran").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor_kesadaran").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("0","#323232")).append("'>7. Kesadaran</td>").
+                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_kesadaran").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor_kesadaran").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("0","#323232")).append("'>").append(rs2.getString("parameter_kesadaran")).append("</td>").
+                                            append("<td valign='middle' align='center' bgcolor='").append(rs2.getString("skor_kesadaran").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor_kesadaran").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("0","#323232")).append("'>").append(rs2.getString("skor_kesadaran")).append("</td>").
                                         append("</tr>").
                                         append("<tr>").
-                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_ketuban").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor_ketuban").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE")).append("'>8. Bau Cairan Ketuban</td>").
-                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_ketuban").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor_ketuban").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE")).append("'>").append(rs2.getString("parameter_ketuban")).append("</td>").
-                                            append("<td valign='middle' align='center' bgcolor='").append(rs2.getString("skor_ketuban").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor_ketuban").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE")).append("'>").append(rs2.getString("skor_ketuban")).append("</td>").
+                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_ketuban").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor_ketuban").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("0","#323232")).append("'>8. Bau Cairan Ketuban</td>").
+                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_ketuban").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor_ketuban").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("0","#323232")).append("'>").append(rs2.getString("parameter_ketuban")).append("</td>").
+                                            append("<td valign='middle' align='center' bgcolor='").append(rs2.getString("skor_ketuban").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor_ketuban").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("0","#323232")).append("'>").append(rs2.getString("skor_ketuban")).append("</td>").
                                         append("</tr>").
                                         append("<tr>").
-                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_discharge").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor_temperatur").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE")).append("'>9. Discharge / Locia</td>").
-                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_discharge").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor_temperatur").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE")).append("'>").append(rs2.getString("parameter_discharge")).append("</td>").
-                                            append("<td valign='middle' align='center' bgcolor='").append(rs2.getString("skor_discharge").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor_discharge").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE")).append("'>").append(rs2.getString("skor_discharge")).append("</td>").
+                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_discharge").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor_discharge").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("0","#323232")).append("'>9. Discharge / Locia</td>").
+                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_discharge").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor_discharge").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("0","#323232")).append("'>").append(rs2.getString("parameter_discharge")).append("</td>").
+                                            append("<td valign='middle' align='center' bgcolor='").append(rs2.getString("skor_discharge").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor_discharge").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("0","#323232")).append("'>").append(rs2.getString("skor_discharge")).append("</td>").
                                         append("</tr>").
                                         append("<tr>").
-                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_proteinuria").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor_proteinuria").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE")).append("'>10. Proteinuria</td>").
-                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_proteinuria").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor_proteinuria").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE")).append("'>").append(rs2.getString("parameter_proteinuria")).append("</td>").
-                                            append("<td valign='middle' align='center' bgcolor='").append(rs2.getString("skor_proteinuria").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor_proteinuria").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE")).append("'>").append(rs2.getString("skor_proteinuria")).append("</td>").
+                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_proteinuria").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor_proteinuria").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("0","#323232")).append("'>10. Proteinuria</td>").
+                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor_proteinuria").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor_proteinuria").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("0","#323232")).append("'>").append(rs2.getString("parameter_proteinuria")).append("</td>").
+                                            append("<td valign='middle' align='center' bgcolor='").append(rs2.getString("skor_proteinuria").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor_proteinuria").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("0","#323232")).append("'>").append(rs2.getString("skor_proteinuria")).append("</td>").
                                         append("</tr>");
                             if(Integer.parseInt(rs2.getString("skor_total"))>=7){
                                 htmlContent.append("<tr>").
@@ -19524,44 +19524,44 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                             htmlContent.append("<tr>").
                                             append("<td valign='middle' align='center' rowspan='10'>").append(w).append("</td>").
                                             append("<td valign='middle' align='center' rowspan='10'>").append(rs2.getString("tanggal")).append("<br>").append(rs2.getString("nip")).append(" ").append(rs2.getString("nama")).append("</td>").
-                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor1").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor1").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE")).append("'>1. Pernapasan</td>").
-                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor1").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor1").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE")).append("'>").append(rs2.getString("parameter1")).append("</td>").
-                                            append("<td valign='middle' align='center' bgcolor='").append(rs2.getString("skor1").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor1").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE")).append("'>").append(rs2.getString("skor1")).append("</td>").
+                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor1").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor1").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("0","#323232")).append("'>1. Pernapasan</td>").
+                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor1").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor1").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("0","#323232")).append("'>").append(rs2.getString("parameter1")).append("</td>").
+                                            append("<td valign='middle' align='center' bgcolor='").append(rs2.getString("skor1").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor1").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("0","#323232")).append("'>").append(rs2.getString("skor1")).append("</td>").
                                         append("</tr>").
                                         append("<tr>").
-                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor2").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor2").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE")).append("'>2. Saturasi Oksigen</td>").
-                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor2").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor2").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE")).append("'>").append(rs2.getString("parameter2")).append("</td>").
-                                            append("<td valign='middle' align='center' bgcolor='").append(rs2.getString("skor2").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor2").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE")).append("'>").append(rs2.getString("skor2")).append("</td>").
+                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor2").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor2").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("0","#323232")).append("'>2. Saturasi Oksigen</td>").
+                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor2").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor2").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("0","#323232")).append("'>").append(rs2.getString("parameter2")).append("</td>").
+                                            append("<td valign='middle' align='center' bgcolor='").append(rs2.getString("skor2").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor2").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("0","#323232")).append("'>").append(rs2.getString("skor2")).append("</td>").
                                         append("</tr>").
                                         append("<tr>").
-                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor3").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor3").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE")).append("'>3. Penggunaan O2</td>").
-                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor3").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor3").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE")).append("'>").append(rs2.getString("parameter3")).append("</td>").
-                                            append("<td valign='middle' align='center' bgcolor='").append(rs2.getString("skor3").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor3").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE")).append("'>").append(rs2.getString("skor3")).append("</td>").
+                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor3").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor3").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("0","#323232")).append("'>3. Penggunaan O2</td>").
+                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor3").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor3").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("0","#323232")).append("'>").append(rs2.getString("parameter3")).append("</td>").
+                                            append("<td valign='middle' align='center' bgcolor='").append(rs2.getString("skor3").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor3").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("0","#323232")).append("'>").append(rs2.getString("skor3")).append("</td>").
                                         append("</tr>").
                                         append("<tr>").
-                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor4").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor4").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE")).append("'>4. Denyut Jantung</td>").
-                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor4").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor4").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE")).append("'>").append(rs2.getString("parameter4")).append("</td>").
-                                            append("<td valign='middle' align='center' bgcolor='").append(rs2.getString("skor4").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor4").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE")).append("'>").append(rs2.getString("skor4")).append("</td>").
+                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor4").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor4").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("0","#323232")).append("'>4. Denyut Jantung</td>").
+                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor4").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor4").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("0","#323232")).append("'>").append(rs2.getString("parameter4")).append("</td>").
+                                            append("<td valign='middle' align='center' bgcolor='").append(rs2.getString("skor4").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor4").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("0","#323232")).append("'>").append(rs2.getString("skor4")).append("</td>").
                                         append("</tr>").
                                         append("<tr>").
-                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor5").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor5").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE")).append("'>5. Retraksi Dada</td>").
-                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor5").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor5").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE")).append("'>").append(rs2.getString("parameter5")).append("</td>").
-                                            append("<td valign='middle' align='center' bgcolor='").append(rs2.getString("skor5").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor5").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE")).append("'>").append(rs2.getString("skor5")).append("</td>").
+                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor5").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor5").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("0","#323232")).append("'>5. Retraksi Dada</td>").
+                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor5").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor5").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("0","#323232")).append("'>").append(rs2.getString("parameter5")).append("</td>").
+                                            append("<td valign='middle' align='center' bgcolor='").append(rs2.getString("skor5").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor5").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("0","#323232")).append("'>").append(rs2.getString("skor5")).append("</td>").
                                         append("</tr>").
                                         append("<tr>").
-                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor6").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor6").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE")).append("'>6. CRT</td>").
-                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor6").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor6").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE")).append("'>").append(rs2.getString("parameter6")).append("</td>").
-                                            append("<td valign='middle' align='center' bgcolor='").append(rs2.getString("skor6").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor6").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE")).append("'>").append(rs2.getString("skor6")).append("</td>").
+                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor6").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor6").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("0","#323232")).append("'>6. CRT</td>").
+                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor6").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor6").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("0","#323232")).append("'>").append(rs2.getString("parameter6")).append("</td>").
+                                            append("<td valign='middle' align='center' bgcolor='").append(rs2.getString("skor6").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor6").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("0","#323232")).append("'>").append(rs2.getString("skor6")).append("</td>").
                                         append("</tr>").
                                         append("<tr>").
-                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor7").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor7").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE")).append("'>7. Suhu</td>").
-                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor7").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor7").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE")).append("'>").append(rs2.getString("parameter7")).append("</td>").
-                                            append("<td valign='middle' align='center' bgcolor='").append(rs2.getString("skor7").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor7").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE")).append("'>").append(rs2.getString("skor7")).append("</td>").
+                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor7").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor7").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("0","#323232")).append("'>7. Suhu</td>").
+                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor7").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor7").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("0","#323232")).append("'>").append(rs2.getString("parameter7")).append("</td>").
+                                            append("<td valign='middle' align='center' bgcolor='").append(rs2.getString("skor7").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor7").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("0","#323232")).append("'>").append(rs2.getString("skor7")).append("</td>").
                                         append("</tr>").
                                         append("<tr>").
-                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor8").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor8").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE")).append("'>8. Warna Kulit</td>").
-                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor8").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor8").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE")).append("'>").append(rs2.getString("parameter8")).append("</td>").
-                                            append("<td valign='middle' align='center' bgcolor='").append(rs2.getString("skor8").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor8").replaceAll("0","#323232").replaceAll("1","GREEN").replaceAll("2","WHITE")).append("'>").append(rs2.getString("skor8")).append("</td>").
+                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor8").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor8").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("0","#323232")).append("'>8. Warna Kulit</td>").
+                                            append("<td valign='middle' bgcolor='").append(rs2.getString("skor8").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor8").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("0","#323232")).append("'>").append(rs2.getString("parameter8")).append("</td>").
+                                            append("<td valign='middle' align='center' bgcolor='").append(rs2.getString("skor8").replaceAll("0","WHITE").replaceAll("1","YELLOW").replaceAll("2","RED")).append("' style='color:").append(rs2.getString("skor8").replaceAll("1","GREEN").replaceAll("2","WHITE").replaceAll("0","#323232")).append("'>").append(rs2.getString("skor8")).append("</td>").
                                         append("</tr>");
                             if(Integer.parseInt(rs2.getString("skor_total"))>6){
                                 htmlContent.append("<tr>").
@@ -30977,8 +30977,8 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                                                 append("<tr>").
                                                                     append("<td valign='middle'>Frekuensi napas</td>").
                                                                     append("<td align='center' valign='middle'>&lt; 60</td>").
-                                                                    append("<td align='center' valign='middle'>&gt; 60 - 80</td>").
-                                                                    append("<td align='center' valign='middle'>&lt; 80</td>").
+                                                                    append("<td align='center' valign='middle'>60 - 80</td>").
+                                                                    append("<td align='center' valign='middle'>&gt; 80</td>").
                                                                     append("<td align='center' valign='middle'>").append(rs2.getString("nilai_frekuensi_napas")).append("</td>").
                                                                 append("</tr>").
                                                                 append("<tr>").
@@ -30994,13 +30994,6 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                                                     append("<td align='center' valign='middle'>Hilang Dengan O2</td>").
                                                                     append("<td align='center' valign='middle'>Tidak Hilang Dengan O2</td>").
                                                                     append("<td align='center' valign='middle'>").append(rs2.getString("nilai_sianosis")).append("</td>").
-                                                                append("</tr>").
-                                                                append("<tr>").
-                                                                    append("<td valign='middle'>Jalan Masuk Udara</td>").
-                                                                    append("<td align='center' valign='middle'>Baik</td>").
-                                                                    append("<td align='center' valign='middle'>Penurunan Ringan Udara Masuk</td>").
-                                                                    append("<td align='center' valign='middle'>Tidak Ada Udara Masuk</td>").
-                                                                    append("<td align='center' valign='middle'>").append(rs2.getString("nilai_jalan_masuk_udara")).append("</td>").
                                                                 append("</tr>").
                                                                 append("<tr>").
                                                                     append("<td valign='middle'>Jalan Masuk Udara</td>").
@@ -31559,7 +31552,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                                     append("<tr>").
                                                         append("<td valign='top' width='14%' border='0'>Penunjang</td>").
                                                         append("<td valign='top' width='1%' border='0'>:</td>").
-                                                        append("<td valign='top' width='35%' border='0'>").append(rs2.getString("penunjang").replaceAll("12","12. HEMODIALISA").replaceAll("11","11. MRI").replaceAll("10","10. Lain-Lain").replaceAll("9","9. Farmasi").replaceAll("8","8. USG").replaceAll("7","7. Laboratorium").replaceAll("6","6. Pelayanan Gigi").replaceAll("5","5. Transfusi Darah").replaceAll("4","4. Rehabilitasi Psikososial").replaceAll("3","3. Rehabilitasi Medik").replaceAll("2","2. Kemoterapi").replaceAll("1","1. Radioterapi")).append("</td>").
+                                                        append("<td valign='top' width='35%' border='0'>").append(rs2.getString("penunjang").replaceAll("^12$","12. HEMODIALISA").replaceAll("^11$","11. MRI").replaceAll("^10$","10. Lain-Lain").replaceAll("^9$","9. Farmasi").replaceAll("^8$","8. USG").replaceAll("^7$","7. Laboratorium").replaceAll("^6$","6. Pelayanan Gigi").replaceAll("^5$","5. Transfusi Darah").replaceAll("^4$","4. Rehabilitasi Psikososial").replaceAll("^3$","3. Rehabilitasi Medik").replaceAll("^2$","2. Kemoterapi").replaceAll("^1$","1. Radioterapi")).append("</td>").
                                                         append("<td valign='top' width='14%' border='0'>Asesmen Pelayanan</td>").
                                                         append("<td valign='top' width='1%' border='0'>:</td>").
                                                         append("<td valign='top' width='35%' border='0'>").append(rs2.getString("asesmenpelayanan").replaceAll("1","1. Poli spesialis tidak tersedia pada hari sebelumnya").replaceAll("2","2. Jam Poli telah berakhir pada hari sebelumnya").replaceAll("3","3. Spesialis yang dimaksud tidak praktek pada hari sebelumnya").replaceAll("4","4. Atas Instruksi RS").replaceAll("5","5. Tujuan Kontrol")).append("</td>").
@@ -39202,14 +39195,14 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                                 append("III. PENGKAJIAN FUNGSI").
                                                 append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                     append("<tr>").
-                                                        append("<td width='25%' border='0'>Aktivitas Sehari-hari : ").append(rs2.getString("aktivitas_sehari_hari")).append("</td>").
-                                                        append("<td width='25%' border='0'>Berjalan : ").append(rs2.getString("berjalan")).append("</td>").
+                                                        append("<td width='30%' border='0'>Aktivitas Sehari-hari : ").append(rs2.getString("aktivitas_sehari_hari")).append("</td>").
+                                                        append("<td width='20%' border='0'>Berjalan : ").append(rs2.getString("berjalan")).append("</td>").
                                                         append("<td width='30%' border='0'>Pendengaran : ").append(rs2.getString("pendengaran")).append("</td>").
                                                         append("<td width='20%' border='0'>Penglihatan : ").append(rs2.getString("penglihatan")).append("</td>").
                                                     append("</tr>").
                                                     append("<tr>").
-                                                        append("<td width='25%' border='0'>Penciuman : ").append(rs2.getString("penciuman")).append("</td>").
-                                                        append("<td width='75%' colspan='3' border='0'>Kognitif : ").append(rs2.getString("kognitif")).append("</td>").
+                                                        append("<td width='30%' border='0'>Penciuman : ").append(rs2.getString("penciuman")).append("</td>").
+                                                        append("<td width='70%' colspan='3' border='0'>Kognitif : ").append(rs2.getString("kognitif")).append("</td>").
                                                     append("</tr>").
                                                 append("</table>").
                                             append("</td>").
@@ -39219,21 +39212,21 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                                 append("IV. PSIKOLOGIS, SOSIAL, SPIRITUAL DAN EKONOMI").
                                                 append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                     append("<tr>").
-                                                        append("<td width='25%' border='0'>Tinggal Dengan : ").append(rs2.getString("tinggal_dengan")).append((rs2.getString("keterangan_tinggal_dengan").equals("")?"":", "+rs2.getString("keterangan_tinggal_dengan"))).append("</td>").
-                                                        append("<td width='25%' border='0'>Hubungan Dengan Keluarga : ").append(rs2.getString("hubungan_keluarga")).append("</td>").
-                                                        append("<td width='25%' border='0'>Agama : ").append(Agama.getText()).append("</td>").
-                                                        append("<td width='25%' border='0'>Status Psikologis : ").append(rs2.getString("status_psikologis")).append((rs2.getString("keterangan_psikologis").equals("")?"":", "+rs2.getString("keterangan_psikologis"))).append("</td>").
+                                                        append("<td width='30%' border='0'>Tinggal Dengan : ").append(rs2.getString("tinggal_dengan")).append((rs2.getString("keterangan_tinggal_dengan").equals("")?"":", "+rs2.getString("keterangan_tinggal_dengan"))).append("</td>").
+                                                        append("<td width='30%' border='0'>Hubungan Dengan Keluarga : ").append(rs2.getString("hubungan_keluarga")).append("</td>").
+                                                        append("<td width='20%' border='0'>Agama : ").append(Agama.getText()).append("</td>").
+                                                        append("<td width='20%' border='0'>Status Psikologis : ").append(rs2.getString("status_psikologis")).append((rs2.getString("keterangan_psikologis").equals("")?"":", "+rs2.getString("keterangan_psikologis"))).append("</td>").
                                                     append("</tr>").
                                                     append("<tr>").
-                                                        append("<td width='25%' border='0'>Kebutuhan Spiritual/Ibadah : ").append(rs2.getString("kebutuhan_spiritual")).append((rs2.getString("keterangan_kebutuhan_spiritual").equals("")?"":", "+rs2.getString("keterangan_kebutuhan_spiritual"))).append("</td>").
-                                                        append("<td width='25%' border='0'>Nilai/Kepercayaan Perawatan : ").append(rs2.getString("nilai_kepercayaan")).append((rs2.getString("keterangan_nilai_kepercayaan").equals("")?"":", "+rs2.getString("keterangan_nilai_kepercayaan"))).append("</td>").
-                                                        append("<td width='25%' border='0'>Pekerjaan : ").append(Pekerjaan.getText()).append("</td>").
-                                                        append("<td width='25%' border='0'>Cara Bayar : ").append(rs.getString("png_jawab")).append("</td>").
+                                                        append("<td width='30%' border='0'>Kebutuhan Spiritual/Ibadah : ").append(rs2.getString("kebutuhan_spiritual")).append((rs2.getString("keterangan_kebutuhan_spiritual").equals("")?"":", "+rs2.getString("keterangan_kebutuhan_spiritual"))).append("</td>").
+                                                        append("<td width='30%' border='0'>Nilai/Kepercayaan Perawatan : ").append(rs2.getString("nilai_kepercayaan")).append((rs2.getString("keterangan_nilai_kepercayaan").equals("")?"":", "+rs2.getString("keterangan_nilai_kepercayaan"))).append("</td>").
+                                                        append("<td width='20%' border='0'>Pekerjaan : ").append(Pekerjaan.getText()).append("</td>").
+                                                        append("<td width='20%' border='0'>Cara Bayar : ").append(rs.getString("png_jawab")).append("</td>").
                                                     append("</tr>").
                                                     append("<tr>").
-                                                        append("<td width='25%' border='0'>Kendala Biaya : ").append(rs2.getString("kendala_biaya")).append((rs2.getString("keterangan_kendala_biaya").equals("")?"":", "+rs2.getString("keterangan_kendala_biaya"))).append("</td>").
-                                                        append("<td width='25%' border='0'>Personal Hygiene : ").append(rs2.getString("personal_hygiene")).append("</td>").
-                                                        append("<td width='50%' colspan='2' border='0'>Kebutuhan Tidur : ").append(rs2.getString("kebutuhan_tidur")).append("</td>").
+                                                        append("<td width='30%' border='0'>Kendala Biaya : ").append(rs2.getString("kendala_biaya")).append((rs2.getString("keterangan_kendala_biaya").equals("")?"":", "+rs2.getString("keterangan_kendala_biaya"))).append("</td>").
+                                                        append("<td width='30%' border='0'>Personal Hygiene : ").append(rs2.getString("personal_hygiene")).append("</td>").
+                                                        append("<td width='40%' colspan='2' border='0'>Kebutuhan Tidur : ").append(rs2.getString("kebutuhan_tidur")).append("</td>").
                                                     append("</tr>").
                                                 append("</table>").
                                             append("</td>").
@@ -39260,9 +39253,9 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                                 append("VI. KEBUTUHAN EDUKASI DAN KOMUNIKASI").
                                                 append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                     append("<tr>").
-                                                        append("<td width='25%' border='0'>Bicara : ").append(rs2.getString("bicara")).append((rs2.getString("keterangan_bicara").equals("")?"":", "+rs2.getString("keterangan_bicara"))).append("</td>").
+                                                        append("<td width='50%' colspan='2' border='0'>Bicara : ").append(rs2.getString("bicara")).append((rs2.getString("keterangan_bicara").equals("")?"":", "+rs2.getString("keterangan_bicara"))).append("</td>").
                                                         append("<td width='25%' border='0'>Bahasa Sehari-hari : ").append(Bahasa.getText()).append(", ").append(rs2.getString("bahasa_aktif_pasif")).append("</td>").
-                                                        append("<td width='50%' colspan='2' border='0'>Bahasa Isyarat : ").append(rs2.getString("bahasa_isyarat")).append("</td>").
+                                                        append("<td width='25%' border='0'>Bahasa Isyarat : ").append(rs2.getString("bahasa_isyarat")).append("</td>").
                                                     append("</tr>").
                                                     append("<tr>").
                                                         append("<td width='50%' colspan='2' border='0'>Perlu Penerjemah : ").append(rs2.getString("perlu_penerjemah")).append((rs2.getString("bahasa_penerjemah").equals("")?"":", "+rs2.getString("bahasa_penerjemah"))).append("</td>").
@@ -39329,38 +39322,48 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                             append("<td valign='top'>").
                                                 append("VII. RISIKO JATUH (SKALA MORSE)").
                                                 append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
+                                                    append("<tr class='isi'>").
+                                                        append("<td width='50%' bgcolor='#FFFAF8' align='center'>Faktor Resiko</td>").
+                                                        append("<td width='40%' bgcolor='#FFFAF8' align='center'>Skala</td>").
+                                                        append("<td width='10%' bgcolor='#FFFAF8' align='center'>Poin</td>").
+                                                    append("</tr>").
                                                     append("<tr>").
-                                                        append("<td width='100%' border='0'>").
-                                                            append("<table width='99%' border='0' align='right' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
-                                                                append("<tr>").
-                                                                    append("<td width='50%' border='0'>1. Riwayat Jatuh : ").append(rs2.getString("morse_skala1")).append("</td>").
-                                                                    append("<td width='50%' border='0'>Nilai : ").append(rs2.getString("morse_nilai1")).append("</td>").
-                                                                append("</tr>").
-                                                                append("<tr>").
-                                                                    append("<td width='50%' border='0'>2. Diagnosis Sekunder (&ge; 2 Diagnosis Medis) : ").append(rs2.getString("morse_skala2")).append("</td>").
-                                                                    append("<td width='50%' border='0'>Nilai : ").append(rs2.getString("morse_nilai2")).append("</td>").
-                                                                append("</tr>").
-                                                                append("<tr>").
-                                                                    append("<td width='50%' border='0'>3. Alat Bantu : ").append(rs2.getString("morse_skala3")).append("</td>").
-                                                                    append("<td width='50%' border='0'>Nilai : ").append(rs2.getString("morse_nilai3")).append("</td>").
-                                                                append("</tr>").
-                                                                append("<tr>").
-                                                                    append("<td width='50%' border='0'>4. Terpasang Infus : ").append(rs2.getString("morse_skala4")).append("</td>").
-                                                                    append("<td width='50%' border='0'>Nilai : ").append(rs2.getString("morse_nilai4")).append("</td>").
-                                                                append("</tr>").
-                                                                append("<tr>").
-                                                                    append("<td width='50%' border='0'>5. Gaya Berjalan : ").append(rs2.getString("morse_skala5")).append("</td>").
-                                                                    append("<td width='50%' border='0'>Nilai : ").append(rs2.getString("morse_nilai5")).append("</td>").
-                                                                append("</tr>").
-                                                                append("<tr>").
-                                                                    append("<td width='50%' border='0'>6. Status Mental : ").append(rs2.getString("morse_skala6")).append("</td>").
-                                                                    append("<td width='50%' border='0'>Nilai : ").append(rs2.getString("morse_nilai6")).append("</td>").
-                                                                append("</tr>").
-                                                                append("<tr>").
-                                                                    append("<td width='50%' border='0'>Total Skor : ").append(rs2.getString("morse_total")).append("</td>").
-                                                                    append("<td width='50%' border='0'>Kategori : ").append((rs2.getInt("morse_total")>=45?"Risiko Tinggi":(rs2.getInt("morse_total")>=25?"Risiko Sedang":"Risiko Rendah"))).append("</td>").
-                                                                append("</tr>").
-                                                            append("</table>").
+                                                        append("<td>1. Riwayat Jatuh</td>").
+                                                        append("<td align='center'>").append(rs2.getString("morse_skala1")).append("</td>").
+                                                        append("<td align='center'>").append(rs2.getString("morse_nilai1")).append("</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td>2. Diagnosis Sekunder (≥ 2 Diagnosis Medis)</td>").
+                                                        append("<td align='center'>").append(rs2.getString("morse_skala2")).append("</td>").
+                                                        append("<td align='center'>").append(rs2.getString("morse_nilai2")).append("</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td>3. Alat Bantu</td>").
+                                                        append("<td align='center'>").append(rs2.getString("morse_skala3")).append("</td>").
+                                                        append("<td align='center'>").append(rs2.getString("morse_nilai3")).append("</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td>4. Terpasang Infus</td>").
+                                                        append("<td align='center'>").append(rs2.getString("morse_skala4")).append("</td>").
+                                                        append("<td align='center'>").append(rs2.getString("morse_nilai4")).append("</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td>5. Gaya Berjalan</td>").
+                                                        append("<td align='center'>").append(rs2.getString("morse_skala5")).append("</td>").
+                                                        append("<td align='center'>").append(rs2.getString("morse_nilai5")).append("</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td>6. Status Mental</td>").
+                                                        append("<td align='center'>").append(rs2.getString("morse_skala6")).append("</td>").
+                                                        append("<td align='center'>").append(rs2.getString("morse_nilai6")).append("</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td align='right' colspan='2'>Total :</td>").
+                                                        append("<td align='center'>").append(rs2.getString("morse_total")).append("</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td align='center' colspan='3'>").
+                                                            append("Tingkat Resiko : ").append((rs2.getInt("morse_total")>=45?"Risiko Tinggi (> 45), Tindakan : Intervensi pencegahan risiko jatuh standar dan Intervensi risiko jatuh tinggi":(rs2.getInt("morse_total")>=25?"Risiko Sedang (25-44), Tindakan : Intervensi pencegahan risiko jatuh standar":"Risiko Rendah (0-24), Tindakan : Intervensi pencegahan risiko jatuh standar"))).
                                                         append("</td>").
                                                     append("</tr>").
                                                 append("</table>").
@@ -39378,27 +39381,31 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                 if(rs3.next()){
                                     do{
                                         htmlContent.append("<tr>").
-                                                        append("<td width='100%' colspan='4' border='0'>Skrining Gizi Dewasa (MST) : ").
-                                                            append("<table width='99%' border='0' align='right' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
-                                                                append("<tr>").
-                                                                    append("<td width='50%' border='0'>1. Apakah ada penurunan BB yang tidak diinginkan selama 6 bulan terakhir ? ").append(rs3.getString("mst_skala1")).append("</td>").
-                                                                    append("<td width='50%' border='0'>Skor : ").append(rs3.getString("mst_nilai1")).append("</td>").
-                                                                append("</tr>").
-                                                                append("<tr>").
-                                                                    append("<td width='50%' border='0'>2. Apakah asupan makan berkurang karena tidak nafsu makan ? ").append(rs3.getString("mst_skala2")).append("</td>").
-                                                                    append("<td width='50%' border='0'>Skor : ").append(rs3.getString("mst_nilai2")).append("</td>").
-                                                                append("</tr>").
-                                                                append("<tr>").
-                                                                    append("<td width='50%' border='0'>Total Skor : ").append(rs3.getString("mst_total")).append("</td>").
-                                                                    append("<td width='50%' border='0'>Kategori : ").append((rs3.getInt("mst_total")>=2?"Berisiko Malnutrisi, Rujuk Ahli Gizi":"Tidak Berisiko Malnutrisi")).append("</td>").
-                                                                append("</tr>").
-                                                            append("</table>").
-                                                        append("</td>").
+                                                        append("<td valign='top' align='left' colspan='4' border='0'>Skrining Gizi Dewasa (MST) : </td>").
                                                     append("</tr>").
                                                     append("<tr>").
-                                                        append("<td width='100%' colspan='4' border='0'>").
-                                                            append("Pasien dengan diagnosis khusus : ").append(rs3.getString("diagnosis_khusus_gizi")).append((rs3.getString("keterangan_diagnosis_khusus_gizi").equals("")?"":", "+rs3.getString("keterangan_diagnosis_khusus_gizi"))).
-                                                        append("</td>").
+                                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='5%'>No</td>").
+                                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='55%'>Parameter</td>").
+                                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='40%' colspan='2'>Nilai</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td valign='top' align='center'>1</td>").
+                                                        append("<td valign='top'>Apakah ada penurunan BB yang tidak diinginkan selama 6 bulan terakhir ?</td>").
+                                                        append("<td valign='top' align='center' width='35%'>").append(rs3.getString("mst_skala1")).append("</td>").
+                                                        append("<td valign='top' align='right' width='5%'>").append(rs3.getString("mst_nilai1")).append("&nbsp;&nbsp;</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td valign='top' align='center'>2</td>").
+                                                        append("<td valign='top'>Apakah asupan makan berkurang karena tidak nafsu makan ?</td>").
+                                                        append("<td valign='top' align='center' width='35%'>").append(rs3.getString("mst_skala2")).append("</td>").
+                                                        append("<td valign='top' align='right' width='5%'>").append(rs3.getString("mst_nilai2")).append("&nbsp;&nbsp;</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td valign='top' align='left' colspan='2'>Kategori : ").append((rs3.getInt("mst_total")>=2?"Berisiko Malnutrisi, Rujuk Ahli Gizi":"Tidak Berisiko Malnutrisi")).append("</td>").
+                                                        append("<td valign='top' align='right' colspan='2'>Total Skor : ").append(rs3.getString("mst_total")).append("&nbsp;&nbsp;</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td valign='top' align='left' colspan='4' border='0'>Pasien dengan diagnosis khusus : ").append(rs3.getString("diagnosis_khusus_gizi")).append((rs3.getString("keterangan_diagnosis_khusus_gizi").equals("")?"":", "+rs3.getString("keterangan_diagnosis_khusus_gizi"))).append("</td>").
                                                     append("</tr>");
                                     }while(rs3.next());
                                 }
@@ -39419,43 +39426,55 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                 if(rs3.next()){
                                     do{
                                         htmlContent.append("<tr>").
-                                                        append("<td width='100%' colspan='4' border='0'>Skrining Gizi Geriatri (MNA-SF) : ").
-                                                            append("<table width='99%' border='0' align='right' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
-                                                                append("<tr>").
-                                                                    append("<td width='50%' border='0'>1. Apakah asupan makan berkurang selama 3 bulan terakhir ? ").append(rs3.getString("mna_skala1")).append("</td>").
-                                                                    append("<td width='50%' border='0'>Skor : ").append(rs3.getString("mna_nilai1")).append("</td>").
-                                                                append("</tr>").
-                                                                append("<tr>").
-                                                                    append("<td width='50%' border='0'>2. Penurunan berat badan selama 3 bulan terakhir : ").append(rs3.getString("mna_skala2")).append("</td>").
-                                                                    append("<td width='50%' border='0'>Skor : ").append(rs3.getString("mna_nilai2")).append("</td>").
-                                                                append("</tr>").
-                                                                append("<tr>").
-                                                                    append("<td width='50%' border='0'>3. Mobilitas : ").append(rs3.getString("mna_skala3")).append("</td>").
-                                                                    append("<td width='50%' border='0'>Skor : ").append(rs3.getString("mna_nilai3")).append("</td>").
-                                                                append("</tr>").
-                                                                append("<tr>").
-                                                                    append("<td width='50%' border='0'>4. Menderita tekanan psikologis atau penyakit berat dalam 3 bulan terakhir : ").append(rs3.getString("mna_skala4")).append("</td>").
-                                                                    append("<td width='50%' border='0'>Skor : ").append(rs3.getString("mna_nilai4")).append("</td>").
-                                                                append("</tr>").
-                                                                append("<tr>").
-                                                                    append("<td width='50%' border='0'>5. Gangguan neuropsikologis : ").append(rs3.getString("mna_skala5")).append("</td>").
-                                                                    append("<td width='50%' border='0'>Skor : ").append(rs3.getString("mna_nilai5")).append("</td>").
-                                                                append("</tr>").
-                                                                append("<tr>").
-                                                                    append("<td width='50%' border='0'>6. Indeks Masa Tubuh (IMT)/Lingkar betis : ").append(rs3.getString("mna_skala6")).append("</td>").
-                                                                    append("<td width='50%' border='0'>Skor : ").append(rs3.getString("mna_nilai6")).append("</td>").
-                                                                append("</tr>").
-                                                                append("<tr>").
-                                                                    append("<td width='50%' border='0'>Total Skor : ").append(rs3.getString("mna_total")).append("</td>").
-                                                                    append("<td width='50%' border='0'>Kategori : ").append((rs3.getInt("mna_total")>=12?"Status Gizi Normal":(rs3.getInt("mna_total")>=8?"Berisiko Malnutrisi":"Malnutrisi"))).append("</td>").
-                                                                append("</tr>").
-                                                            append("</table>").
-                                                        append("</td>").
+                                                        append("<td valign='top' align='left' colspan='4' border='0'>Skrining Gizi Geriatri (MNA-SF) : </td>").
                                                     append("</tr>").
                                                     append("<tr>").
-                                                        append("<td width='100%' colspan='4' border='0'>").
-                                                            append("Pasien dengan diagnosis khusus : ").append(rs3.getString("diagnosis_khusus_gizi")).append((rs3.getString("keterangan_diagnosis_khusus_gizi").equals("")?"":", "+rs3.getString("keterangan_diagnosis_khusus_gizi"))).
-                                                        append("</td>").
+                                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='5%'>No</td>").
+                                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='55%'>Parameter</td>").
+                                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='40%' colspan='2'>Nilai</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td valign='top' align='center'>1</td>").
+                                                        append("<td valign='top'>Apakah asupan makan berkurang selama 3 bulan terakhir ?</td>").
+                                                        append("<td valign='top' align='center' width='35%'>").append(rs3.getString("mna_skala1")).append("</td>").
+                                                        append("<td valign='top' align='right' width='5%'>").append(rs3.getString("mna_nilai1")).append("&nbsp;&nbsp;</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td valign='top' align='center'>2</td>").
+                                                        append("<td valign='top'>Penurunan berat badan selama 3 bulan terakhir</td>").
+                                                        append("<td valign='top' align='center' width='35%'>").append(rs3.getString("mna_skala2")).append("</td>").
+                                                        append("<td valign='top' align='right' width='5%'>").append(rs3.getString("mna_nilai2")).append("&nbsp;&nbsp;</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td valign='top' align='center'>3</td>").
+                                                        append("<td valign='top'>Mobilitas</td>").
+                                                        append("<td valign='top' align='center' width='35%'>").append(rs3.getString("mna_skala3")).append("</td>").
+                                                        append("<td valign='top' align='right' width='5%'>").append(rs3.getString("mna_nilai3")).append("&nbsp;&nbsp;</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td valign='top' align='center'>4</td>").
+                                                        append("<td valign='top'>Menderita tekanan psikologis atau penyakit berat dalam 3 bulan terakhir</td>").
+                                                        append("<td valign='top' align='center' width='35%'>").append(rs3.getString("mna_skala4")).append("</td>").
+                                                        append("<td valign='top' align='right' width='5%'>").append(rs3.getString("mna_nilai4")).append("&nbsp;&nbsp;</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td valign='top' align='center'>5</td>").
+                                                        append("<td valign='top'>Gangguan neuropsikologis</td>").
+                                                        append("<td valign='top' align='center' width='35%'>").append(rs3.getString("mna_skala5")).append("</td>").
+                                                        append("<td valign='top' align='right' width='5%'>").append(rs3.getString("mna_nilai5")).append("&nbsp;&nbsp;</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td valign='top' align='center'>6</td>").
+                                                        append("<td valign='top'>Indeks Masa Tubuh (IMT)/Lingkar betis</td>").
+                                                        append("<td valign='top' align='center' width='35%'>").append(rs3.getString("mna_skala6")).append("</td>").
+                                                        append("<td valign='top' align='right' width='5%'>").append(rs3.getString("mna_nilai6")).append("&nbsp;&nbsp;</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td valign='top' align='left' colspan='2'>Kategori : ").append((rs3.getInt("mna_total")>=12?"Status Gizi Normal":(rs3.getInt("mna_total")>=8?"Berisiko Malnutrisi":"Malnutrisi"))).append("</td>").
+                                                        append("<td valign='top' align='right' colspan='2'>Total Skor : ").append(rs3.getString("mna_total")).append("&nbsp;&nbsp;</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td valign='top' align='left' colspan='4' border='0'>Pasien dengan diagnosis khusus : ").append(rs3.getString("diagnosis_khusus_gizi")).append((rs3.getString("keterangan_diagnosis_khusus_gizi").equals("")?"":", "+rs3.getString("keterangan_diagnosis_khusus_gizi"))).append("</td>").
                                                     append("</tr>");
                                     }while(rs3.next());
                                 }
@@ -39467,10 +39486,8 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                 }
                             }
                             htmlContent.append("<tr>").
-                                                        append("<td width='25%' border='0'>Diberitahukan Ke Ahli Gizi : ").append(rs2.getString("diberitahukan_ke_gizi")).append("</td>").
-                                                        append("<td width='25%' border='0'>Jam : ").append(rs2.getString("jam_diberitahukan_ke_gizi")).append("</td>").
-                                                        append("<td width='25%' border='0'>Dibaca & Diketahui Ahli Gizi : ").append(rs2.getString("dibaca_ahli_gizi")).append("</td>").
-                                                        append("<td width='25%' border='0'>Jam : ").append(rs2.getString("jam_dibaca_ahli_gizi")).append("</td>").
+                                                        append("<td valign='top' align='left' colspan='2' border='0'>Diberitahukan Ke Ahli Gizi : ").append(rs2.getString("diberitahukan_ke_gizi")).append((rs2.getString("jam_diberitahukan_ke_gizi").equals("")?"":", Jam : "+rs2.getString("jam_diberitahukan_ke_gizi"))).append("</td>").
+                                                        append("<td valign='top' align='left' colspan='2' border='0'>Dibaca & Diketahui Ahli Gizi : ").append(rs2.getString("dibaca_ahli_gizi")).append((rs2.getString("jam_dibaca_ahli_gizi").equals("")?"":", Jam : "+rs2.getString("jam_dibaca_ahli_gizi"))).append("</td>").
                                                     append("</tr>").
                                                 append("</table>").
                                             append("</td>").
@@ -39481,34 +39498,33 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                                 append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                     append("<tr>").
                                                         append("<td width='25%' border='0'>Keluhan Nyeri : ").append(rs2.getString("keluhan_nyeri")).append("</td>").
-                                                        append("<td width='25%' border='0'>Alat Ukur : ").append(rs2.getString("alat_ukur_nyeri")).append("</td>").
-                                                        append("<td width='25%' border='0'>Skala : ").append(rs2.getString("skala_nyeri")).append("</td>").
+                                                        append("<td width='25%' border='0'>Alat Ukur : ").append(rs2.getString("alat_ukur_nyeri")).append(", Skala : ").append(rs2.getString("skala_nyeri")).append("</td>").
                                                         append("<td width='25%' border='0'>Kategori : ").append(rs2.getString("kategori_nyeri")).append("</td>").
+                                                        append("<td width='25%' border='0'>Lokasi : ").append(rs2.getString("lokasi_nyeri")).append("</td>").
                                                     append("</tr>").
                                                     append("<tr>").
-                                                        append("<td width='50%' colspan='2' border='0'>Lokasi Nyeri : ").append(rs2.getString("lokasi_nyeri")).append("</td>").
-                                                        append("<td width='50%' colspan='2' border='0'>Nyeri Berpindah : ").append(rs2.getString("nyeri_berpindah")).append("</td>").
-                                                    append("</tr>").
-                                                    append("<tr>").
+                                                        append("<td width='25%' border='0'>Nyeri Berpindah : ").append(rs2.getString("nyeri_berpindah")).append("</td>").
                                                         append("<td width='25%' border='0'>Lama Nyeri : ").append(rs2.getString("lama_nyeri")).append("</td>").
                                                         append("<td width='25%' border='0'>Frekuensi Setiap : ").append(rs2.getString("frekuensi_nyeri")).append("</td>").
-                                                        append("<td width='50%' colspan='2' border='0'>Selama : ").append(rs2.getString("durasi_nyeri")).append("</td>").
+                                                        append("<td width='25%' border='0'>Selama : ").append(rs2.getString("durasi_nyeri")).append("</td>").
                                                     append("</tr>").
                                                     append("<tr>").
                                                         append("<td width='100%' colspan='4' border='0'>Rasa Nyeri : ").
                                                             append("<table width='99%' border='0' align='right' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                                 append("<tr>").
-                                                                    append("<td width='20%' border='0'>Tajam : ").append(rs2.getString("rasa_nyeri_tajam")).append("</td>").
-                                                                    append("<td width='20%' border='0'>Tumpul : ").append(rs2.getString("rasa_nyeri_tumpul")).append("</td>").
-                                                                    append("<td width='20%' border='0'>Seperti Kram : ").append(rs2.getString("rasa_nyeri_kram")).append("</td>").
-                                                                    append("<td width='20%' border='0'>Seperti Ditikam : ").append(rs2.getString("rasa_nyeri_ditikam")).append("</td>").
-                                                                    append("<td width='20%' border='0'>Seperti Ditarik : ").append(rs2.getString("rasa_nyeri_ditarik")).append("</td>").
+                                                                    append("<td width='25%' border='0'>Tajam : ").append(rs2.getString("rasa_nyeri_tajam")).append("</td>").
+                                                                    append("<td width='25%' border='0'>Tumpul : ").append(rs2.getString("rasa_nyeri_tumpul")).append("</td>").
+                                                                    append("<td width='25%' border='0'>Seperti Kram : ").append(rs2.getString("rasa_nyeri_kram")).append("</td>").
+                                                                    append("<td width='25%' border='0'>Seperti Ditikam : ").append(rs2.getString("rasa_nyeri_ditikam")).append("</td>").
                                                                 append("</tr>").
                                                                 append("<tr>").
-                                                                    append("<td width='20%' border='0'>Seperti Ditusuk : ").append(rs2.getString("rasa_nyeri_ditusuk")).append("</td>").
-                                                                    append("<td width='20%' border='0'>Seperti Dipukul : ").append(rs2.getString("rasa_nyeri_dipukul")).append("</td>").
-                                                                    append("<td width='20%' border='0'>Seperti Berdenyut : ").append(rs2.getString("rasa_nyeri_berdenyut")).append("</td>").
-                                                                    append("<td width='40%' colspan='2' border='0'>Seperti Dibakar : ").append(rs2.getString("rasa_nyeri_dibakar")).append("</td>").
+                                                                    append("<td width='25%' border='0'>Seperti Ditarik : ").append(rs2.getString("rasa_nyeri_ditarik")).append("</td>").
+                                                                    append("<td width='25%' border='0'>Seperti Ditusuk : ").append(rs2.getString("rasa_nyeri_ditusuk")).append("</td>").
+                                                                    append("<td width='25%' border='0'>Seperti Dipukul : ").append(rs2.getString("rasa_nyeri_dipukul")).append("</td>").
+                                                                    append("<td width='25%' border='0'>Seperti Berdenyut : ").append(rs2.getString("rasa_nyeri_berdenyut")).append("</td>").
+                                                                append("</tr>").
+                                                                append("<tr>").
+                                                                    append("<td width='100%' colspan='4' border='0'>Seperti Dibakar : ").append(rs2.getString("rasa_nyeri_dibakar")).append("</td>").
                                                                 append("</tr>").
                                                             append("</table>").
                                                         append("</td>").
@@ -39517,13 +39533,13 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                                         append("<td width='100%' colspan='4' border='0'>Memperingan/Memperberat Nyeri : ").
                                                             append("<table width='99%' border='0' align='right' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                                 append("<tr>").
-                                                                    append("<td width='33%' border='0'>Saat Dikompres Hangat/Dingin : ").append(rs2.getString("peringan_nyeri_kompres")).append("</td>").
-                                                                    append("<td width='33%' border='0'>Saat Aktivitas Dikurangi/Ditambah : ").append(rs2.getString("peringan_nyeri_aktivitas")).append("</td>").
-                                                                    append("<td width='33%' border='0'>Saat Berubah Posisi/Tidur : ").append(rs2.getString("peringan_nyeri_berubah_posisi")).append("</td>").
+                                                                    append("<td width='27%' border='0'>Saat Dikompres Hangat/Dingin : ").append(rs2.getString("peringan_nyeri_kompres")).append("</td>").
+                                                                    append("<td width='31%' border='0'>Saat Aktivitas Dikurangi/Ditambah : ").append(rs2.getString("peringan_nyeri_aktivitas")).append("</td>").
+                                                                    append("<td width='23%' border='0'>Saat Berubah Posisi/Tidur : ").append(rs2.getString("peringan_nyeri_berubah_posisi")).append("</td>").
+                                                                    append("<td width='19%' border='0'>Saat Minum Obat : ").append(rs2.getString("peringan_nyeri_minum_obat")).append("</td>").
                                                                 append("</tr>").
                                                                 append("<tr>").
-                                                                    append("<td width='33%' border='0'>Saat Minum Obat : ").append(rs2.getString("peringan_nyeri_minum_obat")).append("</td>").
-                                                                    append("<td width='66%' colspan='2' border='0'>Lain-lain : ").append(rs2.getString("peringan_nyeri_lainnya")).append("</td>").
+                                                                    append("<td width='100%' colspan='4' border='0'>Lain-lain : ").append(rs2.getString("peringan_nyeri_lainnya")).append("</td>").
                                                                 append("</tr>").
                                                             append("</table>").
                                                         append("</td>").

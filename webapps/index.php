@@ -43,7 +43,7 @@
     <div id="content">
         <?php 
            $sesilogin=isset($_SESSION['ses_admin_login'])?$_SESSION['ses_admin_login']:NULL;
-           if ($sesilogin==USERHYBRIDWEB.PASHYBRIDWEB){
+           if ($sesilogin===USERHYBRIDWEB.PASHYBRIDWEB){
                 $iyemhybrid = encrypt_decrypt("{\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".PASHYBRIDWEB."\"}","e");
                 echo "
                     <div id=\"navcontainer\">
@@ -227,11 +227,14 @@
                 if (isset($BtnLogin)) {
                     $usere      = validTeks4($_POST['usere'],30);
                     $passworde  = validTeks4($_POST['passworde'],30);
-                    if(getOne("select count(admin.passworde) from admin where admin.usere=aes_encrypt('$usere','nur') and admin.passworde=aes_encrypt('$passworde','windi')")>0){
+                    $capcay     = isset($_SESSION["Capcay"])?$_SESSION["Capcay"]:NULL;
+                    unset($_SESSION["Capcay"]);
+                    $capcayok   = (!empty($capcay))&&($capcay===preg_replace('/[^0-9]/','',(string)(isset($_POST["inputcaptcha"])?$_POST["inputcaptcha"]:"")));
+                    if($capcayok&&(getOne("select count(admin.passworde) from admin where admin.usere=aes_encrypt('$usere','nur') and admin.passworde=aes_encrypt('$passworde','windi')")>0)){
                         session_regenerate_id(true);
                         $_SESSION["ses_admin_login"]= USERHYBRIDWEB.PASHYBRIDWEB;
                         exit(header("Location:index.php"));
-                    }else if(getOne("select count(user.password) from user where user.id_user=aes_encrypt('$usere','nur') and user.password=aes_encrypt('$passworde','windi')")>0){
+                    }else if($capcayok&&(getOne("select count(user.password) from user where user.id_user=aes_encrypt('$usere','nur') and user.password=aes_encrypt('$passworde','windi')")>0)){
                         session_regenerate_id(true);
                         $_SESSION["ses_admin_login"]= USERHYBRIDWEB.PASHYBRIDWEB;
                         exit(header("Location:index.php"));
@@ -251,6 +254,12 @@
                                                         <td width='100%' align='center' border='0' class=\"text\">
                                                             <input type=\"password\" name=\"passworde\" class=\"text\" pattern=\"[a-zA-Z0-9, ./_]{1,30}\" title=\" a-zA-Z0-9, ./_ (Maksimal 30 karakter)\" required placeholder=\"Password\" onkeydown=\"setDefault(this, document.getElementById('MsgIsi2'));\" id=\"TxtIsi2\" autocomplete=\"off\" size=\"17\" maxlength=\"30\"/>
                                                             <span id=\"MsgIsi2\" style=\"color:#CC0000; font-size:10px;\"></span>
+                                                        </td>
+                                                    </tr>
+                                                    <tr width='100%' align='center' border='0'>
+                                                        <td width='100%' align='center' border='0' class=\"text\">
+                                                            <img src=\"captcha.php\" alt=\"Captcha\" width=\"200\" height=\"50\"/><br/>
+                                                            <input type=\"text\" name=\"inputcaptcha\" class=\"text\" pattern=\"[0-9]{6}\" title=\"6 digit angka sesuai gambar\" required placeholder=\"Captcha\" autocomplete=\"off\" size=\"17\" maxlength=\"6\"/>
                                                         </td>
                                                     </tr>
                                                     <tr width='100%' align='center' border='0'>
@@ -280,6 +289,12 @@
                                                     <td width='100%' align='center' border='0' class=\"text\">
                                                         <input type=\"password\" name=\"passworde\" class=\"text\" pattern=\"[a-zA-Z0-9, ./_]{1,30}\" title=\" a-zA-Z0-9, ./_ (Maksimal 30 karakter)\" required placeholder=\"Password\" onkeydown=\"setDefault(this, document.getElementById('MsgIsi2'));\" id=\"TxtIsi2\" autocomplete=\"off\" size=\"17\" maxlength=\"30\"/>
                                                         <span id=\"MsgIsi2\" style=\"color:#CC0000; font-size:10px;\"></span>
+                                                    </td>
+                                                </tr>
+                                                <tr width='100%' align='center' border='0'>
+                                                    <td width='100%' align='center' border='0' class=\"text\">
+                                                        <img src=\"captcha.php\" alt=\"Captcha\" width=\"200\" height=\"50\"/><br/>
+                                                        <input type=\"text\" name=\"inputcaptcha\" class=\"text\" pattern=\"[0-9]{6}\" title=\"6 digit angka sesuai gambar\" required placeholder=\"Captcha\" autocomplete=\"off\" size=\"17\" maxlength=\"6\"/>
                                                     </td>
                                                 </tr>
                                                 <tr width='100%' align='center' border='0'>

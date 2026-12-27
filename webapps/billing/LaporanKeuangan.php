@@ -13,7 +13,7 @@
             reportsqlinjection();  
             $usere      = trim(isset($_GET['usere']))?trim($_GET['usere']):NULL;
             $passwordte = trim(isset($_GET['passwordte']))?trim($_GET['passwordte']):NULL;
-            if((USERHYBRIDWEB==$usere)&&(PASHYBRIDWEB==$passwordte)){
+            if((USERHYBRIDWEB===$usere)&&(PASHYBRIDWEB===$passwordte)){
                 $KdKategori =validTeks4($_GET['kode'],20); 
                 $petugas    =validTeks4($_GET['petugas'],50); 
                 $tanggal    =validTeks4($_GET['Tanggal'],20); 

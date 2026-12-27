@@ -12167,7 +12167,7 @@ CREATE TABLE `indekref` (
 
 LOCK TABLES `indekref` WRITE;
 /*!40000 ALTER TABLE `indekref` DISABLE KEYS */;
-INSERT INTO `indekref` VALUES ('-',0,14),('MEN',23,68),('-',20,48),('-',0,21),('-',0,14),('-',0,26),('IGD',0,45),('-',0,14),('-',0,14),('-',0,21),('-',0,12),('-',0,14);
+INSERT INTO `indekref` VALUES ('-',0,14),('MEN',23,68),('-',20,48),('-',0,23),('-',0,14),('-',0,26),('IGD',0,45),('-',0,14),('-',0,14),('-',0,21),('-',0,12),('-',0,14);
 /*!40000 ALTER TABLE `indekref` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -12219,7 +12219,7 @@ CREATE TABLE `indextotal` (
 
 LOCK TABLES `indextotal` WRITE;
 /*!40000 ALTER TABLE `indextotal` DISABLE KEYS */;
-INSERT INTO `indextotal` VALUES ('-',14),('MEN',168),('-',148),('-',21),('-',14),('-',26),('IGD',45),('-',14),('-',14),('-',21),('-',12),('-',14);
+INSERT INTO `indextotal` VALUES ('-',14),('MEN',168),('-',148),('-',23),('-',14),('-',26),('IGD',45),('-',14),('-',14),('-',21),('-',12),('-',14);
 /*!40000 ALTER TABLE `indextotal` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -26512,7 +26512,7 @@ CREATE TABLE `penilaian_awal_keperawatan_ranap` (
 
 LOCK TABLES `penilaian_awal_keperawatan_ranap` WRITE;
 /*!40000 ALTER TABLE `penilaian_awal_keperawatan_ranap` DISABLE KEYS */;
-INSERT INTO `penilaian_awal_keperawatan_ranap` VALUES ('2026/09/14/000001','2026-10-17 13:41:53','Autoanamnesis','','Jalan Tanpa Bantuan','Trauma','Poli','saat ini','dahulu','keluarga','obat','bedah','dirawat','Tidak Ada','Tidak','','','','Tidak','','Tidak','','Tidak','Tidak','','Baik','','','','','','','','','TAK','','TAK','','TAK','TAK','','TAK','Teratur','Akral Hangat','','Kuat','Normal','Tidak Ada','Vesikuler','Normal','Pernafasan Dada','','Teratur','Tidak','TAK','','TAK','','TAK','','TAK','','Supel','','TAK','TAK','TAK','','Tidak','TAK','Jelas','','TAK','TAK','Kuat','Normal','Baik','Normal','Tidak Ada','Bebas','Baik','Tidak Ada','','Tidak Ada','','Tidak Ada','','','','','','','','','','Mandiri','Mandiri','Mandiri','Mandiri','Mandiri','','','','','Tidak Ada Gangguan','Mandiri','Tirah Baring','TAK','','Kursi Roda','TAK','','TAK','','Tidak Ada Kesulitan','','Tidak Ada Kesulitan','','Tidak (Tidak Perlu Co DPJP)','Tidak Ada Masalah','Tidak','Tidak Ada Masalah','','Harmonis','Keluarga','','Tidak Ada','','-','Pasien','','Tidak Ada Nyeri','Proses Penyakit','','Seperti Tertusuk','','','Tidak','0','','Istirahat','','Tidak','','Tidak',0,'Tidak',0,'Tidak Ada/Kursi Roda/Perawat/Tirah Baring',0,'Tidak',0,'Normal/Tirah Baring/Imobilisasi',0,'Sadar Akan Kemampuan Diri Sendiri',0,0,'Tidak',0,'Tidak',0,'Tidak',0,'Tidak',0,'Tidak',0,'Tidak',0,'Tidak',0,'Tidak',0,'Tidak',0,'Tidak',0,'Tidak',0,0,'Tidak ada penurunan berat badan',0,'Tidak',0,0,'Tidak','','Tidak','','','120000134','-','D0000004','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','');
+INSERT INTO `penilaian_awal_keperawatan_ranap` VALUES ('2026/04/07/000001','2026-12-27 16:52:12','Autoanamnesis','','Jalan Tanpa Bantuan','Trauma','Poli','-','-','-','-','-','-','Tidak Ada','Tidak','-','-','14','Tidak','','Tidak','','Tidak','Tidak','','Baik','','','','','','','','','TAK','','TAK','','TAK','TAK','','TAK','Teratur','Akral Hangat','','Kuat','Normal','Tidak Ada','Vesikuler','Normal','Pernafasan Dada','','Teratur','Tidak','TAK','','TAK','','TAK','','TAK','','Supel','','TAK','TAK','TAK','','Tidak','TAK','Jelas','','TAK','TAK','Kuat','Normal','Baik','Normal','Tidak Ada','Bebas','Baik','Tidak Ada','','Tidak Ada','','Tidak Ada','','','','','','','','','','Mandiri','Mandiri','Mandiri','Mandiri','Mandiri','','','','','Tidak Ada Gangguan','Mandiri','Tirah Baring','TAK','','Kursi Roda','TAK','','TAK','','Tidak Ada Kesulitan','','Tidak Ada Kesulitan','','Tidak (Tidak Perlu Co DPJP)','Tidak Ada Masalah','Tidak','Tidak Ada Masalah','','Harmonis','Keluarga','','Tidak Ada','','-','Pasien','','Tidak Ada Nyeri','Proses Penyakit','','Seperti Tertusuk','','','Tidak','0','','Istirahat','','Tidak','','Tidak',0,'Tidak',0,'Tidak Ada/Kursi Roda/Perawat/Tirah Baring',0,'Tidak',0,'Normal/Tirah Baring/Imobilisasi',0,'Sadar Akan Kemampuan Diri Sendiri',0,0,'Tidak',0,'Tidak',0,'Tidak',0,'Tidak',0,'Tidak',0,'Tidak',0,'Tidak',0,'Tidak',0,'Tidak',0,'Tidak',0,'Tidak',0,0,'Tidak ada penurunan berat badan',0,'Tidak',0,0,'Tidak','','Tidak','','','01010101','10908789','D0000004','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''),('2026/09/14/000001','2026-10-17 13:41:53','Autoanamnesis','','Jalan Tanpa Bantuan','Trauma','Poli','saat ini','dahulu','keluarga','obat','bedah','dirawat','Tidak Ada','Tidak','','','','Tidak','','Tidak','','Tidak','Tidak','','Baik','','','','','','','','','TAK','','TAK','','TAK','TAK','','TAK','Teratur','Akral Hangat','','Kuat','Normal','Tidak Ada','Vesikuler','Normal','Pernafasan Dada','','Teratur','Tidak','TAK','','TAK','','TAK','','TAK','','Supel','','TAK','TAK','TAK','','Tidak','TAK','Jelas','','TAK','TAK','Kuat','Normal','Baik','Normal','Tidak Ada','Bebas','Baik','Tidak Ada','','Tidak Ada','','Tidak Ada','','','','','','','','','','Mandiri','Mandiri','Mandiri','Mandiri','Mandiri','','','','','Tidak Ada Gangguan','Mandiri','Tirah Baring','TAK','','Kursi Roda','TAK','','TAK','','Tidak Ada Kesulitan','','Tidak Ada Kesulitan','','Tidak (Tidak Perlu Co DPJP)','Tidak Ada Masalah','Tidak','Tidak Ada Masalah','','Harmonis','Keluarga','','Tidak Ada','','-','Pasien','','Tidak Ada Nyeri','Proses Penyakit','','Seperti Tertusuk','','','Tidak','0','','Istirahat','','Tidak','','Tidak',0,'Tidak',0,'Tidak Ada/Kursi Roda/Perawat/Tirah Baring',0,'Tidak',0,'Normal/Tirah Baring/Imobilisasi',0,'Sadar Akan Kemampuan Diri Sendiri',0,0,'Tidak',0,'Tidak',0,'Tidak',0,'Tidak',0,'Tidak',0,'Tidak',0,'Tidak',0,'Tidak',0,'Tidak',0,'Tidak',0,'Tidak',0,0,'Tidak ada penurunan berat badan',0,'Tidak',0,0,'Tidak','','Tidak','','','120000134','-','D0000004','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','');
 /*!40000 ALTER TABLE `penilaian_awal_keperawatan_ranap` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -47945,7 +47945,7 @@ CREATE TABLE `temppanggilnorawat` (
 
 LOCK TABLES `temppanggilnorawat` WRITE;
 /*!40000 ALTER TABLE `temppanggilnorawat` DISABLE KEYS */;
-INSERT INTO `temppanggilnorawat` VALUES ('2026/12/21/000002');
+INSERT INTO `temppanggilnorawat` VALUES ('2026/02/25/000002');
 /*!40000 ALTER TABLE `temppanggilnorawat` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -51589,4 +51589,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-27 16:02:12
+-- Dump completed on 2026-12-27 20:29:46

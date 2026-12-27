@@ -32,7 +32,7 @@
             $bulan=$blnini;
         }
 
-        $keyword = $_GET['keyword'];
+        $keyword = isset($_GET['keyword'])?$_GET['keyword']:"";
         $keyword = validTeks($keyword);
         $status  = validTeks(trim(isset($_GET['status']))?trim($_GET['status']):"AKTIF");
         $_sql = "select pegawai.id,pegawai.nik,pegawai.nama,pegawai.jbtn,pegawai.pendidikan,pegawai.mulai_kerja,
@@ -41,7 +41,8 @@
                 DATE_FORMAT(mulai_kerja, '%Y%m'))/12), ' Tahun ',MOD(PERIOD_DIFF(DATE_FORMAT('$tahun-$bulan-$hari', '%Y%m'), DATE_FORMAT(mulai_kerja, '%Y%m')),12), ' Bulan ') as lama,
                 pendidikan.indek as index_pendidikan,(To_days('$tahun-$bulan-$hari')-to_days(mulai_kerja))/365 as masker,stts_kerja.indek as index_status,stts_kerja.hakcuti,
                 pegawai.indek as index_struktural,pegawai.pengurang,pegawai.mulai_kontrak,CONCAT(FLOOR(PERIOD_DIFF(DATE_FORMAT('$tahun-$bulan-$hari', '%Y%m'),DATE_FORMAT(mulai_kontrak, '%Y%m'))/12), ' Tahun ',MOD(PERIOD_DIFF(DATE_FORMAT('$tahun-$bulan-$hari', '%Y%m'), DATE_FORMAT(mulai_kontrak, '%Y%m')),12), ' Bulan ') as lamakontrak,
-                (To_days('$tahun-$bulan-$hari')-to_days(mulai_kontrak))/365 as maskon, pegawai.cuti_diambil,pegawai.dankes
+                (To_days('$tahun-$bulan-$hari')-to_days(mulai_kontrak))/365 as maskon, pegawai.cuti_diambil,pegawai.dankes,
+                pendidikan.gapok1,pendidikan.kenaikan,pendidikan.maksimal,(select ifnull(sum(ketidakhadiran.jml),0) from ketidakhadiran where ketidakhadiran.id=pegawai.id and ketidakhadiran.tgl like '%$tahun%' and ketidakhadiran.jns='C') as cutiabsen,(select ifnull(sum(pengajuan_cuti.jumlah),0) from pengajuan_cuti where pengajuan_cuti.tanggal_awal like '%$tahun%' and pengajuan_cuti.status='Disetujui' and pengajuan_cuti.nik=pegawai.nik) as cutiajuan,(select evaluasi_kinerja.indek from evaluasi_kinerja inner join evaluasi_kinerja_pegawai on evaluasi_kinerja_pegawai.kode_evaluasi=evaluasi_kinerja.kode_evaluasi where evaluasi_kinerja_pegawai.id=pegawai.id order by evaluasi_kinerja_pegawai.tahun desc,evaluasi_kinerja_pegawai.bulan desc limit 1) as indexevaluasi,(select pencapaian_kinerja.indek from pencapaian_kinerja inner join pencapaian_kinerja_pegawai on pencapaian_kinerja_pegawai.kode_pencapaian=pencapaian_kinerja.kode_pencapaian where pencapaian_kinerja_pegawai.id=pegawai.id order by pencapaian_kinerja_pegawai.tahun desc,pencapaian_kinerja_pegawai.bulan desc limit 1) as indexpencapaian,(select ifnull(sum(ambil_dankes.dankes),0) from ambil_dankes where ambil_dankes.id=pegawai.id and ambil_dankes.tanggal like '%$tahun%') as ambildankes
                 from pegawai inner join pendidikan on pegawai.pendidikan=pendidikan.tingkat inner join stts_kerja on pegawai.stts_kerja=stts_kerja.stts
                 inner join kelompok_jabatan on pegawai.kode_kelompok=kelompok_jabatan.kode_kelompok inner join resiko_kerja on pegawai.kode_resiko=resiko_kerja.kode_resiko
                 inner join emergency_index on pegawai.kode_emergency=emergency_index.kode_emergency inner join jnj_jabatan on pegawai.jnj_jabatan=jnj_jabatan.kode
@@ -82,25 +83,12 @@
                          <td width='100px'><div align='center'>Sisa DanKes</div></td>
                     </tr>";
                     while($baris = mysqli_fetch_array($hasil)) {
-                        $_sql4    = "SELECT `gapok1`, `kenaikan`, `maksimal`
-                        from pendidikan  where tingkat='".$baris["pendidikan"]."' ";
-                        $baris4   = getBarisCache($_sql4);
                         $gapok     = 0;
-                        @$gapok1    = $baris4["gapok1"];
-                        @$kenaikan  = $baris4["kenaikan"];
-                        @$maksimal  = $baris4["maksimal"];
+                        $gapok1    = $baris["gapok1"];
+                        $kenaikan  = $baris["kenaikan"];
+                        $maksimal  = $baris["maksimal"];
 
-                        $_sql6    = "SELECT sum(jml)
-                        from ketidakhadiran  where id='$baris[0]'
-                        and tgl like '%".$tahun."%' and jns='C' group by id";
-                        $hasil6   = bukaquery($_sql6);
-                        $baris6   = mysqli_fetch_row($hasil6);
-                        @$cuti    = $baris6[0];
-                        if(empty ($cuti)){
-                            $ttlc = 0;
-                        }
-
-                        $ttlc     = $cuti+$baris["cuti_diambil"]+getOne("select sum(jumlah) from pengajuan_cuti where tanggal_awal like '%".$tahun."%' and status='Disetujui' and nik='".$baris["nik"]."'");
+                        $ttlc      = $baris["cutiabsen"]+$baris["cuti_diambil"]+$baris["cutiajuan"];
 
                         $masa_kerja=0;
                         if($baris["masker"]<1){
@@ -127,18 +115,12 @@
                             $gapok=$gapok1+($kenaikan*$maksimal);
                         }
 
-                        $indexevaluasi= getOne("select evaluasi_kinerja.indek from evaluasi_kinerja inner join evaluasi_kinerja_pegawai
-                                                on evaluasi_kinerja_pegawai.kode_evaluasi=evaluasi_kinerja.kode_evaluasi where
-                                                evaluasi_kinerja_pegawai.id='$baris[0]' order by evaluasi_kinerja_pegawai.tahun,
-                                                evaluasi_kinerja_pegawai.bulan desc limit 1");
+                        $indexevaluasi   = $baris["indexevaluasi"];
                         if(empty($indexevaluasi)){
                             $indexevaluasi=0;
                         }
 
-                        $indexpencapaian= getOne("select pencapaian_kinerja.indek from pencapaian_kinerja inner join pencapaian_kinerja_pegawai
-                                                on pencapaian_kinerja_pegawai.kode_pencapaian=pencapaian_kinerja.kode_pencapaian where
-                                                pencapaian_kinerja_pegawai.id='$baris[0]' order by pencapaian_kinerja_pegawai.tahun,
-                                                pencapaian_kinerja_pegawai.bulan desc limit 1");
+                        $indexpencapaian = $baris["indexpencapaian"];
                         if(empty($indexpencapaian)){
                             $indexpencapaian=0;
                         }
@@ -180,7 +162,7 @@
                                 <td align='center'>$ttlc</td>
                                 <td align='center'>".($baris["hakcuti"]-$ttlc)."</td>
                                 <td>".formatDuit($baris["dankes"])."</td>
-                                <td>".formatDuit($baris["dankes"]-getOne("select sum(dankes) from ambil_dankes where id='$baris[0]' and tanggal like '%$tahun%'"))."</td>
+                                <td>".formatDuit($baris["dankes"]-$baris["ambildankes"])."</td>
                                </tr>";
                     }
             echo "</table>";

@@ -16,7 +16,7 @@
             $cari    = json_decode(encrypt_decrypt($cari,"d"),true);
             $keyword = "";
             if (isset($cari["usere"])) {
-                if(($cari["usere"]==USERHYBRIDWEB)&&($cari["passwordte"]==PASHYBRIDWEB)){
+                if(($cari["usere"]===USERHYBRIDWEB)&&($cari["passwordte"]===PASHYBRIDWEB)){
                     echo "<center><h1><font color='999999'>Laporan Data Pendapatan Akte</font></h1></center>
                           &nbsp;Pendapatan Akte :";
 

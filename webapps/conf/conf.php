@@ -874,11 +874,6 @@
         return $cache[$sql];
     }
     
-    function getOneCache($sql) {
-        $baris = getBarisCache($sql);
-        return isset($baris[0])?$baris[0]:NULL;
-    }
-    
     function getOne3($sql,$string) {
         $hasil=bukaquery($sql);
         list($result) =mysqli_fetch_array($hasil);

@@ -13,7 +13,7 @@
     </head>
     <body>
    <?php
-        $keyword = $_GET['keyword'];
+        $keyword = isset($_GET['keyword'])?$_GET['keyword']:"";
         $keyword = validTeks($keyword);
         $_sql    = "SELECT stts_wp.stts,stts_wp.ktg FROM stts_wp where stts_wp.stts like '%".$keyword."%' or stts_wp.ktg like '%".$keyword."%' ORDER BY stts_wp.stts ASC ";
         $hasil   = bukaquery($_sql);

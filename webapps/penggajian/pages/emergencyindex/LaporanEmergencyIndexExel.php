@@ -16,7 +16,7 @@
         $cari    = json_decode(encrypt_decrypt($cari,"d"),true);
         $keyword = "";
         if (isset($cari["usere"])) {
-            if(($cari["usere"]==USERHYBRIDWEB)&&($cari["passwordte"]==PASHYBRIDWEB)){
+            if(($cari["usere"]===USERHYBRIDWEB)&&($cari["passwordte"]===PASHYBRIDWEB)){
                 $keyword = validTeks4($cari["keyword"],20);
                 $_sql    = "SELECT emergency_index.kode_emergency,emergency_index.nama_emergency,emergency_index.indek FROM emergency_index where emergency_index.kode_emergency like '%".$keyword."%' or emergency_index.nama_emergency like '%".$keyword."%' ORDER BY emergency_index.indek desc";
                 $hasil   = bukaquery($_sql);

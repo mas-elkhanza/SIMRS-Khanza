@@ -5,6 +5,7 @@ import java.awt.Container;
 import java.awt.Font;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
+import java.util.regex.Pattern;
 import javax.swing.JEditorPane;
 import javax.swing.JViewport;
 import javax.swing.border.Border;
@@ -23,6 +24,7 @@ public class editorpane extends JEditorPane {
     private static final Border PADDING         = new EmptyBorder(6, 8, 6, 8);
     private static final Border BORDER_MANDIRI  = new CompoundBorder(new LineBorder(GARIS), PADDING);
     private static final int    KEDIP_CARET     = 500;
+    private static final Pattern LEBIH_KECIL    = Pattern.compile("<(?=[\\s\\d=])");
 
     public editorpane() {
         super();
@@ -57,6 +59,14 @@ public class editorpane extends JEditorPane {
             c.setBlinkRate(0);
             c.setVisible(false);
         }
+    }
+
+    @Override
+    public void setText(String t) {
+        if (t != null && "text/html".equals(getContentType())) {
+            t = LEBIH_KECIL.matcher(t).replaceAll("&lt;");
+        }
+        super.setText(t);
     }
 
     @Override

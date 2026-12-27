@@ -194,8 +194,12 @@
         <?php
             if ($action=="HAPUS") {
                 try {
-                    unlink($norawat["lokasi_file"]);
-                    Hapus(" berkas_digital_perawatan "," no_rawat ='".validTeks($norawat["no_rawat"])."' and kode ='".validTeks($norawat["kode"])."' and lokasi_file='".validTeks($norawat["lokasi_file"])."' ",$urlDetail);
+                    $kondisihapus = "no_rawat ='".validTeks($norawat["no_rawat"])."' and kode ='".validTeks($norawat["kode"])."' and lokasi_file='".validTeks($norawat["lokasi_file"])."'";
+                    $filehapus    = getOne("select berkas_digital_perawatan.lokasi_file from berkas_digital_perawatan where $kondisihapus");
+                    Hapus(" berkas_digital_perawatan ",$kondisihapus,$urlDetail);
+                    if((!empty($filehapus))&&is_file($filehapus)){
+                        unlink($filehapus);
+                    }
                 } catch(mysqli_sql_exception $e) {
                     echo "<b style='color:red'>Gagal menghapus</b>";
                 }

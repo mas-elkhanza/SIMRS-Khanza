@@ -38,7 +38,7 @@
                          $passwordlama        = validTeks4($_POST['passwordlama'],25);
                          $passwordbaru        = validTeks4($_POST['passwordbaru'],25);
                          $passwordbaruulangi  = validTeks4($_POST['passwordbaruulangi'],25);
-                         if(getOne2("select AES_DECRYPT(personal_pasien.password,'windi') from personal_pasien where personal_pasien.no_rkm_medis='".cleankar($normpasien)."'")==$passwordlama){
+                         if(($passwordlama!="")&&((string)getOne2("select AES_DECRYPT(personal_pasien.password,'windi') from personal_pasien where personal_pasien.no_rkm_medis='".cleankar($normpasien)."'")===$passwordlama)){
                              if($passwordbaru==$passwordbaruulangi){
                                  if(strlen($passwordbaru)>5){
                                      if(bukaquery2("update personal_pasien set password=AES_ENCRYPT('$passwordbaru','windi') where personal_pasien.no_rkm_medis='".cleankar($normpasien)."'")){

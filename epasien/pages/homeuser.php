@@ -2,8 +2,8 @@
     if(strpos($_SERVER['REQUEST_URI'],"pages")){
         exit(header("Location:../index.php"));
     }
-    $normpasien = encrypt_decrypt($_SESSION["ses_pasien"],"d");
-    $jumlahperiksa = mysqli_fetch_array(bukaquery("select count(reg_periksa.no_rkm_medis),ifnull(sum(reg_periksa.status_lanjut='Ralan'),0),ifnull(sum(reg_periksa.status_lanjut='Ranap'),0),ifnull(sum(reg_periksa.tgl_registrasi like '%".date('Y-m')."%'),0) from reg_periksa where reg_periksa.no_rkm_medis='".cleankar($normpasien)."'"));
+    $normpasien = cleankar(encrypt_decrypt($_SESSION["ses_pasien"],"d"));
+    $jumlahperiksa = mysqli_fetch_array(bukaquery("select count(reg_periksa.no_rkm_medis),ifnull(sum(reg_periksa.status_lanjut='Ralan'),0),ifnull(sum(reg_periksa.status_lanjut='Ranap'),0),ifnull(sum(reg_periksa.tgl_registrasi like '%".date('Y-m')."%'),0) from reg_periksa where reg_periksa.no_rkm_medis='$normpasien'"));
 
     $querypengumuman = bukaquery("select pegawai.nama,date_format(pengumuman_epasien.tanggal,'%d/%m/%Y')as tanggal,pengumuman_epasien.pengumuman from pengumuman_epasien inner join pegawai on pengumuman_epasien.nik=pegawai.nik order by pengumuman_epasien.tanggal desc limit 1");
     if($pengumuman = mysqli_fetch_array($querypengumuman)) {
@@ -127,7 +127,7 @@
 
 
 <?php
-    $querybooking = bukaquery("select booking_registrasi.tanggal_booking,booking_registrasi.jam_booking,booking_registrasi.tanggal_periksa,booking_registrasi.kd_dokter,dokter.nm_dokter,booking_registrasi.kd_poli,poliklinik.nm_poli,booking_registrasi.no_reg,booking_registrasi.kd_pj,penjab.png_jawab,booking_registrasi.status from booking_registrasi inner join dokter on booking_registrasi.kd_dokter=dokter.kd_dokter inner join poliklinik on booking_registrasi.kd_poli=poliklinik.kd_poli inner join penjab on booking_registrasi.kd_pj=penjab.kd_pj where booking_registrasi.no_rkm_medis='".cleankar($normpasien)."' and booking_registrasi.status='Belum' and booking_registrasi.tanggal_periksa=current_date()");
+    $querybooking = bukaquery("select booking_registrasi.tanggal_booking,booking_registrasi.jam_booking,booking_registrasi.tanggal_periksa,booking_registrasi.kd_dokter,dokter.nm_dokter,booking_registrasi.kd_poli,poliklinik.nm_poli,booking_registrasi.no_reg,booking_registrasi.kd_pj,penjab.png_jawab,booking_registrasi.status from booking_registrasi inner join dokter on booking_registrasi.kd_dokter=dokter.kd_dokter inner join poliklinik on booking_registrasi.kd_poli=poliklinik.kd_poli inner join penjab on booking_registrasi.kd_pj=penjab.kd_pj where booking_registrasi.no_rkm_medis='$normpasien' and booking_registrasi.status='Belum' and booking_registrasi.tanggal_periksa=current_date()");
     if(mysqli_num_rows($querybooking)!=0) {
         echo "<div class='block-header'>
                  <h2><center>BOOKING ANDA</center></h2>
@@ -173,7 +173,7 @@
               </div>";
     }       
     
-    $queryregistrasi = bukaquery("select reg_periksa.no_reg,reg_periksa.no_rawat,reg_periksa.tgl_registrasi,reg_periksa.jam_reg,reg_periksa.kd_dokter,dokter.nm_dokter,reg_periksa.kd_poli,poliklinik.nm_poli,reg_periksa.stts_daftar,penjab.png_jawab from reg_periksa inner join dokter inner join poliklinik inner join penjab on reg_periksa.kd_dokter=dokter.kd_dokter and reg_periksa.kd_pj=penjab.kd_pj and reg_periksa.kd_poli=poliklinik.kd_poli where reg_periksa.no_rkm_medis='".cleankar($normpasien)."' and reg_periksa.tgl_registrasi=current_date()");
+    $queryregistrasi = bukaquery("select reg_periksa.no_reg,reg_periksa.no_rawat,reg_periksa.tgl_registrasi,reg_periksa.jam_reg,reg_periksa.kd_dokter,dokter.nm_dokter,reg_periksa.kd_poli,poliklinik.nm_poli,reg_periksa.stts_daftar,penjab.png_jawab from reg_periksa inner join dokter inner join poliklinik inner join penjab on reg_periksa.kd_dokter=dokter.kd_dokter and reg_periksa.kd_pj=penjab.kd_pj and reg_periksa.kd_poli=poliklinik.kd_poli where reg_periksa.no_rkm_medis='$normpasien' and reg_periksa.tgl_registrasi=current_date()");
     if($rsqueryregistrasi = mysqli_fetch_array($queryregistrasi)) {
         $PNG_TEMP_DIR           = dirname(__FILE__).DIRECTORY_SEPARATOR.'temp'.DIRECTORY_SEPARATOR;
         $PNG_WEB_DIR            = 'temp/';

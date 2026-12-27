@@ -18,7 +18,7 @@
     </head>
     <body>
    <?php
-        $keyword = $_GET['keyword'];
+        $keyword = isset($_GET['keyword'])?$_GET['keyword']:"";
         $keyword = validTeks($keyword);
         $_sql    = "SELECT stts_kerja.stts,stts_kerja.ktg,stts_kerja.indek,stts_kerja.hakcuti FROM stts_kerja ".(!empty($keyword)?"where stts_kerja.stts like '%".$keyword."%' or stts_kerja.ktg like '%".$keyword."%'":"")." ORDER BY stts_kerja.indek desc";
         $hasil   = bukaquery($_sql);

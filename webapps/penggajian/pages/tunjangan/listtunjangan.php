@@ -41,23 +41,29 @@
                                 <td width='30%'><div align='center'>Tnj. Bulanan Diterima</div></td>
                                 <td width='30%x'><div align='center'>Tnj. Harian Diterima</div></td>
                             </tr>";
+                            $tnjbulanan  = array();
+                            $hasil2      = bukaquery("select pnm_tnj_bulanan.id,master_tunjangan_bulanan.nama,master_tunjangan_bulanan.tnj from pnm_tnj_bulanan inner join master_tunjangan_bulanan on pnm_tnj_bulanan.id_tnj=master_tunjangan_bulanan.id order by pnm_tnj_bulanan.id,pnm_tnj_bulanan.id_tnj");
+                            while($baris2 = mysqli_fetch_array($hasil2)) {
+                                $tnjbulanan[$baris2[0]][] = array($baris2[1],$baris2[2]);
+                            }
+                            $tnjharian  = array();
+                            $hasil2      = bukaquery("select pnm_tnj_harian.id,master_tunjangan_harian.nama,master_tunjangan_harian.tnj from pnm_tnj_harian inner join master_tunjangan_harian on pnm_tnj_harian.id_tnj=master_tunjangan_harian.id order by pnm_tnj_harian.id,pnm_tnj_harian.id_tnj");
+                            while($baris2 = mysqli_fetch_array($hasil2)) {
+                                $tnjharian[$baris2[0]][] = array($baris2[1],$baris2[2]);
+                            }
                             while($baris = mysqli_fetch_array($hasil)) {
                                 echo "<tr class='isi' title='$baris[1] $baris[2]'>
                                         <td>$baris[1]</td>
                                         <td>$baris[2]</td>
                                         <td>$baris[3]</td>
                                         <td>";
-                                $_sql2  = "select master_tunjangan_bulanan.nama,master_tunjangan_bulanan.tnj from pnm_tnj_bulanan inner join master_tunjangan_bulanan on pnm_tnj_bulanan.id_tnj=master_tunjangan_bulanan.id where pnm_tnj_bulanan.id='$baris[0]'";
-                                $hasil2 = bukaquery($_sql2);
-                                while($baris2 = mysqli_fetch_array($hasil2)) {
+                                foreach((isset($tnjbulanan[$baris[0]])?$tnjbulanan[$baris[0]]:array()) as $baris2) {
                                     echo "<table width='100%'><tr class='isi3'><td width='65%'>$baris2[0]</td><td width='35%'>: ".formatDuit($baris2[1])."</td></tr></table>";
                                 }
                                 echo "    <a href=?act=DetailPenerimaTunjanganBulanan&action=TAMBAH&id=$baris[0]>[Update]</a>
                                         </td>
                                         <td>";
-                                $_sql2  = "select master_tunjangan_harian.nama,master_tunjangan_harian.tnj from pnm_tnj_harian inner join master_tunjangan_harian on pnm_tnj_harian.id_tnj=master_tunjangan_harian.id where pnm_tnj_harian.id='$baris[0]'";
-                                $hasil2=bukaquery($_sql2);
-                                while($baris2 = mysqli_fetch_array($hasil2)) {
+                                foreach((isset($tnjharian[$baris[0]])?$tnjharian[$baris[0]]:array()) as $baris2) {
                                     echo "<table width='100%'><tr class='isi3'><td width='65%'>$baris2[0]</td><td width='35%'>: ".formatDuit($baris2[1])."</td></tr></table>";
                                 }
                                echo "     <a href=?act=DetailPenerimaTunjanganHarian&action=TAMBAH&id=$baris[0]>[Update]</a>

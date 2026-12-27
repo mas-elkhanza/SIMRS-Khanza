@@ -4,7 +4,27 @@
     }
 
     $btnCekBooking=isset($_POST['btnCekBooking'])?$_POST['btnCekBooking']:NULL;
+    $capcayok     = false;
     if (isset($btnCekBooking)) {
+        $capcay   = isset($_SESSION["Capcay"])?$_SESSION["Capcay"]:NULL;
+        unset($_SESSION["Capcay"]);
+        $capcayok = (!empty($capcay))&&($capcay===preg_replace('/[^0-9]/','',(string)(isset($_POST["inputcaptcha"])?$_POST["inputcaptcha"]:"")));
+    }
+    if (isset($btnCekBooking)&&(!$capcayok)) {
+        echo "<section id='news' data-stellar-background-ratio='2.5'>
+                <div class='container'>
+                    <div class='row'>
+                        <div class='col-md-12 col-sm-12'>
+                            <div class='about-info wow fadeInUp' data-wow-delay='0.1s'>
+                                <h3>Gagal cek booking</h3><br/>
+                                Captcha tidak sesuai, silahkan ulangi ...!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+              </section>";
+        JSRedirect2("index.php?act=CekBooking",4);
+    }else if (isset($btnCekBooking)) {
         $nohp               = trim(isset($_POST['nohp']))?trim($_POST['nohp']):NULL;
         $nohp               = cleankar($nohp);
         $nobooking          = trim(isset($_POST['nobooking']))?trim($_POST['nobooking']):NULL;
@@ -165,6 +185,20 @@
                                         <input type=\"tel\" class=\"form-control\" onkeydown=\"setDefault(this, document.getElementById('MsgIsi2'));\" id=\"TxtIsi2\" pattern=\"[0-9]{1,65}\" title=\" 0-9 (Maksimal 65 karakter)\" required name=\"nohp\" placeholder=\"Nomor HP/Telp\" autocomplete=\"off\" />
                                         <span id=\"MsgIsi2\" style=\"color:#CC0000; font-size:10px;\"></span>
                                     </div>     
+                                    <div class=\"col-md-12 col-sm-12\">
+                                        <label for=\"captcha\">Captcha</label>
+                                        <table width=\"100%\" border=\"0\">
+                                            <tr>
+                                                <td width=\"50%\" valign=\"top\">
+                                                    <img width=\"95%\" height=\"45px\" src=\"pages/captcha.php\" alt=\"gambar\" />
+                                                </td>
+                                                <td width=\"50%\">
+                                                    <input type=\"text\" class=\"form-control\" onkeydown=\"setDefault(this, document.getElementById('MsgIsi3'));\" id=\"TxtIsi3\" name=\"inputcaptcha\" pattern=\"[0-9]{1,6}\" title=\" 0-9 (Maksimal 6 karakter)\" maxlength=\"6\" required placeholder=\"Masukkan Captcha\" autocomplete=\"off\"/>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                        <span id=\"MsgIsi3\" style=\"color:#CC0000; font-size:10px;\"></span>
+                                    </div>
                                     <div class=\"col-md-12 col-sm-12\">
                                         <button type=\"submit\" class=\"form-control\" id=\"cf-submit\" name=\"btnCekBooking\">Cek Status</button>
                                     </div>

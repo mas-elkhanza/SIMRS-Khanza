@@ -1425,7 +1425,8 @@ public final class RMSkriningRisikoKankerServiks extends javax.swing.JDialog {
                                             append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Konsumsi Alkohol</b></td>").
                                             append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hasil Pemeriksaan IVA</b></td>").
                                             append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hasil Skrining</b></td>").
-                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan</b></td>");
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan</b></td>").
+                                        append("</tr>");
                             for (i = 0; i < tabMode.getRowCount(); i++) {
                                 htmlContent.append("<tr class='isi'>").
                                                 append("<td valign='top'>").append(tbObat.getValueAt(i,0).toString()).append("</td>").
@@ -1500,7 +1501,8 @@ public final class RMSkriningRisikoKankerServiks extends javax.swing.JDialog {
                                             append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Konsumsi Alkohol</b></td>").
                                             append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hasil Pemeriksaan IVA</b></td>").
                                             append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hasil Skrining</b></td>").
-                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan</b></td>");
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan</b></td>").
+                                        append("</tr>");
                             for (i = 0; i < tabMode.getRowCount(); i++) {
                                 htmlContent.append("<tr class='isi'>").
                                                 append("<td valign='top'>").append(tbObat.getValueAt(i,0).toString()).append("</td>").
@@ -1575,7 +1577,8 @@ public final class RMSkriningRisikoKankerServiks extends javax.swing.JDialog {
                                             append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Konsumsi Alkohol</b></td>").
                                             append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hasil Pemeriksaan IVA</b></td>").
                                             append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hasil Skrining</b></td>").
-                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan</b></td>");
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan</b></td>").
+                                        append("</tr>");
                             for (i = 0; i < tabMode.getRowCount(); i++) {
                                 htmlContent.append("<tr class='isi'>").
                                                 append("<td valign='top'>").append(tbObat.getValueAt(i,0).toString()).append("</td>").

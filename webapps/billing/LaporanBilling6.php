@@ -14,7 +14,7 @@
             reportsqlinjection();   
             $usere      = trim(isset($_GET['usere']))?trim($_GET['usere']):NULL;
             $passwordte = trim(isset($_GET['passwordte']))?trim($_GET['passwordte']):NULL;
-            if((USERHYBRIDWEB==$usere)&&(PASHYBRIDWEB==$passwordte)){
+            if((USERHYBRIDWEB===$usere)&&(PASHYBRIDWEB===$passwordte)){
                 $petugas        = validTeks4(str_replace("_"," ",$_GET['petugas']),20); 
                 $petugas        = validTeks4(str_replace("/","",$petugas),20); 
                 $norawat        = validTeks4(str_replace("_"," ",$_GET['norawat']),20); 

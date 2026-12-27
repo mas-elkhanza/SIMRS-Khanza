@@ -7,14 +7,14 @@
     $level      = trim(isset($_GET['level']))?trim($_GET['level']):NULL;
     $url        = "index.php?act=Kontak";
     if (isset($_GET['act'])&&($_GET['act']=="login")){
-        if((USERHYBRIDWEB==$usere)&&(PASHYBRIDWEB==$passwordte)&&($level=="admin")){
+        if((USERHYBRIDWEB===$usere)&&(PASHYBRIDWEB===$passwordte)&&($level=="admin")){
             ini_set("session.cookie_httponly","1");
             ini_set("session.cookie_samesite","Lax");
             session_start();
             $_SESSION['ses_admin_kepegawaian']="admin";
             $_SESSION["level"]=encrypt_decrypt($level,"e");
             $url = "index.php?act=HomeAdmin";
-        }elseif((USERHYBRIDWEB==$usere)&&(PASHYBRIDWEB==$passwordte)&&($level=="user")){
+        }elseif((USERHYBRIDWEB===$usere)&&(PASHYBRIDWEB===$passwordte)&&($level=="user")){
             ini_set("session.cookie_httponly","1");
             ini_set("session.cookie_samesite","Lax");
             session_start();

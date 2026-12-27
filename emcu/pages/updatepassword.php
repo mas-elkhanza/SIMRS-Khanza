@@ -38,7 +38,7 @@
                          $passwordlama        = validTeks4($_POST['passwordlama'],25);
                          $passwordbaru        = validTeks4($_POST['passwordbaru'],25);
                          $passwordbaruulangi  = validTeks4($_POST['passwordbaruulangi'],25);
-                         if(getOne2("select AES_DECRYPT(password_perusahaan_pasien.password,'windi') from password_perusahaan_pasien where password_perusahaan_pasien.kode_perusahaan='".validTeks4($kodeperusahaan,20)."'")==$passwordlama){
+                         if(($passwordlama!="")&&((string)getOne2("select AES_DECRYPT(password_perusahaan_pasien.password,'windi') from password_perusahaan_pasien where password_perusahaan_pasien.kode_perusahaan='".validTeks4($kodeperusahaan,20)."'")===$passwordlama)){
                              if($passwordbaru==$passwordbaruulangi){
                                  if(strlen($passwordbaru)>5){
                                      if(bukaquery2("update password_perusahaan_pasien set password=AES_ENCRYPT('$passwordbaru','windi') where password_perusahaan_pasien.kode_perusahaan='".validTeks4($kodeperusahaan,20)."'")){

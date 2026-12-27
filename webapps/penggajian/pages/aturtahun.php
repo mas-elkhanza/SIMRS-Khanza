@@ -11,7 +11,7 @@
         <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
                 echo "";
-                $action    = isset($_GET['action']) ? validTeks($_GET['action']):NULL ;
+                $action    = isset($_GET['action']) ? validTeks($_GET['action']):"TAMBAH" ;
                 $tahun     = validTeks(isset($_GET['tahun']) ? $_GET['tahun']:date("y"));
                 $bulan     = validTeks(isset($_GET['bulan']) ? $_GET['bulan']:date("m"));
                 echo "<input type=hidden name=tahun value=$tahun><input type=hidden name=action value=$action>";
@@ -68,7 +68,6 @@
                     }while ($tanggal != $date2);
                     $selisihhari=$jumHari-$sum;
                     if ((isset($tahun))&&(isset($bulan))) {
-                        $action      =isset($_GET['action']) ? validTeks($_GET['action']):"TAMBAH" ;
                         switch($action) {
                             case "TAMBAH":
                                     try {
@@ -165,7 +164,6 @@
                     $tgl         = $tahun2."-".$bulan2."-".$tanggal2;
                     $ktg         = validTeks(trim($_POST['ktg']));
                     if ((isset($tahun2))&&(isset($bulan2))&&(isset($tanggal2))) {
-                        $action      =isset($_GET['action']) ? validTeks($_GET['action']):"TAMBAH" ;
                         switch($action) {
                             case "TAMBAH":
                                 try {
@@ -239,15 +237,14 @@
         </div>
         </form>
         <?php
-            $hapus=isset($_GET['action'])? $_GET['action']:NULL;                
-            if ($hapus=="HAPUS") {
+            if ($action=="HAPUS") {
                 try {
                     Hapus(" set_tahun "," tahun ='".$tahun."' and bulan ='".$bulan."' ","?act=InputTahun&action=TAMBAH&bulan=$bulan&tahun=$tahun");
                 } catch(mysqli_sql_exception $e) {
                     echo "<b style='color:red'>Gagal menghapus</b>";
                 }
             }
-            if ($hapus=="HAPUS2") {
+            if ($action=="HAPUS2") {
                 try {
                     Hapus(" set_hari_libur "," tanggal ='".validTeks($_GET['tanggal3'])."' ","?act=InputTahun&action=TAMBAH&bulan=$bulan&tahun=$tahun");
                 } catch(mysqli_sql_exception $e) {

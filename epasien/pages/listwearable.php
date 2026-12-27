@@ -3,17 +3,17 @@
         exit(header("Location:../index.php"));
     }
     $normpasien = encrypt_decrypt($_SESSION["ses_pasien"],"d");
+    $normcari   = cleankar($normpasien);
 
     if(isset($_GET['iyem'])){
         $json = json_decode(encrypt_decrypt($_GET['iyem'],"d"),true);
         if(isset($json["tanggalhapus"]) && isset($json["itemhapus"])){
-            $normhapus = cleankar($normpasien);
-            Hapus2("pasien_wearable","no_rkm_medis='$normhapus' and tanggal='".validTeks4($json["tanggalhapus"],20)."' and item='".validTeks4($json["itemhapus"],40)."'");
+            Hapus2("pasien_wearable","no_rkm_medis='$normcari' and tanggal='".validTeks4($json["tanggalhapus"],20)."' and item='".validTeks4($json["itemhapus"],40)."'");
         }
     }
 
 
-    $tokenwearable = encrypt_decrypt("{\"norm\":\"".$normpasien."\",\"password\":\"".getOne2("select AES_DECRYPT(personal_pasien.password,'windi') from personal_pasien where personal_pasien.no_rkm_medis='".cleankar($normpasien)."'")."\"}","e",true);
+    $tokenwearable = encrypt_decrypt("{\"norm\":\"".$normpasien."\",\"tanda\":\"".hash_hmac('sha256',$normpasien,(string)getOne2("select hex(personal_pasien.password) from personal_pasien where personal_pasien.no_rkm_medis='$normcari'"))."\"}","e",true);
 ?>
 <div class="block-header">
     <h2><center>KONEKSI WEARABLE</center></h2>
@@ -280,7 +280,7 @@
                                 </thead>
                                 <tbody>
                                 <?php 
-                                    $queryriwayat = bukaquery("select pasien_wearable.tanggal,pasien_wearable.item,pasien_wearable.nilai,pasien_wearable.satuan,pasien_wearable.status from pasien_wearable where pasien_wearable.no_rkm_medis='".cleankar($normpasien)."' order by pasien_wearable.tanggal desc limit 1000");
+                                    $queryriwayat = bukaquery("select pasien_wearable.tanggal,pasien_wearable.item,pasien_wearable.nilai,pasien_wearable.satuan,pasien_wearable.status from pasien_wearable where pasien_wearable.no_rkm_medis='$normcari' order by pasien_wearable.tanggal desc limit 1000");
                                     while($rsqueryriwayat = mysqli_fetch_array($queryriwayat)) {
                                         $keterangan = $rsqueryriwayat["status"];
                                         if($keterangan===null){
@@ -305,9 +305,8 @@
                             </table>
                         </div>
                         <?php
-                            $normgrafik = cleankar($normpasien);
                             $daftaritem = array();
-                            $queryitem  = bukaquery("select distinct pasien_wearable.item,pasien_wearable.satuan from pasien_wearable where pasien_wearable.no_rkm_medis='$normgrafik' order by pasien_wearable.item");
+                            $queryitem  = bukaquery("select distinct pasien_wearable.item,pasien_wearable.satuan from pasien_wearable where pasien_wearable.no_rkm_medis='$normcari' order by pasien_wearable.item");
                             while($rsqueryitem = mysqli_fetch_array($queryitem)) {
                                 $daftaritem[$rsqueryitem["item"]] = $rsqueryitem["satuan"];
                             }
@@ -320,7 +319,7 @@
                             foreach($daftaritem as $item => $satuan){
                                 $titik = array();
                                 $ticks = array();
-                                $querigrafik = bukaquery("select pasien_wearable.tanggal,pasien_wearable.nilai from pasien_wearable where pasien_wearable.no_rkm_medis='$normgrafik' and pasien_wearable.item='".$item."' order by pasien_wearable.tanggal desc limit 10");
+                                $querigrafik = bukaquery("select pasien_wearable.tanggal,pasien_wearable.nilai from pasien_wearable where pasien_wearable.no_rkm_medis='$normcari' and pasien_wearable.item='".$item."' order by pasien_wearable.tanggal desc limit 10");
                                 $tmp = array();
                                 while($rsquerigrafik = mysqli_fetch_array($querigrafik)) {
                                     if(is_numeric($rsquerigrafik["nilai"])){

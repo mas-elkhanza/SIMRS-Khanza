@@ -58,6 +58,18 @@
                                 <td width='15%'><div align='center'>Jumlah Tindakan</div></td>
                                 <td width='15%'><div align='center'>Ttl.JM Tindakan</div></td>
                             </tr>";
+                            $tindakanpegawai = array();
+                            $idpegawai       = array();
+                            while($baris = mysqli_fetch_array($hasil)) {
+                                $idpegawai[] = (int)$baris[0];
+                            }
+                            mysqli_data_seek($hasil,0);
+                            if(count($idpegawai)>0){
+                                $hasil2          = bukaquery("select tindakan.id,master_tindakan.nama,sum(tindakan.jmlh) from master_tindakan inner join tindakan on tindakan.tnd=master_tindakan.id where tindakan.id in (".implode(",",$idpegawai).") and tindakan.tgl like '%".$tahun."-".$bulan."%' group by tindakan.id,tindakan.tnd order by tindakan.id,tindakan.tnd");
+                                while($baris2 = mysqli_fetch_array($hasil2)) {
+                                    $tindakanpegawai[$baris2[0]][] = array($baris2[1],$baris2[2]);
+                                }
+                            }
                             while($baris = mysqli_fetch_array($hasil)) {
                                 $ttljm=$ttljm+$baris[5];
                                 echo "<tr class='isi' title='$baris[1] $baris[2]'>
@@ -70,9 +82,7 @@
                                         <td><a href=?act=InputTindakan&action=TAMBAH&id=$baris[0]>$baris[2]</a></td>
                                         <td><a href=?act=InputTindakan&action=TAMBAH&id=$baris[0]>$baris[3]</a></td>
                                         <td><a href=?act=InputTindakan&action=TAMBAH&id=$baris[0]>";
-                                $_sql2  = "select master_tindakan.nama,sum(tindakan.jmlh) from master_tindakan inner join tindakan on tindakan.tnd=master_tindakan.id where tindakan.id='$baris[0]' and tindakan.tgl like '%".$tahun."-".$bulan."%' group by tindakan.tnd ";
-                                $hasil2 = bukaquery($_sql2);
-                                while($baris2 = mysqli_fetch_array($hasil2)) {
+                                foreach((isset($tindakanpegawai[$baris[0]])?$tindakanpegawai[$baris[0]]:array()) as $baris2) {
                                     echo "<table width='300px'><tr class='isi3'><td width='200px'>$baris2[0]</td><td>: $baris2[1]</td></tr></table>";
                                 }
                                 echo"&nbsp;</a>

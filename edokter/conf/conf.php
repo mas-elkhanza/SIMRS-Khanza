@@ -24,10 +24,7 @@
     }
     
     function cleankar2($dirty){
-         $konektor=bukakoneksi();
-	 $clean = mysqli_real_escape_string($konektor,validTeks($dirty));	
-         mysqli_close($konektor);
-	return $clean;
+        return strtr(validTeks($dirty),array("\0"=>"\\0","\n"=>"\\n","\r"=>"\\r","\x1a"=>"\\Z","\""=>"\\\""));
     }
     
     function validUrl($url){

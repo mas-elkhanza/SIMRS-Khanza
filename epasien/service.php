@@ -28,7 +28,7 @@
                     )
                 );
                 http_response_code(201);
-            }else if (!isset($iyem["password"])) {
+            }else if (!isset($iyem["tanda"])) {
                 $response = array(
                     'metadata' => array(
                         'message' => 'token salah..!!',
@@ -37,7 +37,7 @@
                 );
                 http_response_code(201);
             }else {
-                if ((strpos($iyem['norm'],"'")!==false) || (strpos($iyem['norm'],"\\")!==false)) {
+                if ((!is_string($iyem['norm'])) || (strpos($iyem['norm'],"'")!==false) || (strpos($iyem['norm'],"\\")!==false)) {
                     $response = array(
                         'metadata' => array(
                             'message' => 'token salah..!!',
@@ -45,7 +45,7 @@
                         )
                     );
                     http_response_code(201);
-                } else if ((strpos($iyem['password'],"'")!==false) || (strpos($iyem['password'],"\\")!==false)) {
+                } else if ((!is_string($iyem['tanda'])) || (strlen($iyem['tanda'])!=64)) {
                     $response = array(
                         'metadata' => array(
                             'message' => 'token salah..!!',
@@ -55,8 +55,8 @@
                     http_response_code(201);
                 } else {
                     $norm       = validTeks4($iyem['norm'],15);
-                    $password   = validTeks4($iyem['password'],25);
-                    if(getOne2("select count(personal_pasien.no_rkm_medis) from personal_pasien where personal_pasien.no_rkm_medis='$norm' and personal_pasien.password=AES_ENCRYPT('$password','windi')")==1){
+                    $kunci      = getOne2("select hex(personal_pasien.password) from personal_pasien where personal_pasien.no_rkm_medis='$norm'");
+                    if(($kunci!="")&&hash_equals(hash_hmac('sha256',$iyem['norm'],$kunci),$iyem['tanda'])){
                         $konten = trim(file_get_contents("php://input"));
                         $decode = json_decode($konten, true);
 
