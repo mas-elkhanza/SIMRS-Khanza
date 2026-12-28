@@ -26,6 +26,7 @@ import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.event.WindowEvent;
 import java.io.FileInputStream;
+import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -84,6 +85,16 @@ public final class InventarisKoleksi extends javax.swing.JDialog {
         };
         tabMode=new DefaultTableModel(null,row){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
+              Class[] types = new Class[] {
+                 java.lang.Object.class,java.lang.Object.class,java.lang.Object.class,java.lang.Object.class,
+                 java.lang.Object.class,java.lang.Object.class,java.lang.Object.class,java.lang.Object.class,
+                 java.lang.Object.class,java.lang.Object.class,java.lang.Object.class,java.lang.Double.class,
+                 java.lang.Object.class,java.lang.Object.class,java.lang.Object.class,java.lang.Object.class
+              };
+              @Override
+              public Class getColumnClass(int columnIndex) {
+                 return types [columnIndex];
+              }
         };
         tbJnsPerawatan.setModel(tabMode);
 
@@ -1070,7 +1081,7 @@ public final class InventarisKoleksi extends javax.swing.JDialog {
                                             append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,8).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,9).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,10).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,11).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Double.parseDouble(tbJnsPerawatan.getValueAt(i,11).toString()))).append("</td>").
                                             append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,12).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,13).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,14).toString()).append("</td>").
@@ -1136,7 +1147,7 @@ public final class InventarisKoleksi extends javax.swing.JDialog {
                                             append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,8).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,9).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,10).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,11).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Double.parseDouble(tbJnsPerawatan.getValueAt(i,11).toString()))).append("</td>").
                                             append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,12).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,13).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,14).toString()).append("</td>").
@@ -1202,7 +1213,7 @@ public final class InventarisKoleksi extends javax.swing.JDialog {
                                             append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,8).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,9).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,10).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,11).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Double.parseDouble(tbJnsPerawatan.getValueAt(i,11).toString()))).append("</td>").
                                             append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,12).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,13).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,14).toString()).append("</td>").
@@ -1233,7 +1244,7 @@ public final class InventarisKoleksi extends javax.swing.JDialog {
                             "\"No.Inventaris\";\"Kode Barang\";\"Nama Barang\";\"Produsen\";\"Merk\";\"Thn.Produksi\";\"Barcode SN\";\"Kategori\";\"Jenis\";\"Asal Barang\";\"Tgl.Pengadaan\";\"Harga\";\"Stts.Barang\";\"Ruang\";\"No.Rak\";\"No.Box\"\n"
                         );
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
-                            htmlContent.append("\"").append(tbJnsPerawatan.getValueAt(i,0).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,1).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,2).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,3).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,4).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,5).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,6).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,7).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,8).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,9).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,10).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,11).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,12).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,13).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,14).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,15).toString()).append("\"\n");
+                            htmlContent.append("\"").append(tbJnsPerawatan.getValueAt(i,0).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,1).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,2).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,3).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,4).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,5).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,6).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,7).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,8).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,9).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,10).toString()).append("\";\"").append(Valid.SetAngka(Double.parseDouble(tbJnsPerawatan.getValueAt(i,11).toString()))).append("\";\"").append(tbJnsPerawatan.getValueAt(i,12).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,13).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,14).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,15).toString()).append("\"\n");
                         }
                         f = new File("DataKoleksiInventaris.csv");
                         bw = new BufferedWriter(new FileWriter(f));
@@ -1759,7 +1770,7 @@ private void ppBarcodeBtnPrintActionPerformed(java.awt.event.ActionEvent evt) {/
                                     rs.getString("nama_jenis"),
                                     rs.getString("asal_barang"),
                                     rs.getString("tgl_pengadaan"),
-                                    Valid.SetAngka(rs.getDouble("harga")),
+                                    rs.getDouble("harga"),
                                     rs.getString("status_barang"),
                                     rs.getString("nama_ruang"),
                                     rs.getString("no_rak"),
@@ -1816,7 +1827,7 @@ private void ppBarcodeBtnPrintActionPerformed(java.awt.event.ActionEvent evt) {/
                 nm_jenis.setText(tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),8).toString());
                 asal_barang.setSelectedItem(tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),9).toString());
                 Valid.SetTgl(tgl_pengadaan,tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),10).toString());
-                harga.setText(tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),11).toString());
+                harga.setText(new BigDecimal(tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),11).toString()).stripTrailingZeros().toPlainString());
                 status_barang.setSelectedItem(tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),12).toString());
                 Sequel.cariIsi("select inventaris.id_ruang from inventaris where inventaris.no_inventaris='"+tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),0).toString()+"'",id_ruang);
                 nm_ruang.setText(tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),13).toString());

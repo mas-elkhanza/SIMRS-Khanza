@@ -19,6 +19,7 @@ import fungsi.validasi;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
+import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -64,6 +65,14 @@ public class DlgSetKamarInap extends javax.swing.JDialog {
         };
         tabMode=new DefaultTableModel(null,row){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
+              Class[] types = new Class[] {
+                 java.lang.Object.class,java.lang.Object.class,java.lang.Double.class,java.lang.Object.class,
+                 java.lang.Object.class,java.lang.Object.class,java.lang.Object.class,java.lang.Object.class
+              };
+              @Override
+              public Class getColumnClass(int columnIndex) {
+                 return types [columnIndex];
+              }
         };
 
         tbAdmin.setModel(tabMode);
@@ -610,7 +619,7 @@ private void JamKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_JamKe
                 while(rs.next()){
                     tabMode.addRow(new Object[]{
                         rs.getString(1),rs.getString(2),
-                        Valid.SetAngka(rs.getDouble(3)),
+                        rs.getDouble(3),
                         rs.getString(4),rs.getString(5),
                         rs.getString(6),rs.getString(7),
                         rs.getString(8)
@@ -636,7 +645,7 @@ private void JamKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_JamKe
         if(row!= -1){
             Jam.setText(tbAdmin.getValueAt(row,0).toString());            
             cmbYes.setSelectedItem(tbAdmin.getValueAt(row,1).toString());
-            fee.setText(tbAdmin.getValueAt(row,2).toString());            
+            fee.setText(new BigDecimal(tbAdmin.getValueAt(row,2).toString()).stripTrailingZeros().toPlainString());
             cmbYes2.setSelectedItem(tbAdmin.getValueAt(row,3).toString());
             Bayi.setText(tbAdmin.getValueAt(row,4).toString());
             cmbYes3.setSelectedItem(tbAdmin.getValueAt(row,5).toString());

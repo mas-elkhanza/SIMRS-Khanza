@@ -20,7 +20,7 @@
     }
     $fileName       = namaFileAcak("jpeg");
     $file           = $folderPath . $fileName;
-    $nofaktur       = validTeks($_SESSION['nofaktur']);
+    $nofaktur       = validTeks((isset($_POST['nofaktur'])?$_POST['nofaktur']:(isset($_SESSION['nofaktur'])?$_SESSION['nofaktur']:"")));
     $lama           = getOne("select bukti_pemesanan.photo from bukti_pemesanan where bukti_pemesanan.no_faktur='$nofaktur'");
     if(@file_put_contents($file, $image_base64)!==false){
         Ubah2("bukti_pemesanan","photo='pages/upload/$fileName' where no_faktur='$nofaktur'");

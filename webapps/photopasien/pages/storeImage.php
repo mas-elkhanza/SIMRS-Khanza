@@ -20,7 +20,7 @@
     }
     $fileName       = namaFileAcak("jpeg");
     $file           = $folderPath . $fileName;
-    $norm           = $_SESSION['pasien'];
+    $norm           = validTeks((isset($_POST['pasien'])?$_POST['pasien']:(isset($_SESSION['pasien'])?$_SESSION['pasien']:"")));
     $lama           = getOne("select personal_pasien.gambar from personal_pasien where personal_pasien.no_rkm_medis='$norm'");
     if(@file_put_contents($file, $image_base64)!==false){
         Ubah2("personal_pasien","gambar='pages/upload/$fileName' where no_rkm_medis='$norm'");

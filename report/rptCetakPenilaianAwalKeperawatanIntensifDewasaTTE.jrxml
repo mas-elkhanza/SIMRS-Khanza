@@ -3592,7 +3592,7 @@
 				</textField>
 			</frame>
 		</band>
-		<band height="102" splitType="Stretch">
+		<band height="115" splitType="Stretch">
 			<staticText>
 				<reportElement positionType="Float" mode="Opaque" x="0" y="2" width="557" height="13" backcolor="#F0F0DC" uuid="dfd54773-a181-477b-b374-a4aeca492bfa"/>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
@@ -3602,213 +3602,333 @@
 				<text><![CDATA[VII. RISIKO JATUH (SKALA MORSE)]]></text>
 			</staticText>
 			<frame>
-				<reportElement positionType="Float" x="0" y="18" width="557" height="11" uuid="9ee09250-d2d5-4b39-af02-61bf3454d2b0"/>
+				<reportElement positionType="Float" x="0" y="18" width="557" height="12" uuid="7c9f7b5b-7af2-4a2c-9e2f-02067c3ee567"/>
 				<staticText>
-					<reportElement positionType="Float" x="3" y="0" width="220" height="11" uuid="a0f5b3e6-1342-4cdd-bd93-91b3acf84aee"/>
+					<reportElement positionType="Float" stretchType="RelativeToTallestObject" mode="Opaque" x="3" y="0" width="193" height="12" backcolor="#F0F0DC" uuid="7071ea99-30b8-4594-b82f-b7c220733c07"/>
+					<box>
+						<topPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<leftPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<bottomPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<rightPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Tahoma" size="8" isBold="false"/>
+					</textElement>
+					<text><![CDATA[Faktor Risiko]]></text>
+				</staticText>
+				<staticText>
+					<reportElement positionType="Float" stretchType="RelativeToTallestObject" mode="Opaque" x="196" y="0" width="303" height="12" backcolor="#F0F0DC" uuid="64e0314b-f52f-4637-95d0-49c81dad8d00"/>
+					<box>
+						<topPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<leftPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<bottomPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<rightPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Tahoma" size="8" isBold="false"/>
+					</textElement>
+					<text><![CDATA[Skala]]></text>
+				</staticText>
+				<staticText>
+					<reportElement positionType="Float" stretchType="RelativeToTallestObject" mode="Opaque" x="499" y="0" width="55" height="12" backcolor="#F0F0DC" uuid="3e6ad112-8040-4c3d-8f79-15e9871d16e2"/>
+					<box>
+						<topPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<leftPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<bottomPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<rightPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Tahoma" size="8" isBold="false"/>
+					</textElement>
+					<text><![CDATA[Poin]]></text>
+				</staticText>
+			</frame>
+			<frame>
+				<reportElement positionType="Float" x="0" y="30" width="557" height="12" uuid="afd74b90-34c6-42bf-a1c9-b61e03d4809a"/>
+				<staticText>
+					<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="3" y="0" width="193" height="12" uuid="53d16028-f6bc-44f1-b996-f71f4b89942f"/>
+					<box>
+						<topPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<leftPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<bottomPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<rightPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+					</box>
 					<textElement textAlignment="Left" verticalAlignment="Middle">
 						<font fontName="Tahoma" size="8" isBold="false"/>
+						<paragraph leftIndent="3"/>
 					</textElement>
 					<text><![CDATA[1. Riwayat Jatuh]]></text>
 				</staticText>
-				<staticText>
-					<reportElement positionType="Float" x="223" y="0" width="5" height="11" uuid="a880a978-e6b3-4907-8172-1dcee0992f34"/>
-					<textElement textAlignment="Left" verticalAlignment="Middle">
-						<font fontName="Tahoma" size="8" isBold="false"/>
-					</textElement>
-					<text><![CDATA[:]]></text>
-				</staticText>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-					<reportElement positionType="Float" x="228" y="0" width="266" height="11" uuid="68de4250-30d5-4335-a62a-de58cde01168"/>
-					<textElement textAlignment="Left" verticalAlignment="Top">
+					<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="196" y="0" width="303" height="12" uuid="8e74fe7f-8a0a-40d2-9397-aa51e42d05a2"/>
+					<box>
+						<topPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<leftPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<bottomPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<rightPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{morse_skala1}]]></textFieldExpression>
 				</textField>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-					<reportElement positionType="Float" x="494" y="0" width="60" height="11" uuid="b2e4ebf7-8dfe-46bc-90cf-2262892cd764"/>
-					<textElement textAlignment="Right" verticalAlignment="Top">
+					<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="499" y="0" width="55" height="12" uuid="5eac50a1-551c-4705-b411-73008b7c69cc"/>
+					<box>
+						<topPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<leftPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<bottomPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<rightPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<textFieldExpression><![CDATA["Nilai : "+$F{morse_nilai1}]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$F{morse_nilai1}]]></textFieldExpression>
 				</textField>
 			</frame>
 			<frame>
-				<reportElement positionType="Float" x="0" y="30" width="557" height="11" uuid="168f605d-5363-42f1-ab0d-1ca5fa346b40"/>
-				<staticText>
-					<reportElement positionType="Float" x="3" y="0" width="220" height="11" uuid="2cf99050-67e4-44f4-9847-b70f37d72ea5"/>
-					<textElement textAlignment="Left" verticalAlignment="Middle">
-						<font fontName="Tahoma" size="8" isBold="false"/>
-					</textElement>
-					<text><![CDATA[2. Diagnosis Sekunder (≥ 2 Diagnosis Medis)]]></text>
-				</staticText>
-				<staticText>
-					<reportElement positionType="Float" x="223" y="0" width="5" height="11" uuid="96aab561-8b82-4d4e-ba73-43d0cc304aa9"/>
-					<textElement textAlignment="Left" verticalAlignment="Middle">
-						<font fontName="Tahoma" size="8" isBold="false"/>
-					</textElement>
-					<text><![CDATA[:]]></text>
-				</staticText>
+				<reportElement positionType="Float" x="0" y="42" width="557" height="12" uuid="980823cd-66d3-4a7a-b564-7db62a93b1e8"/>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-					<reportElement positionType="Float" x="228" y="0" width="266" height="11" uuid="5c375899-706b-47de-81e5-2270ae92f20f"/>
-					<textElement textAlignment="Left" verticalAlignment="Top">
+					<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="3" y="0" width="193" height="12" uuid="51fe829a-fe4f-4d07-9a62-9ee7fe8350bd"/>
+					<box>
+						<topPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<leftPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<bottomPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<rightPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+					</box>
+					<textElement textAlignment="Left" verticalAlignment="Middle">
+						<font fontName="Tahoma" size="8" isBold="false"/>
+						<paragraph leftIndent="3"/>
+					</textElement>
+					<textFieldExpression><![CDATA["2. Diagnosis Sekunder (≥ 2 Diagnosis Medis)"]]></textFieldExpression>
+				</textField>
+				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+					<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="196" y="0" width="303" height="12" uuid="b5fe6911-f7b1-4467-88c5-02343cdadaf0"/>
+					<box>
+						<topPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<leftPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<bottomPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<rightPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{morse_skala2}]]></textFieldExpression>
 				</textField>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-					<reportElement positionType="Float" x="494" y="0" width="60" height="11" uuid="8ec7c212-bc7e-4e8a-a4c6-3e3596c97119"/>
-					<textElement textAlignment="Right" verticalAlignment="Top">
+					<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="499" y="0" width="55" height="12" uuid="12d91d52-487b-4003-b620-1301a6453c38"/>
+					<box>
+						<topPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<leftPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<bottomPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<rightPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<textFieldExpression><![CDATA["Nilai : "+$F{morse_nilai2}]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$F{morse_nilai2}]]></textFieldExpression>
 				</textField>
 			</frame>
 			<frame>
-				<reportElement positionType="Float" x="0" y="42" width="557" height="11" uuid="d1f90534-fd85-413e-977b-0b5c98520c81"/>
+				<reportElement positionType="Float" x="0" y="54" width="557" height="12" uuid="db187478-d5f6-45ab-9df8-f2d2862bfb19"/>
 				<staticText>
-					<reportElement positionType="Float" x="3" y="0" width="220" height="11" uuid="3742d61e-7572-43f8-a966-81c583589cfe"/>
+					<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="3" y="0" width="193" height="12" uuid="86bb0f84-142a-4683-977e-7a3d32326ee4"/>
+					<box>
+						<topPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<leftPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<bottomPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<rightPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+					</box>
 					<textElement textAlignment="Left" verticalAlignment="Middle">
 						<font fontName="Tahoma" size="8" isBold="false"/>
+						<paragraph leftIndent="3"/>
 					</textElement>
 					<text><![CDATA[3. Alat Bantu]]></text>
 				</staticText>
-				<staticText>
-					<reportElement positionType="Float" x="223" y="0" width="5" height="11" uuid="d1b4404f-a9be-4f91-b24e-f848af271f70"/>
-					<textElement textAlignment="Left" verticalAlignment="Middle">
-						<font fontName="Tahoma" size="8" isBold="false"/>
-					</textElement>
-					<text><![CDATA[:]]></text>
-				</staticText>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-					<reportElement positionType="Float" x="228" y="0" width="266" height="11" uuid="cfdada01-5e8b-41c4-bbd4-1ee35d7f5a7a"/>
-					<textElement textAlignment="Left" verticalAlignment="Top">
+					<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="196" y="0" width="303" height="12" uuid="e9ae50b5-74ca-4d1e-b8ec-dfa923485386"/>
+					<box>
+						<topPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<leftPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<bottomPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<rightPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{morse_skala3}]]></textFieldExpression>
 				</textField>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-					<reportElement positionType="Float" x="494" y="0" width="60" height="11" uuid="e8e9459c-1330-40f4-a259-d1e6d0d93277"/>
-					<textElement textAlignment="Right" verticalAlignment="Top">
+					<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="499" y="0" width="55" height="12" uuid="0e18c136-9d4b-4d7a-a503-353f70c0e30d"/>
+					<box>
+						<topPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<leftPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<bottomPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<rightPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<textFieldExpression><![CDATA["Nilai : "+$F{morse_nilai3}]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$F{morse_nilai3}]]></textFieldExpression>
 				</textField>
 			</frame>
 			<frame>
-				<reportElement positionType="Float" x="0" y="54" width="557" height="11" uuid="64b1648f-0b2e-4cbc-bc0b-3813494069cd"/>
+				<reportElement positionType="Float" x="0" y="66" width="557" height="12" uuid="7fece585-27fd-4242-ab05-8447f3f20f9b"/>
 				<staticText>
-					<reportElement positionType="Float" x="3" y="0" width="220" height="11" uuid="9f69ddaa-9fd2-43b8-8175-066b4c4550de"/>
+					<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="3" y="0" width="193" height="12" uuid="35472b23-6c04-48fd-a0a3-863fec7fb45b"/>
+					<box>
+						<topPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<leftPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<bottomPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<rightPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+					</box>
 					<textElement textAlignment="Left" verticalAlignment="Middle">
 						<font fontName="Tahoma" size="8" isBold="false"/>
+						<paragraph leftIndent="3"/>
 					</textElement>
 					<text><![CDATA[4. Terpasang Infus]]></text>
 				</staticText>
-				<staticText>
-					<reportElement positionType="Float" x="223" y="0" width="5" height="11" uuid="ccd449ae-d0d9-4b66-a742-f5c71dbbe8ff"/>
-					<textElement textAlignment="Left" verticalAlignment="Middle">
-						<font fontName="Tahoma" size="8" isBold="false"/>
-					</textElement>
-					<text><![CDATA[:]]></text>
-				</staticText>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-					<reportElement positionType="Float" x="228" y="0" width="266" height="11" uuid="c79f26be-1277-4c5a-a82d-3d3b73518e21"/>
-					<textElement textAlignment="Left" verticalAlignment="Top">
+					<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="196" y="0" width="303" height="12" uuid="323a31e6-0866-43f3-851f-cb8f9adb2dc5"/>
+					<box>
+						<topPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<leftPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<bottomPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<rightPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{morse_skala4}]]></textFieldExpression>
 				</textField>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-					<reportElement positionType="Float" x="494" y="0" width="60" height="11" uuid="f47746eb-55ff-40d7-b4c5-cc250861d1a1"/>
-					<textElement textAlignment="Right" verticalAlignment="Top">
+					<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="499" y="0" width="55" height="12" uuid="55cba987-5ae6-4b13-a9e5-151f460fd4c7"/>
+					<box>
+						<topPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<leftPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<bottomPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<rightPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<textFieldExpression><![CDATA["Nilai : "+$F{morse_nilai4}]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$F{morse_nilai4}]]></textFieldExpression>
 				</textField>
 			</frame>
 			<frame>
-				<reportElement positionType="Float" x="0" y="66" width="557" height="11" uuid="fa89b8c2-56eb-4087-b6c8-4700b17eb8f7"/>
+				<reportElement positionType="Float" x="0" y="78" width="557" height="12" uuid="c34209fc-323e-4e92-aabe-c9693d06d2bd"/>
 				<staticText>
-					<reportElement positionType="Float" x="3" y="0" width="220" height="11" uuid="4b316269-a1c0-4709-b58c-79954901f69c"/>
+					<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="3" y="0" width="193" height="12" uuid="e5562a85-e3a4-4951-9f7d-e89c32f4ac45"/>
+					<box>
+						<topPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<leftPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<bottomPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<rightPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+					</box>
 					<textElement textAlignment="Left" verticalAlignment="Middle">
 						<font fontName="Tahoma" size="8" isBold="false"/>
+						<paragraph leftIndent="3"/>
 					</textElement>
 					<text><![CDATA[5. Gaya Berjalan]]></text>
 				</staticText>
-				<staticText>
-					<reportElement positionType="Float" x="223" y="0" width="5" height="11" uuid="8c11f0d9-8f7b-4bad-868a-08beabc15fa3"/>
-					<textElement textAlignment="Left" verticalAlignment="Middle">
-						<font fontName="Tahoma" size="8" isBold="false"/>
-					</textElement>
-					<text><![CDATA[:]]></text>
-				</staticText>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-					<reportElement positionType="Float" x="228" y="0" width="266" height="11" uuid="2ae89bdf-3e52-4362-a66f-4032344eae81"/>
-					<textElement textAlignment="Left" verticalAlignment="Top">
+					<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="196" y="0" width="303" height="12" uuid="b9637281-c036-4d44-919e-66fe45e378f9"/>
+					<box>
+						<topPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<leftPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<bottomPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<rightPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{morse_skala5}]]></textFieldExpression>
 				</textField>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-					<reportElement positionType="Float" x="494" y="0" width="60" height="11" uuid="3a8e67cc-2ac1-43ea-989e-f82c71ff4700"/>
-					<textElement textAlignment="Right" verticalAlignment="Top">
+					<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="499" y="0" width="55" height="12" uuid="f466bd2a-b498-4ad4-8e63-c8e10079f6ba"/>
+					<box>
+						<topPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<leftPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<bottomPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<rightPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<textFieldExpression><![CDATA["Nilai : "+$F{morse_nilai5}]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$F{morse_nilai5}]]></textFieldExpression>
 				</textField>
 			</frame>
 			<frame>
-				<reportElement positionType="Float" x="0" y="78" width="557" height="11" uuid="fd0f34a9-5e6a-48a5-8b07-f30f0b83e78f"/>
+				<reportElement positionType="Float" x="0" y="90" width="557" height="12" uuid="2e39cb0c-942b-4d79-a79f-446a71212bee"/>
 				<staticText>
-					<reportElement positionType="Float" x="3" y="0" width="220" height="11" uuid="a065996a-18dd-4c3f-a06c-2ef0a5315017"/>
+					<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="3" y="0" width="193" height="12" uuid="d281f2c0-6eec-433e-b9da-9306b623dd0f"/>
+					<box>
+						<topPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<leftPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<bottomPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<rightPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+					</box>
 					<textElement textAlignment="Left" verticalAlignment="Middle">
 						<font fontName="Tahoma" size="8" isBold="false"/>
+						<paragraph leftIndent="3"/>
 					</textElement>
 					<text><![CDATA[6. Status Mental]]></text>
 				</staticText>
-				<staticText>
-					<reportElement positionType="Float" x="223" y="0" width="5" height="11" uuid="39f299b4-8a70-4cae-9b54-3edfeb83a584"/>
-					<textElement textAlignment="Left" verticalAlignment="Middle">
-						<font fontName="Tahoma" size="8" isBold="false"/>
-					</textElement>
-					<text><![CDATA[:]]></text>
-				</staticText>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-					<reportElement positionType="Float" x="228" y="0" width="266" height="11" uuid="3226ac43-fb0a-4061-8e68-af3c38982c9b"/>
-					<textElement textAlignment="Left" verticalAlignment="Top">
+					<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="196" y="0" width="303" height="12" uuid="57031b52-59f5-4487-973a-7df749c820ae"/>
+					<box>
+						<topPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<leftPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<bottomPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<rightPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{morse_skala6}]]></textFieldExpression>
 				</textField>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-					<reportElement positionType="Float" x="494" y="0" width="60" height="11" uuid="aaf0c67e-a267-4f7a-9bcb-3fe3f3fe12a9"/>
-					<textElement textAlignment="Right" verticalAlignment="Top">
+					<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="499" y="0" width="55" height="12" uuid="80c3b270-5850-4c4f-b2e7-5d9a2593fdca"/>
+					<box>
+						<topPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<leftPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<bottomPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<rightPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<textFieldExpression><![CDATA["Nilai : "+$F{morse_nilai6}]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$F{morse_nilai6}]]></textFieldExpression>
 				</textField>
 			</frame>
 			<frame>
-				<reportElement positionType="Float" x="0" y="90" width="557" height="11" uuid="36a01d58-2121-4caf-a069-94d0fe2f5eb2"/>
-				<staticText>
-					<reportElement positionType="Float" x="3" y="0" width="220" height="11" uuid="e312e07d-eef5-4271-9096-af47ea557f2f"/>
-					<textElement textAlignment="Left" verticalAlignment="Middle">
-						<font fontName="Tahoma" size="8" isBold="false"/>
-					</textElement>
-					<text><![CDATA[Total Skor / Kategori]]></text>
-				</staticText>
-				<staticText>
-					<reportElement positionType="Float" x="223" y="0" width="5" height="11" uuid="21036b37-f93a-45c3-8173-e3272b824a3e"/>
-					<textElement textAlignment="Left" verticalAlignment="Middle">
-						<font fontName="Tahoma" size="8" isBold="false"/>
-					</textElement>
-					<text><![CDATA[:]]></text>
-				</staticText>
+				<reportElement positionType="Float" x="0" y="102" width="557" height="12" uuid="ac325354-74ec-4843-b381-0a80e2750ed0"/>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-					<reportElement positionType="Float" x="228" y="0" width="326" height="11" uuid="82ae3ac2-3ae2-4c78-88cb-66ca84b4acc4"/>
-					<textElement textAlignment="Left" verticalAlignment="Top">
+					<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="3" y="0" width="496" height="12" uuid="7417d1b4-9878-42eb-bec7-c6c8faee57c3"/>
+					<box>
+						<topPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<leftPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<bottomPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<rightPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+					</box>
+					<textElement textAlignment="Left" verticalAlignment="Middle">
+						<font fontName="Tahoma" size="8" isBold="false"/>
+						<paragraph leftIndent="3"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Tingkat Risiko : "+($F{morse_total}>=45?"Risiko Tinggi":($F{morse_total}>=25?"Risiko Sedang":"Risiko Rendah"))]]></textFieldExpression>
+				</textField>
+				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+					<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="499" y="0" width="55" height="12" uuid="995da52a-b70f-46f0-b50b-af35d65728bd"/>
+					<box>
+						<topPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<leftPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<bottomPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<rightPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<textFieldExpression><![CDATA[$F{morse_total}+" ("+($F{morse_total}>=45?"Risiko Tinggi":($F{morse_total}>=25?"Risiko Sedang":"Risiko Rendah"))+")"]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$F{morse_total}]]></textFieldExpression>
 				</textField>
 			</frame>
 		</band>
@@ -3822,7 +3942,7 @@
 				<text><![CDATA[VIII. SKRINING GIZI]]></text>
 			</staticText>
 		</band>
-		<band height="50" splitType="Stretch">
+		<band height="63" splitType="Stretch">
 			<printWhenExpression><![CDATA["Dewasa".equals($F{kategori_pasien})]]></printWhenExpression>
 			<frame>
 				<reportElement positionType="Float" x="0" y="2" width="557" height="11" uuid="10878cc5-1011-4572-9cb7-d579650626d9"/>
@@ -3835,93 +3955,165 @@
 				</staticText>
 			</frame>
 			<frame>
-				<reportElement positionType="Float" x="0" y="14" width="557" height="11" uuid="b0969cab-f95c-479e-9f8b-201bb9ff1149"/>
+				<reportElement positionType="Float" x="0" y="14" width="557" height="12" uuid="b42b2904-596e-46ef-ad2b-a7adaf3cf84c"/>
 				<staticText>
-					<reportElement positionType="Float" x="3" y="0" width="282" height="11" uuid="2d2b09d8-1f7f-4a4d-a000-9aef466d6371"/>
-					<textElement textAlignment="Left" verticalAlignment="Middle">
+					<reportElement positionType="Float" stretchType="RelativeToTallestObject" mode="Opaque" x="3" y="0" width="300" height="12" backcolor="#F0F0DC" uuid="90cdf86b-65f2-48c6-a004-cd19584023c2"/>
+					<box>
+						<topPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<leftPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<bottomPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<rightPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<text><![CDATA[1. Apakah ada penurunan BB yang tidak diinginkan selama 6 bulan terakhir ?]]></text>
+					<text><![CDATA[Parameter]]></text>
 				</staticText>
 				<staticText>
-					<reportElement positionType="Float" x="285" y="0" width="5" height="11" uuid="c8a2091b-02d6-4b12-8efc-f51eb4eef162"/>
-					<textElement textAlignment="Left" verticalAlignment="Middle">
+					<reportElement positionType="Float" stretchType="RelativeToTallestObject" mode="Opaque" x="303" y="0" width="196" height="12" backcolor="#F0F0DC" uuid="f080d8c4-ee61-4cd8-af58-54805326703b"/>
+					<box>
+						<topPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<leftPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<bottomPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<rightPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<text><![CDATA[:]]></text>
+					<text><![CDATA[Skala]]></text>
 				</staticText>
+				<staticText>
+					<reportElement positionType="Float" stretchType="RelativeToTallestObject" mode="Opaque" x="499" y="0" width="55" height="12" backcolor="#F0F0DC" uuid="1663872c-acee-48cb-8ea3-fa4e19fe1c45"/>
+					<box>
+						<topPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<leftPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<bottomPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<rightPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Tahoma" size="8" isBold="false"/>
+					</textElement>
+					<text><![CDATA[Skor]]></text>
+				</staticText>
+			</frame>
+			<frame>
+				<reportElement positionType="Float" x="0" y="26" width="557" height="12" uuid="9cca8247-5a39-4e63-836c-de21eb1bef6d"/>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-					<reportElement positionType="Float" x="290" y="0" width="204" height="11" uuid="c93fe126-8b6e-40a7-b184-a5f3d7448891"/>
-					<textElement textAlignment="Left" verticalAlignment="Top">
+					<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="3" y="0" width="300" height="12" uuid="3e226ed3-c9b2-4485-9190-0112edd58564"/>
+					<box>
+						<topPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<leftPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<bottomPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<rightPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+					</box>
+					<textElement textAlignment="Left" verticalAlignment="Middle">
+						<font fontName="Tahoma" size="8" isBold="false"/>
+						<paragraph leftIndent="3"/>
+					</textElement>
+					<textFieldExpression><![CDATA["1. Apakah ada penurunan BB yang tidak diinginkan selama 6 bulan terakhir ?"]]></textFieldExpression>
+				</textField>
+				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+					<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="303" y="0" width="196" height="12" uuid="1218f6d9-1134-425f-9c8f-1b213f379739"/>
+					<box>
+						<topPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<leftPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<bottomPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<rightPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{mst_skala1}]]></textFieldExpression>
 				</textField>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-					<reportElement positionType="Float" x="494" y="0" width="60" height="11" uuid="ccff9a69-29a5-4bf3-aea4-b54126180bd2"/>
-					<textElement textAlignment="Right" verticalAlignment="Top">
+					<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="499" y="0" width="55" height="12" uuid="c38c07b2-403e-4488-be36-b731c5d4775b"/>
+					<box>
+						<topPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<leftPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<bottomPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<rightPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<textFieldExpression><![CDATA["Skor : "+$F{mst_nilai1}]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$F{mst_nilai1}]]></textFieldExpression>
 				</textField>
 			</frame>
 			<frame>
-				<reportElement positionType="Float" x="0" y="26" width="557" height="11" uuid="4e87c3b4-efbf-413e-84bb-c7068f335ccf"/>
-				<staticText>
-					<reportElement positionType="Float" x="3" y="0" width="282" height="11" uuid="a556ed97-528e-4e46-bcde-84d1d44d9f79"/>
-					<textElement textAlignment="Left" verticalAlignment="Middle">
-						<font fontName="Tahoma" size="8" isBold="false"/>
-					</textElement>
-					<text><![CDATA[2. Apakah asupan makan berkurang karena tidak nafsu makan ?]]></text>
-				</staticText>
-				<staticText>
-					<reportElement positionType="Float" x="285" y="0" width="5" height="11" uuid="8d187f09-80f7-4e6d-9e56-d847272fb420"/>
-					<textElement textAlignment="Left" verticalAlignment="Middle">
-						<font fontName="Tahoma" size="8" isBold="false"/>
-					</textElement>
-					<text><![CDATA[:]]></text>
-				</staticText>
+				<reportElement positionType="Float" x="0" y="38" width="557" height="12" uuid="0e3fafdf-5bc5-43f2-9d02-1867a7749d21"/>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-					<reportElement positionType="Float" x="290" y="0" width="204" height="11" uuid="7859b868-bb75-4329-9be1-e779b52b2923"/>
-					<textElement textAlignment="Left" verticalAlignment="Top">
+					<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="3" y="0" width="300" height="12" uuid="cc994b40-0eb7-4d0e-bcec-706dd982e474"/>
+					<box>
+						<topPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<leftPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<bottomPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<rightPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+					</box>
+					<textElement textAlignment="Left" verticalAlignment="Middle">
+						<font fontName="Tahoma" size="8" isBold="false"/>
+						<paragraph leftIndent="3"/>
+					</textElement>
+					<textFieldExpression><![CDATA["2. Apakah asupan makan berkurang karena tidak nafsu makan ?"]]></textFieldExpression>
+				</textField>
+				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+					<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="303" y="0" width="196" height="12" uuid="595e094f-5561-42a5-9777-cfc3e6d504cc"/>
+					<box>
+						<topPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<leftPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<bottomPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<rightPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{mst_skala2}]]></textFieldExpression>
 				</textField>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-					<reportElement positionType="Float" x="494" y="0" width="60" height="11" uuid="cff6158e-6160-406a-8818-81e684dddf72"/>
-					<textElement textAlignment="Right" verticalAlignment="Top">
+					<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="499" y="0" width="55" height="12" uuid="b9225f9f-a1f3-4320-b47d-f7630d29bee3"/>
+					<box>
+						<topPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<leftPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<bottomPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<rightPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<textFieldExpression><![CDATA["Skor : "+$F{mst_nilai2}]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$F{mst_nilai2}]]></textFieldExpression>
 				</textField>
 			</frame>
 			<frame>
-				<reportElement positionType="Float" x="0" y="38" width="557" height="11" uuid="1ec7dce6-5c43-40b9-a77e-156df266709c"/>
-				<staticText>
-					<reportElement positionType="Float" x="3" y="0" width="282" height="11" uuid="2ed0761c-027a-4ccf-9f6a-586895d342e0"/>
-					<textElement textAlignment="Left" verticalAlignment="Middle">
-						<font fontName="Tahoma" size="8" isBold="false"/>
-					</textElement>
-					<text><![CDATA[Total Skor / Kategori]]></text>
-				</staticText>
-				<staticText>
-					<reportElement positionType="Float" x="285" y="0" width="5" height="11" uuid="d50f174e-d6d0-4c7a-8a1c-9f26388e8cd1"/>
-					<textElement textAlignment="Left" verticalAlignment="Middle">
-						<font fontName="Tahoma" size="8" isBold="false"/>
-					</textElement>
-					<text><![CDATA[:]]></text>
-				</staticText>
+				<reportElement positionType="Float" x="0" y="50" width="557" height="12" uuid="9271744f-8c5b-4f82-b876-53f864a9fb2d"/>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-					<reportElement positionType="Float" x="290" y="0" width="264" height="11" uuid="5076ed0e-4069-4488-b261-101c462b7bf2"/>
-					<textElement textAlignment="Left" verticalAlignment="Top">
+					<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="3" y="0" width="496" height="12" uuid="20b722e0-a9d3-4489-9575-7d748ffa5a94"/>
+					<box>
+						<topPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<leftPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<bottomPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<rightPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+					</box>
+					<textElement textAlignment="Left" verticalAlignment="Middle">
+						<font fontName="Tahoma" size="8" isBold="false"/>
+						<paragraph leftIndent="3"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Keterangan : "+($F{mst_total}>=2?"Berisiko Malnutrisi, Rujuk Ahli Gizi":"Tidak Berisiko Malnutrisi")]]></textFieldExpression>
+				</textField>
+				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+					<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="499" y="0" width="55" height="12" uuid="2a27146b-18bc-4df4-812d-1cb55d56c5ff"/>
+					<box>
+						<topPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<leftPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<bottomPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<rightPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<textFieldExpression><![CDATA[$F{mst_total}+" ("+($F{mst_total}>=2?"Berisiko Malnutrisi, Rujuk Ahli Gizi":"Tidak Berisiko Malnutrisi")+")"]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$F{mst_total}]]></textFieldExpression>
 				</textField>
 			</frame>
 		</band>
-		<band height="98" splitType="Stretch">
+		<band height="111" splitType="Stretch">
 			<printWhenExpression><![CDATA["Geriatri".equals($F{kategori_pasien})]]></printWhenExpression>
 			<frame>
 				<reportElement positionType="Float" x="0" y="2" width="557" height="11" uuid="e6af9e4e-7170-489d-b5a0-b79a9c77841a"/>
@@ -3934,213 +4126,333 @@
 				</staticText>
 			</frame>
 			<frame>
-				<reportElement positionType="Float" x="0" y="14" width="557" height="11" uuid="e22efdf3-1b04-48fd-abbd-80e9f5d3db25"/>
+				<reportElement positionType="Float" x="0" y="14" width="557" height="12" uuid="83024de0-5482-48d7-a690-c34462a97493"/>
 				<staticText>
-					<reportElement positionType="Float" x="3" y="0" width="282" height="11" uuid="4d0f21c3-5e6d-40e7-9512-d944b164efb0"/>
-					<textElement textAlignment="Left" verticalAlignment="Middle">
+					<reportElement positionType="Float" stretchType="RelativeToTallestObject" mode="Opaque" x="3" y="0" width="300" height="12" backcolor="#F0F0DC" uuid="ba57b28e-1b59-463e-aa5a-4de61dee4b50"/>
+					<box>
+						<topPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<leftPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<bottomPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<rightPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<text><![CDATA[1. Apakah asupan makan berkurang selama 3 bulan terakhir ?]]></text>
+					<text><![CDATA[Parameter]]></text>
 				</staticText>
 				<staticText>
-					<reportElement positionType="Float" x="285" y="0" width="5" height="11" uuid="a5a4a3cb-844f-46c0-abeb-68b3321c6de8"/>
-					<textElement textAlignment="Left" verticalAlignment="Middle">
+					<reportElement positionType="Float" stretchType="RelativeToTallestObject" mode="Opaque" x="303" y="0" width="196" height="12" backcolor="#F0F0DC" uuid="9183802d-6cf1-4426-91b1-8d0197bd1885"/>
+					<box>
+						<topPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<leftPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<bottomPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<rightPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<text><![CDATA[:]]></text>
+					<text><![CDATA[Skala]]></text>
 				</staticText>
+				<staticText>
+					<reportElement positionType="Float" stretchType="RelativeToTallestObject" mode="Opaque" x="499" y="0" width="55" height="12" backcolor="#F0F0DC" uuid="28bc67f6-c4e6-457d-9a64-07e115d8463d"/>
+					<box>
+						<topPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<leftPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<bottomPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<rightPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Tahoma" size="8" isBold="false"/>
+					</textElement>
+					<text><![CDATA[Skor]]></text>
+				</staticText>
+			</frame>
+			<frame>
+				<reportElement positionType="Float" x="0" y="26" width="557" height="12" uuid="d7e56b44-903b-4d27-a1c6-dbfc5e39a0c0"/>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-					<reportElement positionType="Float" x="290" y="0" width="204" height="11" uuid="1190e72b-de89-4f5e-8eff-5a1e1ac6a90b"/>
-					<textElement textAlignment="Left" verticalAlignment="Top">
+					<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="3" y="0" width="300" height="12" uuid="6d137b4c-8d0f-4ded-96f4-eccf8b13adfc"/>
+					<box>
+						<topPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<leftPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<bottomPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<rightPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+					</box>
+					<textElement textAlignment="Left" verticalAlignment="Middle">
+						<font fontName="Tahoma" size="8" isBold="false"/>
+						<paragraph leftIndent="3"/>
+					</textElement>
+					<textFieldExpression><![CDATA["1. Apakah asupan makan berkurang selama 3 bulan terakhir ?"]]></textFieldExpression>
+				</textField>
+				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+					<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="303" y="0" width="196" height="12" uuid="a5d1bc8c-f194-40da-a2ed-6f1d841d7770"/>
+					<box>
+						<topPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<leftPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<bottomPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<rightPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{mna_skala1}]]></textFieldExpression>
 				</textField>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-					<reportElement positionType="Float" x="494" y="0" width="60" height="11" uuid="258dec26-e0fb-4354-bd86-ef3f75113b72"/>
-					<textElement textAlignment="Right" verticalAlignment="Top">
+					<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="499" y="0" width="55" height="12" uuid="3c860999-f82a-4e86-8ce6-10326c60be48"/>
+					<box>
+						<topPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<leftPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<bottomPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<rightPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<textFieldExpression><![CDATA["Skor : "+$F{mna_nilai1}]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$F{mna_nilai1}]]></textFieldExpression>
 				</textField>
 			</frame>
 			<frame>
-				<reportElement positionType="Float" x="0" y="26" width="557" height="11" uuid="837529bf-5b15-4960-85a7-b16f84e6209a"/>
-				<staticText>
-					<reportElement positionType="Float" x="3" y="0" width="282" height="11" uuid="95fbebe0-f3c5-49d9-86b5-6b0069546b75"/>
-					<textElement textAlignment="Left" verticalAlignment="Middle">
-						<font fontName="Tahoma" size="8" isBold="false"/>
-					</textElement>
-					<text><![CDATA[2. Penurunan berat badan selama 3 bulan terakhir]]></text>
-				</staticText>
-				<staticText>
-					<reportElement positionType="Float" x="285" y="0" width="5" height="11" uuid="7a6ad190-c466-4ff3-85ca-9340b35228ad"/>
-					<textElement textAlignment="Left" verticalAlignment="Middle">
-						<font fontName="Tahoma" size="8" isBold="false"/>
-					</textElement>
-					<text><![CDATA[:]]></text>
-				</staticText>
+				<reportElement positionType="Float" x="0" y="38" width="557" height="12" uuid="62454f0a-145e-4abe-ab7e-c25bb9b646a9"/>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-					<reportElement positionType="Float" x="290" y="0" width="204" height="11" uuid="f962065f-9557-434d-aabe-99d5b4f3ec91"/>
-					<textElement textAlignment="Left" verticalAlignment="Top">
+					<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="3" y="0" width="300" height="12" uuid="3700aa07-a44d-4ffa-9239-9bb3039a062b"/>
+					<box>
+						<topPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<leftPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<bottomPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<rightPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+					</box>
+					<textElement textAlignment="Left" verticalAlignment="Middle">
+						<font fontName="Tahoma" size="8" isBold="false"/>
+						<paragraph leftIndent="3"/>
+					</textElement>
+					<textFieldExpression><![CDATA["2. Penurunan berat badan selama 3 bulan terakhir"]]></textFieldExpression>
+				</textField>
+				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+					<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="303" y="0" width="196" height="12" uuid="6a4f25e7-fe5f-45ba-920f-65695f970a71"/>
+					<box>
+						<topPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<leftPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<bottomPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<rightPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{mna_skala2}]]></textFieldExpression>
 				</textField>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-					<reportElement positionType="Float" x="494" y="0" width="60" height="11" uuid="11d40476-717b-40ef-9176-92b00d03c540"/>
-					<textElement textAlignment="Right" verticalAlignment="Top">
+					<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="499" y="0" width="55" height="12" uuid="430e5461-fb4c-4f2e-93c1-c5a6b2ff2a39"/>
+					<box>
+						<topPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<leftPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<bottomPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<rightPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<textFieldExpression><![CDATA["Skor : "+$F{mna_nilai2}]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$F{mna_nilai2}]]></textFieldExpression>
 				</textField>
 			</frame>
 			<frame>
-				<reportElement positionType="Float" x="0" y="38" width="557" height="11" uuid="c2226cd3-29c6-441e-8956-cd64aead68eb"/>
+				<reportElement positionType="Float" x="0" y="50" width="557" height="12" uuid="0afe78a6-0a09-4bac-9aba-e75ed149da4a"/>
 				<staticText>
-					<reportElement positionType="Float" x="3" y="0" width="282" height="11" uuid="f30c14c8-d2b9-4f85-8d3e-a62a501d38f6"/>
+					<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="3" y="0" width="300" height="12" uuid="fbebee8b-5e42-4729-ae41-262dd885a422"/>
+					<box>
+						<topPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<leftPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<bottomPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<rightPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+					</box>
 					<textElement textAlignment="Left" verticalAlignment="Middle">
 						<font fontName="Tahoma" size="8" isBold="false"/>
+						<paragraph leftIndent="3"/>
 					</textElement>
 					<text><![CDATA[3. Mobilitas]]></text>
 				</staticText>
-				<staticText>
-					<reportElement positionType="Float" x="285" y="0" width="5" height="11" uuid="698504de-dea5-4fb6-8255-c52067c3718f"/>
-					<textElement textAlignment="Left" verticalAlignment="Middle">
-						<font fontName="Tahoma" size="8" isBold="false"/>
-					</textElement>
-					<text><![CDATA[:]]></text>
-				</staticText>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-					<reportElement positionType="Float" x="290" y="0" width="204" height="11" uuid="c86597eb-ca0d-4ba8-a28b-4c578bf3346c"/>
-					<textElement textAlignment="Left" verticalAlignment="Top">
+					<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="303" y="0" width="196" height="12" uuid="f66c3023-f3e4-439a-93c4-01f227283c27"/>
+					<box>
+						<topPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<leftPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<bottomPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<rightPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{mna_skala3}]]></textFieldExpression>
 				</textField>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-					<reportElement positionType="Float" x="494" y="0" width="60" height="11" uuid="b91877b9-5129-4a95-8a93-9491fe2b882e"/>
-					<textElement textAlignment="Right" verticalAlignment="Top">
+					<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="499" y="0" width="55" height="12" uuid="4b6b86d8-a3f4-4fce-b221-ca9fd3b8a373"/>
+					<box>
+						<topPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<leftPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<bottomPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<rightPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<textFieldExpression><![CDATA["Skor : "+$F{mna_nilai3}]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$F{mna_nilai3}]]></textFieldExpression>
 				</textField>
 			</frame>
 			<frame>
-				<reportElement positionType="Float" x="0" y="50" width="557" height="11" uuid="9695017d-41a0-4234-a10e-c5b41e95fa24"/>
-				<staticText>
-					<reportElement positionType="Float" x="3" y="0" width="282" height="11" uuid="28d8506a-8b51-4d32-9583-cf840f83f2a5"/>
-					<textElement textAlignment="Left" verticalAlignment="Middle">
-						<font fontName="Tahoma" size="8" isBold="false"/>
-					</textElement>
-					<text><![CDATA[4. Menderita tekanan psikologis atau penyakit berat dalam 3 bulan terakhir]]></text>
-				</staticText>
-				<staticText>
-					<reportElement positionType="Float" x="285" y="0" width="5" height="11" uuid="a4a2acf1-6293-491c-adcb-a7833bf20418"/>
-					<textElement textAlignment="Left" verticalAlignment="Middle">
-						<font fontName="Tahoma" size="8" isBold="false"/>
-					</textElement>
-					<text><![CDATA[:]]></text>
-				</staticText>
+				<reportElement positionType="Float" x="0" y="62" width="557" height="12" uuid="7e5e9797-749c-4036-961f-c6720bff6967"/>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-					<reportElement positionType="Float" x="290" y="0" width="204" height="11" uuid="a9532a48-a4dd-4d86-ae21-81c98fbe70c3"/>
-					<textElement textAlignment="Left" verticalAlignment="Top">
+					<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="3" y="0" width="300" height="12" uuid="0d606f77-3c06-4e73-87d6-28bb8e129a4c"/>
+					<box>
+						<topPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<leftPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<bottomPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<rightPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+					</box>
+					<textElement textAlignment="Left" verticalAlignment="Middle">
+						<font fontName="Tahoma" size="8" isBold="false"/>
+						<paragraph leftIndent="3"/>
+					</textElement>
+					<textFieldExpression><![CDATA["4. Menderita tekanan psikologis atau penyakit berat dalam 3 bulan terakhir"]]></textFieldExpression>
+				</textField>
+				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+					<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="303" y="0" width="196" height="12" uuid="f62560fa-44d7-48fc-891f-4acc865efb79"/>
+					<box>
+						<topPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<leftPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<bottomPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<rightPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{mna_skala4}]]></textFieldExpression>
 				</textField>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-					<reportElement positionType="Float" x="494" y="0" width="60" height="11" uuid="48d17020-6ad7-415e-a468-bc801424315d"/>
-					<textElement textAlignment="Right" verticalAlignment="Top">
+					<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="499" y="0" width="55" height="12" uuid="24823e85-d646-4079-bcf8-c690d91e0d0b"/>
+					<box>
+						<topPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<leftPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<bottomPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<rightPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<textFieldExpression><![CDATA["Skor : "+$F{mna_nilai4}]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$F{mna_nilai4}]]></textFieldExpression>
 				</textField>
 			</frame>
 			<frame>
-				<reportElement positionType="Float" x="0" y="62" width="557" height="11" uuid="4a326e51-beca-4deb-9dd2-be81e55bd5d4"/>
+				<reportElement positionType="Float" x="0" y="74" width="557" height="12" uuid="eaae8c53-73ac-41e0-bf04-049f614987c8"/>
 				<staticText>
-					<reportElement positionType="Float" x="3" y="0" width="282" height="11" uuid="3dfe1d26-1eb8-4509-9677-13f7d221bf02"/>
+					<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="3" y="0" width="300" height="12" uuid="c30d2f0e-867d-44e4-9e59-7275517a1cc3"/>
+					<box>
+						<topPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<leftPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<bottomPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<rightPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+					</box>
 					<textElement textAlignment="Left" verticalAlignment="Middle">
 						<font fontName="Tahoma" size="8" isBold="false"/>
+						<paragraph leftIndent="3"/>
 					</textElement>
 					<text><![CDATA[5. Gangguan neuropsikologis]]></text>
 				</staticText>
-				<staticText>
-					<reportElement positionType="Float" x="285" y="0" width="5" height="11" uuid="0ce80330-d433-4507-8f4b-6158a23df879"/>
-					<textElement textAlignment="Left" verticalAlignment="Middle">
-						<font fontName="Tahoma" size="8" isBold="false"/>
-					</textElement>
-					<text><![CDATA[:]]></text>
-				</staticText>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-					<reportElement positionType="Float" x="290" y="0" width="204" height="11" uuid="919c67b9-925a-4259-876d-da2a1e960261"/>
-					<textElement textAlignment="Left" verticalAlignment="Top">
+					<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="303" y="0" width="196" height="12" uuid="fde0d9e3-2cb3-4994-8129-8cfe667a4457"/>
+					<box>
+						<topPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<leftPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<bottomPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<rightPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{mna_skala5}]]></textFieldExpression>
 				</textField>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-					<reportElement positionType="Float" x="494" y="0" width="60" height="11" uuid="27d8d601-3a35-4b27-894b-ca5b9a541b52"/>
-					<textElement textAlignment="Right" verticalAlignment="Top">
+					<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="499" y="0" width="55" height="12" uuid="50c9edac-49a2-4cbd-85ec-7692770684e0"/>
+					<box>
+						<topPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<leftPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<bottomPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<rightPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<textFieldExpression><![CDATA["Skor : "+$F{mna_nilai5}]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$F{mna_nilai5}]]></textFieldExpression>
 				</textField>
 			</frame>
 			<frame>
-				<reportElement positionType="Float" x="0" y="74" width="557" height="11" uuid="409f974c-415d-4106-b733-594b71494936"/>
+				<reportElement positionType="Float" x="0" y="86" width="557" height="12" uuid="870a3871-fa28-4920-be92-63b874c2901d"/>
 				<staticText>
-					<reportElement positionType="Float" x="3" y="0" width="282" height="11" uuid="f25ebf8b-6ec5-46b8-8823-5f99ab1d3cf2"/>
+					<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="3" y="0" width="300" height="12" uuid="e3b9e9bf-e25a-4c81-a754-8f9bb8472420"/>
+					<box>
+						<topPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<leftPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<bottomPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<rightPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+					</box>
 					<textElement textAlignment="Left" verticalAlignment="Middle">
 						<font fontName="Tahoma" size="8" isBold="false"/>
+						<paragraph leftIndent="3"/>
 					</textElement>
 					<text><![CDATA[6. Indeks Masa Tubuh (IMT)/Lingkar betis]]></text>
 				</staticText>
-				<staticText>
-					<reportElement positionType="Float" x="285" y="0" width="5" height="11" uuid="26c13923-1a16-4e6d-aa9b-d31a310aea99"/>
-					<textElement textAlignment="Left" verticalAlignment="Middle">
-						<font fontName="Tahoma" size="8" isBold="false"/>
-					</textElement>
-					<text><![CDATA[:]]></text>
-				</staticText>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-					<reportElement positionType="Float" x="290" y="0" width="204" height="11" uuid="805aab14-8ea1-470b-a076-f7336bb0d9f6"/>
-					<textElement textAlignment="Left" verticalAlignment="Top">
+					<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="303" y="0" width="196" height="12" uuid="d96d18b7-8c56-405a-b7d0-d96fb0ff1b55"/>
+					<box>
+						<topPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<leftPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<bottomPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<rightPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{mna_skala6}]]></textFieldExpression>
 				</textField>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-					<reportElement positionType="Float" x="494" y="0" width="60" height="11" uuid="38c15878-8495-4689-b0f0-772fa1e3022d"/>
-					<textElement textAlignment="Right" verticalAlignment="Top">
+					<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="499" y="0" width="55" height="12" uuid="2a1315b9-2714-4174-8ea9-0ef5a18ff233"/>
+					<box>
+						<topPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<leftPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<bottomPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<rightPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<textFieldExpression><![CDATA["Skor : "+$F{mna_nilai6}]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$F{mna_nilai6}]]></textFieldExpression>
 				</textField>
 			</frame>
 			<frame>
-				<reportElement positionType="Float" x="0" y="86" width="557" height="11" uuid="004cf8da-20f9-4929-bc9d-eeb5ddab6d3b"/>
-				<staticText>
-					<reportElement positionType="Float" x="3" y="0" width="282" height="11" uuid="651fa37d-ab9c-4d72-9f85-8278d16607cf"/>
-					<textElement textAlignment="Left" verticalAlignment="Middle">
-						<font fontName="Tahoma" size="8" isBold="false"/>
-					</textElement>
-					<text><![CDATA[Total Skor / Kategori]]></text>
-				</staticText>
-				<staticText>
-					<reportElement positionType="Float" x="285" y="0" width="5" height="11" uuid="f964b82e-d437-49c2-aa0b-1439eca17750"/>
-					<textElement textAlignment="Left" verticalAlignment="Middle">
-						<font fontName="Tahoma" size="8" isBold="false"/>
-					</textElement>
-					<text><![CDATA[:]]></text>
-				</staticText>
+				<reportElement positionType="Float" x="0" y="98" width="557" height="12" uuid="8a7db8cb-e55c-4c84-83c0-dbd29c134b74"/>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-					<reportElement positionType="Float" x="290" y="0" width="264" height="11" uuid="8d69abbd-5285-4772-9e3f-2bc27539f31d"/>
-					<textElement textAlignment="Left" verticalAlignment="Top">
+					<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="3" y="0" width="496" height="12" uuid="9c90091b-1ece-44f5-b0c8-1335053b0f09"/>
+					<box>
+						<topPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<leftPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<bottomPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<rightPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+					</box>
+					<textElement textAlignment="Left" verticalAlignment="Middle">
+						<font fontName="Tahoma" size="8" isBold="false"/>
+						<paragraph leftIndent="3"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Keterangan : "+($F{mna_total}>=12?"Status Gizi Normal":($F{mna_total}>=8?"Berisiko Malnutrisi":"Malnutrisi"))]]></textFieldExpression>
+				</textField>
+				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+					<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="499" y="0" width="55" height="12" uuid="db79efe7-ae34-405f-b98f-c47b67e45dfb"/>
+					<box>
+						<topPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<leftPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<bottomPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+						<rightPen lineWidth="0.25" lineStyle="Solid" lineColor="#333333"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<textFieldExpression><![CDATA[$F{mna_total}+" ("+($F{mna_total}>=12?"Status Gizi Normal":($F{mna_total}>=8?"Berisiko Malnutrisi":"Malnutrisi"))+")"]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$F{mna_total}]]></textFieldExpression>
 				</textField>
 			</frame>
 		</band>

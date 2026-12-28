@@ -18,6 +18,7 @@
     <div class="container">
         <h5 class="text-danger"><center>Pengambilan photo No.Penagihan : <?=$_SESSION['notagihan'];?></center></h5>
         <form method="POST" action="pages/storeImage.php" onsubmit="return validasiIsi();" enctype=multipart/form-data>
+            <input type="hidden" name="notagihan" value="<?=htmlspecialchars((string)(isset($_SESSION['notagihan'])?$_SESSION['notagihan']:""),ENT_QUOTES);?>">
             <div class="row">
                 <div class="col-md-6">
                     <div id="my_camera"></div>

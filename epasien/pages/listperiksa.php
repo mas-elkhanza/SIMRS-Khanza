@@ -5,8 +5,8 @@
 
     $btnBooking=isset($_POST['btnBooking'])?$_POST['btnBooking']:NULL;
     if (isset($btnBooking)) {
-        $capcay = isset($_SESSION["Capcay"])?$_SESSION["Capcay"]:NULL;
-        unset($_SESSION["Capcay"]);
+        $capcay = isset($_SESSION["Capcay_epasien"])?$_SESSION["Capcay_epasien"]:NULL;
+        unset($_SESSION["Capcay_epasien"]);
         if(empty($capcay)||($capcay!==preg_replace('/[^0-9]/','',(string)(isset($_POST["inputcaptcha"])?$_POST["inputcaptcha"]:"")))){
             echo "<section id='news' data-stellar-background-ratio='2.5'>
                             <div class='container'>

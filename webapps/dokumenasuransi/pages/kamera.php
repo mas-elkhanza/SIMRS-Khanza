@@ -18,6 +18,7 @@
     <div class="container">
         <h5 class="text-danger"><center>Pengambilan photo Dokumen Asuransi : <?=getOne("select penjab.png_jawab from penjab where penjab.kd_pj='".$_SESSION['kdpj']."'");?></center></h5>
         <form method="POST" action="pages/storeImage.php" onsubmit="return validasiIsi();" enctype=multipart/form-data>
+            <input type="hidden" name="kdpj" value="<?=htmlspecialchars((string)(isset($_SESSION['kdpj'])?$_SESSION['kdpj']:""),ENT_QUOTES);?>">
             <div class="row">
                 <div class="col-md-6">
                     <div>

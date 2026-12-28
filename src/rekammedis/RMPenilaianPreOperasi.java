@@ -1192,6 +1192,7 @@ public final class RMPenilaianPreOperasi extends javax.swing.JDialog {
             BtnBatal.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             try{
+                htmlContent = new StringBuilder();
                 htmlContent.append("<tr class='isi'>").
                                 append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='105px'><b>No.Rawat</b></td>").
                                 append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='70px'><b>No.RM</b></td>").

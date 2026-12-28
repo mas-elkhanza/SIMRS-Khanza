@@ -20,7 +20,7 @@
     }
     $fileName       = namaFileAcak("jpeg");
     $file           = $folderPath . $fileName;
-    $notagihan      = validTeks($_SESSION['notagihan']);
+    $notagihan      = validTeks((isset($_POST['notagihan'])?$_POST['notagihan']:(isset($_SESSION['notagihan'])?$_SESSION['notagihan']:"")));
     $lama           = getOne("select bukti_penagihan_piutang.photo from bukti_penagihan_piutang where bukti_penagihan_piutang.no_tagihan='$notagihan'");
     if(@file_put_contents($file, $image_base64)!==false){
         Ubah2("bukti_penagihan_piutang","photo='pages/upload/$fileName' where no_tagihan='$notagihan'");

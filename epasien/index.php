@@ -2,7 +2,7 @@
     header("X-Robots-Tag: noindex", true);
     header("X-Frame-Options: SAMEORIGIN");
     header("X-Content-Type-Options: nosniff");
-    ob_start("ob_gzhandler");
+    ob_start("ob_gzhandler",1048576);
     ini_set("session.cookie_httponly","1");
     ini_set("session.cookie_samesite","Lax");
     ini_set("session.use_strict_mode","1");

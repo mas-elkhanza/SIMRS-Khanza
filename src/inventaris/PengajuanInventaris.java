@@ -15,6 +15,7 @@ import fungsi.akses;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.awt.event.WindowEvent;
+import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -91,6 +92,17 @@ public final class PengajuanInventaris extends javax.swing.JDialog {
                 "Nama Barang","Spesifikasi","Jml","Harga", "Total", "Keterangan", "NIK P.J.","P.J. Terkait", "Status"
             }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
+              Class[] types = new Class[] {
+                 java.lang.Object.class,java.lang.Object.class,java.lang.Object.class,java.lang.Object.class,
+                 java.lang.Object.class,java.lang.Object.class,java.lang.Object.class,java.lang.Object.class,
+                 java.lang.Object.class,java.lang.Object.class,java.lang.Object.class,java.lang.Double.class,
+                 java.lang.Double.class,java.lang.Object.class,java.lang.Object.class,java.lang.Object.class,
+                 java.lang.Object.class
+              };
+              @Override
+              public Class getColumnClass(int columnIndex) {
+                 return types [columnIndex];
+              }
         };
         tbObat.setModel(tabMode);
 
@@ -1095,8 +1107,8 @@ public final class PengajuanInventaris extends javax.swing.JDialog {
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,8).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,9).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,10).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbObat.getValueAt(i,11).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbObat.getValueAt(i,12).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Double.parseDouble(tbObat.getValueAt(i,11).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Double.parseDouble(tbObat.getValueAt(i,12).toString()))).append("</td>").
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,13).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,14).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,15).toString()).append("</td>").
@@ -1163,8 +1175,8 @@ public final class PengajuanInventaris extends javax.swing.JDialog {
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,8).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,9).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,10).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbObat.getValueAt(i,11).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbObat.getValueAt(i,12).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Double.parseDouble(tbObat.getValueAt(i,11).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Double.parseDouble(tbObat.getValueAt(i,12).toString()))).append("</td>").
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,13).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,14).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,15).toString()).append("</td>").
@@ -1231,8 +1243,8 @@ public final class PengajuanInventaris extends javax.swing.JDialog {
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,8).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,9).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,10).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbObat.getValueAt(i,11).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbObat.getValueAt(i,12).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Double.parseDouble(tbObat.getValueAt(i,11).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Double.parseDouble(tbObat.getValueAt(i,12).toString()))).append("</td>").
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,13).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,14).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,15).toString()).append("</td>").
@@ -1263,7 +1275,7 @@ public final class PengajuanInventaris extends javax.swing.JDialog {
                             "\"No.Pengajuan\";\"Tanggal\";\"NIK\";\"Diajukan Oleh\";\"Bidang\";\"Departemen\";\"Urgensi\";\"Latar Belakang\";\"Nama Barang\";\"Spesifikasi\";\"Jml\";\"Harga\";\"Total\";\"Keterangan\";\"NIK P.J.\";\"P.J. Terkait\";\"Status\"\n"
                         );
                         for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append("\"").append(tbObat.getValueAt(i,0).toString()).append("\";\"").append(tbObat.getValueAt(i,1).toString()).append("\";\"").append(tbObat.getValueAt(i,2).toString()).append("\";\"").append(tbObat.getValueAt(i,3).toString()).append("\";\"").append(tbObat.getValueAt(i,4).toString()).append("\";\"").append(tbObat.getValueAt(i,5).toString()).append("\";\"").append(tbObat.getValueAt(i,6).toString()).append("\";\"").append(tbObat.getValueAt(i,7).toString()).append("\";\"").append(tbObat.getValueAt(i,8).toString()).append("\";\"").append(tbObat.getValueAt(i,9).toString()).append("\";\"").append(tbObat.getValueAt(i,10).toString()).append("\";\"").append(tbObat.getValueAt(i,11).toString()).append("\";\"").append(tbObat.getValueAt(i,12).toString()).append("\";\"").append(tbObat.getValueAt(i,13).toString()).append("\";\"").append(tbObat.getValueAt(i,14).toString()).append("\";\"").append(tbObat.getValueAt(i,15).toString()).append("\";\"").append(tbObat.getValueAt(i,16).toString()).append("\"\n");
+                            htmlContent.append("\"").append(tbObat.getValueAt(i,0).toString()).append("\";\"").append(tbObat.getValueAt(i,1).toString()).append("\";\"").append(tbObat.getValueAt(i,2).toString()).append("\";\"").append(tbObat.getValueAt(i,3).toString()).append("\";\"").append(tbObat.getValueAt(i,4).toString()).append("\";\"").append(tbObat.getValueAt(i,5).toString()).append("\";\"").append(tbObat.getValueAt(i,6).toString()).append("\";\"").append(tbObat.getValueAt(i,7).toString()).append("\";\"").append(tbObat.getValueAt(i,8).toString()).append("\";\"").append(tbObat.getValueAt(i,9).toString()).append("\";\"").append(tbObat.getValueAt(i,10).toString()).append("\";\"").append(Valid.SetAngka(Double.parseDouble(tbObat.getValueAt(i,11).toString()))).append("\";\"").append(Valid.SetAngka(Double.parseDouble(tbObat.getValueAt(i,12).toString()))).append("\";\"").append(tbObat.getValueAt(i,13).toString()).append("\";\"").append(tbObat.getValueAt(i,14).toString()).append("\";\"").append(tbObat.getValueAt(i,15).toString()).append("\";\"").append(tbObat.getValueAt(i,16).toString()).append("\"\n");
                         }
                         f = new File("DataPengajuanInventaris.csv");
                         bw = new BufferedWriter(new FileWriter(f));
@@ -1739,7 +1751,7 @@ private void NmPetugasKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                     tabMode.addRow(new Object[]{
                         rs.getString("no_pengajuan"),rs.getString("tanggal"),rs.getString("nik"),rs.getString("namapengaju"),rs.getString("bidang"),
                         rs.getString("departemen"),rs.getString("urgensi"),rs.getString("latar_belakang"),rs.getString("nama_barang"),rs.getString("spesifikasi"),
-                        rs.getString("jumlah"),Valid.SetAngka(rs.getDouble("harga")),Valid.SetAngka(rs.getDouble("total")),rs.getString("keterangan"),
+                        rs.getString("jumlah"),rs.getDouble("harga"),rs.getDouble("total"),rs.getString("keterangan"),
                         rs.getString("nik_pj"),rs.getString("namapj"),rs.getString("status")
                     });
                     total=total+rs.getDouble("total");
@@ -1790,8 +1802,8 @@ private void NmPetugasKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
             NamaBarang.setText(tbObat.getValueAt(tbObat.getSelectedRow(),8).toString());
             Spesifikasi.setText(tbObat.getValueAt(tbObat.getSelectedRow(),9).toString());
             Jumlah.setText(tbObat.getValueAt(tbObat.getSelectedRow(),10).toString());
-            Harga.setText(tbObat.getValueAt(tbObat.getSelectedRow(),11).toString());
-            Total.setText(tbObat.getValueAt(tbObat.getSelectedRow(),12).toString());
+            Harga.setText(new BigDecimal(tbObat.getValueAt(tbObat.getSelectedRow(),11).toString()).stripTrailingZeros().toPlainString());
+            Total.setText(Valid.SetAngka(Double.parseDouble(tbObat.getValueAt(tbObat.getSelectedRow(),12).toString())));
             Keterangan.setText(tbObat.getValueAt(tbObat.getSelectedRow(),13).toString());
             KdPetugasPJ.setText(tbObat.getValueAt(tbObat.getSelectedRow(),14).toString());
             NmPetugasPJ.setText(tbObat.getValueAt(tbObat.getSelectedRow(),15).toString());

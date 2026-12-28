@@ -13,10 +13,10 @@
         $querydetail = bukaquery(
             "SELECT date_format(periksa_radiologi.tgl_periksa,'%d-%m-%Y') as tanggalperiksa, periksa_radiologi.jam, ".
             "periksa_radiologi.no_rawat, reg_periksa.no_rkm_medis, pasien.nm_pasien, ".
-            "dokterperujuk.nm_dokter as nm_dokter_perujuk, jns_perawatan_radiologi.nm_perawatan FROM periksa_radiologi ".
+            "dokter.nm_dokter, jns_perawatan_radiologi.nm_perawatan FROM periksa_radiologi ".
             "inner join reg_periksa on periksa_radiologi.no_rawat=reg_periksa.no_rawat ".
             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis ".
-            "inner join dokter as dokterperujuk on periksa_radiologi.dokter_perujuk=dokterperujuk.kd_dokter ".
+            "inner join dokter on periksa_radiologi.dokter_perujuk=dokter.kd_dokter ".
             "inner join jns_perawatan_radiologi on periksa_radiologi.kd_jenis_prw=jns_perawatan_radiologi.kd_jenis_prw ".
             "WHERE periksa_radiologi.no_rawat='$norawat' AND periksa_radiologi.tgl_periksa='$tglperiksa' AND periksa_radiologi.jam='$jam'"
         );
@@ -52,7 +52,7 @@
                                         </tr>
                                         <tr>
                                             <td width='30%'>Dokter Perujuk</td>
-                                            <td width='75%'>: ".$rsdetail["nm_dokter_perujuk"]."</td>
+                                            <td width='75%'>: ".$rsdetail["nm_dokter"]."</td>
                                         </tr>
                                         <tr>
                                             <td width='30%'>Jenis Pemeriksaan</td>

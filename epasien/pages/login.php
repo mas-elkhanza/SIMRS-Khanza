@@ -23,8 +23,8 @@
                             <?php 
                                 $BtnLogin=isset($_POST['BtnLogin'])?$_POST['BtnLogin']:NULL;
                                 if (isset($BtnLogin)) {
-                                    $capcay = isset($_SESSION["Capcay"])?$_SESSION["Capcay"]:NULL;
-                                    unset($_SESSION["Capcay"]);
+                                    $capcay = isset($_SESSION["Capcay_epasien"])?$_SESSION["Capcay_epasien"]:NULL;
+                                    unset($_SESSION["Capcay_epasien"]);
                                     if(empty($capcay)||($capcay!==preg_replace('/[^0-9]/','',(string)(isset($_POST["inputcaptcha"])?$_POST["inputcaptcha"]:"")))){
                                         echo "<form id=\"appointment-form\" role=\"form\" onsubmit=\"return validasiIsi();\" method=\"post\" action=\"\" enctype=multipart/form-data>
                                                     <div class=\"col-md-12 col-sm-12\">

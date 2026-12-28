@@ -1828,7 +1828,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                 rs=psjamshift.executeQuery();
                 while(rs.next()){
                     tabModeRalan.addRow(new Object[]{
-                        "Shift : "+rs.getString("shift"),rs.getString("jam_masuk")+" - "+rs.getString("jam_pulang"),"","","","","","","","","","","",""
+                        "Shift : "+rs.getString("shift"),rs.getString("jam_masuk")+" - "+rs.getString("jam_pulang"),"","","","","","","","","","","","",""
                     });
                     pspasienralan= koneksi.prepareStatement("select reg_periksa.no_rawat,nota_jalan.no_nota,pasien.nm_pasien,nota_jalan.tanggal,nota_jalan.jam,dokter.nm_dokter,penjab.png_jawab "+
                         "from reg_periksa inner join pasien inner join penjab inner join dokter inner join nota_jalan "+

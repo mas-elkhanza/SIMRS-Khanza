@@ -2431,7 +2431,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
     }
 
     private void isCekPasien() {
-        if(!TNoRM.equals("")){
+        if(!TNoRM.getText().equals("")){
             try {
                 ps=koneksi.prepareStatement("select pasien.nm_pasien,pasien.jk,pasien.tgl_lahir,pasien.nm_ibu from pasien where pasien.no_rkm_medis=?");
                 try {

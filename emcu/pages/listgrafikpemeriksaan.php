@@ -28,12 +28,32 @@
     $grafikmcu  = array();
     $kolommcu   = array('kasifikasi_bmi','risiko_lingkar_pinggang','submandibula','axilla','supraklavikula','leher','inguinal','oedema','sinus_frontalis','sinus_maxilaris','palpebra','sklera','cornea','buta_warna','konjungtiva','lensa','pupil','menggunakan_kacamata','luas_lapang_pandang','lubang_telinga','daun_telinga','selaput_pendengaran','proc_mastoideus','septum_nasi','lubang_hidung','sinus','bibir','gusi','gigi','caries','lidah','faring','tonsil','kelenjar_limfe','kelenjar_gondok','gerakan_dada','vocal_femitus','perkusi_dada','bunyi_napas','bunyi_tambahan','ictus_cordis','bunyi_jantung','batas','mamae','inspeksi','palpasi','hepar','perkusi_abdomen','auskultasi','limpa','costovertebral','scoliosis','kondisi_kulit','ekstrimitas_atas','ekstrimitas_bawah','area_genitalia','anus_perianal');
     $sqlgrafik  = "";
-    foreach ($kolommcu as $urut => $kolom) {
-        $sqlgrafik .= ($sqlgrafik==""?"":" union all ")."(select ".$urut." as urut,'".$kolom."' as kolom,penilaian_mcu.".$kolom." as nilai,penilaian_mcu.".$kolom."+0 as urutnilai,count(penilaian_mcu.".$kolom.") as jumlah FROM reg_periksa INNER JOIN penilaian_mcu ON reg_periksa.no_rawat=penilaian_mcu.no_rawat INNER JOIN booking_mcu_perusahaan_berhasil_registrasi ON reg_periksa.no_rawat=booking_mcu_perusahaan_berhasil_registrasi.no_rawat INNER JOIN booking_mcu_perusahaan ON booking_mcu_perusahaan_berhasil_registrasi.no_mcu=booking_mcu_perusahaan.no_mcu WHERE booking_mcu_perusahaan.kode_perusahaan='$perusahaan' AND booking_mcu_perusahaan.tanggal_mcu between '$thncarimcu-$blncarimcu-$tglcarimcu' AND '$thncarimcu2-$blncarimcu2-$tglcarimcu2' group by penilaian_mcu.".$kolom.")";
+    foreach ($kolommcu as $kolom) {
+        $sqlgrafik .= ($sqlgrafik==""?"":",")."penilaian_mcu.".$kolom.",penilaian_mcu.".$kolom."+0";
     }
-    $querygrafik = bukaquery($sqlgrafik." order by urut,urutnilai");
-    while ($rowgrafik = mysqli_fetch_array($querygrafik)) {
-        $grafikmcu[$rowgrafik["kolom"]][] = array($rowgrafik["kolom"] => $rowgrafik["nilai"], "jumlah" => $rowgrafik["jumlah"]);
+    $jumlahmcu   = array();
+    $koneksi     = bukakoneksi();
+    $querygrafik = mysqli_query($koneksi,"select ".$sqlgrafik." FROM reg_periksa INNER JOIN penilaian_mcu ON reg_periksa.no_rawat=penilaian_mcu.no_rawat INNER JOIN booking_mcu_perusahaan_berhasil_registrasi ON reg_periksa.no_rawat=booking_mcu_perusahaan_berhasil_registrasi.no_rawat INNER JOIN booking_mcu_perusahaan ON booking_mcu_perusahaan_berhasil_registrasi.no_mcu=booking_mcu_perusahaan.no_mcu WHERE booking_mcu_perusahaan.kode_perusahaan='$perusahaan' AND booking_mcu_perusahaan.tanggal_mcu between '$thncarimcu-$blncarimcu-$tglcarimcu' AND '$thncarimcu2-$blncarimcu2-$tglcarimcu2'",MYSQLI_USE_RESULT);
+    while ($rowgrafik = mysqli_fetch_row($querygrafik)) {
+        foreach ($kolommcu as $urut => $kolom) {
+            $urutnilai = ($rowgrafik[$urut*2+1]===null?-1:(int)$rowgrafik[$urut*2+1]);
+            if (!isset($jumlahmcu[$urut][$urutnilai])) {
+                $jumlahmcu[$urut][$urutnilai] = array($rowgrafik[$urut*2],0);
+            }
+            if ($rowgrafik[$urut*2]!==null) {
+                $jumlahmcu[$urut][$urutnilai][1]++;
+            }
+        }
+    }
+    mysqli_free_result($querygrafik);
+    mysqli_close($koneksi);
+    foreach ($kolommcu as $urut => $kolom) {
+        if (isset($jumlahmcu[$urut])) {
+            ksort($jumlahmcu[$urut]);
+            foreach ($jumlahmcu[$urut] as $nilaimcu) {
+                $grafikmcu[$kolom][] = array($kolom => $nilaimcu[0], "jumlah" => $nilaimcu[1]);
+            }
+        }
     }
 ?>
 <link href="plugins/bootstrap-datepicker/css/bootstrap-datepicker.min.css" rel="stylesheet" />
@@ -1334,9 +1354,6 @@
 <!-- JS -->
 <script src="plugins/jquery/jquery.min.js"></script>
 <script src="plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js"></script>
-<script src="plugins/flot-charts/jquery.flot.js"></script>
-<script src="plugins/flot-charts/jquery.flot.resize.js"></script>
-<script src="plugins/flot-charts/jquery.flot.pie.js"></script>
 
 <script>
 $(function() {

@@ -2403,7 +2403,7 @@ private void BtnGudangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                                    rstampil.getString("nama_brng"),
                                    rstampil.getString("nama"),
                                    rstampil.getString("kode_sat"),
-                                   rstampil.getDouble("dasar"),0,0,0,0,0,"",""});
+                                   rstampil.getDouble("dasar"),0,0,0,0,0,"","",""});
                 }  
             } catch (Exception e) {
                 System.out.println("Notif : "+e);
@@ -2440,7 +2440,7 @@ private void BtnGudangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                                    rstampil.getString("nama_brng"),
                                    rstampil.getString("nama"),
                                    rstampil.getString("kode_sat"),
-                                   rstampil.getDouble("dasar"),0,0,0,0,0,"",""});
+                                   rstampil.getDouble("dasar"),0,0,0,0,0,"","",""});
                 }  
             } catch (Exception e) {
                 System.out.println("Notif : "+e);

@@ -3581,7 +3581,7 @@ private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                                 rstampil.getString("kd_jenis_prw")
                             });
                         }else{
-                            tabMode.addRow(new Object[]{false,rslica.getString("temp2"),"","","","","",0,0,0,0,0,0,0,0,""});
+                            tabMode.addRow(new Object[]{false,rslica.getString("temp2"),"","","","","","",0,0,0,0,0,0,0,0,""});
                         }
                     } catch (Exception e) {
                         System.out.println("Notifikasi : "+e);

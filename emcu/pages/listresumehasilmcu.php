@@ -43,7 +43,7 @@
         $hasil_kesimpulan     = array();
         $hasil_anjuran        = array();
         $anjuran_terpakai     = array();
-        $master_anjuran_cache = array();
+        static $master_anjuran_cache = array();
 
         if(!empty($kesimpulan_list)){
             foreach($kesimpulan_list as $idx => $kesimpulan_item){

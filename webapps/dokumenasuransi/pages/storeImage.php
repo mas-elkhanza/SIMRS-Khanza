@@ -23,7 +23,7 @@
     }
     $fileName       = namaFileAcak("jpeg");
     $file           = $folderPath . $fileName;
-    $kdpj           = validTeks4($_SESSION['kdpj'],3);
+    $kdpj           = validTeks4((isset($_POST['kdpj'])?$_POST['kdpj']:(isset($_SESSION['kdpj'])?$_SESSION['kdpj']:"")),3);
     $lama           = getOne("select penjab_dokumen_kerjasama.photo from penjab_dokumen_kerjasama where penjab_dokumen_kerjasama.kd_pj='$kdpj'");
     if(@file_put_contents($file, $image_base64)!==false){
         Ubah2("penjab_dokumen_kerjasama","photo='pages/upload/$fileName',kerjasama_berakhir='$ThnBerakhir-$BlnBerakhir-$TglBerakhir' where kd_pj='$kdpj'");

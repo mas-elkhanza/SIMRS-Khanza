@@ -92,8 +92,8 @@
                     <?php 
                         $BtnLogin=isset($_POST['BtnLogin'])?$_POST['BtnLogin']:NULL;
                         if (isset($BtnLogin)) {
-                            $capcay = isset($_SESSION["Capcay"])?$_SESSION["Capcay"]:NULL;
-                            unset($_SESSION["Capcay"]);
+                            $capcay = isset($_SESSION["Capcay_edokter"])?$_SESSION["Capcay_edokter"]:NULL;
+                            unset($_SESSION["Capcay_edokter"]);
                             if((!empty($capcay))&&($capcay===preg_replace('/[^0-9]/','',(string)(isset($_POST["inputcaptcha"])?$_POST["inputcaptcha"]:"")))){
                                 $username  = validTeks4((isset($_POST['username'])?$_POST['username']:""),20);
                                 $password  = validTeks4((isset($_POST['password'])?$_POST['password']:""),40);

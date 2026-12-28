@@ -37,7 +37,7 @@
     }
     unset($kunciinput,$nilaiinput);
     if(!headers_sent()&&!ini_get("zlib.output_compression")&&!ob_get_length()){
-        ob_start("ob_gzhandler");
+        ob_start("ob_gzhandler",1048576);
     }
     
     function host(){
@@ -47,10 +47,23 @@
 
     function  bukakoneksi(){
      	global $db_hostname, $db_username, $db_password, $db_name;
-         $konektor=mysqli_connect($db_hostname,$db_username,$db_password)
-         or die ("<font color=red><h3>Not Connected ..!!</h3></font>");
-         $db_select=mysqli_select_db($konektor, $db_name)
-         or die("<font color=red><h3>Cannot chose database..!!</h3></font>");
+         try{
+             $konektor=mysqli_connect($db_hostname,$db_username,$db_password);
+         }catch(mysqli_sql_exception $e){
+             $konektor=false;
+         }
+         if(!$konektor){
+             die("<font color=red><h3>Not Connected ..!!</h3></font>");
+         }
+         try{
+             $db_select=mysqli_select_db($konektor, $db_name);
+         }catch(mysqli_sql_exception $e){
+             $db_select=false;
+         }
+         if(!$db_select){
+             mysqli_close($konektor);
+             die("<font color=red><h3>Cannot chose database..!!</h3></font>");
+         }
 	return $konektor;
     }
      

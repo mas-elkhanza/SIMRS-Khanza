@@ -148,7 +148,7 @@
             echo "<input type=hidden name=no_rawat value='$norawat'>
                   <input type=hidden name=tgl_registrasi value='$tgl_registrasi $jam_reg'>
                   <input type=hidden name=tgl_lahir value='$tgl_lahir'>
-                  <input type=hidden name=nm_pasien value='$nm_pasien'>
+                  <input type=hidden name=nm_pasien value='".htmlspecialchars($nm_pasien,ENT_QUOTES)."'>
                   <input type=hidden name=jnsrawat value='$jnsrawat'>
                   <input type=hidden name=jk value='$jk'>
                   <input type=hidden name=codernik value='$codernik'>";

@@ -203,7 +203,7 @@
                                     echo "<option value='$carabayar'>$carabayar</option>";
                                 }
                                 
-                                if(!isset($_SESSION["penjab"])){
+                                if(!isset($_SESSION["penjab_inacbg"])){
                                     $penjab = "<option value=''>Semua</option>";
                                     $_sql   = "SELECT penjab.png_jawab FROM penjab  ORDER BY penjab.png_jawab";
                                     $hasil=bukaquery($_sql);
@@ -212,9 +212,9 @@
                                         echo "<option value='$baris[0]'>$baris[0]</option>";
                                         $penjab=$penjab."<option value='$baris[0]'>$baris[0]</option>";
                                     }
-                                    $_SESSION["penjab"]=$penjab;
+                                    $_SESSION["penjab_inacbg"]=$penjab;
                                 }else{
-                                    echo $_SESSION["penjab"];
+                                    echo $_SESSION["penjab_inacbg"];
                                 }
                             ?>
                         </select>                        

@@ -20997,7 +20997,7 @@ public class DlgKamarInap extends javax.swing.JDialog {
                     TIn.setText(rs.getString(5));
                     JamMasuk.setText(rs.getString(6));
                     TOut.setText(rs.getString(7));
-                    ttlbiaya.setText(rs.getString(8));
+                    ttlbiaya.setText(rs.getString("ttl_biaya"));
 
                     kdkamar.setEditable(false);
                     diagnosaawal.setEditable(false);                

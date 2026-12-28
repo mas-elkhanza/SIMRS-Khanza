@@ -1412,7 +1412,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
         }
         LCount.setText(""+tabMode.getRowCount());
         if(total>0){
-            tabMode.addRow(new Object[]{"",">> Total Pemasukan :","","",total,"","",""}); 
+            tabMode.addRow(new Object[]{"",">> Total Pemasukan :","","",total,"","","",""}); 
         }        
     }
 

@@ -6,8 +6,8 @@
     $btnCekBooking=isset($_POST['btnCekBooking'])?$_POST['btnCekBooking']:NULL;
     $capcayok     = false;
     if (isset($btnCekBooking)) {
-        $capcay   = isset($_SESSION["Capcay"])?$_SESSION["Capcay"]:NULL;
-        unset($_SESSION["Capcay"]);
+        $capcay   = isset($_SESSION["Capcay_epasien"])?$_SESSION["Capcay_epasien"]:NULL;
+        unset($_SESSION["Capcay_epasien"]);
         $capcayok = (!empty($capcay))&&($capcay===preg_replace('/[^0-9]/','',(string)(isset($_POST["inputcaptcha"])?$_POST["inputcaptcha"]:"")));
     }
     if (isset($btnCekBooking)&&(!$capcayok)) {
