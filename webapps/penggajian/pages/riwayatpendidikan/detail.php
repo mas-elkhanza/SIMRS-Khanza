@@ -150,7 +150,10 @@
                                     if(((@mime_content_type($_FILES['dokumen']['tmp_name'])== 'image/jpeg')||(@mime_content_type($_FILES['dokumen']['tmp_name'])== 'image/jpg'))&&validIsiUpload($_FILES['dokumen']['tmp_name'])){
                                         try {
                                             if(Tambah(" riwayat_pendidikan "," '$id','$pendidikan','$sekolah','$jurusan','$thn_lulus','$kepala','$pendanaan','$keterangan','$status','$dokumen' "," Riwayat Pendidikan ")){
-                                                move_uploaded_file($_FILES['dokumen']['tmp_name'],$dokumen);
+                                                if(!@move_uploaded_file($_FILES['dokumen']['tmp_name'],$dokumen)){
+                                                    Hapus2(" riwayat_pendidikan ","berkas='$dokumen'");
+                                                    echo "<b style='color:red'>Gagal menyimpan berkas, silahkan ulangi</b>";
+                                                }
                                             }
                                             echo"<meta http-equiv='refresh' content='1;URL=?act=InputRiwayatPendidikan&action=TAMBAH&id=$id'>";
                                         } catch(mysqli_sql_exception $e) {

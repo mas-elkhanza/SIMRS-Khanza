@@ -89,8 +89,8 @@
                       echo "<tr class='isi'>
                                 <td>
                                     <center>
-                                        <a href=?act=DetailTunjanganBulanan&action=UBAH&id=".$baris[0]."&nama=".str_replace(" ","_",$baris[1])."&tnj=".$baris[2].">[edit]</a>
-                                        <a href=?act=DetailTunjanganBulanan&action=HAPUS&id=".$baris[0]."&nama=".str_replace(" ","_",$baris[1]).">[hapus]</a>
+                                        <a href=?act=DetailTunjanganBulanan&action=UBAH&id=".$baris[0]."&nama=".urlencode(str_replace(" ","_",$baris[1]))."&tnj=".$baris[2].">[edit]</a>
+                                        <a href=?act=DetailTunjanganBulanan&action=HAPUS&id=".$baris[0]."&nama=".urlencode(str_replace(" ","_",$baris[1])).">[hapus]</a>
                                     </center>
                                 </td>
                                 <td>$baris[1]</td>

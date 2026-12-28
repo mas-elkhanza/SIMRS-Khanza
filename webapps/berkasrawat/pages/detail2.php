@@ -98,7 +98,10 @@
                                         case "TAMBAH":
                                             try {
                                                 if(Tambah3(" berkas_digital_perawatan "," '$no_rawat','$kode','$dokumen' ")){
-                                                    move_uploaded_file($_FILES['dokumen']['tmp_name'],$dokumen);
+                                                    if(!@move_uploaded_file($_FILES['dokumen']['tmp_name'],$dokumen)){
+                                                        Hapus2(" berkas_digital_perawatan ","lokasi_file='$dokumen'");
+                                                        echo "<b style='color:red'>Gagal menyimpan berkas, silahkan ulangi</b>";
+                                                    }
                                                 }
                                                 echo "<meta http-equiv='refresh' content='1;URL=$urlDetail'>";
                                             } catch(mysqli_sql_exception $e) {

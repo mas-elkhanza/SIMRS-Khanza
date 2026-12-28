@@ -3,7 +3,6 @@
     header("Content-Disposition: attachment; filename=LaporanAkte.xls");
     header("Pragma: no-cache");
     header("Expires: 0");
-    print isset($header)?$header:NULL;
     include '../../../conf/conf.php';
     $_sql         = "SELECT * FROM set_tahun";
     $hasil        = bukaquery($_sql);

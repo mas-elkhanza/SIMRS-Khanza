@@ -121,7 +121,7 @@
                         echo "<tr class='isi'>
                                 <td width='70'>
                                     <center>"; ?>
-                                    <a href="?act=InputJasLa&action=HAPUS&thn=<?php print $baris[0] ?>&bln=<?php print $baris[1] ?>&id=<?php print $baris[2] ?>&bsr_jasa=<?php print $baris[3] ?>" >[hapus]</a>
+                                    <a href="?act=InputJasLa&action=HAPUS&thn=<?php print $baris[0] ?>&bln=<?php print $baris[1] ?>&id=<?php print $baris[2] ?>&bsr_jasa=<?php print $baris[3] ?>&ktg=<?php print urlencode($baris[4]) ?>" >[hapus]</a>
                             <?php
                             echo "</center>
                                 </td>
@@ -143,7 +143,7 @@
             
             if ($action=="HAPUS") {
                 try {
-                    Hapus(" jasa_lain "," id ='". validTeks(isset($_GET['id'])?$_GET['id']:"")."' and thn ='".validTeks(isset($_GET['thn'])?$_GET['thn']:"")."' and bln ='".validTeks(isset($_GET['bln'])?$_GET['bln']:"")."' and bsr_jasa ='".validTeks(isset($_GET['bsr_jasa'])?$_GET['bsr_jasa']:"")."'","?act=InputJasLa&action=TAMBAH&id=$id");
+                    Hapus(" jasa_lain "," id ='". validTeks(isset($_GET['id'])?$_GET['id']:"")."' and thn ='".validTeks(isset($_GET['thn'])?$_GET['thn']:"")."' and bln ='".validTeks(isset($_GET['bln'])?$_GET['bln']:"")."' and bsr_jasa ='".validTeks(isset($_GET['bsr_jasa'])?$_GET['bsr_jasa']:"")."' and ktg ='".validTeks(isset($_GET['ktg'])?$_GET['ktg']:"")."'","?act=InputJasLa&action=TAMBAH&id=$id");
                 } catch(mysqli_sql_exception $e) {
                     echo "<b style='color:red'>Gagal menghapus</b>";
                 }

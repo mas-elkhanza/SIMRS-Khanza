@@ -62,6 +62,11 @@
                                  <td width='20%'><div align='center'><font color='green'>THR</div></td>
                             </tr>";
                     $ttlgapok=0;
+                    $datatambahjaga = array();
+                    $hasilprefetch  = bukaquery("SELECT tambahjaga.id,sum(tambahjaga.jml) FROM tambahjaga where tambahjaga.tgl between '$thnlalu' and '$thnini' group by tambahjaga.id");
+                    while($barisprefetch = mysqli_fetch_array($hasilprefetch)) {
+                        $datatambahjaga[$barisprefetch[0]] = $barisprefetch[1];
+                    }
                     while($data = mysqli_fetch_array($hasil6)) {   
                         $nik         = $data[0];
                         $nama        = $data[1];
@@ -113,10 +118,7 @@
                             $wajibmasuk=26; 
                         }
 
-                        $_sql3     = "SELECT sum(jml) FROM tambahjaga where id='$id' and tgl between '$thnlalu' and '$thnini' ";
-                        $hasil3    = bukaquery($_sql3);
-                        $data3     = mysqli_fetch_array($hasil3);
-                        $tmbhn     = $data3[0];
+                        $tmbhn     = isset($datatambahjaga[$id])?$datatambahjaga[$id]:null;
                         $nmasuk    = $tmbhn/12;
 
                         if(($status=="FT")||($status=="T")||($status=="CPT")||($status=="CK")||($status=="CT")){

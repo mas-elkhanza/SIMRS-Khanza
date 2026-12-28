@@ -34,6 +34,18 @@
                                 <td width='15%'><div align='center'>Nama Ibu</div></td>
                                 <td width='46%'><div align='center'>Riwayat Retensi</div></td>
                             </tr>";
+                            $dataretensi = array();
+                            $daftarkunci = array();
+                            while($barisprefetch = mysqli_fetch_array($hasil)) {
+                                $daftarkunci[] = "'".$barisprefetch[0]."'";
+                            }
+                            if(count($daftarkunci)>0){
+                                $hasilprefetch = bukaquery("SELECT retensi_pasien.terakhir_daftar,retensi_pasien.tgl_retensi,retensi_pasien.lokasi_pdf,retensi_pasien.no_rkm_medis as kunciprefetch from retensi_pasien where retensi_pasien.no_rkm_medis in (".implode(",",$daftarkunci).") ORDER BY retensi_pasien.no_rkm_medis,retensi_pasien.tgl_retensi ASC");
+                                while($barisprefetch = mysqli_fetch_array($hasilprefetch)) {
+                                    $dataretensi[$barisprefetch["kunciprefetch"]][] = $barisprefetch;
+                                }
+                            }
+                            mysqli_data_seek($hasil,0);
                             while($baris = mysqli_fetch_array($hasil)) {
                                 echo "<tr class='isi' title='$baris[0] $baris[1]'>
                                         <td valign='top'>
@@ -48,9 +60,8 @@
                                         <td valign='top'><a href=?act=Detail&action=TAMBAH&id=$baris[0]>$baris[4]</a></td>
                                         <td  valign='top'>
                                            <table width='100%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>";
-                                                $_sql2 = "SELECT retensi_pasien.terakhir_daftar,retensi_pasien.tgl_retensi,retensi_pasien.lokasi_pdf from retensi_pasien where retensi_pasien.no_rkm_medis='$baris[0]' ORDER BY retensi_pasien.tgl_retensi ASC ";
-                                                $hasil2=bukaquery($_sql2);
-                                                if(mysqli_num_rows($hasil2)!=0) {
+                                                $barisdetail = isset($dataretensi[$baris[0]])?$dataretensi[$baris[0]]:array();
+                                                if(count($barisdetail)!=0) {
                                                     echo "<tr class='isi4'>
                                                             <td width='5%'><div align='center'>NO.</div></td>
                                                             <td width='20%'><div align='center'>Terakhir Daftar</div></td>
@@ -59,7 +70,7 @@
                                                           </tr>";
                                                 }
                                                 $no=1;
-                                                while($baris2 = mysqli_fetch_array($hasil2)) { 
+                                                foreach($barisdetail as $baris2) { 
                                                     echo "<tr> 
                                                             <td>$no</td>
                                                             <td>$baris2[0]</td>

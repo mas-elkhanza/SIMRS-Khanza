@@ -9,12 +9,20 @@
         if((USERHYBRIDWEB===$usere)&&(PASHYBRIDWEB===$passwordte)){
             ini_set("session.cookie_httponly","1");
             ini_set("session.cookie_samesite","Lax");
+            ini_set("session.use_strict_mode","1");
+            if((!empty($_SERVER["HTTPS"])&&($_SERVER["HTTPS"]!=="off"))||(isset($_SERVER["HTTP_X_FORWARDED_PROTO"])&&($_SERVER["HTTP_X_FORWARDED_PROTO"]==="https"))){
+                ini_set("session.cookie_secure","1");
+            }
             session_start();
             $_SESSION['ses_admin_radiologi']="admin";
             $url = "index.php?act=List&no_rawat=".validTeks(isset($_GET['no_rawat'])?$_GET['no_rawat']:"")."&tanggal=".validTeks(isset($_GET['tanggal'])?$_GET['tanggal']:"")."&jam=".validTeks(isset($_GET['jam'])?$_GET['jam']:"");			
         }else{
             ini_set("session.cookie_httponly","1");
             ini_set("session.cookie_samesite","Lax");
+            ini_set("session.use_strict_mode","1");
+            if((!empty($_SERVER["HTTPS"])&&($_SERVER["HTTPS"]!=="off"))||(isset($_SERVER["HTTP_X_FORWARDED_PROTO"])&&($_SERVER["HTTP_X_FORWARDED_PROTO"]==="https"))){
+                ini_set("session.cookie_secure","1");
+            }
             session_start();
             session_destroy();
             if (cekSessiAdmin()){

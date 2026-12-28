@@ -78,7 +78,7 @@
                             case "UBAH":
                                 try {
                                     Ubah(" master_tindakan ","nama='$nama',jm='$jm',jns='$jns' WHERE id='$id'  "," Master Tindakan ");
-                                    echo"<html><head><title></title><meta http-equiv='refresh' content='2;URL=?act=DetailTindakan&action=TAMBAH&nama=$nama&jns=$jns'></head><body></body></html>";
+                                    echo"<html><head><title></title><meta http-equiv='refresh' content='2;URL=?act=DetailTindakan&action=TAMBAH&nama=".urlencode($nama)."&jns=$jns'></head><body></body></html>";
                                 } catch(mysqli_sql_exception $e) {
                                     echo "<b style='color:red'>Gagal mengubah</b>";
                                 }
@@ -106,7 +106,7 @@
                       echo "<tr class='isi'>
                                 <td>
                                     <center>
-				      <a href=?act=DetailTindakan&action=UBAH&id=".$baris[0]."&nama=".str_replace(" ","_",$baris[1])."&jm=".$baris[2]."&jns=".str_replace(" ","_",$baris[3]).">[edit]</a>
+				      <a href=?act=DetailTindakan&action=UBAH&id=".$baris[0]."&nama=".urlencode(str_replace(" ","_",$baris[1]))."&jm=".$baris[2]."&jns=".str_replace(" ","_",$baris[3]).">[edit]</a>
                                       <a href=?act=DetailTindakan&action=HAPUS&id=".$baris[0].">[hapus]</a>
                                     </center>
                                 </td>
@@ -132,7 +132,7 @@
         <?php
             if ($action=="HAPUS") {
                 try {
-                    Hapus(" master_tindakan "," id ='".validTeks(isset($_GET['id'])?$_GET['id']:"")."' ","?act=DetailTindakan&action=TAMBAH&nama=$nama");
+                    Hapus(" master_tindakan "," id ='".validTeks(isset($_GET['id'])?$_GET['id']:"")."' ","?act=DetailTindakan&action=TAMBAH&nama=".urlencode($nama)."");
                 } catch(mysqli_sql_exception $e) {
                     echo "<b style='color:red'>Gagal menghapus</b>";
                 }

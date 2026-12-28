@@ -68,7 +68,10 @@
                                     if(((@mime_content_type($_FILES['dokumen']['tmp_name'])== 'application/pdf')||(@mime_content_type($_FILES['dokumen']['tmp_name'])== 'image/jpeg')||(@mime_content_type($_FILES['dokumen']['tmp_name'])== 'image/jpg'))&&validIsiUpload($_FILES['dokumen']['tmp_name'])){
                                         try {
                                             if(Tambah(" berkas_pegawai "," '$nik','$tgl_uploud','$kode','$dokumen' "," Berkas Pegawai ")){
-                                                move_uploaded_file($_FILES['dokumen']['tmp_name'],$dokumen);
+                                                if(!@move_uploaded_file($_FILES['dokumen']['tmp_name'],$dokumen)){
+                                                    Hapus2(" berkas_pegawai ","berkas='$dokumen'");
+                                                    echo "<b style='color:red'>Gagal menyimpan berkas, silahkan ulangi</b>";
+                                                }
                                             }
                                             echo"<meta http-equiv='refresh' content='1;URL=?act=DetailBerkasPegawai&action=TAMBAH&nik=".str_replace(" ","_",$nik)."&kategori=".str_replace(" ","_",$kategori)."'>";
                                         } catch(mysqli_sql_exception $e) {

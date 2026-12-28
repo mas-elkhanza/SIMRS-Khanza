@@ -166,7 +166,10 @@
                                     if(((@mime_content_type($_FILES['dokumen']['tmp_name'])== 'image/jpeg')||(@mime_content_type($_FILES['dokumen']['tmp_name'])== 'image/jpg'))&&validIsiUpload($_FILES['dokumen']['tmp_name'])){
                                         try {
                                             if(Tambah(" riwayat_seminar "," '$id','$tingkat','$jenis','$nama_seminar','$peranan','$mulai','$selesai','$penyelengara','$tempat','$dokumen' "," Riwayat Kegiatan Ilmiah ")){
-                                                move_uploaded_file($_FILES['dokumen']['tmp_name'],$dokumen);
+                                                if(!@move_uploaded_file($_FILES['dokumen']['tmp_name'],$dokumen)){
+                                                    Hapus2(" riwayat_seminar ","berkas='$dokumen'");
+                                                    echo "<b style='color:red'>Gagal menyimpan berkas, silahkan ulangi</b>";
+                                                }
                                             }
                                             echo"<meta http-equiv='refresh' content='1;URL=?act=InputRiwayatSeminar&action=TAMBAH&id=$id'>";
                                         } catch(mysqli_sql_exception $e) {

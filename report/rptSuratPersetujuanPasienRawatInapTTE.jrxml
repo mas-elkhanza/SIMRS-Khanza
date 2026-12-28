@@ -212,7 +212,7 @@
 					<font fontName="Tahoma" size="11" isBold="false" isItalic="false"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{hubungan}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{pendidikan_pj}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="5" y="208" width="114" height="15" uuid="18f2bfda-2542-4cc7-a363-d204e912c96c"/>

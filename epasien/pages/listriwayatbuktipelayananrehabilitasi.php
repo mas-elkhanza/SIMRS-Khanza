@@ -25,7 +25,7 @@
                         <?php 
                             $queryperiksa = bukaquery(
                                 "select layanan_kedokteran_fisik_rehabilitasi.no_rawat,date_format(layanan_kedokteran_fisik_rehabilitasi.tanggal,'%d/%m/%Y %H:%i:%s') as tanggal,layanan_kedokteran_fisik_rehabilitasi.diagnosa_medis,layanan_kedokteran_fisik_rehabilitasi.kd_dokter,".
-                                "dokter.nm_dokter from layanan_kedokteran_fisik_rehabilitasi inner join dokter on layanan_kedokteran_fisik_rehabilitasi.kd_dokter=dokter.kd_dokter inner join reg_periksa on reg_periksa.no_rawat=layanan_kedokteran_fisik_rehabilitasi.no_rawat ".
+                                "dokter.nm_dokter,(select count(bukti_layanan_kedokteran_fisik_rehabilitasi.no_rawat) from bukti_layanan_kedokteran_fisik_rehabilitasi where bukti_layanan_kedokteran_fisik_rehabilitasi.no_rawat=layanan_kedokteran_fisik_rehabilitasi.no_rawat) as jmlbukti from layanan_kedokteran_fisik_rehabilitasi inner join dokter on layanan_kedokteran_fisik_rehabilitasi.kd_dokter=dokter.kd_dokter inner join reg_periksa on reg_periksa.no_rawat=layanan_kedokteran_fisik_rehabilitasi.no_rawat ".
                                 "where reg_periksa.no_rkm_medis='".cleankar(encrypt_decrypt($_SESSION["ses_pasien"],"d"))."' order by layanan_kedokteran_fisik_rehabilitasi.tanggal desc"
                             );
                             while($rsqueryperiksa = mysqli_fetch_array($queryperiksa)) {
@@ -35,7 +35,7 @@
                                         <td align='center' valign='middle'>".$rsqueryperiksa["no_rawat"]."</td>
                                         <td align='center' valign='middle'>".$rsqueryperiksa["diagnosa_medis"]."</td>
                                         <td align='center' valign='middle'>".$rsqueryperiksa["nm_dokter"]."</td>".
-                                        (getOne2("select count(bukti_layanan_kedokteran_fisik_rehabilitasi.no_rawat) from bukti_layanan_kedokteran_fisik_rehabilitasi where bukti_layanan_kedokteran_fisik_rehabilitasi.no_rawat='".$rsqueryperiksa["no_rawat"]."'")==0?
+                                        ($rsqueryperiksa["jmlbukti"]==0?
                                         "<td align='center' valign='middle'><a href='index.php?act=AmbilBuktiPelayananRehabilitasi&iyem=".$iyembaris."' class='btn btn-warning waves-effect'>Ambil</a></td>":
                                         "<td align='center' valign='middle'><a href='index.php?act=HasilBuktiPelayananRehabilitasi&iyem=".$iyembaris."' class='btn btn-danger waves-effect'>Lihat</a></td>").
                                     "</tr>";

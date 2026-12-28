@@ -38,14 +38,13 @@
                             <td width='48%'><div align='center'>Nama</div></td>
                             <td width='30%'><div align='center'>Keterangan Pinjam</div></td>
                         </tr>";
+                        $datapinjam = array();
+                        $hasilprefetch = bukaquery("select peminjaman_koperasi.id as idpegawai from peminjaman_koperasi where peminjaman_koperasi.status='Belum Lunas' group by peminjaman_koperasi.id");
+                        while($barisprefetch = mysqli_fetch_array($hasilprefetch)) {
+                            $datapinjam[$barisprefetch["idpegawai"]] = true;
+                        }
                         while($baris = mysqli_fetch_array($hasil)) {
-                            $_sql2   = "select peminjaman_koperasi.status from peminjaman_koperasi where peminjaman_koperasi.status='Belum Lunas' and peminjaman_koperasi.id='$baris[0]' ";
-                            $hasil2  = bukaquery($_sql2);
-                            $jumlah2 = mysqli_num_rows($hasil2);
-                            $status="Tidak Ada Pinjaman";
-                            if($jumlah2!=0){
-                               $status="Ada Pinjaman";
-                            }
+                            $status = isset($datapinjam[$baris[0]])?"Ada Pinjaman":"Tidak Ada Pinjaman";
                             echo "<tr class='isi'>
                                     <td>
                                         <center>
@@ -74,7 +73,7 @@
     <?php
         echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                 <tr class='head'>
-                    <td><div align='left'>Data : $jumlah <a target=_blank href=../penggajian/pages/pinjam/LaporanPinjam.php?&keyword=$keyword>| Laporan |</a></div></td>                        
+                    <td><div align='left'>Data : $jumlah <a target=_blank href=../penggajian/pages/pinjam/LaporanPinjam.php?&keyword=".urlencode($keyword).">| Laporan |</a></div></td>                        
                 </tr>     
              </table>");
     ?>

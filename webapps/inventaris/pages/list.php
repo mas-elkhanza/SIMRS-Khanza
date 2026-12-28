@@ -41,7 +41,10 @@
                                 if ((!empty($no_inventaris))&&(!empty($gambar))) {
                                     try {
                                         if(Tambah(" inventaris_gambar "," '$no_inventaris','$gambar' "," Gambar Inventaris ")){
-                                            move_uploaded_file($_FILES['gambar']['tmp_name'],$gambar);
+                                            if(!@move_uploaded_file($_FILES['gambar']['tmp_name'],$gambar)){
+                                                Hapus2(" inventaris_gambar ","photo='$gambar'");
+                                                echo "<b style='color:red'>Gagal menyimpan berkas, silahkan ulangi</b>";
+                                            }
                                         }
                                         echo"<meta http-equiv='refresh' content='1;URL=?act=List&no_inventaris=$no_inventaris'>";
                                     } catch(mysqli_sql_exception $e) {

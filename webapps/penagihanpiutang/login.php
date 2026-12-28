@@ -9,6 +9,10 @@
         if((USERHYBRIDWEB===$usere)&&(PASHYBRIDWEB===$passwordte)){
             ini_set("session.cookie_httponly","1");
             ini_set("session.cookie_samesite","Lax");
+            ini_set("session.use_strict_mode","1");
+            if((!empty($_SERVER["HTTPS"])&&($_SERVER["HTTPS"]!=="off"))||(isset($_SERVER["HTTP_X_FORWARDED_PROTO"])&&($_SERVER["HTTP_X_FORWARDED_PROTO"]==="https"))){
+                ini_set("session.cookie_secure","1");
+            }
             session_start();
             $_SESSION['ses_admin_penagihanpiutang']= "admin";
             $_SESSION['notagihan']= validTeks(isset($_GET['notagihan'])?$_GET['notagihan']:"");
@@ -16,6 +20,10 @@
         }else{
             ini_set("session.cookie_httponly","1");
             ini_set("session.cookie_samesite","Lax");
+            ini_set("session.use_strict_mode","1");
+            if((!empty($_SERVER["HTTPS"])&&($_SERVER["HTTPS"]!=="off"))||(isset($_SERVER["HTTP_X_FORWARDED_PROTO"])&&($_SERVER["HTTP_X_FORWARDED_PROTO"]==="https"))){
+                ini_set("session.cookie_secure","1");
+            }
             session_start();
             session_destroy();
             if (cekSessiAdmin()){

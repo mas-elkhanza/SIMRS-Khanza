@@ -49,7 +49,10 @@
                                 if((!empty($no_rawat))&&(!empty($gambar))) {
                                     try {
                                         if(Tambah(" hasil_pemeriksaan_oct_gambar "," '$no_rawat','$gambar' "," Gambar Pemeriksaan ")){
-                                            move_uploaded_file($_FILES['gambar']['tmp_name'],$gambar);
+                                            if(!@move_uploaded_file($_FILES['gambar']['tmp_name'],$gambar)){
+                                                Hapus2(" hasil_pemeriksaan_oct_gambar ","photo='$gambar'");
+                                                echo "<b style='color:red'>Gagal menyimpan berkas, silahkan ulangi</b>";
+                                            }
                                         }
                                         echo"<meta http-equiv='refresh' content='1;URL=?act=List&no_rawat=$no_rawat'>";
                                     } catch(mysqli_sql_exception $e) {

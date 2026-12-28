@@ -185,7 +185,7 @@
                     $_sql  = "select angsuran_koperasi.id,angsuran_koperasi.tanggal_pinjam,angsuran_koperasi.tanggal_angsur,angsuran_koperasi.pokok,angsuran_koperasi.jasa from angsuran_koperasi where angsuran_koperasi.id='$idhapus' and angsuran_koperasi.tanggal_pinjam='$tanggalhapus'";
                     $hasil = bukaquery($_sql);
                     while($baris = mysqli_fetch_array($hasil)) {
-                        EditData(" potongan "," angkop='0' WHERE id='".$baris["id"]."' and tahun=year('".$baris["tanggal_angsur"]."') and bulan=(MONTH('".$baris["tanggal_angsur"]."')-1) ");
+                        EditData(" potongan "," angkop='0' WHERE id='".$baris["id"]."' and tahun=year(DATE_SUB('".$baris["tanggal_angsur"]."',INTERVAL 1 MONTH)) and bulan=MONTH(DATE_SUB('".$baris["tanggal_angsur"]."',INTERVAL 1 MONTH)) ");
                     }
                     HapusAll(" angsuran_koperasi where id ='$idhapus' and tanggal_pinjam ='$tanggalhapus'");
                     Hapus(" peminjaman_koperasi "," id ='$idhapus' and tanggal ='$tanggalhapus'","?act=DetailPinjam&action=TAMBAH&id=$idhapus");

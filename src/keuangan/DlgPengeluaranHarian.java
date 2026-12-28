@@ -34,6 +34,7 @@ import java.awt.event.WindowEvent;
 import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
+import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -943,7 +944,7 @@ public final class DlgPengeluaranHarian extends javax.swing.JDialog {
                         psakun=koneksi.prepareStatement(
                             "select kategori_pengeluaran_harian.kd_rek,kategori_pengeluaran_harian.kd_rek2 from kategori_pengeluaran_harian where kategori_pengeluaran_harian.kode_kategori=?");
                         try {
-                            psakun.setString(1,KdKategori.getText());
+                            psakun.setString(1,tbResep.getValueAt(tbResep.getSelectedRow(),6).toString());
                             rs=psakun.executeQuery();
                             if(rs.next()){
                                 total=0;
@@ -959,14 +960,14 @@ public final class DlgPengeluaranHarian extends javax.swing.JDialog {
                                         sukses=false;
                                     }
                                 }
-                                if(Sequel.menyimpantf2("tampjurnal","?,?,?,?",4,new String[]{rs.getString("kd_rek"),"Akun","0",Pengeluaran.getText()})==false){
+                                if(Sequel.menyimpantf2("tampjurnal","?,?,?,?",4,new String[]{rs.getString("kd_rek"),"Akun","0",tbResep.getValueAt(tbResep.getSelectedRow(),4).toString()})==false){
                                     sukses=false;
                                 }
-                                if(Sequel.menyimpantf2("tampjurnal","?,?,?,?",4,new String[]{rs.getString("kd_rek2"),"Kontra Akun",(Valid.SetAngka(Pengeluaran.getText())+total)+"","0"})==false){
+                                if(Sequel.menyimpantf2("tampjurnal","?,?,?,?",4,new String[]{rs.getString("kd_rek2"),"Kontra Akun",(Double.parseDouble(tbResep.getValueAt(tbResep.getSelectedRow(),4).toString())+total)+"","0"})==false){
                                     sukses=false;
                                 }
                                 if(sukses==true){
-                                    sukses=jur.simpanJurnal(Nomor.getText(),"U","PEMBATALAN PENGELUARAN HARIAN"+", OLEH "+akses.getkode());
+                                    sukses=jur.simpanJurnal(tbResep.getValueAt(tbResep.getSelectedRow(),0).toString(),"U","PEMBATALAN PENGELUARAN HARIAN"+", OLEH "+akses.getkode());
                                 }
                             } 
                         } catch (Exception e) {
@@ -1794,7 +1795,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
         if(tbResep.getSelectedRow()!= -1){
             Nomor.setText(tbResep.getValueAt(tbResep.getSelectedRow(),0).toString());
             NmKategori.setText(tbResep.getValueAt(tbResep.getSelectedRow(),2).toString().replaceAll(tbResep.getValueAt(tbResep.getSelectedRow(),6).toString()+" ",""));
-            Pengeluaran.setText(Valid.SetAngka5(Double.parseDouble(tbResep.getValueAt(tbResep.getSelectedRow(),4).toString())));
+            Pengeluaran.setText(new BigDecimal(tbResep.getValueAt(tbResep.getSelectedRow(),4).toString()).stripTrailingZeros().toPlainString());
             Keterangan.setText(tbResep.getValueAt(tbResep.getSelectedRow(),5).toString());
             KdKategori.setText(tbResep.getValueAt(tbResep.getSelectedRow(),6).toString());
             Valid.SetTgl(Tanggal,tbResep.getValueAt(tbResep.getSelectedRow(),1).toString());

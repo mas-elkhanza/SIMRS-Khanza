@@ -122,7 +122,10 @@
                                     if(((@mime_content_type($_FILES['dokumen']['tmp_name'])== 'image/jpeg')||(@mime_content_type($_FILES['dokumen']['tmp_name'])== 'image/jpg'))&&validIsiUpload($_FILES['dokumen']['tmp_name'])){
                                         try {
                                             if(Tambah(" riwayat_penelitian "," '$id','$jenis_penelitian','$peranan','$judul_penelitian','$judul_jurnal','$tahun','$biaya_penelitian','$asal_dana','$dokumen' "," Riwayat Penelitian ")){
-                                                move_uploaded_file($_FILES['dokumen']['tmp_name'],$dokumen);
+                                                if(!@move_uploaded_file($_FILES['dokumen']['tmp_name'],$dokumen)){
+                                                    Hapus2(" riwayat_penelitian ","berkas='$dokumen'");
+                                                    echo "<b style='color:red'>Gagal menyimpan berkas, silahkan ulangi</b>";
+                                                }
                                             }
                                             echo"<meta http-equiv='refresh' content='1;URL=?act=InputRiwayatPenelitian&action=TAMBAH&id=$id'>";
                                         } catch(mysqli_sql_exception $e) {

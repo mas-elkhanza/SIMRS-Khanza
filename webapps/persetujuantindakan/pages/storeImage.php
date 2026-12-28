@@ -2,6 +2,10 @@
     require_once('../../conf/conf.php');
     ini_set("session.cookie_httponly","1");
     ini_set("session.cookie_samesite","Lax");
+    ini_set("session.use_strict_mode","1");
+    if((!empty($_SERVER["HTTPS"])&&($_SERVER["HTTPS"]!=="off"))||(isset($_SERVER["HTTP_X_FORWARDED_PROTO"])&&($_SERVER["HTTP_X_FORWARDED_PROTO"]==="https"))){
+        ini_set("session.cookie_secure","1");
+    }
     session_start();
     if(!isset($_SESSION['ses_admin_persetujuantindakan'])){
         exit(header("Location:../index.php"));
@@ -69,7 +73,10 @@
 
     try {
         Tambah3("bukti_persetujuan_penolakan_tindakan_penerimainformasi","'".$nopernyataan."','pages/upload/$fileName'");
-        file_put_contents($file, $image_base64);
+        if(@file_put_contents($file, $image_base64)===false){
+            Hapus2("bukti_persetujuan_penolakan_tindakan_penerimainformasi","photo='pages/upload/$fileName'");
+            exit($htmlHead."<body><center>Gagal menyimpan gambar, silahkan ulangi ..!! <br><a href='".$urlLanjutkan."' class='btn btn-secondary'>Kembali</a></center></body>");
+        }
         Ubah2("persetujuan_penolakan_tindakan","diagnosa_konfirmasi='$diagnosa_konfirmasi',tindakan_konfirmasi='$tindakan_konfirmasi',indikasi_tindakan_konfirmasi='$indikasi_tindakan_konfirmasi',
                tata_cara_konfirmasi='$tata_cara_konfirmasi',tujuan_konfirmasi='$tujuan_konfirmasi',risiko_konfirmasi='$risiko_konfirmasi',komplikasi_konfirmasi='$komplikasi_konfirmasi',
                prognosis_konfirmasi='$prognosis_konfirmasi',alternatif_konfirmasi='$alternatif_konfirmasi',biaya_konfirmasi='$biaya_konfirmasi',lain_lain_konfirmasi='$lain_lain_konfirmasi',

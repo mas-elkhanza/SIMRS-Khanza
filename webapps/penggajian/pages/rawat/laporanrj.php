@@ -1,6 +1,10 @@
 <?php
  ini_set("session.cookie_httponly","1");
  ini_set("session.cookie_samesite","Lax");
+ ini_set("session.use_strict_mode","1");
+ if((!empty($_SERVER["HTTPS"])&&($_SERVER["HTTPS"]!=="off"))||(isset($_SERVER["HTTP_X_FORWARDED_PROTO"])&&($_SERVER["HTTP_X_FORWARDED_PROTO"]==="https"))){
+     ini_set("session.cookie_secure","1");
+ }
  session_start();
  if(!isset($_SESSION['ses_admin_kepegawaian'])){
      exit(header("Location:../../index.php"));
@@ -15,7 +19,7 @@
    <?php
         $_sql      = "SELECT * FROM set_tahun";
         $hasil     = bukaquery($_sql);
-        $baris     = mysqli_fetch_row($hasil);
+        $baristhn  = mysqli_fetch_row($hasil);
         $tahun     = empty($baristhn[0])?date("Y"):$baristhn[0];
         $blnini    = empty($baristhn[1])?date("m"):$baristhn[1];
         $bln_leng  = strlen($blnini);
@@ -27,7 +31,7 @@
         }	
         $keyword   = isset($_GET['keyword'])?$_GET['keyword']:NULL;
         $keyword   = validTeks($keyword);
-        $_sql      = "SELECT pegawai.id,pegawai.nik,pegawai.nama,pegawai.departemen,sum(rawatjalan.jmlh),sum(rawatjalan.jm) FROM rawatjalan right OUTER JOIN pegawai ON rawatjalan.id=pegawai.id 
+        $_sql      = "SELECT pegawai.id,pegawai.nik,pegawai.nama,pegawai.departemen,sum(rawatjalan.jmlh),sum(rawatjalan.jm) FROM rawatjalan right OUTER JOIN pegawai ON rawatjalan.id=pegawai.id and rawatjalan.tgl like '%".$tahun."-".$bulan."%' 
                       where pegawai.stts_aktif='AKTIF' and pegawai.jbtn like '%dokter spesialis%' and (pegawai.nik like '%".$keyword."%' or pegawai.nama like '%".$keyword."%'
                       or pegawai.departemen like '%".$keyword."%') group by pegawai.id order by pegawai.id ASC";
         $hasil     = bukaquery($_sql);
@@ -43,6 +47,11 @@
                         <td width='100px'><div align='center'>Jumlah Tindakan</div></td>
                         <td width='150px'><div align='center'>Ttl.JM Tindakan</div></td>
                     </tr>";
+                    $datatindakan = array();
+                    $hasilprefetch = bukaquery("select master_tindakan.nama,sum(rawatjalan.jmlh),rawatjalan.id as idpegawai from master_tindakan inner join rawatjalan on rawatjalan.tnd=master_tindakan.id where rawatjalan.tgl like '%".$tahun."-".$bulan."%' group by rawatjalan.id,rawatjalan.tnd order by rawatjalan.id,rawatjalan.tnd");
+                    while($barisprefetch = mysqli_fetch_array($hasilprefetch)) {
+                        $datatindakan[$barisprefetch["idpegawai"]][] = $barisprefetch;
+                    }
                     while($baris = mysqli_fetch_array($hasil)) {
                         $ttljm  = $ttljm+$baris[5];
                         echo "<tr class='isi'>
@@ -50,9 +59,7 @@
                                 <td>$baris[2]&nbsp;</td>
                                 <td>$baris[3]&nbsp;</td>
                                 <td>";
-                        $_sql2  = "select master_tindakan.nama,sum(rawatjalan.jmlh) from master_tindakan inner join rawatjalan on rawatjalan.tnd=master_tindakan.id where rawatjalan.id='$baris[0]' and rawatjalan.tgl like '%".$tahun."-".$bulan."%' group by rawatjalan.tnd ";
-			$hasil2 = bukaquery($_sql2);
-                        while($baris2 = mysqli_fetch_array($hasil2)) {
+                        foreach((isset($datatindakan[$baris[0]])?$datatindakan[$baris[0]]:array()) as $baris2) {
                             echo "<table width='300px'><tr class='isi3'><td width='200px'>$baris2[0]&nbsp;</td><td>: $baris2[1]&nbsp;</td></tr></table>";
                         }
                         echo"&nbsp;

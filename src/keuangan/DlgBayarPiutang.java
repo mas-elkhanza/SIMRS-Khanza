@@ -32,6 +32,7 @@ import java.awt.event.WindowEvent;
 import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
+import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -1800,11 +1801,11 @@ private void BtnSeekActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
             AkunPiutang.removeAllItems();
             Kdmem.setText(tbKamar.getValueAt(row,1).toString());
             Nmmem.setText(tbKamar.getValueAt(row,2).toString());
-            Cicilan.setText(tbKamar.getValueAt(row,3).toString());
+            Cicilan.setText(new BigDecimal(tbKamar.getValueAt(row,3).toString()).stripTrailingZeros().toPlainString());
             Keterangan.setText(tbKamar.getValueAt(row,4).toString());
             NoRawat.setText(tbKamar.getValueAt(row,5).toString());
-            DiskonBayar.setText(tbKamar.getValueAt(row,8).toString());
-            TidakTerbayar.setText(tbKamar.getValueAt(row,10).toString());
+            DiskonBayar.setText(new BigDecimal(tbKamar.getValueAt(row,8).toString()).stripTrailingZeros().toPlainString());
+            TidakTerbayar.setText(new BigDecimal(tbKamar.getValueAt(row,10).toString()).stripTrailingZeros().toPlainString());
             Sisa.setText("0");
             Valid.SetTgl(Tanggal,tbKamar.getValueAt(row,0).toString());
         }

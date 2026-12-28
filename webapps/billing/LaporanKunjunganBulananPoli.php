@@ -35,12 +35,18 @@
                      $baru=0;
                      $total=0;
                      $hasil2=bukaquery("select poliklinik.kd_poli,poliklinik.nm_poli from poliklinik");
+                     $daftarbulan = array();
+                     while($barisprefetch = mysqli_fetch_array($hasil)) {
+                         $daftarbulan[] = $barisprefetch[0];
+                     }
+                     mysqli_data_seek($hasil,0);
+                     $datajumlah = array();
+                     $hasilprefetch = bukaquery("select left(reg_periksa.tgl_registrasi,7),reg_periksa.kd_poli,ifnull(sum(reg_periksa.stts_daftar='Lama'),0),ifnull(sum(reg_periksa.stts_daftar='Baru'),0),count(reg_periksa.no_rawat) from reg_periksa where reg_periksa.tgl_registrasi between '".min($daftarbulan)."-01' and last_day('".max($daftarbulan)."-01') group by left(reg_periksa.tgl_registrasi,7),reg_periksa.kd_poli");
+                     while($barisprefetch = mysqli_fetch_array($hasilprefetch)) {
+                         $datajumlah[$barisprefetch[0]][strtoupper(rtrim($barisprefetch[1]))] = array($barisprefetch[1],$barisprefetch[2],$barisprefetch[3],$barisprefetch[4]);
+                     }
                      while($baris = mysqli_fetch_array($hasil)) { 
-                         $jumlah=array();
-                         $hasiljumlah=bukaquery("select reg_periksa.kd_poli,ifnull(sum(reg_periksa.stts_daftar='Lama'),0),ifnull(sum(reg_periksa.stts_daftar='Baru'),0),count(reg_periksa.no_rawat) from reg_periksa where reg_periksa.tgl_registrasi like '%$baris[0]%' group by reg_periksa.kd_poli");
-                         while($barisjumlah = mysqli_fetch_array($hasiljumlah)) {
-                             $jumlah[strtoupper(rtrim($barisjumlah[0]))]=$barisjumlah;
-                         }
+                         $jumlah = isset($datajumlah[$baris[0]])?$datajumlah[$baris[0]]:array();
                          if(mysqli_num_rows($hasil2)>0){
                              mysqli_data_seek($hasil2,0);
                          }

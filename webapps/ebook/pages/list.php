@@ -183,7 +183,10 @@
                                     if((@mime_content_type($_FILES['berkas']['tmp_name'])== 'application/pdf')&&validIsiUpload($_FILES['berkas']['tmp_name'])){
                                         try {
                                             if(Tambah(" perpustakaan_ebook "," '$kode_ebook', '$judul_ebook', '$jml_halaman', '$kode_penerbit', '$kode_pengarang', '$thn_terbit', '$id_kategori', '$id_jenis', '$berkas' "," Koleksi Ebook ")){
-                                                move_uploaded_file($_FILES['berkas']['tmp_name'],$berkas);
+                                                if(!@move_uploaded_file($_FILES['berkas']['tmp_name'],$berkas)){
+                                                    Hapus2(" perpustakaan_ebook ","berkas='$berkas'");
+                                                    echo "<b style='color:red'>Gagal menyimpan berkas, silahkan ulangi</b>";
+                                                }
                                             }
                                             echo"<meta http-equiv='refresh' content='1;URL=?act=List&action=TAMBAH'>";
                                         } catch(mysqli_sql_exception $e) {

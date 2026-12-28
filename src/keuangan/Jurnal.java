@@ -23,7 +23,8 @@ public class Jurnal {
     private PreparedStatement ps2,ps,pscek;
     private String nojur="";
     private boolean sukses=true;
-    public synchronized boolean simpanJurnal(String nobukti,String jenis,String keterangan){  
+    public synchronized boolean simpanJurnal(String nobukti,String jenis,String keterangan){
+        sukses=true;
         try {
             pscek=koneksi.prepareStatement("select count(*) as jml,current_date() as tanggal,current_time() as jam,sum(tampjurnal.debet) as debet,sum(tampjurnal.kredit) as kredit from tampjurnal");
             try {
@@ -120,7 +121,9 @@ public class Jurnal {
                                                  rs.close();
                                              }
                                         }
-                                        Sequel.queryu2("delete from tampjurnal"); 
+                                        if(Sequel.queryutf2("delete from tampjurnal")==false){
+                                            sukses=false;
+                                        }
                                     }   
                                  }            
                             } catch (Exception ex) {

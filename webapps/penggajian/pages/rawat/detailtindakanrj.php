@@ -100,7 +100,7 @@
                         echo "<tr class='isi'>
                                 <td>
                                     <center>
-			            <a href=?act=DetailTindakanRj&action=UBAH&id=".$baris[0]."&nama=".str_replace(" ","_",$baris[1])."&jm=".$baris[2]."&jns=".str_replace(" ","_",$baris[3]).">[edit]</a>";?>
+			            <a href=?act=DetailTindakanRj&action=UBAH&id=".$baris[0]."&nama=".urlencode(str_replace(" ","_",$baris[1]))."&jm=".$baris[2]."&jns=".str_replace(" ","_",$baris[3]).">[edit]</a>";?>
                                     <a href="?act=DetailTindakanRj&action=HAPUS&id=<?php print $baris[0] ?>" >[hapus]</a>
                             <?php
                             echo "</center>
@@ -127,7 +127,7 @@
         <?php
             if ($action=="HAPUS") {
                 try {
-                    Hapus(" master_tindakan "," id ='".validTeks(isset($_GET['id'])?$_GET['id']:"")."' ","?act=DetailTindakanRj&action=TAMBAH&nama=$nama");
+                    Hapus(" master_tindakan "," id ='".validTeks(isset($_GET['id'])?$_GET['id']:"")."' ","?act=DetailTindakanRj&action=TAMBAH&nama=".urlencode($nama)."");
                 } catch(mysqli_sql_exception $e) {
                     echo "<b style='color:red'>Gagal menghapus</b>";
                 }

@@ -21,6 +21,11 @@
                         <td width='25%'><div align='center'>Nama</div></td>
                         <td width='59%'><div align='center'>Riwayat Surat Peringatan Pegawai</div></td>
                     </tr>";
+                    $datariwayat = array();
+                    $hasilprefetch = bukaquery("SELECT riwayat_surat_peringatan.nama_peringatan,riwayat_surat_peringatan.tanggal,riwayat_surat_peringatan.id as idpegawai from riwayat_surat_peringatan ORDER BY riwayat_surat_peringatan.id,riwayat_surat_peringatan.tanggal,riwayat_surat_peringatan.nama_peringatan ASC");
+                    while($barisprefetch = mysqli_fetch_array($hasilprefetch)) {
+                        $datariwayat[$barisprefetch["idpegawai"]][] = $barisprefetch;
+                    }
                     while($baris = mysqli_fetch_array($hasil)) {
                         echo "<tr class='isi' title='$baris[1] $baris[2]'>
                                 <td valign='top'>
@@ -32,9 +37,8 @@
                                 <td valign='top'><a href=?act=InputRiwayatSuratPeringatan&action=TAMBAH&id=$baris[0]>$baris[2]</a></td>
                                 <td valign='top'>
                                    <table width='99.8%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>";
-                        $_sql2 = "SELECT riwayat_surat_peringatan.nama_peringatan,riwayat_surat_peringatan.tanggal from riwayat_surat_peringatan where riwayat_surat_peringatan.id='$baris[0]' ORDER BY riwayat_surat_peringatan.tanggal ASC ";
-                        $hasil2=bukaquery($_sql2);
-                        if(mysqli_num_rows($hasil2)!=0) {
+                        $barisriwayat = isset($datariwayat[$baris[0]])?$datariwayat[$baris[0]]:array();
+                        if(count($barisriwayat)!=0) {
                             echo "    <tr class='isi7'>
                                         <td width='5%'><div align='center'>NO.</div></td>
                                         <td width='85%'><div align='center'>Nama Peringatan</div></td>
@@ -42,7 +46,7 @@
                                       </tr>";
                         }
                         $no=1;
-                        while($baris2 = mysqli_fetch_array($hasil2)) { 
+                        foreach($barisriwayat as $baris2) { 
                             echo "    <tr> 
                                         <td>$no</td>
                                         <td>$baris2[0]</td>

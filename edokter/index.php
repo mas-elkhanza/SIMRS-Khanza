@@ -2,9 +2,10 @@
     header("X-Robots-Tag: noindex", true);
     header("X-Frame-Options: SAMEORIGIN");
     header("X-Content-Type-Options: nosniff");
-    ob_start();
+    ob_start("ob_gzhandler");
     ini_set("session.cookie_httponly","1");
     ini_set("session.cookie_samesite","Lax");
+    ini_set("session.use_strict_mode","1");
     if((!empty($_SERVER["HTTPS"])&&($_SERVER["HTTPS"]!=="off"))||(isset($_SERVER["HTTP_X_FORWARDED_PROTO"])&&($_SERVER["HTTP_X_FORWARDED_PROTO"]==="https"))){
         ini_set("session.cookie_secure","1");
     }

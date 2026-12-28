@@ -7572,7 +7572,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                         if(Sequel.menyimpantf("tampjurnal","'"+akunbillingranap.getRetur_Obat_Ranap()+"','Retur Obat Ranap','"+(-1*ttlRetur_Obat)+"','0'","debet=debet+'"+(-1*ttlRetur_Obat)+"'","kd_rek='"+akunbillingranap.getRetur_Obat_Ranap()+"'")==false){
                             sukses=false;
                         }    
-                        if(Sequel.menyimpantf("tampjurnal","'"+akunbillingranap.getHPP_Obat_Rawat_Inap()+"','HPP Persediaan Obat Rawat Inap','0','"+(-1*ttlRetur_Obat)+"'","kredit=kredit+'"+(-1*ttlRetur_Obat)+"'","kd_rek='"+akunbillingranap.getPersediaan_Obat_Rawat_Inap()+"'")==false){
+                        if(Sequel.menyimpantf("tampjurnal","'"+akunbillingranap.getHPP_Obat_Rawat_Inap()+"','HPP Persediaan Obat Rawat Inap','0','"+(-1*ttlRetur_Obat)+"'","kredit=kredit+'"+(-1*ttlRetur_Obat)+"'","kd_rek='"+akunbillingranap.getHPP_Obat_Rawat_Inap()+"'")==false){
                             sukses=false;
                         }    
                         if(Sequel.menyimpantf("tampjurnal","'"+akunbillingranap.getPersediaan_Obat_Rawat_Inap()+"','Persediaan Obat Rawat Inap','"+(-1*ttlRetur_Obat)+"','0'","debet=debet+'"+(-1*ttlRetur_Obat)+"'","kd_rek='"+akunbillingranap.getPersediaan_Obat_Rawat_Inap()+"'")==false){

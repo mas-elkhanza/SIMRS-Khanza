@@ -156,7 +156,7 @@
                             break;
                         case "UBAH":
                             try {
-                                Ubah(" tindakan ","jmlh='$jmlh',jm='$ttljm' WHERE id ='".validTeks(isset($_GET['id'])?$_GET['id']:"")."' and tgl ='".validTeks(isset($_GET['tgl'])?$_GET['tgl']:"")."' and tnd ='".validTeks(isset($_GET['tnd'])?$_GET['tnd']:"")."' and nm_pasien ='".validTeks(isset($_GET['nm_pasien'])?$_GET['nm_pasien']:"")."' "," detail tindakan ");
+                                Ubah(" tindakan ","jmlh='$jmlh',jm='$ttljm' WHERE id ='".validTeks(isset($_GET['id'])?$_GET['id']:"")."' and tgl ='".preg_replace('/[^0-9: \-]/','',(isset($_GET['tgl'])?$_GET['tgl']:""))."' and tnd ='".validTeks(isset($_GET['tnd'])?$_GET['tnd']:"")."' and nm_pasien ='".validTeks(str_replace("_"," ",(isset($_GET['nm_pasien'])?$_GET['nm_pasien']:"")))."' "," detail tindakan ");
                                 echo"<meta http-equiv='refresh' content='1;URL=?act=InputTindakanSpesialis&action=TAMBAH&id=$id'>";
                             } catch(mysqli_sql_exception $e) {
                                 echo "<b style='color:red'>Gagal mengubah</b>";
@@ -189,8 +189,8 @@
                     echo "<tr class='isi' title='$baris[3], $baris[4], $baris[5]'>
                             <td width='70'>
                                 <center>
-                                <a href=?act=InputTindakanSpesialis&action=UBAH&nm_pasien=".str_replace(" ","_",$baris[5])."&tgl=".substr($baris[0],0,10)."&id=".$baris[1]."&tnd=".$baris[2]."&jmlh=".$baris[8].">[edit]</a>";?>
-                                <a href="?act=InputTindakanSpesialis&action=HAPUS&nm_pasien=<?php print str_replace(" ","_",$baris[5])?>&tgl=<?php print $baris[0] ?>&tnd=<?php print $baris[2] ?>&id=<?php print $baris[1] ?>" >[hapus]</a>
+                                <a href=?act=InputTindakanSpesialis&action=UBAH&nm_pasien=".urlencode(str_replace(" ","_",$baris[5]))."&tgl=".substr($baris[0],0,10)."&id=".$baris[1]."&tnd=".$baris[2]."&jmlh=".$baris[8].">[edit]</a>";?>
+                                <a href="?act=InputTindakanSpesialis&action=HAPUS&nm_pasien=<?php print urlencode(str_replace(" ","_",$baris[5]))?>&tgl=<?php print $baris[0] ?>&tnd=<?php print $baris[2] ?>&id=<?php print $baris[1] ?>" >[hapus]</a>
                         <?php
                         echo "</center>
                             </td>
@@ -218,7 +218,7 @@
     <?php
         if ($action=="HAPUS") {
             try {
-                Hapus(" tindakan "," id ='".validTeks(isset($_GET['id'])?$_GET['id']:"")."' and tgl ='".validTeks(isset($_GET['tgl'])?$_GET['tgl']:"")."' and tnd ='".validTeks(isset($_GET['tnd'])?$_GET['tnd']:"")."' and nm_pasien ='".validTeks(str_replace("_"," ",(isset($_GET['nm_pasien'])?$_GET['nm_pasien']:"")))."'","?act=InputTindakanSpesialis&action=TAMBAH&id=$id");
+                Hapus(" tindakan "," id ='".validTeks(isset($_GET['id'])?$_GET['id']:"")."' and tgl ='".preg_replace('/[^0-9: \-]/','',(isset($_GET['tgl'])?$_GET['tgl']:""))."' and tnd ='".validTeks(isset($_GET['tnd'])?$_GET['tnd']:"")."' and nm_pasien ='".validTeks(str_replace("_"," ",(isset($_GET['nm_pasien'])?$_GET['nm_pasien']:"")))."'","?act=InputTindakanSpesialis&action=TAMBAH&id=$id");
             } catch(mysqli_sql_exception $e) {
                 echo "<b style='color:red'>Gagal menghapus</b>";
             }

@@ -46,8 +46,8 @@
                             echo "<tr class='isi'>
                                     <td>
                                         <center>
-                                           <a href=?act=InputPendidikan&action=UBAH&tingkat=".str_replace(" ","_",$baris[0]).">[edit]</a>";?>
-                                           <a href="?act=ListPendidikan&action=HAPUS&tingkat=<?php print $baris[0] ?>" >[hapus]</a>
+                                           <a href=?act=InputPendidikan&action=UBAH&tingkat=".urlencode(str_replace(" ","_",$baris[0])).">[edit]</a>";?>
+                                           <a href="?act=ListPendidikan&action=HAPUS&tingkat=<?php print urlencode($baris[0]) ?>" >[hapus]</a>
                                 <?php
                                 echo "</center>
                                     </td>
@@ -85,7 +85,7 @@
         <?php
             echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                      <tr class='head'>
-                        <td width='12%'><div align='left'>Data : $jumlah | <a target=_blank href=../penggajian/pages/pendidikan/LaporanPendidikan.php?&keyword=$keyword>Laporan</a> | <a target=_blank href=../penggajian/pages/pendidikan/LaporanPendidikanExel.php?&keyword=$keyword>Excel</a> |</div></td>                        
+                        <td width='12%'><div align='left'>Data : $jumlah | <a target=_blank href=../penggajian/pages/pendidikan/LaporanPendidikan.php?&keyword=".urlencode($keyword).">Laporan</a> | <a target=_blank href=../penggajian/pages/pendidikan/LaporanPendidikanExel.php?&keyword=".urlencode($keyword).">Excel</a> |</div></td>                        
                      </tr>     
                   </table>");
         ?>

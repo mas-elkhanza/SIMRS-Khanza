@@ -176,8 +176,6 @@
             );
             http_response_code(201);
         }
-    } else {
-        tampil();
     }
 
     if (!empty($response)) {

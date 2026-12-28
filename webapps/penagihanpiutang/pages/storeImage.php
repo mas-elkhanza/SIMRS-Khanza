@@ -2,6 +2,10 @@
     require_once('../../conf/conf.php');
     ini_set("session.cookie_httponly","1");
     ini_set("session.cookie_samesite","Lax");
+    ini_set("session.use_strict_mode","1");
+    if((!empty($_SERVER["HTTPS"])&&($_SERVER["HTTPS"]!=="off"))||(isset($_SERVER["HTTP_X_FORWARDED_PROTO"])&&($_SERVER["HTTP_X_FORWARDED_PROTO"]==="https"))){
+        ini_set("session.cookie_secure","1");
+    }
     session_start();
     if(!isset($_SESSION['ses_admin_penagihanpiutang'])){
         exit(header("Location:../index.php"));
@@ -18,9 +22,11 @@
     $file           = $folderPath . $fileName;
     $notagihan      = validTeks($_SESSION['notagihan']);
     $lama           = getOne("select bukti_penagihan_piutang.photo from bukti_penagihan_piutang where bukti_penagihan_piutang.no_tagihan='$notagihan'");
-    if(file_put_contents($file, $image_base64)!==false){
+    if(@file_put_contents($file, $image_base64)!==false){
         Ubah2("bukti_penagihan_piutang","photo='pages/upload/$fileName' where no_tagihan='$notagihan'");
         hapusBerkasLama($folderPath,$lama,"bukti_penagihan_piutang","photo");
+    } else {
+        exit("<center><br><br><font face='tahoma' size='4' color='#545454'>Gagal menyimpan gambar, silahkan ulangi ..!!</font></center>");
     }
 ?>
 <html xmlns="http://www.w3.org/1999/xhtml">

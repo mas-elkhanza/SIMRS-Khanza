@@ -9,6 +9,10 @@ print isset($header)?$header:NULL;*/
  include '../../../conf/conf.php';
  ini_set("session.cookie_httponly","1");
  ini_set("session.cookie_samesite","Lax");
+ ini_set("session.use_strict_mode","1");
+ if((!empty($_SERVER["HTTPS"])&&($_SERVER["HTTPS"]!=="off"))||(isset($_SERVER["HTTP_X_FORWARDED_PROTO"])&&($_SERVER["HTTP_X_FORWARDED_PROTO"]==="https"))){
+     ini_set("session.cookie_secure","1");
+ }
  session_start();
  if(!isset($_SESSION['ses_admin_kepegawaian'])){
      exit(header("Location:../../index.php"));
@@ -215,8 +219,6 @@ print isset($header)?$header:NULL;*/
                                                ."if(h31='',0,1)) from jadwal_pegawai where id='$baris[0]' and tahun='$tahun' and bulan='$bulan'");
                              }else if($baris["wajibmasuk"]!=0){
                                  $jmlmsk=$baris["wajibmasuk"];
-                             }else if(!($baris["wajibmasuk"]==0)){
-                                 $jmlmsk=isset($baris2[0])?$baris2[0]:0;
                              }
 
                             $_sql3    = "SELECT sum(jml)
@@ -380,7 +382,7 @@ print isset($header)?$header:NULL;*/
 			        and thn='".$tahun."' and bln='".$bulanindex."'";
                                 $hasilpas =bukaquery($_sqlpas);
                                 $barispas = mysqli_fetch_array($hasilpas);
-                                $indexpas=$barispas[0];
+                                $indexpas=isset($barispas[0])?$barispas[0]:0;
                             }  
 				
 			    $ttlindex=$total+$indexjaga+$indexpas;

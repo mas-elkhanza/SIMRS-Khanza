@@ -1,6 +1,10 @@
 <?php
  ini_set("session.cookie_httponly","1");
  ini_set("session.cookie_samesite","Lax");
+ ini_set("session.use_strict_mode","1");
+ if((!empty($_SERVER["HTTPS"])&&($_SERVER["HTTPS"]!=="off"))||(isset($_SERVER["HTTP_X_FORWARDED_PROTO"])&&($_SERVER["HTTP_X_FORWARDED_PROTO"]==="https"))){
+     ini_set("session.cookie_secure","1");
+ }
  session_start();
  if(!isset($_SESSION['ses_admin_kepegawaian'])){
      exit(header("Location:../../index.php"));
@@ -27,14 +31,13 @@
                         <td width='200px'><div align='center'>Nama</div></td>
                         <td width='200px'><div align='center'>Keterangan Pinjam</div></td>
                     </tr>";                        
+                    $datapinjam = array();
+                    $hasilprefetch = bukaquery("select peminjaman_koperasi.id as idpegawai from peminjaman_koperasi where peminjaman_koperasi.status='Belum Lunas' group by peminjaman_koperasi.id");
+                    while($barisprefetch = mysqli_fetch_array($hasilprefetch)) {
+                        $datapinjam[$barisprefetch["idpegawai"]] = true;
+                    }
                     while($baris = mysqli_fetch_array($hasil)) {
-                        $_sql2   = "select peminjaman_koperasi.status from peminjaman_koperasi where peminjaman_koperasi.status='Belum Lunas' and peminjaman_koperasi.id='$baris[0]' ";
-			$hasil2  = bukaquery($_sql2);
-                        $jumlah2 = mysqli_num_rows($hasil2);
-                        $status  = "Tidak Ada Pinjaman";
-                        if($jumlah2!=0){
-                            $status="Ada Pinjaman";
-                        }
+                        $status = isset($datapinjam[$baris[0]])?"Ada Pinjaman":"Tidak Ada Pinjaman";
                         echo "<tr class='isi'>
                                 <td>$baris[1] &nbsp;</td>
                                 <td>$baris[2] &nbsp;</td>

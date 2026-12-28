@@ -7,7 +7,7 @@
 
     $_sql         = "SELECT * FROM set_tahun";
     $hasil        = bukaquery($_sql);
-    $baris        = mysqli_fetch_row($hasil);
+    $baristhn     = mysqli_fetch_row($hasil);
     $tahun     = empty($baristhn[0])?date("Y"):$baristhn[0];
     $blnini    = empty($baristhn[1])?date("m"):$baristhn[1];
     $hari      = empty($baristhn[2])?date("d"):$baristhn[2];
@@ -141,6 +141,11 @@
                         $_sql2         = "SELECT set_tahun.normal-$jumlahlibur,set_tahun.jmlhr,set_tahun.normal FROM set_tahun";
                         $hasil2        = bukaquery($_sql2);
                         $baris2        = mysqli_fetch_row($hasil2);
+                        $datajadwal     = array();
+                        $hasilprefetch  = bukaquery("select jadwal_pegawai.id,(if(h1='',0,1)+if(h2='',0,1)+if(h3='',0,1)+if(h4='',0,1)+if(h5='',0,1)+if(h6='',0,1)+if(h7='',0,1)+if(h8='',0,1)+if(h9='',0,1)+if(h10='',0,1)+if(h11='',0,1)+if(h12='',0,1)+if(h13='',0,1)+if(h14='',0,1)+if(h15='',0,1)+if(h16='',0,1)+if(h17='',0,1)+if(h18='',0,1)+if(h19='',0,1)+if(h20='',0,1)+if(h21='',0,1)+if(h22='',0,1)+if(h23='',0,1)+if(h24='',0,1)+if(h25='',0,1)+if(h26='',0,1)+if(h27='',0,1)+if(h28='',0,1)+if(h29='',0,1)+if(h30='',0,1)+if(h31='',0,1)) from jadwal_pegawai where jadwal_pegawai.tahun='$tahun' and jadwal_pegawai.bulan='$bulan'");
+                        while($barisprefetch = mysqli_fetch_array($hasilprefetch)) {
+                            $datajadwal[$barisprefetch[0]] = $barisprefetch[1];
+                        }
                         while($baris = mysqli_fetch_array($hasil)) {
                              $jmlmsk         = empty($baris2[0])?date("d"):$baris2[0];
                              if($baris["wajibmasuk"]==-1){
@@ -152,17 +157,9 @@
                              }else if($baris["wajibmasuk"]==-4){
                                  $jmlmsk=$baris2[2];
                              }else if($baris["wajibmasuk"]==-5){
-                                 $jmlmsk=getOne("select (if(h1='',0,1)+if(h2='',0,1)+if(h3='',0,1)+if(h4='',0,1)+if(h5='',0,1)+"
-                                               ."if(h6='',0,1)+if(h7='',0,1)+if(h8='',0,1)+if(h9='',0,1)+if(h10='',0,1)+"
-                                               ."if(h11='',0,1)+if(h12='',0,1)+if(h13='',0,1)+if(h14='',0,1)+if(h15='',0,1)+"
-                                               ."if(h16='',0,1)+if(h17='',0,1)+if(h18='',0,1)+if(h19='',0,1)+if(h20='',0,1)+"
-                                               ."if(h21='',0,1)+if(h22='',0,1)+if(h23='',0,1)+if(h24='',0,1)+if(h25='',0,1)+"
-                                               ."if(h26='',0,1)+if(h27='',0,1)+if(h28='',0,1)+if(h29='',0,1)+if(h30='',0,1)+"
-                                               ."if(h31='',0,1)) from jadwal_pegawai where id='$baris[0]' and tahun='$tahun' and bulan='$bulan'");
+                                 $jmlmsk=isset($datajadwal[$baris[0]])?$datajadwal[$baris[0]]:null;
                              }else if($baris["wajibmasuk"]!=0){
                                  $jmlmsk=$baris["wajibmasuk"];
-                             }else if(!($baris["wajibmasuk"]==0)){
-                                 $jmlmsk=$baris2[0];
                              }
                              $gb="-";
                              if($baris["photo"]=="pages/pegawai/photo/"){
@@ -259,7 +256,7 @@
         if($jumlah>0) {
             echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                     <tr class='head'>
-                        <td><div align='left'>Data : $jumlah | <a target=_blank href=../penggajian/pages/pegawai/LaporanPegawai.php?status=$status&keyword=$keyword> Laporan </a> | <a target=_blank href=../penggajian/pages/pegawai/LaporanPegawaiExcel.php?status=$status&keyword=$keyword>Excel</a> |</div></td>
+                        <td><div align='left'>Data : $jumlah | <a target=_blank href=../penggajian/pages/pegawai/LaporanPegawai.php?status=$status&keyword=".urlencode($keyword)."> Laporan </a> | <a target=_blank href=../penggajian/pages/pegawai/LaporanPegawaiExcel.php?status=$status&keyword=".urlencode($keyword).">Excel</a> |</div></td>
                     </tr>
                   </table>");
          }

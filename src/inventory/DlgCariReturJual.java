@@ -1046,6 +1046,7 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
 
                 if(!(rs.getString(1).length()>16)){
                     if(sukses==true){
+                        Sequel.queryu("delete from tampjurnal");
                         if(Sequel.menyimpantf2("tampjurnal","'"+Sequel.cariIsi("select Retur_Dari_pembeli from set_akun")+"','RETUR PENJUALAN','"+Sequel.cariIsi("select sum(subtotal) from detreturjual where no_retur_jual='"+rs.getString("no_retur_jual")+"'")+"','0'","Rekening")==false){
                             sukses=false;
                         }    

@@ -2,6 +2,10 @@
     require_once('../../conf/conf.php');
     ini_set("session.cookie_httponly","1");
     ini_set("session.cookie_samesite","Lax");
+    ini_set("session.use_strict_mode","1");
+    if((!empty($_SERVER["HTTPS"])&&($_SERVER["HTTPS"]!=="off"))||(isset($_SERVER["HTTP_X_FORWARDED_PROTO"])&&($_SERVER["HTTP_X_FORWARDED_PROTO"]==="https"))){
+        ini_set("session.cookie_secure","1");
+    }
     session_start();
     if(!isset($_SESSION['ses_admin_pengkajianrestrain'])){
         exit(header("Location:../index.php"));
@@ -22,7 +26,10 @@
 
     try {
         Tambah3("pengkajian_restrain_yang_menyetujui","'".$norawat."','pages/upload/$fileName'");
-        file_put_contents($file, $image_base64);
+        if(@file_put_contents($file, $image_base64)===false){
+            Hapus2("pengkajian_restrain_yang_menyetujui","photo='pages/upload/$fileName'");
+            exit($htmlHead."<body><center>Gagal menyimpan gambar, silahkan ulangi ..!! <br><a href='".$urlKembali."' class='btn btn-secondary'>Kembali</a></center></body>");
+        }
         echo $htmlHead."<body><center>Proses Pengambilan Persetujuan Restrain Sudah Selesai ..!! <br><a href='".$urlKembali."' class='btn btn-secondary'>Kembali</a></center></body>";
     } catch (mysqli_sql_exception $e) {
         if($e->getCode() == 1062){

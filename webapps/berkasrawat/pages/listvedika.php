@@ -80,6 +80,18 @@
                                 <td width='22%'><div align='center'>Kunjungan</div></td>
                                 <td width='21%'><div align='center'>Berkas Digital</div></td>
                             </tr>";
+                            $databerkas = array();
+                            $daftarkunci = array();
+                            while($barisprefetch = mysqli_fetch_array($hasil)) {
+                                $daftarkunci[] = "'".$barisprefetch["no_rawat"]."'";
+                            }
+                            if(count($daftarkunci)>0){
+                                $hasilprefetch = bukaquery("SELECT berkas_digital_perawatan.no_rawat,berkas_digital_perawatan.kode, master_berkas_digital.nama,berkas_digital_perawatan.lokasi_file from berkas_digital_perawatan inner join master_berkas_digital on berkas_digital_perawatan.kode=master_berkas_digital.kode where berkas_digital_perawatan.no_rawat in (".implode(",",$daftarkunci).") ORDER BY berkas_digital_perawatan.no_rawat,master_berkas_digital.nama,berkas_digital_perawatan.kode,berkas_digital_perawatan.lokasi_file ASC");
+                                while($barisprefetch = mysqli_fetch_array($hasilprefetch)) {
+                                    $databerkas[$barisprefetch["no_rawat"]][] = $barisprefetch;
+                                }
+                            }
+                            mysqli_data_seek($hasil,0);
                             while($baris = mysqli_fetch_array($hasil)) {                        
                                 $iyembaris = encrypt_decrypt("{\"no_rawat\":\"".$baris["no_rawat"]."\"}","e");
                                 echo "<tr class='isi'>
@@ -136,14 +148,9 @@
                                        </td>
                                        <td bgcolor='#FFFFFF' valign='top'>
                                           <table width='100%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>";
-                                                $_sql2 = "SELECT berkas_digital_perawatan.no_rawat,berkas_digital_perawatan.kode, 
-                                                          master_berkas_digital.nama,berkas_digital_perawatan.lokasi_file 
-                                                          from berkas_digital_perawatan inner join master_berkas_digital 
-                                                          on berkas_digital_perawatan.kode=master_berkas_digital.kode 
-                                                          where berkas_digital_perawatan.no_rawat='".$baris["no_rawat"]."' ORDER BY master_berkas_digital.nama ASC ";
-                                                $hasil2=bukaquery($_sql2);
+                                                $barisdetail = isset($databerkas[$baris["no_rawat"]])?$databerkas[$baris["no_rawat"]]:array();
                                                 $no=1;
-                                                while($baris2 = mysqli_fetch_array($hasil2)) { 
+                                                foreach($barisdetail as $baris2) { 
                                                     echo "<tr class='isi8'> 
                                                             <td width='5%'>$no.</td>
                                                             <td width='95%'><a target=_blank href=../berkasrawat/".$baris2["lokasi_file"].">".$baris2["nama"]."</a></td>

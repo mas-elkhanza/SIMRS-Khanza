@@ -184,7 +184,7 @@
                 $tanggalangsur = validTeks(isset($_GET["tanggal_angsur"])?$_GET["tanggal_angsur"]:"");
                 $tanggalpinjam = validTeks(isset($_GET["tanggal_pinjam"])?$_GET["tanggal_pinjam"]:"");
                 HapusAll(" angsuran_koperasi where id ='$idhapus' and tanggal_angsur='$tanggalangsur' ");	
-                EditData(" potongan "," angkop='0' WHERE id='$idhapus' and tahun=year('$tanggalangsur') and bulan=(MONTH('$tanggalangsur')-1) ");	
+                EditData(" potongan "," angkop='0' WHERE id='$idhapus' and tahun=year(DATE_SUB('$tanggalangsur',INTERVAL 1 MONTH)) and bulan=MONTH(DATE_SUB('$tanggalangsur',INTERVAL 1 MONTH)) ");	
                 if(validangka(isset($_GET["pinjaman"])?$_GET["pinjaman"]:"")<=getOne("select sum(pokok) from angsuran_koperasi where id ='$idhapus' and tanggal_pinjam='$tanggalpinjam'  group by id")){
                     Ubah(" peminjaman_koperasi "," status='Lunas' WHERE id ='$idhapus' and tanggal='$tanggalpinjam' "," Potongan ");
                 }else{

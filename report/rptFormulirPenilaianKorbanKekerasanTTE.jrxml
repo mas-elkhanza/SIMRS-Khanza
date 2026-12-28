@@ -472,7 +472,7 @@
 					<font fontName="Tahoma" size="9"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA["6. Lama Mengalami Kekerasan / Penganiayaan : "+$F{lama_kekerasan}+" "+$F{periode_kekerasan}]]></textFieldExpression>
+				<textFieldExpression><![CDATA["6. Tempat Kejadian Kekerasan : "+$F{tempat_kejadian}+", Lama Mengalami Kekerasan / Penganiayaan : "+$F{lama_kekerasan}+" "+$F{periode_kekerasan}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true">
 				<reportElement positionType="Float" x="5" y="154" width="543" height="26" uuid="91c855a7-d538-4cf7-996e-96f97eb37cb6">

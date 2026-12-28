@@ -653,7 +653,7 @@
                                               <div class='col-lg-12 col-md-12 col-sm-12 col-xs-12'>
                                                   <div class='card'>
                                                       <div class='body bg-success'>
-                                                           <center><h4>No.Booking MCU ".validTeks($json["nomcuhapus"])." gagal dihapus, silahkan hubungi bagian administrasi kami...!</h4></center>
+                                                           <center><h4>No.Pengajuan ".$nopengajuanhapus." gagal dihapus, silahkan hubungi bagian administrasi kami...!</h4></center>
                                                       </div>
                                                   </div>
                                               </div>

@@ -279,7 +279,10 @@
                                         case "TAMBAH":
                                             try {
                                                 if(Tambah(" surat_masuk "," '$no_urut','$no_surat','$asal','$tujuan','$tgl_surat','$perihal','$tgl_terima','$kd_lemari','$kd_rak','$kd_map','$kd_ruang','$kd_sifat','$lampiran','$tembusan','$tgl_deadline_balas','$kd_balas','$keterangan','$kd_status','$kd_klasifikasi','$dokumen' "," Surat Masuk ")){
-                                                    move_uploaded_file($_FILES['dokumen']['tmp_name'],$dokumen);
+                                                    if(!@move_uploaded_file($_FILES['dokumen']['tmp_name'],$dokumen)){
+                                                        Hapus2(" surat_masuk ","file_url='$dokumen'");
+                                                        echo "<b style='color:red'>Gagal menyimpan berkas, silahkan ulangi</b>";
+                                                    }
                                                 }
                                                 echo"<meta http-equiv='refresh' content='1;URL=?act=Input&action=TAMBAH'>";
                                             } catch(mysqli_sql_exception $e) {

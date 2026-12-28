@@ -42,7 +42,10 @@
                 $nm_pasien      = $barisdata["nm_pasien"];
                 $tgltempo       = $barisdata["tgltempo"];
                 $catatan        = $barisdata["catatan"];
-                $hasil2=bukaquery($_sql);
+                $hasil2=$hasil;
+                if(mysqli_num_rows($hasil2)>0){
+                    mysqli_data_seek($hasil2,0);
+                }
 
                 $_sqlins  = "select setting.nama_instansi,setting.alamat_instansi,setting.kabupaten,setting.propinsi,setting.kontak,setting.email,setting.logo from setting";            
                 $hasilins = bukaquery($_sqlins);

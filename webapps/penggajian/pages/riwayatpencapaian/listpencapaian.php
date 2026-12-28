@@ -37,6 +37,11 @@
                                 <td width='8%'><div align='center'>Depart</div></td>
                                 <td width='48%'><div align='center'>Riwayat Evaluasi</div></td>
                             </tr>";
+                            $datakinerja = array();
+                            $hasilprefetch = bukaquery("Select pencapaian_kinerja_pegawai.tahun,pencapaian_kinerja_pegawai.bulan,pencapaian_kinerja.nama_pencapaian,pencapaian_kinerja_pegawai.keterangan,pencapaian_kinerja_pegawai.id as idpegawai from pencapaian_kinerja_pegawai inner join pencapaian_kinerja on pencapaian_kinerja_pegawai.kode_pencapaian=pencapaian_kinerja.kode_pencapaian order by pencapaian_kinerja_pegawai.id,pencapaian_kinerja_pegawai.tahun,pencapaian_kinerja_pegawai.bulan ASC");
+                            while($barisprefetch = mysqli_fetch_array($hasilprefetch)) {
+                                $datakinerja[$barisprefetch["idpegawai"]][] = $barisprefetch;
+                            }
                             while($baris = mysqli_fetch_array($hasil)) {
                                 echo "<tr class='isi' title='$baris[1] $baris[2]'>
                                         <td>
@@ -49,11 +54,8 @@
                                         <td><a href=?act=InputRiwayatPencapaian&action=TAMBAH&id=$baris[0]>$baris[3]</a></td>
                                         <td>
                                             <a href=?act=InputRiwayatPencapaian&action=TAMBAH&id=$baris[0]>";
-                                $_sqlkinerja  = "Select pencapaian_kinerja_pegawai.tahun,pencapaian_kinerja_pegawai.bulan,pencapaian_kinerja.nama_pencapaian,pencapaian_kinerja_pegawai.keterangan 
-                                                 from pencapaian_kinerja_pegawai inner join pencapaian_kinerja on pencapaian_kinerja_pegawai.kode_pencapaian=pencapaian_kinerja.kode_pencapaian 
-                                                 where pencapaian_kinerja_pegawai.id='$baris[0]' order by pencapaian_kinerja_pegawai.tahun,pencapaian_kinerja_pegawai.bulan ASC ";
-                                $hasilkinerja = bukaquery($_sqlkinerja);
-                                if(mysqli_num_rows($hasilkinerja)!=0) {
+                                $bariskinerjapegawai = isset($datakinerja[$baris[0]])?$datakinerja[$baris[0]]:array();
+                                if(count($bariskinerjapegawai)!=0) {
                                     echo "<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                                                 <tr class='head'>
                                                     <td width='5%' align='center'>Tahun</td>
@@ -61,7 +63,7 @@
                                                     <td width='50%' align='center'>Hasil Pencapaian</td>
                                                     <td width='40%' align='center'>Keterangan</td>
                                                 </tr>";
-                                    while($bariskinerja = mysqli_fetch_array($hasilkinerja)) {                        
+                                    foreach($bariskinerjapegawai as $bariskinerja) {                        
                                         echo "  <tr class='isi'>
                                                     <td align='center'>".$bariskinerja["tahun"]."</td>
                                                     <td align='center'>".$bariskinerja["bulan"]."</td>

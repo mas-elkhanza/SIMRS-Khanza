@@ -30,6 +30,7 @@ import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
+import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -764,13 +765,13 @@ public final class DlgPemasukanLain extends javax.swing.JDialog {
                         psakun=koneksi.prepareStatement(
                             "select kategori_pemasukan_lain.kd_rek,kategori_pemasukan_lain.kd_rek2 from kategori_pemasukan_lain where kategori_pemasukan_lain.kode_kategori=?");
                         try{
-                            psakun.setString(1,KdKategori.getText());
+                            psakun.setString(1,tbResep.getValueAt(tbResep.getSelectedRow(),7).toString());
                             rs=psakun.executeQuery();
                             if(rs.next()){
-                                if(Sequel.menyimpantf2("tampjurnal","?,?,?,?",4,new String[]{rs.getString(1),"Akun",pemasukan.getText(),"0"})==false){
+                                if(Sequel.menyimpantf2("tampjurnal","?,?,?,?",4,new String[]{rs.getString(1),"Akun",tbResep.getValueAt(tbResep.getSelectedRow(),4).toString(),"0"})==false){
                                     sukses=false;
                                 } 
-                                if(Sequel.menyimpantf2("tampjurnal","?,?,?,?",4,new String[]{rs.getString(2),"Kontra Akun","0",pemasukan.getText()})==false){
+                                if(Sequel.menyimpantf2("tampjurnal","?,?,?,?",4,new String[]{rs.getString(2),"Kontra Akun","0",tbResep.getValueAt(tbResep.getSelectedRow(),4).toString()})==false){
                                     sukses=false;
                                 }
                                 if(sukses==true){
@@ -1430,7 +1431,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
             Nomor.setText(tbResep.getValueAt(tbResep.getSelectedRow(),0).toString());
             NmKategori.setText(tbResep.getValueAt(tbResep.getSelectedRow(),2).toString().replaceAll(tbResep.getValueAt(tbResep.getSelectedRow(),6).toString()+" ",""));
             NmPtg.setText(tbResep.getValueAt(tbResep.getSelectedRow(),3).toString().replaceAll(tbResep.getValueAt(tbResep.getSelectedRow(),8).toString()+" ",""));
-            pemasukan.setText(Valid.SetAngka6(Double.parseDouble(tbResep.getValueAt(tbResep.getSelectedRow(),4).toString())));
+            pemasukan.setText(new BigDecimal(tbResep.getValueAt(tbResep.getSelectedRow(),4).toString()).stripTrailingZeros().toPlainString());
             Keterangan.setText(tbResep.getValueAt(tbResep.getSelectedRow(),5).toString());
             Keperluan.setText(tbResep.getValueAt(tbResep.getSelectedRow(),6).toString());
             KdKategori.setText(tbResep.getValueAt(tbResep.getSelectedRow(),7).toString());

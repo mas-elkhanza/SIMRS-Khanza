@@ -534,7 +534,7 @@
 					<textElement textAlignment="Left" verticalAlignment="Middle">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<text><![CDATA[Asal Pasien]]></text>
+					<text><![CDATA[Asal/Dari]]></text>
 				</staticText>
 				<staticText>
 					<reportElement positionType="Float" x="133" y="0" width="5" height="11" uuid="facacd1f-a062-4fb6-8248-1a796dfe6516"/>
@@ -751,7 +751,7 @@
 					<textElement textAlignment="Left" verticalAlignment="Top">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<textFieldExpression><![CDATA[("Ya".equals($F{penyakit_ibu_hipertensi_preeklamsia})?"[√] ":"[   ] ")+"Hipertensi/Preeklamsia"]]></textFieldExpression>
+					<textFieldExpression><![CDATA[("Ya".equals($F{penyakit_ibu_hiv})?"[√] ":"[   ] ")+"HIV"]]></textFieldExpression>
 				</textField>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 					<reportElement positionType="Float" x="414" y="0" width="140" height="11" uuid="50c1f6de-98f9-475b-ba1b-57c6ece9b634"/>
@@ -792,7 +792,7 @@
 					<textElement textAlignment="Left" verticalAlignment="Top">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<textFieldExpression><![CDATA[("Ya".equals($F{penyakit_ibu_hiv})?"[√] ":"[   ] ")+"HIV"]]></textFieldExpression>
+					<textFieldExpression><![CDATA[("Ya".equals($F{penyakit_ibu_hipertensi_preeklamsia})?"[√] ":"[   ] ")+"Hipertensi/Preeklamsia"]]></textFieldExpression>
 				</textField>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 					<reportElement positionType="Float" x="276" y="0" width="135" height="11" uuid="ad5bd04c-a288-4685-8c62-7e10384f9c39"/>
@@ -1102,7 +1102,7 @@
 					<textElement textAlignment="Left" verticalAlignment="Middle">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<text><![CDATA[Air Ketuban]]></text>
+					<text><![CDATA[Tali Pusat]]></text>
 				</staticText>
 				<staticText>
 					<reportElement positionType="Float" x="133" y="0" width="5" height="11" uuid="9d21cf0f-2f1c-4f21-8f63-c6de9d2a9c1c"/>
@@ -1116,14 +1116,14 @@
 					<textElement textAlignment="Left" verticalAlignment="Top">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<textFieldExpression><![CDATA[$F{air_ketuban}]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$F{tali_pusat_lahir}]]></textFieldExpression>
 				</textField>
 				<staticText>
 					<reportElement positionType="Float" x="290" y="0" width="120" height="11" uuid="62bade0b-aaac-45fd-95ae-e144a070e57c"/>
 					<textElement textAlignment="Left" verticalAlignment="Middle">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<text><![CDATA[KPD]]></text>
+					<text><![CDATA[Air Ketuban]]></text>
 				</staticText>
 				<staticText>
 					<reportElement positionType="Float" x="410" y="0" width="5" height="11" uuid="b17ca90c-28a1-4044-a62d-08e9ed2f4c7d"/>
@@ -1137,7 +1137,7 @@
 					<textElement textAlignment="Left" verticalAlignment="Top">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<textFieldExpression><![CDATA[$F{kpd}]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$F{air_ketuban}]]></textFieldExpression>
 				</textField>
 			</frame>
 			<frame>
@@ -1147,7 +1147,7 @@
 					<textElement textAlignment="Left" verticalAlignment="Middle">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<text><![CDATA[Tali Pusat]]></text>
+					<text><![CDATA[KPD]]></text>
 				</staticText>
 				<staticText>
 					<reportElement positionType="Float" x="133" y="0" width="5" height="11" uuid="540a3080-9d8e-4232-91ac-d6044f782af3"/>
@@ -1161,7 +1161,7 @@
 					<textElement textAlignment="Left" verticalAlignment="Top">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<textFieldExpression><![CDATA[$F{tali_pusat_lahir}]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$F{kpd}]]></textFieldExpression>
 				</textField>
 				<staticText>
 					<reportElement positionType="Float" x="290" y="0" width="120" height="11" uuid="ac59fc50-2009-4bf3-be7d-866ecfa3119a"/>
@@ -1220,7 +1220,7 @@
 					<textElement textAlignment="Left" verticalAlignment="Top">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<textFieldExpression><![CDATA[("Ya".equals($F{resusitasi_cpap_kamar_bersalin})?"[√] ":"[   ] ")+"CPAP Kamar Bersalin"]]></textFieldExpression>
+					<textFieldExpression><![CDATA[("Ya".equals($F{resusitasi_obat_adrenalin})?"[√] ":"[   ] ")+"Obat/Adrenalin"]]></textFieldExpression>
 				</textField>
 			</frame>
 			<frame>
@@ -1230,21 +1230,21 @@
 					<textElement textAlignment="Left" verticalAlignment="Top">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<textFieldExpression><![CDATA[("Ya".equals($F{resusitasi_intubasi})?"[√] ":"[   ] ")+"Intubasi"]]></textFieldExpression>
+					<textFieldExpression><![CDATA[("Ya".equals($F{resusitasi_cpap_kamar_bersalin})?"[√] ":"[   ] ")+"CPAP Kamar Bersalin"]]></textFieldExpression>
 				</textField>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 					<reportElement positionType="Float" x="276" y="0" width="135" height="11" uuid="903d613b-e04c-4ee7-8caa-60e7fd6129dc"/>
 					<textElement textAlignment="Left" verticalAlignment="Top">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<textFieldExpression><![CDATA[("Ya".equals($F{resusitasi_kompresi_dada})?"[√] ":"[   ] ")+"Kompresi Dada"]]></textFieldExpression>
+					<textFieldExpression><![CDATA[("Ya".equals($F{resusitasi_intubasi})?"[√] ":"[   ] ")+"Intubasi"]]></textFieldExpression>
 				</textField>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 					<reportElement positionType="Float" x="414" y="0" width="140" height="11" uuid="8cb6e6f5-1aac-48c1-ac50-f51c9fe34d09"/>
 					<textElement textAlignment="Left" verticalAlignment="Top">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<textFieldExpression><![CDATA[("Ya".equals($F{resusitasi_obat_adrenalin})?"[√] ":"[   ] ")+"Obat/Adrenalin"]]></textFieldExpression>
+					<textFieldExpression><![CDATA[("Ya".equals($F{resusitasi_kompresi_dada})?"[√] ":"[   ] ")+"Kompresi Dada"]]></textFieldExpression>
 				</textField>
 			</frame>
 		</band>
@@ -1285,7 +1285,7 @@
 					<textElement textAlignment="Left" verticalAlignment="Top">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<textFieldExpression><![CDATA[("Ya".equals($F{mayor_kpd_24_jam})?"[√] ":"[   ] ")+"KPD > 24 Jam"]]></textFieldExpression>
+					<textFieldExpression><![CDATA[("Ya".equals($F{mayor_fetal_distress})?"[√] ":"[   ] ")+"Fetal Distress (DJJ > 160 x/mnt)"]]></textFieldExpression>
 				</textField>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 					<reportElement positionType="Float" x="414" y="0" width="140" height="11" uuid="25006b51-19c0-4ebc-b722-5f706e3d216c"/>
@@ -1309,7 +1309,7 @@
 					<textElement textAlignment="Left" verticalAlignment="Top">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<textFieldExpression><![CDATA[("Ya".equals($F{mayor_fetal_distress})?"[√] ":"[   ] ")+"Fetal Distress (DJJ > 160 x/mnt)"]]></textFieldExpression>
+					<textFieldExpression><![CDATA[("Ya".equals($F{mayor_kpd_24_jam})?"[√] ":"[   ] ")+"KPD > 24 Jam"]]></textFieldExpression>
 				</textField>
 			</frame>
 			<frame>
@@ -1340,14 +1340,14 @@
 					<textElement textAlignment="Left" verticalAlignment="Top">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<textFieldExpression><![CDATA[("Ya".equals($F{minor_asfiksia})?"[√] ":"[   ] ")+"Asfiksia (APGAR 1 < 5)"]]></textFieldExpression>
+					<textFieldExpression><![CDATA[("Ya".equals($F{minor_ibu_suhu})?"[√] ":"[   ] ")+"Ibu Suhu > 37,5 °C"]]></textFieldExpression>
 				</textField>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 					<reportElement positionType="Float" x="414" y="0" width="140" height="11" uuid="49fc6435-0793-44e6-8dc5-1f7bdeac179a"/>
 					<textElement textAlignment="Left" verticalAlignment="Top">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<textFieldExpression><![CDATA[("Ya".equals($F{minor_bblr})?"[√] ":"[   ] ")+"BBLR (< 2500 g)"]]></textFieldExpression>
+					<textFieldExpression><![CDATA[("Ya".equals($F{minor_asfiksia})?"[√] ":"[   ] ")+"Asfiksia (APGAR 1 < 5)"]]></textFieldExpression>
 				</textField>
 			</frame>
 			<frame>
@@ -1357,21 +1357,21 @@
 					<textElement textAlignment="Left" verticalAlignment="Top">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<textFieldExpression><![CDATA[("Ya".equals($F{minor_uk_37_minggu})?"[√] ":"[   ] ")+"Usia Kehamilan < 37 Minggu"]]></textFieldExpression>
+					<textFieldExpression><![CDATA[("Ya".equals($F{minor_bblr})?"[√] ":"[   ] ")+"BBLR (< 2500 g)"]]></textFieldExpression>
 				</textField>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 					<reportElement positionType="Float" x="276" y="0" width="135" height="11" uuid="3266bc7f-736a-40e1-ac29-e212e2ea0027"/>
 					<textElement textAlignment="Left" verticalAlignment="Top">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<textFieldExpression><![CDATA[("Ya".equals($F{minor_gemelli})?"[√] ":"[   ] ")+"Gemelli"]]></textFieldExpression>
+					<textFieldExpression><![CDATA[("Ya".equals($F{minor_uk_37_minggu})?"[√] ":"[   ] ")+"Kehamilan < 37 Minggu"]]></textFieldExpression>
 				</textField>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 					<reportElement positionType="Float" x="414" y="0" width="140" height="11" uuid="58f008cb-d2b2-4725-afff-a514dd2b4b08"/>
 					<textElement textAlignment="Left" verticalAlignment="Top">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<textFieldExpression><![CDATA[("Ya".equals($F{minor_keputihan})?"[√] ":"[   ] ")+"Keputihan Tidak Diobati"]]></textFieldExpression>
+					<textFieldExpression><![CDATA[("Ya".equals($F{minor_gemelli})?"[√] ":"[   ] ")+"Gemelli"]]></textFieldExpression>
 				</textField>
 			</frame>
 			<frame>
@@ -1381,14 +1381,14 @@
 					<textElement textAlignment="Left" verticalAlignment="Top">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<textFieldExpression><![CDATA[("Ya".equals($F{minor_isk_ibu})?"[√] ":"[   ] ")+"ISK/Tersangka ISK Ibu"]]></textFieldExpression>
+					<textFieldExpression><![CDATA[("Ya".equals($F{minor_isk_ibu})?"[√] ":"[   ] ")+"Ibu ISK/Tersangka"]]></textFieldExpression>
 				</textField>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 					<reportElement positionType="Float" x="276" y="0" width="135" height="11" uuid="84f04483-d58a-43c1-943f-0bd6c17fec04"/>
 					<textElement textAlignment="Left" verticalAlignment="Top">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<textFieldExpression><![CDATA[("Ya".equals($F{minor_ibu_suhu})?"[√] ":"[   ] ")+"Ibu Suhu > 37,5 °C"]]></textFieldExpression>
+					<textFieldExpression><![CDATA[("Ya".equals($F{minor_keputihan})?"[√] ":"[   ] ")+"Keputihan Tak Diobati"]]></textFieldExpression>
 				</textField>
 			</frame>
 			<frame>
@@ -2193,7 +2193,7 @@
 					<textElement textAlignment="Left" verticalAlignment="Middle">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<text><![CDATA[Episode Apnea]]></text>
+					<text><![CDATA[Pernapasan Cuping Hidung]]></text>
 				</staticText>
 				<staticText>
 					<reportElement positionType="Float" x="133" y="0" width="5" height="11" uuid="49d435bb-ffcc-4f27-b9a7-e3d8d29dd22b"/>
@@ -2207,14 +2207,14 @@
 					<textElement textAlignment="Left" verticalAlignment="Top">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<textFieldExpression><![CDATA[$F{episode_apnea}]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$F{pernapasan_cuping_hidung}]]></textFieldExpression>
 				</textField>
 				<staticText>
 					<reportElement positionType="Float" x="290" y="0" width="120" height="11" uuid="1a6e8245-6658-4546-84b7-107e8d069ccc"/>
 					<textElement textAlignment="Left" verticalAlignment="Middle">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<text><![CDATA[Pernapasan Cuping Hidung]]></text>
+					<text><![CDATA[Episode Apnea]]></text>
 				</staticText>
 				<staticText>
 					<reportElement positionType="Float" x="410" y="0" width="5" height="11" uuid="0359afe4-0e5d-4e8b-a348-2e99ca31667c"/>
@@ -2228,7 +2228,7 @@
 					<textElement textAlignment="Left" verticalAlignment="Top">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<textFieldExpression><![CDATA[$F{pernapasan_cuping_hidung}]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$F{episode_apnea}]]></textFieldExpression>
 				</textField>
 			</frame>
 			<frame>
@@ -2604,7 +2604,7 @@
 					<textElement textAlignment="Left" verticalAlignment="Middle">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<text><![CDATA[Kejang]]></text>
+					<text><![CDATA[Pupil]]></text>
 				</staticText>
 				<staticText>
 					<reportElement positionType="Float" x="410" y="0" width="5" height="11" uuid="dee88540-a919-4576-8b36-06c025f1cd20"/>
@@ -2618,7 +2618,7 @@
 					<textElement textAlignment="Left" verticalAlignment="Top">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<textFieldExpression><![CDATA[$F{kejang}+($F{keterangan_kejang}.equals("")?"":", "+$F{keterangan_kejang})]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$F{pupil}]]></textFieldExpression>
 				</textField>
 			</frame>
 			<frame>
@@ -2628,7 +2628,7 @@
 					<textElement textAlignment="Left" verticalAlignment="Middle">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<text><![CDATA[Pupil]]></text>
+					<text><![CDATA[Kejang]]></text>
 				</staticText>
 				<staticText>
 					<reportElement positionType="Float" x="133" y="0" width="5" height="11" uuid="2c9a6881-0810-4a61-9904-77137ae7e269"/>
@@ -2642,7 +2642,7 @@
 					<textElement textAlignment="Left" verticalAlignment="Top">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<textFieldExpression><![CDATA[$F{pupil}]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$F{kejang}+($F{keterangan_kejang}.equals("")?"":", "+$F{keterangan_kejang})]]></textFieldExpression>
 				</textField>
 			</frame>
 			<frame>
@@ -2762,7 +2762,7 @@
 					<textElement textAlignment="Left" verticalAlignment="Middle">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<text><![CDATA[Muntah]]></text>
+					<text><![CDATA[Anus]]></text>
 				</staticText>
 				<staticText>
 					<reportElement positionType="Float" x="133" y="0" width="5" height="11" uuid="16c623ab-b8f8-48eb-a472-19124b6ed995"/>
@@ -2776,7 +2776,7 @@
 					<textElement textAlignment="Left" verticalAlignment="Top">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<textFieldExpression><![CDATA[$F{muntah}]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$F{anus}]]></textFieldExpression>
 				</textField>
 				<staticText>
 					<reportElement positionType="Float" x="290" y="0" width="120" height="11" uuid="8702d1b5-72ba-4e63-b0b1-efa21709c8ed"/>
@@ -2828,7 +2828,7 @@
 					<textElement textAlignment="Left" verticalAlignment="Middle">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<text><![CDATA[Anus]]></text>
+					<text><![CDATA[Muntah]]></text>
 				</staticText>
 				<staticText>
 					<reportElement positionType="Float" x="410" y="0" width="5" height="11" uuid="35aa80e2-d191-4ee9-8bd8-1d84e10fcd8b"/>
@@ -2842,7 +2842,7 @@
 					<textElement textAlignment="Left" verticalAlignment="Top">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<textFieldExpression><![CDATA[$F{anus}]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$F{muntah}]]></textFieldExpression>
 				</textField>
 			</frame>
 			<frame>
@@ -3076,7 +3076,7 @@
 					<textElement textAlignment="Left" verticalAlignment="Middle">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<text><![CDATA[Fototerapi]]></text>
+					<text><![CDATA[Kulit]]></text>
 				</staticText>
 				<staticText>
 					<reportElement positionType="Float" x="133" y="0" width="5" height="11" uuid="258e7f9c-4954-4d37-8003-7321236b96f2"/>
@@ -3090,14 +3090,14 @@
 					<textElement textAlignment="Left" verticalAlignment="Top">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<textFieldExpression><![CDATA[$F{fototerapi}]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$F{kulit}]]></textFieldExpression>
 				</textField>
 				<staticText>
 					<reportElement positionType="Float" x="290" y="0" width="120" height="11" uuid="d1b4d1dd-b577-47ec-8af1-e96225f94009"/>
 					<textElement textAlignment="Left" verticalAlignment="Middle">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<text><![CDATA[Tali Pusat]]></text>
+					<text><![CDATA[Fototerapi]]></text>
 				</staticText>
 				<staticText>
 					<reportElement positionType="Float" x="410" y="0" width="5" height="11" uuid="d1a93729-6201-4392-aeb1-948c61572b32"/>
@@ -3111,7 +3111,7 @@
 					<textElement textAlignment="Left" verticalAlignment="Top">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<textFieldExpression><![CDATA[$F{tali_pusat}]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$F{fototerapi}]]></textFieldExpression>
 				</textField>
 			</frame>
 			<frame>
@@ -3121,7 +3121,7 @@
 					<textElement textAlignment="Left" verticalAlignment="Middle">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<text><![CDATA[Kulit]]></text>
+					<text><![CDATA[Tali Pusat]]></text>
 				</staticText>
 				<staticText>
 					<reportElement positionType="Float" x="133" y="0" width="5" height="11" uuid="9aa19205-f8ec-42f9-b41f-38800421f298"/>
@@ -3135,14 +3135,14 @@
 					<textElement textAlignment="Left" verticalAlignment="Top">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<textFieldExpression><![CDATA[$F{kulit}]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$F{tali_pusat}]]></textFieldExpression>
 				</textField>
 				<staticText>
 					<reportElement positionType="Float" x="290" y="0" width="120" height="11" uuid="40099631-e2f9-4a19-b91a-36841b445652"/>
 					<textElement textAlignment="Left" verticalAlignment="Middle">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<text><![CDATA[Risiko Luka Tekan]]></text>
+					<text><![CDATA[Risiko Luka Tekan/Alat]]></text>
 				</staticText>
 				<staticText>
 					<reportElement positionType="Float" x="410" y="0" width="5" height="11" uuid="6f3f69f0-09b0-4513-8ed1-b54fedad6595"/>
@@ -4948,7 +4948,7 @@
 					<font fontName="Tahoma" size="8" isBold="true"/>
 					<paragraph leftIndent="3"/>
 				</textElement>
-				<text><![CDATA[XIV. DIAGNOSIS DAN RENCANA KEPERAWATAN]]></text>
+				<text><![CDATA[MASALAH DAN RENCANA KEPERAWATAN]]></text>
 			</staticText>
 			<frame>
 				<reportElement positionType="Float" x="0" y="18" width="557" height="11" uuid="606d024a-a21f-4980-a1b1-abda724e0135"/>

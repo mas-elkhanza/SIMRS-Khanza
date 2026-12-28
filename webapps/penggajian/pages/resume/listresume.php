@@ -144,7 +144,7 @@
         }
         echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                 <tr class='head'>
-                    <td><div align='left'>Data : $jumlah, Ttl Prosen : ".$prosen."%, Ttl Bagian : ".formatDuit($ttl)." | <a target=_blank href=../penggajian/pages/resume/LaporanResume.php?&keyword=$keyword>Laporan</a> | <a target=_blank href=../penggajian/pages/resume/LaporanResumeExel.php?&keyword=$keyword>Excel</a> |</div></td>                        
+                    <td><div align='left'>Data : $jumlah, Ttl Prosen : ".$prosen."%, Ttl Bagian : ".formatDuit($ttl)." | <a target=_blank href=../penggajian/pages/resume/LaporanResume.php?&keyword=".urlencode($keyword).">Laporan</a> | <a target=_blank href=../penggajian/pages/resume/LaporanResumeExel.php?&keyword=".urlencode($keyword).">Excel</a> |</div></td>                        
                 </tr>     
              </table>");
     ?>

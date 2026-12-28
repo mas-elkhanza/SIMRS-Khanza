@@ -2,6 +2,10 @@
     header("X-Robots-Tag: noindex", true);
     ini_set("session.cookie_httponly","1");
     ini_set("session.cookie_samesite","Lax");
+    ini_set("session.use_strict_mode","1");
+    if((!empty($_SERVER["HTTPS"])&&($_SERVER["HTTPS"]!=="off"))||(isset($_SERVER["HTTP_X_FORWARDED_PROTO"])&&($_SERVER["HTTP_X_FORWARDED_PROTO"]==="https"))){
+        ini_set("session.cookie_secure","1");
+    }
     session_start();
     require_once('conf/conf.php');
     header("Expires: Mon, 26 Jul 1997 05:00:00 GMT"); 
@@ -13,6 +17,10 @@
     if($action=="Keluar"){
         ini_set("session.cookie_httponly","1");
         ini_set("session.cookie_samesite","Lax");
+        ini_set("session.use_strict_mode","1");
+        if((!empty($_SERVER["HTTPS"])&&($_SERVER["HTTPS"]!=="off"))||(isset($_SERVER["HTTP_X_FORWARDED_PROTO"])&&($_SERVER["HTTP_X_FORWARDED_PROTO"]==="https"))){
+            ini_set("session.cookie_secure","1");
+        }
         session_start();
         $_SESSION["ses_admin_login"]=null;
         unset($_SESSION["ses_admin_login"]); 

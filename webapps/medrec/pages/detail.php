@@ -106,7 +106,10 @@
                                         case "TAMBAH":
                                             try {
                                                 if(Tambah(" retensi_pasien "," '$id','$terakhir_daftar','$tgl_retensi','$dokumen' "," Riwayat Retensi ")){
-                                                    move_uploaded_file($_FILES['dokumen']['tmp_name'],$dokumen);
+                                                    if(!@move_uploaded_file($_FILES['dokumen']['tmp_name'],$dokumen)){
+                                                        Hapus2(" retensi_pasien ","lokasi_pdf='$dokumen'");
+                                                        echo "<b style='color:red'>Gagal menyimpan berkas, silahkan ulangi</b>";
+                                                    }
                                                 }
                                                 echo"<meta http-equiv='refresh' content='1;URL=?act=Detail&action=TAMBAH&id=$id'>";
                                             } catch(mysqli_sql_exception $e) {

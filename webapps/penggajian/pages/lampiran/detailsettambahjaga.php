@@ -82,7 +82,7 @@
                   echo "<tr class='isi'>
                             <td>
                                <center>";?>
-                                <a href="?act=InputSetTambahJaga&action=HAPUS&pendidikan=<?php print $baris[1] ?>" >[hapus]</a>
+                                <a href="?act=InputSetTambahJaga&action=HAPUS&pendidikan=<?php print urlencode($baris[1]) ?>" >[hapus]</a>
                         <?php
                         echo "</center>
                             </td>

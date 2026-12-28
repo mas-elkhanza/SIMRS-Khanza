@@ -319,10 +319,7 @@
     }
     
     function bukainput2($sql){
-        $konektor=bukakoneksi();
-        $result=mysqli_query($konektor,$sql);
-        mysqli_close($konektor);
-        return $result;
+        return bukaquery2($sql);
     }
 
     function hapusinput($sql){
@@ -372,7 +369,7 @@
         return $command;
     }
      
-    function InsertData2($tabelname,$attrib) {
+    function InsertData2($tabelname,$attrib){
         $command = bukaquery2("INSERT INTO ".$tabelname." VALUES (".$attrib.")");
         return $command;
     }
@@ -388,9 +385,8 @@
         return $command;
     }
      
-    function Ubah2($tabelname,$attrib) {
-        $command = bukaquery("UPDATE ".$tabelname." SET ".$attrib." ");
-        return $command;
+    function Ubah2($tabelname,$attrib){
+        return EditData($tabelname,$attrib);
     }
 
     function Hapus($tabelname,$param,$hal) {

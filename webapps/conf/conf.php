@@ -36,6 +36,9 @@
         }
     }
     unset($kunciinput,$nilaiinput);
+    if(!headers_sent()&&!ini_get("zlib.output_compression")&&!ob_get_length()){
+        ob_start("ob_gzhandler");
+    }
     
     function host(){
         global $db_hostname;
@@ -787,9 +790,8 @@
         return $command;
     }
      
-    function InsertData2($tabelname,$attrib) {
-        $command = bukaquery("INSERT INTO ".$tabelname." VALUES (".$attrib.")");
-        return $command;
+    function InsertData2($tabelname,$attrib){
+        return InsertData($tabelname,$attrib);
     }
      
     function EditData($tabelname,$attrib) {
@@ -803,9 +805,8 @@
         return $command;
     }
      
-    function Ubah2($tabelname,$attrib) {
-        $command = bukaquery("UPDATE ".$tabelname." SET ".$attrib." ");
-        return $command;
+    function Ubah2($tabelname,$attrib){
+        return EditData($tabelname,$attrib);
     }
 
     function Hapus($tabelname,$param,$hal) {
@@ -1059,16 +1060,7 @@
     }
 
     function loadThn4(){
-        $thnini=date('Y');
-        //echo "<option>-&nbsp</option>";
-        for($thn=$thnini; $thn>=1960; $thn--){
-            $thn_leng=strlen($thn);
-            if ($thn_leng==1)
-            $i="0".$thn;
-            else
-            $i=$thn;                        
-            echo "<option value=$i>$i</option>";
-        }
+        loadThnnow();
     }
     
     function loadThn5(){

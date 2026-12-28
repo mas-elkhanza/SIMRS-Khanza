@@ -31,8 +31,18 @@
                      $lama=0;
                      $baru=0;
                      $total=0;
+                     $daftarbulan = array();
+                     while($barisprefetch = mysqli_fetch_array($hasil)) {
+                         $daftarbulan[] = $barisprefetch[0];
+                     }
+                     mysqli_data_seek($hasil,0);
+                     $datajumlah = array();
+                     $hasilprefetch = bukaquery("select left(reg_periksa.tgl_registrasi,7),ifnull(sum(reg_periksa.stts_daftar='Lama'),0),ifnull(sum(reg_periksa.stts_daftar='Baru'),0),count(reg_periksa.no_rawat) from reg_periksa where reg_periksa.tgl_registrasi between '".min($daftarbulan)."-01' and last_day('".max($daftarbulan)."-01') group by left(reg_periksa.tgl_registrasi,7)");
+                     while($barisprefetch = mysqli_fetch_array($hasilprefetch)) {
+                         $datajumlah[$barisprefetch[0]] = $barisprefetch;
+                     }
                      while($baris = mysqli_fetch_array($hasil)) { 
-                                       $barisjumlah = mysqli_fetch_array(bukaquery("select ifnull(sum(reg_periksa.stts_daftar='Lama'),0),ifnull(sum(reg_periksa.stts_daftar='Baru'),0),count(reg_periksa.no_rawat) from reg_periksa where reg_periksa.tgl_registrasi like '%$baris[0]%'"));
+                                       $barisjumlah = isset($datajumlah[$baris[0]])?array($datajumlah[$baris[0]][1],$datajumlah[$baris[0]][2],$datajumlah[$baris[0]][3]):array(0,0,0);
                                        $jlama = $barisjumlah[0];
                                        $lama=$lama+$jlama;
                                        $jbaru = $barisjumlah[1];

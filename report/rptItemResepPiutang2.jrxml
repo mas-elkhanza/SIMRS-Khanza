@@ -222,7 +222,7 @@ where detailpiutang.aturan_pakai<>'']]>
 					<font fontName="Tahoma" size="7"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{no_rkm_medis}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{nota_piutang}]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="52" y="54" width="120" height="17" uuid="31d443cf-a72c-40e5-a8c3-441c0155662d"/>

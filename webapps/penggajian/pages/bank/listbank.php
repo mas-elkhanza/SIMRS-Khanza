@@ -44,7 +44,7 @@
                         echo "<tr class='isi'>
 			        <td width='120'>
                                     <center>";?>
-                                        <a href="?act=ListBank&action=HAPUS&namabank=<?php print $baris[0] ?>" >[hapus]</a>
+                                        <a href="?act=ListBank&action=HAPUS&namabank=<?php print urlencode($baris[0]) ?>" >[hapus]</a>
                             <?php
                             echo "</center>
                                 </td>

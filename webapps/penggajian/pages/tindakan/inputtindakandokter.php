@@ -153,7 +153,7 @@
                         echo "<tr class='isi'>
                                 <td width='70'>
                                     <center>
-                                      <a href=?act=InputTindakan&action=HAPUS&tgl=".$baris[0]."&tnd=".$baris[2]."&id=".$baris[1].">[hapus]</a>
+                                      <a href='?act=InputTindakanDokter&action=HAPUS&tgl=".urlencode($baris[0])."&tnd=".$baris[2]."&id=".$baris[1]."&nm_pasien=".urlencode($baris[5])."'>[hapus]</a>
                                     </center>
                                 </td>
                                 <td>$baris[3]</td>
@@ -178,7 +178,7 @@
         <?php
             if ($action=="HAPUS") {
                 try {
-                    Hapus(" tindakan "," id ='".validTeks(isset($_GET['id'])?$_GET['id']:"")."' and tgl ='".validTeks(isset($_GET['tgl'])?$_GET['tgl']:"")."' and tnd ='".validTeks(isset($_GET['tnd'])?$_GET['tnd']:"")."'","?act=InputTindakan&action=TAMBAH&id=$id");
+                    Hapus(" tindakan "," id ='".validTeks(isset($_GET['id'])?$_GET['id']:"")."' and tgl ='".preg_replace('/[^0-9: \-]/','',(isset($_GET['tgl'])?$_GET['tgl']:""))."' and tnd ='".validTeks(isset($_GET['tnd'])?$_GET['tnd']:"")."' and nm_pasien ='".validTeks(isset($_GET['nm_pasien'])?$_GET['nm_pasien']:"")."'","?act=InputTindakanDokter&action=TAMBAH&id=$id");
                 } catch(mysqli_sql_exception $e) {
                     echo "<b style='color:red'>Gagal menghapus</b>";
                 }

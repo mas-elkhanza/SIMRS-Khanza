@@ -1,6 +1,10 @@
 <?php
  ini_set("session.cookie_httponly","1");
  ini_set("session.cookie_samesite","Lax");
+ ini_set("session.use_strict_mode","1");
+ if((!empty($_SERVER["HTTPS"])&&($_SERVER["HTTPS"]!=="off"))||(isset($_SERVER["HTTP_X_FORWARDED_PROTO"])&&($_SERVER["HTTP_X_FORWARDED_PROTO"]==="https"))){
+     ini_set("session.cookie_secure","1");
+ }
  session_start();
  if(!isset($_SESSION['ses_admin_kepegawaian'])){
      exit(header("Location:../../index.php"));
@@ -101,6 +105,7 @@
 		//untuk mencari nilai referensinya
                 if ($action!="CARI") {
                     hapusinput("delete from  indekref");
+                    $nilaiindekref = array();
     		while($baris = mysqli_fetch_array($hasilcari)) {
     			$masa_kerja=0;
                             if(validangka($baris["masker"])<1){
@@ -146,13 +151,17 @@
                                 $ttltmb   = isset($baris8[0])?$baris8[0]:0;					
 							
                                 $ttln=$baris["rk_hadir"]+$ttltmb;
-                                bukainput("insert into indekref values('".$baris["indexins"]."','$ttln','$total')");
+                                $nilaiindekref[] = "('".$baris["indexins"]."','$ttln','$total')";
     		}
+                    if(count($nilaiindekref)>0){
+                        bukainput("insert into indekref values ".implode(",",$nilaiindekref));
+                    }
 		
     		//insert data ke total index
     		$hasilindex=bukaquery("select kdindex,n,ttl from indekref");		
     		//untuk mencari nilai referensinya
                     hapusinput("delete from  indextotal");
+                    $nilaiindextotal = array();
     		while($barisindex = mysqli_fetch_array($hasilindex)) {		
     		    $_sql22  ="SELECT ($barisindex[1]/sum(n))*100 from indekref where kdindex='$barisindex[0]'";
     		    $baris22 = getBarisCache($_sql22);
@@ -160,8 +169,11 @@
                     
 				
     		    $ttlindex=$barisindex[2]+$indexjaga;
-                        bukainput("insert into indextotal  values('$barisindex[0]','$ttlindex')");
+                        $nilaiindextotal[] = "('$barisindex[0]','$ttlindex')";
     		    }
+                    if(count($nilaiindextotal)>0){
+                        bukainput("insert into indextotal values ".implode(",",$nilaiindextotal));
+                    }
                 }
 		
                 $ttlgapok=0;
@@ -230,6 +242,44 @@
                     $hasilpassum =bukaquery($_sqlpassum);
                     $barispassum = mysqli_fetch_array($hasilpassum);
                     $indexpassum=$barispassum[0];
+                    $datajumpasien  = array();
+                    if(!empty($indexpassum)){
+                        $hasilprefetch = bukaquery("select jumpasien.id,(jumpasien.jml/$indexpassum)*100 from jumpasien where jumpasien.thn='".$tahun."' and jumpasien.bln='".$bulanindex."'");
+                        while($barisprefetch = mysqli_fetch_array($hasilprefetch)) {
+                            $datajumpasien[$barisprefetch[0]] = $barisprefetch[1];
+                        }
+                    }
+                    $datawarung     = array();
+                    $bagianwarung   = getOne("select set_warung.bagian_kry from set_warung where set_warung.tahun='".$tahun."' and set_warung.bulan='".$bulanindex."'");
+                    if($bagianwarung!==null){
+                        $hasilprefetch = bukaquery("select pembagian_warung.id from pembagian_warung");
+                        while($barisprefetch = mysqli_fetch_array($hasilprefetch)) {
+                            $datawarung[$barisprefetch[0]] = true;
+                        }
+                    }
+                    $dataindexins   = array();
+                    $totalinsentif  = getOne("select set_insentif.total_insentif from set_insentif where set_insentif.tahun='".$tahun."' and set_insentif.bulan='".$bulanindex."'");
+                    if($totalinsentif!==null){
+                        $hasilprefetch = bukaquery("select indexins.dep_id,indexins.persen from indexins");
+                        while($barisprefetch = mysqli_fetch_array($hasilprefetch)) {
+                            $dataindexins[$barisprefetch[0]] = $barisprefetch[1];
+                        }
+                    }
+                    $datajadwal     = array();
+                    $hasilprefetch  = bukaquery("select jadwal_pegawai.id,(if(h1='',0,1)+if(h2='',0,1)+if(h3='',0,1)+if(h4='',0,1)+if(h5='',0,1)+if(h6='',0,1)+if(h7='',0,1)+if(h8='',0,1)+if(h9='',0,1)+if(h10='',0,1)+if(h11='',0,1)+if(h12='',0,1)+if(h13='',0,1)+if(h14='',0,1)+if(h15='',0,1)+if(h16='',0,1)+if(h17='',0,1)+if(h18='',0,1)+if(h19='',0,1)+if(h20='',0,1)+if(h21='',0,1)+if(h22='',0,1)+if(h23='',0,1)+if(h24='',0,1)+if(h25='',0,1)+if(h26='',0,1)+if(h27='',0,1)+if(h28='',0,1)+if(h29='',0,1)+if(h30='',0,1)+if(h31='',0,1)) from jadwal_pegawai where jadwal_pegawai.tahun='$tahun' and jadwal_pegawai.bulan='$bulan'");
+                    while($barisprefetch = mysqli_fetch_array($hasilprefetch)) {
+                        $datajadwal[$barisprefetch[0]] = $barisprefetch[1];
+                    }
+                    $datatnjharian  = array();
+                    $hasilprefetch  = bukaquery("select master_tunjangan_harian.nama,master_tunjangan_harian.tnj,master_tunjangan_harian.id,(select master_tunjangan_bulanan.tnj from master_tunjangan_bulanan inner join harian_kurangi_bulanan inner join pnm_tnj_bulanan on master_tunjangan_bulanan.id=harian_kurangi_bulanan.bulanan and pnm_tnj_bulanan.id_tnj=harian_kurangi_bulanan.bulanan where harian_kurangi_bulanan.harian=master_tunjangan_harian.id and pnm_tnj_bulanan.id=pnm_tnj_harian.id limit 1) as pengurang,pnm_tnj_harian.id as idpegawai from pnm_tnj_harian inner join master_tunjangan_harian on pnm_tnj_harian.id_tnj=master_tunjangan_harian.id order by pnm_tnj_harian.id,pnm_tnj_harian.id_tnj");
+                    while($barisprefetch = mysqli_fetch_array($hasilprefetch)) {
+                        $datatnjharian[$barisprefetch["idpegawai"]][] = $barisprefetch;
+                    }
+                    $datatnjbulanan = array();
+                    $hasilprefetch  = bukaquery("select master_tunjangan_bulanan.nama,master_tunjangan_bulanan.tnj,pnm_tnj_bulanan.id as idpegawai from pnm_tnj_bulanan inner join master_tunjangan_bulanan on pnm_tnj_bulanan.id_tnj=master_tunjangan_bulanan.id order by pnm_tnj_bulanan.id,pnm_tnj_bulanan.id_tnj");
+                    while($barisprefetch = mysqli_fetch_array($hasilprefetch)) {
+                        $datatnjbulanan[$barisprefetch["idpegawai"]][] = $barisprefetch;
+                    }
                     while($baris = mysqli_fetch_array($hasil)) {
                          $_sqlgp    = "SELECT `gapok1`, `kenaikan`, `maksimal`
                           from pendidikan  where tingkat='".$baris["pendidikan"]."' ";
@@ -296,17 +346,9 @@
                         }else if($baris["wajibmasuk"]==-4){
                             $jmlmsk=isset($baris2[2])?$baris2[2]:0;
                         }else if($baris["wajibmasuk"]==-5){
-                            $jmlmsk=getOne("select (if(h1='',0,1)+if(h2='',0,1)+if(h3='',0,1)+if(h4='',0,1)+if(h5='',0,1)+"
-                                        ."if(h6='',0,1)+if(h7='',0,1)+if(h8='',0,1)+if(h9='',0,1)+if(h10='',0,1)+"
-                                        ."if(h11='',0,1)+if(h12='',0,1)+if(h13='',0,1)+if(h14='',0,1)+if(h15='',0,1)+"
-                                        ."if(h16='',0,1)+if(h17='',0,1)+if(h18='',0,1)+if(h19='',0,1)+if(h20='',0,1)+"
-                                        ."if(h21='',0,1)+if(h22='',0,1)+if(h23='',0,1)+if(h24='',0,1)+if(h25='',0,1)+"
-                                        ."if(h26='',0,1)+if(h27=''    ,0,1)+if(h28='',0,1)+if(h29='',0,1)+if(h30='',0,1)+"
-                                        ."if(h31='',0,1)) from jadwal_pegawai where id='$baris[0]' and tahun='$tahun' and bulan='$bulan'");
+                            $jmlmsk=isset($datajadwal[$baris[0]])?$datajadwal[$baris[0]]:null;
                         }else if($baris["wajibmasuk"]!=0){
                             $jmlmsk=$baris["wajibmasuk"];
-                        }else if(!($baris["wajibmasuk"]==0)){
-                            $jmlmsk=isset($baris2[0])?$baris2[0]:0;
                         }
 
 
@@ -409,13 +451,8 @@
                             
                             $indexpas=0;
                             
-                            if(!empty ($indexpassum)){
-                                $_sqlpas  ="select (jumpasien.jml/$indexpassum)*100
-                                from jumpasien  where id='$baris[0]' 
-			        and thn='".$tahun."' and bln='".$bulanindex."'";
-                                $hasilpas =bukaquery($_sqlpas);
-                                $barispas = mysqli_fetch_array($hasilpas);
-                                $indexpas=$barispas[0];
+                            if(isset($datajumpasien[$baris[0]])){
+                                $indexpas = $datajumpasien[$baris[0]];
                             }  
 				
 			    $ttlindex=$total+$indexjaga+$indexpas;
@@ -433,18 +470,19 @@
 
                             $baris29 = array($baris["rk_tuslah"]);
 
-                            $_sql31="SELECT ($ttlindex/sum(indextotal.ttl))*set_warung.bagian_kry
-                                from indextotal,set_warung,pembagian_warung where pembagian_warung.id='$baris[0]'
-                                and set_warung.tahun='$tahun' and set_warung.bulan='$bulanindex'
-                                and indextotal.kdindex='".$baris["indexins"]."'";
-			    $hasil31=bukaquery($_sql31);
-			    $baris31 = mysqli_fetch_array($hasil31);
+                            $jlwarung = 0;
+                            if(isset($datawarung[$baris[0]])){
+                                $barissumindex = getBarisCache("select sum(indextotal.ttl) from indextotal where indextotal.kdindex='".$baris["indexins"]."'");
+                                if(!empty($barissumindex[0])){
+                                    $jlwarung = ((float)(string)$ttlindex/$barissumindex[0])*$bagianwarung;
+                                }
+                            }
 
 			    $jl   = (isset($baris26[0])?$baris26[0]:0)+
                                         (isset($baris27[0])?$baris27[0]:0)+
                                         (isset($baris28[0])?$baris28[0]:0)+
                                         (isset($baris29[0])?$baris29[0]:0)+
-                                        (isset($baris31[0])?$baris31[0]:0);
+                                        $jlwarung;
                                 
                             $ttljasalain=$ttljasalain+$jl;
 
@@ -461,7 +499,7 @@
                                        <TR class='isi' valign='top'>
                                          <TD width='20px'>WJB</TD>
                                          <TD width='20px'>N</TD>
-                                         <TD width='20px'><a href=?act=InputTambahJaga&action=TAMBAH&id=$baris[0]>+<a>/<a href=?act=InputTidakHadir&action=TAMBAH&id=$baris[0]>-</a></TD>
+                                         <TD width='20px'><a href=?act=InputTambahJaga&action=TAMBAH&id=$baris[0]>+</a>/<a href=?act=InputTidakHadir&action=TAMBAH&id=$baris[0]>-</a></TD>
                                          <TD width='20px'><a href=?act=InputJagaMalam&action=TAMBAH&id=$baris[0]>MLM</a></TD>
                                          <TD width='20px'>+/-</TD>
                                          <TD width='20px'>KS</TD>
@@ -514,22 +552,10 @@
                                             <table cellpadding='0' cellspacing='0' valign='top' width='100%'>";
                                             echo "<tr class='isi3' valign='top'><td width='150px'>Tunjangan KaSift</td><td>: ".formatDuit($ttlkasift)."</td></tr>";
 
-                                            $_sql16="select master_tunjangan_harian.nama,
-						    master_tunjangan_harian.tnj,master_tunjangan_harian.id
-						    from pnm_tnj_harian,master_tunjangan_harian
-						    where pnm_tnj_harian.id_tnj=master_tunjangan_harian.id
-						    and pnm_tnj_harian.id='$baris[0]'";
-                                            $hasil16=bukaquery($_sql16);
                                             $tnjtnj=0;
-                                            while($baris16 = mysqli_fetch_array($hasil16)) {
+                                            foreach((isset($datatnjharian[$baris[0]])?$datatnjharian[$baris[0]]:array()) as $baris16) {
                                                 $tunjanganpengurang=0;
-						$_sqltnjpengurang="select master_tunjangan_bulanan.tnj 
-                                                    from master_tunjangan_bulanan inner join harian_kurangi_bulanan
-                                                    inner join pnm_tnj_bulanan on master_tunjangan_bulanan.id=harian_kurangi_bulanan.bulanan
-						    and pnm_tnj_bulanan.id_tnj=harian_kurangi_bulanan.bulanan where
-						    harian_kurangi_bulanan.harian='".$baris16["id"]."' and pnm_tnj_bulanan.id='".$baris[0]."' ";
-						$hasilpengurang=bukaquery($_sqltnjpengurang);
-						$barispengurang=mysqli_fetch_array($hasilpengurang);
+						$barispengurang=array("tnj"=>$baris16["pengurang"]);
 						$tunjanganpengurang=isset($barispengurang["tnj"])?$barispengurang["tnj"]:0;						
                                                     $nilaitunjangan=0;
                                                     $nilaitunjangan=($ttln*(isset($baris16[1])?$baris16[1]:0))-$tunjanganpengurang;
@@ -541,14 +567,8 @@
                                                 echo "<tr class='isi3'><td width='150px'>$baris16[0]</td><td>: ".formatDuit($nilaitunjangan)."</td></tr>";
                                             }
                                             
-                                            $_sql50="select master_tunjangan_bulanan.nama,
-				             master_tunjangan_bulanan.tnj
-					     from pnm_tnj_bulanan,master_tunjangan_bulanan
-					     where pnm_tnj_bulanan.id_tnj=master_tunjangan_bulanan.id
-					     and pnm_tnj_bulanan.id='$baris[0]'";
-                                            $hasil50=bukaquery($_sql50);
                                             $tnjtnjbln=0;
-                                            while($baris50 = mysqli_fetch_array($hasil50)) {
+                                            foreach((isset($datatnjbulanan[$baris[0]])?$datatnjbulanan[$baris[0]]:array()) as $baris50) {
                                                 $tnjtnjbln=$tnjtnjbln+$baris50[1];
                                                 echo "<tr class='isi3' valign='top'><td width='150px'>$baris50[0]</td><td>: ".formatDuit($baris50[1])."</td></tr>";
                                             }
@@ -594,15 +614,13 @@
 					 <TD>$indexjaga</TD>
 					 <TD>$ttlindex</TD>
                                          <TD width='100px'>";
-                                            $_sql23="SELECT ($ttlindex/sum(indextotal.ttl))*((indexins.persen/100)*total_insentif)
-                                                    from indextotal,indexins,set_insentif where
-                                                    set_insentif.tahun='$tahun' and set_insentif.bulan='$bulanindex' and
-                                                    indextotal.kdindex=indexins.dep_id and
-                                                    indextotal.kdindex='".$baris["indexins"]."'";
-                                            
-                                            
-                                            $baris23 = getBarisCache($_sql23);
-                                            $ttlinsentif=$baris23[0];
+                                            $ttlinsentif = null;
+                                            if(isset($dataindexins[$baris["indexins"]])){
+                                                $barissumindex = getBarisCache("select sum(indextotal.ttl) from indextotal where indextotal.kdindex='".$baris["indexins"]."'");
+                                                if(!empty($barissumindex[0])){
+                                                    $ttlinsentif = ((float)(string)$ttlindex/$barissumindex[0])*(($dataindexins[$baris["indexins"]]/100)*$totalinsentif);
+                                                }
+                                            }
                                             $ttlttlinsentif=$ttlttlinsentif+$ttlinsentif;
                                             $jmltmb=$ttlinsentif+$jm+$jl;
                                             $ttljmltmb=$ttljmltmb+$jmltmb;

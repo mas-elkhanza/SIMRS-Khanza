@@ -109,7 +109,7 @@
               $Thnawal= validTeks(trim(isset($_POST['Thnawal'])?$_POST['Thnawal']:""));
               $Blnawal= validTeks(trim(isset($_POST['Blnawal'])?$_POST['Blnawal']:""));           
               
-              echo "<meta http-equiv='refresh' content='1;URL=?page=Cari&Thnawal=$Thnawal&Blnawal=$Blnawal&keyword=$keyword'>";
+              echo "<meta http-equiv='refresh' content='1;URL=?page=Cari&Thnawal=$Thnawal&Blnawal=$Blnawal&keyword=".urlencode($keyword)."'>";
         }
         $keyword    = validTeks($keyword);
         $say        = " rekap_presensi.jam_datang like '%$Thnawal-$Blnawal%'"; 
@@ -164,7 +164,7 @@
                                 <td valign='Top'>$baris[7]</td>         
                                 <td valign='Top'>$baris[8]</td>        
                                 <td valign='Top'>$baris[9]<br/>
-                                    <a href=?page=GantiKeterangan&pageion=UBAH&id=".str_replace(" ","_",$baris[0]).">[Ubah]</a>
+                                    <a href=?page=GantiKeterangan&action=UBAH&id=".str_replace(" ","_",$baris[0])."&jam_datang=".str_replace(" ","_",$baris[4]).">[Ubah]</a>
                                 </td>       
                                 <td valign='Top' align='center'>$gb</a></td>                          
                              </tr>";$i++;

@@ -130,7 +130,7 @@
                                 break;
                             case "UBAH":
                                 try {
-                                    Ubah(" rawatjalan ","jmlh='$jmlh',jm='$ttljm' WHERE id ='".validTeks(isset($_GET['id'])?$_GET['id']:"")."' and tgl ='".validTeks(isset($_GET['tgl'])?$_GET['tgl']:"")."' and tnd ='".validTeks(isset($_GET['tnd'])?$_GET['tnd']:"")."' "," rawat jalan ");
+                                    Ubah(" rawatjalan ","jmlh='$jmlh',jm='$ttljm' WHERE id ='".validTeks(isset($_GET['id'])?$_GET['id']:"")."' and tgl ='".preg_replace('/[^0-9: \-]/','',(isset($_GET['tgl'])?$_GET['tgl']:""))."' and tnd ='".validTeks(isset($_GET['tnd'])?$_GET['tnd']:"")."' "," rawat jalan ");
                                     echo"<meta http-equiv='refresh' content='1;URL=?act=InputRj&action=TAMBAH&id=$id'>";
                                 } catch(mysqli_sql_exception $e) {
                                     echo "<b style='color:red'>Gagal mengubah</b>";
@@ -163,7 +163,7 @@
                                 <td>
                                     <center>
                                        <a href=?act=InputRj&action=UBAH&&tgl=".substr($baris[0],0,10)."&id=".$baris[1]."&tnd=".$baris[2]."&jmlh=".$baris[8].">[edit]</a>
-                                       <a href=?act=InputRj&action=HAPUS&tgl=".substr($baris[0],0,10)."&tnd=".$baris[2]."&id=".$baris[1]." >[hapus]</a>
+                                       <a href='?act=InputRj&action=HAPUS&tgl=".urlencode($baris[0])."&tnd=".$baris[2]."&id=".$baris[1]."'>[hapus]</a>
                                     </center>
                                 </td>
                                 <td>$baris[3]</td>
@@ -188,7 +188,7 @@
         <?php
             if ($action=="HAPUS") {
                 try {
-                    Hapus(" rawatjalan "," id ='".validTeks(isset($_GET['id'])?$_GET['id']:"")."' and tgl ='".validTeks(isset($_GET['tgl'])?$_GET['tgl']:"")."' and tnd ='".validTeks(isset($_GET['tnd'])?$_GET['tnd']:"")."'","?act=InputRj&action=TAMBAH&id=$id");
+                    Hapus(" rawatjalan "," id ='".validTeks(isset($_GET['id'])?$_GET['id']:"")."' and tgl ='".preg_replace('/[^0-9: \-]/','',(isset($_GET['tgl'])?$_GET['tgl']:""))."' and tnd ='".validTeks(isset($_GET['tnd'])?$_GET['tnd']:"")."'","?act=InputRj&action=TAMBAH&id=$id");
                 } catch(mysqli_sql_exception $e) {
                     echo "<b style='color:red'>Gagal menghapus</b>";
                 }

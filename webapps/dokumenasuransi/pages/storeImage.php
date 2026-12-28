@@ -2,6 +2,10 @@
     require_once('../../conf/conf.php');
     ini_set("session.cookie_httponly","1");
     ini_set("session.cookie_samesite","Lax");
+    ini_set("session.use_strict_mode","1");
+    if((!empty($_SERVER["HTTPS"])&&($_SERVER["HTTPS"]!=="off"))||(isset($_SERVER["HTTP_X_FORWARDED_PROTO"])&&($_SERVER["HTTP_X_FORWARDED_PROTO"]==="https"))){
+        ini_set("session.cookie_secure","1");
+    }
     session_start();
     if(!isset($_SESSION['ses_admin_dokumenasuransi'])){
         exit(header("Location:../index.php"));
@@ -21,9 +25,11 @@
     $file           = $folderPath . $fileName;
     $kdpj           = validTeks4($_SESSION['kdpj'],3);
     $lama           = getOne("select penjab_dokumen_kerjasama.photo from penjab_dokumen_kerjasama where penjab_dokumen_kerjasama.kd_pj='$kdpj'");
-    if(file_put_contents($file, $image_base64)!==false){
+    if(@file_put_contents($file, $image_base64)!==false){
         Ubah2("penjab_dokumen_kerjasama","photo='pages/upload/$fileName',kerjasama_berakhir='$ThnBerakhir-$BlnBerakhir-$TglBerakhir' where kd_pj='$kdpj'");
         hapusBerkasLama($folderPath,$lama,"penjab_dokumen_kerjasama","photo");
+    } else {
+        exit("<center><br><br><font face='tahoma' size='4' color='#545454'>Gagal menyimpan gambar, silahkan ulangi ..!!</font></center>");
     }
 ?>
 <html xmlns="http://www.w3.org/1999/xhtml">

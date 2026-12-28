@@ -35,6 +35,7 @@ import java.awt.event.WindowEvent;
 import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
+import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -112,6 +113,14 @@ public class DlgDeposit extends javax.swing.JDialog {
         Object[] row={"No.Deposit","No.Rawat","No.RM","Pasien","Tanggal","Akun Bayar","Besar Deposit","PPN","Biaya PPN/Admin","Dibayar Pasien","Kode Petugas","Petugas","Kode Rek","Keterangan"};
         tabMode=new DefaultTableModel(null,row){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
+              Class[] types = new Class[] {
+                java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Double.class,
+                java.lang.Object.class, java.lang.Double.class, java.lang.Double.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class
+              };
+              @Override
+              public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+              }
         };
         tbObat.setModel(tabMode);
 
@@ -903,10 +912,10 @@ public class DlgDeposit extends javax.swing.JDialog {
                         tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()
                     })==true){
                         Sequel.queryu2("delete from tampjurnal"); 
-                        if(Sequel.menyimpantf2("tampjurnal","'"+Uang_Muka_Ranap+"','UANG MUKA RANAP','"+BesarDeposit.getText()+"','0'","Rekening")==false){
+                        if(Sequel.menyimpantf2("tampjurnal","'"+Uang_Muka_Ranap+"','UANG MUKA RANAP','"+tbObat.getValueAt(tbObat.getSelectedRow(),6).toString()+"','0'","Rekening")==false){
                             sukses=false;
                         }    
-                        if(Sequel.menyimpantf2("tampjurnal","'"+tbObat.getValueAt(tbObat.getSelectedRow(),12).toString()+"','"+AkunBayar.getSelectedItem()+"','0','"+BesarDeposit.getText()+"'","Rekening")==false){
+                        if(Sequel.menyimpantf2("tampjurnal","'"+tbObat.getValueAt(tbObat.getSelectedRow(),12).toString()+"','"+AkunBayar.getSelectedItem()+"','0','"+tbObat.getValueAt(tbObat.getSelectedRow(),6).toString()+"'","Rekening")==false){
                             sukses=false;
                         }  
                         if(sukses==true){
@@ -1019,10 +1028,10 @@ public class DlgDeposit extends javax.swing.JDialog {
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,3).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,4).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,5).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbObat.getValueAt(i,6).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Double.parseDouble(tbObat.getValueAt(i,6).toString()))).append("</td>").
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,7).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbObat.getValueAt(i,8).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbObat.getValueAt(i,9).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Double.parseDouble(tbObat.getValueAt(i,8).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Double.parseDouble(tbObat.getValueAt(i,9).toString()))).append("</td>").
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,10).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,11).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,13).toString()).append("</td>").
@@ -1079,10 +1088,10 @@ public class DlgDeposit extends javax.swing.JDialog {
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,3).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,4).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,5).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbObat.getValueAt(i,6).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Double.parseDouble(tbObat.getValueAt(i,6).toString()))).append("</td>").
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,7).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbObat.getValueAt(i,8).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbObat.getValueAt(i,9).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Double.parseDouble(tbObat.getValueAt(i,8).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Double.parseDouble(tbObat.getValueAt(i,9).toString()))).append("</td>").
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,10).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,11).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,13).toString()).append("</td>").
@@ -1139,10 +1148,10 @@ public class DlgDeposit extends javax.swing.JDialog {
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,3).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,4).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,5).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbObat.getValueAt(i,6).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Double.parseDouble(tbObat.getValueAt(i,6).toString()))).append("</td>").
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,7).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbObat.getValueAt(i,8).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbObat.getValueAt(i,9).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Double.parseDouble(tbObat.getValueAt(i,8).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Double.parseDouble(tbObat.getValueAt(i,9).toString()))).append("</td>").
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,10).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,11).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbObat.getValueAt(i,13).toString()).append("</td>").
@@ -1172,7 +1181,7 @@ public class DlgDeposit extends javax.swing.JDialog {
                             "\"No.Deposit\";\"No.Rawat\";\"No.RM\";\"Pasien\";\"Tanggal\";\"Akun Bayar\";\"Besar Deposit\";\"PPN\";\"Biaya PPN/Admin\";\"Dibayar Pasien\";\"Kode Petugas\";\"Petugas\";\"Keterangan\"\n"
                         );
                         for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append("\"").append(tbObat.getValueAt(i,0).toString()).append("\";\"").append(tbObat.getValueAt(i,1).toString()).append("\";\"").append(tbObat.getValueAt(i,2).toString()).append("\";\"").append(tbObat.getValueAt(i,3).toString()).append("\";\"").append(tbObat.getValueAt(i,4).toString()).append("\";\"").append(tbObat.getValueAt(i,5).toString()).append("\";\"").append(tbObat.getValueAt(i,6).toString()).append("\";\"").append(tbObat.getValueAt(i,7).toString()).append("\";\"").append(tbObat.getValueAt(i,8).toString()).append("\";\"").append(tbObat.getValueAt(i,9).toString()).append("\";\"").append(tbObat.getValueAt(i,10).toString()).append("\";\"").append(tbObat.getValueAt(i,11).toString()).append("\";\"").append(tbObat.getValueAt(i,13).toString()).append("\"\n");
+                            htmlContent.append("\"").append(tbObat.getValueAt(i,0).toString()).append("\";\"").append(tbObat.getValueAt(i,1).toString()).append("\";\"").append(tbObat.getValueAt(i,2).toString()).append("\";\"").append(tbObat.getValueAt(i,3).toString()).append("\";\"").append(tbObat.getValueAt(i,4).toString()).append("\";\"").append(tbObat.getValueAt(i,5).toString()).append("\";\"").append(Valid.SetAngka(Double.parseDouble(tbObat.getValueAt(i,6).toString()))).append("\";\"").append(tbObat.getValueAt(i,7).toString()).append("\";\"").append(Valid.SetAngka(Double.parseDouble(tbObat.getValueAt(i,8).toString()))).append("\";\"").append(Valid.SetAngka(Double.parseDouble(tbObat.getValueAt(i,9).toString()))).append("\";\"").append(tbObat.getValueAt(i,10).toString()).append("\";\"").append(tbObat.getValueAt(i,11).toString()).append("\";\"").append(tbObat.getValueAt(i,13).toString()).append("\"\n");
                         }
                         f = new File("DataDepositTitipanPasien.csv");
                         bw = new BufferedWriter(new FileWriter(f));
@@ -1517,8 +1526,8 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                     totalppn=totalppn+rs.getDouble(9);
                     tottaldibayar=tottaldibayar+rs.getDouble(10);
                     tabMode.addRow(new Object[]{
-                        rs.getString(1),rs.getString(2),rs.getString(3),rs.getString(4),rs.getString(5),rs.getString(6),Valid.SetAngka(rs.getDouble(7)),
-                        rs.getDouble(8)+"",Valid.SetAngka(rs.getDouble(9)),Valid.SetAngka(rs.getDouble(10)),rs.getString(11),rs.getString(12),rs.getString(13),
+                        rs.getString(1),rs.getString(2),rs.getString(3),rs.getString(4),rs.getString(5),rs.getString(6),rs.getDouble(7),
+                        rs.getDouble(8)+"",rs.getDouble(9),rs.getDouble(10),rs.getString(11),rs.getString(12),rs.getString(13),
                         rs.getString(14)
                     });
                 }
@@ -1538,7 +1547,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
         LCount.setText(""+tabMode.getRowCount());
         if(tabMode.getRowCount()>0){
             tabMode.addRow(new Object[]{
-                "","Total :","","","","",Valid.SetAngka(totaldeposit),"",Valid.SetAngka(totalppn),Valid.SetAngka(tottaldibayar),"","","",""
+                "","Total :","","","","",totaldeposit,"",totalppn,tottaldibayar,"","","",""
             });
         }
     }
@@ -1557,10 +1566,10 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
             cmbMnt.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),4).toString().substring(14,16));
             cmbDtk.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),4).toString().substring(17,19)); 
             AkunBayar.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),5).toString());
-            BesarDeposit.setText(tbObat.getValueAt(tbObat.getSelectedRow(),6).toString());
+            BesarDeposit.setText(new BigDecimal(tbObat.getValueAt(tbObat.getSelectedRow(),6).toString()).stripTrailingZeros().toPlainString());
             Persenppn.setText(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString());
-            BesarPPN.setText(tbObat.getValueAt(tbObat.getSelectedRow(),8).toString());
-            DibayarPasien.setText(tbObat.getValueAt(tbObat.getSelectedRow(),9).toString());
+            BesarPPN.setText(Valid.SetAngka(Double.parseDouble(tbObat.getValueAt(tbObat.getSelectedRow(),8).toString())));
+            DibayarPasien.setText(Valid.SetAngka(Double.parseDouble(tbObat.getValueAt(tbObat.getSelectedRow(),9).toString())));
             Keterangan.setText(tbObat.getValueAt(tbObat.getSelectedRow(),13).toString());
             Valid.SetTgl(DTPTgl,tbObat.getValueAt(tbObat.getSelectedRow(),4).toString().substring(0,10));
         }

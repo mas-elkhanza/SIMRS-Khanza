@@ -119,8 +119,6 @@
 			     $jmlmsk=$baris2[1]-4;
 			 }else if($baris["wajibmasuk"]!=0){
 			     $jmlmsk=$baris["wajibmasuk"];
-			 }else if(!($baris["wajibmasuk"]==0)){
-			     $jmlmsk=$baris2[0];
 			 }
                          
                          $gb="-";
@@ -169,38 +167,7 @@
 
        <?php
             if(mysqli_num_rows($hasil)!=0) {
-                $_sql = "select id,nik,nama,jk,jbtn,jnj_jabatan,departemen,bidang,stts_wp,stts_kerja,
-                npwp, pendidikan, gapok,tmp_lahir,tgl_lahir,alamat,kota,mulai_kerja,ms_kerja,
-                indexins,bpd,rekening,stts_aktif,wajibmasuk,mulai_kontrak from pegawai
-                 where
-                 nik like '%".$keyword."%' or
-                 nama like '%".$keyword."%' or
-                 jk like '%".$keyword."%' or
-                 jbtn like '%".$keyword."%' or
-                 jnj_jabatan like '%".$keyword."%' or
-                 departemen like '%".$keyword."%' or
-                 bidang like '%".$keyword."%' or
-                 stts_wp like '%".$keyword."%' or
-                 stts_kerja like '%".$keyword."%' or
-                 npwp like '%".$keyword."%' or
-                 pendidikan like '%".$keyword."%' or
-                 gapok like '%".$keyword."%' or
-                 tmp_lahir like '%".$keyword."%' or
-                 tgl_lahir like '%".$keyword."%' or
-                 alamat like '%".$keyword."%' or
-                 kota like '%".$keyword."%' or
-                 mulai_kerja like '%".$keyword."%' or
-                 ms_kerja like '%".$keyword."%' or
-                 indexins like '%".$keyword."%' or
-                 bpd like '%".$keyword."%' or
-                 rekening like '%".$keyword."%' or
-                 stts_aktif like '%".$keyword."%'
-                 order by nik ASC ";
-                $hasil2=bukaquery($_sql);
-                $jumladiv=mysqli_num_rows($hasil2);
-                $i=$jumladiv/19;
-                $i=ceil($i);
-                echo("Jumlah Record : $jumladiv ");
+                echo("Jumlah Record : $jumlah ");
 
              }
        ?>

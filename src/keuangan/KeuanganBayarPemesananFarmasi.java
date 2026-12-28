@@ -35,6 +35,7 @@ import java.awt.event.WindowEvent;
 import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
+import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -1019,10 +1020,10 @@ public final class KeuanganBayarPemesananFarmasi extends javax.swing.JDialog {
                         tbKamar.getValueAt(tbKamar.getSelectedRow(),6).toString(),       
                         tbKamar.getValueAt(tbKamar.getSelectedRow(),7).toString()
                     })==true){
-                        if(Double.parseDouble(tbKamar.getValueAt(tbKamar.getSelectedRow(),8).toString())==Double.parseDouble(BesarBayar.getText())){
-                            Sequel.mengedit("pemesanan","no_faktur=?","status='Belum Dibayar'",1,new String[]{NoFaktur.getText()});
+                        if(Sequel.cariInteger("select count(bayar_pemesanan.no_faktur) from bayar_pemesanan where bayar_pemesanan.no_faktur=?",tbKamar.getValueAt(tbKamar.getSelectedRow(),4).toString())==0){
+                            Sequel.mengedit("pemesanan","no_faktur=?","status='Belum Dibayar'",1,new String[]{tbKamar.getValueAt(tbKamar.getSelectedRow(),4).toString()});
                         }else{
-                            Sequel.mengedit("pemesanan","no_faktur=?","status='Belum Lunas'",1,new String[]{NoFaktur.getText()});
+                            Sequel.mengedit("pemesanan","no_faktur=?","status='Belum Lunas'",1,new String[]{tbKamar.getValueAt(tbKamar.getSelectedRow(),4).toString()});
                         }
 
                         koderekening="";
@@ -1032,7 +1033,7 @@ public final class KeuanganBayarPemesananFarmasi extends javax.swing.JDialog {
                             response = root.path("akunbayarhutang");
                             if(response.isArray()){
                                for(JsonNode list:response){
-                                   if(list.path("NamaAkun").asText().equals(AkunBayar.getSelectedItem().toString())){
+                                   if(list.path("NamaAkun").asText().equals(tbKamar.getValueAt(tbKamar.getSelectedRow(),6).toString())){
                                         koderekening=list.path("KodeRek").asText();  
                                    }
                                }
@@ -1063,17 +1064,17 @@ public final class KeuanganBayarPemesananFarmasi extends javax.swing.JDialog {
                                 } 
                             }
                             if(Sequel.menyimpantf2("tampjurnal","?,?,?,?","Rekening",4,new String[]{
-                                koderekening,AkunBayar.getSelectedItem().toString(),(Valid.SetAngka(BesarBayar.getText())+total)+"","0"
+                                koderekening,tbKamar.getValueAt(tbKamar.getSelectedRow(),6).toString(),(Double.parseDouble(tbKamar.getValueAt(tbKamar.getSelectedRow(),8).toString())+total)+"","0"
                             })==false){
                                 sukses=false;
                             }     
                             if(Sequel.menyimpantf2("tampjurnal","?,?,?,?","Rekening",4,new String[]{
-                                Bayar_Pemesanan_Obat,"HUTANG USAHA","0",BesarBayar.getText()
+                                Bayar_Pemesanan_Obat,"HUTANG USAHA","0",tbKamar.getValueAt(tbKamar.getSelectedRow(),8).toString()
                             })==false){
                                 sukses=false;
                             }  
                             if(sukses==true){
-                                sukses=jur.simpanJurnal(NoBukti.getText(),"U","BATAL BAYAR PELUNASAN HUTANG OBAT/BHP/ALKES NO.FAKTUR "+NoFaktur.getText()+", OLEH "+akses.getkode()); 
+                                sukses=jur.simpanJurnal(tbKamar.getValueAt(tbKamar.getSelectedRow(),7).toString(),"U","BATAL BAYAR PELUNASAN HUTANG OBAT/BHP/ALKES NO.FAKTUR "+tbKamar.getValueAt(tbKamar.getSelectedRow(),4).toString()+", OLEH "+akses.getkode());
                             }
                         }
                     }else{
@@ -1982,7 +1983,7 @@ private void BtnPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FI
             //setData(no_faktur.getText());
             AkunBayar.setSelectedItem(tbKamar.getValueAt(row,6).toString());
             NoBukti.setText(tbKamar.getValueAt(row,7).toString());
-            BesarBayar.setText(Valid.SetAngka5(Double.parseDouble(tbKamar.getValueAt(row,8).toString())));
+            BesarBayar.setText(new BigDecimal(tbKamar.getValueAt(row,8).toString()).stripTrailingZeros().toPlainString());
             Keterangan.setText(tbKamar.getValueAt(row,9).toString());
         }
     }

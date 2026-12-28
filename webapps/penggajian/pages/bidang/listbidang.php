@@ -42,7 +42,7 @@
                         echo "<tr class='isi'>
 			<td>
                                  <center>";?>
-                                        <a href="?act=ListBidang&action=HAPUS&nama=<?php print $baris[0] ?>" >[hapus]</a>
+                                        <a href="?act=ListBidang&action=HAPUS&nama=<?php print urlencode($baris[0]) ?>" >[hapus]</a>
                             <?php
                             echo "</center>
                                 </td>
