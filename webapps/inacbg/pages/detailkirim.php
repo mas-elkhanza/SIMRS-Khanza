@@ -673,7 +673,7 @@
                        <?php        
                             $hasildokter=bukaquery("select dokter.nm_dokter from dokter order by dokter.nm_dokter asc");
                             while($barisdokter = mysqli_fetch_array($hasildokter)) {
-                                echo "<option value=".$barisdokter["nm_dokter"].">".$barisdokter["nm_dokter"]."</option>";
+                                echo "<option value=\"".htmlspecialchars($barisdokter["nm_dokter"],ENT_QUOTES)."\">".$barisdokter["nm_dokter"]."</option>";
                             }
                        ?>
                     </select> 

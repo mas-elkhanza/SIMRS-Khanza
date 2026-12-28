@@ -235,7 +235,7 @@
             if($jumlah>0) {
                 echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                     <tr class='head'>
-                        <td><div align='left'>Data : $jumlah | <a target=_blank href=../penggajian/pages/pegawai/LaporanIndex.php?status=$status&keyword=".urlencode($keyword)."> Laporan </a> | <a target=_blank href=../penggajian/pages/pegawai/LaporanIndexExcel.php?status=$status&keyword=".urlencode($keyword).">Excel</a> |</div></td>
+                        <td><div align='left'>Data : $jumlah | <a target=_blank href=../penggajian/pages/pegawai/LaporanIndex.php?status=".urlencode($status)."&keyword=".urlencode($keyword)."> Laporan </a> | <a target=_blank href=../penggajian/pages/pegawai/LaporanIndexExcel.php?status=".urlencode($status)."&keyword=".urlencode($keyword).">Excel</a> |</div></td>
                     </tr>
                  </table>");
              }

@@ -108,15 +108,15 @@
                         }
                         echo "<tr class='isi' title='$baris[0], $baris[1], $baris[2], $baris[3], $baris[4], $baris[5], $baris[6], $baris[7]'>
                                 <td valign='Top'>$i</td>
-                                <td valign='Top'>$baris[1]</a></td>
-                                <td valign='Top'>$baris[2]</a></td>   
-                                <td valign='Top'>$baris[3]</a></td>         
-                                <td valign='Top'>$baris[4]</a></td>         
-                                <td valign='Top'>$baris[5]</a></td>         
-                                <td valign='Top'>$baris[6]</a></td>         
-                                <td valign='Top'>$baris[7]</a></td>         
-                                <td valign='Top'>$baris[8]</a></td>         
-                                <td valign='Top' align='center'>$gb</a></td>                          
+                                <td valign='Top'>$baris[1]</td>
+                                <td valign='Top'>$baris[2]</td>   
+                                <td valign='Top'>$baris[3]</td>         
+                                <td valign='Top'>$baris[4]</td>         
+                                <td valign='Top'>$baris[5]</td>         
+                                <td valign='Top'>$baris[6]</td>         
+                                <td valign='Top'>$baris[7]</td>         
+                                <td valign='Top'>$baris[8]</td>         
+                                <td valign='Top' align='center'>$gb</td>                          
                              </tr>";$i++;
                     }
             echo "</table>";

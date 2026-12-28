@@ -237,13 +237,13 @@
                     $lain      = validangka(trim(isset($_POST['lain'])?$_POST['lain']:""));
                     $ktg       = validTeks(trim(isset($_POST['ktg'])?$_POST['ktg']:""));
                     if ((isset($id))&&(isset($bpjs))&&(isset($simwajib))&&(isset($jamsostek))&&
-                           (isset($simwajib))&&(isset($angkop))&&(isset($angla))&&
+                           (isset($dansos))&&(isset($angkop))&&(isset($angla))&&
                            (isset($telpri))&&(isset($pajak))&&(isset($pribadi))&&(isset($lain))) {
                         switch($action) {
                             case "TAMBAH":
                                 try {
                                     Tambah(" potongan ","'$tahun','$bulan','$id','$bpjs','$jamsostek','$dansos','$simwajib','$angkop','$angla','$telpri','$pajak','$pribadi','$lain','$ktg' "," Potongan ");
-                                    if($angkop>0){
+                                    if(($angkop>0)&&($tanggal_pinjam!="0000-00-00")){
                                         $periodeangsur = date("Y-m",mktime(0,0,0,intval($bulan)+1,1,intval($tahun)));
                                         InsertData(" angsuran_koperasi ","'$id','$tanggal_pinjam','$periodeangsur-05','".($angkop-$jasa)."','$jasa'");
                                         if($pinjaman<=getOne("select sum(pokok) from angsuran_koperasi where id='$id' and tanggal_pinjam='$tanggal_pinjam'  group by id")){
@@ -264,9 +264,9 @@
                             case "UBAH":
                                 try {
                                     Ubah(" potongan "," bpjs='$bpjs',simwajib='$simwajib',jamsostek='$jamsostek',dansos='$dansos',
-                                        simwajib='$simwajib',angkop='$angkop',angla='$angla',telpri='$telpri',pajak='$pajak',
+                                        angkop='$angkop',angla='$angla',telpri='$telpri',pajak='$pajak',
                                         pribadi='$pribadi',lain='$lain',ktg='$ktg' WHERE id='$id' and tahun='$tahun' and bulan='$bulan' "," Potongan ");
-                                    if($angkop>0){
+                                    if(($angkop>0)&&($tanggal_pinjam!="0000-00-00")){
                                         $periodeangsur = date("Y-m",mktime(0,0,0,intval($bulan)+1,1,intval($tahun)));
                                         HapusAll(" angsuran_koperasi where id ='$id' and tanggal_angsur like '%$periodeangsur%' ");
                                         InsertData(" angsuran_koperasi ","'$id','$tanggal_pinjam','$periodeangsur-05','".($angkop-$jasa)."','$jasa'");

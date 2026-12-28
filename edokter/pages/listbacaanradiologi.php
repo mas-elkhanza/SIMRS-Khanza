@@ -61,9 +61,9 @@
                                     </table>
                                     <h7>Gambar Radiologi :</h7>
                                     <table width='100%' align='center' class='table table-hover js-basic-example dataTable'>";
-                                    $lokasigambar=getOne("SELECT lokasi_gambar FROM gambar_radiologi WHERE no_rawat='$norawat' AND tgl_periksa='$tglperiksa' AND jam='$jam'");
-                                    if(!empty($lokasigambar)){
-                                        $src = 'data: image/jpeg;base64,'.base64_encode((string)@file_get_contents("http://".host()."/webapps/radiologi/".$lokasigambar));
+                                    $querygambar = bukaquery("SELECT gambar_radiologi.lokasi_gambar FROM gambar_radiologi WHERE gambar_radiologi.no_rawat='$norawat' AND gambar_radiologi.tgl_periksa='$tglperiksa' AND gambar_radiologi.jam='$jam' ORDER BY gambar_radiologi.lokasi_gambar");
+                                    while($rsgambar = mysqli_fetch_array($querygambar)){
+                                        $src = 'data: image/jpeg;base64,'.base64_encode((string)@file_get_contents("http://".host()."/webapps/radiologi/".$rsgambar["lokasi_gambar"]));
                                         echo "<tr>
                                                 <td valign='top' align='center' width='100%'><img alt='Gambar Radiologi' src='$src' style='max-width:100%; height:auto;'/></td>
                                               </tr>";

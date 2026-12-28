@@ -45,9 +45,6 @@
         }else{
             exit(header("Location: https://www.google.com"));
         }
-        
-        $kd_poli    = validTeks4($kd_poli,20);
-        $kd_dokter  = validTeks4($kd_dokter,20);
             
         $setting    = mysqli_fetch_array(bukaquery("select setting.nama_instansi,setting.alamat_instansi,setting.kabupaten,setting.propinsi,setting.logo from setting"));
         echo "   
@@ -96,7 +93,6 @@
                 }
             ?>
             </td>
-        </tr>
         </tr>
     </table>    
     <table width='100%' bgcolor='FFFFFF' border='0' align='center' cellpadding='0' cellspacing='0'>

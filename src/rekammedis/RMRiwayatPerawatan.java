@@ -40809,7 +40809,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                                     append("<tr>").
                                                         append("<td width='25%' border='0'>Kondisi Psikologis Orang Tua : ").append(rs2.getString("kondisi_psikologis_orang_tua")).append((rs2.getString("keterangan_kondisi_psikologis").equals("")?"":", "+rs2.getString("keterangan_kondisi_psikologis"))).append("</td>").
                                                         append("<td width='25%' border='0'>Menerima Kondisi Bayi : ").append(rs2.getString("menerima_kondisi_bayi")).append("</td>").
-                                                        append("<td width='25%' border='0'>Kontak/Bonding Ibu-Bayi : ").append(rs2.getString("bonding_ibu_bayi")).append("</td>").
+                                                        append("<td width='25%' border='0'>Bonding Ibu-Bayi : ").append(rs2.getString("bonding_ibu_bayi")).append("</td>").
                                                         append("<td width='25%' border='0'>Ibu Dirawat Di : ").append(rs2.getString("ibu_dirawat_di")).append("</td>").
                                                     append("</tr>").
                                                     append("<tr>").
@@ -40894,16 +40894,16 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                                             append("<table width='99%' border='0' align='right' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                                 append("<tr>").
                                                                     append("<td width='33%' border='0'>Kondisi/Penyakit Bayi : ").append(rs2.getString("info_kondisi_bayi")).append("</td>").
-                                                                    append("<td width='33%' border='0'>Pemberian ASI/ASI Perah : ").append(rs2.getString("info_asi")).append("</td>").
+                                                                    append("<td width='33%' border='0'>Pencegahan Infeksi/Cuci Tangan : ").append(rs2.getString("info_pencegahan_infeksi")).append("</td>").
                                                                     append("<td width='33%' border='0'>Perawatan Metode Kanguru : ").append(rs2.getString("info_pmk")).append("</td>").
                                                                 append("</tr>").
                                                                 append("<tr>").
                                                                     append("<td width='33%' border='0'>Perawatan Tali Pusat : ").append(rs2.getString("info_tali_pusat")).append("</td>").
-                                                                    append("<td width='66%' colspan='2' border='0'>Pencegahan Infeksi/Cuci Tangan : ").append(rs2.getString("info_pencegahan_infeksi")).append("</td>").
+                                                                    append("<td width='33%' border='0'>Pemberian ASI/ASI Perah : ").append(rs2.getString("info_asi")).append("</td>").
+                                                                    append("<td width='33%' border='0'>Tanda Bahaya Bayi Baru Lahir : ").append(rs2.getString("info_tanda_bahaya")).append("</td>").
                                                                 append("</tr>").
                                                                 append("<tr>").
-                                                                    append("<td width='33%' border='0'>Tanda Bahaya Bayi Baru Lahir : ").append(rs2.getString("info_tanda_bahaya")).append("</td>").
-                                                                    append("<td width='66%' colspan='2' border='0'>Lain-lain : ").append(rs2.getString("info_lainnya")).append("</td>").
+                                                                    append("<td width='100%' colspan='3' border='0'>Lain-lain : ").append(rs2.getString("info_lainnya")).append("</td>").
                                                                 append("</tr>").
                                                             append("</table>").
                                                         append("</td>").
@@ -40919,16 +40919,14 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                                         append("<td width='100%' border='0'>Pencegahan Yang Dilakukan : ").
                                                             append("<table width='99%' border='0' align='right' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                                 append("<tr>").
-                                                                    append("<td width='50%' border='0'>Pintu/Jendela Inkubator Tertutup & Terkunci : ").append(rs2.getString("jatuh_pintu_inkubator_terkunci")).append("</td>").
-                                                                    append("<td width='50%' border='0'>Pagar Box Bayi Terpasang : ").append(rs2.getString("jatuh_pagar_box_terpasang")).append("</td>").
+                                                                    append("<td width='33%' border='0'>Pintu/Jendela Inkubator Tertutup & Terkunci : ").append(rs2.getString("jatuh_pintu_inkubator_terkunci")).append("</td>").
+                                                                    append("<td width='33%' border='0'>Edukasi Pencegahan Jatuh : ").append(rs2.getString("jatuh_edukasi_orang_tua")).append("</td>").
+                                                                    append("<td width='33%' border='0'>Pagar Box Bayi Terpasang : ").append(rs2.getString("jatuh_pagar_box_terpasang")).append("</td>").
                                                                 append("</tr>").
                                                                 append("<tr>").
-                                                                    append("<td width='50%' border='0'>Bayi Tidak Ditinggal Saat Inkubator/Box Terbuka : ").append(rs2.getString("jatuh_tidak_ditinggal")).append("</td>").
-                                                                    append("<td width='50%' border='0'>Gelang Identitas & Penanda Risiko Jatuh : ").append(rs2.getString("jatuh_gelang_penanda")).append("</td>").
-                                                                append("</tr>").
-                                                                append("<tr>").
-                                                                    append("<td width='50%' border='0'>Edukasi Orang Tua Pencegahan Jatuh : ").append(rs2.getString("jatuh_edukasi_orang_tua")).append("</td>").
-                                                                    append("<td width='50%' border='0'>Lain-lain : ").append(rs2.getString("jatuh_lainnya")).append("</td>").
+                                                                    append("<td width='33%' border='0'>Penanda Risiko Jatuh : ").append(rs2.getString("jatuh_gelang_penanda")).append("</td>").
+                                                                    append("<td width='33%' border='0'>Bayi Tidak Ditinggal Saat Inkubator/Box Terbuka : ").append(rs2.getString("jatuh_tidak_ditinggal")).append("</td>").
+                                                                    append("<td width='33%' border='0'>Lain-lain : ").append(rs2.getString("jatuh_lainnya")).append("</td>").
                                                                 append("</tr>").
                                                             append("</table>").
                                                         append("</td>").

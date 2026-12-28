@@ -10,8 +10,8 @@
         <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
                 $action =isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $max    = getOne("select ifnull(MAX(CONVERT(RIGHT(surat_masuk.no_urut,3),signed)),0)+1 from surat_masuk where surat_masuk.tgl_terima=current_date()");
-                $no_urut= "SM".str_replace("-","",(string)getOne("select current_date()")).sprintf("%03s", $max);
+                $max    = mysqli_fetch_array(bukaquery("select ifnull(MAX(CONVERT(RIGHT(surat_masuk.no_urut,3),signed)),0)+1,date_format(current_date(),'%Y%m%d') from surat_masuk where surat_masuk.tgl_terima=current_date()"));
+                $no_urut= "SM".$max[1].sprintf("%03s", $max[0]);
                 echo "<input type=hidden name=action value=$action>";
             ?>
             <div style="width: 100%; height: 90%; overflow: auto;">

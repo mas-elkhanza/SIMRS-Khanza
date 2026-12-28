@@ -9,7 +9,7 @@
         $nosurat = cleankar2($nosurat["nosurat"]);
         $querysurathamil = bukaquery("select surat_skbn.no_surat,surat_skbn.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.pekerjaan,pasien.umur,DAYNAME(surat_skbn.tanggalsurat) as hari,date_format(surat_skbn.tanggalsurat,'%d/%m/%Y') as tanggalsurat,
                 date_format(surat_skbn.tanggalsurat,'%d') as tanggal,date_format(surat_skbn.tanggalsurat,'%m') as bulan,date_format(surat_skbn.tanggalsurat,'%Y') as tahun,surat_skbn.keperluan,if(pasien.jk='L','Laki-Laki','Perempuan') as jk,
-                concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab) as alamat,dokter.nm_dokter,reg_periksa.kd_dokter,surat_skbn.kategori,pasien.tmp_lahir,suku_bangsa.nama_suku_bangsa,pasien.pekerjaan,
+                concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab) as alamat,dokter.nm_dokter,reg_periksa.kd_dokter,surat_skbn.kategori,pasien.tmp_lahir,suku_bangsa.nama_suku_bangsa,
                 date_format(pasien.tgl_lahir,'%d/%m/%Y') as tgl_lahir,pasien.agama,surat_skbn.opiat,surat_skbn.ganja,surat_skbn.amphetamin,surat_skbn.methamphetamin,surat_skbn.benzodiazepin,surat_skbn.cocain from surat_skbn 
                 inner join reg_periksa on surat_skbn.no_rawat=reg_periksa.no_rawat inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join kelurahan on pasien.kd_kel=kelurahan.kd_kel 
                 inner join kecamatan on pasien.kd_kec=kecamatan.kd_kec inner join kabupaten on pasien.kd_kab=kabupaten.kd_kab inner join dokter on reg_periksa.kd_dokter=dokter.kd_dokter inner join suku_bangsa on pasien.suku_bangsa=suku_bangsa.id

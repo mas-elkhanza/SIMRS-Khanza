@@ -126,7 +126,7 @@
                                 <td valign='Top'>$baris[9]<br/>
                                     <a href=?page=GantiKeterangan&action=UBAH&id=".str_replace(" ","_",$baris[0])."&jam_datang=".str_replace(" ","_",$baris[4]).">[Ubah]</a>
                                 </td>       
-                                <td valign='Top' align='center'>$gb</a></td>                          
+                                <td valign='Top' align='center'>$gb</td>                          
                              </tr>";$i++;
                     }
             echo "</table>";

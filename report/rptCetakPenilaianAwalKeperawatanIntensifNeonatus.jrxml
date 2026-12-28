@@ -3776,7 +3776,7 @@
 					<textElement textAlignment="Left" verticalAlignment="Top">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<textFieldExpression><![CDATA[("Ya".equals($F{info_asi})?"[√] ":"[   ] ")+"Pemberian ASI/ASI Perah"]]></textFieldExpression>
+					<textFieldExpression><![CDATA[("Ya".equals($F{info_pencegahan_infeksi})?"[√] ":"[   ] ")+"Pencegahan Infeksi/Cuci Tangan"]]></textFieldExpression>
 				</textField>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 					<reportElement positionType="Float" x="414" y="0" width="140" height="11" uuid="c79f26be-1277-4c5a-a82d-3d3b73518e21"/>
@@ -3800,7 +3800,7 @@
 					<textElement textAlignment="Left" verticalAlignment="Top">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<textFieldExpression><![CDATA[("Ya".equals($F{info_pencegahan_infeksi})?"[√] ":"[   ] ")+"Pencegahan Infeksi/Cuci Tangan"]]></textFieldExpression>
+					<textFieldExpression><![CDATA[("Ya".equals($F{info_asi})?"[√] ":"[   ] ")+"Pemberian ASI/ASI Perah"]]></textFieldExpression>
 				</textField>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 					<reportElement positionType="Float" x="414" y="0" width="140" height="11" uuid="8c11f0d9-8f7b-4bad-868a-08beabc15fa3"/>
@@ -3882,14 +3882,14 @@
 					<textElement textAlignment="Left" verticalAlignment="Top">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<textFieldExpression><![CDATA[("Ya".equals($F{jatuh_pagar_box_terpasang})?"[√] ":"[   ] ")+"Pagar Box Bayi Terpasang"]]></textFieldExpression>
+					<textFieldExpression><![CDATA[("Ya".equals($F{jatuh_edukasi_orang_tua})?"[√] ":"[   ] ")+"Edukasi Pencegahan Jatuh"]]></textFieldExpression>
 				</textField>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 					<reportElement positionType="Float" x="414" y="0" width="140" height="11" uuid="dae598ad-f92c-4c74-8c8f-10c7e0d711b5"/>
 					<textElement textAlignment="Left" verticalAlignment="Top">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<textFieldExpression><![CDATA[("Ya".equals($F{jatuh_tidak_ditinggal})?"[√] ":"[   ] ")+"Bayi Tidak Ditinggal Saat Inkubator/Box Terbuka"]]></textFieldExpression>
+					<textFieldExpression><![CDATA[("Ya".equals($F{jatuh_pagar_box_terpasang})?"[√] ":"[   ] ")+"Pagar Box Bayi Terpasang"]]></textFieldExpression>
 				</textField>
 			</frame>
 			<frame>
@@ -3899,14 +3899,14 @@
 					<textElement textAlignment="Left" verticalAlignment="Top">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<textFieldExpression><![CDATA[("Ya".equals($F{jatuh_gelang_penanda})?"[√] ":"[   ] ")+"Gelang Identitas & Penanda Risiko Jatuh"]]></textFieldExpression>
+					<textFieldExpression><![CDATA[("Ya".equals($F{jatuh_gelang_penanda})?"[√] ":"[   ] ")+"Penanda Risiko Jatuh"]]></textFieldExpression>
 				</textField>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 					<reportElement positionType="Float" x="276" y="0" width="135" height="11" uuid="c8a2091b-02d6-4b12-8efc-f51eb4eef162"/>
 					<textElement textAlignment="Left" verticalAlignment="Top">
 						<font fontName="Tahoma" size="8" isBold="false"/>
 					</textElement>
-					<textFieldExpression><![CDATA[("Ya".equals($F{jatuh_edukasi_orang_tua})?"[√] ":"[   ] ")+"Edukasi Orang Tua Pencegahan Jatuh"]]></textFieldExpression>
+					<textFieldExpression><![CDATA[("Ya".equals($F{jatuh_tidak_ditinggal})?"[√] ":"[   ] ")+"Bayi Tidak Ditinggal Saat Inkubator/Box Terbuka"]]></textFieldExpression>
 				</textField>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 					<reportElement positionType="Float" x="414" y="0" width="140" height="11" uuid="c93fe126-8b6e-40a7-b184-a5f3d7448891"/>

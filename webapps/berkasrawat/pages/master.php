@@ -16,8 +16,6 @@
                 }else{
                     $kode = "";
                 }
-                
-                $kode = validTeks4($kode,10);
 
                 $urlDetail = "?act=MasterBerkas&action=TAMBAH";
                 

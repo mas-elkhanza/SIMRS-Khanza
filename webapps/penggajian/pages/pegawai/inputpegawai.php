@@ -500,7 +500,7 @@
                         <select name="stts_aktif" class="text2" onkeydown="setDefault(this, document.getElementById('MsgIsi24'));" id="TxtIsi24">
                             <?php
                                 if($action == "UBAH"){
-                                    echo "<option id='TxtIsi24' value=$stts_aktif>$stts_aktif</option>";
+                                    echo "<option id='TxtIsi24' value='$stts_aktif'>$stts_aktif</option>";
                                 }
                             ?>
                             <option id='TxtIsi24' value='AKTIF'>AKTIF</option>
@@ -617,9 +617,15 @@
                                                    '$departemen','$bidang','$stts_wp','$stts_kerja','$npwp','$pendidikan','0','$tmp_lahir','$tgl_lahir','$alamat',
                                                    '$kota','$mulai_kerja','$ms_kerja','$indexins','$bpd','$rekening','$stts_aktif','$wajibmasuk','0','0',
                                                    '$mulai_kontrak','0','0','$photo','$no_ktp' "," pegawai ")){
-                                                    move_uploaded_file($_FILES['photo']['tmp_name'],$photo);
+                                                    if(!@move_uploaded_file($_FILES['photo']['tmp_name'],$photo)){
+                                                        EditData(" pegawai "," photo='pages/pegawai/photo/' WHERE nik='$nik' and photo='$photo' ");
+                                                        $gagalphoto = true;
+                                                        echo "<br/><b style='color:red'>Photo gagal diupload, data pegawai tersimpan tanpa photo. Silahkan ubah data untuk upload ulang photo</b>";
+                                                    }
                                                 }
-                                                echo"<html><head><title></title><meta http-equiv='refresh' content='1;URL=?act=InputPegawai&action=TAMBAH'></head><body></body></html>";
+                                                if(empty($gagalphoto)){
+                                                    echo"<html><head><title></title><meta http-equiv='refresh' content='1;URL=?act=InputPegawai&action=TAMBAH'></head><body></body></html>";
+                                                }
                                             } catch(mysqli_sql_exception $e) {
                                                 if($e->getCode()==1062){
                                                     echo "<b style='color:red'>Data pegawai sudah ada..!!!</b>";
@@ -648,11 +654,19 @@
                                                    mulai_kerja='$mulai_kerja',ms_kerja='$ms_kerja',indexins='$indexins',bpd='$bpd',rekening='$rekening',
                                                    stts_aktif='$stts_aktif',no_ktp='$no_ktp',wajibmasuk='$wajibmasuk',kode_kelompok='$kode_kelompok',
                                                    kode_resiko='$kode_resiko',kode_emergency='$kode_emergency' ".$ph." WHERE id='$id' "," pegawai ")){
-                                                    if(($photo<>"pages/pegawai/photo/")&&move_uploaded_file($_FILES['photo']['tmp_name'],$photo)){
-                                                        hapusBerkasLama("pages/pegawai/photo/",$photolama,"pegawai","photo");
+                                                    if($photo<>"pages/pegawai/photo/"){
+                                                        if(@move_uploaded_file($_FILES['photo']['tmp_name'],$photo)){
+                                                            hapusBerkasLama("pages/pegawai/photo/",$photolama,"pegawai","photo");
+                                                        }else{
+                                                            EditData(" pegawai "," photo='$photolama' WHERE id='$id' ");
+                                                            $gagalphoto = true;
+                                                            echo "<br/><b style='color:red'>Photo gagal diupload, photo lama tetap dipakai</b>";
+                                                        }
                                                     }
                                                 }
-                                                echo"<html><head><title></title><meta http-equiv='refresh' content='1;URL=?act=InputPegawai&action=UBAH&id=$id'></head><body></body></html>";
+                                                if(empty($gagalphoto)){
+                                                    echo"<html><head><title></title><meta http-equiv='refresh' content='1;URL=?act=InputPegawai&action=UBAH&id=$id'></head><body></body></html>";
+                                                }
                                             } catch(mysqli_sql_exception $e) {
                                                 echo "<b style='color:red'>Gagal mengubah</b>";
                                             }

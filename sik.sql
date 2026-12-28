@@ -24503,7 +24503,7 @@ CREATE TABLE `penilaian_awal_keperawatan_intensif_neonatus` (
   `keterangan_kondisi_psikologis` varchar(50) NOT NULL,
   `menerima_kondisi_bayi` enum('Menerima','Belum Menerima') NOT NULL,
   `bonding_ibu_bayi` enum('Sudah','Belum','Tidak Memungkinkan') NOT NULL,
-  `ibu_dirawat_di` enum('RS Ini','RS Lain','Tidak Dirawat') NOT NULL,
+  `ibu_dirawat_di` enum('Faskes Ini','Faskes Lain','Tidak Dirawat') NOT NULL,
   `hubungan_keluarga` enum('Baik','Tidak Baik') NOT NULL,
   `kebutuhan_spiritual` enum('Tidak Ada','Ada') NOT NULL,
   `keterangan_kebutuhan_spiritual` varchar(100) NOT NULL,
@@ -45990,7 +45990,7 @@ CREATE TABLE `tampjurnal` (
   KEY `nm_rek` (`nm_rek`),
   KEY `debet` (`debet`),
   KEY `kredit` (`kredit`),
-  KEY `kd_rek` (`kd_rek`)
+  CONSTRAINT `tampjurnal_ibfk_1` FOREIGN KEY (`kd_rek`) REFERENCES `rekening` (`kd_rek`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -46011,7 +46011,7 @@ DROP TABLE IF EXISTS `tampjurnal2`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `tampjurnal2` (
-  `kd_rek` char(15) NOT NULL,
+  `kd_rek` varchar(15) NOT NULL,
   `nm_rek` varchar(100) NOT NULL,
   `debet` double NOT NULL,
   `kredit` double NOT NULL,
@@ -46019,7 +46019,8 @@ CREATE TABLE `tampjurnal2` (
   KEY `nm_rek` (`nm_rek`),
   KEY `debet` (`debet`),
   KEY `kredit` (`kredit`),
-  KEY `kd_rek` (`kd_rek`)
+  KEY `kd_rek` (`kd_rek`),
+  CONSTRAINT `tampjurnal2_ibfk_1` FOREIGN KEY (`kd_rek`) REFERENCES `rekening` (`kd_rek`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -51606,4 +51607,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-28 13:54:50
+-- Dump completed on 2026-12-28 14:43:38

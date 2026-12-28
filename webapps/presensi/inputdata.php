@@ -93,7 +93,7 @@
                         $jam="CONCAT(CURRENT_DATE(),' $jam_masuk')";
                     }
                     
-                    $_sqlvalid        = "select id from rekap_presensi where id='$idpeg' and shift='$shift' and jam_datang like '%$hariini%'";
+                    $_sqlvalid        = "select id from rekap_presensi where id='$idpeg' and shift='$shift' and jam_datang between '$hariini 00:00:00' and '$hariini 23:59:59'";
                     $hasilvalid       = bukaquery($_sqlvalid);
                     @$barisvalid      = mysqli_fetch_array($hasilvalid);  
                     @$idvalid         = $barisvalid["id"];  
@@ -108,16 +108,17 @@
                             $image_base64="";
                         }
                         $file           = namaFileAcak("jpeg");
-                        if($image_base64!==""){
-                            file_put_contents($file, $image_base64);
-                        }
+                        $gagalfoto      = ($image_base64!=="")&&(@file_put_contents($file, $image_base64)===false);
                         $_sqlcek        = "select id, shift, jam_datang, jam_pulang, status, keterlambatan, durasi, photo from temporary_presensi where id='$idpeg'";
                         $hasilcek       = bukaquery($_sqlcek);
                         @$bariscek       = mysqli_fetch_array($hasilcek);  
                         @$idcek          = $bariscek["id"];         
                         
                         
-                        if(empty($idcek)){
+                        if($gagalfoto){
+                            echo "<font size='9'>Foto presensi gagal disimpan, silahkan ulangi</font>";
+                            echo"<html><head><title></title><meta http-equiv='refresh' content='3;URL=?page=Input'></head><body></body></html>";
+                        }elseif(empty($idcek)){
                             if($image_base64===""){
                                 echo "<font size='9'>Pilih shift dulu !!!!!!!</font>";
                             }else{
@@ -145,7 +146,7 @@
                             if(!empty($jampulang)){
                                  $jam2="CONCAT(CURRENT_DATE(),' $jampulang')";
                             }
-                            $masuk=getOne("select jam_datang from temporary_presensi where id='$idcek'");
+                            $masuk=$bariscek["jam_datang"];
                             $pulang="now()";
 
                             Ubah2(" temporary_presensi "," jam_pulang=NOW(),status=if(TIME_TO_SEC('$masuk')-TIME_TO_SEC($jam)>($toleransi*60),if(TIME_TO_SEC('$masuk')-TIME_TO_SEC($jam)>($terlambat1*60),if(TIME_TO_SEC('$masuk')-TIME_TO_SEC($jam)>($terlambat2*60),

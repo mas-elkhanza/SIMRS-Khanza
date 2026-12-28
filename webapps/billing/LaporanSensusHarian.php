@@ -92,7 +92,7 @@
                              <td width='10%'><center><font color='000000' size='2' face='Arial'>Tdk</font></center></td>
                           </tr>";
                   $_sql = "select kamar_inap.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,penjab.png_jawab,kamar.kelas,
-                           kamar_inap.kd_kamar,bangsal.nm_bangsal,kamar_inap.tgl_masuk,kamar_inap.stts_pulang,
+                           kamar_inap.kd_kamar,bangsal.nm_bangsal,kamar_inap.tgl_masuk,
                            kamar_inap.tgl_keluar,kamar_inap.stts_pulang,dokter.nm_dokter,(select count(rujuk_masuk.no_rawat) from rujuk_masuk where rujuk_masuk.no_rawat=kamar_inap.no_rawat) as rujukmasuk from kamar_inap inner join reg_periksa 
                            inner join pasien inner join kamar inner join bangsal inner join dokter inner join penjab 
                            on kamar_inap.no_rawat=reg_periksa.no_rawat and reg_periksa.no_rkm_medis=pasien.no_rkm_medis 
