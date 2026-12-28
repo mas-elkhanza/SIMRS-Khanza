@@ -1289,7 +1289,7 @@ private void MnDetailPiutangActionPerformed(java.awt.event.ActionEvent evt) {//G
             
             if(sukses==true){
                 if(!notagihan.equals("")){
-                    if(piutangdivalidasi==total){
+                    if(Math.round(piutangdivalidasi*100)==Math.round(total*100)){
                         Sequel.queryu("update penagihan_piutang set status='Sudah Dibayar' where no_tagihan=?",notagihan);
                     }else{
                         Sequel.queryu("update penagihan_piutang set status='Belum Lunas' where no_tagihan=?",notagihan);

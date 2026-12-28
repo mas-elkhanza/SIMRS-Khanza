@@ -714,7 +714,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
         }else if(tabMode.getRowCount()==0){
             JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
             kdrek.requestFocus();
-        }else if(ttldebet!=ttlkredit){
+        }else if(Math.round(ttldebet*100)!=Math.round(ttlkredit*100)){
             JOptionPane.showMessageDialog(null,"Maaf, Antara total debet dan total kredit harus balance...!!!!");
             kdrek.requestFocus();
         }else{

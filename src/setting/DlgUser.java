@@ -1738,16 +1738,16 @@ public class DlgUser extends javax.swing.JDialog {
                 case 1264 -> column.setPreferredWidth(140);
                 case 1265 -> column.setPreferredWidth(232);
                 case 1266 -> column.setPreferredWidth(175);
-                case 1267 -> column.setPreferredWidth(215);
+                case 1267 -> column.setPreferredWidth(223);
                 case 1268 -> column.setPreferredWidth(252);
                 case 1269 -> column.setPreferredWidth(213);
                 case 1270 -> column.setPreferredWidth(215);
-                case 1271 -> column.setPreferredWidth(247);
-                case 1272 -> column.setPreferredWidth(205);
-                case 1273 -> column.setPreferredWidth(207);
-                case 1274 -> column.setPreferredWidth(268);
-                case 1275 -> column.setPreferredWidth(207);
-                case 1276 -> column.setPreferredWidth(209);
+                case 1271 -> column.setPreferredWidth(240);
+                case 1272 -> column.setPreferredWidth(194);
+                case 1273 -> column.setPreferredWidth(195);
+                case 1274 -> column.setPreferredWidth(261);
+                case 1275 -> column.setPreferredWidth(194);
+                case 1276 -> column.setPreferredWidth(196);
                 default -> column.setPreferredWidth(133);
             }
         }
@@ -2178,7 +2178,8 @@ public class DlgUser extends javax.swing.JDialog {
                     "'false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false',"+
                     "'false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false',"+
                     "'false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false',"+
-                    "'false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false'","User")==true){
+                    "'false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false',"+
+                    "'false','false','false','false','false'","User")==true){
                 tabMode.addRow(new Object[]{
                     TKd.getText(),TNmUser.getText(),Jabatan.getText(),TPass.getText(),false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,
                     false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,

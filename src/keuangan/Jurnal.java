@@ -30,7 +30,7 @@ public class Jurnal {
             try {
                 rscek=pscek.executeQuery();
                 if(rscek.next()){
-                    if(rscek.getDouble("debet")==rscek.getDouble("kredit")){
+                    if(Math.round(rscek.getDouble("debet")*100)==Math.round(rscek.getDouble("kredit")*100)){
                         if(rscek.getInt("jml")>0){
                             nojur=Valid.autoNomer3("select ifnull(MAX(CONVERT(RIGHT(jurnal.no_jurnal,6),signed)),0) from jurnal where jurnal.tgl_jurnal='"+rscek.getString("tanggal")+"' ","JR"+rscek.getString("tanggal").replaceAll("-",""),6);
                             try {
@@ -108,7 +108,7 @@ public class Jurnal {
                                         try {
                                             rs=koneksi.prepareStatement("select sum(detailjurnal.debet),sum(detailjurnal.kredit) from detailjurnal where detailjurnal.no_jurnal='"+nojur+"'").executeQuery();
                                             while(rs.next()){
-                                                if(rs.getDouble(1)!=rs.getDouble(2)){
+                                                if(Math.round(rs.getDouble(1)*100)!=Math.round(rs.getDouble(2)*100)){
                                                     sukses=false;
                                                     System.out.println("Notif : Debet dan Kredit tidak sama");
                                                 }
