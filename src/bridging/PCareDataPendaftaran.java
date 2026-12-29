@@ -10791,6 +10791,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
                 ps.setString(1,TNoRw.getText());
                 rs=ps.executeQuery();
                 while(rs.next()){
+                    cal=Calendar.getInstance();
                     day=cal.get(Calendar.DAY_OF_WEEK);
                     switch (day) {
                         case 1:

@@ -454,6 +454,8 @@ public class DlgPilihDokter extends javax.swing.JDialog {
                     "where jadwal.hari_kerja=? and jadwal.kd_poli=? and dokter.kd_dokter like ? or "+
                     "jadwal.hari_kerja=? and jadwal.kd_poli=? and dokter.nm_dokter like ? group by dokter.kd_dokter order by dokter.nm_dokter "); 
             try{
+                cal=Calendar.getInstance();
+                day=cal.get(Calendar.DAY_OF_WEEK);
                 if(day==1){
                     hari="AKHAD";
                 }else if(day==2){

@@ -16,6 +16,7 @@ import fungsi.WarnaTable;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import javax.swing.table.DefaultTableModel;
@@ -1411,7 +1412,10 @@ private void BtnBatal3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
     private void tampil1(){
         Valid.tabelKosong(tabMode1);
         try{     
-            ResultSet rs=koneksi.createStatement().executeQuery("select reg_periksa.no_reg,reg_periksa.no_rkm_medis, "+
+            PreparedStatement ps=null;
+            ResultSet rs=null;
+            try {
+                ps=koneksi.prepareStatement("select reg_periksa.no_reg,reg_periksa.no_rkm_medis, "+
                    "pasien.nm_pasien,reg_periksa.no_rawat,dokter.nm_dokter,reg_periksa.jam_reg "+
                    "from reg_periksa inner join dokter inner join pasien inner join poliklinik "+
                    "on reg_periksa.kd_dokter=dokter.kd_dokter "+
@@ -1422,14 +1426,25 @@ private void BtnBatal3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                    "and dokter.nm_dokter='"+Dokter1.getText()+"' "+
                    "and stts='Belum' "+
                    "order by reg_periksa.jam_reg asc limit 10");
-            while(rs.next()){
-                String[] data={rs.getString(1),
-                               rs.getString(2),
-                               rs.getString(3),
-                               rs.getString(4),
-                               rs.getString(5),
-                               rs.getString(6)};
-                tabMode1.addRow(data);
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    String[] data={rs.getString(1),
+                                   rs.getString(2),
+                                   rs.getString(3),
+                                   rs.getString(4),
+                                   rs.getString(5),
+                                   rs.getString(6)};
+                    tabMode1.addRow(data);
+                }
+            } catch (Exception e) {
+                System.out.println("Notifikasi : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
             }
         }catch(SQLException e){
             System.out.println("Error : "+e);
@@ -1439,7 +1454,10 @@ private void BtnBatal3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
     private void tampil2(){
         Valid.tabelKosong(tabMode2);
         try{     
-            ResultSet rs=koneksi.createStatement().executeQuery("select reg_periksa.no_reg,reg_periksa.no_rkm_medis, "+
+            PreparedStatement ps=null;
+            ResultSet rs=null;
+            try {
+                ps=koneksi.prepareStatement("select reg_periksa.no_reg,reg_periksa.no_rkm_medis, "+
                    "pasien.nm_pasien,reg_periksa.no_rawat,dokter.nm_dokter,reg_periksa.jam_reg "+
                    "from reg_periksa inner join dokter inner join pasien inner join poliklinik "+
                    "on reg_periksa.kd_dokter=dokter.kd_dokter "+
@@ -1450,14 +1468,25 @@ private void BtnBatal3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                    "and dokter.nm_dokter='"+Dokter2.getText()+"' "+
                    "and stts='Belum' "+
                    "order by reg_periksa.jam_reg asc limit 10");
-            while(rs.next()){
-                String[] data={rs.getString(1),
-                               rs.getString(2),
-                               rs.getString(3),
-                               rs.getString(4),
-                               rs.getString(5),
-                               rs.getString(6)};
-                tabMode2.addRow(data);
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    String[] data={rs.getString(1),
+                                   rs.getString(2),
+                                   rs.getString(3),
+                                   rs.getString(4),
+                                   rs.getString(5),
+                                   rs.getString(6)};
+                    tabMode2.addRow(data);
+                }
+            } catch (Exception e) {
+                System.out.println("Notifikasi : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
             }
         }catch(SQLException e){
             System.out.println("Error : "+e);
@@ -1467,7 +1496,10 @@ private void BtnBatal3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
     private void tampil3(){
         Valid.tabelKosong(tabMode3);
         try{
-            ResultSet rs=koneksi.createStatement().executeQuery("select reg_periksa.no_reg,reg_periksa.no_rkm_medis, "+
+            PreparedStatement ps=null;
+            ResultSet rs=null;
+            try {
+                ps=koneksi.prepareStatement("select reg_periksa.no_reg,reg_periksa.no_rkm_medis, "+
                    "pasien.nm_pasien,reg_periksa.no_rawat,dokter.nm_dokter,reg_periksa.jam_reg "+
                    "from reg_periksa inner join dokter inner join pasien inner join poliklinik "+
                    "on reg_periksa.kd_dokter=dokter.kd_dokter "+
@@ -1478,14 +1510,25 @@ private void BtnBatal3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                    "and dokter.nm_dokter='"+Dokter3.getText()+"' "+
                    "and stts='Belum' "+
                    "order by reg_periksa.jam_reg asc limit 10");
-            while(rs.next()){
-                String[] data={rs.getString(1),
-                               rs.getString(2),
-                               rs.getString(3),
-                               rs.getString(4),
-                               rs.getString(5),
-                               rs.getString(6)};
-                tabMode3.addRow(data);
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    String[] data={rs.getString(1),
+                                   rs.getString(2),
+                                   rs.getString(3),
+                                   rs.getString(4),
+                                   rs.getString(5),
+                                   rs.getString(6)};
+                    tabMode3.addRow(data);
+                }
+            } catch (Exception e) {
+                System.out.println("Notifikasi : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
             }
         }catch(SQLException e){
             System.out.println("Error : "+e);
@@ -1502,13 +1545,27 @@ private void BtnBatal3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
     
     private  void isTampil(){
         try{
-            ResultSet rs=koneksi.createStatement().executeQuery("select teks, aktifkan, gambar from runtext");
-            while(rs.next()){
-                labelruntext.setText(rs.getString(1));
-                if(rs.getString(2).equals("Yes")){
-                    Blob blob = rs.getBlob(3);
-                    paneliklan.setBackgroundImage(new javax.swing.ImageIcon(blob.getBytes(1, (int) (blob.length()))));
-                    
+            PreparedStatement ps=null;
+            ResultSet rs=null;
+            try {
+                ps=koneksi.prepareStatement("select teks, aktifkan, gambar from runtext");
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    labelruntext.setText(rs.getString(1));
+                    if(rs.getString(2).equals("Yes")){
+                        Blob blob = rs.getBlob(3);
+                        paneliklan.setBackgroundImage(new javax.swing.ImageIcon(blob.getBytes(1, (int) (blob.length()))));
+                        
+                    }
+                }
+            } catch (Exception e) {
+                System.out.println("Notifikasi : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
                 }
             }
         }catch(SQLException e){

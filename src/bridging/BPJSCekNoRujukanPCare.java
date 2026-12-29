@@ -6884,6 +6884,8 @@ public final class BPJSCekNoRujukanPCare extends javax.swing.JDialog {
                         "select maping_dokter_dpjpvclaim.kd_dokter,maping_dokter_dpjpvclaim.kd_dokter_bpjs,maping_dokter_dpjpvclaim.nm_dokter_bpjs from maping_dokter_dpjpvclaim inner join jadwal "+
                         "on maping_dokter_dpjpvclaim.kd_dokter=jadwal.kd_dokter where jadwal.kd_poli=? and jadwal.hari_kerja=?");
                 try {
+                    cal=Calendar.getInstance();
+                    day=cal.get(Calendar.DAY_OF_WEEK);
                     if(day==1){
                         hari="AKHAD";
                     }else if(day==2){
@@ -7816,6 +7818,7 @@ public final class BPJSCekNoRujukanPCare extends javax.swing.JDialog {
             }
             
             try {
+                cal=Calendar.getInstance();
                 day=cal.get(Calendar.DAY_OF_WEEK);
                 switch (day) {
                     case 1:

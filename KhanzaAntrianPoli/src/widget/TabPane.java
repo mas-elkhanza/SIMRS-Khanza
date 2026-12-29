@@ -5,7 +5,7 @@
 package widget;
 
 import java.awt.Color;
-import widget.TabPane();
+import javax.swing.JTabbedPane;
 
 /**
  *

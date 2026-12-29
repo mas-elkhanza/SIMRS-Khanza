@@ -44,6 +44,7 @@ public class frmUtama extends javax.swing.JFrame {
     private  PreparedStatement ps,ps2,ps3;
     private  ResultSet rs,rs2,rs3;
     private  Calendar cal = Calendar.getInstance();
+    private  String tanggalreset="";
     private  int day = cal.get(Calendar.DAY_OF_WEEK);
     private  SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
     private  SimpleDateFormat tanggalFormat = new SimpleDateFormat("yyyy-MM-dd");
@@ -180,6 +181,10 @@ public class frmUtama extends javax.swing.JFrame {
     private javax.swing.JScrollPane jScrollPane1;
     // End of variables declaration//GEN-END:variables
     private void jam(){
+        date = new Date();
+        if(((date.getHours()*60)+date.getMinutes())>=61){
+            tanggalreset=tanggalFormat.format(date);
+        }
         ActionListener taskPerformer = new ActionListener(){
             private int nilai_jam;
             private int nilai_menit;
@@ -212,13 +217,15 @@ public class frmUtama extends javax.swing.JFrame {
                 jam = nol_jam + Integer.toString(nilai_jam);
                 menit = nol_menit + Integer.toString(nilai_menit);
                 detik = nol_detik + Integer.toString(nilai_detik);
-                if(jam.equals("01")&&menit.equals("01")&&detik.equals("01")){
+                if((((nilai_jam*60)+nilai_menit)>=61)&&(!tanggalreset.equals(tanggalFormat.format(now)))){
+                    tanggalreset=tanggalFormat.format(now);
                     TeksArea.setText("");
                     date = new Date();  
                     Tanggal1.setText(tanggalFormat.format(date)); 
                     Tanggal2.setText(tanggalFormat.format(date)); 
                 }
                 if(detik.equals("01")){
+                    cal=Calendar.getInstance();
                     day=cal.get(Calendar.DAY_OF_WEEK);
                     switch (day) {
                         case 1:

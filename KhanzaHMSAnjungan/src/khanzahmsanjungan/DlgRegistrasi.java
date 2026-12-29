@@ -23,6 +23,7 @@ import java.io.FileInputStream;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Properties;
@@ -898,6 +899,17 @@ public class DlgRegistrasi extends javax.swing.JDialog {
             }
         } catch (Exception e) {
             System.out.println("Notifikasi a : "+e);
+        } finally{
+            try {
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            } catch (SQLException e) {
+                System.out.println("Notifikasi : "+e);
+            }
         }
         LblKdPoli.setText(kodepoli);
         LblNamaPoli.setText(Sequel.cariIsi("select poliklinik.nm_poli from poliklinik where poliklinik.kd_poli=?", kodepoli));

@@ -424,12 +424,26 @@ public class DlgAntrian extends javax.swing.JDialog implements ActionListener{
     
     private  void isTampil(){
         try{
-            ResultSet rs=koneksi.createStatement().executeQuery("select teks, aktifkan, gambar from runtext");
-            while(rs.next()){
-                labelruntext.setText(rs.getString(1));
-                if(rs.getString(2).equals("Yes")){
-                    Blob blob = rs.getBlob(3);
-                    paneliklan.setBackgroundImage(new javax.swing.ImageIcon(blob.getBytes(1, (int) (blob.length()))));                    
+            PreparedStatement ps=null;
+            ResultSet rs=null;
+            try {
+                ps=koneksi.prepareStatement("select teks, aktifkan, gambar from runtext");
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    labelruntext.setText(rs.getString(1));
+                    if(rs.getString(2).equals("Yes")){
+                        Blob blob = rs.getBlob(3);
+                        paneliklan.setBackgroundImage(new javax.swing.ImageIcon(blob.getBytes(1, (int) (blob.length()))));                    
+                    }
+                }
+            } catch (Exception e) {
+                System.out.println("Notifikasi : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
                 }
             }
         }catch(SQLException e){

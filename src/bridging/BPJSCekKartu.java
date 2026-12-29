@@ -7800,6 +7800,7 @@ public final class BPJSCekKartu extends javax.swing.JDialog {
             }
             
             try {
+                cal=Calendar.getInstance();
                 day=cal.get(Calendar.DAY_OF_WEEK);
                 switch (day) {
                     case 1:

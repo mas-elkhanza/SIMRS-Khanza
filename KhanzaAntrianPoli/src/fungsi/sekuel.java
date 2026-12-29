@@ -198,13 +198,19 @@ public final class sekuel {
     }
 
     public void queryu(String qry){
-        try{            
+        try{
             ps=connect.prepareStatement(qry);
-            ps.executeUpdate(); 
-         }catch(Exception e){
+            try {
+                ps.executeUpdate();
+            } finally{
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+        }catch(Exception e){
             System.out.println("Pesan Error : "+e);
             JOptionPane.showMessageDialog(null,"Maaf, Query tidak bisa dijalankan...!!!!");
-         }
+        }
     }
     
     public void queryu(String qry,String parameter){

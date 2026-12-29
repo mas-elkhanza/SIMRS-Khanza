@@ -489,7 +489,7 @@ public class frmUtama extends javax.swing.JFrame {
                             //menampilkan riwayat pemeriksaan ralan
                             try {
                                 rs3=koneksi.prepareStatement(
-                                        "select pemeriksaan_ralan.suhu_tubuh,pemeriksaan_ralan.tensi, pemeriksaan_ralan.hasil, pemeriksaan_ralan.perkembangan "+
+                                        "select pemeriksaan_ralan.suhu_tubuh,pemeriksaan_ralan.tensi, pemeriksaan_ralan.pemeriksaan, pemeriksaan_ralan.penilaian "+
                                         "from pemeriksaan_ralan where pemeriksaan_ralan.no_rawat='"+rs2.getString("no_rawat")+"'").executeQuery();
                                 if(rs3.next()){
                                     htmlContent.append(
@@ -504,8 +504,8 @@ public class frmUtama extends javax.swing.JFrame {
                                                 "<td valign='top' width='10%' bgcolor='#FFFAFA'>Tanggal</td>"+
                                                 "<td valign='top' width='10%' bgcolor='#FFFAFA'>Suhu Badan</td>"+
                                                 "<td valign='top' width='10%' bgcolor='#FFFAFA'>Tensi</td>"+
-                                                "<td valign='top' width='32%' bgcolor='#FFFAFA'>Hasil Periksa</td>"+
-                                                "<td valign='top' width='33%' bgcolor='#FFFAFA'>Perkembangan</td>"+
+                                                "<td valign='top' width='32%' bgcolor='#FFFAFA'>Pemeriksaan</td>"+
+                                                "<td valign='top' width='33%' bgcolor='#FFFAFA'>Penilaian</td>"+
                                              "</tr>"
                                     );
                                     rs3.beforeFirst();
@@ -517,8 +517,8 @@ public class frmUtama extends javax.swing.JFrame {
                                                 "<td valign='top'>"+rs2.getString("tgl_registrasi")+"</td>"+
                                                 "<td valign='top'>"+rs3.getString("suhu_tubuh")+"</td>"+
                                                 "<td valign='top'>"+rs3.getString("tensi")+"</td>"+
-                                                "<td valign='top'>"+rs3.getString("hasil")+"</td>"+
-                                                "<td valign='top'>"+rs3.getString("perkembangan")+"</td>"+
+                                                "<td valign='top'>"+rs3.getString("pemeriksaan")+"</td>"+
+                                                "<td valign='top'>"+rs3.getString("penilaian")+"</td>"+
                                              "</tr>");                                        
                                         w++;
                                     }
@@ -538,7 +538,7 @@ public class frmUtama extends javax.swing.JFrame {
                             //menampilkan riwayat pemeriksaan ranap
                             try {
                                 rs3=koneksi.prepareStatement(
-                                        "select pemeriksaan_ranap.suhu_tubuh,pemeriksaan_ranap.tensi, pemeriksaan_ranap.hasil, pemeriksaan_ranap.perkembangan, "+
+                                        "select pemeriksaan_ranap.suhu_tubuh,pemeriksaan_ranap.tensi, pemeriksaan_ranap.pemeriksaan, pemeriksaan_ranap.penilaian, "+
                                         "pemeriksaan_ranap.tgl_perawatan,pemeriksaan_ranap.jam_rawat from pemeriksaan_ranap where pemeriksaan_ranap.no_rawat='"+rs2.getString("no_rawat")+"'").executeQuery();
                                 if(rs3.next()){
                                     htmlContent.append(
@@ -553,8 +553,8 @@ public class frmUtama extends javax.swing.JFrame {
                                                 "<td valign='top' width='15%' bgcolor='#FFFAFA'>Tanggal</td>"+
                                                 "<td valign='top' width='10%' bgcolor='#FFFAFA'>Suhu Badan</td>"+
                                                 "<td valign='top' width='10%' bgcolor='#FFFAFA'>Tensi</td>"+
-                                                "<td valign='top' width='30%' bgcolor='#FFFAFA'>Hasil Periksa</td>"+
-                                                "<td valign='top' width='30%' bgcolor='#FFFAFA'>Perkembangan</td>"+
+                                                "<td valign='top' width='30%' bgcolor='#FFFAFA'>Pemeriksaan</td>"+
+                                                "<td valign='top' width='30%' bgcolor='#FFFAFA'>Penilaian</td>"+
                                              "</tr>"
                                     );
                                     rs3.beforeFirst();
@@ -566,8 +566,8 @@ public class frmUtama extends javax.swing.JFrame {
                                                 "<td valign='top'>"+rs3.getString("tgl_perawatan")+" "+rs3.getString("jam_rawat")+"</td>"+
                                                 "<td valign='top'>"+rs3.getString("suhu_tubuh")+"</td>"+
                                                 "<td valign='top'>"+rs3.getString("tensi")+"</td>"+
-                                                "<td valign='top'>"+rs3.getString("hasil")+"</td>"+
-                                                "<td valign='top'>"+rs3.getString("perkembangan")+"</td>"+
+                                                "<td valign='top'>"+rs3.getString("pemeriksaan")+"</td>"+
+                                                "<td valign='top'>"+rs3.getString("penilaian")+"</td>"+
                                              "</tr>");                                        
                                         w++;
                                     }
