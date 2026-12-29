@@ -34,7 +34,7 @@
                             case "TAMBAH":
                                 try {
                                     Tambah(" set_lemburhb   ","'$tnj' "," Set lebur hari biasa ");
-                                    echo"<meta http-equiv='refresh' content='1;URL=?act=InputSetLemburHB&action=TAMBAH&tnj='$tnj'>";
+                                    echo"<meta http-equiv='refresh' content='1;URL=?act=InputSetLemburHB&action=TAMBAH&tnj=$tnj'>";
                                 } catch(mysqli_sql_exception $e) {
                                     if($e->getCode()==1062){
                                         echo "<b style='color:red'>Data tunjangan lembur sudah ada..!!!</b>";

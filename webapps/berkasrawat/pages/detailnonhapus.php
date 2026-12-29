@@ -41,7 +41,7 @@
                 @$png_jawab    = $baris["png_jawab"];
 
                 $dokumen       = "";
-                $urlDetail     = "?act=Detail2NonHapus&action=TAMBAH&iyem=".encrypt_decrypt("{\"no_rawat\":\"".validTeks($no_rawat)."\"}","e");
+                $urlDetail     = "?act=DetailNonHapus&action=TAMBAH&iyem=".encrypt_decrypt("{\"no_rawat\":\"".validTeks($no_rawat)."\"}","e");
 
                 echo "<input type=hidden name=no_rawat value=$no_rawat>
                       <input type=hidden name=action value=$action>";

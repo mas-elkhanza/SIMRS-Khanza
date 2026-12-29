@@ -60,7 +60,7 @@
                             case "TAMBAH":
                                 try {
                                     Tambah(" master_tindakan ","'0','$nama','$jm','$jns' "," Master Tindakan ");
-                                    echo"<meta http-equiv='refresh' content='1;URL=?act=DetailTindakanRj&action=TAMBAH&nama='$nama'>";
+                                    echo"<meta http-equiv='refresh' content='1;URL=?act=DetailTindakanRj&action=TAMBAH&nama=".str_replace(" ","_",$nama)."'>";
                                 } catch(mysqli_sql_exception $e) {
                                     if($e->getCode()==1062){
                                         echo "<b style='color:red'>Data tindakan sudah ada..!!!</b>";
@@ -72,7 +72,7 @@
                             case "UBAH":
                                 try {
                                     Ubah(" master_tindakan ","nama='$nama',jm='$jm',jns='$jns' WHERE id='$id'  "," Master Tindakan ");
-                                    echo"<html><head><title></title><meta http-equiv='refresh' content='2;URL=?act=DetailTindakanRj&action=TAMBAH&nama='$nama'></head><body></body></html>";
+                                    echo"<html><head><title></title><meta http-equiv='refresh' content='2;URL=?act=DetailTindakanRj&action=TAMBAH&nama=".str_replace(" ","_",$nama)."'></head><body></body></html>";
                                 } catch(mysqli_sql_exception $e) {
                                     echo "<b style='color:red'>Gagal mengubah</b>";
                                 }

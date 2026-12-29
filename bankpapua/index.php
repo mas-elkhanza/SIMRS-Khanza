@@ -140,7 +140,7 @@
                         if(empty($decode['no_nota'])) {
                             $errors[] = 'Nomor Nota Tidak Boleh Kosong';
                         }else{
-                            if(strpos($decode['no_nota'],"'")||strpos($decode['no_nota'],"\\")){
+                            if((strpos($decode['no_nota'],"'")!==false)||(strpos($decode['no_nota'],"\\")!==false)){
                                 $errors[] = 'Nomor Nota Tidak Sesuai Format';
                             }
                         }
@@ -148,7 +148,7 @@
                         if(empty($decode['referensi'])) {
                             $errors[] = 'Nomor Referensi Tidak Boleh Kosong';
                         }else{
-                            if(strpos($decode['referensi'],"'")||strpos($decode['referensi'],"\\")){
+                            if((strpos($decode['referensi'],"'")!==false)||(strpos($decode['referensi'],"\\")!==false)){
                                 $errors[] = 'Nomor Referensi Tidak Sesuai Format';
                             }
                         }

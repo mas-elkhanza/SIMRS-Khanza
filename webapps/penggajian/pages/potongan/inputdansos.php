@@ -35,7 +35,7 @@
                             case "TAMBAH":
                                 try {
                                     Tambah(" dansos "," '$dana ' "," Set/Pengaturan dana sosial ");
-                                    echo"<meta http-equiv='refresh' content='1;URL=?act=InputDansos&action=TAMBAH&dana='$dana'>";
+                                    echo"<meta http-equiv='refresh' content='1;URL=?act=InputDansos&action=TAMBAH&dana=$dana'>";
                                 } catch(mysqli_sql_exception $e) {
                                     if($e->getCode()==1062){
                                         echo "<b style='color:red'>Data dana sosial sudah ada..!!!</b>";

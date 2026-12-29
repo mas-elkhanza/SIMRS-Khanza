@@ -22,7 +22,7 @@
                             'error_description' => 'Bad client credentials'
                         );
                         http_response_code(401);
-                    }else if(strpos($decode['grant_type'],"'")||strpos($decode['grant_type'],"\\")){
+                    }else if((strpos($decode['grant_type'],"'")!==false)||(strpos($decode['grant_type'],"\\")!==false)){
                         $response = array(
                             'error' => 'invalid_client',
                             'error_description' => 'Bad client credentials'
@@ -34,7 +34,7 @@
                             'error_description' => 'Bad client credentials'
                         );
                         http_response_code(401);
-                    }else if(strpos($decode['username'],"'")||strpos($decode['username'],"\\")){
+                    }else if((strpos($decode['username'],"'")!==false)||(strpos($decode['username'],"\\")!==false)){
                         $response = array(
                             'error' => 'invalid_client',
                             'error_description' => 'Bad client credentials'
@@ -46,7 +46,7 @@
                             'error_description' => '401'
                         );
                         http_response_code(401);
-                    }else if(strpos($decode['password'],"'")||strpos($decode['password'],"\\")){
+                    }else if((strpos($decode['password'],"'")!==false)||(strpos($decode['password'],"\\")!==false)){
                         $response = array(
                             'error' => 'invalid_client',
                             'error_description' => 'Bad client credentials'
@@ -58,7 +58,7 @@
                             'error_description' => 'Bad client credentials'
                         );
                         http_response_code(401);
-                    }else if(strpos($decode['client_id'],"'")||strpos($decode['client_id'],"\\")){
+                    }else if((strpos($decode['client_id'],"'")!==false)||(strpos($decode['client_id'],"\\")!==false)){
                         $response = array(
                             'error' => 'invalid_client',
                             'error_description' => 'Bad client credentials'
@@ -70,7 +70,7 @@
                             'error_description' => 'Bad client credentials'
                         );
                         http_response_code(401);
-                    }else if(strpos($decode['client_secret'],"'")||strpos($decode['client_secret'],"\\")){
+                    }else if((strpos($decode['client_secret'],"'")!==false)||(strpos($decode['client_secret'],"\\")!==false)){
                         $response = array(
                             'error' => 'invalid_client',
                             'error_description' => 'Bad client credentials'
@@ -229,7 +229,7 @@
                                                     'error_description' => 'Error rmNo'
                                                 );
                                                 http_response_code(401);
-                                            }else if(strpos($decode['rmNo'],"'")||strpos($decode['rmNo'],"\\")){
+                                            }else if((strpos($decode['rmNo'],"'")!==false)||(strpos($decode['rmNo'],"\\")!==false)){
                                                 $response = array(
                                                     'error' => 'invalid_parameter',
                                                     'error_description' => 'Error rmNo'
@@ -410,7 +410,7 @@
                                                 'error_description' => 'Error rmNo'
                                             );
                                             http_response_code(401);
-                                        }else if(strpos($decode['rmNo'],"'")||strpos($decode['rmNo'],"\\")){
+                                        }else if((strpos($decode['rmNo'],"'")!==false)||(strpos($decode['rmNo'],"\\")!==false)){
                                             $response = array(
                                                 'error' => 'invalid_parameter',
                                                 'error_description' => 'Error rmNo'
@@ -422,7 +422,7 @@
                                                 'error_description' => 'Error rmNo'
                                             );
                                             http_response_code(401);
-                                        }else if(strpos($decode['pasienName'],"'")||strpos($decode['pasienName'],"\\")){
+                                        }else if((strpos($decode['pasienName'],"'")!==false)||(strpos($decode['pasienName'],"\\")!==false)){
                                             $response = array(
                                                 'error' => 'invalid_parameter',
                                                 'error_description' => 'Error pasienName'
@@ -530,25 +530,25 @@
                                                 'error_description' => 'Error timeStamp'
                                             );
                                             http_response_code(401);
-                                        }else if(strpos($decode['timeStamp'],"'")||strpos($decode['timeStamp'],"\\")){
+                                        }else if((strpos($decode['timeStamp'],"'")!==false)||(strpos($decode['timeStamp'],"\\")!==false)){
                                             $response = array(
                                                 'error' => 'invalid_parameter',
                                                 'error_description' => 'Error timeStamp'
                                             );
                                             http_response_code(401);
-                                        }else if(strpos($decode['additional1'],"'")||strpos($decode['additional1'],"\\")){
+                                        }else if((strpos($decode['additional1'],"'")!==false)||(strpos($decode['additional1'],"\\")!==false)){
                                             $response = array(
                                                 'error' => 'invalid_parameter',
                                                 'error_description' => 'Error additional1'
                                             );
                                             http_response_code(401);
-                                        }else if(strpos($decode['additional2'],"'")||strpos($decode['additional2'],"\\")){
+                                        }else if((strpos($decode['additional2'],"'")!==false)||(strpos($decode['additional2'],"\\")!==false)){
                                             $response = array(
                                                 'error' => 'invalid_parameter',
                                                 'error_description' => 'Error additional2'
                                             );
                                             http_response_code(401);
-                                        }else if(strpos($decode['additional3'],"'")||strpos($decode['additional3'],"\\")){
+                                        }else if((strpos($decode['additional3'],"'")!==false)||(strpos($decode['additional3'],"\\")!==false)){
                                             $response = array(
                                                 'error' => 'invalid_parameter',
                                                 'error_description' => 'Error additional3'
@@ -722,7 +722,7 @@
                                                 'error_description' => 'Error timeStamp'
                                             );
                                             http_response_code(401);
-                                        }else if(strpos($decode['timeStamp'],"'")||strpos($decode['timeStamp'],"\\")){
+                                        }else if((strpos($decode['timeStamp'],"'")!==false)||(strpos($decode['timeStamp'],"\\")!==false)){
                                             $response = array(
                                                 'error' => 'invalid_parameter',
                                                 'error_description' => 'Error timeStamp'
@@ -873,7 +873,7 @@
                                                 'error_description' => 'Error rmNo'
                                             );
                                             http_response_code(401);
-                                        }else if(strpos($decode['rmNo'],"'")||strpos($decode['rmNo'],"\\")){
+                                        }else if((strpos($decode['rmNo'],"'")!==false)||(strpos($decode['rmNo'],"\\")!==false)){
                                             $response = array(
                                                 'error' => 'invalid_parameter',
                                                 'error_description' => 'Error rmNo'
@@ -885,7 +885,7 @@
                                                 'error_description' => 'Error rmNo'
                                             );
                                             http_response_code(401);
-                                        }else if(strpos($decode['pasienName'],"'")||strpos($decode['pasienName'],"\\")){
+                                        }else if((strpos($decode['pasienName'],"'")!==false)||(strpos($decode['pasienName'],"\\")!==false)){
                                             $response = array(
                                                 'error' => 'invalid_parameter',
                                                 'error_description' => 'Error pasienName'
@@ -1041,25 +1041,25 @@
                                                 'error_description' => 'Error timeStamp'
                                             );
                                             http_response_code(401);
-                                        }else if(strpos($decode['timeStamp'],"'")||strpos($decode['timeStamp'],"\\")){
+                                        }else if((strpos($decode['timeStamp'],"'")!==false)||(strpos($decode['timeStamp'],"\\")!==false)){
                                             $response = array(
                                                 'error' => 'invalid_parameter',
                                                 'error_description' => 'Error timeStamp'
                                             );
                                             http_response_code(401);
-                                        }else if(strpos($decode['additional1'],"'")||strpos($decode['additional1'],"\\")){
+                                        }else if((strpos($decode['additional1'],"'")!==false)||(strpos($decode['additional1'],"\\")!==false)){
                                             $response = array(
                                                 'error' => 'invalid_parameter',
                                                 'error_description' => 'Error additional1'
                                             );
                                             http_response_code(401);
-                                        }else if(strpos($decode['additional2'],"'")||strpos($decode['additional2'],"\\")){
+                                        }else if((strpos($decode['additional2'],"'")!==false)||(strpos($decode['additional2'],"\\")!==false)){
                                             $response = array(
                                                 'error' => 'invalid_parameter',
                                                 'error_description' => 'Error additional2'
                                             );
                                             http_response_code(401);
-                                        }else if(strpos($decode['additional3'],"'")||strpos($decode['additional3'],"\\")){
+                                        }else if((strpos($decode['additional3'],"'")!==false)||(strpos($decode['additional3'],"\\")!==false)){
                                             $response = array(
                                                 'error' => 'invalid_parameter',
                                                 'error_description' => 'Error additional3'

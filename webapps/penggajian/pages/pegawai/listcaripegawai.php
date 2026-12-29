@@ -244,7 +244,18 @@
             $aksi=isset($_GET['action'])?$_GET['action']:NULL;
             if ($aksi=="HAPUS") {
                 try {
-                    Hapus(" pegawai "," id ='".validTeks(isset($_GET['id'])?$_GET['id']:"")."' ","?act=ListCariPegawai");
+                    $idhapus     = validTeks(isset($_GET['id'])?$_GET['id']:"");
+                    $photohapus  = getOne("select pegawai.photo from pegawai where pegawai.id='$idhapus'");
+                    $berkashapus = array();
+                    $hasilberkas = bukaquery("select berkas_pegawai.berkas from berkas_pegawai inner join pegawai on berkas_pegawai.nik=pegawai.nik where pegawai.id='$idhapus'");
+                    while($barisberkas = mysqli_fetch_array($hasilberkas)){
+                        $berkashapus[] = $barisberkas[0];
+                    }
+                    Hapus(" pegawai "," id ='$idhapus' ","?act=ListCariPegawai");
+                    hapusBerkasLama("pages/pegawai/photo/",$photohapus,"pegawai","photo");
+                    foreach($berkashapus as $berkas){
+                        hapusBerkasLama("pages/berkaspegawai/berkas/",$berkas,"berkas_pegawai","berkas");
+                    }
                 } catch(mysqli_sql_exception $e) {
                     echo "<b style='color:red'>Gagal menghapus</b>";
                 }

@@ -71,7 +71,7 @@
                                         )
                                     );
                                     http_response_code(201);
-                                }else if(strpos($decode['kodepoli'],"'")||strpos($decode['kodepoli'],"\\")){
+                                }else if((strpos($decode['kodepoli'],"'")!==false)||(strpos($decode['kodepoli'],"\\")!==false)){
                                     $response = array(
                                         'metadata' => array(
                                             'message' => 'Poli tidak ditemukan',
@@ -87,7 +87,7 @@
                                         )
                                     );
                                     http_response_code(201);
-                                }else if(strpos($decode['kodedokter'],"'")||strpos($decode['kodedokter'],"\\")){
+                                }else if((strpos($decode['kodedokter'],"'")!==false)||(strpos($decode['kodedokter'],"\\")!==false)){
                                     $response = array(
                                         'metadata' => array(
                                             'message' => 'Dokter tidak ditemukan',
@@ -127,7 +127,7 @@
                                         )
                                     );
                                     http_response_code(201);
-                                }else if(strpos($decode['jampraktek'],"'")||strpos($decode['jampraktek'],"\\")){
+                                }else if((strpos($decode['jampraktek'],"'")!==false)||(strpos($decode['jampraktek'],"\\")!==false)){
                                     $response = array(
                                         'metadata' => array(
                                             'message' => 'Jam Praktek tidak ditemukan',
@@ -271,7 +271,7 @@
                                         )
                                     );
                                     http_response_code(201);
-                                }else if(strpos($decode['nohp'],"'")||strpos($decode['nohp'],"\\")){
+                                }else if((strpos($decode['nohp'],"'")!==false)||(strpos($decode['nohp'],"\\")!==false)){
                                     $response = array(
                                         'metadata' => array(
                                             'message' => 'Format No.HP salah',
@@ -287,7 +287,7 @@
                                         )
                                     );
                                     http_response_code(201);
-                                }else if(strpos($decode['kodepoli'],"'")||strpos($decode['kodepoli'],"\\")){
+                                }else if((strpos($decode['kodepoli'],"'")!==false)||(strpos($decode['kodepoli'],"\\")!==false)){
                                     $response = array(
                                         'metadata' => array(
                                             'message' => 'Poli tidak ditemukan',
@@ -303,7 +303,7 @@
                                         )
                                     );
                                     http_response_code(201);
-                                }else if(strpos($decode['kodedokter'],"'")||strpos($decode['kodedokter'],"\\")){
+                                }else if((strpos($decode['kodedokter'],"'")!==false)||(strpos($decode['kodedokter'],"\\")!==false)){
                                     $response = array(
                                         'metadata' => array(
                                             'message' => 'Dokter tidak ditemukan',
@@ -343,7 +343,7 @@
                                         )
                                     );
                                     http_response_code(201);
-                                }else if(strpos($decode['jampraktek'],"'")||strpos($decode['jampraktek'],"\\")){
+                                }else if((strpos($decode['jampraktek'],"'")!==false)||(strpos($decode['jampraktek'],"\\")!==false)){
                                     $response = array(
                                         'metadata' => array(
                                             'message' => 'Jam Praktek tidak ditemukan',
@@ -359,7 +359,7 @@
                                         )
                                     );
                                     http_response_code(201);
-                                }else if(strpos($decode['jeniskunjungan'],"'")||strpos($decode['jeniskunjungan'],"\\")){
+                                }else if((strpos($decode['jeniskunjungan'],"'")!==false)||(strpos($decode['jeniskunjungan'],"\\")!==false)){
                                     $response = array(
                                         'metadata' => array(
                                             'message' => 'Jenis Kunjungan tidak ditemukan',
@@ -391,7 +391,7 @@
                                         )
                                     );
                                     http_response_code(201);
-                                }else if(strpos($decode['nomorreferensi'],"'")||strpos($decode['nomorreferensi'],"\\")){
+                                }else if((strpos($decode['nomorreferensi'],"'")!==false)||(strpos($decode['nomorreferensi'],"\\")!==false)){
                                     $response = array(
                                         'metadata' => array(
                                             'message' => 'Nomor Referensi tidak sesuai format',
@@ -472,7 +472,7 @@
                                                     );
                                                     http_response_code(201);
                                                 }else */
-                                                if(strpos($decode['norm'],"'")||strpos($decode['norm'],"\\")){
+                                                if((strpos($decode['norm'],"'")!==false)||(strpos($decode['norm'],"\\")!==false)){
                                                     $response = array(
                                                         'metadata' => array(
                                                             'message' => 'Format No.RM salah',
@@ -569,6 +569,7 @@
                                                                         $no_rawat        = str_replace("-","/",validTeks4($decode['tanggalperiksa'],20)."/").sprintf("%06s", $max);
                                                                         $query = bukaquery2("insert into reg_periksa values('$noReg', '$no_rawat', '".validTeks4($decode['tanggalperiksa'],20)."','".$jadwal['jam_mulai']."', '$kddokter', '$datapeserta[no_rkm_medis]', '$kdpoli', '$datapeserta[namakeluarga]', '$datapeserta[alamatpj], $datapeserta[kelurahanpj], $datapeserta[kecamatanpj], $datapeserta[kabupatenpj], $datapeserta[propinsipj]', '$datapeserta[keluarga]', '".getOne2("select registrasilama from poliklinik where kd_poli='$kdpoli'")."', 'Belum','".str_replace("0","Lama",str_replace("1","Baru",$statusdaftar))."','Ralan', '".CARABAYAR."', '$umur','$sttsumur','Belum Bayar', '$statuspoli')");
                                                                         if ($query) {
+                                                                            bukaquery2("update referensi_mobilejkn_bpjs set no_rawat='$no_rawat' where nobooking='$nobooking'");
                                                                             $response = array(
                                                                                 'response' => array(
                                                                                     'nomorantrean' => $kdpoli."-".$noReg,
@@ -642,7 +643,7 @@
                                         )
                                     );
                                     http_response_code(201);
-                                }else if(strpos($decode['kodebooking'],"'")||strpos($decode['kodebooking'],"\\")){
+                                }else if((strpos($decode['kodebooking'],"'")!==false)||(strpos($decode['kodebooking'],"\\")!==false)){
                                     $response = array(
                                         'metadata' => array(
                                             'message' => 'Format Kode Booking salah',
@@ -755,7 +756,7 @@
                                         )
                                     );
                                     http_response_code(201);
-                                }else if(strpos($decode['kodebooking'],"'")||strpos($decode['kodebooking'],"\\")){
+                                }else if((strpos($decode['kodebooking'],"'")!==false)||(strpos($decode['kodebooking'],"\\")!==false)){
                                     $response = array(
                                         'metadata' => array(
                                             'message' => 'Format Kode Booking salah',
@@ -771,7 +772,7 @@
                                         )
                                     );
                                     http_response_code(201);
-                                }else if(strpos($decode['keterangan'],"'")||strpos($decode['keterangan'],"\\")){
+                                }else if((strpos($decode['keterangan'],"'")!==false)||(strpos($decode['keterangan'],"\\")!==false)){
                                     $response = array(
                                         'metadata' => array(
                                             'message' => 'Format Keterangan salah',
@@ -815,16 +816,17 @@
                                             );
                                             http_response_code(201);
                                         }else if($booking['status']=='Belum'){
-                                            $update        = bukaquery2("update referensi_mobilejkn_bpjs set status='Batal',validasi=now() where nobooking='".validTeks4($decode['kodebooking'],25)."'");
+                                            $keterangan    = validTeks4($decode['keterangan'],50);
                                             $batal         = bukaquery2("delete from reg_periksa where no_rawat='".$booking['no_rawat']."'");
                                             if($batal){
+                                                bukaquery2("update referensi_mobilejkn_bpjs set status='Batal',validasi=now() where nobooking='".validTeks4($decode['kodebooking'],25)."'");
                                                 $response = array(
                                                     'metadata' => array(
                                                         'message' => 'Ok',
                                                         'code' => 200
                                                     )
                                                 );
-                                                bukaquery2("insert into referensi_mobilejkn_bpjs_batal values('$booking[norm]','$booking[no_rawat]','$booking[nomorreferensi]',now(),'".validTeks4($decode['keterangan'],50)."','Belum','$booking[nobooking]')");
+                                                bukaquery2("insert into referensi_mobilejkn_bpjs_batal values('$booking[norm]','$booking[no_rawat]','$booking[nomorreferensi]',now(),'$keterangan','Belum','$booking[nobooking]')");
                                                 http_response_code(200);
                                             }else{
                                                 $response = array(
@@ -850,7 +852,7 @@
                                         )
                                     );
                                     http_response_code(201);
-                                }else if(strpos($decode['kodebooking'],"'")||strpos($decode['kodebooking'],"\\")){
+                                }else if((strpos($decode['kodebooking'],"'")!==false)||(strpos($decode['kodebooking'],"\\")!==false)){
                                     $response = array(
                                         'metadata' => array(
                                             'message' => 'Format Kode Booking salah',
@@ -1193,7 +1195,7 @@
                                         )
                                     );
                                     http_response_code(201);
-                                }else if(strpos($decode['nama'],"'")||strpos($decode['nama'],"\\")){
+                                }else if((strpos($decode['nama'],"'")!==false)||(strpos($decode['nama'],"\\")!==false)){
                                     $response = array(
                                         'metadata' => array(
                                             'message' => 'Format Nama salah',
@@ -1209,7 +1211,7 @@
                                         )
                                     );
                                     http_response_code(201);
-                                }else if(strpos($decode['jeniskelamin'],"'")||strpos($decode['jeniskelamin'],"\\")){
+                                }else if((strpos($decode['jeniskelamin'],"'")!==false)||(strpos($decode['jeniskelamin'],"\\")!==false)){
                                     $response = array(
                                         'metadata' => array(
                                             'message' => 'Jenis Kelamin tidak ditemukan',
@@ -1257,7 +1259,7 @@
                                         )
                                     );
                                     http_response_code(201);
-                                }else if(strpos($decode['nohp'],"'")||strpos($decode['nohp'],"\\")){
+                                }else if((strpos($decode['nohp'],"'")!==false)||(strpos($decode['nohp'],"\\")!==false)){
                                     $response = array(
                                         'metadata' => array(
                                             'message' => 'Format No.HP salah',
@@ -1273,7 +1275,7 @@
                                         )
                                     );
                                     http_response_code(201);
-                                }else if(strpos($decode['alamat'],"'")||strpos($decode['alamat'],"\\")){
+                                }else if((strpos($decode['alamat'],"'")!==false)||(strpos($decode['alamat'],"\\")!==false)){
                                     $response = array(
                                         'metadata' => array(
                                             'message' => 'Format Alamat salah',
@@ -1289,7 +1291,7 @@
                                         )
                                     );
                                     http_response_code(201);
-                                }else if(strpos($decode['kodeprop'],"'")||strpos($decode['kodeprop'],"\\")){
+                                }else if((strpos($decode['kodeprop'],"'")!==false)||(strpos($decode['kodeprop'],"\\")!==false)){
                                     $response = array(
                                         'metadata' => array(
                                             'message' => 'Format Kode Propinsi salah',
@@ -1305,7 +1307,7 @@
                                         )
                                     );
                                     http_response_code(201);
-                                }else if(strpos($decode['namaprop'],"'")||strpos($decode['namaprop'],"\\")){
+                                }else if((strpos($decode['namaprop'],"'")!==false)||(strpos($decode['namaprop'],"\\")!==false)){
                                     $response = array(
                                         'metadata' => array(
                                             'message' => 'Format Nama Propinsi salah',
@@ -1321,7 +1323,7 @@
                                         )
                                     );
                                     http_response_code(201);
-                                }else if(strpos($decode['kodedati2'],"'")||strpos($decode['kodedati2'],"\\")){
+                                }else if((strpos($decode['kodedati2'],"'")!==false)||(strpos($decode['kodedati2'],"\\")!==false)){
                                     $response = array(
                                         'metadata' => array(
                                             'message' => 'Format Kode Dati II salah',
@@ -1337,7 +1339,7 @@
                                         )
                                     );
                                     http_response_code(201);
-                                }else if(strpos($decode['namadati2'],"'")||strpos($decode['namadati2'],"\\")){
+                                }else if((strpos($decode['namadati2'],"'")!==false)||(strpos($decode['namadati2'],"\\")!==false)){
                                     $response = array(
                                         'metadata' => array(
                                             'message' => 'Format Nama Dati II salah',
@@ -1353,7 +1355,7 @@
                                         )
                                     );
                                     http_response_code(201);
-                                }else if(strpos($decode['kodekec'],"'")||strpos($decode['kodekec'],"\\")){
+                                }else if((strpos($decode['kodekec'],"'")!==false)||(strpos($decode['kodekec'],"\\")!==false)){
                                     $response = array(
                                         'metadata' => array(
                                             'message' => 'Format Kode Kecamatan salah',
@@ -1369,7 +1371,7 @@
                                         )
                                     );
                                     http_response_code(201);
-                                }else if(strpos($decode['namakec'],"'")||strpos($decode['namakec'],"\\")){
+                                }else if((strpos($decode['namakec'],"'")!==false)||(strpos($decode['namakec'],"\\")!==false)){
                                     $response = array(
                                         'metadata' => array(
                                             'message' => 'Format Nama Kecamatan salah',
@@ -1385,7 +1387,7 @@
                                         )
                                     );
                                     http_response_code(201);
-                                }else if(strpos($decode['kodekel'],"'")||strpos($decode['kodekel'],"\\")){
+                                }else if((strpos($decode['kodekel'],"'")!==false)||(strpos($decode['kodekel'],"\\")!==false)){
                                     $response = array(
                                         'metadata' => array(
                                             'message' => 'Format Kode Kelurahan salah',
@@ -1401,7 +1403,7 @@
                                         )
                                     );
                                     http_response_code(201);
-                                }else if(strpos($decode['namakel'],"'")||strpos($decode['namakel'],"\\")){
+                                }else if((strpos($decode['namakel'],"'")!==false)||(strpos($decode['namakel'],"\\")!==false)){
                                     $response = array(
                                         'metadata' => array(
                                             'message' => 'Format Nama Kelurahan salah',
@@ -1417,7 +1419,7 @@
                                         )
                                     );
                                     http_response_code(201);
-                                }else if(strpos($decode['rw'],"'")||strpos($decode['rw'],"\\")){
+                                }else if((strpos($decode['rw'],"'")!==false)||(strpos($decode['rw'],"\\")!==false)){
                                     $response = array(
                                         'metadata' => array(
                                             'message' => 'Format RW salah',
@@ -1433,7 +1435,7 @@
                                         )
                                     );
                                     http_response_code(201);
-                                }else if(strpos($decode['rt'],"'")||strpos($decode['rt'],"\\")){
+                                }else if((strpos($decode['rt'],"'")!==false)||(strpos($decode['rt'],"\\")!==false)){
                                     $response = array(
                                         'metadata' => array(
                                             'message' => 'Format RT salah',
@@ -1516,7 +1518,9 @@
                                         bukaquery3("insert ignore into kabupaten values('0','".validTeks4($decode['namadati2'],30)."')");
                                         bukaquery3("insert ignore into propinsi values('0','".validTeks4($decode['namaprop'],30)."')");
 
-                                        $query = bukaquery2("insert into pasien values('$norm','".validTeks4($decode['nama'],60)."','".validTeks4($decode['nik'],20)."','".validTeks4($decode['jeniskelamin'],20)."','-','".validTeks4($decode['tanggallahir'],20)."','-','".validTeks4($decode['alamat'],100)."','-','-','JOMBLO','-',current_date(),'".validTeks4($decode['nohp'],20)."','0','-','SAUDARA','-','".CARABAYAR."','".validTeks4($decode['nomorkartu'],20)."','".getOne2("select kelurahan.kd_kel from kelurahan where kelurahan.nm_kel='".validTeks4($decode['namakel'],30)."'")."','".getOne2("select kecamatan.kd_kec from kecamatan where kecamatan.nm_kec='".validTeks4($decode['namakec'],30)."'")."','".getOne2("select kabupaten.kd_kab from kabupaten where kabupaten.nm_kab='".validTeks4($decode['namadati2'],30)."'")."','-','".validTeks4($decode['alamat'],100)."','".validTeks4($decode['namakel'],30)."','".validTeks4($decode['namakec'],30)."','".validTeks4($decode['namadati2'],30)."','-','1','1','1','-','-','".getOne2("select propinsi.kd_prop from propinsi where propinsi.nm_prop='".validTeks4($decode['namaprop'],30)."'")."','".validTeks4($decode['namaprop'],30)."')");
+                                        $tgllahir = validTeks4($decode['tanggallahir'],20);
+                                        $umur     = "CONCAT(CONCAT(CONCAT(TIMESTAMPDIFF(YEAR, '$tgllahir', CURDATE()), ' Th '),CONCAT(TIMESTAMPDIFF(MONTH, '$tgllahir', CURDATE()) - ((TIMESTAMPDIFF(MONTH, '$tgllahir', CURDATE()) div 12) * 12), ' Bl ')),CONCAT(TIMESTAMPDIFF(DAY, DATE_ADD(DATE_ADD('$tgllahir',INTERVAL TIMESTAMPDIFF(YEAR, '$tgllahir', CURDATE()) YEAR), INTERVAL TIMESTAMPDIFF(MONTH, '$tgllahir', CURDATE()) - ((TIMESTAMPDIFF(MONTH, '$tgllahir', CURDATE()) div 12) * 12) MONTH), CURDATE()), ' Hr'))";
+                                        $query = bukaquery2("insert into pasien values('$norm','".validTeks4($decode['nama'],40)."','".validTeks4($decode['nik'],20)."','".validTeks4($decode['jeniskelamin'],20)."','-','$tgllahir','-','".validTeks4($decode['alamat'],100)."','-','-','JOMBLO','-',current_date(),'".validTeks4($decode['nohp'],20)."',$umur,'-','SAUDARA','-','".CARABAYAR."','".validTeks4($decode['nomorkartu'],20)."','".getOne2("select kelurahan.kd_kel from kelurahan where kelurahan.nm_kel='".validTeks4($decode['namakel'],30)."'")."','".getOne2("select kecamatan.kd_kec from kecamatan where kecamatan.nm_kec='".validTeks4($decode['namakec'],30)."'")."','".getOne2("select kabupaten.kd_kab from kabupaten where kabupaten.nm_kab='".validTeks4($decode['namadati2'],30)."'")."','-','".validTeks4($decode['alamat'],100)."','".validTeks4($decode['namakel'],30)."','".validTeks4($decode['namakec'],30)."','".validTeks4($decode['namadati2'],30)."','-','1','1','1','-','-','".getOne2("select propinsi.kd_prop from propinsi where propinsi.nm_prop='".validTeks4($decode['namaprop'],30)."'")."','".validTeks4($decode['namaprop'],30)."')");
                                         if ($query) {
                                             $response = array(
                                                 'response' => array(
@@ -1553,7 +1557,7 @@
                                         )
                                     );
                                     http_response_code(201);
-                                }else if(strpos($decode['kodebooking'],"'")||strpos($decode['kodebooking'],"\\")){
+                                }else if((strpos($decode['kodebooking'],"'")!==false)||(strpos($decode['kodebooking'],"\\")!==false)){
                                     $response = array(
                                         'metadata' => array(
                                             'message' => 'Format Kode Booking salah',
@@ -1635,7 +1639,7 @@
                                         )
                                     );
                                     http_response_code(201);
-                                }else if(strpos($decode['kodebooking'],"'")||strpos($decode['kodebooking'],"\\")){
+                                }else if((strpos($decode['kodebooking'],"'")!==false)||(strpos($decode['kodebooking'],"\\")!==false)){
                                     $response = array(
                                         'metadata' => array(
                                             'message' => 'Format Kode Booking salah',

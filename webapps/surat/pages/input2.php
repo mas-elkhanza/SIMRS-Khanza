@@ -278,7 +278,7 @@
                                                         echo "<b style='color:red'>Gagal menyimpan berkas, silahkan ulangi</b>";
                                                     }
                                                 }
-                                                echo"<meta http-equiv='refresh' content='1;URL=?act=Input&action=TAMBAH'>";
+                                                echo"<meta http-equiv='refresh' content='1;URL=?act=Input2&action=TAMBAH'>";
                                             } catch(mysqli_sql_exception $e) {
                                                 if($e->getCode()==1062){
                                                     echo "<b style='color:red'>Nomor surat sudah ada..!!!</b>";

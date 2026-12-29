@@ -34,7 +34,7 @@
                             case "TAMBAH":
                                 try {
                                     Tambah(" set_jgmlm ","'$tnj' "," Set Jaga Malam ");
-                                    echo"<meta http-equiv='refresh' content='1;URL=?act=InputSetJagaMalam&action=TAMBAH&tnj='$tnj'>";
+                                    echo"<meta http-equiv='refresh' content='1;URL=?act=InputSetJagaMalam&action=TAMBAH&tnj=$tnj'>";
                                 } catch(mysqli_sql_exception $e) {
                                     if($e->getCode()==1062){
                                         echo "<b style='color:red'>Data tunjangan jaga malam sudah ada..!!!</b>";

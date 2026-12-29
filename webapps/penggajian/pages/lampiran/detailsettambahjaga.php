@@ -52,7 +52,7 @@
                             case "TAMBAH":
                                 try {
                                     Tambah(" set_jgtambah  ","'$tnj','$pendidikan' "," Set tambah jaga ");
-                                    echo"<meta http-equiv='refresh' content='1;URL=?act=InputSetTambahJaga&action=TAMBAH&pendidikan='$pendidikan'>";
+                                    echo"<meta http-equiv='refresh' content='1;URL=?act=InputSetTambahJaga&action=TAMBAH&pendidikan=".urlencode($pendidikan)."'>";
                                 } catch(mysqli_sql_exception $e) {
                                     if($e->getCode()==1062){
                                         echo "<b style='color:red'>Data sudah ada..!!!</b>";

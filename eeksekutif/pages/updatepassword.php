@@ -52,16 +52,16 @@
                 <?php 
                     $btnSimpan=isset($_POST['btnSimpan'])?$_POST['btnSimpan']:NULL;
                     if (isset($btnSimpan)) {
-                         $userlama            = validTeks4($_POST['userlama'],25);
-                         $userbaru            = validTeks4($_POST['userbaru'],25);
-                         $userbaruulangi      = validTeks4($_POST['userbaruulangi'],25);
-                         $passwordlama        = validTeks4($_POST['passwordlama'],25);
-                         $passwordbaru        = validTeks4($_POST['passwordbaru'],25);
-                         $passwordbaruulangi  = validTeks4($_POST['passwordbaruulangi'],25);
-                         if(getOne2("select AES_DECRYPT(e_eksekutif.passworde,'windi') from e_eksekutif")==$passwordlama){
+                         $userlama            = validTeks4((isset($_POST['userlama'])?$_POST['userlama']:""),25);
+                         $userbaru            = validTeks4((isset($_POST['userbaru'])?$_POST['userbaru']:""),25);
+                         $userbaruulangi      = validTeks4((isset($_POST['userbaruulangi'])?$_POST['userbaruulangi']:""),25);
+                         $passwordlama        = validTeks4((isset($_POST['passwordlama'])?$_POST['passwordlama']:""),25);
+                         $passwordbaru        = validTeks4((isset($_POST['passwordbaru'])?$_POST['passwordbaru']:""),25);
+                         $passwordbaruulangi  = validTeks4((isset($_POST['passwordbaruulangi'])?$_POST['passwordbaruulangi']:""),25);
+                         if(($passwordlama!="")&&((string)getOne2("select AES_DECRYPT(e_eksekutif.passworde,'windi') from e_eksekutif")===$passwordlama)){
                              if($passwordbaru==$passwordbaruulangi){
                                  if(strlen($passwordbaru)>5){
-                                     if(getOne2("select AES_DECRYPT(e_eksekutif.usere,'nur') from e_eksekutif")==$userlama){
+                                     if(($userlama!="")&&((string)getOne2("select AES_DECRYPT(e_eksekutif.usere,'nur') from e_eksekutif")===$userlama)){
                                         if($userbaru==$userbaruulangi){
                                             if(strlen($userbaru)>5){
                                                 if(bukaquery2("update e_eksekutif set usere=AES_ENCRYPT('$userbaru','nur'),passworde=AES_ENCRYPT('$passwordbaru','windi') ")){

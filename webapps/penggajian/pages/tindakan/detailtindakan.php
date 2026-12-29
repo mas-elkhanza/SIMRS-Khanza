@@ -66,7 +66,7 @@
                             case "TAMBAH":
                                 try {
                                     Tambah(" master_tindakan ","'0','$nama','$jm','$jns' "," Master Tindakan ");
-                                    echo"<meta http-equiv='refresh' content='1;URL=?act=DetailTindakan&action=TAMBAH&nama='$nama'>";
+                                    echo"<meta http-equiv='refresh' content='1;URL=?act=DetailTindakan&action=TAMBAH&nama=".str_replace(" ","_",$nama)."'>";
                                 } catch(mysqli_sql_exception $e) {
                                     if($e->getCode()==1062){
                                         echo "<b style='color:red'>Data tindakan sudah ada..!!!</b>";

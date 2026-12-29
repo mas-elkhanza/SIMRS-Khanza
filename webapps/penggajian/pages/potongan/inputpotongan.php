@@ -245,6 +245,7 @@
                                     Tambah(" potongan ","'$tahun','$bulan','$id','$bpjs','$jamsostek','$dansos','$simwajib','$angkop','$angla','$telpri','$pajak','$pribadi','$lain','$ktg' "," Potongan ");
                                     if(($angkop>0)&&($tanggal_pinjam!="0000-00-00")){
                                         $periodeangsur = date("Y-m",mktime(0,0,0,intval($bulan)+1,1,intval($tahun)));
+                                        HapusAll(" angsuran_koperasi where id ='$id' and tanggal_angsur like '%$periodeangsur%' ");
                                         InsertData(" angsuran_koperasi ","'$id','$tanggal_pinjam','$periodeangsur-05','".($angkop-$jasa)."','$jasa'");
                                         if($pinjaman<=getOne("select sum(pokok) from angsuran_koperasi where id='$id' and tanggal_pinjam='$tanggal_pinjam'  group by id")){
                                             EditData(" peminjaman_koperasi "," status='Lunas' WHERE id='$id' and tanggal='$tanggal_pinjam' ");
@@ -266,10 +267,12 @@
                                     Ubah(" potongan "," bpjs='$bpjs',simwajib='$simwajib',jamsostek='$jamsostek',dansos='$dansos',
                                         angkop='$angkop',angla='$angla',telpri='$telpri',pajak='$pajak',
                                         pribadi='$pribadi',lain='$lain',ktg='$ktg' WHERE id='$id' and tahun='$tahun' and bulan='$bulan' "," Potongan ");
-                                    if(($angkop>0)&&($tanggal_pinjam!="0000-00-00")){
+                                    if($tanggal_pinjam!="0000-00-00"){
                                         $periodeangsur = date("Y-m",mktime(0,0,0,intval($bulan)+1,1,intval($tahun)));
                                         HapusAll(" angsuran_koperasi where id ='$id' and tanggal_angsur like '%$periodeangsur%' ");
-                                        InsertData(" angsuran_koperasi ","'$id','$tanggal_pinjam','$periodeangsur-05','".($angkop-$jasa)."','$jasa'");
+                                        if($angkop>0){
+                                            InsertData(" angsuran_koperasi ","'$id','$tanggal_pinjam','$periodeangsur-05','".($angkop-$jasa)."','$jasa'");
+                                        }
                                         if($pinjaman<=getOne("select sum(pokok) from angsuran_koperasi where id='$id' and tanggal_pinjam='$tanggal_pinjam'  group by id")){
                                             EditData(" peminjaman_koperasi "," status='Lunas' WHERE id='$id' and tanggal='$tanggal_pinjam' ");
                                         }else{

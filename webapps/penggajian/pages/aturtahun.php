@@ -63,6 +63,10 @@
                         switch($action) {
                             case "TAMBAH":
                                     try {
+                                        if(getOne("select count(set_tahun.tahun) from set_tahun")>0){
+                                            echo "<b style='color:red'>Pengaturan tahun/bulan gaji sebelumnya masih ada, hapus dulu..!!!</b>";
+                                            break;
+                                        }
                                         Tambah(" set_tahun "," '$tahun','$bulan','$jumHari','$sum','$selisihhari' "," Seting Tahun & Bulan gaji ");
                                         echo"<meta http-equiv='refresh' content='1;URL=?act=InputTahun&action=TAMBAH&bulan=$bulan&tahun=$tahun'>";
                                     } catch(mysqli_sql_exception $e) {

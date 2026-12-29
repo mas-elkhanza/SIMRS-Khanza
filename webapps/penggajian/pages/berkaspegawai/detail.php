@@ -132,7 +132,7 @@
                     echo "<tr class='isi'>
                             <td valign='top'>
                                 <center>
-                                <a href='?act=DetailBerkasPegawai&action=HAPUS&nik=".str_replace(" ","_",$baris["nik"])."&kode=".str_replace(" ","_",$baris["kode_berkas"])."&kategori=".str_replace(" ","_",$kategori)."'>[hapus]</a>
+                                <a href='?act=DetailBerkasPegawai&action=HAPUS&nik=".str_replace(" ","_",$baris["nik"])."&kode=".str_replace(" ","_",$baris["kode_berkas"])."&berkas=".urlencode(basename($baris["berkas"]))."&kategori=".str_replace(" ","_",$kategori)."'>[hapus]</a>
                                </center>
                             </td>
                             <td valign='top'>".$i."</td>
@@ -160,7 +160,7 @@
         }
         if ($action=="HAPUS") {
             try {
-                $kondisihapus = "nik ='$nik' and kode_berkas ='".validTeks(str_replace("_"," ",(isset($_GET['kode'])?$_GET['kode']:"")))."'";
+                $kondisihapus = "nik ='$nik' and kode_berkas ='".validTeks(str_replace("_"," ",(isset($_GET['kode'])?$_GET['kode']:"")))."' and berkas ='pages/berkaspegawai/berkas/".validTeks(basename(isset($_GET['berkas'])?$_GET['berkas']:""))."'";
                 $filehapus    = getOne("select berkas_pegawai.berkas from berkas_pegawai where $kondisihapus");
                 Hapus(" berkas_pegawai ",$kondisihapus,"?act=DetailBerkasPegawai&action=TAMBAH&nik=".str_replace(" ","_",$nik)."&kategori=".str_replace(" ","_",$kategori));
                 if((!empty($filehapus))&&is_file($filehapus)){
