@@ -629,7 +629,7 @@ public final class SatuSehatKirimQRTelaahFarmasi extends javax.swing.JDialog {
                                         "\"authored\": \""+tbObat.getValueAt(i,9).toString().replaceAll(" ","T")+"+07:00\"," +
                                         "\"subject\": {" +
                                             "\"reference\": \"Patient/"+idpasien+"\"," +
-                                            "\"display\": \""+tbObat.getValueAt(i,4).toString()+"\"" +
+                                            "\"display\": \""+tbObat.getValueAt(i,4).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                         "}," +
                                         "\"source\": {" +
                                             "\"reference\": \"Patient/"+idpasien+"\"" +
@@ -639,7 +639,7 @@ public final class SatuSehatKirimQRTelaahFarmasi extends javax.swing.JDialog {
                                         "}," +
                                         "\"author\": {" +
                                             "\"reference\": \"Practitioner/"+idpraktisi+"\"," +
-                                            "\"display\": \""+tbObat.getValueAt(i,6).toString()+"\"" +
+                                            "\"display\": \""+tbObat.getValueAt(i,6).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                         "}," +
                                         "\"item\": [" +
                                             "{" +
@@ -838,7 +838,7 @@ public final class SatuSehatKirimQRTelaahFarmasi extends javax.swing.JDialog {
                                         "\"authored\": \""+tbObat.getValueAt(i,9).toString().replaceAll(" ","T")+"+07:00\"," +
                                         "\"subject\": {" +
                                             "\"reference\": \"Patient/"+idpasien+"\"," +
-                                            "\"display\": \""+tbObat.getValueAt(i,4).toString()+"\"" +
+                                            "\"display\": \""+tbObat.getValueAt(i,4).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                         "}," +
                                         "\"source\": {" +
                                             "\"reference\": \"Patient/"+idpasien+"\"" +
@@ -848,7 +848,7 @@ public final class SatuSehatKirimQRTelaahFarmasi extends javax.swing.JDialog {
                                         "}," +
                                         "\"author\": {" +
                                             "\"reference\": \"Practitioner/"+idpraktisi+"\"," +
-                                            "\"display\": \""+tbObat.getValueAt(i,6).toString()+"\"" +
+                                            "\"display\": \""+tbObat.getValueAt(i,6).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                         "}," +
                                         "\"item\": [" +
                                             "{" +

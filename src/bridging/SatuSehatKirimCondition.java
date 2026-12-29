@@ -635,17 +635,17 @@ public final class SatuSehatKirimCondition extends javax.swing.JDialog {
                                             "{" +
                                                 "\"system\": \"http://hl7.org/fhir/sid/icd-10\"," +
                                                 "\"code\": \""+tbObat.getValueAt(i,10).toString()+"\"," +
-                                                "\"display\": \""+tbObat.getValueAt(i,11).toString()+"\"" +
+                                                "\"display\": \""+tbObat.getValueAt(i,11).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                             "}" +
                                         "]" +
                                     "}," +
                                     "\"subject\": {" +
                                         "\"reference\": \"Patient/"+idpasien+"\"," +
-                                        "\"display\": \""+tbObat.getValueAt(i,4).toString()+"\"" +
+                                        "\"display\": \""+tbObat.getValueAt(i,4).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                     "}," +
                                     "\"encounter\": {" +
                                         "\"reference\": \"Encounter/"+tbObat.getValueAt(i,9).toString()+"\"," +
-                                        "\"display\": \"Diagnosa "+tbObat.getValueAt(i,4).toString()+" selama kunjungan/dirawat dari tanggal "+tbObat.getValueAt(i,1).toString()+" sampai "+tbObat.getValueAt(i,8).toString()+"\"" +
+                                        "\"display\": \"Diagnosa "+tbObat.getValueAt(i,4).toString().replace("\\", "/").replace("\"", "'")+" selama kunjungan/dirawat dari tanggal "+tbObat.getValueAt(i,1).toString().replace("\\", "/").replace("\"", "'")+" sampai "+tbObat.getValueAt(i,8).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                     "}" +
                                 "}";
                         System.out.println("URL : "+link+"/Condition");
@@ -722,17 +722,17 @@ public final class SatuSehatKirimCondition extends javax.swing.JDialog {
                                             "{" +
                                                 "\"system\": \"http://hl7.org/fhir/sid/icd-10\"," +
                                                 "\"code\": \""+tbObat.getValueAt(i,10).toString()+"\"," +
-                                                "\"display\": \""+tbObat.getValueAt(i,11).toString()+"\"" +
+                                                "\"display\": \""+tbObat.getValueAt(i,11).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                             "}" +
                                         "]" +
                                     "}," +
                                     "\"subject\": {" +
                                         "\"reference\": \"Patient/"+idpasien+"\"," +
-                                        "\"display\": \""+tbObat.getValueAt(i,4).toString()+"\"" +
+                                        "\"display\": \""+tbObat.getValueAt(i,4).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                     "}," +
                                     "\"encounter\": {" +
                                         "\"reference\": \"Encounter/"+tbObat.getValueAt(i,9).toString()+"\"," +
-                                        "\"display\": \"Diagnosa "+tbObat.getValueAt(i,4).toString()+" selama kunjungan/dirawat dari tanggal "+tbObat.getValueAt(i,1).toString()+" sampai "+tbObat.getValueAt(i,8).toString()+"\"" +
+                                        "\"display\": \"Diagnosa "+tbObat.getValueAt(i,4).toString().replace("\\", "/").replace("\"", "'")+" selama kunjungan/dirawat dari tanggal "+tbObat.getValueAt(i,1).toString().replace("\\", "/").replace("\"", "'")+" sampai "+tbObat.getValueAt(i,8).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                     "}" +
                                 "}";
                         System.out.println("URL : "+link+"/Condition/"+tbObat.getValueAt(i,12).toString());

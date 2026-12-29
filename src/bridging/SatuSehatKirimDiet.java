@@ -718,17 +718,17 @@ public final class SatuSehatKirimDiet extends javax.swing.JDialog {
                                     "]," +
                                     "\"subject\" : {" +
                                         "\"reference\" : \"Patient/"+idpasien+"\"," +
-                                        "\"display\" : \""+tbObat.getValueAt(i,4).toString()+"\"" +
+                                        "\"display\" : \""+tbObat.getValueAt(i,4).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                     "}," +
                                     "\"encounter\" : {" +
                                         "\"reference\" : \"Encounter/"+tbObat.getValueAt(i,6).toString()+"\","+
-                                        "\"display\" : \"Kunjungan "+tbObat.getValueAt(i,4).toString()+" pada tanggal "+tbObat.getValueAt(i,1).toString()+" dengan nomor kunjungan "+tbObat.getValueAt(i,2).toString()+"\""+
+                                        "\"display\" : \"Kunjungan "+tbObat.getValueAt(i,4).toString().replace("\\", "/").replace("\"", "'")+" pada tanggal "+tbObat.getValueAt(i,1).toString().replace("\\", "/").replace("\"", "'")+" dengan nomor kunjungan "+tbObat.getValueAt(i,2).toString().replace("\\", "/").replace("\"", "'")+"\""+
                                     "}," +
                                     "\"date\" : \""+tbObat.getValueAt(i,10).toString().replaceAll(" ","T")+"01+07:00\" ," +
                                     "\"author\" : [" +
                                         "{" +
                                             "\"reference\" : \"Practitioner/"+idpraktisi+"\"," +
-                                            "\"display\" : \""+tbObat.getValueAt(i,8).toString()+"\"" +
+                                            "\"display\" : \""+tbObat.getValueAt(i,8).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                         "}" +
                                     "]," +
                                     "\"title\" : \"Modul Gizi\"," +
@@ -830,17 +830,17 @@ public final class SatuSehatKirimDiet extends javax.swing.JDialog {
                                     "]," +
                                     "\"subject\" : {" +
                                         "\"reference\" : \"Patient/"+idpasien+"\" ," +
-                                        "\"display\" : \""+tbObat.getValueAt(i,4).toString()+"\"" +
+                                        "\"display\" : \""+tbObat.getValueAt(i,4).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                     "}," +
                                     "\"encounter\" : {" +
                                         "\"reference\" : \"Encounter/"+tbObat.getValueAt(i,6).toString()+"\","+
-                                        "\"display\" : \"Kunjungan "+tbObat.getValueAt(i,4).toString()+" pada tanggal "+tbObat.getValueAt(i,1).toString()+" dengan nomor kunjungan "+tbObat.getValueAt(i,2).toString()+"\""+
+                                        "\"display\" : \"Kunjungan "+tbObat.getValueAt(i,4).toString().replace("\\", "/").replace("\"", "'")+" pada tanggal "+tbObat.getValueAt(i,1).toString().replace("\\", "/").replace("\"", "'")+" dengan nomor kunjungan "+tbObat.getValueAt(i,2).toString().replace("\\", "/").replace("\"", "'")+"\""+
                                     "}," +
                                     "\"date\" : \""+tbObat.getValueAt(i,10).toString().replaceAll(" ","T")+"+07:00\" ," +
                                     "\"author\" : [" +
                                         "{" +
                                             "\"reference\" : \"Practitioner/"+idpraktisi+"\" ," +
-                                            "\"display\" : \""+tbObat.getValueAt(i,8).toString()+"\"" +
+                                            "\"display\" : \""+tbObat.getValueAt(i,8).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                         "}" +
                                     "]," +
                                     "\"title\" : \"Modul Gizi\" ," +

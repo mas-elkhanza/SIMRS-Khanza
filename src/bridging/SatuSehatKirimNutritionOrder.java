@@ -784,7 +784,7 @@ public final class SatuSehatKirimNutritionOrder extends javax.swing.JDialog {
                                     "}," +
                                     "\"note\": [" +
                                         "{" +
-                                            "\"text\": \"Kamar : "+tbObat.getValueAt(i,8).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"; Waktu Diet : "+tbObat.getValueAt(i,10).toString()+"\"" +
+                                            "\"text\": \"Kamar : "+tbObat.getValueAt(i,8).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"; Waktu Diet : "+tbObat.getValueAt(i,10).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                         "}" +
                                     "]" +
                                "}";
@@ -866,7 +866,7 @@ public final class SatuSehatKirimNutritionOrder extends javax.swing.JDialog {
                                     "}," +
                                     "\"note\": [" +
                                         "{" +
-                                            "\"text\": \"Kamar : "+tbObat.getValueAt(i,8).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"; Waktu Diet : "+tbObat.getValueAt(i,10).toString()+"\"" +
+                                            "\"text\": \"Kamar : "+tbObat.getValueAt(i,8).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"; Waktu Diet : "+tbObat.getValueAt(i,10).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                         "}" +
                                     "]" +
                                "}";

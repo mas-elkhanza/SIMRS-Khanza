@@ -13,6 +13,8 @@ import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  *
@@ -30,6 +32,8 @@ public class SatuSehatCekNIK {
     private JsonNode root;
     private JsonNode response;
     private FileReader dataPropinsi,dataKabupaten,dataKecamatan,dataKelurahan;
+    private final Map<String,String> cacheIDPasien=new ConcurrentHashMap<>();
+    private final Map<String,String> cacheIDPraktisi=new ConcurrentHashMap<>();
         
     public SatuSehatCekNIK(){
         super();
@@ -245,6 +249,10 @@ public class SatuSehatCekNIK {
     }
     
     public String tampilIDPasien(String cari) {
+        idpasien=cacheIDPasien.get(cari);
+        if(idpasien!=null){
+            return idpasien;
+        }
         idpasien="";
         try{
             headers = new HttpHeaders();
@@ -258,6 +266,9 @@ public class SatuSehatCekNIK {
             for(JsonNode list:root.path("entry")){
                 idpasien=list.path("resource").path("id").asText();
             }
+            if(!idpasien.equals("")){
+                cacheIDPasien.put(cari,idpasien);
+            }
         }catch(Exception e){
             idpasien="";
             System.out.println("Notifikasi : "+e);
@@ -266,6 +277,10 @@ public class SatuSehatCekNIK {
     }
     
     public String tampilIDParktisi(String cari) {
+        idpasien=cacheIDPraktisi.get(cari);
+        if(idpasien!=null){
+            return idpasien;
+        }
         idpasien="";
         try{
             headers = new HttpHeaders();
@@ -280,10 +295,18 @@ public class SatuSehatCekNIK {
             for(JsonNode list:response){
                idpasien=list.path("resource").path("id").asText();
             }
+            if(!idpasien.equals("")){
+                cacheIDPraktisi.put(cari,idpasien);
+            }
         }catch(Exception e){
             idpasien="";
             System.out.println("Notifikasi : "+e);
         }
         return idpasien;
+    }
+
+    public void kosongkanCache() {
+        cacheIDPasien.clear();
+        cacheIDPraktisi.clear();
     }
 }

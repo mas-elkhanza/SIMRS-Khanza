@@ -1812,7 +1812,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //APGAR Menit 1
-                    if(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,61).toString().equals("")&&!tbAwalKeperawatanIntensifNeonatus.getValueAt(i,60).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
+                    if(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,61).toString().equals("")&&!SatuSehatNilai.angka(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,60).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -1854,7 +1854,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueInteger\": " + tbAwalKeperawatanIntensifNeonatus.getValueAt(i,60).toString().replaceAll("[^0-9]","") +
+                                        "\"valueInteger\": " + SatuSehatNilai.bulat(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,60).toString()) +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -1876,7 +1876,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //APGAR Menit 5
-                    if(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,63).toString().equals("")&&!tbAwalKeperawatanIntensifNeonatus.getValueAt(i,62).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
+                    if(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,63).toString().equals("")&&!SatuSehatNilai.angka(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,62).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -1918,7 +1918,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueInteger\": " + tbAwalKeperawatanIntensifNeonatus.getValueAt(i,62).toString().replaceAll("[^0-9]","") +
+                                        "\"valueInteger\": " + SatuSehatNilai.bulat(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,62).toString()) +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -1940,7 +1940,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //APGAR Menit 10
-                    if(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,65).toString().equals("")&&!tbAwalKeperawatanIntensifNeonatus.getValueAt(i,64).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
+                    if(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,65).toString().equals("")&&!SatuSehatNilai.angka(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,64).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -1982,7 +1982,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueInteger\": " + tbAwalKeperawatanIntensifNeonatus.getValueAt(i,64).toString().replaceAll("[^0-9]","") +
+                                        "\"valueInteger\": " + SatuSehatNilai.bulat(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,64).toString()) +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -2196,7 +2196,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //Berat Badan Lahir
-                    if(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,91).toString().equals("")&&!tbAwalKeperawatanIntensifNeonatus.getValueAt(i,90).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
+                    if(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,91).toString().equals("")&&!SatuSehatNilai.ribuan(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,90).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -2239,7 +2239,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanIntensifNeonatus.getValueAt(i,90).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + SatuSehatNilai.ribuan(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,90).toString()) + "," +
                                             "\"unit\": \"g\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"g\"" +
@@ -2265,7 +2265,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //Berat Badan Sekarang
-                    if(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,93).toString().equals("")&&!tbAwalKeperawatanIntensifNeonatus.getValueAt(i,92).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
+                    if(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,93).toString().equals("")&&!SatuSehatNilai.ribuan(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,92).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -2308,7 +2308,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanIntensifNeonatus.getValueAt(i,92).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + SatuSehatNilai.ribuan(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,92).toString()) + "," +
                                             "\"unit\": \"g\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"g\"" +
@@ -2334,7 +2334,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //Panjang Badan
-                    if(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,95).toString().equals("")&&!tbAwalKeperawatanIntensifNeonatus.getValueAt(i,94).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
+                    if(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,95).toString().equals("")&&!SatuSehatNilai.angka(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,94).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -2377,7 +2377,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanIntensifNeonatus.getValueAt(i,94).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + SatuSehatNilai.angka(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,94).toString()) + "," +
                                             "\"unit\": \"cm\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"cm\"" +
@@ -2403,7 +2403,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //Lingkar Kepala
-                    if(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,97).toString().equals("")&&!tbAwalKeperawatanIntensifNeonatus.getValueAt(i,96).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
+                    if(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,97).toString().equals("")&&!SatuSehatNilai.angka(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,96).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -2446,7 +2446,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanIntensifNeonatus.getValueAt(i,96).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + SatuSehatNilai.angka(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,96).toString()) + "," +
                                             "\"unit\": \"cm\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"cm\"" +
@@ -2472,7 +2472,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //Lingkar Dada
-                    if(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,99).toString().equals("")&&!tbAwalKeperawatanIntensifNeonatus.getValueAt(i,98).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
+                    if(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,99).toString().equals("")&&!SatuSehatNilai.angka(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,98).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -2515,7 +2515,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanIntensifNeonatus.getValueAt(i,98).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + SatuSehatNilai.angka(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,98).toString()) + "," +
                                             "\"unit\": \"cm\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"cm\"" +
@@ -2541,7 +2541,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //Lingkar Perut
-                    if(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,101).toString().equals("")&&!tbAwalKeperawatanIntensifNeonatus.getValueAt(i,100).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
+                    if(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,101).toString().equals("")&&!SatuSehatNilai.angka(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,100).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -2584,7 +2584,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanIntensifNeonatus.getValueAt(i,100).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + SatuSehatNilai.angka(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,100).toString()) + "," +
                                             "\"unit\": \"cm\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"cm\"" +
@@ -2866,7 +2866,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //Suhu
-                    if(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,114).toString().equals("")&&!tbAwalKeperawatanIntensifNeonatus.getValueAt(i,113).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
+                    if(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,114).toString().equals("")&&!SatuSehatNilai.angka(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,113).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -2909,7 +2909,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanIntensifNeonatus.getValueAt(i,113).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + SatuSehatNilai.angka(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,113).toString()) + "," +
                                             "\"unit\": \"degree Celsius\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"Cel\"" +
@@ -2935,7 +2935,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //Nadi
-                    if(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,116).toString().equals("")&&!tbAwalKeperawatanIntensifNeonatus.getValueAt(i,115).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
+                    if(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,116).toString().equals("")&&!SatuSehatNilai.angka(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,115).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -2978,7 +2978,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanIntensifNeonatus.getValueAt(i,115).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + SatuSehatNilai.angka(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,115).toString()) + "," +
                                             "\"unit\": \"/min\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"/min\"" +
@@ -3004,7 +3004,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //Respirasi
-                    if(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,118).toString().equals("")&&!tbAwalKeperawatanIntensifNeonatus.getValueAt(i,117).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
+                    if(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,118).toString().equals("")&&!SatuSehatNilai.angka(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,117).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -3047,7 +3047,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanIntensifNeonatus.getValueAt(i,117).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + SatuSehatNilai.angka(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,117).toString()) + "," +
                                             "\"unit\": \"/min\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"/min\"" +
@@ -3073,12 +3073,12 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //Tekanan Darah
-                    if(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,120).toString().equals("")&&!tbAwalKeperawatanIntensifNeonatus.getValueAt(i,119).toString().replaceAll("[^0-9]","").equals("")){
+                    if(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,120).toString().equals("")&&SatuSehatNilai.tensi(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,119).toString())){
                         arrSplit = tbAwalKeperawatanIntensifNeonatus.getValueAt(i,119).toString().split("/");
                         sistole="0";
                         try {
                             if(!arrSplit[0].equals("")){
-                                sistole=arrSplit[0].replaceAll("[^0-9]","");
+                                sistole=SatuSehatNilai.bulat(arrSplit[0]);
                             }
                         } catch (Exception e) {
                             sistole="0";
@@ -3086,7 +3086,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                         diastole="0";
                         try {
                             if(!arrSplit[1].equals("")){
-                                diastole=arrSplit[1].replaceAll("[^0-9]","");
+                                diastole=SatuSehatNilai.bulat(arrSplit[1]);
                             }
                         } catch (Exception e) {
                             diastole="0";
@@ -3189,7 +3189,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //Saturasi Oksigen Pre-Duktal
-                    if(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,122).toString().equals("")&&!tbAwalKeperawatanIntensifNeonatus.getValueAt(i,121).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
+                    if(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,122).toString().equals("")&&!SatuSehatNilai.angka(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,121).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -3232,7 +3232,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanIntensifNeonatus.getValueAt(i,121).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + SatuSehatNilai.angka(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,121).toString()) + "," +
                                             "\"unit\": \"%\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"%\"" +
@@ -3258,7 +3258,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //Saturasi Oksigen Post-Duktal
-                    if(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,124).toString().equals("")&&!tbAwalKeperawatanIntensifNeonatus.getValueAt(i,123).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
+                    if(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,124).toString().equals("")&&!SatuSehatNilai.angka(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,123).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -3301,7 +3301,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanIntensifNeonatus.getValueAt(i,123).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + SatuSehatNilai.angka(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,123).toString()) + "," +
                                             "\"unit\": \"%\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"%\"" +
@@ -3327,7 +3327,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //Gula Darah Sewaktu
-                    if(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,126).toString().equals("")&&!tbAwalKeperawatanIntensifNeonatus.getValueAt(i,125).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
+                    if(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,126).toString().equals("")&&!SatuSehatNilai.angka(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,125).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -3370,7 +3370,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanIntensifNeonatus.getValueAt(i,125).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + SatuSehatNilai.angka(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,125).toString()) + "," +
                                             "\"unit\": \"mg/dL\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"mg/dL\"" +
@@ -3396,7 +3396,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //Capillary Refill Time
-                    if(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,128).toString().equals("")&&!tbAwalKeperawatanIntensifNeonatus.getValueAt(i,127).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
+                    if(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,128).toString().equals("")&&!SatuSehatNilai.angka(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,127).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -3439,7 +3439,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanIntensifNeonatus.getValueAt(i,127).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + SatuSehatNilai.angka(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,127).toString()) + "," +
                                             "\"unit\": \"s\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"s\"" +
@@ -6259,7 +6259,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueInteger\": " + tbAwalKeperawatanIntensifNeonatus.getValueAt(i,60).toString().replaceAll("[^0-9]","") +
+                                        "\"valueInteger\": " + SatuSehatNilai.bulat(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,60).toString()) +
                                    "}";
                             System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,61).toString()+"");
                             System.out.println("Request JSON : "+json);
@@ -6315,7 +6315,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueInteger\": " + tbAwalKeperawatanIntensifNeonatus.getValueAt(i,62).toString().replaceAll("[^0-9]","") +
+                                        "\"valueInteger\": " + SatuSehatNilai.bulat(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,62).toString()) +
                                    "}";
                             System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,63).toString()+"");
                             System.out.println("Request JSON : "+json);
@@ -6371,7 +6371,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueInteger\": " + tbAwalKeperawatanIntensifNeonatus.getValueAt(i,64).toString().replaceAll("[^0-9]","") +
+                                        "\"valueInteger\": " + SatuSehatNilai.bulat(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,64).toString()) +
                                    "}";
                             System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,65).toString()+"");
                             System.out.println("Request JSON : "+json);
@@ -6596,7 +6596,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanIntensifNeonatus.getValueAt(i,90).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + SatuSehatNilai.ribuan(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,90).toString()) + "," +
                                             "\"unit\": \"g\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"g\"" +
@@ -6657,7 +6657,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanIntensifNeonatus.getValueAt(i,92).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + SatuSehatNilai.ribuan(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,92).toString()) + "," +
                                             "\"unit\": \"g\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"g\"" +
@@ -6718,7 +6718,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanIntensifNeonatus.getValueAt(i,94).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + SatuSehatNilai.angka(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,94).toString()) + "," +
                                             "\"unit\": \"cm\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"cm\"" +
@@ -6779,7 +6779,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanIntensifNeonatus.getValueAt(i,96).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + SatuSehatNilai.angka(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,96).toString()) + "," +
                                             "\"unit\": \"cm\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"cm\"" +
@@ -6840,7 +6840,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanIntensifNeonatus.getValueAt(i,98).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + SatuSehatNilai.angka(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,98).toString()) + "," +
                                             "\"unit\": \"cm\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"cm\"" +
@@ -6901,7 +6901,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanIntensifNeonatus.getValueAt(i,100).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + SatuSehatNilai.angka(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,100).toString()) + "," +
                                             "\"unit\": \"cm\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"cm\"" +
@@ -7186,7 +7186,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanIntensifNeonatus.getValueAt(i,113).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + SatuSehatNilai.angka(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,113).toString()) + "," +
                                             "\"unit\": \"degree Celsius\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"Cel\"" +
@@ -7247,7 +7247,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanIntensifNeonatus.getValueAt(i,115).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + SatuSehatNilai.angka(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,115).toString()) + "," +
                                             "\"unit\": \"/min\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"/min\"" +
@@ -7308,7 +7308,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanIntensifNeonatus.getValueAt(i,117).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + SatuSehatNilai.angka(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,117).toString()) + "," +
                                             "\"unit\": \"/min\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"/min\"" +
@@ -7325,12 +7325,12 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //Tekanan Darah
-                    if(!tbAwalKeperawatanIntensifNeonatus.getValueAt(i,120).toString().equals("")){
+                    if(!tbAwalKeperawatanIntensifNeonatus.getValueAt(i,120).toString().equals("")&&SatuSehatNilai.tensi(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,119).toString())){
                         arrSplit = tbAwalKeperawatanIntensifNeonatus.getValueAt(i,119).toString().split("/");
                         sistole="0";
                         try {
                             if(!arrSplit[0].equals("")){
-                                sistole=arrSplit[0].replaceAll("[^0-9]","");
+                                sistole=SatuSehatNilai.bulat(arrSplit[0]);
                             }
                         } catch (Exception e) {
                             sistole="0";
@@ -7338,7 +7338,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                         diastole="0";
                         try {
                             if(!arrSplit[1].equals("")){
-                                diastole=arrSplit[1].replaceAll("[^0-9]","");
+                                diastole=SatuSehatNilai.bulat(arrSplit[1]);
                             }
                         } catch (Exception e) {
                             diastole="0";
@@ -7477,7 +7477,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanIntensifNeonatus.getValueAt(i,121).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + SatuSehatNilai.angka(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,121).toString()) + "," +
                                             "\"unit\": \"%\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"%\"" +
@@ -7538,7 +7538,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanIntensifNeonatus.getValueAt(i,123).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + SatuSehatNilai.angka(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,123).toString()) + "," +
                                             "\"unit\": \"%\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"%\"" +
@@ -7599,7 +7599,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanIntensifNeonatus.getValueAt(i,125).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + SatuSehatNilai.angka(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,125).toString()) + "," +
                                             "\"unit\": \"mg/dL\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"mg/dL\"" +
@@ -7660,7 +7660,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIntensifNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanIntensifNeonatus.getValueAt(i,127).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + SatuSehatNilai.angka(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,127).toString()) + "," +
                                             "\"unit\": \"s\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"s\"" +
@@ -11044,7 +11044,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //Berat Badan Lahir
-                    if(tbAwalKeperawatanRanapNeonatus.getValueAt(i,41).toString().equals("")&&!tbAwalKeperawatanRanapNeonatus.getValueAt(i,40).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
+                    if(tbAwalKeperawatanRanapNeonatus.getValueAt(i,41).toString().equals("")&&!SatuSehatNilai.ribuan(tbAwalKeperawatanRanapNeonatus.getValueAt(i,40).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -11087,7 +11087,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanRanapNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanRanapNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanRanapNeonatus.getValueAt(i,40).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + SatuSehatNilai.ribuan(tbAwalKeperawatanRanapNeonatus.getValueAt(i,40).toString()) + "," +
                                             "\"unit\": \"g\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"g\"" +
@@ -11113,7 +11113,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //Panjang Badan Lahir
-                    if(tbAwalKeperawatanRanapNeonatus.getValueAt(i,43).toString().equals("")&&!tbAwalKeperawatanRanapNeonatus.getValueAt(i,42).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
+                    if(tbAwalKeperawatanRanapNeonatus.getValueAt(i,43).toString().equals("")&&!SatuSehatNilai.angka(tbAwalKeperawatanRanapNeonatus.getValueAt(i,42).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -11156,7 +11156,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanRanapNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanRanapNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanRanapNeonatus.getValueAt(i,42).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + SatuSehatNilai.angka(tbAwalKeperawatanRanapNeonatus.getValueAt(i,42).toString()) + "," +
                                             "\"unit\": \"cm\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"cm\"" +
@@ -11182,7 +11182,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //Lingkar Kepala Lahir
-                    if(tbAwalKeperawatanRanapNeonatus.getValueAt(i,45).toString().equals("")&&!tbAwalKeperawatanRanapNeonatus.getValueAt(i,44).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
+                    if(tbAwalKeperawatanRanapNeonatus.getValueAt(i,45).toString().equals("")&&!SatuSehatNilai.angka(tbAwalKeperawatanRanapNeonatus.getValueAt(i,44).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -11225,7 +11225,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanRanapNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanRanapNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanRanapNeonatus.getValueAt(i,44).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + SatuSehatNilai.angka(tbAwalKeperawatanRanapNeonatus.getValueAt(i,44).toString()) + "," +
                                             "\"unit\": \"cm\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"cm\"" +
@@ -11251,7 +11251,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //Lingkar Dada Lahir
-                    if(tbAwalKeperawatanRanapNeonatus.getValueAt(i,47).toString().equals("")&&!tbAwalKeperawatanRanapNeonatus.getValueAt(i,46).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
+                    if(tbAwalKeperawatanRanapNeonatus.getValueAt(i,47).toString().equals("")&&!SatuSehatNilai.angka(tbAwalKeperawatanRanapNeonatus.getValueAt(i,46).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -11294,7 +11294,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanRanapNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanRanapNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanRanapNeonatus.getValueAt(i,46).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + SatuSehatNilai.angka(tbAwalKeperawatanRanapNeonatus.getValueAt(i,46).toString()) + "," +
                                             "\"unit\": \"cm\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"cm\"" +
@@ -11320,7 +11320,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //Lingkar Perut Lahir
-                    if(tbAwalKeperawatanRanapNeonatus.getValueAt(i,49).toString().equals("")&&!tbAwalKeperawatanRanapNeonatus.getValueAt(i,48).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
+                    if(tbAwalKeperawatanRanapNeonatus.getValueAt(i,49).toString().equals("")&&!SatuSehatNilai.angka(tbAwalKeperawatanRanapNeonatus.getValueAt(i,48).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -11363,7 +11363,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanRanapNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanRanapNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanRanapNeonatus.getValueAt(i,48).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + SatuSehatNilai.angka(tbAwalKeperawatanRanapNeonatus.getValueAt(i,48).toString()) + "," +
                                             "\"unit\": \"cm\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"cm\"" +
@@ -11965,12 +11965,12 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //Tekanan Darah
-                    if(tbAwalKeperawatanRanapNeonatus.getValueAt(i,100).toString().equals("")&&!tbAwalKeperawatanRanapNeonatus.getValueAt(i,99).toString().replaceAll("[^0-9]","").equals("")){
+                    if(tbAwalKeperawatanRanapNeonatus.getValueAt(i,100).toString().equals("")&&SatuSehatNilai.tensi(tbAwalKeperawatanRanapNeonatus.getValueAt(i,99).toString())){
                         arrSplit = tbAwalKeperawatanRanapNeonatus.getValueAt(i,99).toString().split("/");
                         sistole="0";
                         try {
                             if(!arrSplit[0].equals("")){
-                                sistole=arrSplit[0].replaceAll("[^0-9]","");
+                                sistole=SatuSehatNilai.bulat(arrSplit[0]);
                             }
                         } catch (Exception e) {
                             sistole="0";
@@ -11978,7 +11978,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                         diastole="0";
                         try {
                             if(!arrSplit[1].equals("")){
-                                diastole=arrSplit[1].replaceAll("[^0-9]","");
+                                diastole=SatuSehatNilai.bulat(arrSplit[1]);
                             }
                         } catch (Exception e) {
                             diastole="0";
@@ -12081,7 +12081,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //Suhu
-                    if(tbAwalKeperawatanRanapNeonatus.getValueAt(i,102).toString().equals("")&&!tbAwalKeperawatanRanapNeonatus.getValueAt(i,101).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
+                    if(tbAwalKeperawatanRanapNeonatus.getValueAt(i,102).toString().equals("")&&!SatuSehatNilai.angka(tbAwalKeperawatanRanapNeonatus.getValueAt(i,101).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -12124,7 +12124,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanRanapNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanRanapNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanRanapNeonatus.getValueAt(i,101).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + SatuSehatNilai.angka(tbAwalKeperawatanRanapNeonatus.getValueAt(i,101).toString()) + "," +
                                             "\"unit\": \"degree Celsius\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"Cel\"" +
@@ -12150,7 +12150,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //Nadi
-                    if(tbAwalKeperawatanRanapNeonatus.getValueAt(i,104).toString().equals("")&&!tbAwalKeperawatanRanapNeonatus.getValueAt(i,103).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
+                    if(tbAwalKeperawatanRanapNeonatus.getValueAt(i,104).toString().equals("")&&!SatuSehatNilai.angka(tbAwalKeperawatanRanapNeonatus.getValueAt(i,103).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -12193,7 +12193,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanRanapNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanRanapNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanRanapNeonatus.getValueAt(i,103).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + SatuSehatNilai.angka(tbAwalKeperawatanRanapNeonatus.getValueAt(i,103).toString()) + "," +
                                             "\"unit\": \"/min\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"/min\"" +
@@ -12219,7 +12219,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //Respirasi
-                    if(tbAwalKeperawatanRanapNeonatus.getValueAt(i,106).toString().equals("")&&!tbAwalKeperawatanRanapNeonatus.getValueAt(i,105).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
+                    if(tbAwalKeperawatanRanapNeonatus.getValueAt(i,106).toString().equals("")&&!SatuSehatNilai.angka(tbAwalKeperawatanRanapNeonatus.getValueAt(i,105).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -12262,7 +12262,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanRanapNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanRanapNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanRanapNeonatus.getValueAt(i,105).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + SatuSehatNilai.angka(tbAwalKeperawatanRanapNeonatus.getValueAt(i,105).toString()) + "," +
                                             "\"unit\": \"/min\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"/min\"" +
@@ -12288,7 +12288,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //Saturasi Oksigen
-                    if(tbAwalKeperawatanRanapNeonatus.getValueAt(i,108).toString().equals("")&&!tbAwalKeperawatanRanapNeonatus.getValueAt(i,107).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
+                    if(tbAwalKeperawatanRanapNeonatus.getValueAt(i,108).toString().equals("")&&!SatuSehatNilai.angka(tbAwalKeperawatanRanapNeonatus.getValueAt(i,107).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -12331,7 +12331,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanRanapNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanRanapNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanRanapNeonatus.getValueAt(i,107).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + SatuSehatNilai.angka(tbAwalKeperawatanRanapNeonatus.getValueAt(i,107).toString()) + "," +
                                             "\"unit\": \"%\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"%\"" +
@@ -12421,7 +12421,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //Berat Badan
-                    if(tbAwalKeperawatanRanapNeonatus.getValueAt(i,112).toString().equals("")&&!tbAwalKeperawatanRanapNeonatus.getValueAt(i,111).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
+                    if(tbAwalKeperawatanRanapNeonatus.getValueAt(i,112).toString().equals("")&&!SatuSehatNilai.angka(tbAwalKeperawatanRanapNeonatus.getValueAt(i,111).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -12464,7 +12464,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanRanapNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanRanapNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanRanapNeonatus.getValueAt(i,111).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + SatuSehatNilai.angka(tbAwalKeperawatanRanapNeonatus.getValueAt(i,111).toString()) + "," +
                                             "\"unit\": \"kg\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"kg\"" +
@@ -12490,7 +12490,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //Tinggi Badan
-                    if(tbAwalKeperawatanRanapNeonatus.getValueAt(i,114).toString().equals("")&&!tbAwalKeperawatanRanapNeonatus.getValueAt(i,113).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
+                    if(tbAwalKeperawatanRanapNeonatus.getValueAt(i,114).toString().equals("")&&!SatuSehatNilai.angka(tbAwalKeperawatanRanapNeonatus.getValueAt(i,113).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -12533,7 +12533,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanRanapNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanRanapNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanRanapNeonatus.getValueAt(i,113).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + SatuSehatNilai.angka(tbAwalKeperawatanRanapNeonatus.getValueAt(i,113).toString()) + "," +
                                             "\"unit\": \"cm\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"cm\"" +
@@ -12559,7 +12559,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //Lingkar Kepala
-                    if(tbAwalKeperawatanRanapNeonatus.getValueAt(i,116).toString().equals("")&&!tbAwalKeperawatanRanapNeonatus.getValueAt(i,115).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
+                    if(tbAwalKeperawatanRanapNeonatus.getValueAt(i,116).toString().equals("")&&!SatuSehatNilai.angka(tbAwalKeperawatanRanapNeonatus.getValueAt(i,115).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -12602,7 +12602,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanRanapNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanRanapNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanRanapNeonatus.getValueAt(i,115).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + SatuSehatNilai.angka(tbAwalKeperawatanRanapNeonatus.getValueAt(i,115).toString()) + "," +
                                             "\"unit\": \"cm\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"cm\"" +
@@ -12628,7 +12628,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //Lingkar Dada
-                    if(tbAwalKeperawatanRanapNeonatus.getValueAt(i,118).toString().equals("")&&!tbAwalKeperawatanRanapNeonatus.getValueAt(i,117).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
+                    if(tbAwalKeperawatanRanapNeonatus.getValueAt(i,118).toString().equals("")&&!SatuSehatNilai.angka(tbAwalKeperawatanRanapNeonatus.getValueAt(i,117).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -12671,7 +12671,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanRanapNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanRanapNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanRanapNeonatus.getValueAt(i,117).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + SatuSehatNilai.angka(tbAwalKeperawatanRanapNeonatus.getValueAt(i,117).toString()) + "," +
                                             "\"unit\": \"cm\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"cm\"" +
@@ -12697,7 +12697,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //Lingkar Perut
-                    if(tbAwalKeperawatanRanapNeonatus.getValueAt(i,120).toString().equals("")&&!tbAwalKeperawatanRanapNeonatus.getValueAt(i,119).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
+                    if(tbAwalKeperawatanRanapNeonatus.getValueAt(i,120).toString().equals("")&&!SatuSehatNilai.angka(tbAwalKeperawatanRanapNeonatus.getValueAt(i,119).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -12740,7 +12740,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanRanapNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanRanapNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanRanapNeonatus.getValueAt(i,119).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + SatuSehatNilai.angka(tbAwalKeperawatanRanapNeonatus.getValueAt(i,119).toString()) + "," +
                                             "\"unit\": \"cm\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"cm\"" +
@@ -15116,7 +15116,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanRanapNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanRanapNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanRanapNeonatus.getValueAt(i,40).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + SatuSehatNilai.ribuan(tbAwalKeperawatanRanapNeonatus.getValueAt(i,40).toString()) + "," +
                                             "\"unit\": \"g\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"g\"" +
@@ -15177,7 +15177,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanRanapNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanRanapNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanRanapNeonatus.getValueAt(i,42).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + SatuSehatNilai.angka(tbAwalKeperawatanRanapNeonatus.getValueAt(i,42).toString()) + "," +
                                             "\"unit\": \"cm\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"cm\"" +
@@ -15238,7 +15238,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanRanapNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanRanapNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanRanapNeonatus.getValueAt(i,44).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + SatuSehatNilai.angka(tbAwalKeperawatanRanapNeonatus.getValueAt(i,44).toString()) + "," +
                                             "\"unit\": \"cm\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"cm\"" +
@@ -15299,7 +15299,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanRanapNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanRanapNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanRanapNeonatus.getValueAt(i,46).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + SatuSehatNilai.angka(tbAwalKeperawatanRanapNeonatus.getValueAt(i,46).toString()) + "," +
                                             "\"unit\": \"cm\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"cm\"" +
@@ -15360,7 +15360,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanRanapNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanRanapNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanRanapNeonatus.getValueAt(i,48).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + SatuSehatNilai.angka(tbAwalKeperawatanRanapNeonatus.getValueAt(i,48).toString()) + "," +
                                             "\"unit\": \"cm\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"cm\"" +
@@ -15881,12 +15881,12 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //Tekanan Darah
-                    if(!tbAwalKeperawatanRanapNeonatus.getValueAt(i,100).toString().equals("")){
+                    if(!tbAwalKeperawatanRanapNeonatus.getValueAt(i,100).toString().equals("")&&SatuSehatNilai.tensi(tbAwalKeperawatanRanapNeonatus.getValueAt(i,99).toString())){
                         arrSplit = tbAwalKeperawatanRanapNeonatus.getValueAt(i,99).toString().split("/");
                         sistole="0";
                         try {
                             if(!arrSplit[0].equals("")){
-                                sistole=arrSplit[0].replaceAll("[^0-9]","");
+                                sistole=SatuSehatNilai.bulat(arrSplit[0]);
                             }
                         } catch (Exception e) {
                             sistole="0";
@@ -15894,7 +15894,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                         diastole="0";
                         try {
                             if(!arrSplit[1].equals("")){
-                                diastole=arrSplit[1].replaceAll("[^0-9]","");
+                                diastole=SatuSehatNilai.bulat(arrSplit[1]);
                             }
                         } catch (Exception e) {
                             diastole="0";
@@ -16033,7 +16033,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanRanapNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanRanapNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanRanapNeonatus.getValueAt(i,101).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + SatuSehatNilai.angka(tbAwalKeperawatanRanapNeonatus.getValueAt(i,101).toString()) + "," +
                                             "\"unit\": \"degree Celsius\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"Cel\"" +
@@ -16094,7 +16094,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanRanapNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanRanapNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanRanapNeonatus.getValueAt(i,103).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + SatuSehatNilai.angka(tbAwalKeperawatanRanapNeonatus.getValueAt(i,103).toString()) + "," +
                                             "\"unit\": \"/min\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"/min\"" +
@@ -16155,7 +16155,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanRanapNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanRanapNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanRanapNeonatus.getValueAt(i,105).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + SatuSehatNilai.angka(tbAwalKeperawatanRanapNeonatus.getValueAt(i,105).toString()) + "," +
                                             "\"unit\": \"/min\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"/min\"" +
@@ -16216,7 +16216,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanRanapNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanRanapNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanRanapNeonatus.getValueAt(i,107).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + SatuSehatNilai.angka(tbAwalKeperawatanRanapNeonatus.getValueAt(i,107).toString()) + "," +
                                             "\"unit\": \"%\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"%\"" +
@@ -16333,7 +16333,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanRanapNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanRanapNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanRanapNeonatus.getValueAt(i,111).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + SatuSehatNilai.angka(tbAwalKeperawatanRanapNeonatus.getValueAt(i,111).toString()) + "," +
                                             "\"unit\": \"kg\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"kg\"" +
@@ -16394,7 +16394,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanRanapNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanRanapNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanRanapNeonatus.getValueAt(i,113).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + SatuSehatNilai.angka(tbAwalKeperawatanRanapNeonatus.getValueAt(i,113).toString()) + "," +
                                             "\"unit\": \"cm\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"cm\"" +
@@ -16455,7 +16455,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanRanapNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanRanapNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanRanapNeonatus.getValueAt(i,115).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + SatuSehatNilai.angka(tbAwalKeperawatanRanapNeonatus.getValueAt(i,115).toString()) + "," +
                                             "\"unit\": \"cm\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"cm\"" +
@@ -16516,7 +16516,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanRanapNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanRanapNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanRanapNeonatus.getValueAt(i,117).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + SatuSehatNilai.angka(tbAwalKeperawatanRanapNeonatus.getValueAt(i,117).toString()) + "," +
                                             "\"unit\": \"cm\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"cm\"" +
@@ -16577,7 +16577,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanRanapNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanRanapNeonatus.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": " + tbAwalKeperawatanRanapNeonatus.getValueAt(i,119).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"value\": " + SatuSehatNilai.angka(tbAwalKeperawatanRanapNeonatus.getValueAt(i,119).toString()) + "," +
                                             "\"unit\": \"cm\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"cm\"" +

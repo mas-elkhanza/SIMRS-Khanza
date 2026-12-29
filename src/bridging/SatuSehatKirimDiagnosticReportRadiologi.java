@@ -674,7 +674,7 @@ public final class SatuSehatKirimDiagnosticReportRadiologi extends javax.swing.J
                                         "\"coding\": [" +
                                             "{" +
                                                 "\"code\": \""+tbObat.getValueAt(i,13).toString()+"\"," +
-                                                "\"display\": \""+tbObat.getValueAt(i,15).toString()+"\"," +
+                                                "\"display\": \""+tbObat.getValueAt(i,15).toString().replace("\\", "/").replace("\"", "'")+"\"," +
                                                 "\"system\": \""+tbObat.getValueAt(i,14).toString()+"\"" +
                                             "}" +
                                         "]" +
@@ -780,7 +780,7 @@ public final class SatuSehatKirimDiagnosticReportRadiologi extends javax.swing.J
                                         "\"coding\": [" +
                                             "{" +
                                                 "\"code\": \""+tbObat.getValueAt(i,13).toString()+"\"," +
-                                                "\"display\": \""+tbObat.getValueAt(i,15).toString()+"\"," +
+                                                "\"display\": \""+tbObat.getValueAt(i,15).toString().replace("\\", "/").replace("\"", "'")+"\"," +
                                                 "\"system\": \""+tbObat.getValueAt(i,14).toString()+"\"" +
                                             "}" +
                                         "]" +

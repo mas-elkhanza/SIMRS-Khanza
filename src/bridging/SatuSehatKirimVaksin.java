@@ -709,7 +709,7 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
                                     "\"primarySource\": true," +
                                     "\"location\": {" +
                                         "\"reference\": \"Location/"+tbObat.getValueAt(i,23).toString()+"\"," +
-                                        "\"display\": \""+tbObat.getValueAt(i,24).toString()+"\"" +
+                                        "\"display\": \""+tbObat.getValueAt(i,24).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                     "}," +
                                     "\"lotNumber\": \""+tbObat.getValueAt(i,19).toString()+"\"," +
                                     "\"route\": {" +
@@ -717,7 +717,7 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
                                             "{" +
                                                 "\"system\": \""+tbObat.getValueAt(i,14).toString()+"\"," +
                                                 "\"code\": \""+tbObat.getValueAt(i,13).toString()+"\"," +
-                                                "\"display\": \""+tbObat.getValueAt(i,15).toString()+"\"" +
+                                                "\"display\": \""+tbObat.getValueAt(i,15).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                             "}" +
                                         "]" +
                                     "}," +
@@ -833,7 +833,7 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
                                     "\"primarySource\": true," +
                                     "\"location\": {" +
                                         "\"reference\": \"Location/"+tbObat.getValueAt(i,23).toString()+"\"," +
-                                        "\"display\": \""+tbObat.getValueAt(i,24).toString()+"\"" +
+                                        "\"display\": \""+tbObat.getValueAt(i,24).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                     "}," +
                                     "\"lotNumber\": \""+tbObat.getValueAt(i,19).toString()+"\"," +
                                     "\"route\": {" +
@@ -841,7 +841,7 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
                                             "{" +
                                                 "\"system\": \""+tbObat.getValueAt(i,14).toString()+"\"," +
                                                 "\"code\": \""+tbObat.getValueAt(i,13).toString()+"\"," +
-                                                "\"display\": \""+tbObat.getValueAt(i,15).toString()+"\"" +
+                                                "\"display\": \""+tbObat.getValueAt(i,15).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                             "}" +
                                         "]" +
                                     "}," +

@@ -662,7 +662,7 @@ public final class SatuSehatKirimObservationLabMB extends javax.swing.JDialog {
                                             "{" +
                                                 "\"system\": \""+tbObat.getValueAt(i,9).toString()+"\"," +
                                                 "\"code\": \""+tbObat.getValueAt(i,8).toString()+"\"," +
-                                                "\"display\": \""+tbObat.getValueAt(i,10).toString()+"\"" +
+                                                "\"display\": \""+tbObat.getValueAt(i,10).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                             "}" +
                                         "]" +
                                     "}," +
@@ -676,7 +676,7 @@ public final class SatuSehatKirimObservationLabMB extends javax.swing.JDialog {
                                     "]," +
                                     "\"encounter\": {" +
                                         "\"reference\": \"Encounter/"+tbObat.getValueAt(i,17).toString()+"\"," +
-                                        "\"display\": \"Hasil Pemeriksaan Lab "+tbObat.getValueAt(i,7).toString()+" No.Rawat "+tbObat.getValueAt(i,1).toString()+", Atas Nama Pasien "+tbObat.getValueAt(i,3).toString()+", No.RM "+tbObat.getValueAt(i,2).toString()+", Pada Tanggal "+tbObat.getValueAt(i,6).toString()+"\"" +
+                                        "\"display\": \"Hasil Pemeriksaan Lab "+tbObat.getValueAt(i,7).toString().replace("\\", "/").replace("\"", "'")+" No.Rawat "+tbObat.getValueAt(i,1).toString().replace("\\", "/").replace("\"", "'")+", Atas Nama Pasien "+tbObat.getValueAt(i,3).toString().replace("\\", "/").replace("\"", "'")+", No.RM "+tbObat.getValueAt(i,2).toString().replace("\\", "/").replace("\"", "'")+", Pada Tanggal "+tbObat.getValueAt(i,6).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                     "}," +
                                     "\"specimen\": {" +
                                         "\"reference\": \"Specimen/"+tbObat.getValueAt(i,13).toString()+"\"" +
@@ -758,7 +758,7 @@ public final class SatuSehatKirimObservationLabMB extends javax.swing.JDialog {
                                             "{" +
                                                 "\"system\": \""+tbObat.getValueAt(i,9).toString()+"\"," +
                                                 "\"code\": \""+tbObat.getValueAt(i,8).toString()+"\"," +
-                                                "\"display\": \""+tbObat.getValueAt(i,10).toString()+"\"" +
+                                                "\"display\": \""+tbObat.getValueAt(i,10).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                             "}" +
                                         "]" +
                                     "}," +
@@ -772,7 +772,7 @@ public final class SatuSehatKirimObservationLabMB extends javax.swing.JDialog {
                                     "]," +
                                     "\"encounter\": {" +
                                         "\"reference\": \"Encounter/"+tbObat.getValueAt(i,17).toString()+"\"," +
-                                        "\"display\": \"Hasil Pemeriksaan Lab "+tbObat.getValueAt(i,7).toString()+" No.Rawat "+tbObat.getValueAt(i,1).toString()+", Atas Nama Pasien "+tbObat.getValueAt(i,3).toString()+", No.RM "+tbObat.getValueAt(i,2).toString()+", Pada Tanggal "+tbObat.getValueAt(i,6).toString()+"\"" +
+                                        "\"display\": \"Hasil Pemeriksaan Lab "+tbObat.getValueAt(i,7).toString().replace("\\", "/").replace("\"", "'")+" No.Rawat "+tbObat.getValueAt(i,1).toString().replace("\\", "/").replace("\"", "'")+", Atas Nama Pasien "+tbObat.getValueAt(i,3).toString().replace("\\", "/").replace("\"", "'")+", No.RM "+tbObat.getValueAt(i,2).toString().replace("\\", "/").replace("\"", "'")+", Pada Tanggal "+tbObat.getValueAt(i,6).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                     "}," +
                                     "\"specimen\": {" +
                                         "\"reference\": \"Specimen/"+tbObat.getValueAt(i,13).toString()+"\"" +

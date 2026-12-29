@@ -628,13 +628,13 @@ public final class SatuSehatKirimSpecimenLabPK extends javax.swing.JDialog {
                                             "{" +
                                                 "\"system\": \""+tbObat.getValueAt(i,9).toString()+"\"," +
                                                 "\"code\": \""+tbObat.getValueAt(i,8).toString()+"\"," +
-                                                "\"display\": \""+tbObat.getValueAt(i,10).toString()+"\"" +
+                                                "\"display\": \""+tbObat.getValueAt(i,10).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                             "}" +
                                         "]" +
                                     "}," +
                                     "\"subject\": {" +
                                         "\"reference\": \"Patient/"+idpasien+"\"," +
-                                        "\"display\": \""+tbObat.getValueAt(i,3).toString()+"\"" +
+                                        "\"display\": \""+tbObat.getValueAt(i,3).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                     "}," +
                                     "\"request\": [" +
                                         "{" +
@@ -704,13 +704,13 @@ public final class SatuSehatKirimSpecimenLabPK extends javax.swing.JDialog {
                                             "{" +
                                                 "\"system\": \""+tbObat.getValueAt(i,9).toString()+"\"," +
                                                 "\"code\": \""+tbObat.getValueAt(i,8).toString()+"\"," +
-                                                "\"display\": \""+tbObat.getValueAt(i,10).toString()+"\"" +
+                                                "\"display\": \""+tbObat.getValueAt(i,10).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                             "}" +
                                         "]" +
                                     "}," +
                                     "\"subject\": {" +
                                         "\"reference\": \"Patient/"+idpasien+"\"," +
-                                        "\"display\": \""+tbObat.getValueAt(i,3).toString()+"\"" +
+                                        "\"display\": \""+tbObat.getValueAt(i,3).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                     "}," +
                                     "\"request\": [" +
                                         "{" +

@@ -649,11 +649,11 @@ public final class SatuSehatKirimClinicalImpression extends javax.swing.JDialog 
                                     "\"description\" : \""+tbObat.getValueAt(i,10).toString().replaceAll("(\r\n|\r|\n|\n\r)","<br>").replaceAll("\t", " ").replace("\\", "/").replace("\"", "'")+"\"," +
                                     "\"subject\" : {"+
                                        "\"reference\" : \"Patient/"+idpasien+"\","+
-                                       "\"display\" : \""+tbObat.getValueAt(i,4).toString()+"\""+
+                                       "\"display\" : \""+tbObat.getValueAt(i,4).toString().replace("\\", "/").replace("\"", "'")+"\""+
                                     "},"+
                                     "\"encounter\" : { " +
                                       "\"reference\" : \"Encounter/"+tbObat.getValueAt(i,9).toString()+"\","+
-                                      "\"display\" : \"Kunjungan "+tbObat.getValueAt(i,4).toString()+" pada tanggal "+tbObat.getValueAt(i,1).toString()+" dengan nomor kunjungan "+tbObat.getValueAt(i,2).toString()+"\""+
+                                      "\"display\" : \"Kunjungan "+tbObat.getValueAt(i,4).toString().replace("\\", "/").replace("\"", "'")+" pada tanggal "+tbObat.getValueAt(i,1).toString().replace("\\", "/").replace("\"", "'")+" dengan nomor kunjungan "+tbObat.getValueAt(i,2).toString().replace("\\", "/").replace("\"", "'")+"\""+
                                     "},"+
                                     "\"effectiveDateTime\": \""+tbObat.getValueAt(i,14).toString()+"T"+tbObat.getValueAt(i,15).toString()+"+07:00\"," +
                                     "\"date\": \""+tbObat.getValueAt(i,14).toString()+"T"+tbObat.getValueAt(i,15).toString()+"+07:00\"," +
@@ -668,7 +668,7 @@ public final class SatuSehatKirimClinicalImpression extends javax.swing.JDialog 
                                                     "{"+
                                                         "\"system\": \"http://hl7.org/fhir/sid/icd-10\","+
                                                         "\"code\": \""+tbObat.getValueAt(i,16).toString()+"\","+
-                                                        "\"display\": \""+tbObat.getValueAt(i,17).toString()+"\""+
+                                                        "\"display\": \""+tbObat.getValueAt(i,17).toString().replace("\\", "/").replace("\"", "'")+"\""+
                                                     "}"+
                                                 "]"+
                                             "},"+
@@ -743,11 +743,11 @@ public final class SatuSehatKirimClinicalImpression extends javax.swing.JDialog 
                                     "\"description\" : \""+tbObat.getValueAt(i,10).toString().replaceAll("(\r\n|\r|\n|\n\r)","<br>").replaceAll("\t", " ").replace("\\", "/").replace("\"", "'")+"\"," +
                                     "\"subject\" : {"+
                                        "\"reference\" : \"Patient/"+idpasien+"\","+
-                                       "\"display\" : \""+tbObat.getValueAt(i,4).toString()+"\""+
+                                       "\"display\" : \""+tbObat.getValueAt(i,4).toString().replace("\\", "/").replace("\"", "'")+"\""+
                                     "},"+
                                     "\"encounter\" : { " +
                                       "\"reference\" : \"Encounter/"+tbObat.getValueAt(i,9).toString()+"\","+
-                                      "\"display\" : \"Kunjungan "+tbObat.getValueAt(i,4).toString()+" pada tanggal "+tbObat.getValueAt(i,1).toString()+" dengan nomor kunjungan "+tbObat.getValueAt(i,2).toString()+"\""+
+                                      "\"display\" : \"Kunjungan "+tbObat.getValueAt(i,4).toString().replace("\\", "/").replace("\"", "'")+" pada tanggal "+tbObat.getValueAt(i,1).toString().replace("\\", "/").replace("\"", "'")+" dengan nomor kunjungan "+tbObat.getValueAt(i,2).toString().replace("\\", "/").replace("\"", "'")+"\""+
                                     "},"+
                                     "\"effectiveDateTime\": \""+tbObat.getValueAt(i,14).toString()+"T"+tbObat.getValueAt(i,15).toString()+"+07:00\"," +
                                     "\"date\": \""+tbObat.getValueAt(i,14).toString()+"T"+tbObat.getValueAt(i,15).toString()+"+07:00\"," +
@@ -762,7 +762,7 @@ public final class SatuSehatKirimClinicalImpression extends javax.swing.JDialog 
                                                     "{"+
                                                         "\"system\": \"http://hl7.org/fhir/sid/icd-10\","+
                                                         "\"code\": \""+tbObat.getValueAt(i,16).toString()+"\","+
-                                                        "\"display\": \""+tbObat.getValueAt(i,17).toString()+"\""+
+                                                        "\"display\": \""+tbObat.getValueAt(i,17).toString().replace("\\", "/").replace("\"", "'")+"\""+
                                                     "}"+
                                                 "]"+
                                             "},"+
