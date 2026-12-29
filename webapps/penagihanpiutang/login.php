@@ -14,6 +14,7 @@
                 ini_set("session.cookie_secure","1");
             }
             session_start();
+            session_regenerate_id(true);
             $_SESSION['ses_admin_penagihanpiutang']= "admin";
             $_SESSION['notagihan']= validTeks(isset($_GET['notagihan'])?$_GET['notagihan']:"");
             $url = "index.php?act=Kamera";			

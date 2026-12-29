@@ -14,6 +14,7 @@
                 ini_set("session.cookie_secure","1");
             }
             session_start();
+            session_regenerate_id(true);
             $_SESSION['ses_admin_penerimaanlogistik']="admin";
             $_SESSION['nofaktur']=validTeks(isset($_GET['nofaktur'])?$_GET['nofaktur']:"");
             $url = "index.php?act=Kamera";			

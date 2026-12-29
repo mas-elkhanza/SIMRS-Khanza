@@ -13,6 +13,7 @@
                 ini_set("session.cookie_secure","1");
             }
             session_start();
+            session_regenerate_id(true);
             $_SESSION['ses_admin_ebook']="admin";
             $url = "index.php?act=List2";			
         }else{

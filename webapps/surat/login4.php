@@ -14,6 +14,7 @@
                 ini_set("session.cookie_secure","1");
             }
             session_start();
+            session_regenerate_id(true);
             $_SESSION['ses_admin_suratsurat']="admin";
             $url = "index.php?act=Input2&action=TAMBAH";			
         }else{

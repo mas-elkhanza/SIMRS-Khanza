@@ -15,6 +15,7 @@
             }
             session_start();
             $nopernyataan=validTeks(isset($cari['nopernyataan'])?$cari['nopernyataan']:""); 
+            session_regenerate_id(true);
             $_SESSION['ses_admin_secondopinion']="admin";
             $url = "index.php?act=Kamera2&iyem=".encrypt_decrypt("{\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".PASHYBRIDWEB."\",\"nopernyataan\":\"".$nopernyataan."\"}","e");
         }

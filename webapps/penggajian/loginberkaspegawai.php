@@ -14,6 +14,7 @@
                 ini_set("session.cookie_secure","1");
             }
             session_start();
+            session_regenerate_id(true);
             $_SESSION['ses_admin_kepegawaian']="admin";
             $url = "index.php?act=DetailBerkasPegawai&action=TAMBAH&nik=".validTeks(isset($_GET['nik'])?$_GET['nik']:"")."&kategori=".validTeks(isset($_GET['kategori'])?$_GET['kategori']:"")."";			
         }else{

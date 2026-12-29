@@ -14,6 +14,7 @@
                 ini_set("session.cookie_secure","1");
             }
             session_start();
+            session_regenerate_id(true);
             $_SESSION['ses_admin_dokumenasuransi']="admin";
             $_SESSION['kdpj']=validTeks4(str_replace("_"," ",(isset($_GET['kdpj'])?$_GET['kdpj']:"")),3);
             $url = "index.php?act=Kamera";			

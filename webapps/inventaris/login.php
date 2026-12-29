@@ -14,6 +14,7 @@
                 ini_set("session.cookie_secure","1");
             }
             session_start();
+            session_regenerate_id(true);
             $_SESSION['ses_admin_inventaris']="admin";
             $url = "index.php?act=List&no_inventaris=".validTeks4((isset($_GET['no_inventaris'])?$_GET['no_inventaris']:""),30);			
         }else{

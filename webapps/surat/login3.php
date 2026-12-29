@@ -14,6 +14,7 @@
                 ini_set("session.cookie_secure","1");
             }
             session_start();
+            session_regenerate_id(true);
             $_SESSION['ses_admin_suratsurat']="admin";
             $url = "index.php?act=List2&tgl1=".validTeks(isset($_GET['tgl1'])?$_GET['tgl1']:"")."&tgl2=".validTeks(isset($_GET['tgl2'])?$_GET['tgl2']:"")."&ruang=".urlencode(validTeks(isset($_GET['ruang'])?$_GET['ruang']:""))."&sttssurat=".validTeks(isset($_GET['sttssurat'])?$_GET['sttssurat']:"")."&sttsbalas=".validTeks(isset($_GET['sttsbalas'])?$_GET['sttsbalas']:"")."&keyword=".validTeks(isset($_GET['keyword'])?$_GET['keyword']:"");			
         }else{

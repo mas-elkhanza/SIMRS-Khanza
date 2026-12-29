@@ -435,7 +435,7 @@ public class DlgAntrian extends javax.swing.JDialog implements ActionListener{
                 }
             }
             if(rs!=null){
-                rs.close();
+                rs.getStatement().close();
             }
         }catch(SQLException e){
             System.out.println(e+"Error : Silahkan Set Aplikasi");

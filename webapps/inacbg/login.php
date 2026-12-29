@@ -14,6 +14,7 @@
                 ini_set("session.cookie_secure","1");
             }
             session_start();
+            session_regenerate_id(true);
             $_SESSION['ses_admin_casemix']="admin";
             $codernik= validTeks4((isset($_GET['codernik'])?$_GET['codernik']:""),30);
             $page    = isset($_GET['page'])?$_GET['page']:"";

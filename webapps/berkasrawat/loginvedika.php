@@ -21,6 +21,7 @@
         $sql = "SELECT password_asuransi.kd_pj FROM password_asuransi WHERE password_asuransi.usere=aes_encrypt('".$usere."','nur') AND password_asuransi.passworde=aes_encrypt('".$passwordte."','windi')";
         $hasil=bukaquery($sql);
         if($baris = mysqli_fetch_array($hasil)) {
+            session_regenerate_id(true);
             $_SESSION["ses_vedika"]="admin";
             $_SESSION["carabayar"]=encrypt_decrypt($baris[0],"e");
             header("Location:index.php?act=ListVedika");
