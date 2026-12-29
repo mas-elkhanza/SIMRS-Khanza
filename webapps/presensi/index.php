@@ -16,6 +16,29 @@
  header("Cache-Control: post-check=0, pre-check=0", false);
  header("Pragma: no-cache"); // HTTP/1.0
  $setting=  mysqli_fetch_array(bukaquery("select setting.nama_instansi,setting.alamat_instansi,setting.kabupaten,setting.propinsi,setting.kontak,setting.email from setting"));
+ $halaman = validTeks(isset($_GET["page"])?$_GET["page"]:NULL);
+ if($halaman=="Keluar"){
+     unset($_SESSION["ses_admin_presensi"]);
+     session_destroy();
+     exit(header("Location:index.php"));
+ }
+ $pesanlogin = "";
+ if(($halaman=="Login")&&isset($_POST["BtnLogin"])){
+     $capcay     = isset($_SESSION["Capcay_presensi"])?$_SESSION["Capcay_presensi"]:NULL;
+     unset($_SESSION["Capcay_presensi"]);
+     $usere      = validTeks4(trim(isset($_POST["usere"])?$_POST["usere"]:""),30);
+     $passwordte = validTeks4(trim(isset($_POST["passwordte"])?$_POST["passwordte"]:""),30);
+     if(empty($capcay)||($capcay!==preg_replace('/[^0-9]/','',(string)(isset($_POST["inputcaptcha"])?$_POST["inputcaptcha"]:"")))){
+         $pesanlogin = "Angka captcha salah..!!";
+     }else if((!empty($usere))&&(!empty($passwordte))&&((getOne("select count(admin.usere) from admin where admin.usere=aes_encrypt('$usere','nur') and admin.passworde=aes_encrypt('$passwordte','windi')")>0)||
+             (getOne("select count(user.id_user) from user where user.id_user=aes_encrypt('$usere','nur') and user.password=aes_encrypt('$passwordte','windi') and user.presensi_harian='true'")>0))){
+         session_regenerate_id(true);
+         $_SESSION["ses_admin_presensi"]=encrypt_decrypt($usere,"e");
+         exit(header("Location:index.php?page=Cari"));
+     }else{
+         $pesanlogin = "User/password salah atau tidak memiliki hak akses Presensi Harian..!!";
+     }
+ }
 ?>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
@@ -63,7 +86,6 @@ Flash-Templates-Today.com - Gives a possibility to obtain a ready free flash tem
         <div class="tr">
         <div class="y">
         <?php
-           $halaman= validTeks(isset($_GET["page"])?$_GET["page"]:NULL);
            if($halaman=="Input"){
                include "inputdata.php";
            }elseif($halaman=="TampilDatang"){
@@ -71,9 +93,9 @@ Flash-Templates-Today.com - Gives a possibility to obtain a ready free flash tem
            }elseif($halaman=="TampilPulang"){
                include "tampilpulang.php";
            }elseif($halaman=="GantiKeterangan"){
-               include "ubah.php";
-           }elseif($halaman=="Cari"){
-               include "cari.php";
+               include (cekSessiPresensi()?"ubah.php":"login.php");
+           }elseif(($halaman=="Cari")||($halaman=="Login")){
+               include (cekSessiPresensi()?"cari.php":"login.php");
            }else{
                include "inputdata.php";
            }

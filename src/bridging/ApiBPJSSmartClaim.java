@@ -187,8 +187,9 @@ public class ApiBPJSSmartClaim {
             sslFactory = new SSLSocketFactory(sslContext, SSLSocketFactory.ALLOW_ALL_HOSTNAME_VERIFIER);
             scheme = new Scheme("https", 443, sslFactory);
             factory = new HttpComponentsClientHttpRequestFactory();
-            factory.setReadTimeout(60000); 
+            factory.setReadTimeout(60000);
             factory.getHttpClient().getConnectionManager().getSchemeRegistry().register(scheme);
+            factory.getHttpClient().getParams().setParameter("http.protocol.cookie-policy","ignoreCookies");
             rest=new RestTemplate(factory);
         }
         return rest;

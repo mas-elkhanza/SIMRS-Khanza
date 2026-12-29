@@ -302,6 +302,12 @@ public class frmUtama extends javax.swing.JFrame {
                         tampil();
                     } catch (Exception ez) {
                         textArea1.append("Notifikasi : "+ez+"  ");
+                    } finally{
+                        try {
+                            koneksi.setAutoCommit(true);
+                        } catch (Exception ez) {
+                            textArea1.append("Notifikasi : "+ez+"  ");
+                        }
                     }                                              
                 }
             }

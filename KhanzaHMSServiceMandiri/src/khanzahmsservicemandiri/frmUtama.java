@@ -187,7 +187,7 @@ public class frmUtama extends javax.swing.JFrame {
                         config.put("PreferredAuthentications", "publickey,keyboard-interactive,password");
                         session.setConfig(config);
                         session.setPassword(koneksiDB.SFTPMANDIRIPAS());
-                        session.connect();
+                        session.connect(30000);
                         if(session.isConnected()==true){
                             TeksArea.append("Session berhasil terkoneksi\n");
                             session.setTimeout(30000);
@@ -249,13 +249,13 @@ public class frmUtama extends javax.swing.JFrame {
                             }else{
                                 TeksArea.append("SFTP gagal terkoneksi\n");
                             }
-                            sftpChannel.disconnect();
                         }else{
                             TeksArea.append("Session gagal terkoneksi\n");
                         }
-                        session.disconnect();
                     } catch (Exception ex) {
                         System.out.println("Notif 1 : "+ex);
+                    } finally{
+                        tutupSFTP();
                     }
                 }
                 
@@ -278,7 +278,7 @@ public class frmUtama extends javax.swing.JFrame {
                                 config.put("PreferredAuthentications", "publickey,keyboard-interactive,password");
                                 session.setConfig(config);
                                 session.setPassword(koneksiDB.SFTPMANDIRIPAS());
-                                session.connect();
+                                session.connect(30000);
                                 if(session.isConnected()==true){
                                     TeksArea.append("Session berhasil terkoneksi\n");
                                     session.setTimeout(30000);
@@ -292,6 +292,8 @@ public class frmUtama extends javax.swing.JFrame {
                                         rs.beforeFirst();
                                         while(rs.next()){
                                             TeksArea.append("Memeriksa file "+rs.getString("nomor_pembayaran")+"\n");
+                                            //kembali ke direktori pembayaran, pemeriksaan ack sebelumnya memindahkan direktori sehingga file yang sudah ada dianggap belum ada dan terkirim dobel
+                                            sftpChannel.cd(koneksiDB.SFTPMANDIRIPATHPEMBAYARANPIHAKKETIGA());
                                             try {
                                                 path = sftpChannel.ls(rs.getString("nomor_pembayaran")+".txt").toString();
                                                 if (path.contains(rs.getString("nomor_pembayaran")+".txt")) {
@@ -345,15 +347,14 @@ public class frmUtama extends javax.swing.JFrame {
                                     }else{
                                         TeksArea.append("SFTP gagal terkoneksi\n");
                                     }
-                                    sftpChannel.disconnect();
                                 }else{
                                     TeksArea.append("Session gagal terkoneksi\n");
                                 }
-                                session.disconnect();
                             }
                         } catch (Exception ex) {
                             System.out.println("Notif 2 : "+ex);
                         } finally{
+                            tutupSFTP();
                             if(rs!=null){
                                 rs.close();
                             }
@@ -369,5 +370,17 @@ public class frmUtama extends javax.swing.JFrame {
         };
         // Timer
         new Timer(1000, taskPerformer).start();
+    }
+
+    //ditutup juga saat terjadi kesalahan, session yang tertinggal tetap memakai thread dan koneksi ke bank
+    private void tutupSFTP(){
+        if(sftpChannel!=null){
+            sftpChannel.disconnect();
+            sftpChannel=null;
+        }
+        if(session!=null){
+            session.disconnect();
+            session=null;
+        }
     }
 }

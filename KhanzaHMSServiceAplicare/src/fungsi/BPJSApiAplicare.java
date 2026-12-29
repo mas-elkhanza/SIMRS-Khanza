@@ -91,6 +91,7 @@ public class BPJSApiAplicare {
             scheme=new Scheme("https",443,sslFactory);
             factory=new HttpComponentsClientHttpRequestFactory();
             factory.getHttpClient().getConnectionManager().getSchemeRegistry().register(scheme);
+            factory.getHttpClient().getParams().setParameter("http.protocol.cookie-policy","ignoreCookies");
             rest=new RestTemplate(factory);
         }
         return rest;

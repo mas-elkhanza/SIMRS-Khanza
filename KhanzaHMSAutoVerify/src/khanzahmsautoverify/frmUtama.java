@@ -284,6 +284,7 @@ public class frmUtama extends javax.swing.JFrame {
                         koneksi.setAutoCommit(false);
                         for(i=0;i<tbTemporary.getRowCount();i++){ 
                             if(Double.parseDouble(tbTemporary.getValueAt(i,8).toString())>18){
+                                boolean tersimpan=false;
                                 ps2=koneksi.prepareStatement("insert into rekap_presensi values(?,?,?,?,?,?,?,?,?)");
                                 try {
                                     ps2.setString(1,tbTemporary.getValueAt(i,0).toString());
@@ -296,7 +297,12 @@ public class frmUtama extends javax.swing.JFrame {
                                     ps2.setString(8,"-");
                                     ps2.setString(9,tbTemporary.getValueAt(i,9).toString());
                                     ps2.executeUpdate();
+                                    tersimpan=true;
                                     textArea1.append("Presensi "+tbTemporary.getValueAt(i,2).toString()+" dipindahkan ke Rekap Presensi"+"  ");
+                                } catch (java.sql.SQLException er) {
+                                    //1062 artinya sudah ada di rekap presensi, kesalahan lain datanya tidak dihapus dari presensi sementara
+                                    tersimpan=(er.getErrorCode()==1062);
+                                    textArea1.append("Notifikasi : "+er+"  ");
                                 } catch (Exception er) {
                                     textArea1.append("Notifikasi : "+er+"  ");
                                 } finally{
@@ -305,16 +311,18 @@ public class frmUtama extends javax.swing.JFrame {
                                     }
                                 }
                                     
-                                ps2=koneksi.prepareStatement("delete from temporary_presensi where id=? and jam_datang=?");
-                                try {
-                                    ps2.setString(1,tbTemporary.getValueAt(i,0).toString());
-                                    ps2.setString(2,tbTemporary.getValueAt(i,4).toString());
-                                    ps2.executeUpdate();
-                                } catch (Exception er) {
-                                    textArea1.append("Notifikasi : "+er+"  ");
-                                } finally{
-                                    if(ps2!=null){
-                                        ps2.close();
+                                if(tersimpan){
+                                    ps2=koneksi.prepareStatement("delete from temporary_presensi where id=? and jam_datang=?");
+                                    try {
+                                        ps2.setString(1,tbTemporary.getValueAt(i,0).toString());
+                                        ps2.setString(2,tbTemporary.getValueAt(i,4).toString());
+                                        ps2.executeUpdate();
+                                    } catch (Exception er) {
+                                        textArea1.append("Notifikasi : "+er+"  ");
+                                    } finally{
+                                        if(ps2!=null){
+                                            ps2.close();
+                                        }
                                     }
                                 }
                             }
@@ -323,6 +331,12 @@ public class frmUtama extends javax.swing.JFrame {
                         tampil();
                     } catch (Exception ez) {
                         textArea1.append("Notifikasi : "+ez+"  ");
+                    } finally{
+                        try {
+                            koneksi.setAutoCommit(true);
+                        } catch (Exception ez) {
+                            textArea1.append("Notifikasi : "+ez+"  ");
+                        }
                     }                                              
                 }
             }
