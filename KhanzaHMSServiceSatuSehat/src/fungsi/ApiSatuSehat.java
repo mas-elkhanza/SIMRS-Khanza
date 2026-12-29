@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.net.URI;
 import java.security.InvalidAlgorithmParameterException;
 import java.security.InvalidKeyException;
 import java.security.KeyManagementException;
@@ -11,6 +12,7 @@ import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
 import java.security.cert.CertificateException;
 import java.security.cert.X509Certificate;
+import java.util.concurrent.atomic.AtomicInteger;
 import javax.crypto.BadPaddingException;
 import javax.crypto.IllegalBlockSizeException;
 import javax.crypto.NoSuchPaddingException;
@@ -26,11 +28,18 @@ import org.springframework.http.HttpOutputMessage;
 import org.springframework.http.MediaType;
 import org.springframework.http.client.HttpComponentsClientHttpRequestFactory;
 import org.springframework.http.converter.StringHttpMessageConverter;
+import org.springframework.web.client.RequestCallback;
+import org.springframework.web.client.ResourceAccessException;
+import org.springframework.web.client.ResponseExtractor;
+import org.springframework.web.client.RestClientException;
 import org.springframework.web.client.RestTemplate;
 
 public class ApiSatuSehat {        
     private String key,clientid,urlauth,token;
     private long millis,tokenKadaluarsa=0;
+    //bila 3 kali berturut-turut tidak ada jawaban, pengiriman ditunda 5 menit supaya service tidak tertahan 60 detik di setiap data
+    private static final AtomicInteger gagalBeruntun=new AtomicInteger(0);
+    private static volatile long tungguSampai=0;
     private SSLContext sslContext;
     private SSLSocketFactory sslFactory;
     private Scheme scheme;
@@ -98,7 +107,28 @@ public class ApiSatuSehat {
             scheme=new Scheme("https",443,sslFactory);
             factory=new HttpComponentsClientHttpRequestFactory();
             factory.getHttpClient().getConnectionManager().getSchemeRegistry().register(scheme);
-            rest=new RestTemplate(factory);
+            rest=new RestTemplate(factory){
+                @Override
+                protected <T> T doExecute(URI url,HttpMethod method,RequestCallback permintaan,ResponseExtractor<T> pembaca) {
+                    if(System.currentTimeMillis()<tungguSampai){
+                        throw new ResourceAccessException("Server Satu Sehat tidak merespon, pengiriman ditunda sebentar",new IOException());
+                    }
+                    try {
+                        T hasil=super.doExecute(url,method,permintaan,pembaca);
+                        gagalBeruntun.set(0);
+                        return hasil;
+                    } catch (ResourceAccessException e) {
+                        if(gagalBeruntun.incrementAndGet()>=3){
+                            gagalBeruntun.set(0);
+                            tungguSampai=System.currentTimeMillis()+300000;
+                        }
+                        throw e;
+                    } catch (RestClientException e) {
+                        gagalBeruntun.set(0);
+                        throw e;
+                    }
+                }
+            };
             //JSON dikirim UTF-8, bawaan Spring memakai ISO-8859-1 sehingga simbol seperti derajat rusak
             rest.getMessageConverters().add(0,new StringHttpMessageConverter(){
                 @Override
