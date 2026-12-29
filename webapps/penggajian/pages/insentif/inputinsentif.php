@@ -20,7 +20,7 @@
             <?php
                 echo "";
                 $action      = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $pendapatan  = validangka(str_replace("_"," ",isset($_GET['pendapatan']))?str_replace("_"," ",$_GET['pendapatan']):NULL);
+                $pendapatan  = validangka(isset($_GET['pendapatan'])?str_replace("_"," ",$_GET['pendapatan']):NULL);
                 if($action != "UBAH"){
                     $persen          = "";
 		    $total_insentif  = "";
@@ -28,9 +28,8 @@
                     $_sql            = "SELECT set_insentif.pendapatan,set_insentif.persen FROM set_insentif WHERE set_insentif.tahun='$tahun' and set_insentif.bulan='$bulan'";
                     $hasil           = bukaquery($_sql);
                     $baris           = mysqli_fetch_row($hasil);
-                    @$pendapatan     = $baris[0];
-                    @$persen         = $baris[1];
-		    @$total_insentif = $baris[2];
+                    $pendapatan      = isset($baris[0])?$baris[0]:"";
+                    $persen          = isset($baris[1])?$baris[1]:"";
                 }
                 echo"<input type=hidden name=pendapatan value=$pendapatan><input type=hidden name=action value=$action>";
             ?>

@@ -146,14 +146,8 @@
                 $_sql2      = "SELECT * FROM set_tahun";
                 $hasil2     = bukaquery($_sql2);
                 $baris2     = mysqli_fetch_row($hasil2);
-                $tahun2     = $baris2[0];
-                $bln_leng   = strlen($baris2[1]);
-                $bulan2     = "0";
-                if ($bln_leng==1){
-                    $bulan2="0".$baris2[1];
-                }else{
-                    $bulan2=$baris2[1];
-                }
+                $tahun2     = isset($baris2[0])?$baris2[0]:NULL;
+                $bulan2     = isset($baris2[1])?sprintf("%02d",$baris2[1]):NULL;
 
                 if (isset($BtnSimpan2)) {                   
                     $tanggal2    = validTeks(trim(isset($_POST['tanggal2'])?$_POST['tanggal2']:""));

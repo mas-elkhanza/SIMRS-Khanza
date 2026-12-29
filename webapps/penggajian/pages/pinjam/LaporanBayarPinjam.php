@@ -95,32 +95,6 @@
         </table>     
         </div>      
         <?php
-            $BtnGenerate=isset($_POST['BtnGenerate'])?$_POST['BtnGenerate']:NULL;
-            if (isset($BtnGenerate)) {
-                $id            = validTeks(trim((isset($_POST['id'])?$_POST['id']:"")));
-                $tanggal       = validTeks(trim((isset($_POST['tanggal'])?$_POST['tanggal']:"")));
-                $pokok         = validangka(trim((isset($_POST['pokok'])?$_POST['pokok']:"")));
-                $jasa          = validangka(trim((isset($_POST['jasa'])?$_POST['jasa']:"")));
-                $banyak_angsur = validangka(trim((isset($_POST['banyak_angsur'])?$_POST['banyak_angsur']:"")));
-                $_sql          = "SELECT * FROM set_tahun";
-                $hasil         = bukaquery($_sql);
-                $baris         = mysqli_fetch_row($hasil);
-                $tahun         = empty($baris[0])?date("Y"):$baris[0];
-                $bulan         = empty($baris[1])?date("m"):$baris[1];
-                $periodeangsur = date("Y-m",mktime(0,0,0,intval($bulan)+1,1,intval($tahun)));
-                for($interval=1; $interval<=$banyak_angsur; $interval++){
-                    try{
-                        InsertData(" angsuran_koperasi ","'$id','$tanggal',DATE_SUB('$periodeangsur-05',INTERVAL $interval MONTH),'$pokok','$jasa'");
-                    }catch(mysqli_sql_exception $e){
-                        if($e->getCode()!=1062){
-                            echo "<b style='color:red'>Gagal menyimpan angsuran</b>";
-                            break;
-                        }
-                    }
-                }
-                echo "<html><head><title></title><meta http-equiv='refresh' content='2;URL=?act=BayarPinjam&action=TAMBAH&id=$id&tanggal=$tanggal'></head><body></body></html>";
-            }
-            
             $_sql   = "select angsuran_koperasi.id,angsuran_koperasi.tanggal_pinjam,angsuran_koperasi.tanggal_angsur,angsuran_koperasi.pokok,angsuran_koperasi.jasa from angsuran_koperasi where angsuran_koperasi.id='$id' and angsuran_koperasi.tanggal_pinjam='$tanggal'";
             $hasil  = bukaquery($_sql);
             $jumlah = mysqli_num_rows($hasil);
