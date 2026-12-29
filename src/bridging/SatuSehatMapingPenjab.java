@@ -62,7 +62,7 @@ public final class SatuSehatMapingPenjab extends javax.swing.JDialog {
         initComponents();
 
         tabMode=new DefaultTableModel(null,new Object[]{
-            "Kode Penjab","Nama Penjab","ID Organization","Nama Organization","Tipe Code","Tipe System","Tipe Display"}){
+            "Kode","Nama Jenis/Cara Bayar","ID Organisasi","Nama Organisasi","Tipe Code","Tipe System","Tipe Display"}){
              @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
         tbPj.setModel(tabMode);
@@ -73,7 +73,7 @@ public final class SatuSehatMapingPenjab extends javax.swing.JDialog {
         for (i = 0; i < 7; i++) {
             TableColumn column = tbPj.getColumnModel().getColumn(i);
             if(i==0){
-                column.setPreferredWidth(65);
+                column.setPreferredWidth(60);
             }else if(i==1){
                 column.setPreferredWidth(200);
             }else if(i==2){
@@ -452,7 +452,7 @@ public final class SatuSehatMapingPenjab extends javax.swing.JDialog {
         FormInput.add(btnPj);
         btnPj.setBounds(353, 10, 28, 23);
 
-        jLabel9.setText("ID Organization :");
+        jLabel9.setText("ID Organisasi :");
         jLabel9.setName("jLabel9"); // NOI18N
         FormInput.add(jLabel9);
         jLabel9.setBounds(396, 10, 94, 23);
@@ -512,7 +512,7 @@ public final class SatuSehatMapingPenjab extends javax.swing.JDialog {
         FormInput.add(TipeDisplay);
         TipeDisplay.setBounds(494, 70, 236, 23);
 
-        jLabel10.setText("Nama Organization :");
+        jLabel10.setText("Nama Organisasi :");
         jLabel10.setName("jLabel10"); // NOI18N
         FormInput.add(jLabel10);
         jLabel10.setBounds(0, 40, 115, 23);

@@ -77,7 +77,7 @@ public final class SatuSehatCoverage extends javax.swing.JDialog {
         initComponents();
 
         tabMode=new DefaultTableModel(null,new Object[]{
-            "No.RM","Nama Pasien","No.KTP","Kode Penjab","Jenis Bayar","ID Organization","ID Coverage","No.Peserta","Status"}){
+            "No.RM","Nama Pasien","No.KTP","Kode Bayar","Jenis/Cara Bayar","ID Organisasi","ID Coverage","No.Peserta","Status"}){
              @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
         tbCoverage.setModel(tabMode);
@@ -534,7 +534,7 @@ public final class SatuSehatCoverage extends javax.swing.JDialog {
         FormInput.add(BtnPenjab);
         BtnPenjab.setBounds(332, 40, 28, 23);
 
-        jLabel12.setText("ID Organization :");
+        jLabel12.setText("ID Organisasi :");
         jLabel12.setName("jLabel12"); // NOI18N
         FormInput.add(jLabel12);
         jLabel12.setBounds(360, 40, 90, 23);
