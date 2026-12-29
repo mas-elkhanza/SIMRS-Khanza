@@ -27,7 +27,7 @@
                     $konten 	= trim(file_get_contents("php://input"));
                     $decode 	= json_decode($konten, true);
                     $response = array();
-                    if ((validTeks4($header['X-User'],20)==$bpj['username']) && (validTeks4($header['X-Pass'],20)==$bpj['password'])) {
+                    if ((!empty($bpj['username'])) && (!empty($header['X-User'])) && (!empty($header['X-Pass'])) && (validTeks4($header['X-User'],20)==$bpj['username']) && (validTeks4($header['X-Pass'],20)==$bpj['password'])) {
                         $response = array(
                             'response' => array(
                                 'token' => $token
@@ -53,10 +53,10 @@
                     $konten 	= trim(file_get_contents("php://input"));
                     $decode 	= json_decode($konten, true);
                     $response 	= array();
-                    if ($header['X-Token'] == $token) {
+                    if ((!empty($bpj['username'])) && (!empty($header['X-Token'])) && ($header['X-Token'] == $token)) {
                         $data 	= array();  
                         
-                        if (!preg_match("/^[0-9]{6}$/",$decode['no_rkm_medis'])) {
+                        if (!preg_match("/^[0-9]{6}$/",(isset($decode['no_rkm_medis'])?$decode['no_rkm_medis']:""))) {
                            $errors[] = 'No RM Harus 6 digit';
                         }
                         
@@ -132,9 +132,9 @@
                     $konten = trim(file_get_contents("php://input"));
                     $decode = json_decode($konten, true);
                     $response = array();
-                    if ($header['X-Token'] == $token) {
+                    if ((!empty($bpj['username'])) && (!empty($header['X-Token'])) && ($header['X-Token'] == $token)) {
                         $data = array();                
-                        if (!preg_match("/^[0-9]{6}$/",$decode['no_rkm_medis'])) {
+                        if (!preg_match("/^[0-9]{6}$/",(isset($decode['no_rkm_medis'])?$decode['no_rkm_medis']:""))) {
                             $errors[] = 'Nomor RM Harus 6 digit';
                         }
                         

@@ -2579,7 +2579,7 @@ public class frmUtama extends javax.swing.JFrame {
                                 json = "{" +
                                             "\"resourceType\": \"ClinicalImpression\"," +
                                             "\"status\": \"completed\"," +
-                                            "\"description\" : \""+rs.getString("keluhan")+", "+rs.getString("pemeriksaan").replaceAll("(\r\n|\r|\n|\n\r)","<br>").replaceAll("\t", " ")+"\"," +
+                                            "\"description\" : \""+rs.getString("keluhan").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+", "+rs.getString("pemeriksaan").replaceAll("(\r\n|\r|\n|\n\r)","<br>").replaceAll("\t", " ").replace("\\", "/").replace("\"", "'")+"\"," +
                                             "\"subject\" : {"+
                                                 "\"reference\" : \"Patient/"+idpasien+"\""+
                                             "},"+
@@ -2591,7 +2591,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "\"assessor\" : {"+
                                                 "\"reference\" : \"Practitioner/"+idpraktisi+"\""+
                                             "},"+
-                                            "\"summary\" : \""+rs.getString("penilaian").replaceAll("(\r\n|\r|\n|\n\r)","<br>").replaceAll("\t", " ")+"\","+
+                                            "\"summary\" : \""+rs.getString("penilaian").replaceAll("(\r\n|\r|\n|\n\r)","<br>").replaceAll("\t", " ").replace("\\", "/").replace("\"", "'")+"\","+
                                             "\"finding\": [" +
                                                 "{" +
                                                     "\"itemCodeableConcept\": {"+
@@ -2686,7 +2686,7 @@ public class frmUtama extends javax.swing.JFrame {
                                 json = "{" +
                                             "\"resourceType\": \"ClinicalImpression\"," +
                                             "\"status\": \"completed\"," +
-                                            "\"description\" : \""+rs.getString("keluhan")+", "+rs.getString("pemeriksaan").replaceAll("(\r\n|\r|\n|\n\r)","<br>").replaceAll("\t", " ")+"\"," +
+                                            "\"description\" : \""+rs.getString("keluhan").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+", "+rs.getString("pemeriksaan").replaceAll("(\r\n|\r|\n|\n\r)","<br>").replaceAll("\t", " ").replace("\\", "/").replace("\"", "'")+"\"," +
                                             "\"subject\" : {"+
                                                 "\"reference\" : \"Patient/"+idpasien+"\""+
                                             "},"+
@@ -2698,7 +2698,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "\"assessor\" : {"+
                                                 "\"reference\" : \"Practitioner/"+idpraktisi+"\""+
                                             "},"+
-                                            "\"summary\" : \""+rs.getString("penilaian").replaceAll("(\r\n|\r|\n|\n\r)","<br>").replaceAll("\t", " ")+"\","+
+                                            "\"summary\" : \""+rs.getString("penilaian").replaceAll("(\r\n|\r|\n|\n\r)","<br>").replaceAll("\t", " ").replace("\\", "/").replace("\"", "'")+"\","+
                                             "\"finding\": [" +
                                                 "{" +
                                                     "\"itemCodeableConcept\": {"+
@@ -2805,7 +2805,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                     "{" +
                                                         "\"system\": \""+rs.getString("vaksin_system")+"\"," +
                                                         "\"code\": \""+rs.getString("vaksin_code")+"\"," +
-                                                        "\"display\": \""+rs.getString("vaksin_display")+"\"" +
+                                                        "\"display\": \""+rs.getString("vaksin_display").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                                     "}" +
                                                 "]" +
                                             "}," +
@@ -3183,7 +3183,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                     "}," +
                                                     "\"text\" : {" +
                                                         "\"status\" : \"additional\"," +
-                                                        "\"div\" : \""+rs.getString("instruksi").replaceAll("(\r\n|\r|\n|\n\r)","<br>").replaceAll("\t", " ")+"\"" +
+                                                        "\"div\" : \""+rs.getString("instruksi").replaceAll("(\r\n|\r|\n|\n\r)","<br>").replaceAll("\t", " ").replace("\\", "/").replace("\"", "'")+"\"" +
                                                     "}" +
                                                 "}" +
                                             "]" +
@@ -3260,7 +3260,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                 "{" +
                                                     "\"system\": \""+rs.getString("obat_system")+"\"," +
                                                     "\"code\": \""+rs.getString("obat_code")+"\"," +
-                                                    "\"display\": \""+rs.getString("obat_display")+"\"" +
+                                                    "\"display\": \""+rs.getString("obat_display").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                                 "}" +
                                             "]" +
                                         "}," +
@@ -3391,7 +3391,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "]," +
                                             "\"medicationReference\": {" +
                                                 "\"reference\": \"Medication/"+rs.getString("id_medication")+"\"," +
-                                                "\"display\": \""+rs.getString("obat_display")+"\"" +
+                                                "\"display\": \""+rs.getString("obat_display").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                             "}," +
                                             "\"subject\": {" +
                                                 "\"reference\": \"Patient/"+idpasien+"\"," +
@@ -3408,7 +3408,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "\"dosageInstruction\": [" +
                                                 "{" +
                                                     "\"sequence\": 1," +
-                                                    "\"patientInstruction\": \""+rs.getString("aturan_pakai")+"\"," +
+                                                    "\"patientInstruction\": \""+rs.getString("aturan_pakai").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
                                                     "\"timing\": {" +
                                                         "\"repeat\": {" +
                                                             "\"frequency\": "+signa2+"," +
@@ -3555,7 +3555,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "]," +
                                             "\"medicationReference\": {" +
                                                 "\"reference\": \"Medication/"+rs.getString("id_medication")+"\"," +
-                                                "\"display\": \""+rs.getString("obat_display")+"\"" +
+                                                "\"display\": \""+rs.getString("obat_display").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                             "}," +
                                             "\"subject\": {" +
                                                 "\"reference\": \"Patient/"+idpasien+"\"," +
@@ -3572,7 +3572,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "\"dosageInstruction\": [" +
                                                 "{" +
                                                     "\"sequence\": 1," +
-                                                    "\"patientInstruction\": \""+rs.getString("aturan_pakai")+"\"," +
+                                                    "\"patientInstruction\": \""+rs.getString("aturan_pakai").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
                                                     "\"timing\": {" +
                                                         "\"repeat\": {" +
                                                             "\"frequency\": "+signa2+"," +
@@ -3721,7 +3721,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "]," +
                                             "\"medicationReference\": {" +
                                                 "\"reference\": \"Medication/"+rs.getString("id_medication")+"\"," +
-                                                "\"display\": \""+rs.getString("obat_display")+"\"" +
+                                                "\"display\": \""+rs.getString("obat_display").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                             "}," +
                                             "\"subject\": {" +
                                                 "\"reference\": \"Patient/"+idpasien+"\"," +
@@ -3738,7 +3738,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "\"dosageInstruction\": [" +
                                                 "{" +
                                                     "\"sequence\": 1," +
-                                                    "\"patientInstruction\": \""+rs.getString("aturan_pakai")+"\"," +
+                                                    "\"patientInstruction\": \""+rs.getString("aturan_pakai").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
                                                     "\"timing\": {" +
                                                         "\"repeat\": {" +
                                                             "\"frequency\": "+signa2+"," +
@@ -3887,7 +3887,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "]," +
                                             "\"medicationReference\": {" +
                                                 "\"reference\": \"Medication/"+rs.getString("id_medication")+"\"," +
-                                                "\"display\": \""+rs.getString("obat_display")+"\"" +
+                                                "\"display\": \""+rs.getString("obat_display").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                             "}," +
                                             "\"subject\": {" +
                                                 "\"reference\": \"Patient/"+idpasien+"\"," +
@@ -3904,7 +3904,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "\"dosageInstruction\": [" +
                                                 "{" +
                                                     "\"sequence\": 1," +
-                                                    "\"patientInstruction\": \""+rs.getString("aturan_pakai")+"\"," +
+                                                    "\"patientInstruction\": \""+rs.getString("aturan_pakai").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
                                                     "\"timing\": {" +
                                                         "\"repeat\": {" +
                                                             "\"frequency\": "+signa2+"," +
@@ -4067,7 +4067,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "}," +
                                             "\"medicationReference\": {" +
                                                 "\"reference\": \"Medication/"+rs.getString("id_medication")+"\"," +
-                                                "\"display\": \""+rs.getString("obat_display")+"\"" +
+                                                "\"display\": \""+rs.getString("obat_display").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                             "}," +
                                             "\"subject\": {" +
                                                 "\"reference\": \"Patient/"+idpasien+"\"," +
@@ -4098,12 +4098,12 @@ public class frmUtama extends javax.swing.JFrame {
                                                 "\"code\": \""+rs.getString("denominator_code")+"\"," +
                                                 "\"value\": "+rs.getString("jml")+
                                             "}," +
-                                            "\"whenPrepared\": \""+rs.getString("tgl_peresepan")+"T"+rs.getString("jam_peresepan")+"Z\"," +
-                                            "\"whenHandedOver\": \""+rs.getString("tgl_perawatan")+"T"+rs.getString("jam")+"Z\","+
+                                            "\"whenPrepared\": \""+rs.getString("tgl_peresepan")+"T"+rs.getString("jam_peresepan")+"+07:00\"," +
+                                            "\"whenHandedOver\": \""+rs.getString("tgl_perawatan")+"T"+rs.getString("jam")+"+07:00\","+
                                             "\"dosageInstruction\": [" +
                                                 "{" +
                                                     "\"sequence\": 1," +
-                                                    "\"text\": \""+rs.getString("aturan")+"\"," +
+                                                    "\"text\": \""+rs.getString("aturan").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
                                                     "\"timing\": {" +
                                                         "\"repeat\": {" +
                                                             "\"frequency\": "+signa2+"," +
@@ -4249,7 +4249,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "}," +
                                             "\"medicationReference\": {" +
                                                 "\"reference\": \"Medication/"+rs.getString("id_medication")+"\"," +
-                                                "\"display\": \""+rs.getString("obat_display")+"\"" +
+                                                "\"display\": \""+rs.getString("obat_display").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                             "}," +
                                             "\"subject\": {" +
                                                 "\"reference\": \"Patient/"+idpasien+"\"," +
@@ -4280,12 +4280,12 @@ public class frmUtama extends javax.swing.JFrame {
                                                 "\"code\": \""+rs.getString("denominator_code")+"\"," +
                                                 "\"value\": "+rs.getString("jml")+
                                             "}," +
-                                            "\"whenPrepared\": \""+rs.getString("tgl_peresepan")+"T"+rs.getString("jam_peresepan")+"Z\"," +
-                                            "\"whenHandedOver\": \""+rs.getString("tgl_perawatan")+"T"+rs.getString("jam")+"Z\","+
+                                            "\"whenPrepared\": \""+rs.getString("tgl_peresepan")+"T"+rs.getString("jam_peresepan")+"+07:00\"," +
+                                            "\"whenHandedOver\": \""+rs.getString("tgl_perawatan")+"T"+rs.getString("jam")+"+07:00\","+
                                             "\"dosageInstruction\": [" +
                                                 "{" +
                                                     "\"sequence\": 1," +
-                                                    "\"text\": \""+rs.getString("aturan")+"\"," +
+                                                    "\"text\": \""+rs.getString("aturan").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
                                                     "\"timing\": {" +
                                                         "\"repeat\": {" +
                                                             "\"frequency\": "+signa2+"," +
@@ -4427,7 +4427,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "}]," +
                                             "\"reasonCode\": [" +
                                                 "{" +
-                                                    "\"text\": \""+rs.getString("diagnosa_klinis")+"\"" +
+                                                    "\"text\": \""+rs.getString("diagnosa_klinis").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                                 "}" +
                                             "]" +
                                         "}";
@@ -4728,7 +4728,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "}," +
                                             "\"effectiveDateTime\": \""+rs.getString("tgl_hasil")+"T"+rs.getString("jam_hasil")+"+07:00\"," +
                                             "\"issued\": \""+rs.getString("tgl_hasil")+"T"+rs.getString("jam_hasil")+"+07:00\"," +
-                                            "\"valueString\": \""+rs.getString("hasil").replaceAll("(\r\n|\r|\n|\n\r)","<br>").replaceAll("\t", " ")+"\"" +
+                                            "\"valueString\": \""+rs.getString("hasil").replaceAll("(\r\n|\r|\n|\n\r)","<br>").replaceAll("\t", " ").replace("\\", "/").replace("\"", "'")+"\"" +
                                        "}";
                                 TeksArea.append("URL : "+link+"/Observation");
                                 TeksArea.append("Request JSON : "+json);
@@ -4845,7 +4845,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "}," +
                                             "\"effectiveDateTime\": \""+rs.getString("tgl_hasil")+"T"+rs.getString("jam_hasil")+"+07:00\"," +
                                             "\"issued\": \""+rs.getString("tgl_hasil")+"T"+rs.getString("jam_hasil")+"+07:00\"," +
-                                            "\"valueString\": \""+rs.getString("hasil").replaceAll("(\r\n|\r|\n|\n\r)","<br>").replaceAll("\t", " ")+"\"" +
+                                            "\"valueString\": \""+rs.getString("hasil").replaceAll("(\r\n|\r|\n|\n\r)","<br>").replaceAll("\t", " ").replace("\\", "/").replace("\"", "'")+"\"" +
                                        "}";
                                 TeksArea.append("URL : "+link+"/Observation");
                                 TeksArea.append("Request JSON : "+json);
@@ -4978,7 +4978,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                     "\"reference\": \"ServiceRequest/"+rs.getString("id_servicerequest")+"\"" +
                                                 "}" +
                                             "]," +
-                                            "\"conclusion\": \""+rs.getString("hasil").replaceAll("(\r\n|\r|\n|\n\r)","<br>").replaceAll("\t", " ")+"\"" +
+                                            "\"conclusion\": \""+rs.getString("hasil").replaceAll("(\r\n|\r|\n|\n\r)","<br>").replaceAll("\t", " ").replace("\\", "/").replace("\"", "'")+"\"" +
                                         "}";
                                 TeksArea.append("URL : "+link+"/DiagnosticReport");
                                 TeksArea.append("Request JSON : "+json);
@@ -5109,7 +5109,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                     "\"reference\": \"ServiceRequest/"+rs.getString("id_servicerequest")+"\"" +
                                                 "}" +
                                             "]," +
-                                            "\"conclusion\": \""+rs.getString("hasil").replaceAll("(\r\n|\r|\n|\n\r)","<br>").replaceAll("\t", " ")+"\"" +
+                                            "\"conclusion\": \""+rs.getString("hasil").replaceAll("(\r\n|\r|\n|\n\r)","<br>").replaceAll("\t", " ").replace("\\", "/").replace("\"", "'")+"\"" +
                                         "}";
                                 TeksArea.append("URL : "+link+"/DiagnosticReport");
                                 TeksArea.append("Request JSON : "+json);
@@ -5224,7 +5224,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "}]," +
                                             "\"reasonCode\": [" +
                                                 "{" +
-                                                    "\"text\": \""+rs.getString("diagnosa_klinis")+"\"" +
+                                                    "\"text\": \""+rs.getString("diagnosa_klinis").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                                 "}" +
                                             "]" +
                                         "}";
@@ -5339,7 +5339,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "}]," +
                                             "\"reasonCode\": [" +
                                                 "{" +
-                                                    "\"text\": \""+rs.getString("diagnosa_klinis")+"\"" +
+                                                    "\"text\": \""+rs.getString("diagnosa_klinis").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                                 "}" +
                                             "]" +
                                         "}";
@@ -5456,7 +5456,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "}]," +
                                             "\"reasonCode\": [" +
                                                 "{" +
-                                                    "\"text\": \""+rs.getString("diagnosa_klinis")+"\"" +
+                                                    "\"text\": \""+rs.getString("diagnosa_klinis").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                                 "}" +
                                             "]" +
                                         "}";
@@ -5571,7 +5571,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "}]," +
                                             "\"reasonCode\": [" +
                                                 "{" +
-                                                    "\"text\": \""+rs.getString("diagnosa_klinis")+"\"" +
+                                                    "\"text\": \""+rs.getString("diagnosa_klinis").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                                 "}" +
                                             "]" +
                                         "}";
@@ -6068,7 +6068,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "}," +
                                             "\"effectiveDateTime\": \""+rs.getString("tgl_hasil")+"T"+rs.getString("jam_hasil")+"+07:00\"," +
                                             "\"issued\": \""+rs.getString("tgl_hasil")+"T"+rs.getString("jam_hasil")+"+07:00\"," +
-                                            "\"valueString\": \""+("Hasil Lab : "+rs.getString("nilai")+" "+rs.getString("satuan")+", Nilai Rujukan : "+rs.getString("nilai_rujukan")+(rs.getString("keterangan").equals("")?"":", Keterangan : "+rs.getString("keterangan"))).replaceAll("(\r\n|\r|\n|\n\r)","<br>").replaceAll("\t", " ")+"\"" +
+                                            "\"valueString\": \""+("Hasil Lab : "+rs.getString("nilai")+" "+rs.getString("satuan")+", Nilai Rujukan : "+rs.getString("nilai_rujukan")+(rs.getString("keterangan").equals("")?"":", Keterangan : "+rs.getString("keterangan"))).replaceAll("(\r\n|\r|\n|\n\r)","<br>").replaceAll("\t", " ").replace("\\", "/").replace("\"", "'")+"\"" +
                                        "}";
                                 TeksArea.append("URL : "+link+"/Observation");
                                 TeksArea.append("Request JSON : "+json);
@@ -6189,7 +6189,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "}," +
                                             "\"effectiveDateTime\": \""+rs.getString("tgl_hasil")+"T"+rs.getString("jam_hasil")+"+07:00\"," +
                                             "\"issued\": \""+rs.getString("tgl_hasil")+"T"+rs.getString("jam_hasil")+"+07:00\"," +
-                                            "\"valueString\": \""+("Hasil Lab : "+rs.getString("nilai")+" "+rs.getString("satuan")+", Nilai Rujukan : "+rs.getString("nilai_rujukan")+(rs.getString("keterangan").equals("")?"":", Keterangan : "+rs.getString("keterangan"))).replaceAll("(\r\n|\r|\n|\n\r)","<br>").replaceAll("\t", " ")+"\"" +
+                                            "\"valueString\": \""+("Hasil Lab : "+rs.getString("nilai")+" "+rs.getString("satuan")+", Nilai Rujukan : "+rs.getString("nilai_rujukan")+(rs.getString("keterangan").equals("")?"":", Keterangan : "+rs.getString("keterangan"))).replaceAll("(\r\n|\r|\n|\n\r)","<br>").replaceAll("\t", " ").replace("\\", "/").replace("\"", "'")+"\"" +
                                        "}";
                                 TeksArea.append("URL : "+link+"/Observation");
                                 TeksArea.append("Request JSON : "+json);
@@ -6312,7 +6312,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "}," +
                                             "\"effectiveDateTime\": \""+rs.getString("tgl_hasil")+"T"+rs.getString("jam_hasil")+"+07:00\"," +
                                             "\"issued\": \""+rs.getString("tgl_hasil")+"T"+rs.getString("jam_hasil")+"+07:00\"," +
-                                            "\"valueString\": \""+("Hasil Lab : "+rs.getString("nilai")+" "+rs.getString("satuan")+", Nilai Rujukan : "+rs.getString("nilai_rujukan")+(rs.getString("keterangan").equals("")?"":", Keterangan : "+rs.getString("keterangan"))).replaceAll("(\r\n|\r|\n|\n\r)","<br>").replaceAll("\t", " ")+"\"" +
+                                            "\"valueString\": \""+("Hasil Lab : "+rs.getString("nilai")+" "+rs.getString("satuan")+", Nilai Rujukan : "+rs.getString("nilai_rujukan")+(rs.getString("keterangan").equals("")?"":", Keterangan : "+rs.getString("keterangan"))).replaceAll("(\r\n|\r|\n|\n\r)","<br>").replaceAll("\t", " ").replace("\\", "/").replace("\"", "'")+"\"" +
                                        "}";
                                 TeksArea.append("URL : "+link+"/Observation");
                                 TeksArea.append("Request JSON : "+json);
@@ -6433,7 +6433,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "}," +
                                             "\"effectiveDateTime\": \""+rs.getString("tgl_hasil")+"T"+rs.getString("jam_hasil")+"+07:00\"," +
                                             "\"issued\": \""+rs.getString("tgl_hasil")+"T"+rs.getString("jam_hasil")+"+07:00\"," +
-                                            "\"valueString\": \""+("Hasil Lab : "+rs.getString("nilai")+" "+rs.getString("satuan")+", Nilai Rujukan : "+rs.getString("nilai_rujukan")+(rs.getString("keterangan").equals("")?"":", Keterangan : "+rs.getString("keterangan"))).replaceAll("(\r\n|\r|\n|\n\r)","<br>").replaceAll("\t", " ")+"\"" +
+                                            "\"valueString\": \""+("Hasil Lab : "+rs.getString("nilai")+" "+rs.getString("satuan")+", Nilai Rujukan : "+rs.getString("nilai_rujukan")+(rs.getString("keterangan").equals("")?"":", Keterangan : "+rs.getString("keterangan"))).replaceAll("(\r\n|\r|\n|\n\r)","<br>").replaceAll("\t", " ").replace("\\", "/").replace("\"", "'")+"\"" +
                                        "}";
                                 TeksArea.append("URL : "+link+"/Observation");
                                 TeksArea.append("Request JSON : "+json);
@@ -6570,7 +6570,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                     "\"reference\": \"ServiceRequest/"+rs.getString("id_servicerequest")+"\"" +
                                                 "}" +
                                             "]," +
-                                            "\"conclusion\": \""+rs.getString("kesan").replaceAll("(\r\n|\r|\n|\n\r)","<br>").replaceAll("\t", " ")+"\"" +
+                                            "\"conclusion\": \""+rs.getString("kesan").replaceAll("(\r\n|\r|\n|\n\r)","<br>").replaceAll("\t", " ").replace("\\", "/").replace("\"", "'")+"\"" +
                                         "}";
                                 TeksArea.append("URL : "+link+"/DiagnosticReport");
                                 TeksArea.append("Request JSON : "+json);
@@ -6705,7 +6705,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                     "\"reference\": \"ServiceRequest/"+rs.getString("id_servicerequest")+"\"" +
                                                 "}" +
                                             "]," +
-                                            "\"conclusion\": \""+rs.getString("kesan").replaceAll("(\r\n|\r|\n|\n\r)","<br>").replaceAll("\t", " ")+"\"" +
+                                            "\"conclusion\": \""+rs.getString("kesan").replaceAll("(\r\n|\r|\n|\n\r)","<br>").replaceAll("\t", " ").replace("\\", "/").replace("\"", "'")+"\"" +
                                         "}";
                                 TeksArea.append("URL : "+link+"/DiagnosticReport");
                                 TeksArea.append("Request JSON : "+json);
@@ -6842,7 +6842,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                     "\"reference\": \"ServiceRequest/"+rs.getString("id_servicerequest")+"\"" +
                                                 "}" +
                                             "]," +
-                                            "\"conclusion\": \""+rs.getString("kesan").replaceAll("(\r\n|\r|\n|\n\r)","<br>").replaceAll("\t", " ")+"\"" +
+                                            "\"conclusion\": \""+rs.getString("kesan").replaceAll("(\r\n|\r|\n|\n\r)","<br>").replaceAll("\t", " ").replace("\\", "/").replace("\"", "'")+"\"" +
                                         "}";
                                 TeksArea.append("URL : "+link+"/DiagnosticReport");
                                 TeksArea.append("Request JSON : "+json);
@@ -6977,7 +6977,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                     "\"reference\": \"ServiceRequest/"+rs.getString("id_servicerequest")+"\"" +
                                                 "}" +
                                             "]," +
-                                            "\"conclusion\": \""+rs.getString("kesan").replaceAll("(\r\n|\r|\n|\n\r)","<br>").replaceAll("\t", " ")+"\"" +
+                                            "\"conclusion\": \""+rs.getString("kesan").replaceAll("(\r\n|\r|\n|\n\r)","<br>").replaceAll("\t", " ").replace("\\", "/").replace("\"", "'")+"\"" +
                                         "}";
                                 TeksArea.append("URL : "+link+"/DiagnosticReport");
                                 TeksArea.append("Request JSON : "+json);
@@ -7061,7 +7061,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                 "}" +
                                             "]," +
                                             "\"intent\" : \"plan\"," +
-                                            "\"description\" : \""+rs.getString("rtl").replaceAll("(\r\n|\r|\n|\n\r)","<br>").replaceAll("\t", " ")+"\"," +
+                                            "\"description\" : \""+rs.getString("rtl").replaceAll("(\r\n|\r|\n|\n\r)","<br>").replaceAll("\t", " ").replace("\\", "/").replace("\"", "'")+"\"," +
                                             "\"subject\" : {" +
                                                 "\"reference\" : \"Patient/"+idpasien+"\"," +
                                                 "\"display\" : \""+rs.getString("nm_pasien")+"\"" +
@@ -7152,7 +7152,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                 "}" +
                                             "]," +
                                             "\"intent\" : \"plan\"," +
-                                            "\"description\" : \""+rs.getString("rtl").replaceAll("(\r\n|\r|\n|\n\r)","<br>").replaceAll("\t", " ")+"\"," +
+                                            "\"description\" : \""+rs.getString("rtl").replaceAll("(\r\n|\r|\n|\n\r)","<br>").replaceAll("\t", " ").replace("\\", "/").replace("\"", "'")+"\"," +
                                             "\"subject\" : {" +
                                                 "\"reference\" : \"Patient/"+idpasien+"\"," +
                                                 "\"display\" : \""+rs.getString("nm_pasien")+"\"" +
@@ -7269,7 +7269,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "}," +
                                             "\"medicationReference\": {" +
                                                 "\"reference\": \"Medication/"+rs.getString("id_medication")+"\"," +
-                                                "\"display\": \""+rs.getString("obat_display")+"\"" +
+                                                "\"display\": \""+rs.getString("obat_display").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                             "}," +
                                             "\"subject\": {" +
                                                 "\"reference\": \"Patient/"+idpasien+"\"," +
@@ -7277,7 +7277,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "}," +
                                             "\"dosage\": [" +
                                                 "{" +
-                                                    "\"text\": \""+rs.getString("aturan_pakai")+"\"," +
+                                                    "\"text\": \""+rs.getString("aturan_pakai").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
                                                     "\"timing\": {" +
                                                         "\"repeat\": {" +
                                                             "\"frequency\": "+signa2+"," +
@@ -7412,7 +7412,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "}," +
                                             "\"medicationReference\": {" +
                                                 "\"reference\": \"Medication/"+rs.getString("id_medication")+"\"," +
-                                                "\"display\": \""+rs.getString("obat_display")+"\"" +
+                                                "\"display\": \""+rs.getString("obat_display").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                             "}," +
                                             "\"subject\": {" +
                                                 "\"reference\": \"Patient/"+idpasien+"\"," +
@@ -7420,7 +7420,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "}," +
                                             "\"dosage\": [" +
                                                 "{" +
-                                                    "\"text\": \""+rs.getString("aturan_pakai")+"\"," +
+                                                    "\"text\": \""+rs.getString("aturan_pakai").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
                                                     "\"timing\": {" +
                                                         "\"repeat\": {" +
                                                             "\"frequency\": "+signa2+"," +
@@ -7557,7 +7557,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "}," +
                                             "\"medicationReference\": {" +
                                                 "\"reference\": \"Medication/"+rs.getString("id_medication")+"\"," +
-                                                "\"display\": \""+rs.getString("obat_display")+"\"" +
+                                                "\"display\": \""+rs.getString("obat_display").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                             "}," +
                                             "\"subject\": {" +
                                                 "\"reference\": \"Patient/"+idpasien+"\"," +
@@ -7565,7 +7565,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "}," +
                                             "\"dosage\": [" +
                                                 "{" +
-                                                    "\"text\": \""+rs.getString("aturan_pakai")+"\"," +
+                                                    "\"text\": \""+rs.getString("aturan_pakai").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
                                                     "\"timing\": {" +
                                                         "\"repeat\": {" +
                                                             "\"frequency\": "+signa2+"," +
@@ -7702,7 +7702,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "}," +
                                             "\"medicationReference\": {" +
                                                 "\"reference\": \"Medication/"+rs.getString("id_medication")+"\"," +
-                                                "\"display\": \""+rs.getString("obat_display")+"\"" +
+                                                "\"display\": \""+rs.getString("obat_display").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                             "}," +
                                             "\"subject\": {" +
                                                 "\"reference\": \"Patient/"+idpasien+"\"," +
@@ -7710,7 +7710,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "}," +
                                             "\"dosage\": [" +
                                                 "{" +
-                                                    "\"text\": \""+rs.getString("aturan_pakai")+"\"," +
+                                                    "\"text\": \""+rs.getString("aturan_pakai").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
                                                     "\"timing\": {" +
                                                         "\"repeat\": {" +
                                                             "\"frequency\": "+signa2+"," +
@@ -7990,7 +7990,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                     "{" +
                                                         "\"linkId\": \"tr-1-tepat-identifikasi-pasien-ket\"," +
                                                         "\"text\": \"Keterangan\"," +
-                                                        "\"answer\": [{\"valueString\": \""+rs.getString("resep_ket_identifikasi_pasien")+"\"}]" +
+                                                        "\"answer\": [{\"valueString\": \""+rs.getString("resep_ket_identifikasi_pasien").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"}]" +
                                                     "}," +
                                                     "{" +
                                                         "\"linkId\": \"tr-2-tepat-obat\"," +
@@ -8000,7 +8000,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                     "{" +
                                                         "\"linkId\": \"tr-2-tepat-obat-ket\"," +
                                                         "\"text\": \"Keterangan\"," +
-                                                        "\"answer\": [{\"valueString\": \""+rs.getString("resep_ket_tepat_obat")+"\"}]" +
+                                                        "\"answer\": [{\"valueString\": \""+rs.getString("resep_ket_tepat_obat").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"}]" +
                                                     "}," +
                                                     "{" +
                                                         "\"linkId\": \"tr-3-tepat-dosis\"," +
@@ -8010,7 +8010,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                     "{" +
                                                         "\"linkId\": \"tr-3-tepat-dosis-ket\"," +
                                                         "\"text\": \"Keterangan\"," +
-                                                        "\"answer\": [{\"valueString\": \""+rs.getString("resep_ket_tepat_dosis")+"\"}]" +
+                                                        "\"answer\": [{\"valueString\": \""+rs.getString("resep_ket_tepat_dosis").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"}]" +
                                                     "}," +
                                                     "{" +
                                                         "\"linkId\": \"tr-4-tepat-cara-pemberian\"," +
@@ -8020,7 +8020,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                     "{" +
                                                         "\"linkId\": \"tr-4-tepat-cara-pemberian-ket\"," +
                                                         "\"text\": \"Keterangan\"," +
-                                                        "\"answer\": [{\"valueString\": \""+rs.getString("resep_ket_tepat_cara_pemberian")+"\"}]" +
+                                                        "\"answer\": [{\"valueString\": \""+rs.getString("resep_ket_tepat_cara_pemberian").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"}]" +
                                                     "}," +
                                                     "{" +
                                                         "\"linkId\": \"tr-5-tepat-waktu-pemberian\"," +
@@ -8030,7 +8030,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                     "{" +
                                                         "\"linkId\": \"tr-5-tepat-waktu-pemberian-ket\"," +
                                                         "\"text\": \"Keterangan\"," +
-                                                        "\"answer\": [{\"valueString\": \""+rs.getString("resep_ket_tepat_waktu_pemberian")+"\"}]" +
+                                                        "\"answer\": [{\"valueString\": \""+rs.getString("resep_ket_tepat_waktu_pemberian").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"}]" +
                                                     "}," +
                                                     "{" +
                                                         "\"linkId\": \"tr-6-duplikasi-obat\"," +
@@ -8040,7 +8040,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                     "{" +
                                                         "\"linkId\": \"tr-6-duplikasi-obat-ket\"," +
                                                         "\"text\": \"Keterangan\"," +
-                                                        "\"answer\": [{\"valueString\": \""+rs.getString("resep_ket_ada_tidak_duplikasi_obat")+"\"}]" +
+                                                        "\"answer\": [{\"valueString\": \""+rs.getString("resep_ket_ada_tidak_duplikasi_obat").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"}]" +
                                                     "}," +
                                                     "{" +
                                                         "\"linkId\": \"tr-7-interaksi-obat\"," +
@@ -8050,7 +8050,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                     "{" +
                                                         "\"linkId\": \"tr-7-interaksi-obat-ket\"," +
                                                         "\"text\": \"Keterangan\"," +
-                                                        "\"answer\": [{\"valueString\": \""+rs.getString("resep_ket_interaksi_obat")+"\"}]" +
+                                                        "\"answer\": [{\"valueString\": \""+rs.getString("resep_ket_interaksi_obat").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"}]" +
                                                     "}," +
                                                     "{" +
                                                         "\"linkId\": \"tr-8-kontra-indikasi-obat\"," +
@@ -8060,7 +8060,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                     "{" +
                                                         "\"linkId\": \"tr-8-kontra-indikasi-obat-ket\"," +
                                                         "\"text\": \"Keterangan\"," +
-                                                        "\"answer\": [{\"valueString\": \""+rs.getString("resep_ket_kontra_indikasi_obat")+"\"}]" +
+                                                        "\"answer\": [{\"valueString\": \""+rs.getString("resep_ket_kontra_indikasi_obat").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"}]" +
                                                     "}" +
                                                 "]" +
                                             "}," +

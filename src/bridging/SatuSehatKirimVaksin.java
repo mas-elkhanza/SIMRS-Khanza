@@ -693,7 +693,7 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
                                             "{" +
                                                 "\"system\": \""+tbObat.getValueAt(i,10).toString()+"\"," +
                                                 "\"code\": \""+tbObat.getValueAt(i,9).toString()+"\"," +
-                                                "\"display\": \""+tbObat.getValueAt(i,12).toString()+"\"" +
+                                                "\"display\": \""+tbObat.getValueAt(i,12).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                             "}" +
                                         "]" +
                                     "}," +
@@ -817,7 +817,7 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
                                             "{" +
                                                 "\"system\": \""+tbObat.getValueAt(i,10).toString()+"\"," +
                                                 "\"code\": \""+tbObat.getValueAt(i,9).toString()+"\"," +
-                                                "\"display\": \""+tbObat.getValueAt(i,12).toString()+"\"" +
+                                                "\"display\": \""+tbObat.getValueAt(i,12).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                             "}" +
                                         "]" +
                                     "}," +

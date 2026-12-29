@@ -684,7 +684,7 @@ public final class SatuSehatKirimServiceRequestLabPK extends javax.swing.JDialog
                                     "}]," +
                                     "\"reasonCode\": [" +
                                         "{" +
-                                            "\"text\": \""+tbObat.getValueAt(i,11).toString()+"\"" +
+                                            "\"text\": \""+tbObat.getValueAt(i,11).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                         "}" +
                                     "]" +
                                 "}";
@@ -785,7 +785,7 @@ public final class SatuSehatKirimServiceRequestLabPK extends javax.swing.JDialog
                                     "}]," +
                                     "\"reasonCode\": [" +
                                         "{" +
-                                            "\"text\": \""+tbObat.getValueAt(i,11).toString()+"\"" +
+                                            "\"text\": \""+tbObat.getValueAt(i,11).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                         "}" +
                                     "]" +
                                 "}";

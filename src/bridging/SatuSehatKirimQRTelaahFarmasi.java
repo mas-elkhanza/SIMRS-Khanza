@@ -675,7 +675,7 @@ public final class SatuSehatKirimQRTelaahFarmasi extends javax.swing.JDialog {
                                                     "{" +
                                                         "\"linkId\": \"tr-1-tepat-identifikasi-pasien-ket\"," +
                                                         "\"text\": \"Keterangan\"," +
-                                                        "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,13).toString()+"\"}]" +
+                                                        "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,13).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"}]" +
                                                     "}," +
                                                     "{" +
                                                         "\"linkId\": \"tr-2-tepat-obat\"," +
@@ -685,7 +685,7 @@ public final class SatuSehatKirimQRTelaahFarmasi extends javax.swing.JDialog {
                                                     "{" +
                                                         "\"linkId\": \"tr-2-tepat-obat-ket\"," +
                                                         "\"text\": \"Keterangan\"," +
-                                                        "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,15).toString()+"\"}]" +
+                                                        "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,15).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"}]" +
                                                     "}," +
                                                     "{" +
                                                         "\"linkId\": \"tr-3-tepat-dosis\"," +
@@ -695,7 +695,7 @@ public final class SatuSehatKirimQRTelaahFarmasi extends javax.swing.JDialog {
                                                     "{" +
                                                         "\"linkId\": \"tr-3-tepat-dosis-ket\"," +
                                                         "\"text\": \"Keterangan\"," +
-                                                        "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,17).toString()+"\"}]" +
+                                                        "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,17).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"}]" +
                                                     "}," +
                                                     "{" +
                                                         "\"linkId\": \"tr-4-tepat-cara-pemberian\"," +
@@ -705,7 +705,7 @@ public final class SatuSehatKirimQRTelaahFarmasi extends javax.swing.JDialog {
                                                     "{" +
                                                         "\"linkId\": \"tr-4-tepat-cara-pemberian-ket\"," +
                                                         "\"text\": \"Keterangan\"," +
-                                                        "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,19).toString()+"\"}]" +
+                                                        "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,19).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"}]" +
                                                     "}," +
                                                     "{" +
                                                         "\"linkId\": \"tr-5-tepat-waktu-pemberian\"," +
@@ -715,7 +715,7 @@ public final class SatuSehatKirimQRTelaahFarmasi extends javax.swing.JDialog {
                                                     "{" +
                                                         "\"linkId\": \"tr-5-tepat-waktu-pemberian-ket\"," +
                                                         "\"text\": \"Keterangan\"," +
-                                                        "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,21).toString()+"\"}]" +
+                                                        "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,21).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"}]" +
                                                     "}," +
                                                     "{" +
                                                         "\"linkId\": \"tr-6-duplikasi-obat\"," +
@@ -725,7 +725,7 @@ public final class SatuSehatKirimQRTelaahFarmasi extends javax.swing.JDialog {
                                                     "{" +
                                                         "\"linkId\": \"tr-6-duplikasi-obat-ket\"," +
                                                         "\"text\": \"Keterangan\"," +
-                                                        "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,23).toString()+"\"}]" +
+                                                        "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,23).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"}]" +
                                                     "}," +
                                                     "{" +
                                                         "\"linkId\": \"tr-7-interaksi-obat\"," +
@@ -735,7 +735,7 @@ public final class SatuSehatKirimQRTelaahFarmasi extends javax.swing.JDialog {
                                                     "{" +
                                                         "\"linkId\": \"tr-7-interaksi-obat-ket\"," +
                                                         "\"text\": \"Keterangan\"," +
-                                                        "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,25).toString()+"\"}]" +
+                                                        "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,25).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"}]" +
                                                     "}," +
                                                     "{" +
                                                         "\"linkId\": \"tr-8-kontra-indikasi-obat\"," +
@@ -745,7 +745,7 @@ public final class SatuSehatKirimQRTelaahFarmasi extends javax.swing.JDialog {
                                                     "{" +
                                                         "\"linkId\": \"tr-8-kontra-indikasi-obat-ket\"," +
                                                         "\"text\": \"Keterangan\"," +
-                                                        "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,27).toString()+"\"}]" +
+                                                        "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,27).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"}]" +
                                                     "}" +
                                                 "]" +
                                             "}," +
@@ -884,7 +884,7 @@ public final class SatuSehatKirimQRTelaahFarmasi extends javax.swing.JDialog {
                                                     "{" +
                                                         "\"linkId\": \"tr-1-tepat-identifikasi-pasien-ket\"," +
                                                         "\"text\": \"Keterangan\"," +
-                                                        "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,13).toString()+"\"}]" +
+                                                        "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,13).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"}]" +
                                                     "}," +
                                                     "{" +
                                                         "\"linkId\": \"tr-2-tepat-obat\"," +
@@ -894,7 +894,7 @@ public final class SatuSehatKirimQRTelaahFarmasi extends javax.swing.JDialog {
                                                     "{" +
                                                         "\"linkId\": \"tr-2-tepat-obat-ket\"," +
                                                         "\"text\": \"Keterangan\"," +
-                                                        "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,15).toString()+"\"}]" +
+                                                        "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,15).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"}]" +
                                                     "}," +
                                                     "{" +
                                                         "\"linkId\": \"tr-3-tepat-dosis\"," +
@@ -904,7 +904,7 @@ public final class SatuSehatKirimQRTelaahFarmasi extends javax.swing.JDialog {
                                                     "{" +
                                                         "\"linkId\": \"tr-3-tepat-dosis-ket\"," +
                                                         "\"text\": \"Keterangan\"," +
-                                                        "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,17).toString()+"\"}]" +
+                                                        "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,17).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"}]" +
                                                     "}," +
                                                     "{" +
                                                         "\"linkId\": \"tr-4-tepat-cara-pemberian\"," +
@@ -914,7 +914,7 @@ public final class SatuSehatKirimQRTelaahFarmasi extends javax.swing.JDialog {
                                                     "{" +
                                                         "\"linkId\": \"tr-4-tepat-cara-pemberian-ket\"," +
                                                         "\"text\": \"Keterangan\"," +
-                                                        "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,19).toString()+"\"}]" +
+                                                        "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,19).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"}]" +
                                                     "}," +
                                                     "{" +
                                                         "\"linkId\": \"tr-5-tepat-waktu-pemberian\"," +
@@ -924,7 +924,7 @@ public final class SatuSehatKirimQRTelaahFarmasi extends javax.swing.JDialog {
                                                     "{" +
                                                         "\"linkId\": \"tr-5-tepat-waktu-pemberian-ket\"," +
                                                         "\"text\": \"Keterangan\"," +
-                                                        "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,21).toString()+"\"}]" +
+                                                        "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,21).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"}]" +
                                                     "}," +
                                                     "{" +
                                                         "\"linkId\": \"tr-6-duplikasi-obat\"," +
@@ -934,7 +934,7 @@ public final class SatuSehatKirimQRTelaahFarmasi extends javax.swing.JDialog {
                                                     "{" +
                                                         "\"linkId\": \"tr-6-duplikasi-obat-ket\"," +
                                                         "\"text\": \"Keterangan\"," +
-                                                        "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,23).toString()+"\"}]" +
+                                                        "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,23).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"}]" +
                                                     "}," +
                                                     "{" +
                                                         "\"linkId\": \"tr-7-interaksi-obat\"," +
@@ -944,7 +944,7 @@ public final class SatuSehatKirimQRTelaahFarmasi extends javax.swing.JDialog {
                                                     "{" +
                                                         "\"linkId\": \"tr-7-interaksi-obat-ket\"," +
                                                         "\"text\": \"Keterangan\"," +
-                                                        "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,25).toString()+"\"}]" +
+                                                        "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,25).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"}]" +
                                                     "}," +
                                                     "{" +
                                                         "\"linkId\": \"tr-8-kontra-indikasi-obat\"," +
@@ -954,7 +954,7 @@ public final class SatuSehatKirimQRTelaahFarmasi extends javax.swing.JDialog {
                                                     "{" +
                                                         "\"linkId\": \"tr-8-kontra-indikasi-obat-ket\"," +
                                                         "\"text\": \"Keterangan\"," +
-                                                        "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,27).toString()+"\"}]" +
+                                                        "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,27).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"}]" +
                                                     "}" +
                                                 "]" +
                                             "}," +

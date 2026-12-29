@@ -681,7 +681,7 @@ public final class SatuSehatKirimServiceRequestRadiologi extends javax.swing.JDi
                                     "}]," +
                                     "\"reasonCode\": [" +
                                         "{" +
-                                            "\"text\": \""+tbObat.getValueAt(i,11).toString()+"\"" +
+                                            "\"text\": \""+tbObat.getValueAt(i,11).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                         "}" +
                                     "]" +
                                 "}";
@@ -782,7 +782,7 @@ public final class SatuSehatKirimServiceRequestRadiologi extends javax.swing.JDi
                                     "}]," +
                                     "\"reasonCode\": [" +
                                         "{" +
-                                            "\"text\": \""+tbObat.getValueAt(i,11).toString()+"\"" +
+                                            "\"text\": \""+tbObat.getValueAt(i,11).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                         "}" +
                                     "]" +
                                 "}";

@@ -125,50 +125,55 @@
                                                                      from tagihan_mandiri where tagihan_mandiri.no_id='".validTeks3($decode['regNo'],14)."' and tagihan_mandiri.status_bayar='Pending'");
                                                 if(num_rows($query)>0) {
                                                     if($rsquery = mysqli_fetch_array($query)) {
-                                                        $kodelokasi = "";
-                                                        $namalokasi = "";
-                                                        $kodedokter = "";
-                                                        $namadokter = "";
-                                                        if($rsquery["status_lanjut"]=="Ralan"){
-                                                            $queryralan = bukaquery2("select reg_periksa.kd_dokter,dokter.nm_dokter,reg_periksa.kd_poli,poliklinik.nm_poli from reg_periksa 
-                                                                                    inner join dokter on reg_periksa.kd_dokter=dokter.kd_dokter inner join poliklinik on reg_periksa.kd_poli=poliklinik.kd_poli 
-                                                                                    where reg_periksa.no_rawat='".$rsquery["no_rawat"]."'");
-                                                            if($rsqueryralan = mysqli_fetch_array($queryralan)) {
-                                                                $kodelokasi = "0001";
-                                                                $namalokasi = $rsqueryralan["nm_poli"];
-                                                                $kodedokter = $rsqueryralan["kd_poli"];
-                                                                $namadokter = $rsqueryralan["nm_dokter"];
+                                                        $nomor=1;
+                                                        mysqli_data_seek($query,0);
+                                                        while($rsquerycari = mysqli_fetch_array($query)) {
+                                                            $kodelokasi = "";
+                                                            $namalokasi = "";
+                                                            $kodedokter = "";
+                                                            $namadokter = "";
+                                                            if($rsquerycari["status_lanjut"]=="Ralan"){
+                                                                $queryralan = bukaquery2("select reg_periksa.kd_dokter,dokter.nm_dokter,reg_periksa.kd_poli,poliklinik.nm_poli from reg_periksa 
+                                                                                        inner join dokter on reg_periksa.kd_dokter=dokter.kd_dokter inner join poliklinik on reg_periksa.kd_poli=poliklinik.kd_poli 
+                                                                                        where reg_periksa.no_rawat='".$rsquerycari["no_rawat"]."'");
+                                                                if($rsqueryralan = mysqli_fetch_array($queryralan)) {
+                                                                    $kodelokasi = "0001";
+                                                                    $namalokasi = $rsqueryralan["nm_poli"];
+                                                                    $kodedokter = $rsqueryralan["kd_poli"];
+                                                                    $namadokter = $rsqueryralan["nm_dokter"];
+                                                                }
+                                                            }else if($rsquerycari["status_lanjut"]=="Ranap"){
+                                                                $queryranap = bukaquery2("select kamar_inap.kd_kamar,kamar.kelas,bangsal.kd_bangsal,bangsal.nm_bangsal from kamar_inap inner join kamar on kamar_inap.kd_kamar=kamar.kd_kamar
+                                                                                          inner join bangsal on kamar.kd_bangsal=bangsal.kd_bangsal where kamar_inap.no_rawat='".$rsquerycari["no_rawat"]."' order by kamar_inap.tgl_masuk desc limit 1");
+                                                                if($rsqueryranap = mysqli_fetch_array($queryranap)) {
+                                                                    $kodelokasi = "0002";
+                                                                    $namalokasi = $rsqueryranap["nm_bangsal"];
+                                                                    $kodedokter = $rsqueryranap["kd_bangsal"];
+                                                                    $namadokter = $rsqueryranap["kelas"];
+                                                                }
                                                             }
-                                                        }else if($rsquery["status_lanjut"]=="Ranap"){
-                                                            $queryranap = bukaquery2("select kamar_inap.kd_kamar,kamar.kelas,bangsal.kd_bangsal,bangsal.nm_bangsal from kamar_inap inner join kamar on kamar_inap.kd_kamar=kamar.kd_kamar
-                                                                                      inner join bangsal on kamar.kd_bangsal=bangsal.kd_bangsal where kamar_inap.no_rawat='".$rsquery["no_rawat"]."' order by kamar_inap.tgl_masuk desc limit 1");
-                                                            if($rsqueryranap = mysqli_fetch_array($queryranap)) {
-                                                                $kodelokasi = "0002";
-                                                                $namalokasi = $rsqueryranap["nm_bangsal"];
-                                                                $kodedokter = $rsqueryranap["kd_bangsal"];
-                                                                $namadokter = $rsqueryranap["kelas"];
-                                                            }
+                                                            $dataarray[] = array(
+                                                                'billCode' => strval($nomor),
+                                                                'regNo' => $rsquerycari['no_id'],
+                                                                'regDate' => $rsquerycari["tgl_registrasi"],
+                                                                'noKuitansi' => '',
+                                                                'componentId' => $kodelokasi,
+                                                                'kodeUnitPoli' => $kodedokter,
+                                                                'namaDokter' => ($rsquerycari["status_lanjut"]=="Ralan"?$namadokter:"DPJP Ranap"),
+                                                                'trxNo' => $rsquerycari["no_nota"],
+                                                                'jenisPelayananId' => ($rsquerycari["status_lanjut"]=="Ralan"?"1":"2"),
+                                                                'paymentTp' => '2',
+                                                                'paidFlag' => ($rsquerycari["status_bayar"]=="Sudah"?"1":"0"),
+                                                                'cancelFlag' => ($rsquerycari["pembatalan"]=="Sudah Dibatalkan"?"1":"0"),
+                                                                'isCancel' => ($rsquerycari["dibatalkan_oleh"]=="Faskes"?"1":"0"),
+                                                                'paymentBill' => $rsquerycari["besar_bayar"],
+                                                                'cancelNominal' => $rsquerycari["besar_batal"],
+                                                                'additional1' => $namalokasi,
+                                                                'additional2' => ($rsquerycari["status_lanjut"]=="Ralan"?"":$namadokter),
+                                                                'additional3' => ''
+                                                            ); 
+                                                            $nomor++;
                                                         }
-                                                        $dataarray[] = array(
-                                                            'billCode' => strval('1'),
-                                                            'regNo' => $rsquery['no_id'],
-                                                            'regDate' => $rsquery["tgl_registrasi"],
-                                                            'noKuitansi' => '',
-                                                            'componentId' => $kodelokasi,
-                                                            'kodeUnitPoli' => $kodedokter,
-                                                            'namaDokter' => ($rsquery["status_lanjut"]=="Ralan"?$namadokter:"DPJP Ranap"),
-                                                            'trxNo' => $rsquery["no_nota"],
-                                                            'jenisPelayananId' => ($rsquery["status_lanjut"]=="Ralan"?"1":"2"),
-                                                            'paymentTp' => '2',
-                                                            'paidFlag' => ($rsquery["status_bayar"]=="Sudah"?"1":"0"),
-                                                            'cancelFlag' => ($rsquery["pembatalan"]=="Sudah Dibatalkan"?"1":"0"),
-                                                            'isCancel' => ($rsquery["dibatalkan_oleh"]=="Faskes"?"1":"0"),
-                                                            'paymentBill' => $rsquery["besar_bayar"],
-                                                            'cancelNominal' => $rsquery["besar_batal"],
-                                                            'additional1' => $namalokasi,
-                                                            'additional2' => ($rsquery["status_lanjut"]=="Ralan"?"":$namadokter),
-                                                            'additional3' => ''
-                                                        ); 
                                                         $response = array(
                                                             'code' => 200,
                                                             'message' => 'success',
@@ -724,53 +729,58 @@
                                             );
                                             http_response_code(401);
                                         }else{
-                                            $query = bukaquery2("select * from tagihan_mandiri where tagihan_mandiri.referensi='".validTeks3($decode['noKuitansi'],17)."' and tagihan_mandiri.status_bayar='Sudah' and tagihan_mandiri.besar_batal>0 and tagihan_mandiri.besar_batal<=tagihan_mandiri.besar_bayar");
+                                            $query = bukaquery2("select * from tagihan_mandiri where tagihan_mandiri.referensi='".validTeks3($decode['noKuitansi'],17)."' and tagihan_mandiri.status_bayar='Sudah' and tagihan_mandiri.besar_batal>0 and tagihan_mandiri.besar_batal<=tagihan_mandiri.besar_bayar and tagihan_mandiri.pembatalan<>'Sudah Dibatalkan'");
                                             if(num_rows($query)>0) {
                                                 if($rsquery = mysqli_fetch_array($query)) {
-                                                    $kodelokasi = "";
-                                                    $namalokasi = "";
-                                                    $kodedokter = "";
-                                                    $namadokter = "";
-                                                    if($rsquery["status_lanjut"]=="Ralan"){
-                                                        $queryralan = bukaquery2("select reg_periksa.kd_dokter,dokter.nm_dokter,reg_periksa.kd_poli,poliklinik.nm_poli from reg_periksa 
-                                                                                inner join dokter on reg_periksa.kd_dokter=dokter.kd_dokter inner join poliklinik on reg_periksa.kd_poli=poliklinik.kd_poli 
-                                                                                where reg_periksa.no_rawat='".$rsquery["no_rawat"]."'");
-                                                        if($rsqueryralan = mysqli_fetch_array($queryralan)) {
-                                                            $kodelokasi = "0001";
-                                                            $namalokasi = $rsqueryralan["nm_poli"];
-                                                            $kodedokter = $rsqueryralan["kd_poli"];
-                                                            $namadokter = $rsqueryralan["nm_dokter"];
+                                                    $nomor=1;
+                                                    mysqli_data_seek($query,0);
+                                                    while($rsquerycari = mysqli_fetch_array($query)) {
+                                                        $kodelokasi = "";
+                                                        $namalokasi = "";
+                                                        $kodedokter = "";
+                                                        $namadokter = "";
+                                                        if($rsquerycari["status_lanjut"]=="Ralan"){
+                                                            $queryralan = bukaquery2("select reg_periksa.kd_dokter,dokter.nm_dokter,reg_periksa.kd_poli,poliklinik.nm_poli from reg_periksa 
+                                                                                    inner join dokter on reg_periksa.kd_dokter=dokter.kd_dokter inner join poliklinik on reg_periksa.kd_poli=poliklinik.kd_poli 
+                                                                                    where reg_periksa.no_rawat='".$rsquerycari["no_rawat"]."'");
+                                                            if($rsqueryralan = mysqli_fetch_array($queryralan)) {
+                                                                $kodelokasi = "0001";
+                                                                $namalokasi = $rsqueryralan["nm_poli"];
+                                                                $kodedokter = $rsqueryralan["kd_poli"];
+                                                                $namadokter = $rsqueryralan["nm_dokter"];
+                                                            }
+                                                        }else if($rsquerycari["status_lanjut"]=="Ranap"){
+                                                            $queryranap = bukaquery2("select kamar_inap.kd_kamar,kamar.kelas,bangsal.kd_bangsal,bangsal.nm_bangsal from kamar_inap inner join kamar on kamar_inap.kd_kamar=kamar.kd_kamar
+                                                                                      inner join bangsal on kamar.kd_bangsal=bangsal.kd_bangsal where kamar_inap.no_rawat='".$rsquerycari["no_rawat"]."' order by kamar_inap.tgl_masuk desc limit 1");
+                                                            if($rsqueryranap = mysqli_fetch_array($queryranap)) {
+                                                                $kodelokasi = "0002";
+                                                                $namalokasi = $rsqueryranap["nm_bangsal"];
+                                                                $kodedokter = $rsqueryranap["kd_bangsal"];
+                                                                $namadokter = $rsqueryranap["kelas"];
+                                                            }
                                                         }
-                                                    }else if($rsquery["status_lanjut"]=="Ranap"){
-                                                        $queryranap = bukaquery2("select kamar_inap.kd_kamar,kamar.kelas,bangsal.kd_bangsal,bangsal.nm_bangsal from kamar_inap inner join kamar on kamar_inap.kd_kamar=kamar.kd_kamar
-                                                                                  inner join bangsal on kamar.kd_bangsal=bangsal.kd_bangsal where kamar_inap.no_rawat='".$rsquery["no_rawat"]."' order by kamar_inap.tgl_masuk desc limit 1");
-                                                        if($rsqueryranap = mysqli_fetch_array($queryranap)) {
-                                                            $kodelokasi = "0002";
-                                                            $namalokasi = $rsqueryranap["nm_bangsal"];
-                                                            $kodedokter = $rsqueryranap["kd_bangsal"];
-                                                            $namadokter = $rsqueryranap["kelas"];
-                                                        }
+                                                        $dataarray[] = array(
+                                                            'billCode' => strval($nomor),
+                                                            'regNo' => $rsquerycari['no_id'],
+                                                            'regDate' => $rsquerycari["tgl_registrasi"],
+                                                            'noKuitansi' => $rsquerycari["referensi"],
+                                                            'componentId' => $kodelokasi,
+                                                            'kodeUnitPoli' => $kodedokter,
+                                                            'namaDokter' => ($rsquerycari["status_lanjut"]=="Ralan"?$namadokter:"DPJP Ranap"),
+                                                            'trxNo' => $rsquerycari["no_nota"],
+                                                            'jenisPelayananId' => ($rsquerycari["status_lanjut"]=="Ralan"?"1":"2"),
+                                                            'paymentTp' => '2',
+                                                            'paidFlag' => ($rsquerycari["status_bayar"]=="Sudah"?"1":"0"),
+                                                            'cancelFlag' => ($rsquerycari["pembatalan"]=="Sudah Dibatalkan"?"1":"0"),
+                                                            'isCancel' => ($rsquerycari["dibatalkan_oleh"]=="Faskes"?"1":"0"),
+                                                            'paymentBill' => $rsquerycari["besar_bayar"],
+                                                            'cancelNominal' => $rsquerycari["besar_batal"],
+                                                            'additional1' => $rsquerycari["tambahan1"],
+                                                            'additional2' => $rsquerycari["tambahan2"],
+                                                            'additional3' => $rsquerycari["tambahan3"]
+                                                        ); 
+                                                        $nomor++;
                                                     }
-                                                    $dataarray[] = array(
-                                                        'billCode' => strval('1'),
-                                                        'regNo' => $rsquery['no_id'],
-                                                        'regDate' => $rsquery["tgl_registrasi"],
-                                                        'noKuitansi' => $rsquery["referensi"],
-                                                        'componentId' => $kodelokasi,
-                                                        'kodeUnitPoli' => $kodedokter,
-                                                        'namaDokter' => ($rsquery["status_lanjut"]=="Ralan"?$namadokter:"DPJP Ranap"),
-                                                        'trxNo' => $rsquery["no_nota"],
-                                                        'jenisPelayananId' => ($rsquery["status_lanjut"]=="Ralan"?"1":"2"),
-                                                        'paymentTp' => '2',
-                                                        'paidFlag' => ($rsquery["status_bayar"]=="Sudah"?"1":"0"),
-                                                        'cancelFlag' => "0",
-                                                        'isCancel' =>"0",
-                                                        'paymentBill' => $rsquery["besar_bayar"],
-                                                        'cancelNominal' => $rsquery["besar_batal"],
-                                                        'additional1' => $rsquery["tambahan1"],
-                                                        'additional2' => $rsquery["tambahan2"],
-                                                        'additional3' => $rsquery["tambahan3"]
-                                                    ); 
                                                     $response = array(
                                                         'code' => 200,
                                                         'message' => 'success',
@@ -1094,7 +1104,7 @@
                                             if(num_rows($query)>0){
                                                 if($rsquery = mysqli_fetch_array($query)){
                                                     if($rsquery["besar_bayar"]==$paymentBill){
-                                                        $querybayar = bukaquery2("update tagihan_mandiri set status_bayar='Sudah',besar_bayar='$newPaymentBill',tambahan1='$additional1',tambahan2='$additional2',tambahan3='$additional3',diupdatebank='$timeStamp',pembatalan='Belum Dibatalkan',dibatalkan_oleh='MHAS',besar_batal='$cancelNominal',
+                                                        $querybayar = bukaquery2("update tagihan_mandiri set status_bayar='Sudah',besar_bayar='$newPaymentBill',tambahan1='$additional1',tambahan2='$additional2',tambahan3='$additional3',diupdatebank='$timeStamp',pembatalan='$cancelFlag',dibatalkan_oleh='$isCancel',besar_batal='$cancelNominal',
                                                                                   referensi='$noKuitansi' where referensi='$oldNoKuitansi' and no_nota='$trxNo' and no_id='$regNo' and no_rkm_medis='$rmNo' and nm_pasien='$pasienName' and tgl_registrasi='$regDate' and status_lanjut='$jenisPelayananId'");
                                                         if($querybayar){
                                                             $response = array(

@@ -587,7 +587,7 @@ public final class SatuSehatKirimMedication extends javax.swing.JDialog {
                                             "{" +
                                                 "\"system\": \""+tbObat.getValueAt(i,2).toString()+"\"," +
                                                 "\"code\": \""+tbObat.getValueAt(i,1).toString()+"\"," +
-                                                "\"display\": \""+tbObat.getValueAt(i,4).toString()+"\"" +
+                                                "\"display\": \""+tbObat.getValueAt(i,4).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                             "}" +
                                         "]" +
                                     "}," +
@@ -681,7 +681,7 @@ public final class SatuSehatKirimMedication extends javax.swing.JDialog {
                                             "{" +
                                                 "\"system\": \""+tbObat.getValueAt(i,2).toString()+"\"," +
                                                 "\"code\": \""+tbObat.getValueAt(i,1).toString()+"\"," +
-                                                "\"display\": \""+tbObat.getValueAt(i,4).toString()+"\"" +
+                                                "\"display\": \""+tbObat.getValueAt(i,4).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                             "}" +
                                         "]" +
                                     "}," +

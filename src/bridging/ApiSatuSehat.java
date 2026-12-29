@@ -3,6 +3,8 @@ package bridging;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import fungsi.koneksiDB;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.security.InvalidAlgorithmParameterException;
 import java.security.InvalidKeyException;
 import java.security.KeyManagementException;
@@ -21,8 +23,10 @@ import org.apache.http.conn.ssl.SSLSocketFactory;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
+import org.springframework.http.HttpOutputMessage;
 import org.springframework.http.MediaType;
 import org.springframework.http.client.HttpComponentsClientHttpRequestFactory;
+import org.springframework.http.converter.StringHttpMessageConverter;
 import org.springframework.web.client.RestTemplate;
 
 public class ApiSatuSehat {        
@@ -96,6 +100,18 @@ public class ApiSatuSehat {
             factory=new HttpComponentsClientHttpRequestFactory();
             factory.getHttpClient().getConnectionManager().getSchemeRegistry().register(scheme);
             rest=new RestTemplate(factory);
+            //JSON dikirim UTF-8, bawaan Spring memakai ISO-8859-1 sehingga simbol seperti derajat rusak
+            rest.getMessageConverters().add(0,new StringHttpMessageConverter(){
+                @Override
+                protected Long getContentLength(String isi,MediaType tipe) {
+                    return (long)isi.getBytes(StandardCharsets.UTF_8).length;
+                }
+                @Override
+                protected void writeInternal(String isi,HttpOutputMessage output) throws IOException {
+                    output.getBody().write(isi.getBytes(StandardCharsets.UTF_8));
+                    output.getBody().flush();
+                }
+            });
         }
         return rest;
     }

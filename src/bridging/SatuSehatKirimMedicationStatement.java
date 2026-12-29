@@ -721,7 +721,7 @@ public final class SatuSehatKirimMedicationStatement extends javax.swing.JDialog
                                         "}," +
                                         "\"medicationReference\": {" +
                                             "\"reference\": \"Medication/"+tbObat.getValueAt(i,23).toString()+"\"," +
-                                            "\"display\": \""+tbObat.getValueAt(i,12).toString()+"\"" +
+                                            "\"display\": \""+tbObat.getValueAt(i,12).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                         "}," +
                                         "\"subject\": {" +
                                             "\"reference\": \"Patient/"+idpasien+"\"," +
@@ -729,7 +729,7 @@ public final class SatuSehatKirimMedicationStatement extends javax.swing.JDialog
                                         "}," +
                                         "\"dosage\": [" +
                                             "{" +
-                                                "\"text\": \""+tbObat.getValueAt(i,24).toString()+"\"," +
+                                                "\"text\": \""+tbObat.getValueAt(i,24).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
                                                 "\"timing\": {" +
                                                     "\"repeat\": {" +
                                                         "\"frequency\": "+signa2+"," +
@@ -812,7 +812,7 @@ public final class SatuSehatKirimMedicationStatement extends javax.swing.JDialog
                                         "}," +
                                         "\"medicationReference\": {" +
                                             "\"reference\": \"Medication/"+tbObat.getValueAt(i,23).toString()+"\"," +
-                                            "\"display\": \""+tbObat.getValueAt(i,12).toString()+"\"" +
+                                            "\"display\": \""+tbObat.getValueAt(i,12).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                         "}," +
                                         "\"subject\": {" +
                                             "\"reference\": \"Patient/"+idpasien+"\"," +
@@ -820,7 +820,7 @@ public final class SatuSehatKirimMedicationStatement extends javax.swing.JDialog
                                         "}," +
                                         "\"dosage\": [" +
                                             "{" +
-                                                "\"text\": \""+tbObat.getValueAt(i,24).toString()+"\"," +
+                                                "\"text\": \""+tbObat.getValueAt(i,24).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
                                                 "\"timing\": {" +
                                                     "\"repeat\": {" +
                                                         "\"frequency\": "+signa2+"," +
@@ -946,7 +946,7 @@ public final class SatuSehatKirimMedicationStatement extends javax.swing.JDialog
                                         "}," +
                                         "\"medicationReference\": {" +
                                             "\"reference\": \"Medication/"+tbObat.getValueAt(i,23).toString()+"\"," +
-                                            "\"display\": \""+tbObat.getValueAt(i,12).toString()+"\"" +
+                                            "\"display\": \""+tbObat.getValueAt(i,12).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                         "}," +
                                         "\"subject\": {" +
                                             "\"reference\": \"Patient/"+idpasien+"\"," +
@@ -954,7 +954,7 @@ public final class SatuSehatKirimMedicationStatement extends javax.swing.JDialog
                                         "}," +
                                         "\"dosage\": [" +
                                             "{" +
-                                                "\"text\": \""+tbObat.getValueAt(i,24).toString()+"\"," +
+                                                "\"text\": \""+tbObat.getValueAt(i,24).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
                                                 "\"timing\": {" +
                                                     "\"repeat\": {" +
                                                         "\"frequency\": "+signa2+"," +
@@ -1029,7 +1029,7 @@ public final class SatuSehatKirimMedicationStatement extends javax.swing.JDialog
                                         "}," +
                                         "\"medicationReference\": {" +
                                             "\"reference\": \"Medication/"+tbObat.getValueAt(i,23).toString()+"\"," +
-                                            "\"display\": \""+tbObat.getValueAt(i,12).toString()+"\"" +
+                                            "\"display\": \""+tbObat.getValueAt(i,12).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                         "}," +
                                         "\"subject\": {" +
                                             "\"reference\": \"Patient/"+idpasien+"\"," +
@@ -1037,7 +1037,7 @@ public final class SatuSehatKirimMedicationStatement extends javax.swing.JDialog
                                         "}," +
                                         "\"dosage\": [" +
                                             "{" +
-                                                "\"text\": \""+tbObat.getValueAt(i,24).toString()+"\"," +
+                                                "\"text\": \""+tbObat.getValueAt(i,24).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
                                                 "\"timing\": {" +
                                                     "\"repeat\": {" +
                                                         "\"frequency\": "+signa2+"," +
