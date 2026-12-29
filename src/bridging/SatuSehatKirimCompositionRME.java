@@ -44062,7 +44062,6 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_tbAwalKeperawatanKandunganRanapKeyPressed
 
-
     /**
     * @param args the command line arguments
     */
@@ -45047,7 +45046,6 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         }
     }
 
-
     private void isMenuAwalKeperawatanGigi(){
         if(ChkAccorAwalKeperawatanGigi.isSelected()==true){
             ChkAccorAwalKeperawatanGigi.setVisible(false);
@@ -45061,7 +45059,6 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             ChkAccorAwalKeperawatanGigi.setVisible(true);
         }
     }
-
 
     private void isMenuAwalKeperawatanBayi(){
         if(ChkAccorAwalKeperawatanBayi.isSelected()==true){
@@ -45077,7 +45074,6 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         }
     }
 
-
     private void isMenuAwalKeperawatanKandungan(){
         if(ChkAccorAwalKeperawatanKandungan.isSelected()==true){
             ChkAccorAwalKeperawatanKandungan.setVisible(false);
@@ -45092,7 +45088,6 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         }
     }
 
-
     private void isMenuAwalKeperawatanPsikiatri(){
         if(ChkAccorAwalKeperawatanPsikiatri.isSelected()==true){
             ChkAccorAwalKeperawatanPsikiatri.setVisible(false);
@@ -45106,7 +45101,6 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             ChkAccorAwalKeperawatanPsikiatri.setVisible(true);
         }
     }
-
 
     private void isMenuAwalKeperawatanGeriatri(){
         if(ChkAccorAwalKeperawatanGeriatri.isSelected()==true){
@@ -45219,7 +45213,6 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             ChkAccorAwalKeperawatanKandunganRanap.setVisible(true);
         }
     }
-
 
     private void getDataIGDPrimer() {
         try {
@@ -46654,7 +46647,6 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         }
         LCount.setText(""+tabModeAwalFisioterapi.getRowCount());
     }
-
 
     private void tampilTerapiWicara() {
         Valid.tabelKosong(tabModeTerapiWicara);
@@ -49420,7 +49412,6 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             System.out.println("Notif : "+e);
         }
     }
-
 
     private void tampilMedisRanapUmum() {
         Valid.tabelKosong(tabModeMedisRanapUmum);
@@ -84008,9 +83999,9 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "\"code\": {" +
                                             "\"coding\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"56072-2\"," +
-                                                    "\"display\": \"Circumference Mid upper arm - right\"" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"284473002\"," +
+                                                    "\"display\": \"Mid upper arm circumference\"" +
                                                 "}" +
                                             "]," +
                                             "\"text\": \"Lingkar Lengan Atas (LILA)\"" +
@@ -87164,9 +87155,9 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "\"code\": {" +
                                             "\"coding\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"56072-2\"," +
-                                                    "\"display\": \"Circumference Mid upper arm - right\"" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"284473002\"," +
+                                                    "\"display\": \"Mid upper arm circumference\"" +
                                                 "}" +
                                             "]," +
                                             "\"text\": \"Lingkar Lengan Atas (LILA)\"" +
@@ -109260,8 +109251,8 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                             "\"coding\": [" +
                                                 "{" +
                                                     "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"8302-2\"," +
-                                                    "\"display\": \"Body height\"" +
+                                                    "\"code\": \"89269-5\"," +
+                                                    "\"display\": \"Body height Measured --at birth\"" +
                                                 "}" +
                                             "]," +
                                             "\"text\": \"Panjang Badan\"" +
@@ -110799,8 +110790,8 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                             "\"coding\": [" +
                                                 "{" +
                                                     "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"8302-2\"," +
-                                                    "\"display\": \"Body height\"" +
+                                                    "\"code\": \"89269-5\"," +
+                                                    "\"display\": \"Body height Measured --at birth\"" +
                                                 "}" +
                                             "]," +
                                             "\"text\": \"Panjang Badan\"" +
@@ -200057,9 +200048,9 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "\"code\": {" +
                                             "\"coding\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"56072-2\"," +
-                                                    "\"display\": \"Circumference Mid upper arm - right\"" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"284473002\"," +
+                                                    "\"display\": \"Mid upper arm circumference\"" +
                                                 "}" +
                                             "]," +
                                             "\"text\": \"LILA\"" +
@@ -204415,9 +204406,9 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "\"code\": {" +
                                             "\"coding\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"56072-2\"," +
-                                                    "\"display\": \"Circumference Mid upper arm - right\"" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"284473002\"," +
+                                                    "\"display\": \"Mid upper arm circumference\"" +
                                                 "}" +
                                             "]," +
                                             "\"text\": \"LILA\"" +
@@ -218943,8 +218934,8 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                             "\"coding\": [" +
                                                 "{" +
                                                     "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"8302-2\"," +
-                                                    "\"display\": \"Body height\"" +
+                                                    "\"code\": \"89269-5\"," +
+                                                    "\"display\": \"Body height Measured --at birth\"" +
                                                 "}" +
                                             "]," +
                                             "\"text\": \"Panjang Badan Lahir\"" +
@@ -222581,8 +222572,8 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                             "\"coding\": [" +
                                                 "{" +
                                                     "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"8302-2\"," +
-                                                    "\"display\": \"Body height\"" +
+                                                    "\"code\": \"89269-5\"," +
+                                                    "\"display\": \"Body height Measured --at birth\"" +
                                                 "}" +
                                             "]," +
                                             "\"text\": \"Panjang Badan Lahir\"" +

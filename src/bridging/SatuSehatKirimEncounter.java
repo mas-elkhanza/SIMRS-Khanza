@@ -632,7 +632,7 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
                                                 "\"system\": \"http://sys-ids.kemkes.go.id/episode-of-care/"+koneksiDB.IDSATUSEHAT()+"\"," +
                                                 "\"value\": \""+tbObat.getValueAt(i,2).toString()+"\"" +
                                             "}" +
-                                        "]" +
+                                        "]," +
                                         "\"status\": \"active\"," +
                                         "\"statusHistory\": [" +
                                             "{" +
