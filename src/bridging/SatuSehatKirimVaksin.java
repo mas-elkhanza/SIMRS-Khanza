@@ -756,7 +756,7 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
                                     "]," +
                                     "\"protocolApplied\" : ["+
                                         "{"+
-                                            "\"doseNumberPositiveInt\" : "+tbObat.getValueAt(i,22).toString().replaceAll("[^0-9.]", "")+
+                                            "\"doseNumberPositiveInt\" : "+tbObat.getValueAt(i,22).toString().replaceAll("^[^0-9]*([0-9]+).*$","$1")+
                                         "}"+
                                     "]"+
                                 "}";
@@ -880,7 +880,7 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
                                     "]," +
                                     "\"protocolApplied\" : ["+
                                         "{"+
-                                            "\"doseNumberPositiveInt\" : "+tbObat.getValueAt(i,22).toString().replaceAll("[^0-9.]", "")+
+                                            "\"doseNumberPositiveInt\" : "+tbObat.getValueAt(i,22).toString().replaceAll("^[^0-9]*([0-9]+).*$","$1")+
                                         "}"+
                                     "]"+
                                 "}";

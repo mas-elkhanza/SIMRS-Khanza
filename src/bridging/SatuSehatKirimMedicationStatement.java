@@ -4,6 +4,8 @@
 
 package bridging;
 
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import fungsi.WarnaTable;
@@ -60,7 +62,6 @@ public final class SatuSehatKirimMedicationStatement extends javax.swing.JDialog
     private JsonNode response;
     private SatuSehatCekNIK cekViaSatuSehat=new SatuSehatCekNIK();   
     private StringBuilder htmlContent;   
-    private String[] arrSplit;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
     
@@ -678,23 +679,7 @@ public final class SatuSehatKirimMedicationStatement extends javax.swing.JDialog
             if(tbObat.getValueAt(i,0).toString().equals("true")&&(!tbObat.getValueAt(i,5).toString().equals(""))&&(!tbObat.getValueAt(i,7).toString().equals(""))&&tbObat.getValueAt(i,26).toString().equals("")){
                 try {
                     idpasien=cekViaSatuSehat.tampilIDPasien(tbObat.getValueAt(i,5).toString());
-                    arrSplit = tbObat.getValueAt(i,24).toString().toLowerCase().split("x");
-                    signa1="1";
-                    try {
-                        if(!arrSplit[0].replaceAll("[^0-9.]+", "").equals("")){
-                            signa1=arrSplit[0].replaceAll("[^0-9.]+", "");
-                        }
-                    } catch (Exception e) {
-                        signa1="1";
-                    }
-                    signa2="1";
-                    try {
-                        if(!arrSplit[1].replaceAll("[^0-9.]+", "").equals("")){
-                            signa2=arrSplit[1].replaceAll("[^0-9.]+", "");
-                        }
-                    } catch (Exception e) {
-                        signa2="1";
-                    } 
+                    bacaSigna(tbObat.getValueAt(i,24).toString());
                     if(tbObat.getValueAt(i,27).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
@@ -732,7 +717,7 @@ public final class SatuSehatKirimMedicationStatement extends javax.swing.JDialog
                                                 "\"text\": \""+tbObat.getValueAt(i,24).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
                                                 "\"timing\": {" +
                                                     "\"repeat\": {" +
-                                                        "\"frequency\": "+signa2+"," +
+                                                        "\"frequency\": "+signa1+"," +
                                                         "\"period\": 1," +
                                                         "\"periodUnit\": \"d\"" +
                                                     "}" +
@@ -749,7 +734,7 @@ public final class SatuSehatKirimMedicationStatement extends javax.swing.JDialog
                                                 "\"doseAndRate\": [" +
                                                     "{" +
                                                         "\"doseQuantity\": {" +
-                                                            "\"value\": "+signa1+"," +
+                                                            "\"value\": "+signa2+"," +
                                                             "\"unit\": \""+tbObat.getValueAt(i,19).toString()+"\"," +
                                                             "\"system\": \""+tbObat.getValueAt(i,20).toString()+"\"," +
                                                             "\"code\": \""+tbObat.getValueAt(i,19).toString()+"\"" +
@@ -823,7 +808,7 @@ public final class SatuSehatKirimMedicationStatement extends javax.swing.JDialog
                                                 "\"text\": \""+tbObat.getValueAt(i,24).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
                                                 "\"timing\": {" +
                                                     "\"repeat\": {" +
-                                                        "\"frequency\": "+signa2+"," +
+                                                        "\"frequency\": "+signa1+"," +
                                                         "\"period\": 1," +
                                                         "\"periodUnit\": \"d\"" +
                                                     "}" +
@@ -840,7 +825,7 @@ public final class SatuSehatKirimMedicationStatement extends javax.swing.JDialog
                                                 "\"doseAndRate\": [" +
                                                     "{" +
                                                         "\"doseQuantity\": {" +
-                                                            "\"value\": "+signa1+"," +
+                                                            "\"value\": "+signa2+"," +
                                                             "\"unit\": \""+tbObat.getValueAt(i,19).toString()+"\"," +
                                                             "\"system\": \""+tbObat.getValueAt(i,20).toString()+"\"," +
                                                             "\"code\": \""+tbObat.getValueAt(i,19).toString()+"\"" +
@@ -902,23 +887,7 @@ public final class SatuSehatKirimMedicationStatement extends javax.swing.JDialog
             if(tbObat.getValueAt(i,0).toString().equals("true")&&(!tbObat.getValueAt(i,5).toString().equals(""))&&(!tbObat.getValueAt(i,7).toString().equals(""))&&(!tbObat.getValueAt(i,26).toString().equals(""))){
                 try {
                     idpasien=cekViaSatuSehat.tampilIDPasien(tbObat.getValueAt(i,5).toString());
-                    arrSplit = tbObat.getValueAt(i,24).toString().toLowerCase().split("x");
-                    signa1="1";
-                    try {
-                        if(!arrSplit[0].replaceAll("[^0-9.]+", "").equals("")){
-                            signa1=arrSplit[0].replaceAll("[^0-9.]+", "");
-                        }
-                    } catch (Exception e) {
-                        signa1="1";
-                    }
-                    signa2="1";
-                    try {
-                        if(!arrSplit[1].replaceAll("[^0-9.]+", "").equals("")){
-                            signa2=arrSplit[1].replaceAll("[^0-9.]+", "");
-                        }
-                    } catch (Exception e) {
-                        signa2="1";
-                    } 
+                    bacaSigna(tbObat.getValueAt(i,24).toString());
                     if(tbObat.getValueAt(i,27).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
@@ -957,7 +926,7 @@ public final class SatuSehatKirimMedicationStatement extends javax.swing.JDialog
                                                 "\"text\": \""+tbObat.getValueAt(i,24).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
                                                 "\"timing\": {" +
                                                     "\"repeat\": {" +
-                                                        "\"frequency\": "+signa2+"," +
+                                                        "\"frequency\": "+signa1+"," +
                                                         "\"period\": 1," +
                                                         "\"periodUnit\": \"d\"" +
                                                     "}" +
@@ -974,7 +943,7 @@ public final class SatuSehatKirimMedicationStatement extends javax.swing.JDialog
                                                 "\"doseAndRate\": [" +
                                                     "{" +
                                                         "\"doseQuantity\": {" +
-                                                            "\"value\": "+signa1+"," +
+                                                            "\"value\": "+signa2+"," +
                                                             "\"unit\": \""+tbObat.getValueAt(i,19).toString()+"\"," +
                                                             "\"system\": \""+tbObat.getValueAt(i,20).toString()+"\"," +
                                                             "\"code\": \""+tbObat.getValueAt(i,19).toString()+"\"" +
@@ -1040,7 +1009,7 @@ public final class SatuSehatKirimMedicationStatement extends javax.swing.JDialog
                                                 "\"text\": \""+tbObat.getValueAt(i,24).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
                                                 "\"timing\": {" +
                                                     "\"repeat\": {" +
-                                                        "\"frequency\": "+signa2+"," +
+                                                        "\"frequency\": "+signa1+"," +
                                                         "\"period\": 1," +
                                                         "\"periodUnit\": \"d\"" +
                                                     "}" +
@@ -1057,7 +1026,7 @@ public final class SatuSehatKirimMedicationStatement extends javax.swing.JDialog
                                                 "\"doseAndRate\": [" +
                                                     "{" +
                                                         "\"doseQuantity\": {" +
-                                                            "\"value\": "+signa1+"," +
+                                                            "\"value\": "+signa2+"," +
                                                             "\"unit\": \""+tbObat.getValueAt(i,19).toString()+"\"," +
                                                             "\"system\": \""+tbObat.getValueAt(i,20).toString()+"\"," +
                                                             "\"code\": \""+tbObat.getValueAt(i,19).toString()+"\"" +
@@ -1427,5 +1396,42 @@ public final class SatuSehatKirimMedicationStatement extends javax.swing.JDialog
     public void dispose() {
         executor.shutdownNow();
         super.dispose();
+    }
+
+    private void bacaSigna(String aturan) {
+        signa1="1";
+        signa2="1";
+        try {
+            aturan=aturan.toLowerCase().replace(",",".");
+            Matcher cocok=Pattern.compile("(\\d+)\\s*x\\s*(?:sehari|/\\s*hari)?\\s*(?:(\\d+)\\s+(?=\\d+\\s*/\\s*\\d))?(\\d+(?:\\.\\d+)?)?(?:\\s*/\\s*(\\d+)(?!\\d*\\s*jam))?\\s*(mg|mcg|gram|gr|iu|unit)?").matcher(aturan);
+            if(cocok.find()){
+                if(Integer.parseInt(cocok.group(1))>0){
+                    signa1=""+Integer.parseInt(cocok.group(1));
+                }
+                if((cocok.group(3)!=null)&&(cocok.group(5)==null)){
+                    double dosis=Double.parseDouble(cocok.group(3));
+                    if(cocok.group(4)!=null){
+                        dosis=dosis/Double.parseDouble(cocok.group(4));
+                    }
+                    if(cocok.group(2)!=null){
+                        dosis=dosis+Double.parseDouble(cocok.group(2));
+                    }
+                    if((dosis>0)&&(!Double.isInfinite(dosis))){
+                        signa2=new java.math.BigDecimal(dosis).setScale(3,java.math.RoundingMode.HALF_UP).stripTrailingZeros().toPlainString();
+                    }
+                }
+            }else{
+                cocok=Pattern.compile("(?:per|tiap|/)\\s*(\\d+)\\s*(?:-\\s*\\d+\\s*)?jam").matcher(aturan);
+                if(cocok.find()){
+                    int jeda=Integer.parseInt(cocok.group(1));
+                    if((jeda>0)&&(jeda<=24)){
+                        signa1=""+(24/jeda);
+                    }
+                }
+            }
+        } catch (Exception e) {
+            signa1="1";
+            signa2="1";
+        }
     }
 }

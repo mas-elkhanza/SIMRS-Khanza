@@ -5,6 +5,8 @@
  */
 package khanzahmsservicesatusehat;
 
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import fungsi.ApiOrthanc;
@@ -843,7 +845,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "\"effectiveDateTime\": \""+rs.getString("tgl_perawatan")+"T"+rs.getString("jam_rawat")+"+07:00\"," +
                                             "\"issued\": \""+rs.getString("tgl_perawatan")+"T"+rs.getString("jam_rawat")+"+07:00\"," +
                                             "\"valueQuantity\": {" +
-                                                "\"value\": "+rs.getString("respirasi")+"," +
+                                                "\"value\": "+rs.getString("respirasi").replaceAll(",",".")+"," +
                                                 "\"unit\": \"breaths/minute\"," +
                                                 "\"system\": \"http://unitsofmeasure.org\"," +
                                                 "\"code\": \"/min\"" +
@@ -939,7 +941,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "\"effectiveDateTime\": \""+rs.getString("tgl_perawatan")+"T"+rs.getString("jam_rawat")+"+07:00\"," +
                                             "\"issued\": \""+rs.getString("tgl_perawatan")+"T"+rs.getString("jam_rawat")+"+07:00\"," +
                                             "\"valueQuantity\": {" +
-                                                "\"value\": "+rs.getString("respirasi")+"," +
+                                                "\"value\": "+rs.getString("respirasi").replaceAll(",",".")+"," +
                                                 "\"unit\": \"breaths/minute\"," +
                                                 "\"system\": \"http://unitsofmeasure.org\"," +
                                                 "\"code\": \"/min\"" +
@@ -1039,7 +1041,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "\"effectiveDateTime\": \""+rs.getString("tgl_perawatan")+"T"+rs.getString("jam_rawat")+"+07:00\"," +
                                             "\"issued\": \""+rs.getString("tgl_perawatan")+"T"+rs.getString("jam_rawat")+"+07:00\"," +
                                             "\"valueQuantity\": {" +
-                                                "\"value\": "+rs.getString("nadi")+"," +
+                                                "\"value\": "+rs.getString("nadi").replaceAll(",",".")+"," +
                                                 "\"unit\": \"breaths/minute\"," +
                                                 "\"system\": \"http://unitsofmeasure.org\"," +
                                                 "\"code\": \"/min\"" +
@@ -1135,7 +1137,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "\"effectiveDateTime\": \""+rs.getString("tgl_perawatan")+"T"+rs.getString("jam_rawat")+"+07:00\"," +
                                             "\"issued\": \""+rs.getString("tgl_perawatan")+"T"+rs.getString("jam_rawat")+"+07:00\"," +
                                             "\"valueQuantity\": {" +
-                                                "\"value\": "+rs.getString("nadi")+"," +
+                                                "\"value\": "+rs.getString("nadi").replaceAll(",",".")+"," +
                                                 "\"unit\": \"breaths/minute\"," +
                                                 "\"system\": \"http://unitsofmeasure.org\"," +
                                                 "\"code\": \"/min\"" +
@@ -1235,7 +1237,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "\"effectiveDateTime\": \""+rs.getString("tgl_perawatan")+"T"+rs.getString("jam_rawat")+"+07:00\"," +
                                             "\"issued\": \""+rs.getString("tgl_perawatan")+"T"+rs.getString("jam_rawat")+"+07:00\"," +
                                             "\"valueQuantity\": {" +
-                                                "\"value\": "+rs.getString("spo2")+"," +
+                                                "\"value\": "+rs.getString("spo2").replaceAll(",",".")+"," +
                                                 "\"unit\": \"percent saturation\"," +
                                                 "\"system\": \"http://unitsofmeasure.org\"," +
                                                 "\"code\": \"%\"" +
@@ -1331,7 +1333,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "\"effectiveDateTime\": \""+rs.getString("tgl_perawatan")+"T"+rs.getString("jam_rawat")+"+07:00\"," +
                                             "\"issued\": \""+rs.getString("tgl_perawatan")+"T"+rs.getString("jam_rawat")+"+07:00\"," +
                                             "\"valueQuantity\": {" +
-                                                "\"value\": "+rs.getString("spo2")+"," +
+                                                "\"value\": "+rs.getString("spo2").replaceAll(",",".")+"," +
                                                 "\"unit\": \"percent saturation\"," +
                                                 "\"system\": \"http://unitsofmeasure.org\"," +
                                                 "\"code\": \"%\"" +
@@ -1431,7 +1433,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "\"effectiveDateTime\": \""+rs.getString("tgl_perawatan")+"T"+rs.getString("jam_rawat")+"+07:00\"," +
                                             "\"issued\": \""+rs.getString("tgl_perawatan")+"T"+rs.getString("jam_rawat")+"+07:00\"," +
                                             "\"valueQuantity\": {" +
-                                                "\"value\": "+rs.getString("gcs")+"," +
+                                                "\"value\": "+rs.getString("gcs").replaceAll(",",".")+"," +
                                                 "\"system\": \"http://unitsofmeasure.org\"," +
                                                 "\"code\": \"{score}\"" +
                                             "}" +
@@ -1526,7 +1528,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "\"effectiveDateTime\": \""+rs.getString("tgl_perawatan")+"T"+rs.getString("jam_rawat")+"+07:00\"," +
                                             "\"issued\": \""+rs.getString("tgl_perawatan")+"T"+rs.getString("jam_rawat")+"+07:00\"," +
                                             "\"valueQuantity\": {" +
-                                                "\"value\": "+rs.getString("gcs")+"," +
+                                                "\"value\": "+rs.getString("gcs").replaceAll(",",".")+"," +
                                                 "\"system\": \"http://unitsofmeasure.org\"," +
                                                 "\"code\": \"{score}\"" +
                                             "}" +
@@ -2868,7 +2870,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "]," +
                                             "\"protocolApplied\" : ["+
                                                 "{"+
-                                                    "\"doseNumberPositiveInt\" : "+rs.getString("aturan").replaceAll("[^0-9.]", "")+
+                                                    "\"doseNumberPositiveInt\" : "+rs.getString("aturan").replaceAll("^[^0-9]*([0-9]+).*$","$1")+
                                                 "}"+
                                             "]"+
                                         "}";
@@ -3341,23 +3343,7 @@ public class frmUtama extends javax.swing.JFrame {
                         try {
                             idpasien=cekViaSatuSehat.tampilIDPasien(rs.getString("no_ktp"));
                             idpraktisi=cekViaSatuSehat.tampilIDParktisi(rs.getString("ktppraktisi"));
-                            arrSplit = rs.getString("aturan_pakai").toLowerCase().split("x");
-                            signa1="1";
-                            try {
-                                if(!arrSplit[0].replaceAll("[^0-9.]+", "").equals("")){
-                                    signa1=arrSplit[0].replaceAll("[^0-9.]+", "");
-                                }
-                            } catch (Exception e) {
-                                signa1="1";
-                            }
-                            signa2="1";
-                            try {
-                                if(!arrSplit[1].replaceAll("[^0-9.]+", "").equals("")){
-                                    signa2=arrSplit[1].replaceAll("[^0-9.]+", "");
-                                }
-                            } catch (Exception e) {
-                                signa2="1";
-                            } 
+                            bacaSigna(rs.getString("aturan_pakai"));
                             try{
                                 headers = new HttpHeaders();
                                 headers.setContentType(MediaType.APPLICATION_JSON);
@@ -3411,7 +3397,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                     "\"patientInstruction\": \""+rs.getString("aturan_pakai").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
                                                     "\"timing\": {" +
                                                         "\"repeat\": {" +
-                                                            "\"frequency\": "+signa2+"," +
+                                                            "\"frequency\": "+signa1+"," +
                                                             "\"period\": 1," +
                                                             "\"periodUnit\": \"d\"" +
                                                         "}" +
@@ -3428,7 +3414,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                     "\"doseAndRate\": [" +
                                                         "{" +
                                                             "\"doseQuantity\": {" +
-                                                                "\"value\": "+signa1+"," +
+                                                                "\"value\": "+signa2+"," +
                                                                 "\"unit\": \""+rs.getString("denominator_code")+"\"," +
                                                                 "\"system\": \""+rs.getString("denominator_system")+"\"," +
                                                                 "\"code\": \""+rs.getString("denominator_code")+"\"" +
@@ -3505,23 +3491,7 @@ public class frmUtama extends javax.swing.JFrame {
                         try {
                             idpasien=cekViaSatuSehat.tampilIDPasien(rs.getString("no_ktp"));
                             idpraktisi=cekViaSatuSehat.tampilIDParktisi(rs.getString("ktppraktisi"));
-                            arrSplit = rs.getString("aturan_pakai").toLowerCase().split("x");
-                            signa1="1";
-                            try {
-                                if(!arrSplit[0].replaceAll("[^0-9.]+", "").equals("")){
-                                    signa1=arrSplit[0].replaceAll("[^0-9.]+", "");
-                                }
-                            } catch (Exception e) {
-                                signa1="1";
-                            }
-                            signa2="1";
-                            try {
-                                if(!arrSplit[1].replaceAll("[^0-9.]+", "").equals("")){
-                                    signa2=arrSplit[1].replaceAll("[^0-9.]+", "");
-                                }
-                            } catch (Exception e) {
-                                signa2="1";
-                            } 
+                            bacaSigna(rs.getString("aturan_pakai"));
                             try{
                                 headers = new HttpHeaders();
                                 headers.setContentType(MediaType.APPLICATION_JSON);
@@ -3575,7 +3545,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                     "\"patientInstruction\": \""+rs.getString("aturan_pakai").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
                                                     "\"timing\": {" +
                                                         "\"repeat\": {" +
-                                                            "\"frequency\": "+signa2+"," +
+                                                            "\"frequency\": "+signa1+"," +
                                                             "\"period\": 1," +
                                                             "\"periodUnit\": \"d\"" +
                                                         "}" +
@@ -3592,7 +3562,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                     "\"doseAndRate\": [" +
                                                         "{" +
                                                             "\"doseQuantity\": {" +
-                                                                "\"value\": "+signa1+"," +
+                                                                "\"value\": "+signa2+"," +
                                                                 "\"unit\": \""+rs.getString("denominator_code")+"\"," +
                                                                 "\"system\": \""+rs.getString("denominator_system")+"\"," +
                                                                 "\"code\": \""+rs.getString("denominator_code")+"\"" +
@@ -3671,23 +3641,7 @@ public class frmUtama extends javax.swing.JFrame {
                         try {
                             idpasien=cekViaSatuSehat.tampilIDPasien(rs.getString("no_ktp"));
                             idpraktisi=cekViaSatuSehat.tampilIDParktisi(rs.getString("ktppraktisi"));
-                            arrSplit = rs.getString("aturan_pakai").toLowerCase().split("x");
-                            signa1="1";
-                            try {
-                                if(!arrSplit[0].replaceAll("[^0-9.]+", "").equals("")){
-                                    signa1=arrSplit[0].replaceAll("[^0-9.]+", "");
-                                }
-                            } catch (Exception e) {
-                                signa1="1";
-                            }
-                            signa2="1";
-                            try {
-                                if(!arrSplit[1].replaceAll("[^0-9.]+", "").equals("")){
-                                    signa2=arrSplit[1].replaceAll("[^0-9.]+", "");
-                                }
-                            } catch (Exception e) {
-                                signa2="1";
-                            } 
+                            bacaSigna(rs.getString("aturan_pakai"));
                             try{
                                 headers = new HttpHeaders();
                                 headers.setContentType(MediaType.APPLICATION_JSON);
@@ -3741,7 +3695,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                     "\"patientInstruction\": \""+rs.getString("aturan_pakai").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
                                                     "\"timing\": {" +
                                                         "\"repeat\": {" +
-                                                            "\"frequency\": "+signa2+"," +
+                                                            "\"frequency\": "+signa1+"," +
                                                             "\"period\": 1," +
                                                             "\"periodUnit\": \"d\"" +
                                                         "}" +
@@ -3758,7 +3712,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                     "\"doseAndRate\": [" +
                                                         "{" +
                                                             "\"doseQuantity\": {" +
-                                                                "\"value\": "+signa1+"," +
+                                                                "\"value\": "+signa2+"," +
                                                                 "\"unit\": \""+rs.getString("denominator_code")+"\"," +
                                                                 "\"system\": \""+rs.getString("denominator_system")+"\"," +
                                                                 "\"code\": \""+rs.getString("denominator_code")+"\"" +
@@ -3837,23 +3791,7 @@ public class frmUtama extends javax.swing.JFrame {
                         try {
                             idpasien=cekViaSatuSehat.tampilIDPasien(rs.getString("no_ktp"));
                             idpraktisi=cekViaSatuSehat.tampilIDParktisi(rs.getString("ktppraktisi"));
-                            arrSplit = rs.getString("aturan_pakai").toLowerCase().split("x");
-                            signa1="1";
-                            try {
-                                if(!arrSplit[0].replaceAll("[^0-9.]+", "").equals("")){
-                                    signa1=arrSplit[0].replaceAll("[^0-9.]+", "");
-                                }
-                            } catch (Exception e) {
-                                signa1="1";
-                            }
-                            signa2="1";
-                            try {
-                                if(!arrSplit[1].replaceAll("[^0-9.]+", "").equals("")){
-                                    signa2=arrSplit[1].replaceAll("[^0-9.]+", "");
-                                }
-                            } catch (Exception e) {
-                                signa2="1";
-                            } 
+                            bacaSigna(rs.getString("aturan_pakai"));
                             try{
                                 headers = new HttpHeaders();
                                 headers.setContentType(MediaType.APPLICATION_JSON);
@@ -3907,7 +3845,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                     "\"patientInstruction\": \""+rs.getString("aturan_pakai").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
                                                     "\"timing\": {" +
                                                         "\"repeat\": {" +
-                                                            "\"frequency\": "+signa2+"," +
+                                                            "\"frequency\": "+signa1+"," +
                                                             "\"period\": 1," +
                                                             "\"periodUnit\": \"d\"" +
                                                         "}" +
@@ -3924,7 +3862,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                     "\"doseAndRate\": [" +
                                                         "{" +
                                                             "\"doseQuantity\": {" +
-                                                                "\"value\": "+signa1+"," +
+                                                                "\"value\": "+signa2+"," +
                                                                 "\"unit\": \""+rs.getString("denominator_code")+"\"," +
                                                                 "\"system\": \""+rs.getString("denominator_system")+"\"," +
                                                                 "\"code\": \""+rs.getString("denominator_code")+"\"" +
@@ -4020,23 +3958,7 @@ public class frmUtama extends javax.swing.JFrame {
                             idpasien=cekViaSatuSehat.tampilIDPasien(rs.getString("no_ktp"));
                             idpraktisi=cekViaSatuSehat.tampilIDParktisi(rs.getString("ktppraktisi"));
                             idrequest=Sequel.cariIsi("select satu_sehat_medicationrequest.id_medicationrequest from satu_sehat_medicationrequest where satu_sehat_medicationrequest.no_resep='"+rs.getString("no_resep")+"' and satu_sehat_medicationrequest.kode_brng='"+rs.getString("kode_brng")+"'");
-                            arrSplit = rs.getString("aturan").toLowerCase().split("x");
-                            signa1="1";
-                            try {
-                                if(!arrSplit[0].replaceAll("[^0-9.]+", "").equals("")){
-                                    signa1=arrSplit[0].replaceAll("[^0-9.]+", "");
-                                }
-                            } catch (Exception e) {
-                                signa1="1";
-                            }
-                            signa2="1";
-                            try {
-                                if(!arrSplit[1].replaceAll("[^0-9.]+", "").equals("")){
-                                    signa2=arrSplit[1].replaceAll("[^0-9.]+", "");
-                                }
-                            } catch (Exception e) {
-                                signa2="1";
-                            } 
+                            bacaSigna(rs.getString("aturan"));
                             try{
                                 headers = new HttpHeaders();
                                 headers.setContentType(MediaType.APPLICATION_JSON);
@@ -4106,7 +4028,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                     "\"text\": \""+rs.getString("aturan").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
                                                     "\"timing\": {" +
                                                         "\"repeat\": {" +
-                                                            "\"frequency\": "+signa2+"," +
+                                                            "\"frequency\": "+signa1+"," +
                                                             "\"period\": 1," +
                                                             "\"periodUnit\": \"d\"" +
                                                         "}" +
@@ -4123,7 +4045,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                     "\"doseAndRate\": [" +
                                                         "{" +
                                                             "\"doseQuantity\": {" +
-                                                                "\"value\": "+signa1+"," +
+                                                                "\"value\": "+signa2+"," +
                                                                 "\"unit\": \""+rs.getString("denominator_code")+"\"," +
                                                                 "\"system\": \""+rs.getString("denominator_system")+"\"," +
                                                                 "\"code\": \""+rs.getString("denominator_code")+"\"" +
@@ -4202,23 +4124,7 @@ public class frmUtama extends javax.swing.JFrame {
                             idpasien=cekViaSatuSehat.tampilIDPasien(rs.getString("no_ktp"));
                             idpraktisi=cekViaSatuSehat.tampilIDParktisi(rs.getString("ktppraktisi"));
                             idrequest=Sequel.cariIsi("select satu_sehat_medicationrequest.id_medicationrequest from satu_sehat_medicationrequest where satu_sehat_medicationrequest.no_resep='"+rs.getString("no_resep")+"' and satu_sehat_medicationrequest.kode_brng='"+rs.getString("kode_brng")+"'");
-                            arrSplit = rs.getString("aturan").toLowerCase().split("x");
-                            signa1="1";
-                            try {
-                                if(!arrSplit[0].replaceAll("[^0-9.]+", "").equals("")){
-                                    signa1=arrSplit[0].replaceAll("[^0-9.]+", "");
-                                }
-                            } catch (Exception e) {
-                                signa1="1";
-                            }
-                            signa2="1";
-                            try {
-                                if(!arrSplit[1].replaceAll("[^0-9.]+", "").equals("")){
-                                    signa2=arrSplit[1].replaceAll("[^0-9.]+", "");
-                                }
-                            } catch (Exception e) {
-                                signa2="1";
-                            } 
+                            bacaSigna(rs.getString("aturan"));
                             try{
                                 headers = new HttpHeaders();
                                 headers.setContentType(MediaType.APPLICATION_JSON);
@@ -4288,7 +4194,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                     "\"text\": \""+rs.getString("aturan").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
                                                     "\"timing\": {" +
                                                         "\"repeat\": {" +
-                                                            "\"frequency\": "+signa2+"," +
+                                                            "\"frequency\": "+signa1+"," +
                                                             "\"period\": 1," +
                                                             "\"periodUnit\": \"d\"" +
                                                         "}" +
@@ -4305,7 +4211,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                     "\"doseAndRate\": [" +
                                                         "{" +
                                                             "\"doseQuantity\": {" +
-                                                                "\"value\": "+signa1+"," +
+                                                                "\"value\": "+signa2+"," +
                                                                 "\"unit\": \""+rs.getString("denominator_code")+"\"," +
                                                                 "\"system\": \""+rs.getString("denominator_system")+"\"," +
                                                                 "\"code\": \""+rs.getString("denominator_code")+"\"" +
@@ -7227,23 +7133,7 @@ public class frmUtama extends javax.swing.JFrame {
                     if((!rs.getString("no_ktp").equals(""))&&rs.getString("id_medicationstatement").equals("")){
                         try {
                             idpasien=cekViaSatuSehat.tampilIDPasien(rs.getString("no_ktp"));
-                            arrSplit = rs.getString("aturan_pakai").toLowerCase().split("x");
-                            signa1="1";
-                            try {
-                                if(!arrSplit[0].replaceAll("[^0-9.]+", "").equals("")){
-                                    signa1=arrSplit[0].replaceAll("[^0-9.]+", "");
-                                }
-                            } catch (Exception e) {
-                                signa1="1";
-                            }
-                            signa2="1";
-                            try {
-                                if(!arrSplit[1].replaceAll("[^0-9.]+", "").equals("")){
-                                    signa2=arrSplit[1].replaceAll("[^0-9.]+", "");
-                                }
-                            } catch (Exception e) {
-                                signa2="1";
-                            } 
+                            bacaSigna(rs.getString("aturan_pakai"));
                             try{
                                 headers = new HttpHeaders();
                                 headers.setContentType(MediaType.APPLICATION_JSON);
@@ -7280,7 +7170,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                     "\"text\": \""+rs.getString("aturan_pakai").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
                                                     "\"timing\": {" +
                                                         "\"repeat\": {" +
-                                                            "\"frequency\": "+signa2+"," +
+                                                            "\"frequency\": "+signa1+"," +
                                                             "\"period\": 1," +
                                                             "\"periodUnit\": \"d\"" +
                                                         "}" +
@@ -7297,7 +7187,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                     "\"doseAndRate\": [" +
                                                         "{" +
                                                             "\"doseQuantity\": {" +
-                                                                "\"value\": "+signa1+"," +
+                                                                "\"value\": "+signa2+"," +
                                                                 "\"unit\": \""+rs.getString("denominator_code")+"\"," +
                                                                 "\"system\": \""+rs.getString("denominator_system")+"\"," +
                                                                 "\"code\": \""+rs.getString("denominator_code")+"\"" +
@@ -7370,23 +7260,7 @@ public class frmUtama extends javax.swing.JFrame {
                     if((!rs.getString("no_ktp").equals(""))&&rs.getString("id_medicationstatement").equals("")){
                         try {
                             idpasien=cekViaSatuSehat.tampilIDPasien(rs.getString("no_ktp"));
-                            arrSplit = rs.getString("aturan_pakai").toLowerCase().split("x");
-                            signa1="1";
-                            try {
-                                if(!arrSplit[0].replaceAll("[^0-9.]+", "").equals("")){
-                                    signa1=arrSplit[0].replaceAll("[^0-9.]+", "");
-                                }
-                            } catch (Exception e) {
-                                signa1="1";
-                            }
-                            signa2="1";
-                            try {
-                                if(!arrSplit[1].replaceAll("[^0-9.]+", "").equals("")){
-                                    signa2=arrSplit[1].replaceAll("[^0-9.]+", "");
-                                }
-                            } catch (Exception e) {
-                                signa2="1";
-                            } 
+                            bacaSigna(rs.getString("aturan_pakai"));
                             try{
                                 headers = new HttpHeaders();
                                 headers.setContentType(MediaType.APPLICATION_JSON);
@@ -7423,7 +7297,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                     "\"text\": \""+rs.getString("aturan_pakai").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
                                                     "\"timing\": {" +
                                                         "\"repeat\": {" +
-                                                            "\"frequency\": "+signa2+"," +
+                                                            "\"frequency\": "+signa1+"," +
                                                             "\"period\": 1," +
                                                             "\"periodUnit\": \"d\"" +
                                                         "}" +
@@ -7440,7 +7314,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                     "\"doseAndRate\": [" +
                                                         "{" +
                                                             "\"doseQuantity\": {" +
-                                                                "\"value\": "+signa1+"," +
+                                                                "\"value\": "+signa2+"," +
                                                                 "\"unit\": \""+rs.getString("denominator_code")+"\"," +
                                                                 "\"system\": \""+rs.getString("denominator_system")+"\"," +
                                                                 "\"code\": \""+rs.getString("denominator_code")+"\"" +
@@ -7515,23 +7389,7 @@ public class frmUtama extends javax.swing.JFrame {
                     if((!rs.getString("no_ktp").equals(""))&&rs.getString("id_medicationstatement").equals("")){
                         try {
                             idpasien=cekViaSatuSehat.tampilIDPasien(rs.getString("no_ktp"));
-                            arrSplit = rs.getString("aturan_pakai").toLowerCase().split("x");
-                            signa1="1";
-                            try {
-                                if(!arrSplit[0].replaceAll("[^0-9.]+", "").equals("")){
-                                    signa1=arrSplit[0].replaceAll("[^0-9.]+", "");
-                                }
-                            } catch (Exception e) {
-                                signa1="1";
-                            }
-                            signa2="1";
-                            try {
-                                if(!arrSplit[1].replaceAll("[^0-9.]+", "").equals("")){
-                                    signa2=arrSplit[1].replaceAll("[^0-9.]+", "");
-                                }
-                            } catch (Exception e) {
-                                signa2="1";
-                            } 
+                            bacaSigna(rs.getString("aturan_pakai"));
                             try{
                                 headers = new HttpHeaders();
                                 headers.setContentType(MediaType.APPLICATION_JSON);
@@ -7568,7 +7426,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                     "\"text\": \""+rs.getString("aturan_pakai").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
                                                     "\"timing\": {" +
                                                         "\"repeat\": {" +
-                                                            "\"frequency\": "+signa2+"," +
+                                                            "\"frequency\": "+signa1+"," +
                                                             "\"period\": 1," +
                                                             "\"periodUnit\": \"d\"" +
                                                         "}" +
@@ -7585,7 +7443,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                     "\"doseAndRate\": [" +
                                                         "{" +
                                                             "\"doseQuantity\": {" +
-                                                                "\"value\": "+signa1+"," +
+                                                                "\"value\": "+signa2+"," +
                                                                 "\"unit\": \""+rs.getString("denominator_code")+"\"," +
                                                                 "\"system\": \""+rs.getString("denominator_system")+"\"," +
                                                                 "\"code\": \""+rs.getString("denominator_code")+"\"" +
@@ -7660,23 +7518,7 @@ public class frmUtama extends javax.swing.JFrame {
                     if((!rs.getString("no_ktp").equals(""))&&rs.getString("id_medicationstatement").equals("")){
                         try {
                             idpasien=cekViaSatuSehat.tampilIDPasien(rs.getString("no_ktp"));
-                            arrSplit = rs.getString("aturan_pakai").toLowerCase().split("x");
-                            signa1="1";
-                            try {
-                                if(!arrSplit[0].replaceAll("[^0-9.]+", "").equals("")){
-                                    signa1=arrSplit[0].replaceAll("[^0-9.]+", "");
-                                }
-                            } catch (Exception e) {
-                                signa1="1";
-                            }
-                            signa2="1";
-                            try {
-                                if(!arrSplit[1].replaceAll("[^0-9.]+", "").equals("")){
-                                    signa2=arrSplit[1].replaceAll("[^0-9.]+", "");
-                                }
-                            } catch (Exception e) {
-                                signa2="1";
-                            } 
+                            bacaSigna(rs.getString("aturan_pakai"));
                             try{
                                 headers = new HttpHeaders();
                                 headers.setContentType(MediaType.APPLICATION_JSON);
@@ -7713,7 +7555,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                     "\"text\": \""+rs.getString("aturan_pakai").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
                                                     "\"timing\": {" +
                                                         "\"repeat\": {" +
-                                                            "\"frequency\": "+signa2+"," +
+                                                            "\"frequency\": "+signa1+"," +
                                                             "\"period\": 1," +
                                                             "\"periodUnit\": \"d\"" +
                                                         "}" +
@@ -7730,7 +7572,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                     "\"doseAndRate\": [" +
                                                         "{" +
                                                             "\"doseQuantity\": {" +
-                                                                "\"value\": "+signa1+"," +
+                                                                "\"value\": "+signa2+"," +
                                                                 "\"unit\": \""+rs.getString("denominator_code")+"\"," +
                                                                 "\"system\": \""+rs.getString("denominator_system")+"\"," +
                                                                 "\"code\": \""+rs.getString("denominator_code")+"\"" +
@@ -8435,6 +8277,43 @@ public class frmUtama extends javax.swing.JFrame {
             }
         }catch(Exception ez){
             System.out.println("Notifikasi : "+ez);
+        }
+    }
+
+    private void bacaSigna(String aturan) {
+        signa1="1";
+        signa2="1";
+        try {
+            aturan=aturan.toLowerCase().replace(",",".");
+            Matcher cocok=Pattern.compile("(\\d+)\\s*x\\s*(?:sehari|/\\s*hari)?\\s*(?:(\\d+)\\s+(?=\\d+\\s*/\\s*\\d))?(\\d+(?:\\.\\d+)?)?(?:\\s*/\\s*(\\d+)(?!\\d*\\s*jam))?\\s*(mg|mcg|gram|gr|iu|unit)?").matcher(aturan);
+            if(cocok.find()){
+                if(Integer.parseInt(cocok.group(1))>0){
+                    signa1=""+Integer.parseInt(cocok.group(1));
+                }
+                if((cocok.group(3)!=null)&&(cocok.group(5)==null)){
+                    double dosis=Double.parseDouble(cocok.group(3));
+                    if(cocok.group(4)!=null){
+                        dosis=dosis/Double.parseDouble(cocok.group(4));
+                    }
+                    if(cocok.group(2)!=null){
+                        dosis=dosis+Double.parseDouble(cocok.group(2));
+                    }
+                    if((dosis>0)&&(!Double.isInfinite(dosis))){
+                        signa2=new java.math.BigDecimal(dosis).setScale(3,java.math.RoundingMode.HALF_UP).stripTrailingZeros().toPlainString();
+                    }
+                }
+            }else{
+                cocok=Pattern.compile("(?:per|tiap|/)\\s*(\\d+)\\s*(?:-\\s*\\d+\\s*)?jam").matcher(aturan);
+                if(cocok.find()){
+                    int jeda=Integer.parseInt(cocok.group(1));
+                    if((jeda>0)&&(jeda<=24)){
+                        signa1=""+(24/jeda);
+                    }
+                }
+            }
+        } catch (Exception e) {
+            signa1="1";
+            signa2="1";
         }
     }
 }
