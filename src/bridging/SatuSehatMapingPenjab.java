@@ -73,19 +73,19 @@ public final class SatuSehatMapingPenjab extends javax.swing.JDialog {
         for (i = 0; i < 7; i++) {
             TableColumn column = tbPj.getColumnModel().getColumn(i);
             if(i==0){
-                column.setPreferredWidth(60);
+                column.setPreferredWidth(55);
             }else if(i==1){
-                column.setPreferredWidth(200);
+                column.setPreferredWidth(160);
             }else if(i==2){
                 column.setPreferredWidth(110);
             }else if(i==3){
-                column.setPreferredWidth(200);
+                column.setPreferredWidth(160);
             }else if(i==4){
                 column.setPreferredWidth(110);
             }else if(i==5){
-                column.setPreferredWidth(260);
+                column.setPreferredWidth(280);
             }else if(i==6){
-                column.setPreferredWidth(200);
+                column.setPreferredWidth(160);
             }
         }
         tbPj.setDefaultRenderer(Object.class, new WarnaTable());
