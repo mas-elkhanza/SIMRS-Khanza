@@ -6216,7 +6216,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //APGAR Menit 1
-                    if(!tbAwalKeperawatanIntensifNeonatus.getValueAt(i,61).toString().equals("")){
+                    if(!tbAwalKeperawatanIntensifNeonatus.getValueAt(i,61).toString().equals("")&&!SatuSehatNilai.bulat(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,60).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -6272,7 +6272,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //APGAR Menit 5
-                    if(!tbAwalKeperawatanIntensifNeonatus.getValueAt(i,63).toString().equals("")){
+                    if(!tbAwalKeperawatanIntensifNeonatus.getValueAt(i,63).toString().equals("")&&!SatuSehatNilai.bulat(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,62).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -6328,7 +6328,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //APGAR Menit 10
-                    if(!tbAwalKeperawatanIntensifNeonatus.getValueAt(i,65).toString().equals("")){
+                    if(!tbAwalKeperawatanIntensifNeonatus.getValueAt(i,65).toString().equals("")&&!SatuSehatNilai.bulat(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,64).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -6552,7 +6552,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //Berat Badan Lahir
-                    if(!tbAwalKeperawatanIntensifNeonatus.getValueAt(i,91).toString().equals("")){
+                    if(!tbAwalKeperawatanIntensifNeonatus.getValueAt(i,91).toString().equals("")&&!SatuSehatNilai.ribuan(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,90).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -6613,7 +6613,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //Berat Badan Sekarang
-                    if(!tbAwalKeperawatanIntensifNeonatus.getValueAt(i,93).toString().equals("")){
+                    if(!tbAwalKeperawatanIntensifNeonatus.getValueAt(i,93).toString().equals("")&&!SatuSehatNilai.ribuan(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,92).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -6674,7 +6674,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //Panjang Badan
-                    if(!tbAwalKeperawatanIntensifNeonatus.getValueAt(i,95).toString().equals("")){
+                    if(!tbAwalKeperawatanIntensifNeonatus.getValueAt(i,95).toString().equals("")&&!SatuSehatNilai.angka(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,94).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -6735,7 +6735,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //Lingkar Kepala
-                    if(!tbAwalKeperawatanIntensifNeonatus.getValueAt(i,97).toString().equals("")){
+                    if(!tbAwalKeperawatanIntensifNeonatus.getValueAt(i,97).toString().equals("")&&!SatuSehatNilai.angka(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,96).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -6796,7 +6796,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //Lingkar Dada
-                    if(!tbAwalKeperawatanIntensifNeonatus.getValueAt(i,99).toString().equals("")){
+                    if(!tbAwalKeperawatanIntensifNeonatus.getValueAt(i,99).toString().equals("")&&!SatuSehatNilai.angka(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,98).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -6857,7 +6857,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //Lingkar Perut
-                    if(!tbAwalKeperawatanIntensifNeonatus.getValueAt(i,101).toString().equals("")){
+                    if(!tbAwalKeperawatanIntensifNeonatus.getValueAt(i,101).toString().equals("")&&!SatuSehatNilai.angka(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,100).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -7142,7 +7142,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //Suhu
-                    if(!tbAwalKeperawatanIntensifNeonatus.getValueAt(i,114).toString().equals("")){
+                    if(!tbAwalKeperawatanIntensifNeonatus.getValueAt(i,114).toString().equals("")&&!SatuSehatNilai.angka(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,113).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -7203,7 +7203,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //Nadi
-                    if(!tbAwalKeperawatanIntensifNeonatus.getValueAt(i,116).toString().equals("")){
+                    if(!tbAwalKeperawatanIntensifNeonatus.getValueAt(i,116).toString().equals("")&&!SatuSehatNilai.angka(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,115).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -7264,7 +7264,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //Respirasi
-                    if(!tbAwalKeperawatanIntensifNeonatus.getValueAt(i,118).toString().equals("")){
+                    if(!tbAwalKeperawatanIntensifNeonatus.getValueAt(i,118).toString().equals("")&&!SatuSehatNilai.angka(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,117).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -7433,7 +7433,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //Saturasi Oksigen Pre-Duktal
-                    if(!tbAwalKeperawatanIntensifNeonatus.getValueAt(i,122).toString().equals("")){
+                    if(!tbAwalKeperawatanIntensifNeonatus.getValueAt(i,122).toString().equals("")&&!SatuSehatNilai.angka(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,121).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -7494,7 +7494,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //Saturasi Oksigen Post-Duktal
-                    if(!tbAwalKeperawatanIntensifNeonatus.getValueAt(i,124).toString().equals("")){
+                    if(!tbAwalKeperawatanIntensifNeonatus.getValueAt(i,124).toString().equals("")&&!SatuSehatNilai.angka(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,123).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -7555,7 +7555,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //Gula Darah Sewaktu
-                    if(!tbAwalKeperawatanIntensifNeonatus.getValueAt(i,126).toString().equals("")){
+                    if(!tbAwalKeperawatanIntensifNeonatus.getValueAt(i,126).toString().equals("")&&!SatuSehatNilai.angka(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,125).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -7616,7 +7616,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //Capillary Refill Time
-                    if(!tbAwalKeperawatanIntensifNeonatus.getValueAt(i,128).toString().equals("")){
+                    if(!tbAwalKeperawatanIntensifNeonatus.getValueAt(i,128).toString().equals("")&&!SatuSehatNilai.angka(tbAwalKeperawatanIntensifNeonatus.getValueAt(i,127).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -15072,7 +15072,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //Berat Badan Lahir
-                    if(!tbAwalKeperawatanRanapNeonatus.getValueAt(i,41).toString().equals("")){
+                    if(!tbAwalKeperawatanRanapNeonatus.getValueAt(i,41).toString().equals("")&&!SatuSehatNilai.ribuan(tbAwalKeperawatanRanapNeonatus.getValueAt(i,40).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -15133,7 +15133,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //Panjang Badan Lahir
-                    if(!tbAwalKeperawatanRanapNeonatus.getValueAt(i,43).toString().equals("")){
+                    if(!tbAwalKeperawatanRanapNeonatus.getValueAt(i,43).toString().equals("")&&!SatuSehatNilai.angka(tbAwalKeperawatanRanapNeonatus.getValueAt(i,42).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -15194,7 +15194,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //Lingkar Kepala Lahir
-                    if(!tbAwalKeperawatanRanapNeonatus.getValueAt(i,45).toString().equals("")){
+                    if(!tbAwalKeperawatanRanapNeonatus.getValueAt(i,45).toString().equals("")&&!SatuSehatNilai.angka(tbAwalKeperawatanRanapNeonatus.getValueAt(i,44).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -15255,7 +15255,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //Lingkar Dada Lahir
-                    if(!tbAwalKeperawatanRanapNeonatus.getValueAt(i,47).toString().equals("")){
+                    if(!tbAwalKeperawatanRanapNeonatus.getValueAt(i,47).toString().equals("")&&!SatuSehatNilai.angka(tbAwalKeperawatanRanapNeonatus.getValueAt(i,46).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -15316,7 +15316,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //Lingkar Perut Lahir
-                    if(!tbAwalKeperawatanRanapNeonatus.getValueAt(i,49).toString().equals("")){
+                    if(!tbAwalKeperawatanRanapNeonatus.getValueAt(i,49).toString().equals("")&&!SatuSehatNilai.angka(tbAwalKeperawatanRanapNeonatus.getValueAt(i,48).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -15989,7 +15989,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //Suhu
-                    if(!tbAwalKeperawatanRanapNeonatus.getValueAt(i,102).toString().equals("")){
+                    if(!tbAwalKeperawatanRanapNeonatus.getValueAt(i,102).toString().equals("")&&!SatuSehatNilai.angka(tbAwalKeperawatanRanapNeonatus.getValueAt(i,101).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -16050,7 +16050,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //Nadi
-                    if(!tbAwalKeperawatanRanapNeonatus.getValueAt(i,104).toString().equals("")){
+                    if(!tbAwalKeperawatanRanapNeonatus.getValueAt(i,104).toString().equals("")&&!SatuSehatNilai.angka(tbAwalKeperawatanRanapNeonatus.getValueAt(i,103).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -16111,7 +16111,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //Respirasi
-                    if(!tbAwalKeperawatanRanapNeonatus.getValueAt(i,106).toString().equals("")){
+                    if(!tbAwalKeperawatanRanapNeonatus.getValueAt(i,106).toString().equals("")&&!SatuSehatNilai.angka(tbAwalKeperawatanRanapNeonatus.getValueAt(i,105).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -16172,7 +16172,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //Saturasi Oksigen
-                    if(!tbAwalKeperawatanRanapNeonatus.getValueAt(i,108).toString().equals("")){
+                    if(!tbAwalKeperawatanRanapNeonatus.getValueAt(i,108).toString().equals("")&&!SatuSehatNilai.angka(tbAwalKeperawatanRanapNeonatus.getValueAt(i,107).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -16289,7 +16289,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //Berat Badan
-                    if(!tbAwalKeperawatanRanapNeonatus.getValueAt(i,112).toString().equals("")){
+                    if(!tbAwalKeperawatanRanapNeonatus.getValueAt(i,112).toString().equals("")&&!SatuSehatNilai.angka(tbAwalKeperawatanRanapNeonatus.getValueAt(i,111).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -16350,7 +16350,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //Tinggi Badan
-                    if(!tbAwalKeperawatanRanapNeonatus.getValueAt(i,114).toString().equals("")){
+                    if(!tbAwalKeperawatanRanapNeonatus.getValueAt(i,114).toString().equals("")&&!SatuSehatNilai.angka(tbAwalKeperawatanRanapNeonatus.getValueAt(i,113).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -16411,7 +16411,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //Lingkar Kepala
-                    if(!tbAwalKeperawatanRanapNeonatus.getValueAt(i,116).toString().equals("")){
+                    if(!tbAwalKeperawatanRanapNeonatus.getValueAt(i,116).toString().equals("")&&!SatuSehatNilai.angka(tbAwalKeperawatanRanapNeonatus.getValueAt(i,115).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -16472,7 +16472,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //Lingkar Dada
-                    if(!tbAwalKeperawatanRanapNeonatus.getValueAt(i,118).toString().equals("")){
+                    if(!tbAwalKeperawatanRanapNeonatus.getValueAt(i,118).toString().equals("")&&!SatuSehatNilai.angka(tbAwalKeperawatanRanapNeonatus.getValueAt(i,117).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -16533,7 +16533,7 @@ public class SatuSehatKirimCompositionRMENeonatus {
                     }
 
                     //Lingkar Perut
-                    if(!tbAwalKeperawatanRanapNeonatus.getValueAt(i,120).toString().equals("")){
+                    if(!tbAwalKeperawatanRanapNeonatus.getValueAt(i,120).toString().equals("")&&!SatuSehatNilai.angka(tbAwalKeperawatanRanapNeonatus.getValueAt(i,119).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);

@@ -2,9 +2,7 @@ package composition;
 
 import fungsi.SatuSehatNilai;
 import javax.swing.table.DefaultTableModel;
-import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 
 /**
@@ -53,7 +51,7 @@ public class CompositionSkriningPSI extends Composition {
                "ifnull((select petugas.nama from petugas where petugas.nip=skrining_pneumonia_severity_index.nip),'') as nip,skrining_pneumonia_severity_index.id_observation_petugas,skrining_pneumonia_severity_index.id_composition "+
                "from reg_periksa inner join skrining_pneumonia_severity_index on reg_periksa.no_rawat=skrining_pneumonia_severity_index.no_rawat inner join pegawai on skrining_pneumonia_severity_index.nip=pegawai.nik "+
                "inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis inner join satu_sehat_encounter on satu_sehat_encounter.no_rawat=reg_periksa.no_rawat where skrining_pneumonia_severity_index.tanggal between ? and ? "+
-               "and skrining_pneumonia_severity_index.id_composition='' "
+               "and skrining_pneumonia_severity_index.id_composition"+saring+" "
             );
             try {
                 ps.setString(1,tanggal1+" 00:00:00");
@@ -149,11 +147,7 @@ public class CompositionSkriningPSI extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+("Skor : "+tabMode.getValueAt(i,9).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -213,11 +207,7 @@ public class CompositionSkriningPSI extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,11).toString()+"; Skor : "+tabMode.getValueAt(i,12).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -277,11 +267,7 @@ public class CompositionSkriningPSI extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,14).toString()+"; Skor : "+tabMode.getValueAt(i,15).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -341,11 +327,7 @@ public class CompositionSkriningPSI extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,17).toString()+"; Skor : "+tabMode.getValueAt(i,18).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -405,11 +387,7 @@ public class CompositionSkriningPSI extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,20).toString()+"; Skor : "+tabMode.getValueAt(i,21).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -469,11 +447,7 @@ public class CompositionSkriningPSI extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,23).toString()+"; Skor : "+tabMode.getValueAt(i,24).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -533,11 +507,7 @@ public class CompositionSkriningPSI extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,26).toString()+"; Skor : "+tabMode.getValueAt(i,27).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -597,11 +567,7 @@ public class CompositionSkriningPSI extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,29).toString()+"; Skor : "+tabMode.getValueAt(i,30).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -661,11 +627,7 @@ public class CompositionSkriningPSI extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,32).toString()+"; Skor : "+tabMode.getValueAt(i,33).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -725,11 +687,7 @@ public class CompositionSkriningPSI extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,35).toString()+"; Skor : "+tabMode.getValueAt(i,36).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -789,11 +747,7 @@ public class CompositionSkriningPSI extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,38).toString()+"; Skor : "+tabMode.getValueAt(i,39).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -853,11 +807,7 @@ public class CompositionSkriningPSI extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,41).toString()+"; Skor : "+tabMode.getValueAt(i,42).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -917,11 +867,7 @@ public class CompositionSkriningPSI extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,44).toString()+"; Skor : "+tabMode.getValueAt(i,45).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -981,11 +927,7 @@ public class CompositionSkriningPSI extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,47).toString()+"; Skor : "+tabMode.getValueAt(i,48).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -1045,11 +987,7 @@ public class CompositionSkriningPSI extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,50).toString()+"; Skor : "+tabMode.getValueAt(i,51).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -1109,11 +1047,7 @@ public class CompositionSkriningPSI extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,53).toString()+"; Skor : "+tabMode.getValueAt(i,54).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -1173,11 +1107,7 @@ public class CompositionSkriningPSI extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,56).toString()+"; Skor : "+tabMode.getValueAt(i,57).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -1237,11 +1167,7 @@ public class CompositionSkriningPSI extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,59).toString()+"; Skor : "+tabMode.getValueAt(i,60).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -1301,11 +1227,7 @@ public class CompositionSkriningPSI extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,62).toString()+"; Skor : "+tabMode.getValueAt(i,63).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -1365,11 +1287,7 @@ public class CompositionSkriningPSI extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueInteger\": " + SatuSehatNilai.bulat(tabMode.getValueAt(i,65).toString()) +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -1429,11 +1347,7 @@ public class CompositionSkriningPSI extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+("Kelas : "+tabMode.getValueAt(i,67).toString()+"; Skor Interpretasi : "+tabMode.getValueAt(i,68).toString()+"; Mortalitas : "+tabMode.getValueAt(i,69).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -1493,11 +1407,7 @@ public class CompositionSkriningPSI extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+((tabMode.getValueAt(i,73).toString().equals("")?"-":tabMode.getValueAt(i,73).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -1548,11 +1458,7 @@ public class CompositionSkriningPSI extends Composition {
                                             "\"start\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\""+
                                         "}" +
                                    "}";
-                            System.out.println("URL : "+link+"/CarePlan");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/CarePlan", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("CarePlan");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -1668,11 +1574,7 @@ public class CompositionSkriningPSI extends Composition {
                                             (iyembuilder2.length()>0?","+iyembuilder2.toString():"")+
                                         "]" +
                                    "}";
-                            System.out.println("URL : "+link+"/Composition");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Composition",HttpMethod.POST,requestEntity,String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Composition");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -1683,6 +1585,1322 @@ public class CompositionSkriningPSI extends Composition {
                                     tabMode.setValueAt(false,i,0);
                                 }
                             }
+                            iyembuilder2=null;
+                            iyembuilder3=null;
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Composition Skrining Pneumonia Severity Index : "+e);
+                        }
+                    }
+                    masalahbuilder=null;
+                    rencanabuilder=null;
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : "+e);
+                }
+            }
+        }
+    }
+
+    @Override
+    protected void ubah() {
+        for(i=0;i<tabMode.getRowCount();i++){
+            if(tabMode.getValueAt(i,0).toString().equals("true")&&(!tabMode.getValueAt(i,4).toString().equals(""))&&(!tabMode.getValueAt(i,7).toString().equals(""))){
+                try {
+                    iddokter = cekViaSatuSehat.tampilIDParktisi(tabMode.getValueAt(i,7).toString());
+                    idpasien = cekViaSatuSehat.tampilIDPasien(tabMode.getValueAt(i,4).toString());
+                    StringBuilder masalahbuilder = new StringBuilder();
+                    StringBuilder rencanabuilder = new StringBuilder();
+
+                    //Usia
+                    if(!tabMode.getValueAt(i,10).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,10).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"30525-0\"," +
+                                                    "\"display\": \"Age\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Pneumonia Severity Index - Usia\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Skor : "+tabMode.getValueAt(i,9).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,10).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Usia : "+e);
+                        }
+                    }
+
+                    //Tinggal Di Panti Jompo
+                    if(!tabMode.getValueAt(i,13).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,13).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"29762-2\"," +
+                                                    "\"display\": \"Social history note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Pneumonia Severity Index - Tinggal Di Panti Jompo\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,11).toString()+"; Skor : "+tabMode.getValueAt(i,12).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,13).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Tinggal Di Panti Jompo : "+e);
+                        }
+                    }
+
+                    //Gagal Jantung Kongestif
+                    if(!tabMode.getValueAt(i,16).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,16).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"42343007\"," +
+                                                    "\"display\": \"Congestive heart failure\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Pneumonia Severity Index - Gagal Jantung Kongestif\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,14).toString()+"; Skor : "+tabMode.getValueAt(i,15).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,16).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Gagal Jantung Kongestif : "+e);
+                        }
+                    }
+
+                    //Penyakit Hati
+                    if(!tabMode.getValueAt(i,19).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,19).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"235856003\"," +
+                                                    "\"display\": \"Disease of liver\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Pneumonia Severity Index - Penyakit Hati\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,17).toString()+"; Skor : "+tabMode.getValueAt(i,18).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,19).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Penyakit Hati : "+e);
+                        }
+                    }
+
+                    //Penyakit Ginjal Kronis
+                    if(!tabMode.getValueAt(i,22).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,22).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"709044004\"," +
+                                                    "\"display\": \"Chronic kidney disease\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Pneumonia Severity Index - Penyakit Ginjal Kronis\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,20).toString()+"; Skor : "+tabMode.getValueAt(i,21).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,22).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Penyakit Ginjal Kronis : "+e);
+                        }
+                    }
+
+                    //Kanker (Neoplasma)
+                    if(!tabMode.getValueAt(i,25).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,25).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"363346000\"," +
+                                                    "\"display\": \"Malignant neoplastic disease\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Pneumonia Severity Index - Kanker (Neoplasma)\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,23).toString()+"; Skor : "+tabMode.getValueAt(i,24).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,25).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kanker (Neoplasma) : "+e);
+                        }
+                    }
+
+                    //Penyakit Serebrovaskular
+                    if(!tabMode.getValueAt(i,28).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,28).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"62914000\"," +
+                                                    "\"display\": \"Cerebrovascular disease\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Pneumonia Severity Index - Penyakit Serebrovaskular\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,26).toString()+"; Skor : "+tabMode.getValueAt(i,27).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,28).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Penyakit Serebrovaskular : "+e);
+                        }
+                    }
+
+                    //Disorientasi Mental
+                    if(!tabMode.getValueAt(i,31).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,31).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"62476001\"," +
+                                                    "\"display\": \"Disorientated\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Pneumonia Severity Index - Disorientasi Mental\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,29).toString()+"; Skor : "+tabMode.getValueAt(i,30).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,31).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Disorientasi Mental : "+e);
+                        }
+                    }
+
+                    //Frekuensi Napas 30 Per Menit Atau Lebih
+                    if(!tabMode.getValueAt(i,34).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,34).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"9279-1\"," +
+                                                    "\"display\": \"Respiratory rate\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Pneumonia Severity Index - Frekuensi Napas 30 Per Menit Atau Lebih\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,32).toString()+"; Skor : "+tabMode.getValueAt(i,33).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,34).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Frekuensi Napas 30 Per Menit Atau Lebih : "+e);
+                        }
+                    }
+
+                    //TD Sistolik Kurang Dari 90 mmHg
+                    if(!tabMode.getValueAt(i,37).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,37).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"8480-6\"," +
+                                                    "\"display\": \"Systolic blood pressure\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Pneumonia Severity Index - TD Sistolik Kurang Dari 90 mmHg\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,35).toString()+"; Skor : "+tabMode.getValueAt(i,36).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,37).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi TD Sistolik Kurang Dari 90 mmHg : "+e);
+                        }
+                    }
+
+                    //Suhu Kurang Dari 35 Atau 40 Derajat Celsius Atau Lebih
+                    if(!tabMode.getValueAt(i,40).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,40).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"8310-5\"," +
+                                                    "\"display\": \"Body temperature\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Pneumonia Severity Index - Suhu Kurang Dari 35 Atau 40 Derajat Celsius Atau Lebih\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,38).toString()+"; Skor : "+tabMode.getValueAt(i,39).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,40).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Suhu Kurang Dari 35 Atau 40 Derajat Celsius Atau Lebih : "+e);
+                        }
+                    }
+
+                    //Nadi 125 Per Menit Atau Lebih
+                    if(!tabMode.getValueAt(i,43).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,43).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"8867-4\"," +
+                                                    "\"display\": \"Heart rate\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Pneumonia Severity Index - Nadi 125 Per Menit Atau Lebih\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,41).toString()+"; Skor : "+tabMode.getValueAt(i,42).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,43).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Nadi 125 Per Menit Atau Lebih : "+e);
+                        }
+                    }
+
+                    //pH Darah Kurang Dari 7.35
+                    if(!tabMode.getValueAt(i,46).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,46).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"2744-1\"," +
+                                                    "\"display\": \"pH of Arterial blood\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Pneumonia Severity Index - pH Darah Kurang Dari 7.35\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,44).toString()+"; Skor : "+tabMode.getValueAt(i,45).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,46).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi pH Darah Kurang Dari 7.35 : "+e);
+                        }
+                    }
+
+                    //Natrium Kurang Dari 130 mEq/L
+                    if(!tabMode.getValueAt(i,49).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,49).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"2951-2\"," +
+                                                    "\"display\": \"Sodium [Moles/volume] in Serum or Plasma\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Pneumonia Severity Index - Natrium Kurang Dari 130 mEq/L\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,47).toString()+"; Skor : "+tabMode.getValueAt(i,48).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,49).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Natrium Kurang Dari 130 mEq/L : "+e);
+                        }
+                    }
+
+                    //BUN 30 mg/dL Atau Lebih
+                    if(!tabMode.getValueAt(i,52).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,52).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"3094-0\"," +
+                                                    "\"display\": \"Urea nitrogen [Mass/volume] in Serum or Plasma\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Pneumonia Severity Index - BUN 30 mg/dL Atau Lebih\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,50).toString()+"; Skor : "+tabMode.getValueAt(i,51).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,52).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi BUN 30 mg/dL Atau Lebih : "+e);
+                        }
+                    }
+
+                    //PaO2 Kurang Dari 60 mmHg Atau SaO2 Kurang Dari 90%
+                    if(!tabMode.getValueAt(i,55).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,55).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"2703-7\"," +
+                                                    "\"display\": \"Oxygen [Partial pressure] in Arterial blood\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Pneumonia Severity Index - PaO2 Kurang Dari 60 mmHg Atau SaO2 Kurang Dari 90%\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,53).toString()+"; Skor : "+tabMode.getValueAt(i,54).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,55).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi PaO2 Kurang Dari 60 mmHg Atau SaO2 Kurang Dari 90% : "+e);
+                        }
+                    }
+
+                    //Glukosa 250 mg/dL Atau Lebih
+                    if(!tabMode.getValueAt(i,58).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,58).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"2345-7\"," +
+                                                    "\"display\": \"Glucose [Mass/volume] in Serum or Plasma\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Pneumonia Severity Index - Glukosa 250 mg/dL Atau Lebih\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,56).toString()+"; Skor : "+tabMode.getValueAt(i,57).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,58).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Glukosa 250 mg/dL Atau Lebih : "+e);
+                        }
+                    }
+
+                    //Efusi Pleura Pada Foto Toraks
+                    if(!tabMode.getValueAt(i,61).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,61).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"60046008\"," +
+                                                    "\"display\": \"Pleural effusion\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Pneumonia Severity Index - Efusi Pleura Pada Foto Toraks\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,59).toString()+"; Skor : "+tabMode.getValueAt(i,60).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,61).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Efusi Pleura Pada Foto Toraks : "+e);
+                        }
+                    }
+
+                    //Hematokrit Kurang Dari 30%
+                    if(!tabMode.getValueAt(i,64).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,64).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"4544-3\"," +
+                                                    "\"display\": \"Hematocrit [Volume Fraction] of Blood by Automated count\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Pneumonia Severity Index - Hematokrit Kurang Dari 30%\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,62).toString()+"; Skor : "+tabMode.getValueAt(i,63).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,64).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Hematokrit Kurang Dari 30% : "+e);
+                        }
+                    }
+
+                    //Total Skor
+                    if(!tabMode.getValueAt(i,66).toString().equals("")&&!SatuSehatNilai.bulat(tabMode.getValueAt(i,65).toString()).equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,66).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"406529000\"," +
+                                                    "\"display\": \"Pneumonia severity index\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Pneumonia Severity Index - Total Skor\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueInteger\": " + SatuSehatNilai.bulat(tabMode.getValueAt(i,65).toString()) +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,66).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Total Skor : "+e);
+                        }
+                    }
+
+                    //Interpretasi
+                    if(!tabMode.getValueAt(i,70).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,70).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"75321-0\"," +
+                                                    "\"display\": \"Clinical finding\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Pneumonia Severity Index - Interpretasi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Kelas : "+tabMode.getValueAt(i,67).toString()+"; Skor Interpretasi : "+tabMode.getValueAt(i,68).toString()+"; Mortalitas : "+tabMode.getValueAt(i,69).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,70).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Interpretasi : "+e);
+                        }
+                    }
+
+                    //Petugas
+                    if(!tabMode.getValueAt(i,74).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,74).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"223366009\"," +
+                                                    "\"display\": \"Healthcare professional\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Pneumonia Severity Index - Petugas\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tabMode.getValueAt(i,73).toString().equals("")?"-":tabMode.getValueAt(i,73).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,74).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Petugas : "+e);
+                        }
+                    }
+
+                    //Rekomendasi Pneumonia Severity Index
+                    if(!tabMode.getValueAt(i,72).toString().equals("")&&!tabMode.getValueAt(i,72).toString().equals("-")&&(!tabMode.getValueAt(i,71).toString().equals("")&&!tabMode.getValueAt(i,71).toString().equals("-"))){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"CarePlan\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,72).toString()+"\"," +
+                                        "\"status\": \"active\"," +
+                                        "\"intent\": \"plan\"," +
+                                        "\"title\": \"Rekomendasi Pneumonia Severity Index\"," +
+                                        "\"description\": \""+tabMode.getValueAt(i,71).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
+                                        "\"subject\": {"+
+                                            "\"reference\": \"Patient/" + idpasien + "\""+
+                                        "}," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://snomed.info/sct\"," +
+                                                        "\"code\": \"736353004\"," +
+                                                        "\"display\": \"Inpatient care plan\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {"+
+                                            "\"reference\": \"Encounter/" + tabMode.getValueAt(i,5).toString() + "\""+
+                                        "}," +
+                                        "\"author\": {"+
+                                            "\"reference\": \"Practitioner/" + iddokter + "\""+
+                                        "}," +
+                                        "\"period\": {"+
+                                            "\"start\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\""+
+                                        "}" +
+                                   "}";
+                            json=kirimUbah("CarePlan",tabMode.getValueAt(i,72).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Rekomendasi Pneumonia Severity Index : "+e);
+                        }
+                    }
+
+                    //Composition Skrining Pneumonia Severity Index
+                    if(!tabMode.getValueAt(i,10).toString().equals("")&&!tabMode.getValueAt(i,13).toString().equals("")&&!tabMode.getValueAt(i,16).toString().equals("")&&!tabMode.getValueAt(i,19).toString().equals("")&&!tabMode.getValueAt(i,22).toString().equals("")&&!tabMode.getValueAt(i,25).toString().equals("")&&!tabMode.getValueAt(i,28).toString().equals("")&&!tabMode.getValueAt(i,31).toString().equals("")&&!tabMode.getValueAt(i,34).toString().equals("")&&!tabMode.getValueAt(i,37).toString().equals("")&&!tabMode.getValueAt(i,40).toString().equals("")&&!tabMode.getValueAt(i,43).toString().equals("")&&!tabMode.getValueAt(i,46).toString().equals("")&&!tabMode.getValueAt(i,49).toString().equals("")&&!tabMode.getValueAt(i,52).toString().equals("")&&!tabMode.getValueAt(i,55).toString().equals("")&&!tabMode.getValueAt(i,58).toString().equals("")&&!tabMode.getValueAt(i,61).toString().equals("")&&!tabMode.getValueAt(i,64).toString().equals("")&&!tabMode.getValueAt(i,66).toString().equals("")&&!tabMode.getValueAt(i,70).toString().equals("")&&!tabMode.getValueAt(i,74).toString().equals("")&&(!(!tabMode.getValueAt(i,71).toString().equals("")&&!tabMode.getValueAt(i,71).toString().equals("-"))||(!tabMode.getValueAt(i,72).toString().equals("")&&!tabMode.getValueAt(i,72).toString().equals("-")))&&!tabMode.getValueAt(i,75).toString().equals("")){
+                        try{
+                            StringBuilder iyembuilder2 = new StringBuilder();
+                            if((!tabMode.getValueAt(i,71).toString().equals("")&&!tabMode.getValueAt(i,71).toString().equals("-"))&&!tabMode.getValueAt(i,72).toString().equals("")&&!tabMode.getValueAt(i,72).toString().equals("-")){
+                                rencanabuilder.append("{\"reference\": \"CarePlan/").append(tabMode.getValueAt(i,72).toString()).append("\"},");
+                            }
+                            if(rencanabuilder.length()>0){
+                                rencanabuilder.setLength(rencanabuilder.length()-1);
+                                iyembuilder2.append("{\"title\": \"Rekomendasi Pneumonia Severity Index\",\"entry\": [").append(rencanabuilder.toString()).append("]}");
+                            }
+                            StringBuilder iyembuilder3 = new StringBuilder();
+                            if(masalahbuilder.length()>0){
+                                masalahbuilder.setLength(masalahbuilder.length()-1);
+                                iyembuilder3.append("{\"title\": \"Diagnosa\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"11450-4\",\"display\": \"Problem list - Reported\"}]},\"entry\": [").append(masalahbuilder.toString()).append("]}");
+                            }
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Composition\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,75).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"type\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34746-8\"," +
+                                                    "\"display\": \"Nurse Note\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"author\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"date\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"title\": \"Skrining Pneumonia Severity Index\"," +
+                                        "\"section\": [" +
+                                            "{" +
+                                                "\"title\": \"Demografi\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,10).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,13).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Riwayat Penyakit\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,16).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,19).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,22).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,25).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,28).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Pemeriksaan Fisik\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,31).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,34).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,37).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,40).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,43).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Laboratorium dan Radiologi\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,46).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,49).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,52).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,55).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,58).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,61).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,64).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Skor dan Interpretasi\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,66).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,70).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Petugas\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,74).toString()+"\"}" +
+                                                "]" +
+                                            "}"+
+                                            (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
+                                            (iyembuilder2.length()>0?","+iyembuilder2.toString():"")+
+                                        "]" +
+                                   "}";
+                            json=kirimUbah("Composition",tabMode.getValueAt(i,75).toString());
+                            tabMode.setValueAt(false,i,0);
                             iyembuilder2=null;
                             iyembuilder3=null;
                         }catch(Exception e){

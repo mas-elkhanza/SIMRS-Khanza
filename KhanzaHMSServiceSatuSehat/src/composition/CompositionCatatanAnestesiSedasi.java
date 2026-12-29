@@ -1,9 +1,7 @@
 package composition;
 
 import javax.swing.table.DefaultTableModel;
-import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 
 /**
@@ -69,7 +67,7 @@ public class CompositionCatatanAnestesiSedasi extends Composition {
                "catatan_anestesi_sedasi.perencanaan_batal_alasan,catatan_anestesi_sedasi.id_careplan_perencanaan,catatan_anestesi_sedasi.id_composition "+
                "from reg_periksa inner join catatan_anestesi_sedasi on reg_periksa.no_rawat=catatan_anestesi_sedasi.no_rawat inner join pegawai on catatan_anestesi_sedasi.nip_perawat_ok=pegawai.nik "+
                "inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis inner join satu_sehat_encounter on satu_sehat_encounter.no_rawat=reg_periksa.no_rawat where catatan_anestesi_sedasi.tanggal between ? and ? "+
-               "and catatan_anestesi_sedasi.id_composition='' "
+               "and catatan_anestesi_sedasi.id_composition"+saring+" "
             );
             try {
                 ps.setString(1,tanggal1+" 00:00:00");
@@ -180,11 +178,7 @@ public class CompositionCatatanAnestesiSedasi extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+((tabMode.getValueAt(i,9).toString().equals("")?"-":tabMode.getValueAt(i,9).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -244,11 +238,7 @@ public class CompositionCatatanAnestesiSedasi extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+((tabMode.getValueAt(i,11).toString().equals("")?"-":tabMode.getValueAt(i,11).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -308,11 +298,7 @@ public class CompositionCatatanAnestesiSedasi extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+((tabMode.getValueAt(i,13).toString().equals("")?"-":tabMode.getValueAt(i,13).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -372,11 +358,7 @@ public class CompositionCatatanAnestesiSedasi extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+((tabMode.getValueAt(i,15).toString().equals("")?"-":tabMode.getValueAt(i,15).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -436,11 +418,7 @@ public class CompositionCatatanAnestesiSedasi extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+((tabMode.getValueAt(i,17).toString().equals("")?"-":tabMode.getValueAt(i,17).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -500,11 +478,7 @@ public class CompositionCatatanAnestesiSedasi extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+((tabMode.getValueAt(i,19).toString().equals("")?"-":tabMode.getValueAt(i,19).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -564,11 +538,7 @@ public class CompositionCatatanAnestesiSedasi extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+((tabMode.getValueAt(i,21).toString().equals("")?"-":tabMode.getValueAt(i,21).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -628,11 +598,7 @@ public class CompositionCatatanAnestesiSedasi extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+((tabMode.getValueAt(i,23).toString().equals("")?"-":tabMode.getValueAt(i,23).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -692,11 +658,7 @@ public class CompositionCatatanAnestesiSedasi extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+((tabMode.getValueAt(i,25).toString().equals("")?"-":tabMode.getValueAt(i,25).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -756,11 +718,7 @@ public class CompositionCatatanAnestesiSedasi extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+((tabMode.getValueAt(i,27).toString().equals("")?"-":tabMode.getValueAt(i,27).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -820,11 +778,7 @@ public class CompositionCatatanAnestesiSedasi extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+((tabMode.getValueAt(i,29).toString().equals("")?"-":tabMode.getValueAt(i,29).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -884,11 +838,7 @@ public class CompositionCatatanAnestesiSedasi extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+((tabMode.getValueAt(i,31).toString().equals("")?"-":tabMode.getValueAt(i,31).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -948,11 +898,7 @@ public class CompositionCatatanAnestesiSedasi extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+((tabMode.getValueAt(i,33).toString().equals("")?"-":tabMode.getValueAt(i,33).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -1012,11 +958,7 @@ public class CompositionCatatanAnestesiSedasi extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+((tabMode.getValueAt(i,35).toString().equals("")?"-":tabMode.getValueAt(i,35).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -1076,11 +1018,7 @@ public class CompositionCatatanAnestesiSedasi extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+((tabMode.getValueAt(i,37).toString().equals("")?"-":tabMode.getValueAt(i,37).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -1140,11 +1078,7 @@ public class CompositionCatatanAnestesiSedasi extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+((tabMode.getValueAt(i,39).toString().equals("")?"-":tabMode.getValueAt(i,39).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -1204,11 +1138,7 @@ public class CompositionCatatanAnestesiSedasi extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+((tabMode.getValueAt(i,41).toString().equals("")?"-":tabMode.getValueAt(i,41).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -1268,11 +1198,7 @@ public class CompositionCatatanAnestesiSedasi extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+((tabMode.getValueAt(i,43).toString().equals("")?"-":tabMode.getValueAt(i,43).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -1332,11 +1258,7 @@ public class CompositionCatatanAnestesiSedasi extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+((tabMode.getValueAt(i,45).toString().equals("")?"-":tabMode.getValueAt(i,45).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -1396,11 +1318,7 @@ public class CompositionCatatanAnestesiSedasi extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+((tabMode.getValueAt(i,47).toString().equals("")?"-":tabMode.getValueAt(i,47).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -1460,11 +1378,7 @@ public class CompositionCatatanAnestesiSedasi extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+((tabMode.getValueAt(i,49).toString().equals("")?"-":tabMode.getValueAt(i,49).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -1524,11 +1438,7 @@ public class CompositionCatatanAnestesiSedasi extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+((tabMode.getValueAt(i,51).toString().equals("")?"-":tabMode.getValueAt(i,51).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -1588,11 +1498,7 @@ public class CompositionCatatanAnestesiSedasi extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+((tabMode.getValueAt(i,53).toString().equals("")?"-":tabMode.getValueAt(i,53).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -1652,11 +1558,7 @@ public class CompositionCatatanAnestesiSedasi extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+((tabMode.getValueAt(i,55).toString().equals("")?"-":tabMode.getValueAt(i,55).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -1716,11 +1618,7 @@ public class CompositionCatatanAnestesiSedasi extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+((tabMode.getValueAt(i,57).toString().equals("")?"-":tabMode.getValueAt(i,57).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -1780,11 +1678,7 @@ public class CompositionCatatanAnestesiSedasi extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+((tabMode.getValueAt(i,59).toString().equals("")?"-":tabMode.getValueAt(i,59).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -1844,11 +1738,7 @@ public class CompositionCatatanAnestesiSedasi extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+((tabMode.getValueAt(i,61).toString().equals("")?"-":tabMode.getValueAt(i,61).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -1908,11 +1798,7 @@ public class CompositionCatatanAnestesiSedasi extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+((tabMode.getValueAt(i,63).toString().equals("")?"-":tabMode.getValueAt(i,63).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -1972,11 +1858,7 @@ public class CompositionCatatanAnestesiSedasi extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+((tabMode.getValueAt(i,65).toString().equals("")?"-":tabMode.getValueAt(i,65).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -2036,11 +1918,7 @@ public class CompositionCatatanAnestesiSedasi extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+((tabMode.getValueAt(i,67).toString().equals("")?"-":tabMode.getValueAt(i,67).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -2100,11 +1978,7 @@ public class CompositionCatatanAnestesiSedasi extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+((tabMode.getValueAt(i,69).toString().equals("")?"-":tabMode.getValueAt(i,69).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -2164,11 +2038,7 @@ public class CompositionCatatanAnestesiSedasi extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+((tabMode.getValueAt(i,71).toString().equals("")?"-":tabMode.getValueAt(i,71).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -2228,11 +2098,7 @@ public class CompositionCatatanAnestesiSedasi extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+((tabMode.getValueAt(i,73).toString().equals("")?"-":tabMode.getValueAt(i,73).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -2292,11 +2158,7 @@ public class CompositionCatatanAnestesiSedasi extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+("Hasil : "+tabMode.getValueAt(i,75).toString()+", "+"Keterangan : "+tabMode.getValueAt(i,76).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -2356,11 +2218,7 @@ public class CompositionCatatanAnestesiSedasi extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+("Hasil : "+tabMode.getValueAt(i,78).toString()+", "+"Keterangan : "+tabMode.getValueAt(i,79).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -2420,11 +2278,7 @@ public class CompositionCatatanAnestesiSedasi extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+("Hasil : "+tabMode.getValueAt(i,81).toString()+", "+"Keterangan : "+tabMode.getValueAt(i,82).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -2484,11 +2338,7 @@ public class CompositionCatatanAnestesiSedasi extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+((tabMode.getValueAt(i,84).toString().equals("")?"-":tabMode.getValueAt(i,84).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -2548,11 +2398,7 @@ public class CompositionCatatanAnestesiSedasi extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+((tabMode.getValueAt(i,86).toString().equals("")?"-":tabMode.getValueAt(i,86).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -2612,11 +2458,7 @@ public class CompositionCatatanAnestesiSedasi extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+((tabMode.getValueAt(i,88).toString().equals("")?"-":tabMode.getValueAt(i,88).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -2676,11 +2518,7 @@ public class CompositionCatatanAnestesiSedasi extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+((tabMode.getValueAt(i,90).toString().equals("")?"-":tabMode.getValueAt(i,90).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -2740,11 +2578,7 @@ public class CompositionCatatanAnestesiSedasi extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+((tabMode.getValueAt(i,92).toString().equals("")?"-":tabMode.getValueAt(i,92).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -2804,11 +2638,7 @@ public class CompositionCatatanAnestesiSedasi extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+((tabMode.getValueAt(i,94).toString().equals("")?"-":tabMode.getValueAt(i,94).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -2868,11 +2698,7 @@ public class CompositionCatatanAnestesiSedasi extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+((tabMode.getValueAt(i,96).toString().equals("")?"-":tabMode.getValueAt(i,96).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -2932,11 +2758,7 @@ public class CompositionCatatanAnestesiSedasi extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+((tabMode.getValueAt(i,98).toString().equals("")?"-":tabMode.getValueAt(i,98).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -2996,11 +2818,7 @@ public class CompositionCatatanAnestesiSedasi extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+((tabMode.getValueAt(i,100).toString().equals("")?"-":tabMode.getValueAt(i,100).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -3060,11 +2878,7 @@ public class CompositionCatatanAnestesiSedasi extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+((tabMode.getValueAt(i,102).toString().equals("")?"-":tabMode.getValueAt(i,102).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -3124,11 +2938,7 @@ public class CompositionCatatanAnestesiSedasi extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+((tabMode.getValueAt(i,104).toString().equals("")?"-":tabMode.getValueAt(i,104).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -3188,11 +2998,7 @@ public class CompositionCatatanAnestesiSedasi extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+("Alergi : "+tabMode.getValueAt(i,106).toString()+", "+"Keterangan : "+tabMode.getValueAt(i,107).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -3252,11 +3058,7 @@ public class CompositionCatatanAnestesiSedasi extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+((tabMode.getValueAt(i,109).toString().equals("")?"-":tabMode.getValueAt(i,109).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -3307,11 +3109,7 @@ public class CompositionCatatanAnestesiSedasi extends Composition {
                                             "\"start\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\""+
                                         "}" +
                                    "}";
-                            System.out.println("URL : "+link+"/CarePlan");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/CarePlan", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("CarePlan");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -3454,11 +3252,7 @@ public class CompositionCatatanAnestesiSedasi extends Composition {
                                             (iyembuilder2.length()>0?","+iyembuilder2.toString():"")+
                                         "]" +
                                    "}";
-                            System.out.println("URL : "+link+"/Composition");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Composition",HttpMethod.POST,requestEntity,String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Composition");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -3469,6 +3263,2753 @@ public class CompositionCatatanAnestesiSedasi extends Composition {
                                     tabMode.setValueAt(false,i,0);
                                 }
                             }
+                            iyembuilder2=null;
+                            iyembuilder3=null;
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Composition Catatan Anestesi-Sedasi : "+e);
+                        }
+                    }
+                    masalahbuilder=null;
+                    rencanabuilder=null;
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : "+e);
+                }
+            }
+        }
+    }
+
+    @Override
+    protected void ubah() {
+        for(i=0;i<tabMode.getRowCount();i++){
+            if(tabMode.getValueAt(i,0).toString().equals("true")&&(!tabMode.getValueAt(i,4).toString().equals(""))&&(!tabMode.getValueAt(i,7).toString().equals(""))){
+                try {
+                    iddokter = cekViaSatuSehat.tampilIDParktisi(tabMode.getValueAt(i,7).toString());
+                    idpasien = cekViaSatuSehat.tampilIDPasien(tabMode.getValueAt(i,4).toString());
+                    StringBuilder masalahbuilder = new StringBuilder();
+                    StringBuilder rencanabuilder = new StringBuilder();
+
+                    //Dokter Bedah
+                    if(!tabMode.getValueAt(i,10).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,10).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"304292004\"," +
+                                                    "\"display\": \"Surgeon\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Catatan Anestesi-Sedasi - Dokter Bedah\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tabMode.getValueAt(i,9).toString().equals("")?"-":tabMode.getValueAt(i,9).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,10).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Dokter Bedah : "+e);
+                        }
+                    }
+
+                    //Dokter Anestesi
+                    if(!tabMode.getValueAt(i,12).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,12).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"88189002\"," +
+                                                    "\"display\": \"Anesthesiologist\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Catatan Anestesi-Sedasi - Dokter Anestesi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tabMode.getValueAt(i,11).toString().equals("")?"-":tabMode.getValueAt(i,11).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,12).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Dokter Anestesi : "+e);
+                        }
+                    }
+
+                    //Perawat Kamar OK
+                    if(!tabMode.getValueAt(i,14).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,14).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"415075003\"," +
+                                                    "\"display\": \"Perioperative nurse\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Catatan Anestesi-Sedasi - Perawat Kamar OK\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tabMode.getValueAt(i,13).toString().equals("")?"-":tabMode.getValueAt(i,13).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,14).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Perawat Kamar OK : "+e);
+                        }
+                    }
+
+                    //Perawat Anestesi
+                    if(!tabMode.getValueAt(i,16).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,16).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"106292003\"," +
+                                                    "\"display\": \"Professional nurse\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Catatan Anestesi-Sedasi - Perawat Anestesi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tabMode.getValueAt(i,15).toString().equals("")?"-":tabMode.getValueAt(i,15).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,16).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Perawat Anestesi : "+e);
+                        }
+                    }
+
+                    //Diagnosa Pre Bedah
+                    if(!tabMode.getValueAt(i,18).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,18).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"10219-4\"," +
+                                                    "\"display\": \"Surgical operation note preoperative diagnosis Narrative\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Catatan Anestesi-Sedasi - Diagnosa Pre Bedah\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tabMode.getValueAt(i,17).toString().equals("")?"-":tabMode.getValueAt(i,17).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,18).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Diagnosa Pre Bedah : "+e);
+                        }
+                    }
+
+                    //Tindakan/Jenis Pembedahan
+                    if(!tabMode.getValueAt(i,20).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,20).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"71388002\"," +
+                                                    "\"display\": \"Procedure\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Catatan Anestesi-Sedasi - Tindakan/Jenis Pembedahan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tabMode.getValueAt(i,19).toString().equals("")?"-":tabMode.getValueAt(i,19).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,20).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Tindakan/Jenis Pembedahan : "+e);
+                        }
+                    }
+
+                    //Diagnosa Pasca Bedah
+                    if(!tabMode.getValueAt(i,22).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,22).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"10218-6\"," +
+                                                    "\"display\": \"Surgical operation note postoperative diagnosis Narrative\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Catatan Anestesi-Sedasi - Diagnosa Pasca Bedah\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tabMode.getValueAt(i,21).toString().equals("")?"-":tabMode.getValueAt(i,21).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,22).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Diagnosa Pasca Bedah : "+e);
+                        }
+                    }
+
+                    //Pre Induksi - Jam
+                    if(!tabMode.getValueAt(i,24).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,24).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34109-9\"," +
+                                                    "\"display\": \"Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Catatan Anestesi-Sedasi - Pre Induksi - Jam\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tabMode.getValueAt(i,23).toString().equals("")?"-":tabMode.getValueAt(i,23).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,24).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pre Induksi - Jam : "+e);
+                        }
+                    }
+
+                    //Pre Induksi - Kesadaran
+                    if(!tabMode.getValueAt(i,26).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,26).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"29545-1\"," +
+                                                    "\"display\": \"Physical findings note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Catatan Anestesi-Sedasi - Pre Induksi - Kesadaran\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tabMode.getValueAt(i,25).toString().equals("")?"-":tabMode.getValueAt(i,25).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,26).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pre Induksi - Kesadaran : "+e);
+                        }
+                    }
+
+                    //Pre Induksi - Tekanan Darah
+                    if(!tabMode.getValueAt(i,28).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,28).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"35094-2\"," +
+                                                    "\"display\": \"Blood pressure panel\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Catatan Anestesi-Sedasi - Pre Induksi - Tekanan Darah\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tabMode.getValueAt(i,27).toString().equals("")?"-":tabMode.getValueAt(i,27).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,28).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pre Induksi - Tekanan Darah : "+e);
+                        }
+                    }
+
+                    //Pre Induksi - Nadi
+                    if(!tabMode.getValueAt(i,30).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,30).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"8867-4\"," +
+                                                    "\"display\": \"Heart rate\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Catatan Anestesi-Sedasi - Pre Induksi - Nadi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tabMode.getValueAt(i,29).toString().equals("")?"-":tabMode.getValueAt(i,29).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,30).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pre Induksi - Nadi : "+e);
+                        }
+                    }
+
+                    //Pre Induksi - Respirasi
+                    if(!tabMode.getValueAt(i,32).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,32).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"9279-1\"," +
+                                                    "\"display\": \"Respiratory rate\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Catatan Anestesi-Sedasi - Pre Induksi - Respirasi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tabMode.getValueAt(i,31).toString().equals("")?"-":tabMode.getValueAt(i,31).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,32).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pre Induksi - Respirasi : "+e);
+                        }
+                    }
+
+                    //Pre Induksi - Suhu
+                    if(!tabMode.getValueAt(i,34).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,34).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"8310-5\"," +
+                                                    "\"display\": \"Body temperature\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Catatan Anestesi-Sedasi - Pre Induksi - Suhu\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tabMode.getValueAt(i,33).toString().equals("")?"-":tabMode.getValueAt(i,33).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,34).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pre Induksi - Suhu : "+e);
+                        }
+                    }
+
+                    //Pre Induksi - Saturasi Oksigen
+                    if(!tabMode.getValueAt(i,36).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,36).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"59408-5\"," +
+                                                    "\"display\": \"Oxygen saturation in Arterial blood by Pulse oximetry\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Catatan Anestesi-Sedasi - Pre Induksi - Saturasi Oksigen\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tabMode.getValueAt(i,35).toString().equals("")?"-":tabMode.getValueAt(i,35).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,36).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pre Induksi - Saturasi Oksigen : "+e);
+                        }
+                    }
+
+                    //Pre Induksi - Tinggi Badan
+                    if(!tabMode.getValueAt(i,38).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,38).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"8302-2\"," +
+                                                    "\"display\": \"Body height\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Catatan Anestesi-Sedasi - Pre Induksi - Tinggi Badan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tabMode.getValueAt(i,37).toString().equals("")?"-":tabMode.getValueAt(i,37).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,38).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pre Induksi - Tinggi Badan : "+e);
+                        }
+                    }
+
+                    //Pre Induksi - Berat Badan
+                    if(!tabMode.getValueAt(i,40).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,40).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"29463-7\"," +
+                                                    "\"display\": \"Body weight\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Catatan Anestesi-Sedasi - Pre Induksi - Berat Badan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tabMode.getValueAt(i,39).toString().equals("")?"-":tabMode.getValueAt(i,39).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,40).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pre Induksi - Berat Badan : "+e);
+                        }
+                    }
+
+                    //Pre Induksi - Rhesus
+                    if(!tabMode.getValueAt(i,42).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,42).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"10331-7\"," +
+                                                    "\"display\": \"Rh [Type] in Blood\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Catatan Anestesi-Sedasi - Pre Induksi - Rhesus\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tabMode.getValueAt(i,41).toString().equals("")?"-":tabMode.getValueAt(i,41).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,42).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pre Induksi - Rhesus : "+e);
+                        }
+                    }
+
+                    //Pre Induksi - Hb
+                    if(!tabMode.getValueAt(i,44).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,44).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"718-7\"," +
+                                                    "\"display\": \"Hemoglobin [Mass/volume] in Blood\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Catatan Anestesi-Sedasi - Pre Induksi - Hb\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tabMode.getValueAt(i,43).toString().equals("")?"-":tabMode.getValueAt(i,43).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,44).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pre Induksi - Hb : "+e);
+                        }
+                    }
+
+                    //Pre Induksi - Ht
+                    if(!tabMode.getValueAt(i,46).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,46).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"4544-3\"," +
+                                                    "\"display\": \"Hematocrit [Volume Fraction] of Blood by Automated count\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Catatan Anestesi-Sedasi - Pre Induksi - Ht\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tabMode.getValueAt(i,45).toString().equals("")?"-":tabMode.getValueAt(i,45).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,46).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pre Induksi - Ht : "+e);
+                        }
+                    }
+
+                    //Pre Induksi - Leukosit
+                    if(!tabMode.getValueAt(i,48).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,48).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"6690-2\"," +
+                                                    "\"display\": \"Leukocytes [#/volume] in Blood by Automated count\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Catatan Anestesi-Sedasi - Pre Induksi - Leukosit\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tabMode.getValueAt(i,47).toString().equals("")?"-":tabMode.getValueAt(i,47).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,48).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pre Induksi - Leukosit : "+e);
+                        }
+                    }
+
+                    //Pre Induksi - Trombosit
+                    if(!tabMode.getValueAt(i,50).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,50).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"777-3\"," +
+                                                    "\"display\": \"Platelets [#/volume] in Blood by Automated count\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Catatan Anestesi-Sedasi - Pre Induksi - Trombosit\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tabMode.getValueAt(i,49).toString().equals("")?"-":tabMode.getValueAt(i,49).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,50).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pre Induksi - Trombosit : "+e);
+                        }
+                    }
+
+                    //Pre Induksi - BT/CT
+                    if(!tabMode.getValueAt(i,52).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,52).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"11067-6\"," +
+                                                    "\"display\": \"Bleeding time\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Catatan Anestesi-Sedasi - Pre Induksi - BT/CT\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tabMode.getValueAt(i,51).toString().equals("")?"-":tabMode.getValueAt(i,51).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,52).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pre Induksi - BT/CT : "+e);
+                        }
+                    }
+
+                    //Pre Induksi - GDS
+                    if(!tabMode.getValueAt(i,54).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,54).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"2345-7\"," +
+                                                    "\"display\": \"Glucose [Mass/volume] in Serum or Plasma\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Catatan Anestesi-Sedasi - Pre Induksi - GDS\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tabMode.getValueAt(i,53).toString().equals("")?"-":tabMode.getValueAt(i,53).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,54).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pre Induksi - GDS : "+e);
+                        }
+                    }
+
+                    //Pre Induksi - Lain-lain
+                    if(!tabMode.getValueAt(i,56).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,56).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34109-9\"," +
+                                                    "\"display\": \"Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Catatan Anestesi-Sedasi - Pre Induksi - Lain-lain\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tabMode.getValueAt(i,55).toString().equals("")?"-":tabMode.getValueAt(i,55).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,56).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pre Induksi - Lain-lain : "+e);
+                        }
+                    }
+
+                    //Teknik Khusus - Hipotensi
+                    if(!tabMode.getValueAt(i,58).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,58).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"241727003\"," +
+                                                    "\"display\": \"Induced hypotension\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Catatan Anestesi-Sedasi - Teknik Khusus - Hipotensi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tabMode.getValueAt(i,57).toString().equals("")?"-":tabMode.getValueAt(i,57).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,58).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Teknik Khusus - Hipotensi : "+e);
+                        }
+                    }
+
+                    //Teknik Khusus - TCI
+                    if(!tabMode.getValueAt(i,60).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,60).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"405657009\"," +
+                                                    "\"display\": \"Intravenous induction by target-controlled infusion\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Catatan Anestesi-Sedasi - Teknik Khusus - TCI\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tabMode.getValueAt(i,59).toString().equals("")?"-":tabMode.getValueAt(i,59).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,60).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Teknik Khusus - TCI : "+e);
+                        }
+                    }
+
+                    //Teknik Khusus - CPB
+                    if(!tabMode.getValueAt(i,62).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,62).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"63697000\"," +
+                                                    "\"display\": \"Cardiopulmonary bypass operation\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Catatan Anestesi-Sedasi - Teknik Khusus - CPB\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tabMode.getValueAt(i,61).toString().equals("")?"-":tabMode.getValueAt(i,61).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,62).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Teknik Khusus - CPB : "+e);
+                        }
+                    }
+
+                    //Teknik Khusus - Ventilasi
+                    if(!tabMode.getValueAt(i,64).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,64).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"40617009\"," +
+                                                    "\"display\": \"Artificial ventilation\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Catatan Anestesi-Sedasi - Teknik Khusus - Ventilasi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tabMode.getValueAt(i,63).toString().equals("")?"-":tabMode.getValueAt(i,63).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,64).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Teknik Khusus - Ventilasi : "+e);
+                        }
+                    }
+
+                    //Teknik Khusus - Bronkoskopi
+                    if(!tabMode.getValueAt(i,66).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,66).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"10847001\"," +
+                                                    "\"display\": \"Bronchoscopy\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Catatan Anestesi-Sedasi - Teknik Khusus - Bronkoskopi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tabMode.getValueAt(i,65).toString().equals("")?"-":tabMode.getValueAt(i,65).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,66).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Teknik Khusus - Bronkoskopi : "+e);
+                        }
+                    }
+
+                    //Teknik Khusus - Glidescopi
+                    if(!tabMode.getValueAt(i,68).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,68).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"734929001\"," +
+                                                    "\"display\": \"Video intubation laryngoscope blade\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Catatan Anestesi-Sedasi - Teknik Khusus - Glidescopi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tabMode.getValueAt(i,67).toString().equals("")?"-":tabMode.getValueAt(i,67).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,68).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Teknik Khusus - Glidescopi : "+e);
+                        }
+                    }
+
+                    //Teknik Khusus - USG
+                    if(!tabMode.getValueAt(i,70).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,70).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"16310003\"," +
+                                                    "\"display\": \"Ultrasonography\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Catatan Anestesi-Sedasi - Teknik Khusus - USG\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tabMode.getValueAt(i,69).toString().equals("")?"-":tabMode.getValueAt(i,69).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,70).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Teknik Khusus - USG : "+e);
+                        }
+                    }
+
+                    //Teknik Khusus - Stimulator Saraf
+                    if(!tabMode.getValueAt(i,72).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,72).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"25937001\"," +
+                                                    "\"display\": \"Neurostimulator\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Catatan Anestesi-Sedasi - Teknik Khusus - Stimulator Saraf\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tabMode.getValueAt(i,71).toString().equals("")?"-":tabMode.getValueAt(i,71).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,72).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Teknik Khusus - Stimulator Saraf : "+e);
+                        }
+                    }
+
+                    //Teknik Khusus - Lain-lain
+                    if(!tabMode.getValueAt(i,74).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,74).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34109-9\"," +
+                                                    "\"display\": \"Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Catatan Anestesi-Sedasi - Teknik Khusus - Lain-lain\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tabMode.getValueAt(i,73).toString().equals("")?"-":tabMode.getValueAt(i,73).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,74).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Teknik Khusus - Lain-lain : "+e);
+                        }
+                    }
+
+                    //Monitoring - EKG
+                    if(!tabMode.getValueAt(i,77).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,77).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"11524-6\"," +
+                                                    "\"display\": \"EKG study\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Catatan Anestesi-Sedasi - Monitoring - EKG\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Hasil : "+tabMode.getValueAt(i,75).toString()+", "+"Keterangan : "+tabMode.getValueAt(i,76).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,77).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Monitoring - EKG : "+e);
+                        }
+                    }
+
+                    //Monitoring - Arteri
+                    if(!tabMode.getValueAt(i,80).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,80).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"77938009\"," +
+                                                    "\"display\": \"Arterial pressure monitoring, invasive method\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Catatan Anestesi-Sedasi - Monitoring - Arteri\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Hasil : "+tabMode.getValueAt(i,78).toString()+", "+"Keterangan : "+tabMode.getValueAt(i,79).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,80).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Monitoring - Arteri : "+e);
+                        }
+                    }
+
+                    //Monitoring - CVP
+                    if(!tabMode.getValueAt(i,83).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,83).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"86265008\"," +
+                                                    "\"display\": \"Central venous pressure monitoring\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Catatan Anestesi-Sedasi - Monitoring - CVP\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Hasil : "+tabMode.getValueAt(i,81).toString()+", "+"Keterangan : "+tabMode.getValueAt(i,82).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,83).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Monitoring - CVP : "+e);
+                        }
+                    }
+
+                    //Monitoring - EtCO2
+                    if(!tabMode.getValueAt(i,85).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,85).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"284029005\"," +
+                                                    "\"display\": \"Respired carbon dioxide monitoring\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Catatan Anestesi-Sedasi - Monitoring - EtCO2\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tabMode.getValueAt(i,84).toString().equals("")?"-":tabMode.getValueAt(i,84).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,85).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Monitoring - EtCO2 : "+e);
+                        }
+                    }
+
+                    //Monitoring - Stetoskop
+                    if(!tabMode.getValueAt(i,87).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,87).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"53639001\"," +
+                                                    "\"display\": \"Stethoscope\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Catatan Anestesi-Sedasi - Monitoring - Stetoskop\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tabMode.getValueAt(i,86).toString().equals("")?"-":tabMode.getValueAt(i,86).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,87).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Monitoring - Stetoskop : "+e);
+                        }
+                    }
+
+                    //Monitoring - NIBP
+                    if(!tabMode.getValueAt(i,89).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,89).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"17146006\"," +
+                                                    "\"display\": \"Arterial pressure monitoring, non-invasive method\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Catatan Anestesi-Sedasi - Monitoring - NIBP\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tabMode.getValueAt(i,88).toString().equals("")?"-":tabMode.getValueAt(i,88).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,89).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Monitoring - NIBP : "+e);
+                        }
+                    }
+
+                    //Monitoring - NGT
+                    if(!tabMode.getValueAt(i,91).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,91).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"17102003\"," +
+                                                    "\"display\": \"Nasogastric tube\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Catatan Anestesi-Sedasi - Monitoring - NGT\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tabMode.getValueAt(i,90).toString().equals("")?"-":tabMode.getValueAt(i,90).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,91).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Monitoring - NGT : "+e);
+                        }
+                    }
+
+                    //Monitoring - BIS
+                    if(!tabMode.getValueAt(i,93).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,93).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"398204001\"," +
+                                                    "\"display\": \"Bispectral index\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Catatan Anestesi-Sedasi - Monitoring - BIS\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tabMode.getValueAt(i,92).toString().equals("")?"-":tabMode.getValueAt(i,92).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,93).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Monitoring - BIS : "+e);
+                        }
+                    }
+
+                    //Monitoring - Cath A.Pulmo
+                    if(!tabMode.getValueAt(i,95).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,95).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"397755005\"," +
+                                                    "\"display\": \"Pulmonary artery catheter\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Catatan Anestesi-Sedasi - Monitoring - Cath A.Pulmo\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tabMode.getValueAt(i,94).toString().equals("")?"-":tabMode.getValueAt(i,94).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,95).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Monitoring - Cath A.Pulmo : "+e);
+                        }
+                    }
+
+                    //Monitoring - SpO2
+                    if(!tabMode.getValueAt(i,97).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,97).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"59408-5\"," +
+                                                    "\"display\": \"Oxygen saturation in Arterial blood by Pulse oximetry\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Catatan Anestesi-Sedasi - Monitoring - SpO2\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tabMode.getValueAt(i,96).toString().equals("")?"-":tabMode.getValueAt(i,96).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,97).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Monitoring - SpO2 : "+e);
+                        }
+                    }
+
+                    //Monitoring - Kateter
+                    if(!tabMode.getValueAt(i,99).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,99).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"20568009\"," +
+                                                    "\"display\": \"Urinary catheter\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Catatan Anestesi-Sedasi - Monitoring - Kateter\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tabMode.getValueAt(i,98).toString().equals("")?"-":tabMode.getValueAt(i,98).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,99).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Monitoring - Kateter : "+e);
+                        }
+                    }
+
+                    //Monitoring - Temperatur
+                    if(!tabMode.getValueAt(i,101).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,101).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"8310-5\"," +
+                                                    "\"display\": \"Body temperature\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Catatan Anestesi-Sedasi - Monitoring - Temperatur\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tabMode.getValueAt(i,100).toString().equals("")?"-":tabMode.getValueAt(i,100).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,101).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Monitoring - Temperatur : "+e);
+                        }
+                    }
+
+                    //Monitoring - Lain-lain
+                    if(!tabMode.getValueAt(i,103).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,103).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34109-9\"," +
+                                                    "\"display\": \"Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Catatan Anestesi-Sedasi - Monitoring - Lain-lain\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tabMode.getValueAt(i,102).toString().equals("")?"-":tabMode.getValueAt(i,102).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,103).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Monitoring - Lain-lain : "+e);
+                        }
+                    }
+
+                    //Status Fisik - ASA
+                    if(!tabMode.getValueAt(i,105).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,105).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"302132005\"," +
+                                                    "\"display\": \"American Society of Anesthesiologists physical status class\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Catatan Anestesi-Sedasi - Status Fisik - ASA\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tabMode.getValueAt(i,104).toString().equals("")?"-":tabMode.getValueAt(i,104).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,105).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Status Fisik - ASA : "+e);
+                        }
+                    }
+
+                    //Status Fisik - Alergi
+                    if(!tabMode.getValueAt(i,108).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,108).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"609328004\"," +
+                                                    "\"display\": \"Allergic disposition\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Catatan Anestesi-Sedasi - Status Fisik - Alergi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Alergi : "+tabMode.getValueAt(i,106).toString()+", "+"Keterangan : "+tabMode.getValueAt(i,107).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,108).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Status Fisik - Alergi : "+e);
+                        }
+                    }
+
+                    //Status Fisik - Penyulit Sedasi
+                    if(!tabMode.getValueAt(i,110).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,110).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"72641008\"," +
+                                                    "\"display\": \"Sedation\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Catatan Anestesi-Sedasi - Status Fisik - Penyulit Sedasi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tabMode.getValueAt(i,109).toString().equals("")?"-":tabMode.getValueAt(i,109).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,110).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Status Fisik - Penyulit Sedasi : "+e);
+                        }
+                    }
+
+                    //Perencanaan Anestesi-Sedasi
+                    if(!tabMode.getValueAt(i,122).toString().equals("")&&!tabMode.getValueAt(i,122).toString().equals("-")&&((!tabMode.getValueAt(i,111).toString().equals("")&&!tabMode.getValueAt(i,111).toString().equals("-"))||(!tabMode.getValueAt(i,112).toString().equals("")&&!tabMode.getValueAt(i,112).toString().equals("-"))||(!tabMode.getValueAt(i,113).toString().equals("")&&!tabMode.getValueAt(i,113).toString().equals("-"))||(!tabMode.getValueAt(i,114).toString().equals("")&&!tabMode.getValueAt(i,114).toString().equals("-"))||(!tabMode.getValueAt(i,115).toString().equals("")&&!tabMode.getValueAt(i,115).toString().equals("-"))||(!tabMode.getValueAt(i,116).toString().equals("")&&!tabMode.getValueAt(i,116).toString().equals("-"))||(!tabMode.getValueAt(i,117).toString().equals("")&&!tabMode.getValueAt(i,117).toString().equals("-"))||(!tabMode.getValueAt(i,118).toString().equals("")&&!tabMode.getValueAt(i,118).toString().equals("-"))||(!tabMode.getValueAt(i,119).toString().equals("")&&!tabMode.getValueAt(i,119).toString().equals("-"))||(!tabMode.getValueAt(i,120).toString().equals("")&&!tabMode.getValueAt(i,120).toString().equals("-"))||(!tabMode.getValueAt(i,121).toString().equals("")&&!tabMode.getValueAt(i,121).toString().equals("-")))){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"CarePlan\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,122).toString()+"\"," +
+                                        "\"status\": \"active\"," +
+                                        "\"intent\": \"plan\"," +
+                                        "\"title\": \"Perencanaan Anestesi-Sedasi\"," +
+                                        "\"description\": \""+((tabMode.getValueAt(i,111).toString().equals("")?"":"Perencanaan Lanjut : "+tabMode.getValueAt(i,111).toString()+"; ")+(tabMode.getValueAt(i,112).toString().equals("")?"":"Sedasi : "+tabMode.getValueAt(i,112).toString()+"; ")+(tabMode.getValueAt(i,113).toString().equals("")?"":"Keterangan Sedasi : "+tabMode.getValueAt(i,113).toString()+"; ")+(tabMode.getValueAt(i,114).toString().equals("")?"":"Spinal : "+tabMode.getValueAt(i,114).toString()+"; ")+(tabMode.getValueAt(i,115).toString().equals("")?"":"Anestesi Umum : "+tabMode.getValueAt(i,115).toString()+"; ")+(tabMode.getValueAt(i,116).toString().equals("")?"":"Keterangan Anestesi Umum : "+tabMode.getValueAt(i,116).toString()+"; ")+(tabMode.getValueAt(i,117).toString().equals("")?"":"Blok Perifer : "+tabMode.getValueAt(i,117).toString()+"; ")+(tabMode.getValueAt(i,118).toString().equals("")?"":"Keterangan Blok Perifer : "+tabMode.getValueAt(i,118).toString()+"; ")+(tabMode.getValueAt(i,119).toString().equals("")?"":"Epidural : "+tabMode.getValueAt(i,119).toString()+"; ")+(tabMode.getValueAt(i,120).toString().equals("")?"":"Batal : "+tabMode.getValueAt(i,120).toString()+"; ")+(tabMode.getValueAt(i,121).toString().equals("")?"":"Alasan Batal : "+tabMode.getValueAt(i,121).toString()+"; ")).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
+                                        "\"subject\": {"+
+                                            "\"reference\": \"Patient/" + idpasien + "\""+
+                                        "}," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://snomed.info/sct\"," +
+                                                        "\"code\": \"736353004\"," +
+                                                        "\"display\": \"Inpatient care plan\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {"+
+                                            "\"reference\": \"Encounter/" + tabMode.getValueAt(i,5).toString() + "\""+
+                                        "}," +
+                                        "\"author\": {"+
+                                            "\"reference\": \"Practitioner/" + iddokter + "\""+
+                                        "}," +
+                                        "\"period\": {"+
+                                            "\"start\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\""+
+                                        "}" +
+                                   "}";
+                            json=kirimUbah("CarePlan",tabMode.getValueAt(i,122).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Rencana Intervensi : "+e);
+                        }
+                    }
+
+                    //Composition Catatan Anestesi-Sedasi
+                    if(!tabMode.getValueAt(i,10).toString().equals("")&&!tabMode.getValueAt(i,12).toString().equals("")&&!tabMode.getValueAt(i,14).toString().equals("")&&!tabMode.getValueAt(i,16).toString().equals("")&&!tabMode.getValueAt(i,18).toString().equals("")&&!tabMode.getValueAt(i,20).toString().equals("")&&!tabMode.getValueAt(i,22).toString().equals("")&&!tabMode.getValueAt(i,24).toString().equals("")&&!tabMode.getValueAt(i,26).toString().equals("")&&!tabMode.getValueAt(i,28).toString().equals("")&&!tabMode.getValueAt(i,30).toString().equals("")&&!tabMode.getValueAt(i,32).toString().equals("")&&!tabMode.getValueAt(i,34).toString().equals("")&&!tabMode.getValueAt(i,36).toString().equals("")&&!tabMode.getValueAt(i,38).toString().equals("")&&!tabMode.getValueAt(i,40).toString().equals("")&&!tabMode.getValueAt(i,42).toString().equals("")&&!tabMode.getValueAt(i,44).toString().equals("")&&!tabMode.getValueAt(i,46).toString().equals("")&&!tabMode.getValueAt(i,48).toString().equals("")&&!tabMode.getValueAt(i,50).toString().equals("")&&!tabMode.getValueAt(i,52).toString().equals("")&&!tabMode.getValueAt(i,54).toString().equals("")&&!tabMode.getValueAt(i,56).toString().equals("")&&!tabMode.getValueAt(i,58).toString().equals("")&&!tabMode.getValueAt(i,60).toString().equals("")&&!tabMode.getValueAt(i,62).toString().equals("")&&!tabMode.getValueAt(i,64).toString().equals("")&&!tabMode.getValueAt(i,66).toString().equals("")&&!tabMode.getValueAt(i,68).toString().equals("")&&!tabMode.getValueAt(i,70).toString().equals("")&&!tabMode.getValueAt(i,72).toString().equals("")&&!tabMode.getValueAt(i,74).toString().equals("")&&!tabMode.getValueAt(i,77).toString().equals("")&&!tabMode.getValueAt(i,80).toString().equals("")&&!tabMode.getValueAt(i,83).toString().equals("")&&!tabMode.getValueAt(i,85).toString().equals("")&&!tabMode.getValueAt(i,87).toString().equals("")&&!tabMode.getValueAt(i,89).toString().equals("")&&!tabMode.getValueAt(i,91).toString().equals("")&&!tabMode.getValueAt(i,93).toString().equals("")&&!tabMode.getValueAt(i,95).toString().equals("")&&!tabMode.getValueAt(i,97).toString().equals("")&&!tabMode.getValueAt(i,99).toString().equals("")&&!tabMode.getValueAt(i,101).toString().equals("")&&!tabMode.getValueAt(i,103).toString().equals("")&&!tabMode.getValueAt(i,105).toString().equals("")&&!tabMode.getValueAt(i,108).toString().equals("")&&!tabMode.getValueAt(i,110).toString().equals("")&&(!((!tabMode.getValueAt(i,111).toString().equals("")&&!tabMode.getValueAt(i,111).toString().equals("-"))||(!tabMode.getValueAt(i,112).toString().equals("")&&!tabMode.getValueAt(i,112).toString().equals("-"))||(!tabMode.getValueAt(i,113).toString().equals("")&&!tabMode.getValueAt(i,113).toString().equals("-"))||(!tabMode.getValueAt(i,114).toString().equals("")&&!tabMode.getValueAt(i,114).toString().equals("-"))||(!tabMode.getValueAt(i,115).toString().equals("")&&!tabMode.getValueAt(i,115).toString().equals("-"))||(!tabMode.getValueAt(i,116).toString().equals("")&&!tabMode.getValueAt(i,116).toString().equals("-"))||(!tabMode.getValueAt(i,117).toString().equals("")&&!tabMode.getValueAt(i,117).toString().equals("-"))||(!tabMode.getValueAt(i,118).toString().equals("")&&!tabMode.getValueAt(i,118).toString().equals("-"))||(!tabMode.getValueAt(i,119).toString().equals("")&&!tabMode.getValueAt(i,119).toString().equals("-"))||(!tabMode.getValueAt(i,120).toString().equals("")&&!tabMode.getValueAt(i,120).toString().equals("-"))||(!tabMode.getValueAt(i,121).toString().equals("")&&!tabMode.getValueAt(i,121).toString().equals("-")))||(!tabMode.getValueAt(i,122).toString().equals("")&&!tabMode.getValueAt(i,122).toString().equals("-")))&&!tabMode.getValueAt(i,123).toString().equals("")){
+                        try{
+                            StringBuilder iyembuilder2 = new StringBuilder();
+                            if(((!tabMode.getValueAt(i,111).toString().equals("")&&!tabMode.getValueAt(i,111).toString().equals("-"))||(!tabMode.getValueAt(i,112).toString().equals("")&&!tabMode.getValueAt(i,112).toString().equals("-"))||(!tabMode.getValueAt(i,113).toString().equals("")&&!tabMode.getValueAt(i,113).toString().equals("-"))||(!tabMode.getValueAt(i,114).toString().equals("")&&!tabMode.getValueAt(i,114).toString().equals("-"))||(!tabMode.getValueAt(i,115).toString().equals("")&&!tabMode.getValueAt(i,115).toString().equals("-"))||(!tabMode.getValueAt(i,116).toString().equals("")&&!tabMode.getValueAt(i,116).toString().equals("-"))||(!tabMode.getValueAt(i,117).toString().equals("")&&!tabMode.getValueAt(i,117).toString().equals("-"))||(!tabMode.getValueAt(i,118).toString().equals("")&&!tabMode.getValueAt(i,118).toString().equals("-"))||(!tabMode.getValueAt(i,119).toString().equals("")&&!tabMode.getValueAt(i,119).toString().equals("-"))||(!tabMode.getValueAt(i,120).toString().equals("")&&!tabMode.getValueAt(i,120).toString().equals("-"))||(!tabMode.getValueAt(i,121).toString().equals("")&&!tabMode.getValueAt(i,121).toString().equals("-")))&&!tabMode.getValueAt(i,122).toString().equals("")&&!tabMode.getValueAt(i,122).toString().equals("-")){
+                                rencanabuilder.append("{\"reference\": \"CarePlan/").append(tabMode.getValueAt(i,122).toString()).append("\"},");
+                            }
+                            if(rencanabuilder.length()>0){
+                                rencanabuilder.setLength(rencanabuilder.length()-1);
+                                iyembuilder2.append("{\"title\": \"Rencana Intervensi\",\"entry\": [").append(rencanabuilder.toString()).append("]}");
+                            }
+                            StringBuilder iyembuilder3 = new StringBuilder();
+                            if(masalahbuilder.length()>0){
+                                masalahbuilder.setLength(masalahbuilder.length()-1);
+                                iyembuilder3.append("{\"title\": \"Diagnosa\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"11450-4\",\"display\": \"Problem list - Reported\"}]},\"entry\": [").append(masalahbuilder.toString()).append("]}");
+                            }
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Composition\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,123).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"type\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34746-8\"," +
+                                                    "\"display\": \"Nurse Note\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"author\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"date\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"title\": \"Catatan Anestesi-Sedasi\"," +
+                                        "\"section\": [" +
+                                            "{" +
+                                                "\"title\": \"Data Operasi\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,10).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,12).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,14).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,16).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,18).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,20).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,22).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Pre Induksi\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,24).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,26).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,28).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,30).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,32).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,34).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,36).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,38).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,40).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,42).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,44).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,46).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,48).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,50).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,52).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,54).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Teknik Khusus\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,56).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,58).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,60).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,62).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,64).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,66).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,68).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,70).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,72).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Monitoring\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,74).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,77).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,80).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,83).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,85).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,87).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,89).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,91).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,93).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,95).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,97).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,99).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,101).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Status Fisik\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,103).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,105).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,108).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Perencanaan\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,110).toString()+"\"}" +
+                                                "]" +
+                                            "}"+
+                                            (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
+                                            (iyembuilder2.length()>0?","+iyembuilder2.toString():"")+
+                                        "]" +
+                                   "}";
+                            json=kirimUbah("Composition",tabMode.getValueAt(i,123).toString());
+                            tabMode.setValueAt(false,i,0);
                             iyembuilder2=null;
                             iyembuilder3=null;
                         }catch(Exception e){

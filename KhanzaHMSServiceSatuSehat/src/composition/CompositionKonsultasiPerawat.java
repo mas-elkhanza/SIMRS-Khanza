@@ -1,9 +1,7 @@
 package composition;
 
 import javax.swing.table.DefaultTableModel;
-import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 
 /**
@@ -33,7 +31,7 @@ public class CompositionKonsultasiPerawat extends Composition {
                "inner join pegawai as pegawai2 on konsultasi_perawat.kd_dokter_dikonsuli=pegawai2.nik inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis "+
                "inner join satu_sehat_encounter on satu_sehat_encounter.no_rawat=reg_periksa.no_rawat left join jawaban_konsultasi_perawat on jawaban_konsultasi_perawat.no_permintaan=konsultasi_perawat.no_permintaan "+
                "where konsultasi_perawat.tanggal between ? and ? "+
-               "and konsultasi_perawat.id_composition='' "
+               "and konsultasi_perawat.id_composition"+saring+" "
             );
             try {
                 ps.setString(1,tanggal1+" 00:00:00");
@@ -137,11 +135,7 @@ public class CompositionKonsultasiPerawat extends Composition {
                                     (entrybuilder.length()>0?",\"note\": ["+entrybuilder.toString()+"]":"") +
                                    "}";
                             entrybuilder.setLength(0);
-                            System.out.println("URL : "+link+"/ServiceRequest");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/ServiceRequest",HttpMethod.POST,requestEntity,String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("ServiceRequest");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -207,11 +201,7 @@ public class CompositionKonsultasiPerawat extends Composition {
                                     "]" +
                                     (tabMode.getValueAt(i,17).toString().equals("")?"":",\"outcome\": {\"text\": \""+(tabMode.getValueAt(i,17).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"}") +
                                    "}";
-                            System.out.println("URL : "+link+"/Procedure");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Procedure",HttpMethod.POST,requestEntity,String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Procedure");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -262,11 +252,7 @@ public class CompositionKonsultasiPerawat extends Composition {
                                         "\"start\": \""+tabMode.getValueAt(i,16).toString().replace(" ", "T")+"+07:00\"" +
                                     "}" +
                                    "}";
-                            System.out.println("URL : "+link+"/CarePlan");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/CarePlan",HttpMethod.POST,requestEntity,String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("CarePlan");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -317,11 +303,7 @@ public class CompositionKonsultasiPerawat extends Composition {
                                         "\"start\": \""+tabMode.getValueAt(i,16).toString().replace(" ", "T")+"+07:00\"" +
                                     "}" +
                                    "}";
-                            System.out.println("URL : "+link+"/CarePlan");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/CarePlan",HttpMethod.POST,requestEntity,String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("CarePlan");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -396,11 +378,7 @@ public class CompositionKonsultasiPerawat extends Composition {
                                         "}" +
                                     "]" +
                                    "}";
-                            System.out.println("URL : "+link+"/Composition");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Composition",HttpMethod.POST,requestEntity,String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Composition");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -410,6 +388,306 @@ public class CompositionKonsultasiPerawat extends Composition {
                                     tabMode.setValueAt(response.asText(),i,21);
                                 }
                             }
+                            tabMode.setValueAt(false,i,0);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Composition Konsultasi : "+e);
+                        }
+                    }
+
+                    entrybuilder=null;
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : "+e);
+                }
+            }
+        }
+    }
+
+    @Override
+    protected void ubah() {
+        for(i=0;i<tabMode.getRowCount();i++){
+            if(tabMode.getValueAt(i,0).toString().equals("true")&&(!tabMode.getValueAt(i,5).toString().equals(""))&&(!tabMode.getValueAt(i,7).toString().equals(""))&&(!tabMode.getValueAt(i,11).toString().equals(""))){
+                try {
+                    iddokter = cekViaSatuSehat.tampilIDParktisi(tabMode.getValueAt(i,7).toString());
+                    iddikonsuli = cekViaSatuSehat.tampilIDParktisi(tabMode.getValueAt(i,11).toString());
+                    idpasien = cekViaSatuSehat.tampilIDPasien(tabMode.getValueAt(i,4).toString());
+                    StringBuilder entrybuilder = new StringBuilder();
+
+                    //Service Request Permintaan Konsultasi
+                    if(!tabMode.getValueAt(i,22).toString().equals("")){
+                        try{
+                            if(!tabMode.getValueAt(i,12).toString().equals("")&&!tabMode.getValueAt(i,12).toString().equals("-")){
+                                entrybuilder.append("{\"authorReference\": {\"reference\": \"Practitioner/").append(iddokter).append("\"},\"time\": \"").append(tabMode.getValueAt(i,8).toString().replace(" ", "T")).append("+07:00\",\"text\": \"Situation : ").append(tabMode.getValueAt(i,12).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")).append("\"},");
+                            }
+                            if(!tabMode.getValueAt(i,13).toString().equals("")&&!tabMode.getValueAt(i,13).toString().equals("-")){
+                                entrybuilder.append("{\"authorReference\": {\"reference\": \"Practitioner/").append(iddokter).append("\"},\"time\": \"").append(tabMode.getValueAt(i,8).toString().replace(" ", "T")).append("+07:00\",\"text\": \"Background : ").append(tabMode.getValueAt(i,13).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")).append("\"},");
+                            }
+                            if(!tabMode.getValueAt(i,14).toString().equals("")&&!tabMode.getValueAt(i,14).toString().equals("-")){
+                                entrybuilder.append("{\"authorReference\": {\"reference\": \"Practitioner/").append(iddokter).append("\"},\"time\": \"").append(tabMode.getValueAt(i,8).toString().replace(" ", "T")).append("+07:00\",\"text\": \"Assessment : ").append(tabMode.getValueAt(i,14).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")).append("\"},");
+                            }
+                            if(!tabMode.getValueAt(i,15).toString().equals("")&&!tabMode.getValueAt(i,15).toString().equals("-")){
+                                entrybuilder.append("{\"authorReference\": {\"reference\": \"Practitioner/").append(iddokter).append("\"},\"time\": \"").append(tabMode.getValueAt(i,8).toString().replace(" ", "T")).append("+07:00\",\"text\": \"Recommendation : ").append(tabMode.getValueAt(i,15).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")).append("\"},");
+                            }
+                            if(entrybuilder.length()>0){
+                                entrybuilder.setLength(entrybuilder.length()-1);
+                            }
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                    "\"resourceType\": \"ServiceRequest\"," +
+                                    "\"id\": \""+tabMode.getValueAt(i,22).toString()+"\"," +
+                                    "\"status\": \""+(tabMode.getValueAt(i,16).toString().equals("")?"active":"completed")+"\"," +
+                                    "\"intent\": \"order\"," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"11429006\"," +
+                                                    "\"display\": \"Consultation\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://hl7.org/fhir/sid/icd-9-cm\"," +
+                                                "\"code\": \"89.07\"," +
+                                                "\"display\": \"Consultation, described as comprehensive\"" +
+                                            "}" +
+                                        "]" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                    "}," +
+                                    "\"authoredOn\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"requester\": {" +
+                                        "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddikonsuli+"\"" +
+                                        "}" +
+                                    "]" +
+                                    (entrybuilder.length()>0?",\"note\": ["+entrybuilder.toString()+"]":"") +
+                                   "}";
+                            entrybuilder.setLength(0);
+                            json=kirimUbah("ServiceRequest",tabMode.getValueAt(i,22).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Service Request Konsultasi : "+e);
+                        }
+                    }
+
+                    //Procedure Jawaban Konsultasi
+                    if(!tabMode.getValueAt(i,16).toString().equals("")&&!tabMode.getValueAt(i,22).toString().equals("")&&!tabMode.getValueAt(i,20).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                    "\"resourceType\": \"Procedure\"," +
+                                    "\"id\": \""+tabMode.getValueAt(i,20).toString()+"\"," +
+                                    "\"basedOn\": [" +
+                                        "{" +
+                                            "\"reference\": \"ServiceRequest/"+tabMode.getValueAt(i,22).toString()+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"status\": \"completed\"," +
+                                    "\"category\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://snomed.info/sct\"," +
+                                                "\"code\": \"103693007\"," +
+                                                "\"display\": \"Diagnostic procedure\"" +
+                                            "}" +
+                                        "]" +
+                                    "}," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://hl7.org/fhir/sid/icd-9-cm\"," +
+                                                "\"code\": \"89.07\"," +
+                                                "\"display\": \"Consultation, described as comprehensive\"" +
+                                            "}" +
+                                        "]" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                    "}," +
+                                    "\"performedDateTime\": \""+tabMode.getValueAt(i,16).toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"recorder\": {" +
+                                        "\"reference\": \"Practitioner/"+iddikonsuli+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"actor\": {" +
+                                                "\"reference\": \"Practitioner/"+iddikonsuli+"\"" +
+                                            "}" +
+                                        "}" +
+                                    "]" +
+                                    (tabMode.getValueAt(i,17).toString().equals("")?"":",\"outcome\": {\"text\": \""+(tabMode.getValueAt(i,17).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"}") +
+                                   "}";
+                            json=kirimUbah("Procedure",tabMode.getValueAt(i,20).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Procedure Jawaban Konsultasi : "+e);
+                        }
+                    }
+
+                                        //CarePlan Instruksi Jawaban Konsultasi
+                    if(!tabMode.getValueAt(i,16).toString().equals("")&&!tabMode.getValueAt(i,22).toString().equals("")&&!tabMode.getValueAt(i,18).toString().equals("")&&!tabMode.getValueAt(i,18).toString().equals("-")&&!tabMode.getValueAt(i,23).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                    "\"resourceType\": \"CarePlan\"," +
+                                    "\"id\": \""+tabMode.getValueAt(i,23).toString()+"\"," +
+                                    "\"status\": \"active\"," +
+                                    "\"intent\": \"plan\"," +
+                                    "\"title\": \"Instruksi Jawaban Konsultasi Perawat\"," +
+                                    "\"description\": \""+tabMode.getValueAt(i,18).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"736353004\"," +
+                                                    "\"display\": \"Inpatient care plan\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                    "}," +
+                                    "\"author\": {" +
+                                        "\"reference\": \"Practitioner/"+iddikonsuli+"\"" +
+                                    "}," +
+                                    "\"period\": {" +
+                                        "\"start\": \""+tabMode.getValueAt(i,16).toString().replace(" ", "T")+"+07:00\"" +
+                                    "}" +
+                                   "}";
+                            json=kirimUbah("CarePlan",tabMode.getValueAt(i,23).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi CarePlan Instruksi Jawaban Konsultasi : "+e);
+                        }
+                    }
+
+                    //CarePlan Rencana Jawaban Konsultasi
+                    if(!tabMode.getValueAt(i,16).toString().equals("")&&!tabMode.getValueAt(i,22).toString().equals("")&&!tabMode.getValueAt(i,19).toString().equals("")&&!tabMode.getValueAt(i,19).toString().equals("-")&&!tabMode.getValueAt(i,24).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                    "\"resourceType\": \"CarePlan\"," +
+                                    "\"id\": \""+tabMode.getValueAt(i,24).toString()+"\"," +
+                                    "\"status\": \"active\"," +
+                                    "\"intent\": \"plan\"," +
+                                    "\"title\": \"Rencana Jawaban Konsultasi Perawat\"," +
+                                    "\"description\": \""+tabMode.getValueAt(i,19).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"736353004\"," +
+                                                    "\"display\": \"Inpatient care plan\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                    "}," +
+                                    "\"author\": {" +
+                                        "\"reference\": \"Practitioner/"+iddikonsuli+"\"" +
+                                    "}," +
+                                    "\"period\": {" +
+                                        "\"start\": \""+tabMode.getValueAt(i,16).toString().replace(" ", "T")+"+07:00\"" +
+                                    "}" +
+                                   "}";
+                            json=kirimUbah("CarePlan",tabMode.getValueAt(i,24).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi CarePlan Rencana Jawaban Konsultasi : "+e);
+                        }
+                    }
+
+//Composition Konsultasi
+                    if(!tabMode.getValueAt(i,20).toString().equals("")&&!tabMode.getValueAt(i,22).toString().equals("")&&!tabMode.getValueAt(i,21).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                    "\"resourceType\": \"Composition\"," +
+                                    "\"id\": \""+tabMode.getValueAt(i,21).toString()+"\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"type\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"11488-4\"," +
+                                                "\"display\": \"Consult Note\"" +
+                                            "}" +
+                                        "]" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                    "}," +
+                                    "\"author\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"date\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"title\": \"Konsultasi Perawat\"," +
+                                    "\"section\": [" +
+                                        "{" +
+                                            "\"title\": \"Permintaan Konsultasi\"," +
+                                            "\"text\": {" +
+                                                "\"status\": \"additional\"," +
+                                                "\"div\": \"<div xmlns=\\\"http://www.w3.org/1999/xhtml\\\">"+("Situation : "+tabMode.getValueAt(i,12).toString()+", Background : "+tabMode.getValueAt(i,13).toString()+", Assessment : "+tabMode.getValueAt(i,14).toString()+", Recommendation : "+tabMode.getValueAt(i,15).toString()).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"</div>\"" +
+                                            "}," +
+                                            "\"entry\": [" +
+                                                "{" +
+                                                    "\"reference\": \"ServiceRequest/"+tabMode.getValueAt(i,22).toString()+"\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "{" +
+                                            "\"title\": \"Jawaban Konsultasi\"," +
+                                            "\"text\": {" +
+                                                "\"status\": \"additional\"," +
+                                                "\"div\": \"<div xmlns=\\\"http://www.w3.org/1999/xhtml\\\">"+("Respon : "+tabMode.getValueAt(i,17).toString()+", Instruksi : "+tabMode.getValueAt(i,18).toString()+", Rencana : "+tabMode.getValueAt(i,19).toString()).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"</div>\"" +
+                                            "}," +
+                                            "\"entry\": [" +
+                                                "{" +
+                                                    "\"reference\": \"Procedure/"+tabMode.getValueAt(i,20).toString()+"\"" +
+                                                "}" +
+                                                (tabMode.getValueAt(i,23).toString().equals("")?"":",{\"reference\": \"CarePlan/"+tabMode.getValueAt(i,23).toString()+"\"}") +
+                                                (tabMode.getValueAt(i,24).toString().equals("")?"":",{\"reference\": \"CarePlan/"+tabMode.getValueAt(i,24).toString()+"\"}") +
+                                            "]" +
+                                        "}" +
+                                    "]" +
+                                   "}";
+                            json=kirimUbah("Composition",tabMode.getValueAt(i,21).toString());
                             tabMode.setValueAt(false,i,0);
                         }catch(Exception e){
                             System.out.println("Notifikasi Composition Konsultasi : "+e);

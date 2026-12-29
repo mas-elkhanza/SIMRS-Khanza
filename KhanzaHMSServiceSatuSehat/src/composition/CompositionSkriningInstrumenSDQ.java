@@ -2,9 +2,7 @@ package composition;
 
 import fungsi.SatuSehatNilai;
 import javax.swing.table.DefaultTableModel;
-import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 
 /**
@@ -65,7 +63,7 @@ public class CompositionSkriningInstrumenSDQ extends Composition {
                "skrining_instrumen_sdq.id_observation_keterangan,ifnull((select petugas.nama from petugas where petugas.nip=skrining_instrumen_sdq.nip),'') as nip,skrining_instrumen_sdq.id_observation_petugas,skrining_instrumen_sdq.id_composition "+
                "from reg_periksa inner join skrining_instrumen_sdq on reg_periksa.no_rawat=skrining_instrumen_sdq.no_rawat inner join pegawai on skrining_instrumen_sdq.nip=pegawai.nik "+
                "inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis inner join satu_sehat_encounter on satu_sehat_encounter.no_rawat=reg_periksa.no_rawat where skrining_instrumen_sdq.tanggal between ? and ? "+
-               "and skrining_instrumen_sdq.id_composition='' "
+               "and skrining_instrumen_sdq.id_composition"+saring+" "
             );
             try {
                 ps.setString(1,tanggal1+" 00:00:00");
@@ -166,11 +164,7 @@ public class CompositionSkriningInstrumenSDQ extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,9).toString()+"; Skor : "+tabMode.getValueAt(i,10).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -230,11 +224,7 @@ public class CompositionSkriningInstrumenSDQ extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,12).toString()+"; Skor : "+tabMode.getValueAt(i,13).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -294,11 +284,7 @@ public class CompositionSkriningInstrumenSDQ extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,15).toString()+"; Skor : "+tabMode.getValueAt(i,16).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -358,11 +344,7 @@ public class CompositionSkriningInstrumenSDQ extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,18).toString()+"; Skor : "+tabMode.getValueAt(i,19).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -422,11 +404,7 @@ public class CompositionSkriningInstrumenSDQ extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,21).toString()+"; Skor : "+tabMode.getValueAt(i,22).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -486,11 +464,7 @@ public class CompositionSkriningInstrumenSDQ extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,24).toString()+"; Skor : "+tabMode.getValueAt(i,25).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -550,11 +524,7 @@ public class CompositionSkriningInstrumenSDQ extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,27).toString()+"; Skor : "+tabMode.getValueAt(i,28).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -614,11 +584,7 @@ public class CompositionSkriningInstrumenSDQ extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,30).toString()+"; Skor : "+tabMode.getValueAt(i,31).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -678,11 +644,7 @@ public class CompositionSkriningInstrumenSDQ extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,33).toString()+"; Skor : "+tabMode.getValueAt(i,34).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -742,11 +704,7 @@ public class CompositionSkriningInstrumenSDQ extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,36).toString()+"; Skor : "+tabMode.getValueAt(i,37).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -806,11 +764,7 @@ public class CompositionSkriningInstrumenSDQ extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,39).toString()+"; Skor : "+tabMode.getValueAt(i,40).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -870,11 +824,7 @@ public class CompositionSkriningInstrumenSDQ extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,42).toString()+"; Skor : "+tabMode.getValueAt(i,43).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -934,11 +884,7 @@ public class CompositionSkriningInstrumenSDQ extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,45).toString()+"; Skor : "+tabMode.getValueAt(i,46).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -998,11 +944,7 @@ public class CompositionSkriningInstrumenSDQ extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,48).toString()+"; Skor : "+tabMode.getValueAt(i,49).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -1062,11 +1004,7 @@ public class CompositionSkriningInstrumenSDQ extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,51).toString()+"; Skor : "+tabMode.getValueAt(i,52).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -1126,11 +1064,7 @@ public class CompositionSkriningInstrumenSDQ extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,54).toString()+"; Skor : "+tabMode.getValueAt(i,55).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -1190,11 +1124,7 @@ public class CompositionSkriningInstrumenSDQ extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,57).toString()+"; Skor : "+tabMode.getValueAt(i,58).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -1254,11 +1184,7 @@ public class CompositionSkriningInstrumenSDQ extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,60).toString()+"; Skor : "+tabMode.getValueAt(i,61).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -1318,11 +1244,7 @@ public class CompositionSkriningInstrumenSDQ extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,63).toString()+"; Skor : "+tabMode.getValueAt(i,64).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -1382,11 +1304,7 @@ public class CompositionSkriningInstrumenSDQ extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,66).toString()+"; Skor : "+tabMode.getValueAt(i,67).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -1446,11 +1364,7 @@ public class CompositionSkriningInstrumenSDQ extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,69).toString()+"; Skor : "+tabMode.getValueAt(i,70).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -1510,11 +1424,7 @@ public class CompositionSkriningInstrumenSDQ extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,72).toString()+"; Skor : "+tabMode.getValueAt(i,73).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -1574,11 +1484,7 @@ public class CompositionSkriningInstrumenSDQ extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,75).toString()+"; Skor : "+tabMode.getValueAt(i,76).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -1638,11 +1544,7 @@ public class CompositionSkriningInstrumenSDQ extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,78).toString()+"; Skor : "+tabMode.getValueAt(i,79).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -1702,11 +1604,7 @@ public class CompositionSkriningInstrumenSDQ extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,81).toString()+"; Skor : "+tabMode.getValueAt(i,82).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -1766,11 +1664,7 @@ public class CompositionSkriningInstrumenSDQ extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+("Kategori : "+tabMode.getValueAt(i,84).toString()+"; Skor : "+tabMode.getValueAt(i,85).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -1830,11 +1724,7 @@ public class CompositionSkriningInstrumenSDQ extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+("Kategori : "+tabMode.getValueAt(i,87).toString()+"; Skor : "+tabMode.getValueAt(i,88).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -1894,11 +1784,7 @@ public class CompositionSkriningInstrumenSDQ extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+("Kategori : "+tabMode.getValueAt(i,90).toString()+"; Skor : "+tabMode.getValueAt(i,91).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -1958,11 +1844,7 @@ public class CompositionSkriningInstrumenSDQ extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+("Kategori : "+tabMode.getValueAt(i,93).toString()+"; Skor : "+tabMode.getValueAt(i,94).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -2022,11 +1904,7 @@ public class CompositionSkriningInstrumenSDQ extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+("Kategori : "+tabMode.getValueAt(i,96).toString()+"; Skor : "+tabMode.getValueAt(i,97).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -2086,11 +1964,7 @@ public class CompositionSkriningInstrumenSDQ extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+("Kategori : "+tabMode.getValueAt(i,99).toString()+"; Skor : "+tabMode.getValueAt(i,100).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -2150,11 +2024,7 @@ public class CompositionSkriningInstrumenSDQ extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueInteger\": " + SatuSehatNilai.bulat(tabMode.getValueAt(i,102).toString()) +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -2214,11 +2084,7 @@ public class CompositionSkriningInstrumenSDQ extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+((tabMode.getValueAt(i,104).toString().equals("")?"-":tabMode.getValueAt(i,104).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -2278,11 +2144,7 @@ public class CompositionSkriningInstrumenSDQ extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+((tabMode.getValueAt(i,106).toString().equals("")?"-":tabMode.getValueAt(i,106).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -2396,11 +2258,7 @@ public class CompositionSkriningInstrumenSDQ extends Composition {
                                             (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
                                         "]" +
                                    "}";
-                            System.out.println("URL : "+link+"/Composition");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Composition",HttpMethod.POST,requestEntity,String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Composition");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -2411,6 +2269,1898 @@ public class CompositionSkriningInstrumenSDQ extends Composition {
                                     tabMode.setValueAt(false,i,0);
                                 }
                             }
+                            iyembuilder3=null;
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Composition Skrining Instrumen SDQ : "+e);
+                        }
+                    }
+                    masalahbuilder=null;
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : "+e);
+                }
+            }
+        }
+    }
+
+    @Override
+    protected void ubah() {
+        for(i=0;i<tabMode.getRowCount();i++){
+            if(tabMode.getValueAt(i,0).toString().equals("true")&&(!tabMode.getValueAt(i,4).toString().equals(""))&&(!tabMode.getValueAt(i,7).toString().equals(""))){
+                try {
+                    iddokter = cekViaSatuSehat.tampilIDParktisi(tabMode.getValueAt(i,7).toString());
+                    idpasien = cekViaSatuSehat.tampilIDPasien(tabMode.getValueAt(i,4).toString());
+                    StringBuilder masalahbuilder = new StringBuilder();
+
+                    //Pernyataan 1 - Saya berusaha baik kepada orang lain. Saya peduli dengan perasaan mereka.
+                    if(!tabMode.getValueAt(i,11).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,11).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"718162009\"," +
+                                                    "\"display\": \"Strengths and Difficulties Questionnaire self-rated for 11-17 year olds\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Instrumen SDQ - Pernyataan 1 - Saya berusaha baik kepada orang lain. Saya peduli dengan perasaan mereka.\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,9).toString()+"; Skor : "+tabMode.getValueAt(i,10).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,11).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pernyataan 1 - Saya berusaha baik kepada orang lain. Saya peduli dengan perasaan mereka. : "+e);
+                        }
+                    }
+
+                    //Pernyataan 2 - Saya gelisah. Saya tidak dapat diam untuk waktu lama.
+                    if(!tabMode.getValueAt(i,14).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,14).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"718162009\"," +
+                                                    "\"display\": \"Strengths and Difficulties Questionnaire self-rated for 11-17 year olds\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Instrumen SDQ - Pernyataan 2 - Saya gelisah. Saya tidak dapat diam untuk waktu lama.\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,12).toString()+"; Skor : "+tabMode.getValueAt(i,13).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,14).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pernyataan 2 - Saya gelisah. Saya tidak dapat diam untuk waktu lama. : "+e);
+                        }
+                    }
+
+                    //Pernyataan 3 - Saya sering sakit kepala, sakit perut atau macam-macam sakit lainnya.
+                    if(!tabMode.getValueAt(i,17).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,17).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"718162009\"," +
+                                                    "\"display\": \"Strengths and Difficulties Questionnaire self-rated for 11-17 year olds\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Instrumen SDQ - Pernyataan 3 - Saya sering sakit kepala, sakit perut atau macam-macam sakit lainnya.\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,15).toString()+"; Skor : "+tabMode.getValueAt(i,16).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,17).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pernyataan 3 - Saya sering sakit kepala, sakit perut atau macam-macam sakit lainnya. : "+e);
+                        }
+                    }
+
+                    //Pernyataan 4 - Kalau Saya memiliki mainan, CD, atau makanan, Saya biasanya berbagi dengan orang lain.
+                    if(!tabMode.getValueAt(i,20).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,20).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"718162009\"," +
+                                                    "\"display\": \"Strengths and Difficulties Questionnaire self-rated for 11-17 year olds\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Instrumen SDQ - Pernyataan 4 - Kalau Saya memiliki mainan, CD, atau makanan, Saya biasanya berbagi dengan orang lain.\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,18).toString()+"; Skor : "+tabMode.getValueAt(i,19).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,20).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pernyataan 4 - Kalau Saya memiliki mainan, CD, atau makanan, Saya biasanya berbagi dengan orang lain. : "+e);
+                        }
+                    }
+
+                    //Pernyataan 5 - Saya menjadi sangat marah dan sering tidak dapat mengendalikan kemarahan Saya.
+                    if(!tabMode.getValueAt(i,23).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,23).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"718162009\"," +
+                                                    "\"display\": \"Strengths and Difficulties Questionnaire self-rated for 11-17 year olds\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Instrumen SDQ - Pernyataan 5 - Saya menjadi sangat marah dan sering tidak dapat mengendalikan kemarahan Saya.\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,21).toString()+"; Skor : "+tabMode.getValueAt(i,22).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,23).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pernyataan 5 - Saya menjadi sangat marah dan sering tidak dapat mengendalikan kemarahan Saya. : "+e);
+                        }
+                    }
+
+                    //Pernyataan 6 - Saya lebih suka sendiri daripada bersama dengan orang yang seusiaku.
+                    if(!tabMode.getValueAt(i,26).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,26).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"718162009\"," +
+                                                    "\"display\": \"Strengths and Difficulties Questionnaire self-rated for 11-17 year olds\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Instrumen SDQ - Pernyataan 6 - Saya lebih suka sendiri daripada bersama dengan orang yang seusiaku.\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,24).toString()+"; Skor : "+tabMode.getValueAt(i,25).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,26).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pernyataan 6 - Saya lebih suka sendiri daripada bersama dengan orang yang seusiaku. : "+e);
+                        }
+                    }
+
+                    //Pernyataan 7 - Saya biasanya melakukan apa yang diperintahkan oleh orang lain.
+                    if(!tabMode.getValueAt(i,29).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,29).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"718162009\"," +
+                                                    "\"display\": \"Strengths and Difficulties Questionnaire self-rated for 11-17 year olds\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Instrumen SDQ - Pernyataan 7 - Saya biasanya melakukan apa yang diperintahkan oleh orang lain.\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,27).toString()+"; Skor : "+tabMode.getValueAt(i,28).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,29).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pernyataan 7 - Saya biasanya melakukan apa yang diperintahkan oleh orang lain. : "+e);
+                        }
+                    }
+
+                    //Pernyataan 8 - Saya banyak merasa cemas atau khawatir terhadap apapun.
+                    if(!tabMode.getValueAt(i,32).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,32).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"718162009\"," +
+                                                    "\"display\": \"Strengths and Difficulties Questionnaire self-rated for 11-17 year olds\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Instrumen SDQ - Pernyataan 8 - Saya banyak merasa cemas atau khawatir terhadap apapun.\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,30).toString()+"; Skor : "+tabMode.getValueAt(i,31).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,32).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pernyataan 8 - Saya banyak merasa cemas atau khawatir terhadap apapun. : "+e);
+                        }
+                    }
+
+                    //Pernyataan 9 - Saya selalu siap menolong jika seseorang terluka, kecewa atau merasa sakit.
+                    if(!tabMode.getValueAt(i,35).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,35).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"718162009\"," +
+                                                    "\"display\": \"Strengths and Difficulties Questionnaire self-rated for 11-17 year olds\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Instrumen SDQ - Pernyataan 9 - Saya selalu siap menolong jika seseorang terluka, kecewa atau merasa sakit.\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,33).toString()+"; Skor : "+tabMode.getValueAt(i,34).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,35).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pernyataan 9 - Saya selalu siap menolong jika seseorang terluka, kecewa atau merasa sakit. : "+e);
+                        }
+                    }
+
+                    //Pernyataan 10 - Bila sedang gelisah atau cemas badan Saya sering bergerak-gerak tanpa Saya sadari.
+                    if(!tabMode.getValueAt(i,38).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,38).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"718162009\"," +
+                                                    "\"display\": \"Strengths and Difficulties Questionnaire self-rated for 11-17 year olds\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Instrumen SDQ - Pernyataan 10 - Bila sedang gelisah atau cemas badan Saya sering bergerak-gerak tanpa Saya sadari.\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,36).toString()+"; Skor : "+tabMode.getValueAt(i,37).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,38).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pernyataan 10 - Bila sedang gelisah atau cemas badan Saya sering bergerak-gerak tanpa Saya sadari. : "+e);
+                        }
+                    }
+
+                    //Pernyataan 11 - Saya mempunyai satu orang teman baik atau lebih.
+                    if(!tabMode.getValueAt(i,41).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,41).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"718162009\"," +
+                                                    "\"display\": \"Strengths and Difficulties Questionnaire self-rated for 11-17 year olds\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Instrumen SDQ - Pernyataan 11 - Saya mempunyai satu orang teman baik atau lebih.\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,39).toString()+"; Skor : "+tabMode.getValueAt(i,40).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,41).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pernyataan 11 - Saya mempunyai satu orang teman baik atau lebih. : "+e);
+                        }
+                    }
+
+                    //Pernyataan 12 - Saya sering bertengkar dengan orang lain. Saya dapat memaksa orang lain melakukan yang Saya inginkan.
+                    if(!tabMode.getValueAt(i,44).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,44).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"718162009\"," +
+                                                    "\"display\": \"Strengths and Difficulties Questionnaire self-rated for 11-17 year olds\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Instrumen SDQ - Pernyataan 12 - Saya sering bertengkar dengan orang lain. Saya dapat memaksa orang lain melakukan yang Saya inginkan.\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,42).toString()+"; Skor : "+tabMode.getValueAt(i,43).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,44).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pernyataan 12 - Saya sering bertengkar dengan orang lain. Saya dapat memaksa orang lain melakukan yang Saya inginkan. : "+e);
+                        }
+                    }
+
+                    //Pernyataan 13 - Saya sering merasa tidak bahagia, sedih atau menangis.
+                    if(!tabMode.getValueAt(i,47).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,47).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"718162009\"," +
+                                                    "\"display\": \"Strengths and Difficulties Questionnaire self-rated for 11-17 year olds\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Instrumen SDQ - Pernyataan 13 - Saya sering merasa tidak bahagia, sedih atau menangis.\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,45).toString()+"; Skor : "+tabMode.getValueAt(i,46).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,47).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pernyataan 13 - Saya sering merasa tidak bahagia, sedih atau menangis. : "+e);
+                        }
+                    }
+
+                    //Pernyataan 14 - Orang lain seusia Saya umumnya menyukai Saya.
+                    if(!tabMode.getValueAt(i,50).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,50).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"718162009\"," +
+                                                    "\"display\": \"Strengths and Difficulties Questionnaire self-rated for 11-17 year olds\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Instrumen SDQ - Pernyataan 14 - Orang lain seusia Saya umumnya menyukai Saya.\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,48).toString()+"; Skor : "+tabMode.getValueAt(i,49).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,50).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pernyataan 14 - Orang lain seusia Saya umumnya menyukai Saya. : "+e);
+                        }
+                    }
+
+                    //Pernyataan 15 - Perhatian Saya mudah teralih, Saya sulit untuk memusatkan perhatian pada apapun.
+                    if(!tabMode.getValueAt(i,53).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,53).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"718162009\"," +
+                                                    "\"display\": \"Strengths and Difficulties Questionnaire self-rated for 11-17 year olds\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Instrumen SDQ - Pernyataan 15 - Perhatian Saya mudah teralih, Saya sulit untuk memusatkan perhatian pada apapun.\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,51).toString()+"; Skor : "+tabMode.getValueAt(i,52).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,53).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pernyataan 15 - Perhatian Saya mudah teralih, Saya sulit untuk memusatkan perhatian pada apapun. : "+e);
+                        }
+                    }
+
+                    //Pernyataan 16 - Saya merasa gugup dalam situasi baru, Saya mudah kehilangan rasa percaya diri.
+                    if(!tabMode.getValueAt(i,56).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,56).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"718162009\"," +
+                                                    "\"display\": \"Strengths and Difficulties Questionnaire self-rated for 11-17 year olds\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Instrumen SDQ - Pernyataan 16 - Saya merasa gugup dalam situasi baru, Saya mudah kehilangan rasa percaya diri.\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,54).toString()+"; Skor : "+tabMode.getValueAt(i,55).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,56).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pernyataan 16 - Saya merasa gugup dalam situasi baru, Saya mudah kehilangan rasa percaya diri. : "+e);
+                        }
+                    }
+
+                    //Pernyataan 17 - Saya bersikap baik terhadap anak-anak yang lebih muda dari Saya.
+                    if(!tabMode.getValueAt(i,59).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,59).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"718162009\"," +
+                                                    "\"display\": \"Strengths and Difficulties Questionnaire self-rated for 11-17 year olds\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Instrumen SDQ - Pernyataan 17 - Saya bersikap baik terhadap anak-anak yang lebih muda dari Saya.\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,57).toString()+"; Skor : "+tabMode.getValueAt(i,58).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,59).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pernyataan 17 - Saya bersikap baik terhadap anak-anak yang lebih muda dari Saya. : "+e);
+                        }
+                    }
+
+                    //Pernyataan 18 - Saya sering dituduh berbohong atau berbuat curang.
+                    if(!tabMode.getValueAt(i,62).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,62).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"718162009\"," +
+                                                    "\"display\": \"Strengths and Difficulties Questionnaire self-rated for 11-17 year olds\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Instrumen SDQ - Pernyataan 18 - Saya sering dituduh berbohong atau berbuat curang.\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,60).toString()+"; Skor : "+tabMode.getValueAt(i,61).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,62).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pernyataan 18 - Saya sering dituduh berbohong atau berbuat curang. : "+e);
+                        }
+                    }
+
+                    //Pernyataan 19 - Saya sering diganggu atau dipermainkan oleh anak-anak atau remaja lainnya.
+                    if(!tabMode.getValueAt(i,65).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,65).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"718162009\"," +
+                                                    "\"display\": \"Strengths and Difficulties Questionnaire self-rated for 11-17 year olds\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Instrumen SDQ - Pernyataan 19 - Saya sering diganggu atau dipermainkan oleh anak-anak atau remaja lainnya.\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,63).toString()+"; Skor : "+tabMode.getValueAt(i,64).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,65).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pernyataan 19 - Saya sering diganggu atau dipermainkan oleh anak-anak atau remaja lainnya. : "+e);
+                        }
+                    }
+
+                    //Pernyataan 20 - Saya sering menawarkan diri untuk membantu orang lain (orang tua, guru, anak-anak).
+                    if(!tabMode.getValueAt(i,68).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,68).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"718162009\"," +
+                                                    "\"display\": \"Strengths and Difficulties Questionnaire self-rated for 11-17 year olds\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Instrumen SDQ - Pernyataan 20 - Saya sering menawarkan diri untuk membantu orang lain (orang tua, guru, anak-anak).\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,66).toString()+"; Skor : "+tabMode.getValueAt(i,67).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,68).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pernyataan 20 - Saya sering menawarkan diri untuk membantu orang lain (orang tua, guru, anak-anak). : "+e);
+                        }
+                    }
+
+                    //Pernyataan 21 - Saya berpikir terlebih dulu akibat yang akan terjadi, sebelum berbuat atau melakukan sesuatu.
+                    if(!tabMode.getValueAt(i,71).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,71).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"718162009\"," +
+                                                    "\"display\": \"Strengths and Difficulties Questionnaire self-rated for 11-17 year olds\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Instrumen SDQ - Pernyataan 21 - Saya berpikir terlebih dulu akibat yang akan terjadi, sebelum berbuat atau melakukan sesuatu.\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,69).toString()+"; Skor : "+tabMode.getValueAt(i,70).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,71).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pernyataan 21 - Saya berpikir terlebih dulu akibat yang akan terjadi, sebelum berbuat atau melakukan sesuatu. : "+e);
+                        }
+                    }
+
+                    //Pernyataan 22 - Saya mengambil barang yang bukan milik Saya dari rumah, sekolah atau dari mana saja.
+                    if(!tabMode.getValueAt(i,74).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,74).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"718162009\"," +
+                                                    "\"display\": \"Strengths and Difficulties Questionnaire self-rated for 11-17 year olds\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Instrumen SDQ - Pernyataan 22 - Saya mengambil barang yang bukan milik Saya dari rumah, sekolah atau dari mana saja.\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,72).toString()+"; Skor : "+tabMode.getValueAt(i,73).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,74).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pernyataan 22 - Saya mengambil barang yang bukan milik Saya dari rumah, sekolah atau dari mana saja. : "+e);
+                        }
+                    }
+
+                    //Pernyataan 23 - Saya lebih mudah berteman dengan orang dewasa daripada dengan orang seusia Saya.
+                    if(!tabMode.getValueAt(i,77).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,77).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"718162009\"," +
+                                                    "\"display\": \"Strengths and Difficulties Questionnaire self-rated for 11-17 year olds\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Instrumen SDQ - Pernyataan 23 - Saya lebih mudah berteman dengan orang dewasa daripada dengan orang seusia Saya.\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,75).toString()+"; Skor : "+tabMode.getValueAt(i,76).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,77).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pernyataan 23 - Saya lebih mudah berteman dengan orang dewasa daripada dengan orang seusia Saya. : "+e);
+                        }
+                    }
+
+                    //Pernyataan 24 - Banyak yang Saya takuti, Saya mudah menjadi takut.
+                    if(!tabMode.getValueAt(i,80).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,80).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"718162009\"," +
+                                                    "\"display\": \"Strengths and Difficulties Questionnaire self-rated for 11-17 year olds\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Instrumen SDQ - Pernyataan 24 - Banyak yang Saya takuti, Saya mudah menjadi takut.\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,78).toString()+"; Skor : "+tabMode.getValueAt(i,79).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,80).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pernyataan 24 - Banyak yang Saya takuti, Saya mudah menjadi takut. : "+e);
+                        }
+                    }
+
+                    //Pernyataan 25 - Memiliki perhatian yang baik terhadap apapun, mampu menyelesaikan tugas atau pekerjaan rumah sampai selesai.
+                    if(!tabMode.getValueAt(i,83).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,83).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"718162009\"," +
+                                                    "\"display\": \"Strengths and Difficulties Questionnaire self-rated for 11-17 year olds\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Instrumen SDQ - Pernyataan 25 - Memiliki perhatian yang baik terhadap apapun, mampu menyelesaikan tugas atau pekerjaan rumah sampai selesai.\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tabMode.getValueAt(i,81).toString()+"; Skor : "+tabMode.getValueAt(i,82).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,83).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pernyataan 25 - Memiliki perhatian yang baik terhadap apapun, mampu menyelesaikan tugas atau pekerjaan rumah sampai selesai. : "+e);
+                        }
+                    }
+
+                    //Gejala Emosional (E)
+                    if(!tabMode.getValueAt(i,86).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,86).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"718145004\"," +
+                                                    "\"display\": \"Strengths and Difficulties Questionnaire self-rated for 11-17 year olds emotional symptoms score\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Instrumen SDQ - Gejala Emosional (E)\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Kategori : "+tabMode.getValueAt(i,84).toString()+"; Skor : "+tabMode.getValueAt(i,85).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,86).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Gejala Emosional (E) : "+e);
+                        }
+                    }
+
+                    //Masalah Perilaku (C)
+                    if(!tabMode.getValueAt(i,89).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,89).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"718143006\"," +
+                                                    "\"display\": \"Strengths and Difficulties Questionnaire self-rated for 11-17 year olds conduct problems score\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Instrumen SDQ - Masalah Perilaku (C)\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Kategori : "+tabMode.getValueAt(i,87).toString()+"; Skor : "+tabMode.getValueAt(i,88).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,89).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Masalah Perilaku (C) : "+e);
+                        }
+                    }
+
+                    //Hiperaktivitas (H)
+                    if(!tabMode.getValueAt(i,92).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,92).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"1303432001\"," +
+                                                    "\"display\": \"Strengths and Difficulties Questionnaire self-rated for 11-17 year olds hyperactivity/inattention score\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Instrumen SDQ - Hiperaktivitas (H)\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Kategori : "+tabMode.getValueAt(i,90).toString()+"; Skor : "+tabMode.getValueAt(i,91).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,92).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Hiperaktivitas (H) : "+e);
+                        }
+                    }
+
+                    //Masalah Teman Sebaya (P)
+                    if(!tabMode.getValueAt(i,95).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,95).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"1303433006\"," +
+                                                    "\"display\": \"Strengths and Difficulties Questionnaire self-rated for 11-17 year olds peer relationship problems score\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Instrumen SDQ - Masalah Teman Sebaya (P)\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Kategori : "+tabMode.getValueAt(i,93).toString()+"; Skor : "+tabMode.getValueAt(i,94).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,95).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Masalah Teman Sebaya (P) : "+e);
+                        }
+                    }
+
+                    //Kekuatan Prososial (Pr)
+                    if(!tabMode.getValueAt(i,98).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,98).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"1303434000\"," +
+                                                    "\"display\": \"Strengths and Difficulties Questionnaire self-rated for 11-17 year olds prosocial behaviour score\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Instrumen SDQ - Kekuatan Prososial (Pr)\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Kategori : "+tabMode.getValueAt(i,96).toString()+"; Skor : "+tabMode.getValueAt(i,97).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,98).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kekuatan Prososial (Pr) : "+e);
+                        }
+                    }
+
+                    //Total Kesulitan
+                    if(!tabMode.getValueAt(i,101).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,101).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"718134002\"," +
+                                                    "\"display\": \"Strengths and Difficulties Questionnaire self-rated for 11-17 year olds total difficulties score\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Instrumen SDQ - Total Kesulitan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Kategori : "+tabMode.getValueAt(i,99).toString()+"; Skor : "+tabMode.getValueAt(i,100).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,101).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Total Kesulitan : "+e);
+                        }
+                    }
+
+                    //Total Skor
+                    if(!tabMode.getValueAt(i,103).toString().equals("")&&!SatuSehatNilai.bulat(tabMode.getValueAt(i,102).toString()).equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,103).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"717639006\"," +
+                                                    "\"display\": \"Strengths and Difficulties Questionnaire self-rated for 11-17 year olds score\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Instrumen SDQ - Total Skor\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueInteger\": " + SatuSehatNilai.bulat(tabMode.getValueAt(i,102).toString()) +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,103).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Total Skor : "+e);
+                        }
+                    }
+
+                    //Keterangan
+                    if(!tabMode.getValueAt(i,105).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,105).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"75321-0\"," +
+                                                    "\"display\": \"Clinical finding\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Instrumen SDQ - Keterangan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tabMode.getValueAt(i,104).toString().equals("")?"-":tabMode.getValueAt(i,104).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,105).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Keterangan : "+e);
+                        }
+                    }
+
+                    //Petugas
+                    if(!tabMode.getValueAt(i,107).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,107).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"223366009\"," +
+                                                    "\"display\": \"Healthcare professional\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Instrumen SDQ - Petugas\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tabMode.getValueAt(i,106).toString().equals("")?"-":tabMode.getValueAt(i,106).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,107).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Petugas : "+e);
+                        }
+                    }
+
+                    //Composition Skrining Instrumen SDQ
+                    if(!tabMode.getValueAt(i,11).toString().equals("")&&!tabMode.getValueAt(i,14).toString().equals("")&&!tabMode.getValueAt(i,17).toString().equals("")&&!tabMode.getValueAt(i,20).toString().equals("")&&!tabMode.getValueAt(i,23).toString().equals("")&&!tabMode.getValueAt(i,26).toString().equals("")&&!tabMode.getValueAt(i,29).toString().equals("")&&!tabMode.getValueAt(i,32).toString().equals("")&&!tabMode.getValueAt(i,35).toString().equals("")&&!tabMode.getValueAt(i,38).toString().equals("")&&!tabMode.getValueAt(i,41).toString().equals("")&&!tabMode.getValueAt(i,44).toString().equals("")&&!tabMode.getValueAt(i,47).toString().equals("")&&!tabMode.getValueAt(i,50).toString().equals("")&&!tabMode.getValueAt(i,53).toString().equals("")&&!tabMode.getValueAt(i,56).toString().equals("")&&!tabMode.getValueAt(i,59).toString().equals("")&&!tabMode.getValueAt(i,62).toString().equals("")&&!tabMode.getValueAt(i,65).toString().equals("")&&!tabMode.getValueAt(i,68).toString().equals("")&&!tabMode.getValueAt(i,71).toString().equals("")&&!tabMode.getValueAt(i,74).toString().equals("")&&!tabMode.getValueAt(i,77).toString().equals("")&&!tabMode.getValueAt(i,80).toString().equals("")&&!tabMode.getValueAt(i,83).toString().equals("")&&!tabMode.getValueAt(i,86).toString().equals("")&&!tabMode.getValueAt(i,89).toString().equals("")&&!tabMode.getValueAt(i,92).toString().equals("")&&!tabMode.getValueAt(i,95).toString().equals("")&&!tabMode.getValueAt(i,98).toString().equals("")&&!tabMode.getValueAt(i,101).toString().equals("")&&!tabMode.getValueAt(i,103).toString().equals("")&&!tabMode.getValueAt(i,105).toString().equals("")&&!tabMode.getValueAt(i,107).toString().equals("")&&!tabMode.getValueAt(i,108).toString().equals("")){
+                        try{
+                            StringBuilder iyembuilder3 = new StringBuilder();
+                            if(masalahbuilder.length()>0){
+                                masalahbuilder.setLength(masalahbuilder.length()-1);
+                                iyembuilder3.append("{\"title\": \"Diagnosa\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"11450-4\",\"display\": \"Problem list - Reported\"}]},\"entry\": [").append(masalahbuilder.toString()).append("]}");
+                            }
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Composition\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,108).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"type\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34746-8\"," +
+                                                    "\"display\": \"Nurse Note\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"author\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"date\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"title\": \"Skrining Instrumen SDQ\"," +
+                                        "\"section\": [" +
+                                            "{" +
+                                                "\"title\": \"Kuesioner SDQ\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,11).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,14).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,17).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,20).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,23).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,26).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,29).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,32).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,35).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,38).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,41).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,44).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,47).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,50).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,53).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,56).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,59).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,62).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,65).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,68).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,71).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,74).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,77).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,80).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,83).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Skor Subskala\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,86).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,89).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,92).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,95).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,98).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,101).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Skor Total\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,103).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Interpretasi\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,105).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Petugas\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,107).toString()+"\"}" +
+                                                "]" +
+                                            "}"+
+                                            (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
+                                        "]" +
+                                   "}";
+                            json=kirimUbah("Composition",tabMode.getValueAt(i,108).toString());
+                            tabMode.setValueAt(false,i,0);
                             iyembuilder3=null;
                         }catch(Exception e){
                             System.out.println("Notifikasi Composition Skrining Instrumen SDQ : "+e);

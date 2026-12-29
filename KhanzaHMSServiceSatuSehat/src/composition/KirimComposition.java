@@ -10,21 +10,28 @@ import java.util.function.Supplier;
 public class KirimComposition implements Runnable {
     private static volatile boolean berjalan=false;
     private static String tanggalcache="";
+    private static KirimComposition antrean=null;
     private final String tanggal1,tanggal2;
+    private final boolean update;
 
-    private KirimComposition(String tanggal1,String tanggal2) {
+    private KirimComposition(String tanggal1,String tanggal2,boolean update) {
         this.tanggal1=tanggal1;
         this.tanggal2=tanggal2;
+        this.update=update;
     }
 
-    //bila pengiriman sebelumnya belum selesai, putaran ini dilewati dan dilanjutkan pada putaran berikutnya
-    public static synchronized void mulai(String tanggal1,String tanggal2) {
+    //bila pengiriman sebelumnya belum selesai, kirim data baru dilewati ke putaran berikutnya sedangkan update diantrekan
+    public static synchronized void mulai(String tanggal1,String tanggal2,boolean update) {
+        KirimComposition kiriman=new KirimComposition(tanggal1,tanggal2,update);
         if(berjalan){
             System.out.println("Pengiriman Composition sebelumnya belum selesai");
+            if(update){
+                antrean=kiriman;
+            }
             return;
         }
         berjalan=true;
-        Thread proses=new Thread(new KirimComposition(tanggal1,tanggal2),"KirimComposition");
+        Thread proses=new Thread(kiriman,"KirimComposition");
         proses.setDaemon(true);
         proses.start();
     }
@@ -43,12 +50,27 @@ public class KirimComposition implements Runnable {
                     if(jumlah>0){
                         System.out.println("Selesai kirim "+composition.getClass().getSimpleName()+" : "+jumlah+" data");
                     }
+                    if(update){
+                        jumlah=composition.jalankanUpdate(tanggal1,tanggal2);
+                        if(jumlah>0){
+                            System.out.println("Selesai update "+composition.getClass().getSimpleName()+" : "+jumlah+" data");
+                        }
+                    }
                 } catch (Exception e) {
                     System.out.println("Notifikasi Composition : "+e);
                 }
             }
         } finally {
-            berjalan=false;
+            selesai();
+        }
+    }
+
+    private static synchronized void selesai() {
+        berjalan=false;
+        if(antrean!=null){
+            KirimComposition berikutnya=antrean;
+            antrean=null;
+            mulai(berikutnya.tanggal1,berikutnya.tanggal2,berikutnya.update);
         }
     }
 

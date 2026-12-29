@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import fungsi.ApiSatuSehat;
 import fungsi.SatuSehatCekNIK;
+import fungsi.SatuSehatRiwayatKirim;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import java.sql.Connection;
@@ -12,6 +13,7 @@ import java.sql.ResultSet;
 import javax.swing.table.DefaultTableModel;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpMethod;
 
 /**
  * Induk pengiriman Composition RME, satu kelas turunan untuk satu RME.
@@ -30,18 +32,20 @@ public abstract class Composition {
     protected PreparedStatement ps,ps2;
     protected ResultSet rs,rs2;
     protected HttpHeaders headers;
-    protected HttpEntity requestEntity;
     protected JsonNode root,response;
     protected String[] arrSplit;
-    protected String json="",iddokter="",iddikonsuli="",idpasien="",sistole="0",diastole="0",statuslanjut="",namapenyakit="";
+    protected String saring="=''",json="",iddokter="",iddikonsuli="",idpasien="",sistole="0",diastole="0",statuslanjut="",namapenyakit="";
     protected int i=0,cekada=0;
 
     protected abstract void tampil(String tanggal1,String tanggal2);
 
     protected abstract void kirim();
 
-    //mengembalikan jumlah RME yang belum punya ID Composition
+    protected abstract void ubah();
+
+    //RME yang belum punya ID Composition
     public int jalankan(String tanggal1,String tanggal2) {
+        saring="=''";
         tampil(tanggal1,tanggal2);
         int jumlah=tabMode.getRowCount();
         if(jumlah>0){
@@ -49,6 +53,38 @@ public abstract class Composition {
         }
         tabMode.setRowCount(0);
         return jumlah;
+    }
+
+    //RME yang sudah punya ID Composition, yang dikirim hanya yang isinya berubah
+    public int jalankanUpdate(String tanggal1,String tanggal2) {
+        saring="<>''";
+        tampil(tanggal1,tanggal2);
+        int jumlah=tabMode.getRowCount();
+        if(jumlah>0){
+            ubah();
+        }
+        tabMode.setRowCount(0);
+        return jumlah;
+    }
+
+    protected String kirimBaru(String resource) throws Exception {
+        String hasil=api.getRest().exchange(link+"/"+resource,HttpMethod.POST,new HttpEntity(json,headers),String.class).getBody();
+        String id=mapper.readTree(hasil).path("id").asText();
+        System.out.println("Kirim "+resource+" : "+(id.equals("")?hasil:id));
+        if(!id.equals("")){
+            SatuSehatRiwayatKirim.catat(resource+"/"+id,json);
+        }
+        return hasil;
+    }
+
+    protected String kirimUbah(String resource,String id) throws Exception {
+        if(SatuSehatRiwayatKirim.berubah(resource+"/"+id,json)){
+            String hasil=api.getRest().exchange(link+"/"+resource+"/"+id,HttpMethod.PUT,new HttpEntity(json,headers),String.class).getBody();
+            System.out.println("Update "+resource+" : "+id);
+            SatuSehatRiwayatKirim.catat(resource+"/"+id,json);
+            return hasil;
+        }
+        return "{\"id\":\""+id+"\"}";
     }
 
     //tanpa pesan di layar supaya service tidak berhenti menunggu tombol OK

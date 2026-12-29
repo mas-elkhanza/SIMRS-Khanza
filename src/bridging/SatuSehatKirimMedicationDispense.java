@@ -841,6 +841,7 @@ public final class SatuSehatKirimMedicationDispense extends javax.swing.JDialog 
                     bacaSigna(tbObat.getValueAt(i,24).toString());
                     
                     try{
+                        idrequest=Sequel.cariIsi("select satu_sehat_medicationrequest.id_medicationrequest from satu_sehat_medicationrequest where satu_sehat_medicationrequest.no_resep='"+tbObat.getValueAt(i,25).toString()+"' and satu_sehat_medicationrequest.kode_brng='"+tbObat.getValueAt(i,11).toString()+"'");
                         headers = new HttpHeaders();
                         headers.setContentType(MediaType.APPLICATION_JSON);
                         headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
@@ -892,6 +893,11 @@ public final class SatuSehatKirimMedicationDispense extends javax.swing.JDialog 
                                         "\"reference\": \"Location/"+tbObat.getValueAt(i,31).toString()+"\"," +
                                         "\"display\": \""+tbObat.getValueAt(i,32).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                     "},"+
+                                    (idrequest.equals("")?"":
+                                        "\"authorizingPrescription\": [{" +
+                                            "\"reference\": \"MedicationRequest/"+idrequest+"\"" +
+                                        "}],"
+                                    )+
                                     "\"quantity\": {" +
                                         "\"system\": \""+tbObat.getValueAt(i,20).toString()+"\"," +
                                         "\"code\": \""+tbObat.getValueAt(i,19).toString()+"\"," +

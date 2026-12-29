@@ -1,9 +1,7 @@
 package composition;
 
 import javax.swing.table.DefaultTableModel;
-import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 
 /**
@@ -63,7 +61,7 @@ public class CompositionPemeriksaanRalan extends Composition {
                "left join satu_sehat_careplan on satu_sehat_careplan.no_rawat=pemeriksaan_ralan.no_rawat and satu_sehat_careplan.tgl_perawatan=pemeriksaan_ralan.tgl_perawatan "+
                "and satu_sehat_careplan.jam_rawat=pemeriksaan_ralan.jam_rawat and satu_sehat_careplan.status='Ralan' "+
                "where pemeriksaan_ralan.tgl_perawatan between ? and ? "+
-               "and pemeriksaan_ralan.id_composition='' "
+               "and pemeriksaan_ralan.id_composition"+saring+" "
             );
             try {
                 ps.setString(1,tanggal1);
@@ -140,11 +138,7 @@ public class CompositionPemeriksaanRalan extends Composition {
                                             "\"start\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"" +
                                         "}" +
                                    "}";
-                            System.out.println("URL : "+link+"/CarePlan");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/CarePlan", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("CarePlan");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -204,11 +198,7 @@ public class CompositionPemeriksaanRalan extends Composition {
                                         "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueString\": \""+((tabMode.getValueAt(i,39).toString().equals("")?"-":tabMode.getValueAt(i,39).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Observation");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -336,11 +326,7 @@ public class CompositionPemeriksaanRalan extends Composition {
                                             iyembuilder.toString() +
                                         "]" +
                                    "}";
-                            System.out.println("URL : "+link+"/Composition");
-                            System.out.println("Request JSON : "+json);
-                            requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Composition",HttpMethod.POST,requestEntity,String.class).getBody();
-                            System.out.println("Result JSON : "+json);
+                            json=kirimBaru("Composition");
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
@@ -351,6 +337,238 @@ public class CompositionPemeriksaanRalan extends Composition {
                                     tabMode.setValueAt(false,i,0);
                                 }
                             }
+                            entrybuilder=null;
+                            iyembuilder=null;
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Composition Pemeriksaan Rawat Jalan : "+e);
+                        }
+                    }
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : "+e);
+                }
+            }
+        }
+    }
+
+    @Override
+    protected void ubah() {
+        for(i=0;i<tabMode.getRowCount();i++){
+            if(tabMode.getValueAt(i,0).toString().equals("true")&&(!tabMode.getValueAt(i,4).toString().equals(""))&&(!tabMode.getValueAt(i,7).toString().equals(""))){
+                try {
+                    iddokter = cekViaSatuSehat.tampilIDParktisi(tabMode.getValueAt(i,7).toString());
+                    idpasien = cekViaSatuSehat.tampilIDPasien(tabMode.getValueAt(i,4).toString());
+
+                    //Instruksi
+                    if(!tabMode.getValueAt(i,38).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"CarePlan\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,38).toString()+"\"," +
+                                        "\"status\": \"active\"," +
+                                        "\"intent\": \"plan\"," +
+                                        "\"title\": \"Instruksi Medik dan Keperawatan\"," +
+                                        "\"description\": \""+(tabMode.getValueAt(i,37).toString().equals("")?"-":tabMode.getValueAt(i,37).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://snomed.info/sct\"," +
+                                                        "\"code\": \"736353004\"," +
+                                                        "\"display\": \"Inpatient care plan\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"author\": {" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}," +
+                                        "\"period\": {" +
+                                            "\"start\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"" +
+                                        "}" +
+                                   "}";
+                            json=kirimUbah("CarePlan",tabMode.getValueAt(i,38).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Instruksi : "+e);
+                        }
+                    }
+
+                    //Evaluasi
+                    if(!tabMode.getValueAt(i,40).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,40).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"51848-0\"," +
+                                                    "\"display\": \"Evaluation Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Evaluasi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tabMode.getValueAt(i,39).toString().equals("")?"-":tabMode.getValueAt(i,39).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            json=kirimUbah("Observation",tabMode.getValueAt(i,40).toString());
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Evaluasi : "+e);
+                        }
+                    }
+
+                    //Composition Pemeriksaan Rawat Jalan
+                    if((tabMode.getValueAt(i,9).toString().equals("")||!tabMode.getValueAt(i,10).toString().equals(""))&&(tabMode.getValueAt(i,11).toString().equals("")||!tabMode.getValueAt(i,12).toString().equals(""))&&(tabMode.getValueAt(i,13).toString().equals("")||!tabMode.getValueAt(i,14).toString().equals(""))&&(tabMode.getValueAt(i,15).toString().equals("")||!tabMode.getValueAt(i,16).toString().equals(""))&&(tabMode.getValueAt(i,17).toString().equals("")||!tabMode.getValueAt(i,18).toString().equals(""))&&(tabMode.getValueAt(i,19).toString().equals("")||!tabMode.getValueAt(i,20).toString().equals(""))&&(tabMode.getValueAt(i,21).toString().equals("")||!tabMode.getValueAt(i,22).toString().equals(""))&&(tabMode.getValueAt(i,23).toString().equals("")||!tabMode.getValueAt(i,24).toString().equals(""))&&(tabMode.getValueAt(i,25).toString().equals("")||!tabMode.getValueAt(i,26).toString().equals(""))&&(tabMode.getValueAt(i,29).toString().equals("")||!tabMode.getValueAt(i,30).toString().equals(""))&&(tabMode.getValueAt(i,31).toString().equals("")||!tabMode.getValueAt(i,32).toString().equals(""))&&(tabMode.getValueAt(i,33).toString().equals("")||!tabMode.getValueAt(i,34).toString().equals(""))&&(tabMode.getValueAt(i,35).toString().equals("")||!tabMode.getValueAt(i,36).toString().equals(""))&&!tabMode.getValueAt(i,38).toString().equals("")&&!tabMode.getValueAt(i,40).toString().equals("")&&!tabMode.getValueAt(i,41).toString().equals("")){
+                        try{
+                            StringBuilder entrybuilder = new StringBuilder();
+                            StringBuilder iyembuilder = new StringBuilder();
+                            if(!tabMode.getValueAt(i,10).toString().equals("")){
+                                entrybuilder.append("{\"reference\": \"Observation/").append(tabMode.getValueAt(i,10).toString()).append("\"},");
+                            }
+                            if(!tabMode.getValueAt(i,12).toString().equals("")){
+                                entrybuilder.append("{\"reference\": \"Observation/").append(tabMode.getValueAt(i,12).toString()).append("\"},");
+                            }
+                            if(!tabMode.getValueAt(i,14).toString().equals("")){
+                                entrybuilder.append("{\"reference\": \"Observation/").append(tabMode.getValueAt(i,14).toString()).append("\"},");
+                            }
+                            if(!tabMode.getValueAt(i,16).toString().equals("")){
+                                entrybuilder.append("{\"reference\": \"Observation/").append(tabMode.getValueAt(i,16).toString()).append("\"},");
+                            }
+                            if(!tabMode.getValueAt(i,18).toString().equals("")){
+                                entrybuilder.append("{\"reference\": \"Observation/").append(tabMode.getValueAt(i,18).toString()).append("\"},");
+                            }
+                            if(!tabMode.getValueAt(i,20).toString().equals("")){
+                                entrybuilder.append("{\"reference\": \"Observation/").append(tabMode.getValueAt(i,20).toString()).append("\"},");
+                            }
+                            if(!tabMode.getValueAt(i,22).toString().equals("")){
+                                entrybuilder.append("{\"reference\": \"Observation/").append(tabMode.getValueAt(i,22).toString()).append("\"},");
+                            }
+                            if(!tabMode.getValueAt(i,34).toString().equals("")){
+                                entrybuilder.append("{\"reference\": \"Observation/").append(tabMode.getValueAt(i,34).toString()).append("\"},");
+                            }
+                            if(entrybuilder.length()>0){
+                                entrybuilder.setLength(entrybuilder.length()-1);
+                                iyembuilder.append("{\"title\": \"Tanda Vital\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"8716-3\",\"display\": \"Vital signs note\"}]},\"entry\": [").append(entrybuilder.toString()).append("]},");
+                                entrybuilder.setLength(0);
+                            }
+                            if(!tabMode.getValueAt(i,24).toString().equals("")){
+                                entrybuilder.append("{\"reference\": \"Observation/").append(tabMode.getValueAt(i,24).toString()).append("\"},");
+                            }
+                            if(!tabMode.getValueAt(i,26).toString().equals("")){
+                                entrybuilder.append("{\"reference\": \"Observation/").append(tabMode.getValueAt(i,26).toString()).append("\"},");
+                            }
+                            if(entrybuilder.length()>0){
+                                entrybuilder.setLength(entrybuilder.length()-1);
+                                iyembuilder.append("{\"title\": \"Pemeriksaan\",\"entry\": [").append(entrybuilder.toString()).append("]},");
+                                entrybuilder.setLength(0);
+                            }
+                            if(!tabMode.getValueAt(i,32).toString().equals("")){
+                                entrybuilder.append("{\"reference\": \"AllergyIntolerance/").append(tabMode.getValueAt(i,32).toString()).append("\"},");
+                            }
+                            if(entrybuilder.length()>0){
+                                entrybuilder.setLength(entrybuilder.length()-1);
+                                iyembuilder.append("{\"title\": \"Alergi\",\"entry\": [").append(entrybuilder.toString()).append("]},");
+                                entrybuilder.setLength(0);
+                            }
+                            if(!tabMode.getValueAt(i,30).toString().equals("")){
+                                entrybuilder.append("{\"reference\": \"ClinicalImpression/").append(tabMode.getValueAt(i,30).toString()).append("\"},");
+                            }
+                            if(entrybuilder.length()>0){
+                                entrybuilder.setLength(entrybuilder.length()-1);
+                                iyembuilder.append("{\"title\": \"Penilaian Klinis\",\"entry\": [").append(entrybuilder.toString()).append("]},");
+                                entrybuilder.setLength(0);
+                            }
+                            if(!tabMode.getValueAt(i,36).toString().equals("")){
+                                entrybuilder.append("{\"reference\": \"CarePlan/").append(tabMode.getValueAt(i,36).toString()).append("\"},");
+                            }
+                            if(entrybuilder.length()>0){
+                                entrybuilder.setLength(entrybuilder.length()-1);
+                                iyembuilder.append("{\"title\": \"Rencana Intervensi\",\"entry\": [").append(entrybuilder.toString()).append("]},");
+                                entrybuilder.setLength(0);
+                            }
+                            if(!tabMode.getValueAt(i,38).toString().equals("")){
+                                entrybuilder.append("{\"reference\": \"CarePlan/").append(tabMode.getValueAt(i,38).toString()).append("\"},");
+                            }
+                            if(!tabMode.getValueAt(i,40).toString().equals("")){
+                                entrybuilder.append("{\"reference\": \"Observation/").append(tabMode.getValueAt(i,40).toString()).append("\"},");
+                            }
+                            if(entrybuilder.length()>0){
+                                entrybuilder.setLength(entrybuilder.length()-1);
+                                iyembuilder.append("{\"title\": \"Instruksi dan Evaluasi\",\"entry\": [").append(entrybuilder.toString()).append("]},");
+                                entrybuilder.setLength(0);
+                            }
+                            iyembuilder.setLength(iyembuilder.length()-1);
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Composition\"," +
+                                        "\"id\": \""+tabMode.getValueAt(i,41).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"type\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34108-1\"," +
+                                                    "\"display\": \"Outpatient Note\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"author\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"date\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"title\": \"SOAPIE Pemeriksaan Rawat Jalan\"," +
+                                        "\"section\": [" +
+                                            iyembuilder.toString() +
+                                        "]" +
+                                   "}";
+                            json=kirimUbah("Composition",tabMode.getValueAt(i,41).toString());
+                            tabMode.setValueAt(false,i,0);
                             entrybuilder=null;
                             iyembuilder=null;
                         }catch(Exception e){

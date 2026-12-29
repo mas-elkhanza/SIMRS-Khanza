@@ -111,7 +111,7 @@ Licensed under the MIT license.
 
 		// Size the canvas to match the internal dimensions of its container
 
-		this.resize(container.width(), container.height());
+		this.resize(container.width() || parseFloat(container.css("width")) || 0, container.height() || parseFloat(container.css("height")) || 0);
 
 		// Collection of HTML div layers for text overlaid onto the canvas
 
@@ -692,8 +692,8 @@ Licensed under the MIT license.
             plot = null;
         };
         plot.resize = function () {
-        	var width = placeholder.width(),
-        		height = placeholder.height();
+        	var width = placeholder.width() || parseFloat(placeholder.css("width")) || 0,
+        		height = placeholder.height() || parseFloat(placeholder.css("height")) || 0;
             surface.resize(width, height);
             overlay.resize(width, height);
         };
