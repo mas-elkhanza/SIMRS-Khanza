@@ -58,7 +58,7 @@
                                    <td width='75%'> : ".$normpasien."</td>
                                 </tr>
                                 <tr>
-                                   <td width='30%' align='right'><img src='fotopasien.php' width='150' height='150' alt='Photo' /></td>
+                                   <td width='30%' align='right'><img src='fotopasien.php?v=".substr(md5($_SESSION["ses_pasien"].$_SESSION["photo"]),0,12)."' width='150' height='150' alt='Photo' /></td>
                                    <td width='75%'><img src='pages/".$PNG_WEB_DIR.basename($filename)."' width='150' height='150' alt='QR Code' /></td>
                                 </tr>
                            </table>

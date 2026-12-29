@@ -3,6 +3,11 @@
     if(isset($_GET["json"])){
         exit();
     }
+    $nopermintaan = validTeks4((isset($_GET["nopermintaan"])?$_GET["nopermintaan"]:NULL),25);
+    $nopermintaan = preg_replace("/^P[LK]/","",preg_replace("/[^A-Za-z0-9]/","",(string)$nopermintaan));
+    if($nopermintaan==""){
+        exit();
+    }
     
     $curl = curl_init();
     curl_setopt_array($curl, array(
@@ -10,7 +15,8 @@
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_ENCODING => "",
         CURLOPT_MAXREDIRS => 10,
-        CURLOPT_TIMEOUT => 0,
+        CURLOPT_CONNECTTIMEOUT => 10,
+        CURLOPT_TIMEOUT => 30,
         CURLOPT_FOLLOWLOCATION => true,
         CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
         CURLOPT_CUSTOMREQUEST => "POST",
@@ -24,8 +30,6 @@
 
     $token        = json_decode((string)curl_exec($curl),true);
     curl_close($curl);
-    $nopermintaan = validTeks4((isset($_GET["nopermintaan"])?$_GET["nopermintaan"]:NULL),25);
-    $nopermintaan = preg_replace("/^P[LK]/","",preg_replace("/[^A-Za-z0-9]/","",(string)$nopermintaan));
     
     echo "no_lab=$nopermintaan";
     $curl2 = curl_init();
@@ -34,7 +38,8 @@
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_ENCODING => "",
         CURLOPT_MAXREDIRS => 10,
-        CURLOPT_TIMEOUT => 0,
+        CURLOPT_CONNECTTIMEOUT => 10,
+        CURLOPT_TIMEOUT => 30,
         CURLOPT_FOLLOWLOCATION => true,
         CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
         CURLOPT_CUSTOMREQUEST => "POST",

@@ -43,7 +43,6 @@ import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.web.client.HttpClientErrorException;
 import simrskhanza.DlgCariPasien;
-import simrskhanza.DlgPenanggungJawab;
 
 /**
  *
@@ -59,7 +58,7 @@ public final class SatuSehatCoverage extends javax.swing.JDialog {
     private int i=0;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
-    private DlgPenanggungJawab penjab;
+    private SatuSehatMapingPenjab penjab;
     private DlgCariPasien pasien;
     private ApiSatuSehat api=new ApiSatuSehat();
     private SatuSehatCekNIK cekViaSatuSehat=new SatuSehatCekNIK();
@@ -77,7 +76,7 @@ public final class SatuSehatCoverage extends javax.swing.JDialog {
         initComponents();
 
         tabMode=new DefaultTableModel(null,new Object[]{
-            "No.RM","Nama Pasien","No.KTP","Kode Penjab","Jenis Bayar","ID Organization","ID Coverage","No.Peserta"}){
+            "No.RM","Nama Pasien","No.KTP","Kode Penjab","Jenis Bayar","ID Organization","ID Coverage","No.Peserta","Status"}){
              @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
         tbCoverage.setModel(tabMode);
@@ -85,7 +84,7 @@ public final class SatuSehatCoverage extends javax.swing.JDialog {
         tbCoverage.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbCoverage.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        for (i = 0; i < 8; i++) {
+        for (i = 0; i < 9; i++) {
             TableColumn column = tbCoverage.getColumnModel().getColumn(i);
             if(i==0){
                 column.setPreferredWidth(70);
@@ -103,6 +102,8 @@ public final class SatuSehatCoverage extends javax.swing.JDialog {
                 column.setPreferredWidth(240);
             }else if(i==7){
                 column.setPreferredWidth(105);
+            }else if(i==8){
+                column.setPreferredWidth(90);
             }
         }
         tbCoverage.setDefaultRenderer(Object.class, new WarnaTable());
@@ -187,6 +188,8 @@ public final class SatuSehatCoverage extends javax.swing.JDialog {
         IdCoverage = new widget.TextBox();
         jLabel14 = new widget.Label();
         NoPeserta = new widget.TextBox();
+        jLabel15 = new widget.Label();
+        Status = new widget.TextBox();
 
         LoadHTML.setBorder(null);
         LoadHTML.setName("LoadHTML"); // NOI18N
@@ -443,19 +446,19 @@ public final class SatuSehatCoverage extends javax.swing.JDialog {
         jLabel5.setText("Pasien :");
         jLabel5.setName("jLabel5"); // NOI18N
         FormInput.add(jLabel5);
-        jLabel5.setBounds(0, 10, 90, 23);
+        jLabel5.setBounds(0, 10, 79, 23);
 
         NoRM.setEditable(false);
         NoRM.setHighlighter(null);
         NoRM.setName("NoRM"); // NOI18N
         FormInput.add(NoRM);
-        NoRM.setBounds(94, 10, 90, 23);
+        NoRM.setBounds(83, 10, 70, 23);
 
         NmPasien.setEditable(false);
         NmPasien.setHighlighter(null);
         NmPasien.setName("NmPasien"); // NOI18N
         FormInput.add(NmPasien);
-        NmPasien.setBounds(186, 10, 220, 23);
+        NmPasien.setBounds(155, 10, 175, 23);
 
         BtnPasien.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         BtnPasien.setMnemonic('1');
@@ -472,46 +475,46 @@ public final class SatuSehatCoverage extends javax.swing.JDialog {
             }
         });
         FormInput.add(BtnPasien);
-        BtnPasien.setBounds(408, 10, 28, 23);
+        BtnPasien.setBounds(332, 10, 28, 23);
 
         jLabel9.setText("No.KTP :");
         jLabel9.setName("jLabel9"); // NOI18N
         FormInput.add(jLabel9);
-        jLabel9.setBounds(445, 10, 70, 23);
+        jLabel9.setBounds(360, 10, 90, 23);
 
         NoKTP.setEditable(false);
         NoKTP.setHighlighter(null);
         NoKTP.setName("NoKTP"); // NOI18N
         FormInput.add(NoKTP);
-        NoKTP.setBounds(519, 10, 130, 23);
+        NoKTP.setBounds(454, 10, 112, 23);
 
         jLabel10.setText("ID Pasien :");
         jLabel10.setName("jLabel10"); // NOI18N
         FormInput.add(jLabel10);
-        jLabel10.setBounds(655, 10, 75, 23);
+        jLabel10.setBounds(566, 10, 62, 23);
 
         IdPasien.setEditable(false);
         IdPasien.setHighlighter(null);
         IdPasien.setName("IdPasien"); // NOI18N
         FormInput.add(IdPasien);
-        IdPasien.setBounds(734, 10, 150, 23);
+        IdPasien.setBounds(632, 10, 98, 23);
 
         jLabel11.setText("Jenis Bayar :");
         jLabel11.setName("jLabel11"); // NOI18N
         FormInput.add(jLabel11);
-        jLabel11.setBounds(0, 40, 90, 23);
+        jLabel11.setBounds(0, 40, 79, 23);
 
         KdPj.setEditable(false);
         KdPj.setHighlighter(null);
         KdPj.setName("KdPj"); // NOI18N
         FormInput.add(KdPj);
-        KdPj.setBounds(94, 40, 90, 23);
+        KdPj.setBounds(83, 40, 70, 23);
 
         NmPj.setEditable(false);
         NmPj.setHighlighter(null);
         NmPj.setName("NmPj"); // NOI18N
         FormInput.add(NmPj);
-        NmPj.setBounds(186, 40, 220, 23);
+        NmPj.setBounds(155, 40, 175, 23);
 
         BtnPenjab.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         BtnPenjab.setMnemonic('2');
@@ -528,23 +531,22 @@ public final class SatuSehatCoverage extends javax.swing.JDialog {
             }
         });
         FormInput.add(BtnPenjab);
-        BtnPenjab.setBounds(408, 40, 28, 23);
+        BtnPenjab.setBounds(332, 40, 28, 23);
 
         jLabel12.setText("ID Organization :");
         jLabel12.setName("jLabel12"); // NOI18N
         FormInput.add(jLabel12);
-        jLabel12.setBounds(430, 40, 85, 23);
+        jLabel12.setBounds(360, 40, 90, 23);
 
         IdOrg.setEditable(false);
         IdOrg.setHighlighter(null);
         IdOrg.setName("IdOrg"); // NOI18N
         FormInput.add(IdOrg);
-        IdOrg.setBounds(519, 40, 130, 23);
+        IdOrg.setBounds(454, 40, 276, 23);
 
-        BtnCek.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Search-16x16.png"))); // NOI18N
+        BtnCek.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/refresh.png"))); // NOI18N
         BtnCek.setMnemonic('C');
-        BtnCek.setText("Cek Coverage");
-        BtnCek.setToolTipText("Alt+C");
+        BtnCek.setToolTipText("Cek Coverage Alt+C");
         BtnCek.setName("BtnCek"); // NOI18N
         BtnCek.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -557,29 +559,40 @@ public final class SatuSehatCoverage extends javax.swing.JDialog {
             }
         });
         FormInput.add(BtnCek);
-        BtnCek.setBounds(734, 40, 150, 23);
+        BtnCek.setBounds(332, 70, 28, 23);
 
         jLabel13.setText("ID Coverage :");
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
-        jLabel13.setBounds(0, 70, 90, 23);
+        jLabel13.setBounds(0, 70, 79, 23);
 
         IdCoverage.setEditable(false);
         IdCoverage.setHighlighter(null);
         IdCoverage.setName("IdCoverage"); // NOI18N
         FormInput.add(IdCoverage);
-        IdCoverage.setBounds(94, 70, 312, 23);
+        IdCoverage.setBounds(83, 70, 247, 23);
 
         jLabel14.setText("No.Peserta :");
         jLabel14.setName("jLabel14"); // NOI18N
         FormInput.add(jLabel14);
-        jLabel14.setBounds(445, 70, 70, 23);
+        jLabel14.setBounds(360, 70, 90, 23);
 
         NoPeserta.setEditable(false);
         NoPeserta.setHighlighter(null);
         NoPeserta.setName("NoPeserta"); // NOI18N
         FormInput.add(NoPeserta);
-        NoPeserta.setBounds(519, 70, 130, 23);
+        NoPeserta.setBounds(454, 70, 112, 23);
+
+        jLabel15.setText("Status :");
+        jLabel15.setName("jLabel15"); // NOI18N
+        FormInput.add(jLabel15);
+        jLabel15.setBounds(566, 70, 62, 23);
+
+        Status.setEditable(false);
+        Status.setHighlighter(null);
+        Status.setName("Status"); // NOI18N
+        FormInput.add(Status);
+        Status.setBounds(632, 70, 98, 23);
 
         PanelInput.add(FormInput, java.awt.BorderLayout.CENTER);
 
@@ -601,7 +614,10 @@ public final class SatuSehatCoverage extends javax.swing.JDialog {
                         NoRM.setText(pasien.getTable().getValueAt(pasien.getTable().getSelectedRow(),0).toString());
                         NmPasien.setText(pasien.getTable().getValueAt(pasien.getTable().getSelectedRow(),1).toString());
                         NoKTP.setText((String) pasien.getTable().getValueAt(pasien.getTable().getSelectedRow(),2));
-                        kosongkanCoverage();
+                        IdPasien.setText("");
+                        IdCoverage.setText("");
+                        NoPeserta.setText("");
+                        Status.setText("");
                     }
                     BtnPenjab.requestFocus();
                     pasien=null;
@@ -630,16 +646,19 @@ public final class SatuSehatCoverage extends javax.swing.JDialog {
 
     private void BtnPenjabActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPenjabActionPerformed
         if (penjab == null || !penjab.isDisplayable()) {
-            penjab=new DlgPenanggungJawab(null,false);
+            penjab=new SatuSehatMapingPenjab(null,false);
             penjab.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
             penjab.addWindowListener(new WindowAdapter() {
                 @Override
                 public void windowClosed(WindowEvent e) {
                     if(penjab.getTable().getSelectedRow()!= -1){
-                        KdPj.setText(penjab.getTable().getValueAt(penjab.getTable().getSelectedRow(),1).toString());
-                        NmPj.setText(penjab.getTable().getValueAt(penjab.getTable().getSelectedRow(),2).toString());
-                        IdOrg.setText(Sequel.cariIsi("select satu_sehat_mapping_penjab.id_organization from satu_sehat_mapping_penjab where satu_sehat_mapping_penjab.kd_pj=?",KdPj.getText()));
-                        kosongkanCoverage();
+                        KdPj.setText(penjab.getTable().getValueAt(penjab.getTable().getSelectedRow(),0).toString());
+                        NmPj.setText(penjab.getTable().getValueAt(penjab.getTable().getSelectedRow(),1).toString());
+                        IdOrg.setText(penjab.getTable().getValueAt(penjab.getTable().getSelectedRow(),2).toString());
+                        IdPasien.setText("");
+                        IdCoverage.setText("");
+                        NoPeserta.setText("");
+                        Status.setText("");
                     }
                     BtnCek.requestFocus();
                     penjab=null;
@@ -651,7 +670,6 @@ public final class SatuSehatCoverage extends javax.swing.JDialog {
         }
 
         if (!penjab.isVisible()) {
-            penjab.emptTeks();
             penjab.isCek();
         }
 
@@ -703,11 +721,11 @@ public final class SatuSehatCoverage extends javax.swing.JDialog {
             JOptionPane.showMessageDialog(null,"Maaf, ID Coverage masih kosong. Silahkan klik Cek Coverage dulu...!!!");
             BtnCek.requestFocus();
         }else{
-            if(Sequel.menyimpantf("satu_sehat_coverage","?,?,?,?","Pasien & Jenis Bayar",4,new String[]{
-                    NoRM.getText(),KdPj.getText(),IdCoverage.getText(),NoPeserta.getText()
+            if(Sequel.menyimpantf("satu_sehat_coverage","?,?,?,?,?","Pasien & Jenis Bayar",5,new String[]{
+                    NoRM.getText(),KdPj.getText(),IdCoverage.getText(),NoPeserta.getText(),Status.getText()
                 })==true){
                 tabMode.addRow(new Object[]{
-                    NoRM.getText(),NmPasien.getText(),NoKTP.getText(),KdPj.getText(),NmPj.getText(),IdOrg.getText(),IdCoverage.getText(),NoPeserta.getText()
+                    NoRM.getText(),NmPasien.getText(),NoKTP.getText(),KdPj.getText(),NmPj.getText(),IdOrg.getText(),IdCoverage.getText(),NoPeserta.getText(),Status.getText()
                 });
                 emptTeks();
                 LCount.setText(""+tabMode.getRowCount());
@@ -762,8 +780,8 @@ public final class SatuSehatCoverage extends javax.swing.JDialog {
             BtnCek.requestFocus();
         }else{
             if(tbCoverage.getSelectedRow()>-1){
-                if(Sequel.mengedittf("satu_sehat_coverage","no_rkm_medis=? and kd_pj=?","no_rkm_medis=?,kd_pj=?,id_coverage=?,no_peserta=?",6,new String[]{
-                        NoRM.getText(),KdPj.getText(),IdCoverage.getText(),NoPeserta.getText(),
+                if(Sequel.mengedittf("satu_sehat_coverage","no_rkm_medis=? and kd_pj=?","no_rkm_medis=?,kd_pj=?,id_coverage=?,no_peserta=?,status=?",7,new String[]{
+                        NoRM.getText(),KdPj.getText(),IdCoverage.getText(),NoPeserta.getText(),Status.getText(),
                         tbCoverage.getValueAt(tbCoverage.getSelectedRow(),0).toString(),tbCoverage.getValueAt(tbCoverage.getSelectedRow(),3).toString()
                     })==true){
                     tabMode.setValueAt(NoRM.getText(),tbCoverage.getSelectedRow(),0);
@@ -774,6 +792,7 @@ public final class SatuSehatCoverage extends javax.swing.JDialog {
                     tabMode.setValueAt(IdOrg.getText(),tbCoverage.getSelectedRow(),5);
                     tabMode.setValueAt(IdCoverage.getText(),tbCoverage.getSelectedRow(),6);
                     tabMode.setValueAt(NoPeserta.getText(),tbCoverage.getSelectedRow(),7);
+                    tabMode.setValueAt(Status.getText(),tbCoverage.getSelectedRow(),8);
                     emptTeks();
                 }
             }else{
@@ -835,7 +854,7 @@ public final class SatuSehatCoverage extends javax.swing.JDialog {
                     case "Laporan 1 (HTML)":
                         htmlContent = new StringBuilder();
                         htmlContent.append("<tr class='isi2'>").
-                                        append("<td valign='top' colspan='8' align='center'>").
+                                        append("<td valign='top' colspan='9' align='center'>").
                                             append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                             append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                             append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
@@ -851,6 +870,7 @@ public final class SatuSehatCoverage extends javax.swing.JDialog {
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organization</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Coverage</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Peserta</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status</b></td>").
                                     append("</tr>");
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append("<tr class='isi'>").
@@ -862,6 +882,7 @@ public final class SatuSehatCoverage extends javax.swing.JDialog {
                                             append("<td valign='top'>").append(tbCoverage.getValueAt(i,5).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbCoverage.getValueAt(i,6).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbCoverage.getValueAt(i,7).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbCoverage.getValueAt(i,8).toString()).append("</td>").
                                         append("</tr>");
                         }
                         LoadHTML.setText(
@@ -885,7 +906,7 @@ public final class SatuSehatCoverage extends javax.swing.JDialog {
                     case "Laporan 2 (WPS)":
                         htmlContent = new StringBuilder();
                         htmlContent.append("<tr class='isi2'>").
-                                        append("<td valign='top' colspan='8' align='center'>").
+                                        append("<td valign='top' colspan='9' align='center'>").
                                             append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                             append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                             append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
@@ -901,6 +922,7 @@ public final class SatuSehatCoverage extends javax.swing.JDialog {
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organization</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Coverage</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Peserta</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status</b></td>").
                                     append("</tr>");
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append("<tr class='isi'>").
@@ -912,6 +934,7 @@ public final class SatuSehatCoverage extends javax.swing.JDialog {
                                             append("<td valign='top'>").append(tbCoverage.getValueAt(i,5).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbCoverage.getValueAt(i,6).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbCoverage.getValueAt(i,7).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbCoverage.getValueAt(i,8).toString()).append("</td>").
                                         append("</tr>");
                         }
                         LoadHTML.setText(
@@ -935,7 +958,7 @@ public final class SatuSehatCoverage extends javax.swing.JDialog {
                     case "Laporan 3 (Excel)":
                         htmlContent = new StringBuilder();
                         htmlContent.append("<tr class='isi2'>").
-                                        append("<td valign='top' colspan='8' align='center'>").
+                                        append("<td valign='top' colspan='9' align='center'>").
                                             append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                             append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                             append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
@@ -951,6 +974,7 @@ public final class SatuSehatCoverage extends javax.swing.JDialog {
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organization</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Coverage</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Peserta</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status</b></td>").
                                     append("</tr>");
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append("<tr class='isi'>").
@@ -962,6 +986,7 @@ public final class SatuSehatCoverage extends javax.swing.JDialog {
                                             append("<td valign='top'>").append(tbCoverage.getValueAt(i,5).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbCoverage.getValueAt(i,6).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbCoverage.getValueAt(i,7).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbCoverage.getValueAt(i,8).toString()).append("</td>").
                                         append("</tr>");
                         }
                         LoadHTML.setText(
@@ -985,10 +1010,10 @@ public final class SatuSehatCoverage extends javax.swing.JDialog {
                     case "Laporan 4 (CSV)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
-                            "\"No.RM\";\"Nama Pasien\";\"No.KTP\";\"Kode Penjab\";\"Jenis Bayar\";\"ID Organization\";\"ID Coverage\";\"No.Peserta\"\n"
+                            "\"No.RM\";\"Nama Pasien\";\"No.KTP\";\"Kode Penjab\";\"Jenis Bayar\";\"ID Organization\";\"ID Coverage\";\"No.Peserta\";\"Status\"\n"
                         );
                         for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append("\"").append(tbCoverage.getValueAt(i,0).toString()).append("\";\"").append(tbCoverage.getValueAt(i,1).toString()).append("\";\"").append(tbCoverage.getValueAt(i,2).toString()).append("\";\"").append(tbCoverage.getValueAt(i,3).toString()).append("\";\"").append(tbCoverage.getValueAt(i,4).toString()).append("\";\"").append(tbCoverage.getValueAt(i,5).toString()).append("\";\"").append(tbCoverage.getValueAt(i,6).toString()).append("\";\"").append(tbCoverage.getValueAt(i,7).toString()).append("\"\n");
+                            htmlContent.append("\"").append(tbCoverage.getValueAt(i,0).toString()).append("\";\"").append(tbCoverage.getValueAt(i,1).toString()).append("\";\"").append(tbCoverage.getValueAt(i,2).toString()).append("\";\"").append(tbCoverage.getValueAt(i,3).toString()).append("\";\"").append(tbCoverage.getValueAt(i,4).toString()).append("\";\"").append(tbCoverage.getValueAt(i,5).toString()).append("\";\"").append(tbCoverage.getValueAt(i,6).toString()).append("\";\"").append(tbCoverage.getValueAt(i,7).toString()).append("\";\"").append(tbCoverage.getValueAt(i,8).toString()).append("\"\n");
                         }
                         f = new File("DataCoverageSatuSehatKemenkes.csv");
                         bw = new BufferedWriter(new FileWriter(f));
@@ -1137,6 +1162,7 @@ public final class SatuSehatCoverage extends javax.swing.JDialog {
     private widget.TextBox NoRM;
     private javax.swing.JPanel PanelInput;
     private widget.ScrollPane Scroll;
+    private widget.TextBox Status;
     private widget.TextBox TCari;
     private widget.InternalFrame internalFrame1;
     private widget.Label jLabel10;
@@ -1144,6 +1170,7 @@ public final class SatuSehatCoverage extends javax.swing.JDialog {
     private widget.Label jLabel12;
     private widget.Label jLabel13;
     private widget.Label jLabel14;
+    private widget.Label jLabel15;
     private widget.Label jLabel5;
     private widget.Label jLabel6;
     private widget.Label jLabel7;
@@ -1159,12 +1186,12 @@ public final class SatuSehatCoverage extends javax.swing.JDialog {
         try{
             ps=koneksi.prepareStatement(
                    "select satu_sehat_coverage.no_rkm_medis,pasien.nm_pasien,pasien.no_ktp,satu_sehat_coverage.kd_pj,penjab.png_jawab,satu_sehat_mapping_penjab.id_organization,"+
-                   "satu_sehat_coverage.id_coverage,satu_sehat_coverage.no_peserta "+
-                   "from satu_sehat_coverage inner join pasien on satu_sehat_coverage.no_rkm_medis=pasien.no_rkm_medis "+
-                   "inner join penjab on satu_sehat_coverage.kd_pj=penjab.kd_pj "+
+                   "satu_sehat_coverage.id_coverage,satu_sehat_coverage.no_peserta,satu_sehat_coverage.status from satu_sehat_coverage "+
+                   "inner join pasien on satu_sehat_coverage.no_rkm_medis=pasien.no_rkm_medis inner join penjab on satu_sehat_coverage.kd_pj=penjab.kd_pj "+
                    "inner join satu_sehat_mapping_penjab on satu_sehat_coverage.kd_pj=satu_sehat_mapping_penjab.kd_pj "+(TCari.getText().trim().equals("")?"":
                    "where satu_sehat_coverage.no_rkm_medis like ? or pasien.nm_pasien like ? or pasien.no_ktp like ? or penjab.png_jawab like ? or "+
-                   "satu_sehat_coverage.id_coverage like ? or satu_sehat_coverage.no_peserta like ? ")+"order by pasien.nm_pasien");
+                   "satu_sehat_coverage.id_coverage like ? or satu_sehat_coverage.no_peserta like ? or satu_sehat_coverage.status like ? ")+"order by pasien.nm_pasien"
+            );
             try {
                 if(!TCari.getText().trim().equals("")){
                     ps.setString(1,"%"+TCari.getText().trim()+"%");
@@ -1173,12 +1200,13 @@ public final class SatuSehatCoverage extends javax.swing.JDialog {
                     ps.setString(4,"%"+TCari.getText().trim()+"%");
                     ps.setString(5,"%"+TCari.getText().trim()+"%");
                     ps.setString(6,"%"+TCari.getText().trim()+"%");
+                    ps.setString(7,"%"+TCari.getText().trim()+"%");
                 }
                 rs=ps.executeQuery();
                 while(rs.next()){
                     tabMode.addRow(new Object[]{
-                        rs.getString("no_rkm_medis"),rs.getString("nm_pasien"),rs.getString("no_ktp"),rs.getString("kd_pj"),rs.getString("png_jawab"),rs.getString("id_organization"),
-                        rs.getString("id_coverage"),rs.getString("no_peserta")
+                        rs.getString("no_rkm_medis"),rs.getString("nm_pasien"),rs.getString("no_ktp"),rs.getString("kd_pj"),rs.getString("png_jawab"),
+                        rs.getString("id_organization"),rs.getString("id_coverage"),rs.getString("no_peserta"),rs.getString("status")
                     });
                 }
             } catch (Exception e) {
@@ -1198,7 +1226,10 @@ public final class SatuSehatCoverage extends javax.swing.JDialog {
     }
 
     private void cekCoverage(String norm,String noktp,String kodepj,String idorganization) {
-        kosongkanCoverage();
+        IdPasien.setText("");
+        IdCoverage.setText("");
+        NoPeserta.setText("");
+        Status.setText("");
         try{
             idpasien=cekViaSatuSehat.tampilIDPasien(noktp);
             if(idpasien.equals("")){
@@ -1218,7 +1249,11 @@ public final class SatuSehatCoverage extends javax.swing.JDialog {
                         if(list.path("resource").path("resourceType").asText().equals("Coverage")){
                             IdCoverage.setText(list.path("resource").path("id").asText());
                             NoPeserta.setText(list.path("resource").path("subscriberId").asText());
-                            if(list.path("resource").path("status").asText().equals("active")){
+                            if(NoPeserta.getText().equals("")){
+                                NoPeserta.setText(list.path("resource").path("identifier").path(0).path("value").asText());
+                            }
+                            Status.setText(list.path("resource").path("status").asText());
+                            if(Status.getText().equals("active")){
                                 break;
                             }
                         }
@@ -1239,12 +1274,6 @@ public final class SatuSehatCoverage extends javax.swing.JDialog {
         root=null;
     }
 
-    private void kosongkanCoverage() {
-        IdPasien.setText("");
-        IdCoverage.setText("");
-        NoPeserta.setText("");
-    }
-
     private void emptTeks() {
         NoRM.setText("");
         NmPasien.setText("");
@@ -1252,7 +1281,10 @@ public final class SatuSehatCoverage extends javax.swing.JDialog {
         KdPj.setText("");
         NmPj.setText("");
         IdOrg.setText("");
-        kosongkanCoverage();
+        IdPasien.setText("");
+        IdCoverage.setText("");
+        NoPeserta.setText("");
+        Status.setText("");
         ChkInput.setSelected(true);
         isForm();
         BtnPasien.requestFocus();
@@ -1260,7 +1292,7 @@ public final class SatuSehatCoverage extends javax.swing.JDialog {
 
     private void getData() {
         if(tbCoverage.getSelectedRow()!= -1){
-            kosongkanCoverage();
+            IdPasien.setText("");
             NoRM.setText(tbCoverage.getValueAt(tbCoverage.getSelectedRow(),0).toString());
             NmPasien.setText(tbCoverage.getValueAt(tbCoverage.getSelectedRow(),1).toString());
             NoKTP.setText(tbCoverage.getValueAt(tbCoverage.getSelectedRow(),2).toString());
@@ -1269,6 +1301,7 @@ public final class SatuSehatCoverage extends javax.swing.JDialog {
             IdOrg.setText(tbCoverage.getValueAt(tbCoverage.getSelectedRow(),5).toString());
             IdCoverage.setText(tbCoverage.getValueAt(tbCoverage.getSelectedRow(),6).toString());
             NoPeserta.setText(tbCoverage.getValueAt(tbCoverage.getSelectedRow(),7).toString());
+            Status.setText(tbCoverage.getValueAt(tbCoverage.getSelectedRow(),8).toString());
         }
     }
 
@@ -1301,8 +1334,9 @@ public final class SatuSehatCoverage extends javax.swing.JDialog {
             }
 
             ps=koneksi.prepareStatement(
-                   "select penjab.png_jawab,ifnull(satu_sehat_mapping_penjab.id_organization,'') as id_organization from penjab "+
-                   "left join satu_sehat_mapping_penjab on penjab.kd_pj=satu_sehat_mapping_penjab.kd_pj where penjab.kd_pj=?");
+                "select penjab.png_jawab,ifnull(satu_sehat_mapping_penjab.id_organization,'') as id_organization from penjab "+
+                "left join satu_sehat_mapping_penjab on penjab.kd_pj=satu_sehat_mapping_penjab.kd_pj where penjab.kd_pj=?"
+            );
             try {
                 ps.setString(1,KdPj.getText());
                 rs=ps.executeQuery();

@@ -36500,6 +36500,7 @@ CREATE TABLE `satu_sehat_coverage` (
   `kd_pj` char(3) NOT NULL,
   `id_coverage` varchar(40) NOT NULL,
   `no_peserta` varchar(50) NOT NULL,
+  `status` varchar(20) NOT NULL DEFAULT '',
   PRIMARY KEY (`no_rkm_medis`,`kd_pj`),
   KEY `kd_pj` (`kd_pj`),
   CONSTRAINT `satu_sehat_coverage_ibfk_1` FOREIGN KEY (`no_rkm_medis`) REFERENCES `pasien` (`no_rkm_medis`) ON DELETE CASCADE ON UPDATE CASCADE,
@@ -51738,4 +51739,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-29 13:27:49
+-- Dump completed on 2026-12-29 14:37:54

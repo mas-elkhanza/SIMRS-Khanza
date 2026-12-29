@@ -21,7 +21,11 @@
     $fileName       = namaFileAcak("jpeg");
     $file           = $folderPath . $fileName;
     $nofaktur       = validTeks((isset($_POST['nofaktur'])?$_POST['nofaktur']:(isset($_SESSION['nofaktur'])?$_SESSION['nofaktur']:"")));
-    $lama           = getOne("select bukti_pemesanan.photo from bukti_pemesanan where bukti_pemesanan.no_faktur='$nofaktur'");
+    $datalama       = mysqli_fetch_array(bukaquery("select bukti_pemesanan.photo from bukti_pemesanan where bukti_pemesanan.no_faktur='$nofaktur'"));
+    if(!$datalama){
+        exit("<center><br><br><font face='tahoma' size='4' color='#545454'>Data tidak ditemukan, silahkan ulangi ..!!</font></center>");
+    }
+    $lama           = $datalama[0];
     if(@file_put_contents($file, $image_base64)!==false){
         Ubah2("bukti_pemesanan","photo='pages/upload/$fileName' where no_faktur='$nofaktur'");
         hapusBerkasLama($folderPath,$lama,"bukti_pemesanan","photo");

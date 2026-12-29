@@ -952,6 +952,7 @@ public final class SatuSehatMapingPenjab extends javax.swing.JDialog {
 }//GEN-LAST:event_tbPjMouseClicked
 
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
+        runBackground(() ->tampil());
         if(koneksiDB.CARICEPAT().equals("aktif")){
             TCari.getDocument().addDocumentListener(new javax.swing.event.DocumentListener(){
                 @Override

@@ -69,19 +69,18 @@
                                     );
                                     http_response_code(201);
                                 }else{
-                                    $data = fetch_array(
-                                        bukaquery(
+                                    $hasilstatus = bukaquery(
                                             "SELECT maping_poliklinik_pcare.nm_poli_pcare,COUNT(reg_periksa.kd_poli) as total_antrean,
                                             SUM(CASE WHEN reg_periksa.stts='Sudah' THEN 1 ELSE 0 END) as antrean_panggil,SUM(CASE WHEN reg_periksa.stts='Belum' THEN 1 ELSE 0 END) as sisa_antrean,
                                             maping_dokter_pcare.kd_dokter_pcare,maping_dokter_pcare.nm_dokter_pcare,reg_periksa.kd_poli,reg_periksa.kd_dokter
                                             FROM reg_periksa INNER JOIN maping_poliklinik_pcare ON maping_poliklinik_pcare.kd_poli_rs=reg_periksa.kd_poli
                                             INNER JOIN maping_dokter_pcare ON maping_dokter_pcare.kd_dokter=reg_periksa.kd_dokter
-                                            WHERE reg_periksa.tgl_registrasi='".validTeks4($tanggaldaftar,20)."' AND maping_poliklinik_pcare.kd_poli_pcare='".validTeks4($kodepolipcare,20)."'"
-                                        )
+                                            WHERE reg_periksa.tgl_registrasi='".validTeks4($tanggaldaftar,20)."' AND maping_poliklinik_pcare.kd_poli_pcare='".validTeks4($kodepolipcare,20)."'
+                                            GROUP BY reg_periksa.kd_dokter"
                                     );
-                                    
-                                    if ($data['nm_poli_pcare'] != '') {
-                                        $hari     = strtoupper(hariindo(validTeks4($tanggaldaftar,20)));
+                                    $hari        = strtoupper(hariindo(validTeks4($tanggaldaftar,20)));
+                                    $dataarray   = array();
+                                    while($data = fetch_array($hasilstatus)) {
                                         $jampraktek = getOne2("SELECT concat(left(jadwal.jam_mulai,5),'-',left(jadwal.jam_selesai,5)) FROM jadwal WHERE jadwal.kd_poli='".$data['kd_poli']."' and jadwal.kd_dokter='".$data['kd_dokter']."' and jadwal.hari_kerja='$hari'");
                                         if($jampraktek==""){
                                             $jampraktek = "08:00-12:00";
@@ -96,6 +95,9 @@
                                             'namadokter' => $data['nm_dokter_pcare'],
                                             'jampraktek' => $jampraktek
                                         ); 
+                                    }
+                                    
+                                    if (count($dataarray)>0) {
                                         $response = array(
                                             'response' => $dataarray,
                                             'metadata' => array(
