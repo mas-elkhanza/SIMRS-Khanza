@@ -172,6 +172,9 @@
                 $_sql   = "select bridging_sep.no_kartu,bridging_sep.no_sep,bridging_sep.nomr,bridging_sep.nama_pasien,bridging_sep.tanggal_lahir,bridging_sep.jkel,bridging_sep.tglsep,bridging_sep.tglpulang,bridging_sep.jnspelayanan,bridging_sep.klsrawat,bridging_sep.no_rawat,bridging_sep.asal_rujukan,bridging_sep.klsnaik from bridging_sep where bridging_sep.no_sep='".$no_sep."'";
                 $hasil  = bukaquery($_sql);
                 $baris  = mysqli_fetch_array($hasil);
+                if(!$baris){
+                    exit("<b style='color:red'>Data SEP tidak ditemukan..!!</b>");
+                }
                 $gender = "";
                 if($baris["jkel"]=="L"){
                     $gender="1";
@@ -329,6 +332,9 @@
                 $_sql   = "select bridging_sep_internal.no_kartu,bridging_sep_internal.no_sep,bridging_sep_internal.nomr,bridging_sep_internal.nama_pasien,bridging_sep_internal.tanggal_lahir,bridging_sep_internal.jkel,bridging_sep_internal.tglsep,bridging_sep_internal.tglpulang,bridging_sep_internal.jnspelayanan,bridging_sep_internal.klsrawat,bridging_sep_internal.no_rawat,bridging_sep_internal.asal_rujukan,bridging_sep_internal.klsnaik from bridging_sep_internal where bridging_sep_internal.no_sep='".$no_sep."'";
                 $hasil  = bukaquery($_sql);
                 $baris  = mysqli_fetch_array($hasil);
+                if(!$baris){
+                    exit("<b style='color:red'>Data SEP tidak ditemukan..!!</b>");
+                }
                 $gender = "";
                 if($baris["jkel"]=="L"){
                     $gender="1";

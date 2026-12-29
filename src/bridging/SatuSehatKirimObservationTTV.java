@@ -2897,7 +2897,7 @@ public final class SatuSehatKirimObservationTTV extends javax.swing.JDialog {
                                         "]," +
                                         "\"encounter\": {" +
                                             "\"reference\": \"Encounter/"+tbSpO2.getValueAt(i,9).toString()+"\"," +
-                                            "\"display\": \"Pemeriksaan Fisik SpO2  di "+tbSpO2.getValueAt(i,7).toString().replaceAll("Ralan","Rawat Jalan/IGD").replaceAll("Ranap","Rawat Inap")+", Pasien"+tbSpO2.getValueAt(i,4).toString().replace("\\", "/").replace("\"", "'")+" Pada Tanggal "+tbSpO2.getValueAt(i,13).toString().replace("\\", "/").replace("\"", "'")+" Jam "+tbSpO2.getValueAt(i,14).toString().replace("\\", "/").replace("\"", "'")+"\"" +
+                                            "\"display\": \"Pemeriksaan Fisik SpO2 di "+tbSpO2.getValueAt(i,7).toString().replaceAll("Ralan","Rawat Jalan/IGD").replaceAll("Ranap","Rawat Inap")+", Pasien "+tbSpO2.getValueAt(i,4).toString().replace("\\", "/").replace("\"", "'")+" Pada Tanggal "+tbSpO2.getValueAt(i,13).toString().replace("\\", "/").replace("\"", "'")+" Jam "+tbSpO2.getValueAt(i,14).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbSpO2.getValueAt(i,13).toString()+"T"+tbSpO2.getValueAt(i,14).toString()+"+07:00\"," +
                                         "\"issued\": \""+tbSpO2.getValueAt(i,13).toString()+"T"+tbSpO2.getValueAt(i,14).toString()+"+07:00\"," +

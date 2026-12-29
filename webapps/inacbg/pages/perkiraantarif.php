@@ -23,7 +23,7 @@
         $hasil              = bukaquery($_sql);
         $baris              = mysqli_fetch_array($hasil);
         if(!$baris){
-            $baris = array_fill_keys(array("almt_pj","biaya_reg","jam_reg","jk","nm_dokter","nm_pasien","nm_poli","no_peserta","no_rkm_medis","sttsumur","tgl_lahir","tgl_registrasi","umurdaftar"),"");
+            exit("Data registrasi tidak ditemukan..!!");
         }
         $no_rkm_medis       = $baris["no_rkm_medis"];
         $nm_pasien          = $baris["nm_pasien"];

@@ -1005,7 +1005,7 @@ private void MnDetailPiutangActionPerformed(java.awt.event.ActionEvent evt) {//G
         row=tbBangsal.getRowCount();
         for(i=0;i<row;i++){  
             if(tbBangsal.getValueAt(i,0).toString().equals("true")){
-                 total=total+Valid.SetAngka(tbBangsal.getValueAt(i,6).toString());     
+                 total=total+Double.parseDouble(tbBangsal.getValueAt(i,6).toString())-Double.parseDouble(tbBangsal.getValueAt(i,7).toString());
             }
         }
         LCount1.setText(Valid.SetAngka(total));
@@ -1022,7 +1022,7 @@ private void MnDetailPiutangActionPerformed(java.awt.event.ActionEvent evt) {//G
         row=tbBangsal.getRowCount();
         for(i=0;i<row;i++){  
             if(tbBangsal.getValueAt(i,0).toString().equals("true")){
-                 total=total+Valid.SetAngka(tbBangsal.getValueAt(i,6).toString());     
+                 total=total+Double.parseDouble(tbBangsal.getValueAt(i,6).toString())-Double.parseDouble(tbBangsal.getValueAt(i,7).toString());
             }
         }
         LCount1.setText(Valid.SetAngka(total));
@@ -1152,7 +1152,7 @@ private void MnDetailPiutangActionPerformed(java.awt.event.ActionEvent evt) {//G
         row=tbBangsal.getRowCount();
         for(i=0;i<row;i++){  
             if(tbBangsal.getValueAt(i,0).toString().equals("true")){
-                 total=total+Valid.SetAngka(tbBangsal.getValueAt(i,6).toString());     
+                 total=total+Double.parseDouble(tbBangsal.getValueAt(i,6).toString())-Double.parseDouble(tbBangsal.getValueAt(i,7).toString());
             }
         }
         LCount1.setText(Valid.SetAngka(total));

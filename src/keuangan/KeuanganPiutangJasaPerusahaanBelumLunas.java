@@ -863,7 +863,6 @@ private void MnDetailPiutangActionPerformed(java.awt.event.ActionEvent evt) {//G
                         tbBangsal.setValueAt(false,i,0);
                         sukses=false;
                     }else{
-                        //"P"0,"No.Piutang"1,"Tgl.Piutang"2,"Kode"3,"Instansi/Perusahaan"4,"Keterangan"5,"Total Piutang"6,"Cicilan"7,"Sisa Piutang"8,"Jatuh Tempo"9,"Bayar"10
                         if(Sequel.menyimpantf("bayar_piutang_jasa_perusahaan","?,?,?,?,?,?,?","Data",7,new String[]{
                             Valid.SetTgl(Tanggal.getSelectedItem()+""),tabMode.getValueAt(i,3).toString(),tabMode.getValueAt(i,10).toString(),"diverifikasi oleh "+akses.getkode(),
                             tabMode.getValueAt(i,1).toString(),koderekening,AkunBayar.getSelectedItem().toString()
@@ -992,7 +991,7 @@ private void MnDetailPiutangActionPerformed(java.awt.event.ActionEvent evt) {//G
         row=tbBangsal.getRowCount();
         for(i=0;i<row;i++){  
             if(tbBangsal.getValueAt(i,0).toString().equals("true")){
-                 total=total+Valid.SetAngka(tbBangsal.getValueAt(i,6).toString());     
+                 total=total+Double.parseDouble(tbBangsal.getValueAt(i,6).toString())-Double.parseDouble(tbBangsal.getValueAt(i,7).toString());
             }
         }
         LCount1.setText(Valid.SetAngka(total));
@@ -1009,7 +1008,7 @@ private void MnDetailPiutangActionPerformed(java.awt.event.ActionEvent evt) {//G
         row=tbBangsal.getRowCount();
         for(i=0;i<row;i++){  
             if(tbBangsal.getValueAt(i,0).toString().equals("true")){
-                 total=total+Valid.SetAngka(tbBangsal.getValueAt(i,6).toString());     
+                 total=total+Double.parseDouble(tbBangsal.getValueAt(i,6).toString())-Double.parseDouble(tbBangsal.getValueAt(i,7).toString());
             }
         }
         LCount1.setText(Valid.SetAngka(total));
@@ -1137,7 +1136,7 @@ private void MnDetailPiutangActionPerformed(java.awt.event.ActionEvent evt) {//G
         row=tbBangsal.getRowCount();
         for(i=0;i<row;i++){  
             if(tbBangsal.getValueAt(i,0).toString().equals("true")){
-                 total=total+Valid.SetAngka(tbBangsal.getValueAt(i,6).toString());     
+                 total=total+Double.parseDouble(tbBangsal.getValueAt(i,6).toString())-Double.parseDouble(tbBangsal.getValueAt(i,7).toString());
             }
         }
         LCount1.setText(Valid.SetAngka(total));
