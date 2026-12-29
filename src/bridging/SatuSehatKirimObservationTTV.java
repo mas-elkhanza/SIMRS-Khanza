@@ -2826,7 +2826,7 @@ public final class SatuSehatKirimObservationTTV extends javax.swing.JDialog {
                                         "\"issued\": \""+tbNadi.getValueAt(i,13).toString()+"T"+tbNadi.getValueAt(i,14).toString()+"+07:00\"," +
                                         "\"valueQuantity\": {" +
                                             "\"value\": "+tbNadi.getValueAt(i,10).toString().replaceAll(",",".")+"," +
-                                            "\"unit\": \"breaths/minute\"," +
+                                            "\"unit\": \"beats/minute\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"/min\"" +
                                         "}" +
@@ -2933,7 +2933,7 @@ public final class SatuSehatKirimObservationTTV extends javax.swing.JDialog {
             }
         }else if(TabRawat.getSelectedIndex()==4){
             for(i=0;i<tbGCS.getRowCount();i++){
-                if(tbGCS.getValueAt(i,0).toString().equals("true")&&(!tbGCS.getValueAt(i,5).toString().equals(""))&&(!tbGCS.getValueAt(i,12).toString().equals(""))&&tbGCS.getValueAt(i,15).toString().equals("")){
+                if(tbGCS.getValueAt(i,0).toString().equals("true")&&(!nilaiGCS(tbGCS.getValueAt(i,10).toString()).equals(""))&&(!tbGCS.getValueAt(i,5).toString().equals(""))&&(!tbGCS.getValueAt(i,12).toString().equals(""))&&tbGCS.getValueAt(i,15).toString().equals("")){
                     try {
                         iddokter=cekViaSatuSehat.tampilIDParktisi(tbGCS.getValueAt(i,12).toString());
                         idpasien=cekViaSatuSehat.tampilIDPasien(tbGCS.getValueAt(i,5).toString());
@@ -2979,7 +2979,7 @@ public final class SatuSehatKirimObservationTTV extends javax.swing.JDialog {
                                         "\"effectiveDateTime\": \""+tbGCS.getValueAt(i,13).toString()+"T"+tbGCS.getValueAt(i,14).toString()+"+07:00\"," +
                                         "\"issued\": \""+tbGCS.getValueAt(i,13).toString()+"T"+tbGCS.getValueAt(i,14).toString()+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": "+tbGCS.getValueAt(i,10).toString().replaceAll(",",".")+"," +
+                                            "\"value\": "+nilaiGCS(tbGCS.getValueAt(i,10).toString())+"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"{score}\"" +
                                         "}" +
@@ -3723,7 +3723,7 @@ public final class SatuSehatKirimObservationTTV extends javax.swing.JDialog {
                                         "\"issued\": \""+tbNadi.getValueAt(i,13).toString()+"T"+tbNadi.getValueAt(i,14).toString()+"+07:00\"," +
                                         "\"valueQuantity\": {" +
                                             "\"value\": "+tbNadi.getValueAt(i,10).toString().replaceAll(",",".")+"," +
-                                            "\"unit\": \"breaths/minute\"," +
+                                            "\"unit\": \"beats/minute\"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"/min\"" +
                                         "}" +
@@ -3813,7 +3813,7 @@ public final class SatuSehatKirimObservationTTV extends javax.swing.JDialog {
             }
         }else if(TabRawat.getSelectedIndex()==4){
             for(i=0;i<tbGCS.getRowCount();i++){
-                if(tbGCS.getValueAt(i,0).toString().equals("true")&&(!tbGCS.getValueAt(i,5).toString().equals(""))&&(!tbGCS.getValueAt(i,12).toString().equals(""))&&(!tbGCS.getValueAt(i,15).toString().equals(""))){
+                if(tbGCS.getValueAt(i,0).toString().equals("true")&&(!nilaiGCS(tbGCS.getValueAt(i,10).toString()).equals(""))&&(!tbGCS.getValueAt(i,5).toString().equals(""))&&(!tbGCS.getValueAt(i,12).toString().equals(""))&&(!tbGCS.getValueAt(i,15).toString().equals(""))){
                     try {
                         iddokter=cekViaSatuSehat.tampilIDParktisi(tbGCS.getValueAt(i,12).toString());
                         idpasien=cekViaSatuSehat.tampilIDPasien(tbGCS.getValueAt(i,5).toString());
@@ -3860,7 +3860,7 @@ public final class SatuSehatKirimObservationTTV extends javax.swing.JDialog {
                                         "\"effectiveDateTime\": \""+tbGCS.getValueAt(i,13).toString()+"T"+tbGCS.getValueAt(i,14).toString()+"+07:00\"," +
                                         "\"issued\": \""+tbGCS.getValueAt(i,13).toString()+"T"+tbGCS.getValueAt(i,14).toString()+"+07:00\"," +
                                         "\"valueQuantity\": {" +
-                                            "\"value\": "+tbGCS.getValueAt(i,10).toString().replaceAll(",",".")+"," +
+                                            "\"value\": "+nilaiGCS(tbGCS.getValueAt(i,10).toString())+"," +
                                             "\"system\": \"http://unitsofmeasure.org\"," +
                                             "\"code\": \"{score}\"" +
                                         "}" +
@@ -5349,5 +5349,21 @@ public final class SatuSehatKirimObservationTTV extends javax.swing.JDialog {
     public void dispose() {
         executor.shutdownNow();
         super.dispose();
+    }
+
+    private String nilaiGCS(String gcs) {
+        String angka=gcs.replaceAll("[^0-9]","");
+        if(angka.matches("[1-4][1-5][1-6]")){
+            return ""+((angka.charAt(0)-'0')+(angka.charAt(1)-'0')+(angka.charAt(2)-'0'));
+        }
+        if(gcs.trim().matches("0?[3-9]|1[0-5]")){
+            return ""+Integer.parseInt(gcs.trim());
+        }
+        for(String bagian:gcs.split("[^0-9]+")){
+            if(bagian.matches("1[0-5]")){
+                return bagian;
+            }
+        }
+        return "";
     }
 }

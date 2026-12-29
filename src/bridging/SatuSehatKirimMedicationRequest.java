@@ -802,12 +802,12 @@ public final class SatuSehatKirimMedicationRequest extends javax.swing.JDialog {
                                             "{" +
                                                 "\"system\": \"http://sys-ids.kemkes.go.id/prescription/"+koneksiDB.IDSATUSEHAT()+"\"," +
                                                 "\"use\": \"official\"," +
-                                                "\"value\": \""+tbObat.getValueAt(i,25).toString()+"-"+tbObat.getValueAt(i,27).toString()+"\"" +
+                                                "\"value\": \""+tbObat.getValueAt(i,25).toString()+"\"" +
                                             "}," +
                                             "{" +
                                                 "\"system\": \"http://sys-ids.kemkes.go.id/prescription-item/"+koneksiDB.IDSATUSEHAT()+"\"," +
                                                 "\"use\": \"official\"," +
-                                                "\"value\": \""+tbObat.getValueAt(i,11).toString()+"\"" +
+                                                "\"value\": \""+tbObat.getValueAt(i,11).toString()+"-"+tbObat.getValueAt(i,27).toString()+"\"" +
                                             "}" +
                                         "]," +
                                         "\"status\": \"completed\"," +
@@ -1042,12 +1042,12 @@ public final class SatuSehatKirimMedicationRequest extends javax.swing.JDialog {
                                             "{" +
                                                 "\"system\": \"http://sys-ids.kemkes.go.id/prescription/"+koneksiDB.IDSATUSEHAT()+"\"," +
                                                 "\"use\": \"official\"," +
-                                                "\"value\": \""+tbObat.getValueAt(i,25).toString()+"-"+tbObat.getValueAt(i,27).toString()+"\"" +
+                                                "\"value\": \""+tbObat.getValueAt(i,25).toString()+"\"" +
                                             "}," +
                                             "{" +
                                                 "\"system\": \"http://sys-ids.kemkes.go.id/prescription-item/"+koneksiDB.IDSATUSEHAT()+"\"," +
                                                 "\"use\": \"official\"," +
-                                                "\"value\": \""+tbObat.getValueAt(i,11).toString()+"\"" +
+                                                "\"value\": \""+tbObat.getValueAt(i,11).toString()+"-"+tbObat.getValueAt(i,27).toString()+"\"" +
                                             "}" +
                                         "]," +
                                         "\"status\": \"completed\"," +

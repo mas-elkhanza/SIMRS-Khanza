@@ -60966,7 +60966,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbIGDPrimer.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbIGDPrimer.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueInteger\": " + tbIGDPrimer.getValueAt(i, 28).toString().replaceAll("[^0-9]", "") +
+                                        nilaiNyeri(tbIGDPrimer.getValueAt(i, 28).toString()) +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -62455,7 +62455,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbIGDSekunder.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbIGDSekunder.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueInteger\": " + tbIGDSekunder.getValueAt(i, 28).toString().replaceAll("[^0-9]", "") +
+                                        nilaiNyeri(tbIGDSekunder.getValueAt(i, 28).toString()) +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -66396,7 +66396,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbIGDPrimer.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbIGDPrimer.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueInteger\": " + tbIGDPrimer.getValueAt(i, 28).toString().replaceAll("[^0-9]", "") +
+                                        nilaiNyeri(tbIGDPrimer.getValueAt(i, 28).toString()) +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -67741,7 +67741,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbIGDSekunder.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbIGDSekunder.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueInteger\": " + tbIGDSekunder.getValueAt(i, 28).toString().replaceAll("[^0-9]", "") +
+                                        nilaiNyeri(tbIGDSekunder.getValueAt(i, 28).toString()) +
                                    "}";
                             System.out.println("URL : "+link+"/Observation/"+tbIGDSekunder.getValueAt(i,29).toString());
                             System.out.println("Request JSON : "+json);
@@ -71089,7 +71089,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //GCS
-                    if(tbAwalKeperawatanRalan.getValueAt(i,20).toString().equals("")&&!tbAwalKeperawatanRalan.getValueAt(i,19).toString().replaceAll("[^0-9]","").equals("")){
+                    if(tbAwalKeperawatanRalan.getValueAt(i,20).toString().equals("")&&!nilaiGCS(tbAwalKeperawatanRalan.getValueAt(i,19).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -71131,7 +71131,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanRalan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanRalan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueInteger\": " + tbAwalKeperawatanRalan.getValueAt(i,19).toString().replaceAll("[^0-9]","") +
+                                        "\"valueInteger\": " + nilaiGCS(tbAwalKeperawatanRalan.getValueAt(i,19).toString()) +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -73219,7 +73219,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanRalan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanRalan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueInteger\": " + tbAwalKeperawatanRalan.getValueAt(i,19).toString().replaceAll("[^0-9]","") +
+                                        "\"valueInteger\": " + nilaiGCS(tbAwalKeperawatanRalan.getValueAt(i,19).toString()) +
                                    "}";
                             System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanRalan.getValueAt(i,20).toString()+"");
                             System.out.println("Request JSON : "+json);
@@ -79113,7 +79113,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //GCS
-                    if(tbAwalKeperawatanBayi.getValueAt(i,20).toString().equals("")&&!tbAwalKeperawatanBayi.getValueAt(i,19).toString().replaceAll("[^0-9]","").equals("")){
+                    if(tbAwalKeperawatanBayi.getValueAt(i,20).toString().equals("")&&!nilaiGCS(tbAwalKeperawatanBayi.getValueAt(i,19).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -79155,7 +79155,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanBayi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanBayi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueInteger\": " + tbAwalKeperawatanBayi.getValueAt(i,19).toString().replaceAll("[^0-9]","") +
+                                        "\"valueInteger\": " + nilaiGCS(tbAwalKeperawatanBayi.getValueAt(i,19).toString()) +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -81587,7 +81587,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanBayi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanBayi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueInteger\": " + tbAwalKeperawatanBayi.getValueAt(i,19).toString().replaceAll("[^0-9]","") +
+                                        "\"valueInteger\": " + nilaiGCS(tbAwalKeperawatanBayi.getValueAt(i,19).toString()) +
                                    "}";
                             System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanBayi.getValueAt(i,20).toString()+"");
                             System.out.println("Request JSON : "+json);
@@ -83775,7 +83775,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //GCS
-                    if(tbAwalKeperawatanKandungan.getValueAt(i,20).toString().equals("")&&!tbAwalKeperawatanKandungan.getValueAt(i,19).toString().replaceAll("[^0-9]","").equals("")){
+                    if(tbAwalKeperawatanKandungan.getValueAt(i,20).toString().equals("")&&!nilaiGCS(tbAwalKeperawatanKandungan.getValueAt(i,19).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -83817,7 +83817,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanKandungan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanKandungan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueInteger\": " + tbAwalKeperawatanKandungan.getValueAt(i,19).toString().replaceAll("[^0-9]","") +
+                                        "\"valueInteger\": " + nilaiGCS(tbAwalKeperawatanKandungan.getValueAt(i,19).toString()) +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -86997,7 +86997,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanKandungan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanKandungan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueInteger\": " + tbAwalKeperawatanKandungan.getValueAt(i,19).toString().replaceAll("[^0-9]","") +
+                                        "\"valueInteger\": " + nilaiGCS(tbAwalKeperawatanKandungan.getValueAt(i,19).toString()) +
                                    "}";
                             System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanKandungan.getValueAt(i,20).toString()+"");
                             System.out.println("Request JSON : "+json);
@@ -90339,7 +90339,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //GCS
-                    if(tbAwalKeperawatanPsikiatri.getValueAt(i,70).toString().equals("")&&!tbAwalKeperawatanPsikiatri.getValueAt(i,69).toString().replaceAll("[^0-9]","").equals("")){
+                    if(tbAwalKeperawatanPsikiatri.getValueAt(i,70).toString().equals("")&&!nilaiGCS(tbAwalKeperawatanPsikiatri.getValueAt(i,69).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -90381,7 +90381,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanPsikiatri.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanPsikiatri.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueInteger\": " + tbAwalKeperawatanPsikiatri.getValueAt(i,69).toString().replaceAll("[^0-9]","") +
+                                        "\"valueInteger\": " + nilaiGCS(tbAwalKeperawatanPsikiatri.getValueAt(i,69).toString()) +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -92605,7 +92605,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanPsikiatri.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanPsikiatri.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueInteger\": " + tbAwalKeperawatanPsikiatri.getValueAt(i,69).toString().replaceAll("[^0-9]","") +
+                                        "\"valueInteger\": " + nilaiGCS(tbAwalKeperawatanPsikiatri.getValueAt(i,69).toString()) +
                                    "}";
                             System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanPsikiatri.getValueAt(i,70).toString()+"");
                             System.out.println("Request JSON : "+json);
@@ -94227,7 +94227,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //GCS
-                    if(tbAwalKeperawatanGeriatri.getValueAt(i,20).toString().equals("")&&!tbAwalKeperawatanGeriatri.getValueAt(i,19).toString().replaceAll("[^0-9]","").equals("")){
+                    if(tbAwalKeperawatanGeriatri.getValueAt(i,20).toString().equals("")&&!nilaiGCS(tbAwalKeperawatanGeriatri.getValueAt(i,19).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -94269,7 +94269,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanGeriatri.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanGeriatri.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueInteger\": " + tbAwalKeperawatanGeriatri.getValueAt(i,19).toString().replaceAll("[^0-9]","") +
+                                        "\"valueInteger\": " + nilaiGCS(tbAwalKeperawatanGeriatri.getValueAt(i,19).toString()) +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -96497,7 +96497,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanGeriatri.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanGeriatri.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueInteger\": " + tbAwalKeperawatanGeriatri.getValueAt(i,19).toString().replaceAll("[^0-9]","") +
+                                        "\"valueInteger\": " + nilaiGCS(tbAwalKeperawatanGeriatri.getValueAt(i,19).toString()) +
                                    "}";
                             System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanGeriatri.getValueAt(i,20).toString()+"");
                             System.out.println("Request JSON : "+json);
@@ -191550,7 +191550,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //GCS
-                    if(tbAwalKeperawatanRanap.getValueAt(i,50).toString().equals("")&&!tbAwalKeperawatanRanap.getValueAt(i,49).toString().replaceAll("[^0-9]","").equals("")){
+                    if(tbAwalKeperawatanRanap.getValueAt(i,50).toString().equals("")&&!nilaiGCS(tbAwalKeperawatanRanap.getValueAt(i,49).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -191592,7 +191592,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueInteger\": " + tbAwalKeperawatanRanap.getValueAt(i,49).toString().replaceAll("[^0-9]","") +
+                                        "\"valueInteger\": " + nilaiGCS(tbAwalKeperawatanRanap.getValueAt(i,49).toString()) +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -195482,7 +195482,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueInteger\": " + tbAwalKeperawatanRanap.getValueAt(i,49).toString().replaceAll("[^0-9]","") +
+                                        "\"valueInteger\": " + nilaiGCS(tbAwalKeperawatanRanap.getValueAt(i,49).toString()) +
                                    "}";
                             System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanRanap.getValueAt(i,50).toString()+"");
                             System.out.println("Request JSON : "+json);
@@ -199432,7 +199432,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //GCS
-                    if(tbAwalKeperawatanKandunganRanap.getValueAt(i,84).toString().equals("")&&!tbAwalKeperawatanKandunganRanap.getValueAt(i,83).toString().replaceAll("[^0-9]","").equals("")){
+                    if(tbAwalKeperawatanKandunganRanap.getValueAt(i,84).toString().equals("")&&!nilaiGCS(tbAwalKeperawatanKandunganRanap.getValueAt(i,83).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -199474,7 +199474,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanKandunganRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanKandunganRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueInteger\": " + tbAwalKeperawatanKandunganRanap.getValueAt(i,83).toString().replaceAll("[^0-9]","") +
+                                        "\"valueInteger\": " + nilaiGCS(tbAwalKeperawatanKandunganRanap.getValueAt(i,83).toString()) +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -203896,7 +203896,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanKandunganRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanKandunganRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueInteger\": " + tbAwalKeperawatanKandunganRanap.getValueAt(i,83).toString().replaceAll("[^0-9]","") +
+                                        "\"valueInteger\": " + nilaiGCS(tbAwalKeperawatanKandunganRanap.getValueAt(i,83).toString()) +
                                    "}";
                             System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanKandunganRanap.getValueAt(i,84).toString()+"");
                             System.out.println("Request JSON : "+json);
@@ -219044,7 +219044,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //GCS
-                    if(tbAwalKeperawatanRanapBayi.getValueAt(i,51).toString().equals("")&&!tbAwalKeperawatanRanapBayi.getValueAt(i,50).toString().replaceAll("[^0-9]","").equals("")){
+                    if(tbAwalKeperawatanRanapBayi.getValueAt(i,51).toString().equals("")&&!nilaiGCS(tbAwalKeperawatanRanapBayi.getValueAt(i,50).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -219086,7 +219086,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanRanapBayi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanRanapBayi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueInteger\": " + tbAwalKeperawatanRanapBayi.getValueAt(i,50).toString().replaceAll("[^0-9]","") +
+                                        "\"valueInteger\": " + nilaiGCS(tbAwalKeperawatanRanapBayi.getValueAt(i,50).toString()) +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -222708,7 +222708,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanRanapBayi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanRanapBayi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueInteger\": " + tbAwalKeperawatanRanapBayi.getValueAt(i,50).toString().replaceAll("[^0-9]","") +
+                                        "\"valueInteger\": " + nilaiGCS(tbAwalKeperawatanRanapBayi.getValueAt(i,50).toString()) +
                                    "}";
                             System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanRanapBayi.getValueAt(i,51).toString()+"");
                             System.out.println("Request JSON : "+json);
@@ -541208,5 +541208,28 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     public void dispose() {
         executor.shutdownNow();
         super.dispose();
+    }
+
+    private String nilaiGCS(String gcs) {
+        String angka=gcs.replaceAll("[^0-9]","");
+        if(angka.matches("[1-4][1-5][1-6]")){
+            return ""+((angka.charAt(0)-'0')+(angka.charAt(1)-'0')+(angka.charAt(2)-'0'));
+        }
+        if(gcs.trim().matches("0?[3-9]|1[0-5]")){
+            return ""+Integer.parseInt(gcs.trim());
+        }
+        for(String bagian:gcs.split("[^0-9]+")){
+            if(bagian.matches("1[0-5]")){
+                return bagian;
+            }
+        }
+        return "";
+    }
+
+    private String nilaiNyeri(String nyeri) {
+        if(nyeri.matches("[^0-9]*0*(10|[0-9])\\s*(/\\s*10)?[^0-9]*")){
+            return "\"valueInteger\": "+Integer.parseInt(nyeri.replaceAll("/\\s*10","").replaceAll("[^0-9]",""));
+        }
+        return "\"valueString\": \""+(nyeri.trim().equals("")?"-":nyeri).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"";
     }
 }
