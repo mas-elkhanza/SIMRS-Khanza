@@ -434,7 +434,8 @@
                                 );
                                 http_response_code(201);
                             }else{
-                                if(empty(cekpasien(validTeks4($decode['nik'],20),validTeks4($decode['nomorkartu'],20)))){ 
+                                $datapeserta = cekpasien(validTeks4($decode['nik'],20),validTeks4($decode['nomorkartu'],20));
+                                if(empty($datapeserta)){ 
                                     /* Silahkan aktifkan ini jika tidak ingin BPJS bisa menginsert data pasien baru
                                      * $response = array(
                                         'metadata' => array(
@@ -491,7 +492,6 @@
                                             }else{
                                                 $sisakuota=getOne2("select count(reg_periksa.no_rawat) from reg_periksa where reg_periksa.kd_poli='$kdpoli' and reg_periksa.kd_dokter='$kddokter' and reg_periksa.tgl_registrasi='".validTeks4($decode['tanggalperiksa'],20)."' and reg_periksa.stts<>'Batal'");
                                                 if ($sisakuota < $jadwal['kuota']) {
-                                                    $datapeserta     = cekpasien(validTeks4($decode['nik'],20),validTeks4($decode['nomorkartu'],20));
                                                     $noReg           = noRegPoli($kdpoli,$kddokter,validTeks4($decode['tanggalperiksa'],20));
                                                     $max             = getOne2("select ifnull(MAX(CONVERT(RIGHT(no_rawat,6),signed)),0)+1 from reg_periksa where tgl_registrasi='".validTeks4($decode['tanggalperiksa'],20)."'");
                                                     $no_rawat        = str_replace("-","/",validTeks4($decode['tanggalperiksa'],20)."/").sprintf("%06s", $max);

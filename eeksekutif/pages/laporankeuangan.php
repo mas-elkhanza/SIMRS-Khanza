@@ -1,4 +1,9 @@
 <?php
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
+        exit(header("Location:../index.php"));
+    }
+?>
+<?php
     function bacaRekening($kdRekParent, $isRoot, $tipe, $balanceFilter, $formula, $indent, &$totalAccum, &$daftarAnak, &$daftarRootByTipe, &$petaSaldoAwal, &$petaDebet, &$petaKredit) {
         $daftar = $isRoot
             ? (isset($daftarRootByTipe[$tipe]) ? $daftarRootByTipe[$tipe] : [])

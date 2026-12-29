@@ -1,4 +1,9 @@
 <?php
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
+        exit(header("Location:../index.php"));
+    }
+?>
+<?php
     $namaBulan = ["01"=>"Januari","02"=>"Februari","03"=>"Maret","04"=>"April","05"=>"Mei","06"=>"Juni","07"=>"Juli","08"=>"Agustus","09"=>"September","10"=>"Oktober","11"=>"November","12"=>"Desember"];
 
     function bacaSaldoBulan($kdRekParent, $isRoot, $indent, $tahuncari, $namaBulan, &$daftarRoot, &$daftarAnak, &$petaSaldoAwal, &$petaDebetKredit) {

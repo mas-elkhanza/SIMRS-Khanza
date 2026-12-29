@@ -1,4 +1,9 @@
 <?php
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
+        exit(header("Location:../index.php"));
+    }
+?>
+<?php
     if(!function_exists('pbrAngka')){
         function pbrAngka($sql){
             $rs = bukaquery($sql);

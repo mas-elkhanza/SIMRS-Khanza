@@ -1,3 +1,8 @@
+<?php
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
+        exit(header("Location:../index.php"));
+    }
+?>
 <?php 
     if(isset($_SESSION["ses_eksekutif"])){
         $halaman    = isset($_GET["hal"])?$_GET["hal"]:NULL;

@@ -1,4 +1,9 @@
 <?php
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
+        exit(header("Location:../index.php"));
+    }
+?>
+<?php
     $ringkasanDaftar = mysqli_fetch_array(bukaquery(
         "SELECT COUNT(*) AS total,".
         "SUM(CASE WHEN status_lanjut='Ralan' THEN 1 ELSE 0 END) AS ralan,".

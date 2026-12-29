@@ -1,4 +1,9 @@
 <?php
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
+        exit(header("Location:../index.php"));
+    }
+?>
+<?php
     $tahunsekarang = date("Y");
     $tahuncari     = $tahunsekarang;
     if(isset($_POST["BtnCari"])){
