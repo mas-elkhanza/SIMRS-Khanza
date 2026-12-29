@@ -606,7 +606,7 @@ public final class SatuSehatMapingPenjab extends javax.swing.JDialog {
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
         if(KdPj.getText().trim().equals("")||NmPj.getText().trim().equals("")){
-            Valid.textKosong(btnPj,"Penjab");
+            Valid.textKosong(btnPj,"Jenis Bayar");
         }else if(IdOrg.getText().trim().equals("")){
             Valid.textKosong(IdOrg,"ID Organization");
         }else if(NmOrg.getText().trim().equals("")){
@@ -648,7 +648,7 @@ public final class SatuSehatMapingPenjab extends javax.swing.JDialog {
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
         if(KdPj.getText().trim().equals("")||NmPj.getText().trim().equals("")){
-            Valid.textKosong(btnPj,"Penjab");
+            Valid.textKosong(btnPj,"Jenis Bayar");
         }else{
             if(tbPj.getSelectedRow()>-1){
                 if(Sequel.meghapustf("satu_sehat_mapping_penjab","kd_pj",tbPj.getValueAt(tbPj.getSelectedRow(),0).toString())==true){
@@ -670,7 +670,7 @@ public final class SatuSehatMapingPenjab extends javax.swing.JDialog {
 
     private void BtnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnEditActionPerformed
         if(KdPj.getText().trim().equals("")||NmPj.getText().trim().equals("")){
-            Valid.textKosong(btnPj,"Penjab");
+            Valid.textKosong(btnPj,"Jenis Bayar");
         }else if(IdOrg.getText().trim().equals("")){
             Valid.textKosong(IdOrg,"ID Organization");
         }else if(NmOrg.getText().trim().equals("")){
