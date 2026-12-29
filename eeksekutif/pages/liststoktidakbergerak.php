@@ -56,7 +56,7 @@
                             "left join (".
                                 "select gudangbarang.kode_brng,sum(gudangbarang.stok) as stoksaatini from gudangbarang inner join bangsal on gudangbarang.kd_bangsal=bangsal.kd_bangsal where bangsal.status='1' and gudangbarang.no_batch='' and gudangbarang.no_faktur='' group by gudangbarang.kode_brng".
                             ") as stok on databarang.kode_brng=stok.kode_brng ".
-                            "where databarang.status='1' and databarang.kode_brng not in (select riwayat_barang_medis.kode_brng from riwayat_barang_medis where riwayat_barang_medis.posisi<>'Opname' and riwayat_barang_medis.tanggal between SUBDATE(current_date(), INTERVAL ".$periode." MONTH) and current_date()) ".
+                            "where databarang.status='1' and not exists (select riwayat_barang_medis.kode_brng from riwayat_barang_medis where riwayat_barang_medis.kode_brng=databarang.kode_brng and riwayat_barang_medis.posisi<>'Opname' and riwayat_barang_medis.tanggal between SUBDATE(current_date(), INTERVAL ".$periode." MONTH) and current_date()) ".
                             "and IFNULL(stok.stoksaatini,0)>0 order by databarang.nama_brng asc"
                         );
                         while($rsqueryStokMati = mysqli_fetch_array($queryStokMati)) {

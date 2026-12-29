@@ -79,7 +79,7 @@
                                             $no                   = 1;
                                             $totalCaraBayarMasuk  = 0;
                                             $dataCaraBayarMasuk   = [];
-                                            $querycarabayarmasuk  = bukaquery("select penjab.png_jawab,count(distinct kamar_inap.no_rawat) as jumlah from kamar_inap inner join reg_periksa on kamar_inap.no_rawat=reg_periksa.no_rawat inner join penjab on reg_periksa.kd_pj=penjab.kd_pj where kamar_inap.stts_pulang<>'Pindah Kamar' and date(kamar_inap.tgl_masuk) between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by penjab.kd_pj order by jumlah desc");
+                                            $querycarabayarmasuk  = bukaquery("select penjab.png_jawab,count(distinct kamar_inap.no_rawat) as jumlah from kamar_inap inner join reg_periksa on kamar_inap.no_rawat=reg_periksa.no_rawat inner join penjab on reg_periksa.kd_pj=penjab.kd_pj where kamar_inap.stts_pulang<>'Pindah Kamar' and kamar_inap.tgl_masuk between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by penjab.kd_pj order by jumlah desc");
                                             while($rsquerycarabayarmasuk = mysqli_fetch_array($querycarabayarmasuk)) {
                                                 $totalCaraBayarMasuk += $rsquerycarabayarmasuk["jumlah"];
                                                 $dataCaraBayarMasuk[] = [
@@ -127,7 +127,7 @@
                                             $no                 = 1;
                                             $totalBangsalMasuk  = 0;
                                             $dataBangsalMasuk   = [];
-                                            $querybangsalmasuk  = bukaquery("select bangsal.nm_bangsal,count(distinct kamar_inap.no_rawat) as jumlah from kamar_inap inner join kamar on kamar_inap.kd_kamar=kamar.kd_kamar inner join bangsal on kamar.kd_bangsal=bangsal.kd_bangsal where kamar_inap.stts_pulang<>'Pindah Kamar' and date(kamar_inap.tgl_masuk) between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by bangsal.kd_bangsal order by jumlah desc");
+                                            $querybangsalmasuk  = bukaquery("select bangsal.nm_bangsal,count(distinct kamar_inap.no_rawat) as jumlah from kamar_inap inner join kamar on kamar_inap.kd_kamar=kamar.kd_kamar inner join bangsal on kamar.kd_bangsal=bangsal.kd_bangsal where kamar_inap.stts_pulang<>'Pindah Kamar' and kamar_inap.tgl_masuk between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by bangsal.kd_bangsal order by jumlah desc");
                                             while($rsquerybangsalmasuk = mysqli_fetch_array($querybangsalmasuk)) {
                                                 $totalBangsalMasuk += $rsquerybangsalmasuk["jumlah"];
                                                 $dataBangsalMasuk[] = [
@@ -175,7 +175,7 @@
                                             $no               = 1;
                                             $totalKelasMasuk  = 0;
                                             $dataKelasMasuk   = [];
-                                            $querykelasmasuk  = bukaquery("select kamar.kelas,count(distinct kamar_inap.no_rawat) as jumlah from kamar_inap inner join kamar on kamar_inap.kd_kamar=kamar.kd_kamar where kamar_inap.stts_pulang<>'Pindah Kamar' and date(kamar_inap.tgl_masuk) between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by kamar.kelas order by jumlah desc");
+                                            $querykelasmasuk  = bukaquery("select kamar.kelas,count(distinct kamar_inap.no_rawat) as jumlah from kamar_inap inner join kamar on kamar_inap.kd_kamar=kamar.kd_kamar where kamar_inap.stts_pulang<>'Pindah Kamar' and kamar_inap.tgl_masuk between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by kamar.kelas order by jumlah desc");
                                             while($rsquerykelasmasuk = mysqli_fetch_array($querykelasmasuk)) {
                                                 $totalKelasMasuk += $rsquerykelasmasuk["jumlah"];
                                                 $dataKelasMasuk[] = [
@@ -223,7 +223,7 @@
                                             $no                  = 1;
                                             $totalAsalPoliMasuk  = 0;
                                             $dataAsalPoliMasuk   = [];
-                                            $queryasalpolimasuk  = bukaquery("select poliklinik.nm_poli,count(distinct kamar_inap.no_rawat) as jumlah from kamar_inap inner join reg_periksa on kamar_inap.no_rawat=reg_periksa.no_rawat inner join poliklinik on reg_periksa.kd_poli=poliklinik.kd_poli where kamar_inap.stts_pulang<>'Pindah Kamar' and date(kamar_inap.tgl_masuk) between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by poliklinik.kd_poli order by jumlah desc");
+                                            $queryasalpolimasuk  = bukaquery("select poliklinik.nm_poli,count(distinct kamar_inap.no_rawat) as jumlah from kamar_inap inner join reg_periksa on kamar_inap.no_rawat=reg_periksa.no_rawat inner join poliklinik on reg_periksa.kd_poli=poliklinik.kd_poli where kamar_inap.stts_pulang<>'Pindah Kamar' and kamar_inap.tgl_masuk between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by poliklinik.kd_poli order by jumlah desc");
                                             while($rsqueryasalpolimasuk = mysqli_fetch_array($queryasalpolimasuk)) {
                                                 $totalAsalPoliMasuk += $rsqueryasalpolimasuk["jumlah"];
                                                 $dataAsalPoliMasuk[] = [
@@ -271,7 +271,7 @@
                                             $no                    = 1;
                                             $totalAsalDokterMasuk  = 0;
                                             $dataAsalDokterMasuk   = [];
-                                            $queryasaldoktermasuk  = bukaquery("select dokter.nm_dokter,count(distinct kamar_inap.no_rawat) as jumlah from kamar_inap inner join reg_periksa on kamar_inap.no_rawat=reg_periksa.no_rawat inner join dokter on reg_periksa.kd_dokter=dokter.kd_dokter where kamar_inap.stts_pulang<>'Pindah Kamar' and date(kamar_inap.tgl_masuk) between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by dokter.kd_dokter order by jumlah desc");
+                                            $queryasaldoktermasuk  = bukaquery("select dokter.nm_dokter,count(distinct kamar_inap.no_rawat) as jumlah from kamar_inap inner join reg_periksa on kamar_inap.no_rawat=reg_periksa.no_rawat inner join dokter on reg_periksa.kd_dokter=dokter.kd_dokter where kamar_inap.stts_pulang<>'Pindah Kamar' and kamar_inap.tgl_masuk between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by dokter.kd_dokter order by jumlah desc");
                                             while($rsqueryasaldoktermasuk = mysqli_fetch_array($queryasaldoktermasuk)) {
                                                 $totalAsalDokterMasuk += $rsqueryasaldoktermasuk["jumlah"];
                                                 $dataAsalDokterMasuk[] = [
@@ -319,7 +319,7 @@
                                             $no                       = 1;
                                             $totalStatusPulangMasuk   = 0;
                                             $dataStatusPulangMasuk    = [];
-                                            $querystatuspulangmasuk   = bukaquery("select kamar_inap.stts_pulang,count(distinct kamar_inap.no_rawat) as jumlah from kamar_inap where kamar_inap.stts_pulang<>'Pindah Kamar' and kamar_inap.tgl_keluar<>'0000-00-00' and date(kamar_inap.tgl_masuk) between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by kamar_inap.stts_pulang order by jumlah desc");
+                                            $querystatuspulangmasuk   = bukaquery("select kamar_inap.stts_pulang,count(distinct kamar_inap.no_rawat) as jumlah from kamar_inap where kamar_inap.stts_pulang<>'Pindah Kamar' and kamar_inap.tgl_keluar<>'0000-00-00' and kamar_inap.tgl_masuk between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by kamar_inap.stts_pulang order by jumlah desc");
                                             while($rsquerystatuspulangmasuk = mysqli_fetch_array($querystatuspulangmasuk)) {
                                                 $totalStatusPulangMasuk += $rsquerystatuspulangmasuk["jumlah"];
                                                 $dataStatusPulangMasuk[] = [
@@ -369,7 +369,7 @@
                                             $totalTanggalMasuk  = 0;
                                             $dataTanggalMasuk   = [];
                                             $tickTanggalMasuk   = [];
-                                            $querytanggalmasuk  = bukaquery("select date_format(kamar_inap.tgl_masuk,'%d-%m-%Y') as tanggal,count(distinct kamar_inap.no_rawat) as jumlah from kamar_inap where kamar_inap.stts_pulang<>'Pindah Kamar' and date(kamar_inap.tgl_masuk) between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by date(kamar_inap.tgl_masuk) order by date(kamar_inap.tgl_masuk) asc");
+                                            $querytanggalmasuk  = bukaquery("select date_format(kamar_inap.tgl_masuk,'%d-%m-%Y') as tanggal,count(distinct kamar_inap.no_rawat) as jumlah from kamar_inap where kamar_inap.stts_pulang<>'Pindah Kamar' and kamar_inap.tgl_masuk between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by date(kamar_inap.tgl_masuk) order by date(kamar_inap.tgl_masuk) asc");
                                             while($rsquerytanggalmasuk = mysqli_fetch_array($querytanggalmasuk)) {
                                                 $totalTanggalMasuk += $rsquerytanggalmasuk["jumlah"];
                                                 $dataTanggalMasuk[] = [$indexTanggalMasuk, (int)$rsquerytanggalmasuk["jumlah"]];
@@ -420,7 +420,7 @@
                                             $totalBulanMasuk  = 0;
                                             $dataBulanMasuk   = [];
                                             $tickBulanMasuk   = [];
-                                            $querybulanmasuk  = bukaquery("select date_format(kamar_inap.tgl_masuk,'%m-%Y') as bulan,count(distinct kamar_inap.no_rawat) as jumlah from kamar_inap where kamar_inap.stts_pulang<>'Pindah Kamar' and date(kamar_inap.tgl_masuk) between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by date_format(kamar_inap.tgl_masuk,'%Y-%m') order by date_format(kamar_inap.tgl_masuk,'%Y-%m') asc");
+                                            $querybulanmasuk  = bukaquery("select date_format(kamar_inap.tgl_masuk,'%m-%Y') as bulan,count(distinct kamar_inap.no_rawat) as jumlah from kamar_inap where kamar_inap.stts_pulang<>'Pindah Kamar' and kamar_inap.tgl_masuk between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by date_format(kamar_inap.tgl_masuk,'%Y-%m') order by date_format(kamar_inap.tgl_masuk,'%Y-%m') asc");
                                             while($rsquerybulanmasuk = mysqli_fetch_array($querybulanmasuk)) {
                                                 $totalBulanMasuk += $rsquerybulanmasuk["jumlah"];
                                                 $dataBulanMasuk[] = [$indexBulanMasuk, (int)$rsquerybulanmasuk["jumlah"]];
@@ -471,7 +471,7 @@
                                             $totalTanggalBaruMasuk  = 0;
                                             $dataTanggalBaruMasuk   = [];
                                             $tickTanggalBaruMasuk   = [];
-                                            $querytanggalbarumasuk  = bukaquery("select date_format(kamar_inap.tgl_masuk,'%d-%m-%Y') as tanggal,count(distinct kamar_inap.no_rawat) as jumlah from kamar_inap inner join reg_periksa on kamar_inap.no_rawat=reg_periksa.no_rawat where kamar_inap.stts_pulang<>'Pindah Kamar' and reg_periksa.stts_daftar='Baru' and date(kamar_inap.tgl_masuk) between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by date(kamar_inap.tgl_masuk) order by date(kamar_inap.tgl_masuk) asc");
+                                            $querytanggalbarumasuk  = bukaquery("select date_format(kamar_inap.tgl_masuk,'%d-%m-%Y') as tanggal,count(distinct kamar_inap.no_rawat) as jumlah from kamar_inap inner join reg_periksa on kamar_inap.no_rawat=reg_periksa.no_rawat where kamar_inap.stts_pulang<>'Pindah Kamar' and reg_periksa.stts_daftar='Baru' and kamar_inap.tgl_masuk between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by date(kamar_inap.tgl_masuk) order by date(kamar_inap.tgl_masuk) asc");
                                             while($rsquerytanggalbarumasuk = mysqli_fetch_array($querytanggalbarumasuk)) {
                                                 $totalTanggalBaruMasuk += $rsquerytanggalbarumasuk["jumlah"];
                                                 $dataTanggalBaruMasuk[] = [$indexTanggalBaruMasuk, (int)$rsquerytanggalbarumasuk["jumlah"]];
@@ -522,7 +522,7 @@
                                             $totalBulanBaruMasuk  = 0;
                                             $dataBulanBaruMasuk   = [];
                                             $tickBulanBaruMasuk   = [];
-                                            $querybulanbarumasuk  = bukaquery("select date_format(kamar_inap.tgl_masuk,'%m-%Y') as bulan,count(distinct kamar_inap.no_rawat) as jumlah from kamar_inap inner join reg_periksa on kamar_inap.no_rawat=reg_periksa.no_rawat where kamar_inap.stts_pulang<>'Pindah Kamar' and reg_periksa.stts_daftar='Baru' and date(kamar_inap.tgl_masuk) between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by date_format(kamar_inap.tgl_masuk,'%Y-%m') order by date_format(kamar_inap.tgl_masuk,'%Y-%m') asc");
+                                            $querybulanbarumasuk  = bukaquery("select date_format(kamar_inap.tgl_masuk,'%m-%Y') as bulan,count(distinct kamar_inap.no_rawat) as jumlah from kamar_inap inner join reg_periksa on kamar_inap.no_rawat=reg_periksa.no_rawat where kamar_inap.stts_pulang<>'Pindah Kamar' and reg_periksa.stts_daftar='Baru' and kamar_inap.tgl_masuk between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by date_format(kamar_inap.tgl_masuk,'%Y-%m') order by date_format(kamar_inap.tgl_masuk,'%Y-%m') asc");
                                             while($rsquerybulanbarumasuk = mysqli_fetch_array($querybulanbarumasuk)) {
                                                 $totalBulanBaruMasuk += $rsquerybulanbarumasuk["jumlah"];
                                                 $dataBulanBaruMasuk[] = [$indexBulanBaruMasuk, (int)$rsquerybulanbarumasuk["jumlah"]];
@@ -573,7 +573,7 @@
                                             $totalTanggalLamaMasuk  = 0;
                                             $dataTanggalLamaMasuk   = [];
                                             $tickTanggalLamaMasuk   = [];
-                                            $querytanggallamamasuk  = bukaquery("select date_format(kamar_inap.tgl_masuk,'%d-%m-%Y') as tanggal,count(distinct kamar_inap.no_rawat) as jumlah from kamar_inap inner join reg_periksa on kamar_inap.no_rawat=reg_periksa.no_rawat where kamar_inap.stts_pulang<>'Pindah Kamar' and reg_periksa.stts_daftar='Lama' and date(kamar_inap.tgl_masuk) between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by date(kamar_inap.tgl_masuk) order by date(kamar_inap.tgl_masuk) asc");
+                                            $querytanggallamamasuk  = bukaquery("select date_format(kamar_inap.tgl_masuk,'%d-%m-%Y') as tanggal,count(distinct kamar_inap.no_rawat) as jumlah from kamar_inap inner join reg_periksa on kamar_inap.no_rawat=reg_periksa.no_rawat where kamar_inap.stts_pulang<>'Pindah Kamar' and reg_periksa.stts_daftar='Lama' and kamar_inap.tgl_masuk between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by date(kamar_inap.tgl_masuk) order by date(kamar_inap.tgl_masuk) asc");
                                             while($rsquerytanggallamamasuk = mysqli_fetch_array($querytanggallamamasuk)) {
                                                 $totalTanggalLamaMasuk += $rsquerytanggallamamasuk["jumlah"];
                                                 $dataTanggalLamaMasuk[] = [$indexTanggalLamaMasuk, (int)$rsquerytanggallamamasuk["jumlah"]];
@@ -624,7 +624,7 @@
                                             $totalBulanLamaMasuk  = 0;
                                             $dataBulanLamaMasuk   = [];
                                             $tickBulanLamaMasuk   = [];
-                                            $querybulanlamamasuk  = bukaquery("select date_format(kamar_inap.tgl_masuk,'%m-%Y') as bulan,count(distinct kamar_inap.no_rawat) as jumlah from kamar_inap inner join reg_periksa on kamar_inap.no_rawat=reg_periksa.no_rawat where kamar_inap.stts_pulang<>'Pindah Kamar' and reg_periksa.stts_daftar='Lama' and date(kamar_inap.tgl_masuk) between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by date_format(kamar_inap.tgl_masuk,'%Y-%m') order by date_format(kamar_inap.tgl_masuk,'%Y-%m') asc");
+                                            $querybulanlamamasuk  = bukaquery("select date_format(kamar_inap.tgl_masuk,'%m-%Y') as bulan,count(distinct kamar_inap.no_rawat) as jumlah from kamar_inap inner join reg_periksa on kamar_inap.no_rawat=reg_periksa.no_rawat where kamar_inap.stts_pulang<>'Pindah Kamar' and reg_periksa.stts_daftar='Lama' and kamar_inap.tgl_masuk between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by date_format(kamar_inap.tgl_masuk,'%Y-%m') order by date_format(kamar_inap.tgl_masuk,'%Y-%m') asc");
                                             while($rsquerybulanlamamasuk = mysqli_fetch_array($querybulanlamamasuk)) {
                                                 $totalBulanLamaMasuk += $rsquerybulanlamamasuk["jumlah"];
                                                 $dataBulanLamaMasuk[] = [$indexBulanLamaMasuk, (int)$rsquerybulanlamamasuk["jumlah"]];
@@ -674,7 +674,7 @@
                                             $no                    = 1;
                                             $totalCaraBayarPulang  = 0;
                                             $dataCaraBayarPulang   = [];
-                                            $querycarabayarpulang  = bukaquery("select penjab.png_jawab,count(distinct kamar_inap.no_rawat) as jumlah from kamar_inap inner join reg_periksa on kamar_inap.no_rawat=reg_periksa.no_rawat inner join penjab on reg_periksa.kd_pj=penjab.kd_pj where kamar_inap.stts_pulang<>'Pindah Kamar' and kamar_inap.tgl_keluar<>'0000-00-00' and date(kamar_inap.tgl_keluar) between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by penjab.kd_pj order by jumlah desc");
+                                            $querycarabayarpulang  = bukaquery("select penjab.png_jawab,count(distinct kamar_inap.no_rawat) as jumlah from kamar_inap inner join reg_periksa on kamar_inap.no_rawat=reg_periksa.no_rawat inner join penjab on reg_periksa.kd_pj=penjab.kd_pj where kamar_inap.stts_pulang<>'Pindah Kamar' and kamar_inap.tgl_keluar<>'0000-00-00' and kamar_inap.tgl_keluar between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by penjab.kd_pj order by jumlah desc");
                                             while($rsquerycarabayarpulang = mysqli_fetch_array($querycarabayarpulang)) {
                                                 $totalCaraBayarPulang += $rsquerycarabayarpulang["jumlah"];
                                                 $dataCaraBayarPulang[] = [
@@ -722,7 +722,7 @@
                                             $no                  = 1;
                                             $totalBangsalPulang  = 0;
                                             $dataBangsalPulang   = [];
-                                            $querybangsalpulang  = bukaquery("select bangsal.nm_bangsal,count(distinct kamar_inap.no_rawat) as jumlah from kamar_inap inner join kamar on kamar_inap.kd_kamar=kamar.kd_kamar inner join bangsal on kamar.kd_bangsal=bangsal.kd_bangsal where kamar_inap.stts_pulang<>'Pindah Kamar' and kamar_inap.tgl_keluar<>'0000-00-00' and date(kamar_inap.tgl_keluar) between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by bangsal.kd_bangsal order by jumlah desc");
+                                            $querybangsalpulang  = bukaquery("select bangsal.nm_bangsal,count(distinct kamar_inap.no_rawat) as jumlah from kamar_inap inner join kamar on kamar_inap.kd_kamar=kamar.kd_kamar inner join bangsal on kamar.kd_bangsal=bangsal.kd_bangsal where kamar_inap.stts_pulang<>'Pindah Kamar' and kamar_inap.tgl_keluar<>'0000-00-00' and kamar_inap.tgl_keluar between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by bangsal.kd_bangsal order by jumlah desc");
                                             while($rsquerybangsalpulang = mysqli_fetch_array($querybangsalpulang)) {
                                                 $totalBangsalPulang += $rsquerybangsalpulang["jumlah"];
                                                 $dataBangsalPulang[] = [
@@ -770,7 +770,7 @@
                                             $no                = 1;
                                             $totalKelasPulang  = 0;
                                             $dataKelasPulang   = [];
-                                            $querykelaspulang  = bukaquery("select kamar.kelas,count(distinct kamar_inap.no_rawat) as jumlah from kamar_inap inner join kamar on kamar_inap.kd_kamar=kamar.kd_kamar where kamar_inap.stts_pulang<>'Pindah Kamar' and kamar_inap.tgl_keluar<>'0000-00-00' and date(kamar_inap.tgl_keluar) between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by kamar.kelas order by jumlah desc");
+                                            $querykelaspulang  = bukaquery("select kamar.kelas,count(distinct kamar_inap.no_rawat) as jumlah from kamar_inap inner join kamar on kamar_inap.kd_kamar=kamar.kd_kamar where kamar_inap.stts_pulang<>'Pindah Kamar' and kamar_inap.tgl_keluar<>'0000-00-00' and kamar_inap.tgl_keluar between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by kamar.kelas order by jumlah desc");
                                             while($rsquerykelaspulang = mysqli_fetch_array($querykelaspulang)) {
                                                 $totalKelasPulang += $rsquerykelaspulang["jumlah"];
                                                 $dataKelasPulang[] = [
@@ -818,7 +818,7 @@
                                             $no                   = 1;
                                             $totalAsalPoliPulang  = 0;
                                             $dataAsalPoliPulang   = [];
-                                            $queryasalpolipulang  = bukaquery("select poliklinik.nm_poli,count(distinct kamar_inap.no_rawat) as jumlah from kamar_inap inner join reg_periksa on kamar_inap.no_rawat=reg_periksa.no_rawat inner join poliklinik on reg_periksa.kd_poli=poliklinik.kd_poli where kamar_inap.stts_pulang<>'Pindah Kamar' and kamar_inap.tgl_keluar<>'0000-00-00' and date(kamar_inap.tgl_keluar) between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by poliklinik.kd_poli order by jumlah desc");
+                                            $queryasalpolipulang  = bukaquery("select poliklinik.nm_poli,count(distinct kamar_inap.no_rawat) as jumlah from kamar_inap inner join reg_periksa on kamar_inap.no_rawat=reg_periksa.no_rawat inner join poliklinik on reg_periksa.kd_poli=poliklinik.kd_poli where kamar_inap.stts_pulang<>'Pindah Kamar' and kamar_inap.tgl_keluar<>'0000-00-00' and kamar_inap.tgl_keluar between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by poliklinik.kd_poli order by jumlah desc");
                                             while($rsqueryasalpolipulang = mysqli_fetch_array($queryasalpolipulang)) {
                                                 $totalAsalPoliPulang += $rsqueryasalpolipulang["jumlah"];
                                                 $dataAsalPoliPulang[] = [
@@ -866,7 +866,7 @@
                                             $no                      = 1;
                                             $totalAsalDokterPulang  = 0;
                                             $dataAsalDokterPulang   = [];
-                                            $queryasaldokterpulang  = bukaquery("select dokter.nm_dokter,count(distinct kamar_inap.no_rawat) as jumlah from kamar_inap inner join reg_periksa on kamar_inap.no_rawat=reg_periksa.no_rawat inner join dokter on reg_periksa.kd_dokter=dokter.kd_dokter where kamar_inap.stts_pulang<>'Pindah Kamar' and kamar_inap.tgl_keluar<>'0000-00-00' and date(kamar_inap.tgl_keluar) between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by dokter.kd_dokter order by jumlah desc");
+                                            $queryasaldokterpulang  = bukaquery("select dokter.nm_dokter,count(distinct kamar_inap.no_rawat) as jumlah from kamar_inap inner join reg_periksa on kamar_inap.no_rawat=reg_periksa.no_rawat inner join dokter on reg_periksa.kd_dokter=dokter.kd_dokter where kamar_inap.stts_pulang<>'Pindah Kamar' and kamar_inap.tgl_keluar<>'0000-00-00' and kamar_inap.tgl_keluar between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by dokter.kd_dokter order by jumlah desc");
                                             while($rsqueryasaldokterpulang = mysqli_fetch_array($queryasaldokterpulang)) {
                                                 $totalAsalDokterPulang += $rsqueryasaldokterpulang["jumlah"];
                                                 $dataAsalDokterPulang[] = [
@@ -914,7 +914,7 @@
                                             $no                     = 1;
                                             $totalStatusPulang      = 0;
                                             $dataStatusPulang       = [];
-                                            $querystatuspulang      = bukaquery("select kamar_inap.stts_pulang,count(distinct kamar_inap.no_rawat) as jumlah from kamar_inap where kamar_inap.stts_pulang<>'Pindah Kamar' and kamar_inap.tgl_keluar<>'0000-00-00' and date(kamar_inap.tgl_keluar) between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by kamar_inap.stts_pulang order by jumlah desc");
+                                            $querystatuspulang      = bukaquery("select kamar_inap.stts_pulang,count(distinct kamar_inap.no_rawat) as jumlah from kamar_inap where kamar_inap.stts_pulang<>'Pindah Kamar' and kamar_inap.tgl_keluar<>'0000-00-00' and kamar_inap.tgl_keluar between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by kamar_inap.stts_pulang order by jumlah desc");
                                             while($rsquerystatuspulang = mysqli_fetch_array($querystatuspulang)) {
                                                 $totalStatusPulang += $rsquerystatuspulang["jumlah"];
                                                 $dataStatusPulang[] = [
@@ -964,7 +964,7 @@
                                             $totalTanggalPulang  = 0;
                                             $dataTanggalPulang   = [];
                                             $tickTanggalPulang   = [];
-                                            $querytanggalpulang  = bukaquery("select date_format(kamar_inap.tgl_keluar,'%d-%m-%Y') as tanggal,count(distinct kamar_inap.no_rawat) as jumlah from kamar_inap where kamar_inap.stts_pulang<>'Pindah Kamar' and kamar_inap.tgl_keluar<>'0000-00-00' and date(kamar_inap.tgl_keluar) between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by date(kamar_inap.tgl_keluar) order by date(kamar_inap.tgl_keluar) asc");
+                                            $querytanggalpulang  = bukaquery("select date_format(kamar_inap.tgl_keluar,'%d-%m-%Y') as tanggal,count(distinct kamar_inap.no_rawat) as jumlah from kamar_inap where kamar_inap.stts_pulang<>'Pindah Kamar' and kamar_inap.tgl_keluar<>'0000-00-00' and kamar_inap.tgl_keluar between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by date(kamar_inap.tgl_keluar) order by date(kamar_inap.tgl_keluar) asc");
                                             while($rsquerytanggalpulang = mysqli_fetch_array($querytanggalpulang)) {
                                                 $totalTanggalPulang += $rsquerytanggalpulang["jumlah"];
                                                 $dataTanggalPulang[] = [$indexTanggalPulang, (int)$rsquerytanggalpulang["jumlah"]];
@@ -1015,7 +1015,7 @@
                                             $totalBulanPulang  = 0;
                                             $dataBulanPulang   = [];
                                             $tickBulanPulang   = [];
-                                            $querybulanpulang  = bukaquery("select date_format(kamar_inap.tgl_keluar,'%m-%Y') as bulan,count(distinct kamar_inap.no_rawat) as jumlah from kamar_inap where kamar_inap.stts_pulang<>'Pindah Kamar' and kamar_inap.tgl_keluar<>'0000-00-00' and date(kamar_inap.tgl_keluar) between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by date_format(kamar_inap.tgl_keluar,'%Y-%m') order by date_format(kamar_inap.tgl_keluar,'%Y-%m') asc");
+                                            $querybulanpulang  = bukaquery("select date_format(kamar_inap.tgl_keluar,'%m-%Y') as bulan,count(distinct kamar_inap.no_rawat) as jumlah from kamar_inap where kamar_inap.stts_pulang<>'Pindah Kamar' and kamar_inap.tgl_keluar<>'0000-00-00' and kamar_inap.tgl_keluar between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by date_format(kamar_inap.tgl_keluar,'%Y-%m') order by date_format(kamar_inap.tgl_keluar,'%Y-%m') asc");
                                             while($rsquerybulanpulang = mysqli_fetch_array($querybulanpulang)) {
                                                 $totalBulanPulang += $rsquerybulanpulang["jumlah"];
                                                 $dataBulanPulang[] = [$indexBulanPulang, (int)$rsquerybulanpulang["jumlah"]];
@@ -1066,7 +1066,7 @@
                                             $totalTanggalBaruPulang  = 0;
                                             $dataTanggalBaruPulang   = [];
                                             $tickTanggalBaruPulang   = [];
-                                            $querytanggalbarupulang  = bukaquery("select date_format(kamar_inap.tgl_keluar,'%d-%m-%Y') as tanggal,count(distinct kamar_inap.no_rawat) as jumlah from kamar_inap inner join reg_periksa on kamar_inap.no_rawat=reg_periksa.no_rawat where kamar_inap.stts_pulang<>'Pindah Kamar' and kamar_inap.tgl_keluar<>'0000-00-00' and reg_periksa.stts_daftar='Baru' and date(kamar_inap.tgl_keluar) between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by date(kamar_inap.tgl_keluar) order by date(kamar_inap.tgl_keluar) asc");
+                                            $querytanggalbarupulang  = bukaquery("select date_format(kamar_inap.tgl_keluar,'%d-%m-%Y') as tanggal,count(distinct kamar_inap.no_rawat) as jumlah from kamar_inap inner join reg_periksa on kamar_inap.no_rawat=reg_periksa.no_rawat where kamar_inap.stts_pulang<>'Pindah Kamar' and kamar_inap.tgl_keluar<>'0000-00-00' and reg_periksa.stts_daftar='Baru' and kamar_inap.tgl_keluar between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by date(kamar_inap.tgl_keluar) order by date(kamar_inap.tgl_keluar) asc");
                                             while($rsquerytanggalbarupulang = mysqli_fetch_array($querytanggalbarupulang)) {
                                                 $totalTanggalBaruPulang += $rsquerytanggalbarupulang["jumlah"];
                                                 $dataTanggalBaruPulang[] = [$indexTanggalBaruPulang, (int)$rsquerytanggalbarupulang["jumlah"]];
@@ -1117,7 +1117,7 @@
                                             $totalBulanBaruPulang  = 0;
                                             $dataBulanBaruPulang   = [];
                                             $tickBulanBaruPulang   = [];
-                                            $querybulanbarupulang  = bukaquery("select date_format(kamar_inap.tgl_keluar,'%m-%Y') as bulan,count(distinct kamar_inap.no_rawat) as jumlah from kamar_inap inner join reg_periksa on kamar_inap.no_rawat=reg_periksa.no_rawat where kamar_inap.stts_pulang<>'Pindah Kamar' and kamar_inap.tgl_keluar<>'0000-00-00' and reg_periksa.stts_daftar='Baru' and date(kamar_inap.tgl_keluar) between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by date_format(kamar_inap.tgl_keluar,'%Y-%m') order by date_format(kamar_inap.tgl_keluar,'%Y-%m') asc");
+                                            $querybulanbarupulang  = bukaquery("select date_format(kamar_inap.tgl_keluar,'%m-%Y') as bulan,count(distinct kamar_inap.no_rawat) as jumlah from kamar_inap inner join reg_periksa on kamar_inap.no_rawat=reg_periksa.no_rawat where kamar_inap.stts_pulang<>'Pindah Kamar' and kamar_inap.tgl_keluar<>'0000-00-00' and reg_periksa.stts_daftar='Baru' and kamar_inap.tgl_keluar between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by date_format(kamar_inap.tgl_keluar,'%Y-%m') order by date_format(kamar_inap.tgl_keluar,'%Y-%m') asc");
                                             while($rsquerybulanbarupulang = mysqli_fetch_array($querybulanbarupulang)) {
                                                 $totalBulanBaruPulang += $rsquerybulanbarupulang["jumlah"];
                                                 $dataBulanBaruPulang[] = [$indexBulanBaruPulang, (int)$rsquerybulanbarupulang["jumlah"]];
@@ -1168,7 +1168,7 @@
                                             $totalTanggalLamaPulang  = 0;
                                             $dataTanggalLamaPulang   = [];
                                             $tickTanggalLamaPulang   = [];
-                                            $querytanggallamapulang  = bukaquery("select date_format(kamar_inap.tgl_keluar,'%d-%m-%Y') as tanggal,count(distinct kamar_inap.no_rawat) as jumlah from kamar_inap inner join reg_periksa on kamar_inap.no_rawat=reg_periksa.no_rawat where kamar_inap.stts_pulang<>'Pindah Kamar' and kamar_inap.tgl_keluar<>'0000-00-00' and reg_periksa.stts_daftar='Lama' and date(kamar_inap.tgl_keluar) between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by date(kamar_inap.tgl_keluar) order by date(kamar_inap.tgl_keluar) asc");
+                                            $querytanggallamapulang  = bukaquery("select date_format(kamar_inap.tgl_keluar,'%d-%m-%Y') as tanggal,count(distinct kamar_inap.no_rawat) as jumlah from kamar_inap inner join reg_periksa on kamar_inap.no_rawat=reg_periksa.no_rawat where kamar_inap.stts_pulang<>'Pindah Kamar' and kamar_inap.tgl_keluar<>'0000-00-00' and reg_periksa.stts_daftar='Lama' and kamar_inap.tgl_keluar between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by date(kamar_inap.tgl_keluar) order by date(kamar_inap.tgl_keluar) asc");
                                             while($rsquerytanggallamapulang = mysqli_fetch_array($querytanggallamapulang)) {
                                                 $totalTanggalLamaPulang += $rsquerytanggallamapulang["jumlah"];
                                                 $dataTanggalLamaPulang[] = [$indexTanggalLamaPulang, (int)$rsquerytanggallamapulang["jumlah"]];
@@ -1219,7 +1219,7 @@
                                             $totalBulanLamaPulang  = 0;
                                             $dataBulanLamaPulang   = [];
                                             $tickBulanLamaPulang   = [];
-                                            $querybulanlamapulang  = bukaquery("select date_format(kamar_inap.tgl_keluar,'%m-%Y') as bulan,count(distinct kamar_inap.no_rawat) as jumlah from kamar_inap inner join reg_periksa on kamar_inap.no_rawat=reg_periksa.no_rawat where kamar_inap.stts_pulang<>'Pindah Kamar' and kamar_inap.tgl_keluar<>'0000-00-00' and reg_periksa.stts_daftar='Lama' and date(kamar_inap.tgl_keluar) between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by date_format(kamar_inap.tgl_keluar,'%Y-%m') order by date_format(kamar_inap.tgl_keluar,'%Y-%m') asc");
+                                            $querybulanlamapulang  = bukaquery("select date_format(kamar_inap.tgl_keluar,'%m-%Y') as bulan,count(distinct kamar_inap.no_rawat) as jumlah from kamar_inap inner join reg_periksa on kamar_inap.no_rawat=reg_periksa.no_rawat where kamar_inap.stts_pulang<>'Pindah Kamar' and kamar_inap.tgl_keluar<>'0000-00-00' and reg_periksa.stts_daftar='Lama' and kamar_inap.tgl_keluar between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by date_format(kamar_inap.tgl_keluar,'%Y-%m') order by date_format(kamar_inap.tgl_keluar,'%Y-%m') asc");
                                             while($rsquerybulanlamapulang = mysqli_fetch_array($querybulanlamapulang)) {
                                                 $totalBulanLamaPulang += $rsquerybulanlamapulang["jumlah"];
                                                 $dataBulanLamaPulang[] = [$indexBulanLamaPulang, (int)$rsquerybulanlamapulang["jumlah"]];

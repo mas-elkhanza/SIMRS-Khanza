@@ -8,6 +8,9 @@
     $tahuncari     = $tahunsekarang;
     if(isset($_POST["BtnCari"])){
         $tahuncari = validTeks(trim(isset($_POST['tahun_cari']))?$_POST['tahun_cari']:$tahunsekarang);
+        if(!preg_match('/^[0-9]{4}$/',$tahuncari)){
+            $tahuncari = $tahunsekarang;
+        }
     }
 ?>
 <div class="block-header">
@@ -63,7 +66,7 @@
                                 "left join (".
                                     "select detailjurnal.kd_rek,sum(detailjurnal.debet) as totaldebet,sum(detailjurnal.kredit) as totalkredit ".
                                     "from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal ".
-                                    "where jurnal.tgl_jurnal like '%".$tahuncari."%' ".
+                                    "where jurnal.tgl_jurnal between '".$tahuncari."-01-01' and '".$tahuncari."-12-31' ".
                                     "group by detailjurnal.kd_rek".
                                 ") as mutasi on mutasi.kd_rek=rekening.kd_rek ".
                                 "where rekeningtahun.thn='".$tahuncari."' order by rekening.kd_rek asc"

@@ -32293,6 +32293,7 @@ CREATE TABLE `penjualan` (
   KEY `kd_bangsal` (`kd_bangsal`),
   KEY `penjualan_ibfk_12` (`kd_rek`),
   KEY `nama_bayar` (`nama_bayar`),
+  KEY `tgl_jual` (`tgl_jual`),
   CONSTRAINT `penjualan_ibfk_10` FOREIGN KEY (`no_rkm_medis`) REFERENCES `pasien` (`no_rkm_medis`) ON UPDATE CASCADE,
   CONSTRAINT `penjualan_ibfk_11` FOREIGN KEY (`kd_bangsal`) REFERENCES `bangsal` (`kd_bangsal`) ON UPDATE CASCADE,
   CONSTRAINT `penjualan_ibfk_12` FOREIGN KEY (`kd_rek`) REFERENCES `rekening` (`kd_rek`) ON UPDATE CASCADE,
@@ -34001,6 +34002,7 @@ CREATE TABLE `piutang` (
   KEY `nip` (`nip`),
   KEY `no_rkm_medis` (`no_rkm_medis`),
   KEY `kd_bangsal` (`kd_bangsal`),
+  KEY `tgl_piutang` (`tgl_piutang`),
   CONSTRAINT `piutang_ibfk_2` FOREIGN KEY (`no_rkm_medis`) REFERENCES `pasien` (`no_rkm_medis`) ON UPDATE CASCADE,
   CONSTRAINT `piutang_ibfk_3` FOREIGN KEY (`kd_bangsal`) REFERENCES `bangsal` (`kd_bangsal`) ON DELETE CASCADE ON UPDATE CASCADE,
   CONSTRAINT `piutang_ibfk_4` FOREIGN KEY (`nip`) REFERENCES `petugas` (`nip`) ON UPDATE CASCADE
@@ -35709,6 +35711,7 @@ CREATE TABLE `riwayat_barang_medis` (
   `keterangan` varchar(150) NOT NULL,
   KEY `riwayat_barang_medis_ibfk_1` (`kode_brng`),
   KEY `kd_bangsal` (`kd_bangsal`),
+  KEY `tanggal` (`tanggal`),
   CONSTRAINT `riwayat_barang_medis_ibfk_1` FOREIGN KEY (`kode_brng`) REFERENCES `databarang` (`kode_brng`) ON DELETE CASCADE ON UPDATE CASCADE,
   CONSTRAINT `riwayat_barang_medis_ibfk_2` FOREIGN KEY (`kd_bangsal`) REFERENCES `bangsal` (`kd_bangsal`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
@@ -51739,4 +51742,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-29 15:26:50
+-- Dump completed on 2026-12-29 16:03:42

@@ -35,6 +35,9 @@
     $tahuncari     = $tahunsekarang;
     if(isset($_POST["BtnCari"])){
         $tahuncari = validTeks(trim(isset($_POST['tahun_cari']))?$_POST['tahun_cari']:$tahunsekarang);
+        if(!preg_match('/^[0-9]{4}$/',$tahuncari)){
+            $tahuncari = $tahunsekarang;
+        }
     }
 
     $petaSaldoAwal  = [];
@@ -46,7 +49,7 @@
     $petaDebetKredit  = [];
     $queryDebetKredit = bukaquery(
         "select detailjurnal.kd_rek,left(jurnal.tgl_jurnal,7) as bulantahun,sum(detailjurnal.debet) as totaldebet,sum(detailjurnal.kredit) as totalkredit ".
-        "from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where left(jurnal.tgl_jurnal,4)='".$tahuncari."' ".
+        "from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where jurnal.tgl_jurnal between '".$tahuncari."-01-01' and '".$tahuncari."-12-31' ".
         "group by detailjurnal.kd_rek,left(jurnal.tgl_jurnal,7)"
     );
     while($rowDK = mysqli_fetch_array($queryDebetKredit)) {
