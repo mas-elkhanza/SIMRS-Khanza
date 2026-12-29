@@ -1,0 +1,7 @@
+Options -Indexes
+<FilesMatch "(?i)\.(php[0-9]?|phtml|phar|pht|phps|cgi|pl|py|sh|shtml|html?|svg|js)$">
+    Require all denied
+</FilesMatch>
+<FilesMatch "^(index|service)\.php$">
+    Require all granted
+</FilesMatch>
