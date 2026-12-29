@@ -99,7 +99,7 @@
                                 $username  = validTeks4($_POST['username'],20);
                                 $password  = validTeks4($_POST['password'],40);
                                 if(getOne2("select count(*) from e_eksekutif where e_eksekutif.usere=AES_ENCRYPT('$username','nur') and e_eksekutif.passworde=AES_ENCRYPT('$password','windi')")>0){
-                                    session_regenerate_id(true);
+                                    if(isset($_COOKIE[session_name()])&&($_COOKIE[session_name()]===session_id())){ session_regenerate_id(true); }
                                     $_SESSION["ses_eksekutif"]= encrypt_decrypt($username,"e");
                                     exit(header("Location:index.php"));
                                 }else{

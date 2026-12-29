@@ -14,7 +14,7 @@
         <?php
             $usere      = trim(isset($_GET['usere']))?trim($_GET['usere']):NULL;
             $passwordte = trim(isset($_GET['passwordte']))?trim($_GET['passwordte']):NULL;
-            if((USERHYBRIDWEB===$usere)&&(PASHYBRIDWEB===$passwordte)){
+            if((USERHYBRIDWEB===$usere)&&(cekPassHybrid($passwordte))){
                 $petugas        = validTeks4(str_replace("_"," ",(isset($_GET['petugas'])?$_GET['petugas']:"")),20); 
                 $nonota         = validTeks4(str_replace("_"," ",(isset($_GET['nonota'])?$_GET['nonota']:"")),20); 
                 $nonota2        = str_replace(": ","",(string)getOne("select temp2 from temporary_bayar_ralan where temp9='$petugas' and temp1='No.Nota'"));

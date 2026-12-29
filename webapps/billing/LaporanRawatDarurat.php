@@ -11,7 +11,7 @@
         reportsqlinjection();      
         $usere      = trim(isset($_GET['usere']))?trim($_GET['usere']):NULL;
         $passwordte = trim(isset($_GET['passwordte']))?trim($_GET['passwordte']):NULL;
-        if((USERHYBRIDWEB===$usere)&&(PASHYBRIDWEB===$passwordte)){
+        if((USERHYBRIDWEB===$usere)&&(cekPassHybrid($passwordte))){
             $tanggal1      = validTeks4((isset($_GET['tanggal1'])?$_GET['tanggal1']:""),20); 
             $tanggal2      = validTeks4((isset($_GET['tanggal2'])?$_GET['tanggal2']:""),20); 
             $_sql = "select poliklinik.kd_poli,poliklinik.nm_poli,(select count(rujuk_masuk.no_rawat) from reg_periksa inner join rujuk_masuk on rujuk_masuk.no_rawat=reg_periksa.no_rawat where reg_periksa.kd_poli=poliklinik.kd_poli and reg_periksa.tgl_registrasi between '$tanggal1' and '$tanggal2') as rujukan,

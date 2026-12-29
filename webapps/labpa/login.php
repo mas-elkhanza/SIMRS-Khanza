@@ -6,7 +6,7 @@
     $passwordte = trim(isset($_GET['passwordte']))?trim($_GET['passwordte']):NULL;
     $url        = "index.php?act=HomeAdmin";
     if (isset($_GET['act'])&&($_GET['act']=="login")){
-        if((USERHYBRIDWEB===$usere)&&(PASHYBRIDWEB===$passwordte)){
+        if((USERHYBRIDWEB===$usere)&&(cekPassHybrid($passwordte))){
             ini_set("session.cookie_httponly","1");
             ini_set("session.cookie_samesite","Lax");
             ini_set("session.use_strict_mode","1");
@@ -14,7 +14,7 @@
                 ini_set("session.cookie_secure","1");
             }
             session_start();
-            session_regenerate_id(true);
+            if(isset($_COOKIE[session_name()])&&($_COOKIE[session_name()]===session_id())){ session_regenerate_id(true); }
             $_SESSION['ses_admin']="admin";
             $url = "index.php?act=List&no_rawat=".validTeks4((isset($_GET['no_rawat'])?$_GET['no_rawat']:""),20)."&tanggal=".validTeks4((isset($_GET['tanggal'])?$_GET['tanggal']:""),14)."&jam=".validTeks4((isset($_GET['jam'])?$_GET['jam']:""),14)."&kd_jenis_prw=".validTeks4((isset($_GET['kd_jenis_prw'])?$_GET['kd_jenis_prw']:""),20);			
         }else{

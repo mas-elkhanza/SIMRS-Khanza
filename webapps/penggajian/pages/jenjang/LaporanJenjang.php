@@ -11,7 +11,7 @@
         $cari    = json_decode(encrypt_decrypt($cari,"d"),true);
         $keyword = "";
         if (isset($cari["usere"])) {
-            if(($cari["usere"]===USERHYBRIDWEB)&&($cari["passwordte"]===PASHYBRIDWEB)){
+            if(($cari["usere"]===USERHYBRIDWEB)&&cekPassHybrid($cari["passwordte"])){
                 $keyword = validTeks(isset($cari["keyword"])?$cari["keyword"]:"");
                 $_sql    = "SELECT jnj_jabatan.kode,jnj_jabatan.nama,jnj_jabatan.tnj,jnj_jabatan.indek FROM jnj_jabatan where jnj_jabatan.kode like '%".$keyword."%' or jnj_jabatan.nama like '%".$keyword."%' ORDER BY jnj_jabatan.tnj DESC";
                 $hasil   = bukaquery($_sql);

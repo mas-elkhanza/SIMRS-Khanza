@@ -11,7 +11,7 @@
         reportsqlinjection();      
         $usere      = trim(isset($_GET['usere']))?trim($_GET['usere']):NULL;
         $passwordte = trim(isset($_GET['passwordte']))?trim($_GET['passwordte']):NULL;
-        if((USERHYBRIDWEB===$usere)&&(PASHYBRIDWEB===$passwordte)){
+        if((USERHYBRIDWEB===$usere)&&(cekPassHybrid($passwordte))){
             $tanggal1      = validTeks4((isset($_GET['tanggal1'])?$_GET['tanggal1']:""),20); 
             $tanggal2      = validTeks4((isset($_GET['tanggal2'])?$_GET['tanggal2']:""),20); 
             $alamatip      = validTeks4(str_replace("_"," ",(isset($_GET['alamatip'])?$_GET['alamatip']:"")),20); 

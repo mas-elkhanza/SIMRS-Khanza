@@ -30,7 +30,7 @@
          $pesanlogin = "Angka captcha salah..!!";
      }else if((!empty($usere))&&(!empty($passwordte))&&((getOne("select count(admin.usere) from admin where admin.usere=aes_encrypt('$usere','nur') and admin.passworde=aes_encrypt('$passwordte','windi')")>0)||
              (getOne("select count(user.id_user) from user where user.id_user=aes_encrypt('$usere','nur') and user.password=aes_encrypt('$passwordte','windi') and user.presensi_harian='true'")>0))){
-         session_regenerate_id(true);
+         if(isset($_COOKIE[session_name()])&&($_COOKIE[session_name()]===session_id())){ session_regenerate_id(true); }
          $_SESSION["ses_admin_presensi"]=encrypt_decrypt($usere,"e");
          exit(header("Location:index.php?page=Cari"));
      }else{

@@ -230,13 +230,127 @@ public class koneksiDB {
     }
     
     public static String PASHYBRIDWEB(){
-        try (FileInputStream fis = new FileInputStream("setting/database.xml")) {
-            prop.loadFromXML(fis);
-            var=EnkripsiAES.decrypt(prop.getProperty("PASHYBRIDWEB"));
+        try{
+            long berlaku=waktuHybridWeb()+600;
+            return berlaku+"."+tandaHybridWeb(kunciHybridWeb("tanda"),"token|"+berlaku);
         }catch(Exception e){
-            var=""; 
+            System.out.println("Notifikasi : "+e);
         }
-        return var;
+        return "";
+    }
+    
+    public static String ENKRIPSIURLHYBRIDWEB(String url){
+        try{
+            int tanya=(url==null)?-1:url.indexOf('?');
+            if(tanya<0){
+                return url;
+            }
+            boolean hybrid=false;
+            StringBuilder json=new StringBuilder("{");
+            for(String bagian:url.substring(tanya+1).split("&")){
+                if(bagian.isEmpty()){
+                    continue;
+                }
+                int sama=bagian.indexOf('=');
+                String kunci=dekodeUrlHybridWeb(sama<0?bagian:bagian.substring(0,sama));
+                String nilai=dekodeUrlHybridWeb(sama<0?"":bagian.substring(sama+1));
+                if(kunci.equals("usere")||kunci.equals("passwordte")){
+                    hybrid=true;
+                    continue;
+                }
+                json.append(teksJsonHybridWeb(kunci)).append(':').append(teksJsonHybridWeb(nilai)).append(',');
+            }
+            if(!hybrid){
+                return url;
+            }
+            json.append("\"waktu\":").append(waktuHybridWeb()+600).append('}');
+            byte[] iv=new byte[16];
+            new java.security.SecureRandom().nextBytes(iv);
+            javax.crypto.Cipher cipher=javax.crypto.Cipher.getInstance("AES/CBC/PKCS5Padding");
+            cipher.init(javax.crypto.Cipher.ENCRYPT_MODE,new javax.crypto.spec.SecretKeySpec(kunciHybridWeb("enkripsi"),"AES"),new javax.crypto.spec.IvParameterSpec(iv));
+            byte[] isi=cipher.doFinal(json.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8));
+            byte[] gabung=new byte[iv.length+isi.length];
+            System.arraycopy(iv,0,gabung,0,iv.length);
+            System.arraycopy(isi,0,gabung,iv.length,isi.length);
+            String data=java.util.Base64.getUrlEncoder().withoutPadding().encodeToString(gabung);
+            return url.substring(0,tanya)+"?iyemhybrid="+data+"."+tandaHybridWeb(kunciHybridWeb("tanda"),"iyem|"+data);
+        }catch(Exception e){
+            System.out.println("Notifikasi : "+e);
+        }
+        return url;
+    }
+    
+    private static long selisihwaktuhybrid=0,ambilwaktuhybrid=0;
+    
+    private static synchronized long waktuHybridWeb(){
+        long sekarang=System.currentTimeMillis()/1000;
+        if((ambilwaktuhybrid==0)||(sekarang-ambilwaktuhybrid>600)){
+            ambilwaktuhybrid=sekarang;
+            try(Statement st=condb().createStatement();java.sql.ResultSet rs=st.executeQuery("select unix_timestamp()")){
+                if(rs.next()){
+                    selisihwaktuhybrid=rs.getLong(1)-sekarang;
+                }
+            }catch(Exception e){
+                System.out.println("Notifikasi : "+e);
+            }
+        }
+        return sekarang+selisihwaktuhybrid;
+    }
+    
+    private static byte[] kunciHybridWeb(String jenis) throws Exception{
+        String user,pass;
+        try (FileInputStream fis = new FileInputStream("setting/database.xml")) {
+            Properties setting=new Properties();
+            setting.loadFromXML(fis);
+            user=EnkripsiAES.decrypt(setting.getProperty("USERHYBRIDWEB"));
+            pass=EnkripsiAES.decrypt(setting.getProperty("PASHYBRIDWEB"));
+        }
+        java.security.MessageDigest md=java.security.MessageDigest.getInstance("SHA-256");
+        byte[] dasar=md.digest((user+"|"+pass+"|SIMRSKhanzaHybrid").getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        md.update(dasar);
+        md.update(jenis.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        return md.digest();
+    }
+    
+    private static String tandaHybridWeb(byte[] kunci,String data) throws Exception{
+        javax.crypto.Mac mac=javax.crypto.Mac.getInstance("HmacSHA256");
+        mac.init(new javax.crypto.spec.SecretKeySpec(kunci,"HmacSHA256"));
+        StringBuilder tanda=new StringBuilder();
+        for(byte b:mac.doFinal(data.getBytes(java.nio.charset.StandardCharsets.UTF_8))){
+            tanda.append(String.format("%02x",b));
+        }
+        return tanda.toString();
+    }
+    
+    private static String dekodeUrlHybridWeb(String teks){
+        java.io.ByteArrayOutputStream hasil=new java.io.ByteArrayOutputStream();
+        for(int i=0;i<teks.length();i++){
+            char c=teks.charAt(i);
+            if(c=='+'){
+                hasil.write(' ');
+            }else if((c=='%')&&(i+2<teks.length())&&(Character.digit(teks.charAt(i+1),16)>=0)&&(Character.digit(teks.charAt(i+2),16)>=0)){
+                hasil.write(Integer.parseInt(teks.substring(i+1,i+3),16));
+                i+=2;
+            }else{
+                byte[] b=String.valueOf(c).getBytes(java.nio.charset.StandardCharsets.UTF_8);
+                hasil.write(b,0,b.length);
+            }
+        }
+        return new String(hasil.toByteArray(),java.nio.charset.StandardCharsets.UTF_8);
+    }
+    
+    private static String teksJsonHybridWeb(String teks){
+        StringBuilder hasil=new StringBuilder("\"");
+        for(char c:teks.toCharArray()){
+            if((c=='"')||(c=='\\')){
+                hasil.append('\\').append(c);
+            }else if(c<0x20){
+                hasil.append(String.format("\\u%04x",(int)c));
+            }else{
+                hasil.append(c);
+            }
+        }
+        return hasil.append('"').toString();
     }
     
     public static String HYBRIDWEB(){

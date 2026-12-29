@@ -1949,7 +1949,8 @@ private void BtnCari1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
         }
     }
     
-    public void loadURL(String url) {
+    public void loadURL(String urlasli) {
+        String url=koneksiDB.ENKRIPSIURLHYBRIDWEB(urlasli);
         try {
             createScene();
         } catch (Exception e) {

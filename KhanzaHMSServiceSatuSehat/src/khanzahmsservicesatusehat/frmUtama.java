@@ -7834,19 +7834,19 @@ public class frmUtama extends javax.swing.JFrame {
                     if((!rs.getString("no_ktp").equals(""))&&(!rs.getString("ktppraktisi").equals(""))&&(modeupdate||rs.getString("satu_sehat_allergy_intolerance").equals(""))){
                         FileReader myObj=null;
                         try {
-                            String dicari=rs.getString("alergi"),category="",coding_system="",coding_code="",coding_display="",text="";
+                            String dicari=" "+rs.getString("alergi").toLowerCase().replaceAll("[^a-z0-9]+"," ")+" ",kunci="",category="",coding_system="",coding_code="",coding_display="",text="";
                             myObj = new FileReader("./cache/alergisatusehat.iyem");
                             root = mapper.readTree(myObj);
                             response = root.path("alergi");
-                            if(response.isArray()){
+                            if(response.isArray()&&(!dicari.trim().matches("(tidak|tdk|tak|belum|blm|bukan)( .*)?"))){
                                 for(JsonNode list:response){
-                                    if(dicari.contains(list.path("keyword").asText())){
+                                    if((list.path("keyword").asText().length()>kunci.length())&&dicari.contains(" "+list.path("keyword").asText().toLowerCase()+" ")){
+                                        kunci=list.path("keyword").asText();
                                         category=list.path("category").asText();
                                         coding_system=list.path("coding_system").asText();
                                         coding_code=list.path("coding_code").asText();
                                         coding_display=list.path("coding_display").asText();
                                         text=list.path("text").asText();
-                                        break;
                                     }
                                 }
                             }
@@ -7964,19 +7964,19 @@ public class frmUtama extends javax.swing.JFrame {
                     if((!rs.getString("no_ktp").equals(""))&&(!rs.getString("ktppraktisi").equals(""))&&(modeupdate||rs.getString("satu_sehat_allergy_intolerance").equals(""))){
                         FileReader myObj=null;
                         try {
-                            String dicari=rs.getString("alergi"),category="",coding_system="",coding_code="",coding_display="",text="";
+                            String dicari=" "+rs.getString("alergi").toLowerCase().replaceAll("[^a-z0-9]+"," ")+" ",kunci="",category="",coding_system="",coding_code="",coding_display="",text="";
                             myObj = new FileReader("./cache/alergisatusehat.iyem");
                             root = mapper.readTree(myObj);
                             response = root.path("alergi");
-                            if(response.isArray()){
+                            if(response.isArray()&&(!dicari.trim().matches("(tidak|tdk|tak|belum|blm|bukan)( .*)?"))){
                                 for(JsonNode list:response){
-                                    if(dicari.contains(list.path("keyword").asText())){
+                                    if((list.path("keyword").asText().length()>kunci.length())&&dicari.contains(" "+list.path("keyword").asText().toLowerCase()+" ")){
+                                        kunci=list.path("keyword").asText();
                                         category=list.path("category").asText();
                                         coding_system=list.path("coding_system").asText();
                                         coding_code=list.path("coding_code").asText();
                                         coding_display=list.path("coding_display").asText();
                                         text=list.path("text").asText();
-                                        break;
                                     }
                                 }
                             }

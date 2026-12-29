@@ -28,7 +28,7 @@
         $cari    = json_decode(encrypt_decrypt($cari,"d"),true);
         $keyword = "";
         if (isset($cari["usere"])) {
-            if(($cari["usere"]===USERHYBRIDWEB)&&($cari["passwordte"]===PASHYBRIDWEB)){
+            if(($cari["usere"]===USERHYBRIDWEB)&&cekPassHybrid($cari["passwordte"])){
                 $keyword = validTeks(isset($cari["keyword"])?$cari["keyword"]:"");
                 $_sqlthnini  = "SELECT DAY(LAST_DAY('$tahun-$bulan-01')) ";
                 $hasilthnini = bukaquery($_sqlthnini);

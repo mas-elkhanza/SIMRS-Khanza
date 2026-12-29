@@ -97,7 +97,7 @@
                                 $username  = validTeks4((isset($_POST['username'])?$_POST['username']:""),20);
                                 $password  = validTeks4((isset($_POST['password'])?$_POST['password']:""),40);
                                 if(getOne2("select count(*) from password_perusahaan_pasien where password_perusahaan_pasien.kode_perusahaan='$username' and password_perusahaan_pasien.password=AES_ENCRYPT('$password','windi')")>0){
-                                    session_regenerate_id(true);
+                                    if(isset($_COOKIE[session_name()])&&($_COOKIE[session_name()]===session_id())){ session_regenerate_id(true); }
                                     $_SESSION["ses_emcu"]= encrypt_decrypt($username,"e");
                                     exit(header("Location:index.php")); 
                                 }else{

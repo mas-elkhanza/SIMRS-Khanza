@@ -176,7 +176,8 @@ public class DlgRiwayatSuratPeringatan extends javax.swing.JDialog {
         });
     }
  
-    public void loadURL(String url) {  
+    public void loadURL(String urlasli) {  
+        String url=koneksiDB.ENKRIPSIURLHYBRIDWEB(urlasli);
         try {
             createScene();
         } catch (Exception e) {

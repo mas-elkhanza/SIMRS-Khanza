@@ -52,7 +52,7 @@
         <?php 
            $sesilogin=isset($_SESSION['ses_admin_login'])?$_SESSION['ses_admin_login']:NULL;
            if ($sesilogin===USERHYBRIDWEB.PASHYBRIDWEB){
-                $iyemhybrid = encrypt_decrypt("{\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".PASHYBRIDWEB."\"}","e");
+                $iyemhybrid = encrypt_decrypt("{\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".buatPassHybrid()."\"}","e");
                 echo "
                     <div id=\"navcontainer\">
                         <div style='width: 100%; height: 120%; overflow: auto;'> 
@@ -239,11 +239,11 @@
                     unset($_SESSION["Capcay"]);
                     $capcayok   = (!empty($capcay))&&($capcay===preg_replace('/[^0-9]/','',(string)(isset($_POST["inputcaptcha"])?$_POST["inputcaptcha"]:"")));
                     if($capcayok&&(getOne("select count(admin.passworde) from admin where admin.usere=aes_encrypt('$usere','nur') and admin.passworde=aes_encrypt('$passworde','windi')")>0)){
-                        session_regenerate_id(true);
+                        if(isset($_COOKIE[session_name()])&&($_COOKIE[session_name()]===session_id())){ session_regenerate_id(true); }
                         $_SESSION["ses_admin_login"]= USERHYBRIDWEB.PASHYBRIDWEB;
                         exit(header("Location:index.php"));
                     }else if($capcayok&&(getOne("select count(user.password) from user where user.id_user=aes_encrypt('$usere','nur') and user.password=aes_encrypt('$passworde','windi')")>0)){
-                        session_regenerate_id(true);
+                        if(isset($_COOKIE[session_name()])&&($_COOKIE[session_name()]===session_id())){ session_regenerate_id(true); }
                         $_SESSION["ses_admin_login"]= USERHYBRIDWEB.PASHYBRIDWEB;
                         exit(header("Location:index.php"));
                     }else{

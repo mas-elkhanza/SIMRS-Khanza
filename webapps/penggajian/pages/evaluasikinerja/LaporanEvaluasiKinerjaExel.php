@@ -15,7 +15,7 @@
         $cari    = json_decode(encrypt_decrypt($cari,"d"),true);
         $keyword = "";
         if (isset($cari["usere"])) {
-            if(($cari["usere"]===USERHYBRIDWEB)&&($cari["passwordte"]===PASHYBRIDWEB)){
+            if(($cari["usere"]===USERHYBRIDWEB)&&cekPassHybrid($cari["passwordte"])){
                 $keyword = validTeks(isset($cari["keyword"])?$cari["keyword"]:"");
                 $_sql    = "SELECT evaluasi_kinerja.kode_evaluasi,evaluasi_kinerja.nama_evaluasi,evaluasi_kinerja.indek FROM evaluasi_kinerja where evaluasi_kinerja.kode_evaluasi like '%".$keyword."%' or evaluasi_kinerja.nama_evaluasi like '%".$keyword."%' ORDER BY evaluasi_kinerja.indek desc";
                 $hasil   = bukaquery($_sql);

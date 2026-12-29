@@ -1252,7 +1252,8 @@ public final class validasi {
         }
     }
     
-    public void panggilUrl(String url){
+    public void panggilUrl(String urlasli){
+        String url=koneksiDB.ENKRIPSIURLHYBRIDWEB(urlasli);
         String os = System.getProperty("os.name").toLowerCase();
         Runtime rt = Runtime.getRuntime();                                
         try{ 
@@ -1272,7 +1273,8 @@ public final class validasi {
         } 
     }
     
-    public void panggilUrl2(String url){
+    public void panggilUrl2(String urlasli){
+        String url=koneksiDB.ENKRIPSIURLHYBRIDWEB(urlasli);
         String os = System.getProperty("os.name").toLowerCase();
         Runtime rt = Runtime.getRuntime();                                
         try{ 

@@ -65,7 +65,7 @@
                                             header('Location: https://www.google.com');
                                         }else{
                                             if(getOne2("select count(*) from personal_pasien where md5(no_rkm_medis)=md5('$usere') and password=aes_encrypt('$passworde','windi')")>0){
-                                                session_regenerate_id(true);
+                                                if(isset($_COOKIE[session_name()])&&($_COOKIE[session_name()]===session_id())){ session_regenerate_id(true); }
                                                 $_SESSION["ses_pasien"]= encrypt_decrypt($usere,"e");
                                                 exit(header("Location:index.php"));
                                             }else{

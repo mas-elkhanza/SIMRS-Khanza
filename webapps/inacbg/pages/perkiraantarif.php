@@ -4,7 +4,7 @@
     
     $usere      = isset($_GET['usere'])?trim($_GET['usere']):NULL;
     $passwordte = isset($_GET['passwordte'])?trim($_GET['passwordte']):NULL;
-    if((USERHYBRIDWEB===$usere)&&(PASHYBRIDWEB===$passwordte)){
+    if((USERHYBRIDWEB===$usere)&&(cekPassHybrid($passwordte))){
         $prosedur           = "";
         $penyakit           = validTeks4((isset($_GET["penyakit"])?$_GET["penyakit"]:NULL),20);
         $discharge_status   = "5";               

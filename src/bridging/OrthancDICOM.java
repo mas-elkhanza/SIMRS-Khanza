@@ -168,7 +168,8 @@ public class OrthancDICOM extends javax.swing.JDialog {
         });
     }
  
-    public void loadURL(String url) {  
+    public void loadURL(String urlasli) {  
+        String url=koneksiDB.ENKRIPSIURLHYBRIDWEB(urlasli);
         urlpanggil=url;
         try {
             createScene();

@@ -20,7 +20,7 @@
             $cari    = json_decode(encrypt_decrypt($cari,"d"),true);
             $keyword = "";
             if (isset($cari["usere"])) {
-                if(($cari["usere"]===USERHYBRIDWEB)&&($cari["passwordte"]===PASHYBRIDWEB)){
+                if(($cari["usere"]===USERHYBRIDWEB)&&cekPassHybrid($cari["passwordte"])){
                     echo "<center><h1><font color='999999'>Laporan Data Insentif</font></h1></center>
                         &nbsp;Pendapatan :";
                     $_sql 		= "SELECT set_insentif.pendapatan,set_insentif.persen,set_insentif.total_insentif FROM set_insentif WHERE set_insentif.tahun='$tahun' and set_insentif.bulan='$bulan' ORDER BY set_insentif.pendapatan";

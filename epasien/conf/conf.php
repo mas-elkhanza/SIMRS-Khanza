@@ -167,6 +167,7 @@
             if(!headers_sent()){
                 header('Location: https://www.google.com');
             }
+            exit();
         }else{
             $save=str_replace("'","",$data??"");
             $save=str_replace("\\","",$save);
@@ -227,6 +228,7 @@
             if(!headers_sent()){
                 header('Location: https://www.google.com');
             }
+            exit();
         }else{
             $save=str_replace("'","",$data??"");
             $save=str_replace("\\","",$save);

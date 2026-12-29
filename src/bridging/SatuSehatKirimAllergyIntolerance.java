@@ -603,20 +603,20 @@ public final class SatuSehatKirimAllergyIntolerance extends javax.swing.JDialog 
             if(tbObat.getValueAt(i,0).toString().equals("true")&&(!tbObat.getValueAt(i,5).toString().equals(""))&&(!tbObat.getValueAt(i,6).toString().equals(""))&&(!tbObat.getValueAt(i,9).toString().equals(""))&&tbObat.getValueAt(i,11).toString().equals("")){
                 FileReader myObj=null;
                 try {
-                    String dicari=tbObat.getValueAt(i,7).toString().replaceAll("(\r\n|\r|\n|\n\r)","").replaceAll("\t", ""),
-                           category="",coding_system="",coding_code="",coding_display="",text="";
+                    String dicari=" "+tbObat.getValueAt(i,7).toString().toLowerCase().replaceAll("[^a-z0-9]+"," ")+" ",
+                           kunci="",category="",coding_system="",coding_code="",coding_display="",text="";
                     myObj = new FileReader("./cache/alergisatusehat.iyem");
                     root = mapper.readTree(myObj);
                     response = root.path("alergi");
-                    if(response.isArray()){
+                    if(response.isArray()&&(!dicari.trim().matches("(tidak|tdk|tak|belum|blm|bukan)( .*)?"))){
                         for(JsonNode list:response){
-                            if(dicari.contains(list.path("keyword").asText())){
+                            if((list.path("keyword").asText().length()>kunci.length())&&dicari.contains(" "+list.path("keyword").asText().toLowerCase()+" ")){
+                                kunci=list.path("keyword").asText();
                                 category=list.path("category").asText();
                                 coding_system=list.path("coding_system").asText();
                                 coding_code=list.path("coding_code").asText();
                                 coding_display=list.path("coding_display").asText();
                                 text=list.path("text").asText();
-                                break;
                             }
                         }
                     }
@@ -728,20 +728,20 @@ public final class SatuSehatKirimAllergyIntolerance extends javax.swing.JDialog 
             if(tbObat.getValueAt(i,0).toString().equals("true")&&(!tbObat.getValueAt(i,5).toString().equals(""))&&(!tbObat.getValueAt(i,6).toString().equals(""))&&(!tbObat.getValueAt(i,9).toString().equals(""))&&(!tbObat.getValueAt(i,11).toString().equals(""))){
                 FileReader myObj=null;
                 try {
-                    String dicari=tbObat.getValueAt(i,7).toString().replaceAll("(\r\n|\r|\n|\n\r)","").replaceAll("\t", ""),
-                           category="",coding_system="",coding_code="",coding_display="",text="";
+                    String dicari=" "+tbObat.getValueAt(i,7).toString().toLowerCase().replaceAll("[^a-z0-9]+"," ")+" ",
+                           kunci="",category="",coding_system="",coding_code="",coding_display="",text="";
                     myObj = new FileReader("./cache/alergisatusehat.iyem");
                     root = mapper.readTree(myObj);
                     response = root.path("alergi");
-                    if(response.isArray()){
+                    if(response.isArray()&&(!dicari.trim().matches("(tidak|tdk|tak|belum|blm|bukan)( .*)?"))){
                         for(JsonNode list:response){
-                            if(dicari.contains(list.path("keyword").asText())){
+                            if((list.path("keyword").asText().length()>kunci.length())&&dicari.contains(" "+list.path("keyword").asText().toLowerCase()+" ")){
+                                kunci=list.path("keyword").asText();
                                 category=list.path("category").asText();
                                 coding_system=list.path("coding_system").asText();
                                 coding_code=list.path("coding_code").asText();
                                 coding_display=list.path("coding_display").asText();
                                 text=list.path("text").asText();
-                                break;
                             }
                         }
                     }

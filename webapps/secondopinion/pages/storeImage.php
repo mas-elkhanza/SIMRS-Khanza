@@ -21,7 +21,7 @@
     $fileName       = namaFileAcak("jpeg");
     $file           = $folderPath . $fileName;
 
-    $urlLanjutkan = '../login2.php?iyem='.encrypt_decrypt('{"usere":"'.USERHYBRIDWEB.'","passwordte":"'.PASHYBRIDWEB.'","nopernyataan":"'.$nopernyataan.'"}','e');
+    $urlLanjutkan = '../login2.php?iyem='.encrypt_decrypt('{"usere":"'.USERHYBRIDWEB.'","passwordte":"'.buatPassHybrid().'","nopernyataan":"'.$nopernyataan.'"}','e');
     $htmlHead     = "<head><title>SIMKES Khanza</title><link rel='stylesheet' href='../css/bootstrap.min.css'/><style>#results { padding:0px; background:#EEFFEE; width:490; height:390 }</style></head>";
 
     try {

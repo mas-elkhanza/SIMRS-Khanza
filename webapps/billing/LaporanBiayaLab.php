@@ -10,7 +10,7 @@
         reportsqlinjection(); 
         $usere      = trim(isset($_GET['usere']))?trim($_GET['usere']):NULL;
         $passwordte = trim(isset($_GET['passwordte']))?trim($_GET['passwordte']):NULL;
-        if((USERHYBRIDWEB===$usere)&&(PASHYBRIDWEB===$passwordte)){
+        if((USERHYBRIDWEB===$usere)&&(cekPassHybrid($passwordte))){
             $norm       = validTeks4((isset($_GET['norm'])?$_GET['norm']:""),20);
             $pasien     = validTeks4((isset($_GET['pasien'])?$_GET['pasien']:""),50);
             $tanggal    = validTeks4((isset($_GET['tanggal'])?$_GET['tanggal']:""),14);

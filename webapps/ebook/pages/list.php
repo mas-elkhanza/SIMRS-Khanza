@@ -219,11 +219,19 @@
                                     if(($ph=="")||((@mime_content_type($_FILES['berkas']['tmp_name'])== 'application/pdf')&&validIsiUpload($_FILES['berkas']['tmp_name']))){
                                         try {
                                             if(Ubah(" perpustakaan_ebook ","kode_ebook='$kode_ebook',judul_ebook='$judul_ebook',jml_halaman='$jml_halaman',kode_penerbit='$kode_penerbit',kode_pengarang='$kode_pengarang',thn_terbit='$thn_terbit',id_kategori='$id_kategori',id_jenis='$id_jenis' $ph where kode_ebook='$kode_ebook2'"," Koleksi Ebook ")){
-                                                if(($ph!="")&&move_uploaded_file($_FILES['berkas']['tmp_name'],$berkas)){
-                                                    hapusBerkasLama("pages/upload/",$berkaslama,"perpustakaan_ebook","berkas");
+                                                if($ph!=""){
+                                                    if(@move_uploaded_file($_FILES['berkas']['tmp_name'],$berkas)){
+                                                        hapusBerkasLama("pages/upload/",$berkaslama,"perpustakaan_ebook","berkas");
+                                                    }else{
+                                                        EditData(" perpustakaan_ebook "," berkas='$berkaslama' where kode_ebook='$kode_ebook' ");
+                                                        $gagalberkas = true;
+                                                        echo "<br/><b style='color:red'>Berkas gagal diupload, berkas lama tetap dipakai</b>";
+                                                    }
                                                 }
                                             }
-                                            echo"<meta http-equiv='refresh' content='1;URL=?act=List&action=TAMBAH'>";
+                                            if(empty($gagalberkas)){
+                                                echo"<meta http-equiv='refresh' content='1;URL=?act=List&action=TAMBAH'>";
+                                            }
                                         } catch(mysqli_sql_exception $e) {
                                             echo "<b style='color:red'>Gagal mengubah</b>";
                                         }

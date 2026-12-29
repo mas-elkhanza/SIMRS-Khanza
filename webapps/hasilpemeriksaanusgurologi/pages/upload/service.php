@@ -35,7 +35,7 @@
                 );
                 http_response_code(201);
             } else {
-                if ((USERHYBRIDWEB === validTeks3($header['username'])) && (PASHYBRIDWEB === validTeks3($header['password']))) {
+                if ((USERHYBRIDWEB === validTeks3($header['username'])) && cekPassHybrid(validTeks3($header['password']))) {
                     $konten = trim(file_get_contents("php://input"));
                     $decode = json_decode($konten, true);
                     if(!is_array($decode)){
