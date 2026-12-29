@@ -34,7 +34,7 @@
     <meta name="robots" content="noindex,nofollow">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <title>Edukasi, Konfirmasi & Persetujuan</title>
-    <link href="css/login.css" rel="stylesheet" type="text/css" />
+    <link href="css/login.css?v=<?=filemtime(__DIR__."/css/login.css");?>" rel="stylesheet" type="text/css" />
     <script type="text/javascript" src="conf/validator.js"></script>
     <script>
         function PopupCenter(pageURL, title,w,h) {
@@ -231,8 +231,9 @@
                         </div>
                     </div>";		
            }else{
-               $BtnLogin=isset($_POST['BtnLogin'])?$_POST['BtnLogin']:NULL;
-                if (isset($BtnLogin)) {
+               $pesanlogin = "";
+               $BtnLogin   = isset($_POST['BtnLogin'])?$_POST['BtnLogin']:NULL;
+               if (isset($BtnLogin)) {
                     $usere      = validTeks4((isset($_POST['usere'])?$_POST['usere']:""),30);
                     $passworde  = validTeks4((isset($_POST['passworde'])?$_POST['passworde']:""),30);
                     $capcay     = isset($_SESSION["Capcay"])?$_SESSION["Capcay"]:NULL;
@@ -246,76 +247,41 @@
                         if(isset($_COOKIE[session_name()])&&($_COOKIE[session_name()]===session_id())){ session_regenerate_id(true); }
                         $_SESSION["ses_admin_login"]= USERHYBRIDWEB.PASHYBRIDWEB;
                         exit(header("Location:index.php"));
+                    }else if(!$capcayok){
+                        $pesanlogin = "<span class='gagal'>Captcha tidak sesuai, silahkan ulangi ...!</span>";
                     }else{
-                        echo "  <form id=\"pengenmasuk-form\" role=\"form\" onsubmit=\"return validasiIsi();\" method=\"post\" action=\"\" enctype=multipart/form-data>
-                                    <table width='100%' align='center' height='100%' border='0'>
-                                        <tr width='100%' align='center' height='100%' border='0'>
-                                            <td width='100%' height='100%' alin='center' valign='middle' border='0'> 
-                                                <table width='400px' align='center' height='100px' border='0'>
-                                                    <tr width='100%' align='center' border='0'>
-                                                        <td width='100%' align='center' border='0' class=\"text\">
-                                                            <input type=\"password\" name=\"usere\" class=\"text\" pattern=\"[a-zA-Z0-9, ./_]{1,30}\" title=\" a-zA-Z0-9, ./_ (Maksimal 30 karakter)\" required placeholder=\"User Login\" onkeydown=\"setDefault(this, document.getElementById('MsgIsi1'));\" id=\"TxtIsi1\" autocomplete=\"off\" size=\"17\" maxlength=\"30\" autofocus/>
-                                                            <span id=\"MsgIsi1\" style=\"color:#CC0000; font-size:10px;\"></span>
-                                                        </td>
-                                                    </tr>
-                                                    <tr width='100%' align='center' border='0'>
-                                                        <td width='100%' align='center' border='0' class=\"text\">
-                                                            <input type=\"password\" name=\"passworde\" class=\"text\" pattern=\"[a-zA-Z0-9, ./_]{1,30}\" title=\" a-zA-Z0-9, ./_ (Maksimal 30 karakter)\" required placeholder=\"Password\" onkeydown=\"setDefault(this, document.getElementById('MsgIsi2'));\" id=\"TxtIsi2\" autocomplete=\"off\" size=\"17\" maxlength=\"30\"/>
-                                                            <span id=\"MsgIsi2\" style=\"color:#CC0000; font-size:10px;\"></span>
-                                                        </td>
-                                                    </tr>
-                                                    <tr width='100%' align='center' border='0'>
-                                                        <td width='100%' align='center' border='0' class=\"text\">
-                                                            <img src=\"captcha.php\" alt=\"Captcha\" width=\"200\" height=\"50\"/><br/>
-                                                            <input type=\"text\" name=\"inputcaptcha\" class=\"text\" pattern=\"[0-9]{6}\" title=\"6 digit angka sesuai gambar\" required placeholder=\"Captcha\" autocomplete=\"off\" size=\"17\" maxlength=\"6\"/>
-                                                        </td>
-                                                    </tr>
-                                                    <tr width='100%' align='center' border='0'>
-                                                        <td width='100%' border='0' class=\"text\">
-                                                            <div align=\"center\"><input name=\"BtnLogin\" type=\"submit\" class=\"button\" value=\"Log-In\">&nbsp<input name=\"BtnKosong\" type=\"reset\" class=\"button\" value=\"Batal\"></div>
-                                                        </td>
-                                                    </tr>
-                                                </table> 
-                                            </td>
-                                        </tr>
-                                    </table>
-                                </form>";		
+                        $pesanlogin = "<span class='gagal'>User atau password salah, silahkan ulangi ...!</span>";
                     }
-                }else{
-                    echo "  <form id=\"pengenmasuk-form\" role=\"form\" onsubmit=\"return validasiIsi();\" method=\"post\" action=\"\" enctype=multipart/form-data>
-                                <table width='100%' align='center' height='100%' border='0'>
-                                    <tr width='100%' align='center' height='100%' border='0'>
-                                        <td width='100%' height='100%' alin='center' valign='middle' border='0'> 
-                                            <table width='400px' align='center' height='100px' border='0'>
-                                                <tr width='100%' align='center' border='0'>
-                                                    <td width='100%' align='center' border='0' class=\"text\">
-                                                        <input type=\"password\" name=\"usere\" class=\"text\" pattern=\"[a-zA-Z0-9, ./_]{1,30}\" title=\" a-zA-Z0-9, ./_ (Maksimal 30 karakter)\" required placeholder=\"User Login\" onkeydown=\"setDefault(this, document.getElementById('MsgIsi1'));\" id=\"TxtIsi1\" autocomplete=\"off\" size=\"17\" maxlength=\"30\" autofocus/>
-                                                        <span id=\"MsgIsi1\" style=\"color:#CC0000; font-size:10px;\"></span>
-                                                    </td>
-                                                </tr>
-                                                <tr width='100%' align='center' border='0'>
-                                                    <td width='100%' align='center' border='0' class=\"text\">
-                                                        <input type=\"password\" name=\"passworde\" class=\"text\" pattern=\"[a-zA-Z0-9, ./_]{1,30}\" title=\" a-zA-Z0-9, ./_ (Maksimal 30 karakter)\" required placeholder=\"Password\" onkeydown=\"setDefault(this, document.getElementById('MsgIsi2'));\" id=\"TxtIsi2\" autocomplete=\"off\" size=\"17\" maxlength=\"30\"/>
-                                                        <span id=\"MsgIsi2\" style=\"color:#CC0000; font-size:10px;\"></span>
-                                                    </td>
-                                                </tr>
-                                                <tr width='100%' align='center' border='0'>
-                                                    <td width='100%' align='center' border='0' class=\"text\">
-                                                        <img src=\"captcha.php\" alt=\"Captcha\" width=\"200\" height=\"50\"/><br/>
-                                                        <input type=\"text\" name=\"inputcaptcha\" class=\"text\" pattern=\"[0-9]{6}\" title=\"6 digit angka sesuai gambar\" required placeholder=\"Captcha\" autocomplete=\"off\" size=\"17\" maxlength=\"6\"/>
-                                                    </td>
-                                                </tr>
-                                                <tr width='100%' align='center' border='0'>
-                                                    <td width='100%' border='0' class=\"text\">
-                                                        <div align=\"center\"><input name=\"BtnLogin\" type=\"submit\" class=\"button\" value=\"Log-In\">&nbsp<input name=\"BtnKosong\" type=\"reset\" class=\"button\" value=\"Batal\"></div>
-                                                    </td>
-                                                </tr>
-                                            </table> 
-                                        </td>
-                                    </tr>
-                                </table>
-                            </form>";	
-                }      
+               }
+               echo "<div class='kotak-login'>
+                        <form id='pengenmasuk-form' role='form' onsubmit='return validasiIsi();' method='post' action='' enctype='multipart/form-data'>
+                            ".(empty($pesanlogin)?"":"<div class='pesan'>".$pesanlogin."</div>")."
+                            <div class='baris'>
+                                <div class='ikon'><svg width='18' height='18' viewBox='0 0 24 24'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg></div>
+                                <div class='kolom'>
+                                    <div class='isi'><input type='password' name='usere' class='isian' pattern='[a-zA-Z0-9, ./_]{1,30}' title=' a-zA-Z0-9, ./_ (Maksimal 30 karakter)' required placeholder='User Login' onkeydown=\"setDefault(this, document.getElementById('MsgIsi1'));\" id='TxtIsi1' autocomplete='off' maxlength='30' autofocus/></div>
+                                    <span id='MsgIsi1' class='pesanisian'></span>
+                                </div>
+                            </div>
+                            <div class='baris'>
+                                <div class='ikon'><svg width='18' height='18' viewBox='0 0 24 24'><path d='M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z'/></svg></div>
+                                <div class='kolom'>
+                                    <div class='isi'><input type='password' name='passworde' class='isian' pattern='[a-zA-Z0-9, ./_]{1,30}' title=' a-zA-Z0-9, ./_ (Maksimal 30 karakter)' required placeholder='Password' onkeydown=\"setDefault(this, document.getElementById('MsgIsi2'));\" id='TxtIsi2' autocomplete='off' maxlength='30'/></div>
+                                    <span id='MsgIsi2' class='pesanisian'></span>
+                                </div>
+                            </div>
+                            <div class='baris'>
+                                <div class='ikon'><svg width='18' height='18' viewBox='0 0 24 24'><path d='M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z'/></svg></div>
+                                <div class='kolom'>
+                                    <div class='isi'><img src='captcha.php' alt='Captcha' width='126' height='36'/><input type='text' name='inputcaptcha' class='isian' pattern='[0-9]{6}' title='6 digit angka sesuai gambar' required placeholder='Masukkan Captcha' onkeydown=\"setDefault(this, document.getElementById('MsgIsi3'));\" id='TxtIsi3' autocomplete='off' maxlength='6'/></div>
+                                    <span id='MsgIsi3' class='pesanisian'></span>
+                                </div>
+                            </div>
+                            <div class='tombol-login'>
+                                <input name='BtnLogin' type='submit' class='tombol' value='LOG IN'/><input name='BtnKosong' type='reset' class='tombol' value='Reset'/>
+                            </div>
+                        </form>
+                     </div>";
            }
         ?>
     </div>    

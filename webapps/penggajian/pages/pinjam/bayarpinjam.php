@@ -112,8 +112,9 @@
             $pokok         = validangka(trim(isset($_POST['pokok'])?$_POST['pokok']:""));
             $jasa          = validangka(trim(isset($_POST['jasa'])?$_POST['jasa']:""));
             $banyak_angsur = validangka(trim(isset($_POST['banyak_angsur'])?$_POST['banyak_angsur']:""));
-            if(intval($banyak_angsur)>intval($baris2[1])){
-                $banyak_angsur = intval($baris2[1]);
+            $maksangsur    = isset($baris2[1])?intval($baris2[1]):0;
+            if(intval($banyak_angsur)>$maksangsur){
+                $banyak_angsur = $maksangsur;
             }
             $_sql          = "SELECT * FROM set_tahun";
             $hasil         = bukaquery($_sql);
