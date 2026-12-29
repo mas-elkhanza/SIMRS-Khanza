@@ -38,7 +38,6 @@
         </div>
     </div>
 </div>
-<script src="js/jquery.js"></script>
 <script type="text/javascript">
     $(document).ready(my_function());
     

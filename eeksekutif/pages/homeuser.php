@@ -33,6 +33,7 @@
     <link href="plugins/jquery-datatable/skin/bootstrap/css/dataTables.bootstrap.css" rel="stylesheet">
     <link href="css/style2.css" rel="stylesheet">
     <link href="css/themes/all-themes.css" rel="stylesheet" />
+    <script src="plugins/jquery/jquery.min.js"></script>
 </head>
 <body class="theme-pink">
     <div class="overlay"></div>
@@ -329,7 +330,6 @@
             <?php actionPages();?>
         </div>
     </section>
-    <script src="plugins/jquery/jquery.min.js"></script>
     <script src="plugins/bootstrap/js/bootstrap.js"></script>
     <script src="plugins/bootstrap-select/js/bootstrap-select.js"></script>
     <script src="plugins/jquery-slimscroll/jquery.slimscroll.js"></script>

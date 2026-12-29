@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <script src="js/jquery.min.js"></script>
     <script src="js/webcam.min.js"></script>
 </head>
 <body>

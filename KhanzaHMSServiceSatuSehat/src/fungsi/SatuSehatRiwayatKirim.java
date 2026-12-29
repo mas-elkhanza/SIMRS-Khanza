@@ -18,12 +18,29 @@ import java.util.regex.Pattern;
  */
 public class SatuSehatRiwayatKirim {
     private static final int BATAS=100000;
-    private static final Map<String,Long> RIWAYAT=Collections.synchronizedMap(new LinkedHashMap<String,Long>(1024,0.75f,true){
-        @Override
-        protected boolean removeEldestEntry(Map.Entry<String,Long> terlama) {
-            return size()>BATAS;
-        }
-    });
+    private static final Map<String,Long> RIWAYAT=petaTerbatas();
+    private static final Map<String,String> IDTERKIRIM=petaTerbatas();
+
+    //data terlama dibuang bila sudah melewati batas supaya memori tidak bertambah terus
+    private static <T> Map<String,T> petaTerbatas() {
+        return Collections.synchronizedMap(new LinkedHashMap<String,T>(1024,0.75f,true){
+            @Override
+            protected boolean removeEldestEntry(Map.Entry<String,T> terlama) {
+                return size()>BATAS;
+            }
+        });
+    }
+
+    //ID data yang isinya sama persis dan sudah diterima, supaya tidak terkirim dobel bila ID gagal tersimpan
+    public static String idTerkirim(String resource,String json) throws Exception {
+        String id=IDTERKIRIM.get(resource+"#"+sidik(json));
+        return id==null?"":id;
+    }
+
+    public static void catatBaru(String resource,String id,String json) throws Exception {
+        IDTERKIRIM.put(resource+"#"+sidik(json),id);
+        catat(resource+"/"+id,json);
+    }
 
     private static final Pattern RUJUKANKOSONG=Pattern.compile("\"reference\"\\s*:\\s*\"(\\w+)/\"");
 

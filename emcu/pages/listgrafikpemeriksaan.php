@@ -1352,7 +1352,6 @@
 </div>
 
 <!-- JS -->
-<script src="plugins/jquery/jquery.min.js"></script>
 <script src="plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js"></script>
 
 <script>

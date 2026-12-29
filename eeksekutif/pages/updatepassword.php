@@ -158,4 +158,3 @@
     </div>
 </div>
 
-<script src="plugins/jquery/jquery.min.js" type="text/javascript"></script>

@@ -202,6 +202,13 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         DlgPilihTab.setUndecorated(true);
         DlgPilihTab.setResizable(false);
         DlgPilihTab.setName("DlgPilihTab");
+        DlgPilihTab.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        DlgPilihTab.addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowClosing(java.awt.event.WindowEvent evt) {
+                pilihBaris.run();
+            }
+        });
 
         widget.InternalFrame internalFramePilihTab=new widget.InternalFrame();
         internalFramePilihTab.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "::[ Pilih Tab Rekam Medis ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
@@ -218,12 +225,6 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         tbPilihTab.setDefaultRenderer(Object.class, new WarnaTable());
         tbPilihTab.getColumnModel().getColumn(0).setPreferredWidth(40);
         tbPilihTab.getColumnModel().getColumn(1).setPreferredWidth(540);
-        tbPilihTab.addMouseListener(new java.awt.event.MouseAdapter() {
-            @Override
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                pilihBaris.run();
-            }
-        });
         tbPilihTab.addKeyListener(new java.awt.event.KeyAdapter() {
             @Override
             public void keyPressed(java.awt.event.KeyEvent evt) {

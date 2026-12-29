@@ -622,10 +622,6 @@
     </div>
 </div>
 <!-- JS -->
-<script src="plugins/jquery/jquery.min.js"></script>
-<script src="plugins/flot-charts/jquery.flot.js"></script>
-<script src="plugins/flot-charts/jquery.flot.resize.js"></script>
-<script src="plugins/flot-charts/jquery.flot.pie.js"></script>
 <script>
 $(function() {
     var dataCaraBayar = <?= json_encode($dataCaraBayar) ?>;

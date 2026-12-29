@@ -34,6 +34,7 @@ public abstract class Composition {
     protected HttpHeaders headers;
     protected JsonNode root,response;
     protected String[] arrSplit;
+    private String resourceterakhir="",isiterakhir="";
     protected String saring="=''",json="",iddokter="",iddikonsuli="",idpasien="",sistole="0",diastole="0",statuslanjut="",namapenyakit="";
     protected int i=0,cekada=0;
 
@@ -69,11 +70,17 @@ public abstract class Composition {
 
     protected String kirimBaru(String resource) throws Exception {
         SatuSehatRiwayatKirim.cekRujukan(json);
+        String id=SatuSehatRiwayatKirim.idTerkirim(resource,json);
+        if(!id.equals("")){
+            return "{\"id\":\""+id+"\"}";
+        }
         String hasil=api.getRest().exchange(link+"/"+resource,HttpMethod.POST,new HttpEntity(json,headers),String.class).getBody();
-        String id=mapper.readTree(hasil).path("id").asText();
+        id=mapper.readTree(hasil).path("id").asText();
         System.out.println("Kirim "+resource+" : "+(id.equals("")?hasil:id));
         if(!id.equals("")){
             SatuSehatRiwayatKirim.catat(resource+"/"+id,json);
+            resourceterakhir=resource;
+            isiterakhir=json;
         }
         return hasil;
     }
@@ -90,17 +97,21 @@ public abstract class Composition {
     }
 
     //tanpa pesan di layar supaya service tidak berhenti menunggu tombol OK
-    protected boolean simpanID(String table,String acuan_field,String update,int jumlah,String[] a) {
+    protected boolean simpanID(String table,String acuan_field,String update,int jumlah,String[] a) throws Exception {
         try (PreparedStatement pssimpan=koneksi.prepareStatement("update "+table+" set "+update+" where "+acuan_field)) {
             for(int angka=1;angka<=jumlah;angka++){
                 pssimpan.setString(angka,a[angka-1]);
             }
-            pssimpan.executeUpdate();
-            return true;
+            if(pssimpan.executeUpdate()>0){
+                return true;
+            }
+            System.out.println("Notifikasi Simpan ID "+table+" : data tidak ditemukan");
         } catch (Exception e) {
             System.out.println("Notifikasi Simpan ID "+table+" : "+e);
-            return false;
         }
+        //sudah diterima Satu Sehat tetapi gagal disimpan, ID dipakai lagi pada putaran berikutnya supaya tidak terkirim dobel
+        SatuSehatRiwayatKirim.catatBaru(resourceterakhir,a[0],isiterakhir);
+        return false;
     }
 
     protected String nilaiNyeri(String nyeri) {

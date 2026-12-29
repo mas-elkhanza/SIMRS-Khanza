@@ -313,13 +313,17 @@ public class frmUtama extends javax.swing.JFrame {
         String isi=json,hasil="{}";
         SatuSehatRiwayatKirim.cekRujukan(isi);
         if(id.equals("")){
+            id=SatuSehatRiwayatKirim.idTerkirim(resource,isi);
+            if(!id.equals("")){
+                return "{\"id\":\""+id+"\"}";
+            }
             catat("URL : "+link+"/"+resource+"\nRequest JSON : "+isi+"\n");
             requestEntity = new HttpEntity(isi,headers);
             hasil=api.getRest().exchange(link+"/"+resource, HttpMethod.POST, requestEntity, String.class).getBody();
             catat("Result JSON : "+hasil+"\n");
             id=mapper.readTree(hasil).path("id").asText();
             if(!id.equals("")){
-                SatuSehatRiwayatKirim.catat(resource+"/"+id,isi);
+                SatuSehatRiwayatKirim.catatBaru(resource,id,isi);
             }
         }else if(SatuSehatRiwayatKirim.berubah(resource+"/"+id,isi)){
             catat("URL : "+link+"/"+resource+"/"+id+"\nRequest JSON : "+SatuSehatRiwayatKirim.denganID(isi,id)+"\n");
@@ -2897,7 +2901,7 @@ public class frmUtama extends javax.swing.JFrame {
             ps=koneksi.prepareStatement(
                    "select reg_periksa.tgl_registrasi,reg_periksa.jam_reg,reg_periksa.no_rawat,pasien.nm_pasien,pasien.no_ktp,reg_periksa.status_lanjut,"+
                    "concat(reg_periksa.tgl_registrasi,'T',reg_periksa.jam_reg,'+07:00') as pulang,satu_sehat_encounter.id_encounter,prosedur_pasien.kode,icd9.deskripsi_panjang,"+
-                   "ifnull(satu_sehat_procedure.id_procedure,'') as id_procedure from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
+                   "ifnull(satu_sehat_procedure.id_procedure,'') as id_procedure,prosedur_pasien.status from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                    "inner join satu_sehat_encounter on satu_sehat_encounter.no_rawat=reg_periksa.no_rawat "+
                    "inner join prosedur_pasien on prosedur_pasien.no_rawat=reg_periksa.no_rawat inner join icd9 on prosedur_pasien.kode=icd9.kode "+
                    "left join satu_sehat_procedure on satu_sehat_procedure.no_rawat=prosedur_pasien.no_rawat and satu_sehat_procedure.kode=prosedur_pasien.kode "+
@@ -2954,7 +2958,7 @@ public class frmUtama extends javax.swing.JFrame {
                                 response = root.path("id");
                                 if(!response.asText().equals("")){
                                     Sequel.menyimpan2("satu_sehat_procedure","?,?,?,?","Prosedur",4,new String[]{
-                                        rs.getString("no_rawat"),rs.getString("kode"),rs.getString("status_lanjut"),response.asText()
+                                        rs.getString("no_rawat"),rs.getString("kode"),rs.getString("status"),response.asText()
                                     });
                                 }
                             }catch(Exception e){
@@ -2984,7 +2988,7 @@ public class frmUtama extends javax.swing.JFrame {
         try{
             ps=koneksi.prepareStatement(
                    "select reg_periksa.tgl_registrasi,reg_periksa.jam_reg,reg_periksa.no_rawat,pasien.nm_pasien,pasien.no_ktp,reg_periksa.status_lanjut,concat(reg_periksa.tgl_registrasi,' ',reg_periksa.jam_reg) as pulang,"+
-                   "satu_sehat_encounter.id_encounter,diagnosa_pasien.kd_penyakit,penyakit.nm_penyakit,ifnull(satu_sehat_condition.id_condition,'') as id_condition "+
+                   "satu_sehat_encounter.id_encounter,diagnosa_pasien.kd_penyakit,penyakit.nm_penyakit,ifnull(satu_sehat_condition.id_condition,'') as id_condition,diagnosa_pasien.status "+
                    "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                    "inner join satu_sehat_encounter on satu_sehat_encounter.no_rawat=reg_periksa.no_rawat inner join diagnosa_pasien on diagnosa_pasien.no_rawat=reg_periksa.no_rawat "+
                    "inner join penyakit on diagnosa_pasien.kd_penyakit=penyakit.kd_penyakit left join satu_sehat_condition on satu_sehat_condition.no_rawat=diagnosa_pasien.no_rawat "+
@@ -3047,7 +3051,7 @@ public class frmUtama extends javax.swing.JFrame {
                                 response = root.path("id");
                                 if(!response.asText().equals("")){
                                     Sequel.menyimpan2("satu_sehat_condition","?,?,?,?","Diagnosa",4,new String[]{
-                                        rs.getString("no_rawat"),rs.getString("kd_penyakit"),rs.getString("status_lanjut"),response.asText()
+                                        rs.getString("no_rawat"),rs.getString("kd_penyakit"),rs.getString("status"),response.asText()
                                     });
                                 }
                             }catch(Exception e){
