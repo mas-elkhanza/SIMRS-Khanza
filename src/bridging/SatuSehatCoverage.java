@@ -882,9 +882,9 @@ public final class SatuSehatCoverage extends javax.swing.JDialog {
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.KTP</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Penjab</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Bayar</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organization</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Bayar</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis/Cara Bayar</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organisasi</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Coverage</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Peserta</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status</b></td>").
@@ -934,9 +934,9 @@ public final class SatuSehatCoverage extends javax.swing.JDialog {
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.KTP</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Penjab</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Bayar</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organization</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Bayar</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis/Cara Bayar</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organisasi</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Coverage</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Peserta</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status</b></td>").
@@ -986,9 +986,9 @@ public final class SatuSehatCoverage extends javax.swing.JDialog {
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.KTP</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Penjab</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Bayar</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organization</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Bayar</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis/Cara Bayar</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organisasi</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Coverage</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Peserta</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status</b></td>").
@@ -1027,7 +1027,7 @@ public final class SatuSehatCoverage extends javax.swing.JDialog {
                     case "Laporan 4 (CSV)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
-                            "\"No.RM\";\"Nama Pasien\";\"No.KTP\";\"Kode Penjab\";\"Jenis Bayar\";\"ID Organization\";\"ID Coverage\";\"No.Peserta\";\"Status\"\n"
+                            "\"No.RM\";\"Nama Pasien\";\"No.KTP\";\"Kode Bayar\";\"Jenis/Cara Bayar\";\"ID Organisasi\";\"ID Coverage\";\"No.Peserta\";\"Status\"\n"
                         );
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append("\"").append(tbCoverage.getValueAt(i,0).toString()).append("\";\"").append(tbCoverage.getValueAt(i,1).toString()).append("\";\"").append(tbCoverage.getValueAt(i,2).toString()).append("\";\"").append(tbCoverage.getValueAt(i,3).toString()).append("\";\"").append(tbCoverage.getValueAt(i,4).toString()).append("\";\"").append(tbCoverage.getValueAt(i,5).toString()).append("\";\"").append(tbCoverage.getValueAt(i,6).toString()).append("\";\"").append(tbCoverage.getValueAt(i,7).toString()).append("\";\"").append(tbCoverage.getValueAt(i,8).toString()).append("\"\n");
