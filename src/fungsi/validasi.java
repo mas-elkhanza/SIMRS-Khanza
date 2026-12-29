@@ -1500,6 +1500,7 @@ public final class validasi {
     }
     
     public String terbilang(double angka){
+        angka=Math.floor(angka);
         if(angka<12)
         {
           return nomina[(int)angka];
@@ -1538,6 +1539,16 @@ public final class validasi {
         if(angka >= 1000000 && angka <=999999999)
         {
             return terbilang((int)angka/1000000)+" juta "+ terbilang(angka%1000000);
+        }
+        
+        if(angka >= 1000000000 && angka <1000000000000.0)
+        {
+            return terbilang((long)(angka/1000000000))+" milyar "+ terbilang(angka%1000000000);
+        }
+        
+        if(angka >= 1000000000000.0)
+        {
+            return terbilang((long)(angka/1000000000000.0))+" triliun "+ terbilang(angka%1000000000000.0);
         }
         
         return "";

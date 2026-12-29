@@ -1,4 +1,5 @@
 <?php
+    header_remove("X-Powered-By");
     date_default_timezone_set('Asia/Jakarta');
     define('DB_HOST', 'localhost');
     define('DB_USER', 'root');
@@ -192,7 +193,7 @@
             'RS384' => array('openssl', 'SHA384'),
             'RS512' => array('openssl', 'SHA512'),
         );  
-        return $supported_algs[$alg];
+        return isset($supported_algs[$alg])?$supported_algs[$alg]:null;
     }
     
     function urlsafeB64Encode($input){

@@ -1,4 +1,5 @@
 <?php
+    header_remove("X-Powered-By");
 
     $db_hostname    = "localhost";
     $db_username    = "root";

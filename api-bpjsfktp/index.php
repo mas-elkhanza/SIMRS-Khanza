@@ -960,7 +960,7 @@
                                         'norm' => $norm
                                     ),
                                     'metadata' => array(
-                                        'message' => 'Pasien berhasil mendapatkann nomor RM, silahkan lanjutkan ke booking. Pasien tidak perlu ke admisi',
+                                        'message' => 'Pasien berhasil mendapatkan nomor RM, silahkan lanjutkan ke booking. Pasien tidak perlu ke admisi',
                                         'code' => 200
                                     )
                                 );

@@ -1,4 +1,10 @@
 <?php
+    header_remove("X-Powered-By");
+    if(!headers_sent()){
+        header("Cache-Control: no-store, no-cache, must-revalidate");
+        header("X-Content-Type-Options: nosniff");
+        header("X-Frame-Options: SAMEORIGIN");
+    }
     if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"conf")){
         exit(header("Location:../index.php"));
     }

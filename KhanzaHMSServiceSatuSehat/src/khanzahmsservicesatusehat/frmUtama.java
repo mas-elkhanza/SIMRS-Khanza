@@ -41,7 +41,7 @@ import org.springframework.http.MediaType;
 public class frmUtama extends javax.swing.JFrame {
     private Connection koneksi=koneksiDB.condb();
     private sekuel Sequel=new sekuel();
-    private String json="",link="",idpraktisi="",idpasien="",sistole="0",diastole="0",signa1="1",signa2="1",idrequest="",idepisode="",kirimterakhir="",resetterakhir="",rawatinap="''";
+    private String json="",link="",idpraktisi="",idpasien="",sistole="0",diastole="0",signa1="1",signa2="1",idrequest="",idepisode="",kirimterakhir="",resetterakhir="",rawatinap="''",kadaluarsa="";
     private boolean modeupdate=false;
     private volatile boolean sibuk=false,mintaupdate=false;
     private final ExecutorService executor=Executors.newSingleThreadExecutor();
@@ -2790,6 +2790,7 @@ public class frmUtama extends javax.swing.JFrame {
                                 headers = new HttpHeaders();
                                 headers.setContentType(MediaType.APPLICATION_JSON);
                                 headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                                kadaluarsa=Sequel.cariIsi("SELECT data_batch.tgl_kadaluarsa FROM data_batch WHERE data_batch.tgl_kadaluarsa<>'0000-00-00' and data_batch.no_batch='"+rs.getString("no_batch")+"' and data_batch.kode_brng='"+rs.getString("kode_brng")+"' and data_batch.no_faktur='"+rs.getString("no_faktur")+"'");
                                 json = "{" +
                                             "\"resourceType\": \"Immunization\"," +
                                             "\"status\": \"completed\"," +
@@ -2809,7 +2810,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                 "\"reference\": \"Encounter/"+rs.getString("id_encounter")+"\"" +
                                             "}," +
                                             "\"occurrenceDateTime\": \""+rs.getString("tgl_perawatan")+"T"+rs.getString("jam")+"+07:00"+"\"," +
-                                            "\"expirationDate\": \""+Sequel.cariIsi("SELECT data_batch.tgl_kadaluarsa FROM data_batch WHERE data_batch.no_batch='"+rs.getString("no_batch")+"' and data_batch.kode_brng='"+rs.getString("kode_brng")+"' and data_batch.no_faktur='"+rs.getString("no_faktur")+"'")+"\"," +
+                                            (kadaluarsa.equals("")?"":"\"expirationDate\": \""+kadaluarsa+"\",") +
                                             "\"recorded\": \""+rs.getString("tgl_perawatan")+"T"+rs.getString("jam")+"+07:00"+"\"," +
                                             "\"primarySource\": true," +
                                             "\"location\": {" +
@@ -6810,10 +6811,12 @@ public class frmUtama extends javax.swing.JFrame {
                                 headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                                 json = "{" +
                                             "\"resourceType\" : \"CarePlan\"," +
-                                            "\"identifier\" : {" +
-                                                "\"system\" : \"http://sys-ids.kemkes.go.id/careplan/"+koneksiDB.IDSATUSEHAT()+"\"," +
-                                                "\"value\" : \""+rs.getString("no_rawat")+"\"" +
-                                            "}," +
+                                            "\"identifier\" : [" +
+                                                "{" +
+                                                    "\"system\" : \"http://sys-ids.kemkes.go.id/careplan/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                    "\"value\" : \""+rs.getString("no_rawat")+"\"" +
+                                                "}" +
+                                            "]," +
                                             "\"title\" : \"Instruksi Medik dan Keperawatan Pasien\"," +
                                             "\"status\" : \"active\"," +
                                             "\"category\" : [" +
@@ -6897,10 +6900,12 @@ public class frmUtama extends javax.swing.JFrame {
                                 headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                                 json = "{" +
                                             "\"resourceType\" : \"CarePlan\"," +
-                                            "\"identifier\" : {" +
-                                                "\"system\" : \"http://sys-ids.kemkes.go.id/careplan/"+koneksiDB.IDSATUSEHAT()+"\"," +
-                                                "\"value\" : \""+rs.getString("no_rawat")+"\"" +
-                                            "}," +
+                                            "\"identifier\" : [" +
+                                                "{" +
+                                                    "\"system\" : \"http://sys-ids.kemkes.go.id/careplan/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                    "\"value\" : \""+rs.getString("no_rawat")+"\"" +
+                                                "}" +
+                                            "]," +
                                             "\"title\" : \"Instruksi Medik dan Keperawatan Pasien\"," +
                                             "\"status\" : \"active\"," +
                                             "\"category\" : [" +

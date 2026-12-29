@@ -57,7 +57,7 @@
                         )
                     );
                     http_response_code(201);
-                }else if((!empty($header['x-token'])) && (USERNAME==validTeks4($header['x-username'],20)) && (cektoken($header['x-token'])=='true')){
+                }else{
                     $konten = trim(file_get_contents("php://input"));
                     $decode = json_decode($konten, true);
                     switch ($url[0]) {
@@ -1090,14 +1090,6 @@
                             }
                             break;
                     }
-                }else{
-                    $response = array(
-                        'metadata' => array(
-                            'message' => 'Nama User / Password / Token ada yang salah ..!!',
-                            'code' => 201
-                        )
-                    );
-                    http_response_code(201);
                 }
             }else{
                 $response = array(

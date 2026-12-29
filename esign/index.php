@@ -1,4 +1,5 @@
 <?php
+    header_remove("X-Powered-By");
     header("X-Robots-Tag: noindex", true);
     header("Access-Control-Allow-Origin: *");
     header("Content-Type: application/json");

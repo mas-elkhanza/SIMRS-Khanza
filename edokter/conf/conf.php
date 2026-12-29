@@ -1,4 +1,10 @@
 <?php
+    header_remove("X-Powered-By");
+    if(!headers_sent()){
+        header("Cache-Control: no-store, no-cache, must-revalidate");
+        header("X-Content-Type-Options: nosniff");
+        header("X-Frame-Options: SAMEORIGIN");
+    }
     $db_hostname            = "localhost";
     $db_username            = "root";
     $db_password            = "";

@@ -1,4 +1,5 @@
 <?php
+    header_remove("X-Powered-By");
     date_default_timezone_set('Asia/Jakarta');
     define('DB_HOST', 'localhost');
     define('DB_USER', 'root');
