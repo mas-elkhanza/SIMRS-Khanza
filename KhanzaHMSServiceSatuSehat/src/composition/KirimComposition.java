@@ -43,6 +43,7 @@ public class KirimComposition implements Runnable {
                 Composition.cekViaSatuSehat.kosongkanCache();
                 tanggalcache=tanggal2;
             }
+            Composition.cekViaSatuSehat.ulangiYangKosong();
             for(Supplier<Composition> rme:DAFTAR){
                 try {
                     Composition composition=rme.get();
@@ -283,6 +284,7 @@ public class KirimComposition implements Runnable {
         CompositionAwalKeperawatanIntensifDewasa::new,
         CompositionAwalKeperawatanIntensifAnak::new,
         CompositionAwalKeperawatanIntensifNeonatus::new,
-        CompositionAwalKeperawatanRanapNeonatus::new
+        CompositionAwalKeperawatanRanapNeonatus::new,
+        CompositionPermintaanDiet::new
     };
 }

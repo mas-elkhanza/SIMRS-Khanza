@@ -831,7 +831,7 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
                                                 "\"value\": \""+tbObat.getValueAt(i,2).toString()+"\"" +
                                             "}" +
                                         "]," +
-                                        "\"status\": \"arrived\"," +
+                                        "\"status\": \"finished\"," +
                                         "\"class\": {" +
                                             "\"system\": \"http://terminology.hl7.org/CodeSystem/v3-ActCode\"," +
                                             "\"code\": \"EMER\"," +
@@ -909,7 +909,7 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
                                             "}" +
                                             (idepisode.equals("")?"":",{\"system\": \"http://terminology.kemkes.go.id/CodeSystem/episodeofcare/ANC\",\"value\": \"K1A\"}") +
                                         "]," +
-                                        "\"status\": \"arrived\"," +
+                                        "\"status\": \"finished\"," +
                                         "\"class\": {" +
                                             "\"system\": \"http://terminology.hl7.org/CodeSystem/v3-ActCode\"," +
                                             "\"code\": \""+(tbObat.getValueAt(i,13).toString().equals("Ralan")?"AMB":"IMP")+"\"," +

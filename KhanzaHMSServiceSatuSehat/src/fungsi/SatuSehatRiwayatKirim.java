@@ -9,6 +9,8 @@ import java.security.MessageDigest;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  *
@@ -22,6 +24,16 @@ public class SatuSehatRiwayatKirim {
             return size()>BATAS;
         }
     });
+
+    private static final Pattern RUJUKANKOSONG=Pattern.compile("\"reference\"\\s*:\\s*\"(\\w+)/\"");
+
+    //NIK yang tidak ditemukan membuat rujukan kosong, tidak perlu dikirim karena pasti ditolak
+    public static void cekRujukan(String json) throws Exception {
+        Matcher cocok=RUJUKANKOSONG.matcher(json);
+        if(cocok.find()){
+            throw new Exception("ID "+cocok.group(1)+" kosong, data tidak dikirim");
+        }
+    }
 
     //isi tanpa id, supaya isi saat kirim pertama dan saat update bisa dibandingkan
     private static String tanpaID(String json) {

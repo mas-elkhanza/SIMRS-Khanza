@@ -266,9 +266,7 @@ public class SatuSehatCekNIK {
             for(JsonNode list:root.path("entry")){
                 idpasien=list.path("resource").path("id").asText();
             }
-            if(!idpasien.equals("")){
-                cacheIDPasien.put(cari,idpasien);
-            }
+            cacheIDPasien.put(cari,idpasien);
         }catch(Exception e){
             idpasien="";
             System.out.println("Notifikasi : "+e);
@@ -295,14 +293,18 @@ public class SatuSehatCekNIK {
             for(JsonNode list:response){
                idpasien=list.path("resource").path("id").asText();
             }
-            if(!idpasien.equals("")){
-                cacheIDPraktisi.put(cari,idpasien);
-            }
+            cacheIDPraktisi.put(cari,idpasien);
         }catch(Exception e){
             idpasien="";
             System.out.println("Notifikasi : "+e);
         }
         return idpasien;
+    }
+
+    //NIK yang belum ditemukan dicari lagi pada putaran berikutnya, tidak berulang di setiap baris data
+    public void ulangiYangKosong() {
+        cacheIDPasien.values().removeIf(id -> id.equals(""));
+        cacheIDPraktisi.values().removeIf(id -> id.equals(""));
     }
 
     public void kosongkanCache() {

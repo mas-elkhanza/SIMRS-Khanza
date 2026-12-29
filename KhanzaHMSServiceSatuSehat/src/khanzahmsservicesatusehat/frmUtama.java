@@ -250,9 +250,7 @@ public class frmUtama extends javax.swing.JFrame {
             if(terjadwal){
                 kirimterakhir=tandaKirim(now);
             }
-            if(TeksArea.getDocument().getLength()>1000000){
-                SwingUtilities.invokeLater(() -> TeksArea.setText(""));
-            }
+            cekViaSatuSehat.ulangiYangKosong();
             catat((modeupdate?"Kirim data baru dan update":"Kirim data baru")+" tanggal "+Tanggal1.getText()+" s.d. "+Tanggal2.getText()+"\n");
             rawatinap=daftarRawatInap();
             medication();
@@ -302,12 +300,18 @@ public class frmUtama extends javax.swing.JFrame {
     }
 
     private void catat(String teks){
-        SwingUtilities.invokeLater(() -> TeksArea.append(teks));
+        SwingUtilities.invokeLater(() -> {
+            if(TeksArea.getDocument().getLength()>1000000){
+                TeksArea.setText("");
+            }
+            TeksArea.append(teks);
+        });
     }
 
     //id kosong dikirim sebagai data baru, id terisi hanya dikirim bila isinya berubah. Hasil update dikembalikan kosong supaya ID tidak disimpan ulang
     private String kirimData(String resource,String id) throws Exception {
         String isi=json,hasil="{}";
+        SatuSehatRiwayatKirim.cekRujukan(isi);
         if(id.equals("")){
             catat("URL : "+link+"/"+resource+"\nRequest JSON : "+isi+"\n");
             requestEntity = new HttpEntity(isi,headers);
@@ -3900,7 +3904,7 @@ public class frmUtama extends javax.swing.JFrame {
                    "satu_sehat_medicationdispense.kode_brng=detail_pemberian_obat.kode_brng and "+
                    "satu_sehat_medicationdispense.no_batch=detail_pemberian_obat.no_batch and "+
                    "satu_sehat_medicationdispense.no_faktur=detail_pemberian_obat.no_faktur "+
-                   "where reg_periksa.status_lanjut='Ralan' and (reg_periksa.tgl_registrasi between ? and ? or reg_periksa.no_rawat in ("+rawatinap+"))");
+                   "where detail_pemberian_obat.status='Ralan' and (reg_periksa.tgl_registrasi between ? and ? or reg_periksa.no_rawat in ("+rawatinap+"))");
             try {
                 ps.setString(1,Tanggal1.getText());
                 ps.setString(2,Tanggal2.getText());
@@ -4062,7 +4066,7 @@ public class frmUtama extends javax.swing.JFrame {
                    "satu_sehat_medicationdispense.kode_brng=detail_pemberian_obat.kode_brng and "+
                    "satu_sehat_medicationdispense.no_batch=detail_pemberian_obat.no_batch and "+
                    "satu_sehat_medicationdispense.no_faktur=detail_pemberian_obat.no_faktur "+
-                   "where reg_periksa.status_lanjut='Ranap' and (reg_periksa.tgl_registrasi between ? and ? or reg_periksa.no_rawat in ("+rawatinap+"))");
+                   "where detail_pemberian_obat.status='Ranap' and (reg_periksa.tgl_registrasi between ? and ? or reg_periksa.no_rawat in ("+rawatinap+"))");
             try {
                 ps.setString(1,Tanggal1.getText());
                 ps.setString(2,Tanggal2.getText());
@@ -4327,7 +4331,7 @@ public class frmUtama extends javax.swing.JFrame {
                    "and satu_sehat_servicerequest_radiologi.kd_jenis_prw=permintaan_pemeriksaan_radiologi.kd_jenis_prw "+
                    "left join satu_sehat_specimen_radiologi on satu_sehat_servicerequest_radiologi.noorder=satu_sehat_specimen_radiologi.noorder "+
                    "and satu_sehat_servicerequest_radiologi.kd_jenis_prw=satu_sehat_specimen_radiologi.kd_jenis_prw "+
-                   "where reg_periksa.status_lanjut='Ralan' and (reg_periksa.tgl_registrasi between ? and ? or reg_periksa.no_rawat in ("+rawatinap+")) ");
+                   "where permintaan_radiologi.tgl_sampel<>'0000-00-00' and reg_periksa.status_lanjut='Ralan' and (reg_periksa.tgl_registrasi between ? and ? or reg_periksa.no_rawat in ("+rawatinap+")) ");
             try {
                 ps.setString(1,Tanggal1.getText());
                 ps.setString(2,Tanggal2.getText());
@@ -4412,7 +4416,7 @@ public class frmUtama extends javax.swing.JFrame {
                    "and satu_sehat_servicerequest_radiologi.kd_jenis_prw=permintaan_pemeriksaan_radiologi.kd_jenis_prw "+
                    "left join satu_sehat_specimen_radiologi on satu_sehat_servicerequest_radiologi.noorder=satu_sehat_specimen_radiologi.noorder "+
                    "and satu_sehat_servicerequest_radiologi.kd_jenis_prw=satu_sehat_specimen_radiologi.kd_jenis_prw "+
-                   "where reg_periksa.status_lanjut='Ranap' and (reg_periksa.tgl_registrasi between ? and ? or reg_periksa.no_rawat in ("+rawatinap+")) ");
+                   "where permintaan_radiologi.tgl_sampel<>'0000-00-00' and reg_periksa.status_lanjut='Ranap' and (reg_periksa.tgl_registrasi between ? and ? or reg_periksa.no_rawat in ("+rawatinap+")) ");
             try {
                 ps.setString(1,Tanggal1.getText());
                 ps.setString(2,Tanggal2.getText());
@@ -5434,7 +5438,7 @@ public class frmUtama extends javax.swing.JFrame {
                    "left join satu_sehat_specimen_lab on satu_sehat_servicerequest_lab.noorder=satu_sehat_specimen_lab.noorder "+
                    "and satu_sehat_servicerequest_lab.id_template=satu_sehat_specimen_lab.id_template "+
                    "and satu_sehat_servicerequest_lab.kd_jenis_prw=satu_sehat_specimen_lab.kd_jenis_prw "+
-                   "where reg_periksa.status_lanjut='Ralan' and (reg_periksa.tgl_registrasi between ? and ? or reg_periksa.no_rawat in ("+rawatinap+")) ");
+                   "where permintaan_lab.tgl_sampel<>'0000-00-00' and reg_periksa.status_lanjut='Ralan' and (reg_periksa.tgl_registrasi between ? and ? or reg_periksa.no_rawat in ("+rawatinap+")) ");
             try {
                 ps.setString(1,Tanggal1.getText());
                 ps.setString(2,Tanggal2.getText());
@@ -5522,7 +5526,7 @@ public class frmUtama extends javax.swing.JFrame {
                    "left join satu_sehat_specimen_lab on satu_sehat_servicerequest_lab.noorder=satu_sehat_specimen_lab.noorder "+
                    "and satu_sehat_servicerequest_lab.id_template=satu_sehat_specimen_lab.id_template "+
                    "and satu_sehat_servicerequest_lab.kd_jenis_prw=satu_sehat_specimen_lab.kd_jenis_prw "+
-                   "where reg_periksa.status_lanjut='Ranap' and (reg_periksa.tgl_registrasi between ? and ? or reg_periksa.no_rawat in ("+rawatinap+")) ");
+                   "where permintaan_lab.tgl_sampel<>'0000-00-00' and reg_periksa.status_lanjut='Ranap' and (reg_periksa.tgl_registrasi between ? and ? or reg_periksa.no_rawat in ("+rawatinap+")) ");
             try {
                 ps.setString(1,Tanggal1.getText());
                 ps.setString(2,Tanggal2.getText());
@@ -5612,7 +5616,7 @@ public class frmUtama extends javax.swing.JFrame {
                    "left join satu_sehat_specimen_lab_mb on satu_sehat_servicerequest_lab_mb.noorder=satu_sehat_specimen_lab_mb.noorder "+
                    "and satu_sehat_servicerequest_lab_mb.id_template=satu_sehat_specimen_lab_mb.id_template "+
                    "and satu_sehat_servicerequest_lab_mb.kd_jenis_prw=satu_sehat_specimen_lab_mb.kd_jenis_prw "+
-                   "where reg_periksa.status_lanjut='Ralan' and (reg_periksa.tgl_registrasi between ? and ? or reg_periksa.no_rawat in ("+rawatinap+")) ");
+                   "where permintaan_labmb.tgl_sampel<>'0000-00-00' and reg_periksa.status_lanjut='Ralan' and (reg_periksa.tgl_registrasi between ? and ? or reg_periksa.no_rawat in ("+rawatinap+")) ");
             try {
                 ps.setString(1,Tanggal1.getText());
                 ps.setString(2,Tanggal2.getText());
@@ -5700,7 +5704,7 @@ public class frmUtama extends javax.swing.JFrame {
                    "left join satu_sehat_specimen_lab_mb on satu_sehat_servicerequest_lab_mb.noorder=satu_sehat_specimen_lab_mb.noorder "+
                    "and satu_sehat_servicerequest_lab_mb.id_template=satu_sehat_specimen_lab_mb.id_template "+
                    "and satu_sehat_servicerequest_lab_mb.kd_jenis_prw=satu_sehat_specimen_lab_mb.kd_jenis_prw "+
-                   "where reg_periksa.status_lanjut='Ranap' and (reg_periksa.tgl_registrasi between ? and ? or reg_periksa.no_rawat in ("+rawatinap+")) ");
+                   "where permintaan_labmb.tgl_sampel<>'0000-00-00' and reg_periksa.status_lanjut='Ranap' and (reg_periksa.tgl_registrasi between ? and ? or reg_periksa.no_rawat in ("+rawatinap+")) ");
             try {
                 ps.setString(1,Tanggal1.getText());
                 ps.setString(2,Tanggal2.getText());

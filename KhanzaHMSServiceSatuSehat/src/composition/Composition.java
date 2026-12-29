@@ -68,6 +68,7 @@ public abstract class Composition {
     }
 
     protected String kirimBaru(String resource) throws Exception {
+        SatuSehatRiwayatKirim.cekRujukan(json);
         String hasil=api.getRest().exchange(link+"/"+resource,HttpMethod.POST,new HttpEntity(json,headers),String.class).getBody();
         String id=mapper.readTree(hasil).path("id").asText();
         System.out.println("Kirim "+resource+" : "+(id.equals("")?hasil:id));
@@ -78,6 +79,7 @@ public abstract class Composition {
     }
 
     protected String kirimUbah(String resource,String id) throws Exception {
+        SatuSehatRiwayatKirim.cekRujukan(json);
         if(SatuSehatRiwayatKirim.berubah(resource+"/"+id,json)){
             String hasil=api.getRest().exchange(link+"/"+resource+"/"+id,HttpMethod.PUT,new HttpEntity(json,headers),String.class).getBody();
             System.out.println("Update "+resource+" : "+id);

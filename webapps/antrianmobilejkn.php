@@ -81,9 +81,8 @@
         </div>
     </main>
     
-    <script type="text/javascript" src="assets/js/jquery-2.1.1.min.js"></script>
+    <script type="text/javascript" src="assets/js/jquery.min.js"></script>
     <script type="text/javascript" src="assets/js/materialize.min.js"></script>
-    <script type="text/javascript" src="assets/js/jquery-ui.min.js"></script>
     <script type="text/javascript" src="assets/js/bootstrap.min.js"></script>
     <script data-pace-options='{ "ajax": false }' src='assets/js/pace.min.js'></script>
     <script type="text/javascript" src="assets/js/marquee.js"></script>
