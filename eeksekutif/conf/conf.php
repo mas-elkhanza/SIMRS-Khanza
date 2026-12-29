@@ -11,90 +11,26 @@
     
     function  bukakoneksi(){
      	global $db_hostname, $db_username, $db_password, $db_name;
-         $konektor=mysqli_connect($db_hostname,$db_username,$db_password)
-         or die ("<font color=red><h3>Not Connected ..!!</h3></font>");
-         $db_select=mysqli_select_db($konektor, $db_name)
-         or die("<font color=red><h3>Cannot chose database..!!</h3></font>". mysqli_error());
+         try{
+             $konektor=mysqli_connect($db_hostname,$db_username,$db_password);
+         }catch(mysqli_sql_exception $e){
+             $konektor=false;
+         }
+         if(!$konektor){
+             die("<font color=red><h3>Not Connected ..!!</h3></font>");
+         }
+         try{
+             $db_select=mysqli_select_db($konektor, $db_name);
+         }catch(mysqli_sql_exception $e){
+             $db_select=false;
+         }
+         if(!$db_select){
+             mysqli_close($konektor);
+             die("<font color=red><h3>Cannot chose database..!!</h3></font>");
+         }
 	return $konektor;
     }
      
-    function cleankar($dirty){
-         $konektor=bukakoneksi();
-	if (get_magic_quotes_gpc()) {
-            $clean = mysqli_real_escape_string($konektor,stripslashes($dirty));	 
-	}else{
-            $clean = mysqli_real_escape_string($konektor,$dirty);	
-	} 
-         mysqli_close($konektor);
-	return preg_replace('/[^a-zA-Z0-9\s_,@. ]/', '',$clean);
-    }
-    
-    function cleankar2($dirty){
-         $konektor=bukakoneksi();
-	if (get_magic_quotes_gpc()) {
-            $clean = mysqli_real_escape_string($konektor,stripslashes($dirty));	 
-	}else{
-            $clean = mysqli_real_escape_string($konektor,$dirty);	
-	} 
-         mysqli_close($konektor);
-	return $clean;
-    }
-    
-    function antisqlinjection(){
-       if(!get_magic_quotes_gpc()){
-            $_GET = array_map('mysqli_real_escape_string', $_GET); 
-            $_POST = array_map('mysqli_real_escape_string', $_POST); 
-            $_COOKIE = array_map('mysqli_real_escape_string', $_COOKIE);
-        }else{  
-            $_GET = array_map('stripslashes', $_GET); 
-            $_POST = array_map('stripslashes', $_POST); 
-            $_COOKIE = array_map('stripslashes', $_COOKIE);
-            $_GET = array_map('mysqli_real_escape_string', $_GET); 
-            $_POST = array_map('mysqli_real_escape_string', $_POST); 
-            $_COOKIE = array_map('mysqli_real_escape_string', $_COOKIE);
-        }
-        if (strlen($_SERVER['REQUEST_URI']) > 255 || strpos($_SERVER['REQUEST_URI'], "concat") || 
-                strpos($_SERVER['REQUEST_URI'], "union") || strpos($_SERVER['REQUEST_URI'], "base64") || 
-                strpos($_SERVER['REQUEST_URI'], "'")||strpos($_SERVER['REQUEST_URI'], "/")||
-                strpos($_SERVER['REQUEST_URI'], "*")||strpos($_SERVER['REQUEST_URI'], ";")||
-                strpos($_SERVER['REQUEST_URI'], "/*")||strpos($_SERVER['REQUEST_URI'], "\\")||
-                strpos($_SERVER['REQUEST_URI'], "}")||strpos($_SERVER['REQUEST_URI'], "$")||
-                strpos($_SERVER['REQUEST_URI'], "{")||strpos($_SERVER['REQUEST_URI'], "@")||
-                strpos($_SERVER['REQUEST_URI'], "[")||strpos($_SERVER['REQUEST_URI'], "]")||
-                strpos($_SERVER['REQUEST_URI'], "(")||strpos($_SERVER['REQUEST_URI'], ")")||
-                strpos($_SERVER['REQUEST_URI'], "|")||strpos($_SERVER['REQUEST_URI'], ",")||
-                strpos($_SERVER['REQUEST_URI'], "<")||strpos($_SERVER['REQUEST_URI'], ">")||
-                strpos($_SERVER['REQUEST_URI'], "`")||strpos($_SERVER['REQUEST_URI'], ":")||
-                strpos($_SERVER['REQUEST_URI'], "+")||strpos($_SERVER['REQUEST_URI'], "-")||
-                strpos($_SERVER['REQUEST_URI'], "^")||strpos($_SERVER['REQUEST_URI'], "#")||
-                strpos($_SERVER['REQUEST_URI'], "!")||strpos($_SERVER['REQUEST_URI'], "-")||
-                strpos($_SERVER['REQUEST_URI'], "='")||strpos($_SERVER['REQUEST_URI'], "=/")) {
-            echo "<b>Harus disetujui : <br/>
-            Dilarang keras melakukan hacking/membajak Software/Web ini dengan cara apapun.<br/>
-            Bagi yang sengaja melakukan hacking/membajak softaware ini,<br/>
-            kami sumpahi sial 1000 turunan,miskin sampai 500 turunan.<br/>
-            Selalu mendapat kecelakaan sampai 400 turunan. Anak pertama<br/>
-            nya cacat tidak punya kaki sampai 300 turunan. Susah cari jodoh<br/>
-            sampai umur 50 tahun sampai 200 turunan. Ya Alloh maafkan kami <br/>
-            karena telah berdoa buruk, semua ini kami lakukan karena kami ti<br/>
-            dak pernah rela karya kami dihack/dibajak..</b> ";
-            Zet($hal);
-            @header("HTTP/1.1 414 Request-URI Too Long");
-            @header("Status: 414 Request-URI Too Long");
-            @header("Connection: Close");
-            @exit;
-        }
-        
-    }
-    
-    function mysql_safe_query($format) {
-        $args = array_slice(func_get_args(),1);
-        $args = array_map('mysql_safe_string',$args);
-        $query = vsprintf($format,$args);
-        $konektor=bukakoneksi();
-        return mysqli_query($konektor,$query);
-    }
-    
     function validUrl($url){
         $format="/^(http|https):\/\/[a-z0-9]+([\-\.]{1}[a-z0-9]+)*\.[a-z]{2,5}(([0-9]{1,5})?\/.*)?$/";
         $url=strtolower($url);

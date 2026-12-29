@@ -15114,7 +15114,7 @@ public final class RMPenilaianAwalKeperawatanIntensifNeonatus extends javax.swin
             Valid.tabelKosong(tabModeDetailRencana);
             for (i = 0; i < tbMasalahKeperawatan.getRowCount(); i++) {
                 if(tbMasalahKeperawatan.getValueAt(i,0).toString().equals("true")){
-                    if(Sequel.menyimpantf2("penilaian_awal_keperawatan_intensif_neonatus_masalah","?,?",2,new String[]{TNoRw.getText(),tbMasalahKeperawatan.getValueAt(i,1).toString()})==true){
+                    if(Sequel.menyimpantf2("penilaian_awal_keperawatan_intensif_neonatus_masalah","?,?,''",2,new String[]{TNoRw.getText(),tbMasalahKeperawatan.getValueAt(i,1).toString()})==true){
                         tabModeDetailMasalah.addRow(new Object[]{
                             tbMasalahKeperawatan.getValueAt(i,1).toString(),tbMasalahKeperawatan.getValueAt(i,2).toString()
                         });
@@ -15124,7 +15124,7 @@ public final class RMPenilaianAwalKeperawatanIntensifNeonatus extends javax.swin
 
             for (i = 0; i < tbRencanaKeperawatan.getRowCount(); i++) {
                 if(tbRencanaKeperawatan.getValueAt(i,0).toString().equals("true")){
-                    if(Sequel.menyimpantf2("penilaian_awal_keperawatan_intensif_neonatus_rencana","?,?",2,new String[]{TNoRw.getText(),tbRencanaKeperawatan.getValueAt(i,1).toString()})==true){
+                    if(Sequel.menyimpantf2("penilaian_awal_keperawatan_intensif_neonatus_rencana","?,?,''",2,new String[]{TNoRw.getText(),tbRencanaKeperawatan.getValueAt(i,1).toString()})==true){
                         tabModeDetailRencana.addRow(new Object[]{
                             tbRencanaKeperawatan.getValueAt(i,1).toString(),tbRencanaKeperawatan.getValueAt(i,2).toString()
                         });
@@ -15160,7 +15160,7 @@ public final class RMPenilaianAwalKeperawatanIntensifNeonatus extends javax.swin
     private void simpan() {
         if(Sequel.menyimpantf("penilaian_awal_keperawatan_intensif_neonatus","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,"+
                 "?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,"+
-                "?,?,?,?,?","No.Rawat",260,new String[]{
+                "?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","No.Rawat",260,new String[]{
                 TNoRw.getText(),Valid.SetTgl(TglAsuhan.getSelectedItem()+"")+" "+TglAsuhan.getSelectedItem().toString().substring(11,19),KdPetugas.getText(),KdDokter.getText(),AsalPasien.getSelectedItem().toString(),KetAsalPasien.getText(),CaraMasuk.getSelectedItem().toString(),
                 Informasi.getSelectedItem().toString(),KetInformasi.getText(),DiagnosisMedis.getText(),AlasanMasuk.getText(),Alergi.getText(),Gravida.getText(),Partus.getText(),Abortus.getText(),UsiaKehamilan.getText(),ANC.getSelectedItem().toString(),TempatANC.getText(),
                 PenyakitIbuDiabetes.getSelectedItem().toString(),PenyakitIbuHipertensi.getSelectedItem().toString(),PenyakitIbuJantung.getSelectedItem().toString(),PenyakitIbuAsma.getSelectedItem().toString(),PenyakitIbuTBC.getSelectedItem().toString(),PenyakitIbuHepatitisB.getSelectedItem().toString(),
@@ -15237,7 +15237,7 @@ public final class RMPenilaianAwalKeperawatanIntensifNeonatus extends javax.swin
             Valid.tabelKosong(tabModeDetailRencana);
             for (i = 0; i < tbMasalahKeperawatan.getRowCount(); i++) {
                 if(tbMasalahKeperawatan.getValueAt(i,0).toString().equals("true")){
-                    if(Sequel.menyimpantf2("penilaian_awal_keperawatan_intensif_neonatus_masalah","?,?",2,new String[]{TNoRw.getText(),tbMasalahKeperawatan.getValueAt(i,1).toString()})==true){
+                    if(Sequel.menyimpantf2("penilaian_awal_keperawatan_intensif_neonatus_masalah","?,?,''",2,new String[]{TNoRw.getText(),tbMasalahKeperawatan.getValueAt(i,1).toString()})==true){
                         tabModeDetailMasalah.addRow(new Object[]{
                             tbMasalahKeperawatan.getValueAt(i,1).toString(),tbMasalahKeperawatan.getValueAt(i,2).toString()
                         });
@@ -15247,7 +15247,7 @@ public final class RMPenilaianAwalKeperawatanIntensifNeonatus extends javax.swin
 
             for (i = 0; i < tbRencanaKeperawatan.getRowCount(); i++) {
                 if(tbRencanaKeperawatan.getValueAt(i,0).toString().equals("true")){
-                    if(Sequel.menyimpantf2("penilaian_awal_keperawatan_intensif_neonatus_rencana","?,?",2,new String[]{TNoRw.getText(),tbRencanaKeperawatan.getValueAt(i,1).toString()})==true){
+                    if(Sequel.menyimpantf2("penilaian_awal_keperawatan_intensif_neonatus_rencana","?,?,''",2,new String[]{TNoRw.getText(),tbRencanaKeperawatan.getValueAt(i,1).toString()})==true){
                         tabModeDetailRencana.addRow(new Object[]{
                             tbRencanaKeperawatan.getValueAt(i,1).toString(),tbRencanaKeperawatan.getValueAt(i,2).toString()
                         });

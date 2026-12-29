@@ -70,7 +70,7 @@
                                 );
                             }
                         } else {
-                            $result = bukaquery("SELECT count(*) FROM pasien WHERE no_rkm_medis = '".validTeks4($decode['no_rkm_medis'],20)."'");
+                            $result = bukaquery("SELECT pasien.no_rkm_medis FROM pasien WHERE pasien.no_rkm_medis = '".validTeks4($decode['no_rkm_medis'],20)."'");
                             if (JumlahBaris($result) !== 0) {
                                 $sql2 = "SELECT * FROM tagihan_bpd_jateng WHERE no_rkm_medis = '".validTeks4($decode['no_rkm_medis'],20)."' AND status_bayar = 'Pending'";
                                 $result2 = bukaquery($sql2);
@@ -163,8 +163,15 @@
                                     )
                                 );
                             }
+                        } else if(getOne("SELECT count(tagihan_bpd_jateng.no_nota) FROM tagihan_bpd_jateng WHERE tagihan_bpd_jateng.no_rkm_medis = '".validTeks4($decode['no_rkm_medis'],20)."' AND tagihan_bpd_jateng.no_nota = '".validTeks4($decode['no_nota'],20)."' AND tagihan_bpd_jateng.status_bayar = 'Pending'")==0){
+                            $response = array(
+                                'metadata' => array(
+                                    'message' => 'Tagihan Tidak Ditemukan Atau Sudah Dibayar',
+                                    'code' => '02'
+                                )
+                            );
                         } else{
-                            $sql = "UPDATE tagihan_bpd_jateng SET status_bayar='Sudah',diupdatebank=current_time(),referensi='".validTeks4($decode['referensi'],40)."' WHERE no_rkm_medis = '".validTeks4($decode['no_rkm_medis'],20)."' AND no_nota = '".validTeks4($decode['no_nota'],20)."'";
+                            $sql = "UPDATE tagihan_bpd_jateng SET status_bayar='Sudah',diupdatebank=current_time(),referensi='".validTeks4($decode['referensi'],40)."' WHERE no_rkm_medis = '".validTeks4($decode['no_rkm_medis'],20)."' AND no_nota = '".validTeks4($decode['no_nota'],20)."' AND status_bayar = 'Pending'";
                             if(bukaquery($sql)){
                                 $response = array(
                                     'metadata' => array(

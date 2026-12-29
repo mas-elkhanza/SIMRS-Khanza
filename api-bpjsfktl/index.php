@@ -19,8 +19,6 @@
     if(!empty($url[0])){
         if($method == 'GET'){
             if ((!empty($header['x-username'])) && (!empty($header['x-password']))) {
-                $hash_user = hash_pass($header['x-username'], 12);
-                $hash_pass = hash_pass($header['x-password'], 12);
                 if($url[0]=="auth"){
                     $response=createtoken($header['x-username'],$header['x-password']);
                 }else{
@@ -43,7 +41,6 @@
             }
         }else if ($method == 'POST') {
             if ((!empty($header['x-username'])) && (!empty($header['x-token']))) {
-                $hash_user = hash_pass($header['x-username'], 12);
                 if(!(USERNAME==$header['x-username'])){
                     $response = array(
                         'metadata' => array(
@@ -179,8 +176,8 @@
                                                 $data = fetch_array(bukaquery2("SELECT poliklinik.nm_poli,COUNT(reg_periksa.kd_poli) as total_antrean,dokter.nm_dokter,
                                                     IFNULL(SUM(CASE WHEN reg_periksa.stts ='Belum' THEN 1 ELSE 0 END),0) as sisa_antrean,
                                                     ('Datanglah Minimal 30 Menit, jika no antrian anda terlewat, silakan konfirmasi ke bagian Pendaftaran atau Perawat Poli, Terima Kasih ..') as keterangan
-                                                    FROM reg_periksa INNER JOIN poliklinik ON poliklinik.kd_poli=reg_periksa.kd_poli INNER JOIN dokter ON reg_periksa.kd_dokter=dokter.kd_dokter
-                                                    WHERE reg_periksa.tgl_registrasi='".validTeks4($decode['tanggalperiksa'],20)."' AND reg_periksa.kd_poli='$kdpoli' and reg_periksa.kd_dokter='$kddokter'"));
+                                                    FROM poliklinik INNER JOIN dokter ON dokter.kd_dokter='$kddokter' LEFT JOIN reg_periksa ON reg_periksa.kd_poli=poliklinik.kd_poli and reg_periksa.kd_dokter=dokter.kd_dokter
+                                                    and reg_periksa.tgl_registrasi='".validTeks4($decode['tanggalperiksa'],20)."' WHERE poliklinik.kd_poli='$kdpoli'"));
 
                                                 if ($data['sisa_antrean'] >=0) {
                                                     $response = array(
@@ -941,13 +938,12 @@
                                                 $kodedokter = getOne2("select kd_dokter from maping_dokter_dpjpvclaim where kd_dokter_bpjs='$booking[kodedokter]'");
                                                 $kodepoli   = getOne2("SELECT maping_poli_bpjs.kd_poli_rs FROM maping_poli_bpjs inner join jadwal on maping_poli_bpjs.kd_poli_rs=jadwal.kd_poli WHERE maping_poli_bpjs.kd_poli_bpjs='$booking[kodepoli]' and jadwal.kd_dokter='$kodedokter' and jadwal.hari_kerja='$hari' and jadwal.jam_mulai='$jammulai:00' and jadwal.jam_selesai='$jamselesai:00' ");
                                                 $noreg      = getOne2("select no_reg from reg_periksa where no_rawat='$booking[no_rawat]'");
-                                                $data = fetch_array(bukaquery("SELECT reg_periksa.kd_poli,poliklinik.nm_poli,dokter.nm_dokter,
-                                                    reg_periksa.no_reg,COUNT(reg_periksa.no_rawat) as total_antrean,
+                                                $data = fetch_array(bukaquery("SELECT poliklinik.kd_poli,poliklinik.nm_poli,dokter.nm_dokter,
+                                                    COUNT(reg_periksa.no_rawat) as total_antrean,
                                                     IFNULL(SUM(CASE WHEN reg_periksa.stts ='Belum' THEN 1 ELSE 0 END),0) as sisa_antrean
-                                                    FROM reg_periksa INNER JOIN poliklinik ON poliklinik.kd_poli=reg_periksa.kd_poli
-                                                    INNER JOIN dokter ON dokter.kd_dokter=reg_periksa.kd_dokter
-                                                    WHERE reg_periksa.kd_dokter='$kodedokter' and reg_periksa.kd_poli='$kodepoli'and reg_periksa.tgl_registrasi='$booking[tanggalperiksa]' 
-                                                    and CONVERT(RIGHT(reg_periksa.no_reg,3),signed)<CONVERT(RIGHT($noreg,3),signed)"));
+                                                    FROM poliklinik INNER JOIN dokter ON dokter.kd_dokter='$kodedokter'
+                                                    LEFT JOIN reg_periksa ON reg_periksa.kd_poli=poliklinik.kd_poli and reg_periksa.kd_dokter=dokter.kd_dokter and reg_periksa.tgl_registrasi='$booking[tanggalperiksa]' 
+                                                    and CONVERT(RIGHT(reg_periksa.no_reg,3),signed)<CONVERT(RIGHT($noreg,3),signed) WHERE poliklinik.kd_poli='$kodepoli'"));
                                                 
                                                 if ($data['nm_poli'] != '') {
                                                     $response = array(

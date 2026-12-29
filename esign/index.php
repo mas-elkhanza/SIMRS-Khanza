@@ -226,15 +226,15 @@
                             if ($_FILES['file']['error'] === UPLOAD_ERR_OK) {
                                 $file          = $_FILES['file']['tmp_name'];
                                 $nik           = validTeks($decode['nik']);
-                                $passphrase    = validTeks($decode['passphrase']);
+                                $passphrase    = $decode['passphrase'];
                                 $tampilan      = validTeks($decode['tampilan']);
                                 $image         = validTeks($decode['image']);
                                 $linkQR        = validTeks($decode['linkQR']);
                                 $width         = validTeks($decode['width']);
                                 $height        = validTeks($decode['height']);
                                 $tag_koordinat = validTeks($decode['tag_koordinat']);
-                                $username      = validTeks($header['username']);
-                                $password      = validTeks($header['password']);
+                                $username      = $header['username'];
+                                $password      = $header['password'];
                                 $url           = validTeks($header['url']);
                                 $data = array(
                                     'file' => curl_file_create($file, 'application/pdf', $_FILES['file']['name']),
@@ -250,6 +250,7 @@
 
                                 $ch = curl_init();
                                 curl_setopt($ch, CURLOPT_URL, $url);
+                                curl_setopt($ch, CURLOPT_PROTOCOLS, CURLPROTO_HTTP | CURLPROTO_HTTPS);
                                 curl_setopt($ch, CURLOPT_POST, true);
                                 curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
                                 curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
@@ -272,11 +273,11 @@
                                 } else {
                                     $response = array(
                                         'metadata' => array(
-                                            'message' => htmlspecialchars($response),
-                                            'code' => $http_code
+                                            'message' => ($http_code==0?curl_error($ch):htmlspecialchars($response)),
+                                            'code' => ($http_code==0?201:$http_code)
                                         )
                                     );
-                                    http_response_code($http_code);
+                                    http_response_code(($http_code==0?201:$http_code));
                                 }
 
                                 curl_close($ch);

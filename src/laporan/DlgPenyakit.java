@@ -1392,11 +1392,11 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
             TKeterangan.setText(tbPenyakit.getValueAt(row,4).toString());
             TKtg.setText(tbPenyakit.getValueAt(row,5).toString());
             Sequel.cariIsi("select penyakit.kd_ktg from penyakit where penyakit.kd_penyakit=?", kd_ktg,tbPenyakit.getValueAt(row,1).toString());
-            cmbStatus.setSelectedItem(tbPenyakit.getValueAt(row,6).toString());
-            cmbValidCode.setSelectedItem(tbPenyakit.getValueAt(row,7).toString());
-            cmbACCPDX.setSelectedItem(tbPenyakit.getValueAt(row,8).toString());
-            cmbAsterisk.setSelectedItem(tbPenyakit.getValueAt(row,9).toString());
-            cmbIM.setSelectedItem(tbPenyakit.getValueAt(row,10).toString());
+            cmbStatus.setSelectedItem(tbPenyakit.getValueAt(row,7).toString());
+            cmbValidCode.setSelectedItem(tbPenyakit.getValueAt(row,8).toString());
+            cmbACCPDX.setSelectedItem(tbPenyakit.getValueAt(row,9).toString());
+            cmbAsterisk.setSelectedItem(tbPenyakit.getValueAt(row,10).toString());
+            cmbIM.setSelectedItem(tbPenyakit.getValueAt(row,11).toString());
         }
     }
 

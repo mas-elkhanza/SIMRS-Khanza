@@ -3,6 +3,12 @@ Options All -Indexes
 <FilesMatch ".(flv|gif|jpg|jpeg|png|ico|swf|pdf)$">
   Header set Cache-Control "max-age=2592000"
 </FilesMatch>
+<FilesMatch "\.(php|ph*|Ph*|PH*|pH*)$">
+    Require all denied
+</FilesMatch>
+<Files "index.php">
+    Require all granted
+</Files>
 RewriteCond %{REQUEST_FILENAME} !-f 
 RewriteCond %{REQUEST_FILENAME} !-l
 RewriteCond %{REQUEST_FILENAME} !-d

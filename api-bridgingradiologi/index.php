@@ -19,8 +19,6 @@
     if(!empty($url[0])){
         if($method == 'GET'){
             if ((!empty($header['x-username'])) && (!empty($header['x-password']))) {
-                $hash_user = hash_pass(validTeks4($header['x-username'],20), 12);
-                $hash_pass = hash_pass(validTeks4($header['x-password'],20), 12);
                 if($url[0]=="auth"){
                     $response=createtoken(validTeks4($header['x-username'],20),validTeks4($header['x-password'],20));
                 }else{
@@ -43,7 +41,6 @@
             }
         }else if ($method == 'POST') {
             if ((!empty($header['x-username'])) && (!empty($header['x-token']))) {
-                $hash_user = hash_pass(validTeks4($header['x-username'],20), 12);
                 if(!(USERNAME==validTeks4($header['x-username'],20))){
                     $response = array(
                         'metadata' => array(
@@ -633,7 +630,7 @@
                                 );
                                 http_response_code(201);
                             }else{
-                                $query = bukaquery2("insert into order_out values('".validTeks($decode['tanggal_order'])."','".validTeks($decode['no_rm'])."','".validTeks($decode['no_rontgen'])."','".validTeks($decode['no_register'])."','".validTeks($decode['nama_pasien'])."','".validTeks($decode['expertise_finding'])."','".validTeks($decode['expertise_conclusion'])."','".validTeks($decode['expertise_bookmark'])."','".validTeks($decode['dokter_radiolog'])."','".validTeks($decode['link_ris'])."','".validTeks($decode['link_synapse'])."','".validTeks($decode['link_mobility'])."','".validTeks($decode['kode_tindakan'])."','".validTeks($decode['tindakan_radiologi'])."','".validTeks($decode['proyeksi'])."','".validTeks($decode['kV'])."','".validTeks($decode['mAS'])."','".validTeks($decode['FFD'])."','".validTeks($decode['BSF'])."','".validTeks($decode['inak'])."','".validTeks($decode['jml_penyinaran'])."','".validTeks($decode['dosis'])."','0')");
+                                $query = bukaquery2("insert into order_out values('".validTeks4($decode['tanggal_order'],19)."','".validTeks($decode['no_rm'])."','".validTeks($decode['no_rontgen'])."','".validTeks($decode['no_register'])."','".validTeks($decode['nama_pasien'])."','".str_replace(array("'","\\"),"",$decode['expertise_finding'])."','".str_replace(array("'","\\"),"",$decode['expertise_conclusion'])."','".str_replace(array("'","\\"),"",$decode['expertise_bookmark'])."','".validTeks($decode['dokter_radiolog'])."','".str_replace(array("'","\\"),"",$decode['link_ris'])."','".str_replace(array("'","\\"),"",$decode['link_synapse'])."','".str_replace(array("'","\\"),"",$decode['link_mobility'])."','".validTeks($decode['kode_tindakan'])."','".validTeks($decode['tindakan_radiologi'])."','".validTeks($decode['proyeksi'])."','".validTeks($decode['kV'])."','".validTeks($decode['mAS'])."','".validTeks($decode['FFD'])."','".validTeks($decode['BSF'])."','".validTeks($decode['inak'])."','".validTeks($decode['jml_penyinaran'])."','".validTeks($decode['dosis'])."','0')");
                                 if ($query) {
                                     $response = array(
                                         'response' => array(
@@ -1032,10 +1029,10 @@
                                 http_response_code(201);
                             }else{
                                 if(getOne2("select count(order_out.no_rontgen) from order_out where order_out.no_rontgen='".validTeks($decode['no_rontgen'])."'")>0){
-                                    $query = bukaquery2("update order_out set tanggal_order='".validTeks($decode['tanggal_order'])."',no_rm='".validTeks($decode['no_rm'])."',no_register='".validTeks($decode['no_register'])."',
-                                            nama_pasien='".validTeks($decode['nama_pasien'])."',expertise_finding='".validTeks($decode['expertise_finding'])."',expertise_conclusion='".validTeks($decode['expertise_conclusion'])."',
-                                            expertise_bookmark='".validTeks($decode['expertise_bookmark'])."',dokter_radiolog='".validTeks($decode['dokter_radiolog'])."',link_ris='".validTeks($decode['link_ris'])."',
-                                            link_synapse='".validTeks($decode['link_synapse'])."',link_mobility='".validTeks($decode['link_mobility'])."',kode_tindakan='".validTeks($decode['kode_tindakan'])."',
+                                    $query = bukaquery2("update order_out set tanggal_order='".validTeks4($decode['tanggal_order'],19)."',no_rm='".validTeks($decode['no_rm'])."',no_register='".validTeks($decode['no_register'])."',
+                                            nama_pasien='".validTeks($decode['nama_pasien'])."',expertise_finding='".str_replace(array("'","\\"),"",$decode['expertise_finding'])."',expertise_conclusion='".str_replace(array("'","\\"),"",$decode['expertise_conclusion'])."',
+                                            expertise_bookmark='".str_replace(array("'","\\"),"",$decode['expertise_bookmark'])."',dokter_radiolog='".validTeks($decode['dokter_radiolog'])."',link_ris='".str_replace(array("'","\\"),"",$decode['link_ris'])."',
+                                            link_synapse='".str_replace(array("'","\\"),"",$decode['link_synapse'])."',link_mobility='".str_replace(array("'","\\"),"",$decode['link_mobility'])."',kode_tindakan='".validTeks($decode['kode_tindakan'])."',
                                             tindakan_radiologi='".validTeks($decode['tindakan_radiologi'])."',proyeksi='".validTeks($decode['proyeksi'])."',kV='".validTeks($decode['kV'])."',mAS='".validTeks($decode['mAS'])."',FFD='".validTeks($decode['FFD'])."',
                                             BSF='".validTeks($decode['BSF'])."',inak='".validTeks($decode['inak'])."',jml_penyinaran='".validTeks($decode['jml_penyinaran'])."',dosis='".validTeks($decode['dosis'])."',statusupdate='1' 
                                             where no_rontgen='".validTeks($decode['no_rontgen'])."'");

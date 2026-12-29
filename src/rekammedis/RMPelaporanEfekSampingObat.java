@@ -110,7 +110,7 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
         tbObat.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbObat.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        for (i = 0; i < 138; i++) {
+        for (i = 0; i < 140; i++) {
             TableColumn column = tbObat.getColumnModel().getColumn(i);
             if(i==0){
                 column.setPreferredWidth(105);
@@ -388,6 +388,10 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
                 column.setPreferredWidth(80);
             }else if(i==137){
                 column.setPreferredWidth(80);
+            }else if(i==138){
+                column.setPreferredWidth(80);
+            }else if(i==139){
+                column.setPreferredWidth(120);
             }
         }
         tbObat.setDefaultRenderer(Object.class, new WarnaTable());

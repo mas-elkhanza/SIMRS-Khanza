@@ -16,10 +16,8 @@
     $method = $_SERVER['REQUEST_METHOD'];
     
     if ($method == 'GET') {
-        $hash_user = hash_pass(validTeks4($header['x-username'],20), 12);
         switch ($url[0]) {
             case "auth":
-                $hash_pass = hash_pass(validTeks4($header['x-username'],20), 12);
                 if((!empty($header['x-username'])) && (!empty($header['x-password']))){
                     $response=createtoken(validTeks4($header['x-username'],20),validTeks4($header['x-password'],20));
                 }else{
@@ -241,7 +239,6 @@
     }
   
     if (($method == 'POST') && (!empty($header['x-username'])) && (!empty($header['x-token']))) {
-        $hash_user = hash_pass(validTeks4($header['x-username'],20), 12);
         switch ($url[0]) {
             case "antrean":
                 $konten = trim(file_get_contents("php://input"));
@@ -995,7 +992,6 @@
     }
     
     if (($method == 'PUT') && (!empty($header['x-username'])) && (!empty($header['x-token']))) {
-        $hash_user = hash_pass(validTeks4($header['x-username'],20), 12);
         switch ($url[0]) {
             case "antrean":
                 if (!empty($url[1]) and $url[1] == "batal") {

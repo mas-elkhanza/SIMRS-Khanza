@@ -13,7 +13,14 @@
                 'code' => 404
             )
         );
-        $konektor = mysqli_connect(DB_HOST, DB_USER, DB_PASS, DB_NAME) or die("" . json_encode($response, true) . "");
+        try{
+            $konektor = mysqli_connect(DB_HOST, DB_USER, DB_PASS, DB_NAME);
+        }catch(mysqli_sql_exception $e){
+            $konektor = false;
+        }
+        if(!$konektor){
+            die("" . json_encode($response, true) . "");
+        }
         return $konektor;
     }
     
@@ -46,14 +53,21 @@
 
     function bukaquery2($sql){
         $konektor = bukakoneksi();
-        $result = mysqli_query($konektor,$sql);
+        try{
+            $result = mysqli_query($konektor,$sql);
+        }catch(mysqli_sql_exception $e){
+            $result=false;
+        }
         mysqli_close($konektor);
         return $result;
     }
 
     function bukaquery3($sql){
         $konektor = bukakoneksi();
-        mysqli_query($konektor,$sql);
+        try{
+            mysqli_query($konektor,$sql);
+        }catch(mysqli_sql_exception $e){
+        }
         mysqli_close($konektor);
     }
     
@@ -72,7 +86,14 @@
             )
         );
         http_response_code(201);
-        $result = mysqli_query($konektor, $sql) or die(mysqli_error($konektor)."".json_encode($response)."");
+        try{
+            $result = mysqli_query($konektor,$sql);
+        }catch(mysqli_sql_exception $e){
+            $result=false;
+        }
+        if(!$result){
+            die(/*mysqli_error($konektor)."".*/json_encode($response)."");
+        }
         mysqli_close($konektor);
         return $result;
     }
@@ -83,7 +104,14 @@
     
     function bukainput($sql) {
         $konektor = bukakoneksi();
-        $result = mysqli_query($konektor, $sql) or die("Gagal menjalankan query !");
+        try{
+            $result = mysqli_query($konektor,$sql);
+        }catch(mysqli_sql_exception $e){
+            $result=false;
+        }
+        if(!$result){
+            die("Gagal menjalankan query !");
+        }
         mysqli_close($konektor);
         return $result;
     }
@@ -141,18 +169,6 @@
         }
 
         return $hari_ini;
-    }
-
-    function hash_pass($pass, $int){
-        $options = ['cost' => $int];
-        return password_hash($pass, PASSWORD_DEFAULT, $options);
-    }
-    
-    function query($sql) {
-        global $connection;
-        $query = mysqli_query($connection, $sql);
-        confirm($query);
-        return $query;
     }
 
     function validTeks($data){

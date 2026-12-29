@@ -87,22 +87,19 @@
                     <?php 
                         $BtnLogin=isset($_POST['BtnLogin'])?$_POST['BtnLogin']:NULL;
                         if (isset($BtnLogin)) {
-                            if(@$_SESSION["Capcay"]==getOne2("select aes_encrypt(".validTeks4($_POST["inputcaptcha"],10).",'windi')")){
-                                unset($_SESSION['Capcay']);
+                            $capcay = isset($_SESSION["Capcay_eeksekutif"])?$_SESSION["Capcay_eeksekutif"]:NULL;
+                            unset($_SESSION["Capcay_eeksekutif"]);
+                            if(empty($capcay)||($capcay!==preg_replace('/[^0-9]/','',(string)(isset($_POST["inputcaptcha"])?$_POST["inputcaptcha"]:"")))){
+                                echo "Captcha tidak sesuai, silahkan ulangi ...!";
+                            }else{
                                 $username  = validTeks4($_POST['username'],20);
                                 $password  = validTeks4($_POST['password'],40);
                                 if(getOne2("select count(*) from e_eksekutif where e_eksekutif.usere=AES_ENCRYPT('$username','nur') and e_eksekutif.passworde=AES_ENCRYPT('$password','windi')")>0){
-                                    if(getOne2("select AES_DECRYPT(e_eksekutif.usere,'nur') from e_eksekutif where AES_DECRYPT(e_eksekutif.passworde,'windi')='$password'")>0){
-                                       $_SESSION["ses_eksekutif"]= encrypt_decrypt($username,"e");
-                                       exit(header("Location:index.php"));
-                                    }else{
-                                       echo "Username/Password ada yang salah. Silahkan ulangi...!";
-                                    }  
+                                    $_SESSION["ses_eksekutif"]= encrypt_decrypt($username,"e");
+                                    exit(header("Location:index.php"));
                                 }else{
                                     echo "Username/Password ada yang salah. Silahkan ulangi...!";
                                 }
-                            }else{
-                                echo "Captcha tidak sesuai, silahkan ulangi ...!";
                             }
                         }
                     ?>

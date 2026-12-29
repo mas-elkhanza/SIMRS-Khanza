@@ -10,7 +10,7 @@
             unset($_SESSION["ses_eksekutif"]); 
             $_SESSION["userlogin"] = null;
             unset($_SESSION["userlogin"]);
-            exit(header("Location:../index.php"));
+            exit(header("Location:index.php"));
         }
     }else{
         JSRedirect("index.php?act=Home");

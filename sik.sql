@@ -24607,6 +24607,69 @@ CREATE TABLE `penilaian_awal_keperawatan_intensif_neonatus` (
   `lokasi_nyeri` varchar(100) NOT NULL,
   `tindakan_nyeri` varchar(150) NOT NULL,
   `rencana` varchar(1000) NOT NULL,
+  `id_observation_cara_masuk` varchar(40) DEFAULT '',
+  `id_observation_informasi` varchar(40) DEFAULT '',
+  `id_condition_diagnosis_medis` varchar(40) DEFAULT '',
+  `id_observation_alasan_masuk` varchar(40) DEFAULT '',
+  `id_observation_alergi` varchar(40) DEFAULT '',
+  `id_observation_kehamilan` varchar(40) DEFAULT '',
+  `id_observation_penyakit_ibu` varchar(40) DEFAULT '',
+  `id_observation_obat_ibu` varchar(40) DEFAULT '',
+  `id_observation_golongan_darah_ibu` varchar(40) DEFAULT '',
+  `id_observation_kebiasaan_ibu` varchar(40) DEFAULT '',
+  `id_observation_persalinan` varchar(40) DEFAULT '',
+  `id_observation_apgar_1` varchar(40) DEFAULT '',
+  `id_observation_apgar_5` varchar(40) DEFAULT '',
+  `id_observation_apgar_10` varchar(40) DEFAULT '',
+  `id_observation_resusitasi` varchar(40) DEFAULT '',
+  `id_observation_risiko_mayor` varchar(40) DEFAULT '',
+  `id_observation_risiko_minor` varchar(40) DEFAULT '',
+  `id_observation_bb_lahir` varchar(40) DEFAULT '',
+  `id_observation_bb_sekarang` varchar(40) DEFAULT '',
+  `id_observation_pb` varchar(40) DEFAULT '',
+  `id_observation_lk` varchar(40) DEFAULT '',
+  `id_observation_ld` varchar(40) DEFAULT '',
+  `id_observation_lp` varchar(40) DEFAULT '',
+  `id_observation_maturitas` varchar(40) DEFAULT '',
+  `id_observation_golongan_darah_bayi` varchar(40) DEFAULT '',
+  `id_observation_kelainan_kongenital` varchar(40) DEFAULT '',
+  `id_observation_keadaan_umum` varchar(40) DEFAULT '',
+  `id_observation_suhu` varchar(40) DEFAULT '',
+  `id_observation_hr` varchar(40) DEFAULT '',
+  `id_observation_rr` varchar(40) DEFAULT '',
+  `id_observation_td` varchar(40) DEFAULT '',
+  `id_observation_spo2_pre_duktal` varchar(40) DEFAULT '',
+  `id_observation_spo2_post_duktal` varchar(40) DEFAULT '',
+  `id_observation_gds` varchar(40) DEFAULT '',
+  `id_observation_crt` varchar(40) DEFAULT '',
+  `id_observation_termoregulasi` varchar(40) DEFAULT '',
+  `id_observation_downes` varchar(40) DEFAULT '',
+  `id_observation_pernapasan` varchar(40) DEFAULT '',
+  `id_observation_kardiovaskuler` varchar(40) DEFAULT '',
+  `id_observation_akses_vaskuler` varchar(40) DEFAULT '',
+  `id_observation_persyarafan` varchar(40) DEFAULT '',
+  `id_observation_pencernaan` varchar(40) DEFAULT '',
+  `id_observation_nutrisi` varchar(40) DEFAULT '',
+  `id_observation_perkemihan` varchar(40) DEFAULT '',
+  `id_observation_genitalia` varchar(40) DEFAULT '',
+  `id_observation_integumen` varchar(40) DEFAULT '',
+  `id_observation_muskuloskeletal` varchar(40) DEFAULT '',
+  `id_observation_psikologis` varchar(40) DEFAULT '',
+  `id_observation_hubungan_keluarga` varchar(40) DEFAULT '',
+  `id_observation_spiritual` varchar(40) DEFAULT '',
+  `id_observation_biaya` varchar(40) DEFAULT '',
+  `id_observation_laboratorium` varchar(40) DEFAULT '',
+  `id_observation_radiologi` varchar(40) DEFAULT '',
+  `id_observation_penerjemah` varchar(40) DEFAULT '',
+  `id_observation_pendidikan` varchar(40) DEFAULT '',
+  `id_observation_hambatan_belajar` varchar(40) DEFAULT '',
+  `id_observation_cara_belajar` varchar(40) DEFAULT '',
+  `id_observation_edukasi` varchar(40) DEFAULT '',
+  `id_observation_risiko_jatuh` varchar(40) DEFAULT '',
+  `id_observation_skrining_gizi` varchar(40) DEFAULT '',
+  `id_observation_nyeri` varchar(40) DEFAULT '',
+  `id_careplan_rencana` varchar(40) DEFAULT '',
+  `id_composition` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`),
   KEY `nip` (`nip`),
   KEY `kd_dokter` (`kd_dokter`),
@@ -24622,7 +24685,7 @@ CREATE TABLE `penilaian_awal_keperawatan_intensif_neonatus` (
 
 LOCK TABLES `penilaian_awal_keperawatan_intensif_neonatus` WRITE;
 /*!40000 ALTER TABLE `penilaian_awal_keperawatan_intensif_neonatus` DISABLE KEYS */;
-INSERT INTO `penilaian_awal_keperawatan_intensif_neonatus` VALUES ('2026/05/11/000003','2026-12-28 20:30:52','12/09/1988/001','D0000004','Kamar Bersalin','2','Inkubator Transport','Petugas/Rekam Medis Rujukan','1','3','4','5','6','7','8','9','Tidak Teratur','10','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','','','Tidak','Tidak','A +','Tidak','Tidak','Tidak','','RS Ini','Tunggal','Kepala','Spontan','','Jernih','Tidak','Segar','','','','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak',0,'Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak',0,'','','','','','','','Kurang Bulan','Sesuai Masa Kehamilan','A +','','Baik','Aktif','','','','','','','','','Inkubator','','','< 60 x/mnt',0,'Tidak Ada Retraksi',0,'Tidak Ada Sianosis',0,'Udara Masuk',0,'Tidak Merintih',0,0,'Teratur','Vesikuler','','Tidak Ada','Tidak Ada','','','Tidak','','Reguler','Normal','Teraba Kuat','Hangat','Tidak','Merah Muda','Tidak','Tidak','Tidak','Tidak','','Kuat','Normal','Datar','Tidak','','Tidak','Tidak','Tidak','Tidak','Tidak','','Supel','Normal','Tidak','Tidak Ada','Belum','Paten','Tidak Ada','Puasa','Puasa','','Belum','','Normal','','Merah Muda','Tidak Ada','Tidak','Segar','Utuh','','Aktif','','Tenang','','Menerima','Sudah','Faskes Ini','Baik','Tidak Ada','','Tidak Ada','','Tidak','','','','Tidak','','-','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','','Tidak','Tidak','Tidak','Tidak','Tidak','','Tidak',0,'Tidak',0,'Tidak',0,'Tidak',0,0,'Tidak','','Tidak','','PIPP-R','Otot Relaks/Wajah Tenang',0,'Tidak Menangis',0,'Relaks/Bernapas Biasa',0,'Relaks',0,'Relaks',0,'Tidur/Bangun Tenang',0,0,'Naik 0 - 4 x/mnt',0,'Turun 0 - 2 %',0,'Tidak Ada (< 3 Detik)',0,'Tidak Ada (< 3 Detik)',0,'Tidak Ada (< 3 Detik)',0,'>= 36 Minggu',0,'Aktif/Bangun, Mata Terbuka, Ada Gerakan Wajah',0,0,'Menangis Sesuai, Tidak Rewel',0,'Sesuai Usia Gestasi',0,'Rileks, Sesuai',0,'Tangan Dan Kaki Rileks, Tonus Normal',0,'Dalam Baseline/Normal Sesuai Usia Gestasi',0,'>= 36 Minggu',0,0,0,'','','');
+INSERT INTO `penilaian_awal_keperawatan_intensif_neonatus` VALUES ('2026/05/11/000003','2026-12-28 20:30:52','12/09/1988/001','D0000004','Kamar Bersalin','2','Inkubator Transport','Petugas/Rekam Medis Rujukan','1','3','4','5','6','7','8','9','Tidak Teratur','10','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','','','Tidak','Tidak','A +','Tidak','Tidak','Tidak','','RS Ini','Tunggal','Kepala','Spontan','','Jernih','Tidak','Segar','','','','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak',0,'Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak',0,'','','','','','','','Kurang Bulan','Sesuai Masa Kehamilan','A +','','Baik','Aktif','','','','','','','','','Inkubator','','','< 60 x/mnt',0,'Tidak Ada Retraksi',0,'Tidak Ada Sianosis',0,'Udara Masuk',0,'Tidak Merintih',0,0,'Teratur','Vesikuler','','Tidak Ada','Tidak Ada','','','Tidak','','Reguler','Normal','Teraba Kuat','Hangat','Tidak','Merah Muda','Tidak','Tidak','Tidak','Tidak','','Kuat','Normal','Datar','Tidak','','Tidak','Tidak','Tidak','Tidak','Tidak','','Supel','Normal','Tidak','Tidak Ada','Belum','Paten','Tidak Ada','Puasa','Puasa','','Belum','','Normal','','Merah Muda','Tidak Ada','Tidak','Segar','Utuh','','Aktif','','Tenang','','Menerima','Sudah','Faskes Ini','Baik','Tidak Ada','','Tidak Ada','','Tidak','','','','Tidak','','-','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','','Tidak','Tidak','Tidak','Tidak','Tidak','','Tidak',0,'Tidak',0,'Tidak',0,'Tidak',0,0,'Tidak','','Tidak','','PIPP-R','Otot Relaks/Wajah Tenang',0,'Tidak Menangis',0,'Relaks/Bernapas Biasa',0,'Relaks',0,'Relaks',0,'Tidur/Bangun Tenang',0,0,'Naik 0 - 4 x/mnt',0,'Turun 0 - 2 %',0,'Tidak Ada (< 3 Detik)',0,'Tidak Ada (< 3 Detik)',0,'Tidak Ada (< 3 Detik)',0,'>= 36 Minggu',0,'Aktif/Bangun, Mata Terbuka, Ada Gerakan Wajah',0,0,'Menangis Sesuai, Tidak Rewel',0,'Sesuai Usia Gestasi',0,'Rileks, Sesuai',0,'Tangan Dan Kaki Rileks, Tonus Normal',0,'Dalam Baseline/Normal Sesuai Usia Gestasi',0,'>= 36 Minggu',0,0,0,'','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','');
 /*!40000 ALTER TABLE `penilaian_awal_keperawatan_intensif_neonatus` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -24636,6 +24699,7 @@ DROP TABLE IF EXISTS `penilaian_awal_keperawatan_intensif_neonatus_masalah`;
 CREATE TABLE `penilaian_awal_keperawatan_intensif_neonatus_masalah` (
   `no_rawat` varchar(17) NOT NULL,
   `kode_masalah` varchar(3) NOT NULL,
+  `id_condition_masalah` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`,`kode_masalah`),
   KEY `kode_masalah` (`kode_masalah`),
   CONSTRAINT `penilaian_awal_keperawatan_intensif_neonatus_masalah_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `penilaian_awal_keperawatan_intensif_neonatus` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
@@ -24649,7 +24713,7 @@ CREATE TABLE `penilaian_awal_keperawatan_intensif_neonatus_masalah` (
 
 LOCK TABLES `penilaian_awal_keperawatan_intensif_neonatus_masalah` WRITE;
 /*!40000 ALTER TABLE `penilaian_awal_keperawatan_intensif_neonatus_masalah` DISABLE KEYS */;
-INSERT INTO `penilaian_awal_keperawatan_intensif_neonatus_masalah` VALUES ('2026/05/11/000003','001');
+INSERT INTO `penilaian_awal_keperawatan_intensif_neonatus_masalah` VALUES ('2026/05/11/000003','001','');
 /*!40000 ALTER TABLE `penilaian_awal_keperawatan_intensif_neonatus_masalah` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -24663,6 +24727,7 @@ DROP TABLE IF EXISTS `penilaian_awal_keperawatan_intensif_neonatus_rencana`;
 CREATE TABLE `penilaian_awal_keperawatan_intensif_neonatus_rencana` (
   `no_rawat` varchar(17) NOT NULL,
   `kode_rencana` varchar(3) NOT NULL,
+  `id_careplan_rencana` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`,`kode_rencana`),
   KEY `kode_rencana` (`kode_rencana`),
   CONSTRAINT `penilaian_awal_keperawatan_intensif_neonatus_rencana_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `penilaian_awal_keperawatan_intensif_neonatus` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
@@ -24676,7 +24741,7 @@ CREATE TABLE `penilaian_awal_keperawatan_intensif_neonatus_rencana` (
 
 LOCK TABLES `penilaian_awal_keperawatan_intensif_neonatus_rencana` WRITE;
 /*!40000 ALTER TABLE `penilaian_awal_keperawatan_intensif_neonatus_rencana` DISABLE KEYS */;
-INSERT INTO `penilaian_awal_keperawatan_intensif_neonatus_rencana` VALUES ('2026/05/11/000003','001');
+INSERT INTO `penilaian_awal_keperawatan_intensif_neonatus_rencana` VALUES ('2026/05/11/000003','001','');
 /*!40000 ALTER TABLE `penilaian_awal_keperawatan_intensif_neonatus_rencana` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -27116,6 +27181,63 @@ CREATE TABLE `penilaian_awal_keperawatan_ranap_neonatus` (
   `nip1` varchar(20) NOT NULL,
   `nip2` varchar(20) NOT NULL,
   `kd_dokter` varchar(20) NOT NULL,
+  `id_observation_cara_masuk` varchar(40) DEFAULT '',
+  `id_observation_informasi` varchar(40) DEFAULT '',
+  `id_observation_keluhan_utama` varchar(40) DEFAULT '',
+  `id_observation_prenatal` varchar(40) DEFAULT '',
+  `id_observation_intranatal` varchar(40) DEFAULT '',
+  `id_observation_apgar` varchar(40) DEFAULT '',
+  `id_observation_bb_lahir` varchar(40) DEFAULT '',
+  `id_observation_pb_lahir` varchar(40) DEFAULT '',
+  `id_observation_lk_lahir` varchar(40) DEFAULT '',
+  `id_observation_ld_lahir` varchar(40) DEFAULT '',
+  `id_observation_lp_lahir` varchar(40) DEFAULT '',
+  `id_observation_risiko_infeksi` varchar(40) DEFAULT '',
+  `id_observation_nutrisi` varchar(40) DEFAULT '',
+  `id_observation_eliminasi` varchar(40) DEFAULT '',
+  `id_observation_alergi` varchar(40) DEFAULT '',
+  `id_observation_rpk` varchar(40) DEFAULT '',
+  `id_observation_imunisasi` varchar(40) DEFAULT '',
+  `id_observation_riwayat_transfusi` varchar(40) DEFAULT '',
+  `id_observation_kebiasaan_ibu` varchar(40) DEFAULT '',
+  `id_observation_kesadaran` varchar(40) DEFAULT '',
+  `id_observation_td` varchar(40) DEFAULT '',
+  `id_observation_suhu` varchar(40) DEFAULT '',
+  `id_observation_hr` varchar(40) DEFAULT '',
+  `id_observation_rr` varchar(40) DEFAULT '',
+  `id_observation_spo2` varchar(40) DEFAULT '',
+  `id_observation_down_score` varchar(40) DEFAULT '',
+  `id_observation_bb` varchar(40) DEFAULT '',
+  `id_observation_tb` varchar(40) DEFAULT '',
+  `id_observation_lk` varchar(40) DEFAULT '',
+  `id_observation_ld` varchar(40) DEFAULT '',
+  `id_observation_lp` varchar(40) DEFAULT '',
+  `id_observation_golongan_darah` varchar(40) DEFAULT '',
+  `id_observation_saraf_pusat` varchar(40) DEFAULT '',
+  `id_observation_kardiovaskuler` varchar(40) DEFAULT '',
+  `id_observation_respirasi` varchar(40) DEFAULT '',
+  `id_observation_gastrointestinal` varchar(40) DEFAULT '',
+  `id_observation_neurologi` varchar(40) DEFAULT '',
+  `id_observation_integumen` varchar(40) DEFAULT '',
+  `id_observation_reproduksi` varchar(40) DEFAULT '',
+  `id_observation_muskuloskeletal` varchar(40) DEFAULT '',
+  `id_observation_psikologis` varchar(40) DEFAULT '',
+  `id_observation_status_menikah` varchar(40) DEFAULT '',
+  `id_observation_pekerjaan` varchar(40) DEFAULT '',
+  `id_observation_kepercayaan` varchar(40) DEFAULT '',
+  `id_observation_pendidikan` varchar(40) DEFAULT '',
+  `id_observation_pembayaran` varchar(40) DEFAULT '',
+  `id_observation_tinggal_bersama` varchar(40) DEFAULT '',
+  `id_observation_bahasa` varchar(40) DEFAULT '',
+  `id_observation_hambatan_belajar` varchar(40) DEFAULT '',
+  `id_observation_cara_belajar` varchar(40) DEFAULT '',
+  `id_observation_edukasi` varchar(40) DEFAULT '',
+  `id_observation_skrining_gizi` varchar(40) DEFAULT '',
+  `id_observation_risiko_jatuh` varchar(40) DEFAULT '',
+  `id_observation_nyeri` varchar(40) DEFAULT '',
+  `id_observation_perencanaan_pulang` varchar(40) DEFAULT '',
+  `id_careplan_rencana` varchar(40) DEFAULT '',
+  `id_composition` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`),
   KEY `nip1` (`nip1`),
   KEY `nip2` (`nip2`),
@@ -27146,6 +27268,7 @@ DROP TABLE IF EXISTS `penilaian_awal_keperawatan_ranap_neonatus_masalah`;
 CREATE TABLE `penilaian_awal_keperawatan_ranap_neonatus_masalah` (
   `no_rawat` varchar(17) NOT NULL,
   `kode_masalah` varchar(3) NOT NULL,
+  `id_condition_masalah` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`,`kode_masalah`),
   KEY `kode_masalah` (`kode_masalah`),
   CONSTRAINT `penilaian_awal_keperawatan_ranap_neonatus_masalah_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `penilaian_awal_keperawatan_ranap_neonatus` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
@@ -27172,6 +27295,7 @@ DROP TABLE IF EXISTS `penilaian_awal_keperawatan_ranap_neonatus_rencana`;
 CREATE TABLE `penilaian_awal_keperawatan_ranap_neonatus_rencana` (
   `no_rawat` varchar(17) NOT NULL,
   `kode_rencana` varchar(3) NOT NULL,
+  `id_careplan_rencana` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`,`kode_rencana`),
   KEY `kode_rencana` (`kode_rencana`),
   CONSTRAINT `penilaian_awal_keperawatan_ranap_neonatus_rencana_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `penilaian_awal_keperawatan_ranap_neonatus` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
@@ -51614,4 +51738,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-28 21:40:05
+-- Dump completed on 2026-12-29  7:46:05

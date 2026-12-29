@@ -102,7 +102,6 @@
                             if(($url[2]=="penerimaan")&&($url[3]=="inquirypenerimaan")){
                                 if (!empty($header['Authorization'])) {
                                     $idrs = getOne("select set_akun_mandiri.kode_rs from set_akun_mandiri");
-                                    $header['Authorization'];
                                     if(!str_contains($header['Authorization'],"bearer ")){
                                         $response = array(
                                             'error' => 'invalid_client',
@@ -571,12 +570,16 @@
                                             $additional2      = validTeks3($decode['additional2'],75);
                                             $additional3      = validTeks3($decode['additional3'],75);
                                             $timeStamp        = validTeks4($decode['timeStamp'],25);
-                                            $query = bukaquery2("select tagihan_mandiri.besar_bayar from tagihan_mandiri where no_nota='$trxNo' and no_id='$regNo' and no_rkm_medis='$rmNo' and nm_pasien='$pasienName' and tgl_registrasi='$regDate' and status_lanjut='$jenisPelayananId'");
+                                            $query = bukaquery2("select tagihan_mandiri.besar_bayar,tagihan_mandiri.status_bayar,tagihan_mandiri.referensi from tagihan_mandiri where no_nota='$trxNo' and no_id='$regNo' and no_rkm_medis='$rmNo' and nm_pasien='$pasienName' and tgl_registrasi='$regDate' and status_lanjut='$jenisPelayananId'");
                                             if(num_rows($query)>0){
                                                 if($rsquery = mysqli_fetch_array($query)){
                                                     if($rsquery["besar_bayar"]==$paymentBill){
-                                                        $querybayar = bukaquery2("update tagihan_mandiri set status_bayar='Sudah',besar_bayar='$paymentBill',tambahan1='$additional1',tambahan2='$additional2',tambahan3='$additional3',diupdatebank='$timeStamp',
-                                                                                  referensi='$noKuitansi' where no_nota='$trxNo' and no_id='$regNo' and no_rkm_medis='$rmNo' and nm_pasien='$pasienName' and tgl_registrasi='$regDate' and status_lanjut='$jenisPelayananId'");
+                                                        if($rsquery["status_bayar"]=="Sudah"){
+                                                            $querybayar = ($rsquery["referensi"]==$noKuitansi);
+                                                        }else{
+                                                            $querybayar = bukaquery2("update tagihan_mandiri set status_bayar='Sudah',besar_bayar='$paymentBill',tambahan1='$additional1',tambahan2='$additional2',tambahan3='$additional3',diupdatebank='$timeStamp',
+                                                                                      referensi='$noKuitansi' where no_nota='$trxNo' and no_id='$regNo' and no_rkm_medis='$rmNo' and nm_pasien='$pasienName' and tgl_registrasi='$regDate' and status_lanjut='$jenisPelayananId' and status_bayar='Pending'");
+                                                        }
                                                         if($querybayar){
                                                             $response = array(
                                                                 'code' => 200,

@@ -110,7 +110,7 @@ public final class RMChecklistKesiapanAnestesi extends javax.swing.JDialog {
         tbObat.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbObat.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        for (i = 0; i < 50; i++) {
+        for (i = 0; i < 51; i++) {
             TableColumn column = tbObat.getColumnModel().getColumn(i);
             if(i==0){
                 column.setPreferredWidth(105);
@@ -136,7 +136,7 @@ public final class RMChecklistKesiapanAnestesi extends javax.swing.JDialog {
                 column.setPreferredWidth(150);
             }else if(i==11){
                 column.setPreferredWidth(100);
-            }else if(i==49){
+            }else if(i==50){
                 column.setPreferredWidth(200);
             }else{
                 column.setPreferredWidth(90);

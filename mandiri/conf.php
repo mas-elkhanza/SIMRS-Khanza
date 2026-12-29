@@ -18,7 +18,14 @@
                 'code' => 404
             )
         );
-        $konektor = mysqli_connect(DB_HOST, DB_USER, DB_PASS, DB_NAME) or die("" . json_encode($response, true) . "");
+        try{
+            $konektor = mysqli_connect(DB_HOST, DB_USER, DB_PASS, DB_NAME);
+        }catch(mysqli_sql_exception $e){
+            $konektor = false;
+        }
+        if(!$konektor){
+            die("" . json_encode($response, true) . "");
+        }
         return $konektor;
     }
     
@@ -51,14 +58,21 @@
 
     function bukaquery2($sql){
         $konektor = bukakoneksi();
-        $result = mysqli_query($konektor,$sql);
+        try{
+            $result = mysqli_query($konektor,$sql);
+        }catch(mysqli_sql_exception $e){
+            $result=false;
+        }
         mysqli_close($konektor);
         return $result;
     }
 
     function bukaquery3($sql){
         $konektor = bukakoneksi();
-        mysqli_query($konektor,$sql);
+        try{
+            mysqli_query($konektor,$sql);
+        }catch(mysqli_sql_exception $e){
+        }
         mysqli_close($konektor);
     }
     
@@ -77,7 +91,14 @@
             )
         );
         http_response_code(401);
-        $result = mysqli_query($konektor, $sql) or die(mysqli_error($konektor)."".json_encode($response)."");
+        try{
+            $result = mysqli_query($konektor,$sql);
+        }catch(mysqli_sql_exception $e){
+            $result=false;
+        }
+        if(!$result){
+            die(/*mysqli_error($konektor)."".*/json_encode($response)."");
+        }
         mysqli_close($konektor);
         return $result;
     }
@@ -88,7 +109,14 @@
     
     function bukainput($sql) {
         $konektor = bukakoneksi();
-        $result = mysqli_query($konektor, $sql) or die("Gagal menjalankan query !");
+        try{
+            $result = mysqli_query($konektor,$sql);
+        }catch(mysqli_sql_exception $e){
+            $result=false;
+        }
+        if(!$result){
+            die("Gagal menjalankan query !");
+        }
         mysqli_close($konektor);
         return $result;
     }
@@ -148,30 +176,6 @@
         return $hari_ini;
     }
 
-    function hash_pass($pass, $int){
-        $options = ['cost' => $int];
-        return password_hash($pass, PASSWORD_DEFAULT, $options);
-    }
-    
-    function query($sql) {
-        global $connection;
-        $query = mysqli_query($connection, $sql);
-        confirm($query);
-        return $query;
-    }
-    
-    function getToken() {
-        global $username, $password;
-        $header = json_encode(['alg' => 'RS256','typ' => 'JWT']);
-        $payload = json_encode(['username' => USERNAME, 'password' => PASSWORD, 'date' => strtotime(date('Y-m-d H:')) * 1000]);
-        $base64UrlHeader = str_replace(['+', '/', '='], ['-', '_', ''], base64_encode($header));
-        $base64UrlPayload = str_replace(['+', '/', '='], ['-', '_', ''], base64_encode($payload));
-        $signature = hash_hmac('sha256', $base64UrlHeader . "." . $base64UrlPayload, 'b155m1774H', true);
-        $base64UrlSignature = str_replace(['+', '/', '='], ['-', '_', ''], base64_encode($signature));
-        $jwt = $base64UrlHeader . "." . $base64UrlPayload . "." . $base64UrlSignature;
-        return $jwt;
-    }
-
     function algoritm($alg){
         $supported_algs = array(
             'ES256' => array('openssl', 'SHA256'),
@@ -186,11 +190,11 @@
     }
     
     function urlsafeB64Encode($input){
-        return str_replace(['+/', '='], ['-_', ''], base64_encode($input));
+        return str_replace(['+', '/', '='], ['-', '_', ''], base64_encode($input));
     }
     
     function urlsafeB64Decode($input){
-        return str_replace(['-_', ''],['+/',  '='], base64_decode($input));
+        return base64_decode(str_replace(['-', '_'], ['+', '/'], $input));
     }
     
     function signnature($msg, $key, $alg = 'RS256'){
@@ -249,9 +253,6 @@
         }
         
         list($headb64, $bodyb64, $cryptob64) = $tks;
-        $header =json_decode(urlsafeB64Decode($headb64));
-        $payload=json_decode(urlsafeB64Decode($bodyb64));   
-
         if (null === ($header = json_decode(urlsafeB64Decode($headb64)))) {
             throw new UnexpectedValueException('Invalid header encoding');
         }
@@ -324,8 +325,7 @@
     
     /* ---------------------- Configurasi TOKEN Information ----------------*/
     function privateKey(){
-        $key = '123!!abc**';
-        return $key;
+        return PASSWORD;
     }
 
     function payloadtoken(){
