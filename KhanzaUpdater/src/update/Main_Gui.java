@@ -197,21 +197,30 @@ private final static  Properties propServ = new Properties();
          BufferedInputStream is = null;
          ZipEntry entry;
          ZipFile zipfile = new ZipFile("dataupdate.zip");
+         try {
+         File rootDir = new File(root).getCanonicalFile();
          Enumeration e = zipfile.entries();
-         (new File(root)).mkdir();
+         rootDir.mkdirs();
          while(e.hasMoreElements()) {
             entry = (ZipEntry) e.nextElement();
             outText.setText(outText.getText()+"\nExtracting: " +entry);
+            // Cegah Zip Slip: nama entry dari ZIP tidak dipercaya.
+            // Tolak entry yang path kanoniknya keluar dari folder root ("update/").
+            File outFile = new File(rootDir, entry.getName()).getCanonicalFile();
+            if (!outFile.getPath().startsWith(rootDir.getPath() + File.separator)) {
+                throw new IOException("Entry ZIP tidak aman, di luar folder tujuan: " + entry.getName());
+            }
             if(entry.isDirectory())
-                (new File(root+entry.getName())).mkdir();
+                outFile.mkdirs();
             else{
-                (new File(root+entry.getName())).createNewFile();
+                outFile.getParentFile().mkdirs();
+                outFile.createNewFile();
                 is = new BufferedInputStream
                   (zipfile.getInputStream(entry));
                 int count;
                 byte data[] = new byte[BUFFER];
                 FileOutputStream fos = new
-                  FileOutputStream(root+entry.getName());
+                  FileOutputStream(outFile);
                 dest = new
                   BufferedOutputStream(fos, BUFFER);
                 while ((count = is.read(data, 0, BUFFER))
@@ -222,6 +231,9 @@ private final static  Properties propServ = new Properties();
                 dest.close();
                 is.close();
             }
+         }
+         } finally {
+             zipfile.close();
          }
 
     }
