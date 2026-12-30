@@ -239,11 +239,11 @@
                     $capcay     = isset($_SESSION["Capcay"])?$_SESSION["Capcay"]:NULL;
                     unset($_SESSION["Capcay"]);
                     $capcayok   = (!empty($capcay))&&($capcay===preg_replace('/[^0-9]/','',(string)(isset($_POST["inputcaptcha"])?$_POST["inputcaptcha"]:"")));
-                    if($capcayok&&(getOne("select count(admin.passworde) from admin where admin.usere=aes_encrypt('$usere','nur') and admin.passworde=aes_encrypt('$passworde','windi')")>0)){
+                    if($capcayok&&(loginPasswordCocok('admin',$usere,$passworde))){
                         if(isset($_COOKIE[session_name()])&&($_COOKIE[session_name()]===session_id())){ session_regenerate_id(true); }
                         $_SESSION["ses_admin_login"]= USERHYBRIDWEB.PASHYBRIDWEB;
                         exit(header("Location:index.php"));
-                    }else if($capcayok&&(getOne("select count(user.password) from user where user.id_user=aes_encrypt('$usere','nur') and user.password=aes_encrypt('$passworde','windi')")>0)){
+                    }else if($capcayok&&(loginPasswordCocok('user',$usere,$passworde))){
                         if(isset($_COOKIE[session_name()])&&($_COOKIE[session_name()]===session_id())){ session_regenerate_id(true); }
                         $_SESSION["ses_admin_login"]= USERHYBRIDWEB.PASHYBRIDWEB;
                         exit(header("Location:index.php"));

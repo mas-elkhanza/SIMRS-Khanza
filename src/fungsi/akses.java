@@ -289,18 +289,16 @@ ps=koneksi.prepareStatement("select * from admin where admin.usere=AES_ENCRYPT(?
 ps2=koneksi.prepareStatement("select * from user where user.id_user=AES_ENCRYPT(?,'nur')",java.sql.ResultSet.TYPE_SCROLL_INSENSITIVE,java.sql.ResultSet.CONCUR_READ_ONLY);
                 try {
                     ps.setString(1,user);
-                    ps.setString(2,pass);
                     rs=ps.executeQuery();
                     rs.last();           
 
                     ps2.setString(1,user);
-                    ps2.setString(2,pass);
                     rs2=ps2.executeQuery();
                     rs2.last();
 
                     // F-03 (#194): verifikasi password per-baris + upgrade legacy -> PBKDF2.
-                    rs = filterPassword(rs, pass, "admin");
-                    rs2 = filterPassword(rs2, pass, "user");
+                    rs = filterPassword(rs, user, pass, "admin");
+                    rs2 = filterPassword(rs2, user, pass, "user");
 
                     akses.jml1=rs.getRow();
                     akses.jml2=rs2.getRow();               
@@ -5492,41 +5490,37 @@ ps2=koneksi.prepareStatement("select * from user where user.id_user=AES_ENCRYPT(
     // Akun PBKDF2 diverifikasi PasswordHash.verify; akun legacy
     // AES_ENCRYPT (byte mentah, bukan prefiks pbkdf2$) dibandingkan
     // plaintext hasil AES_DECRYPT di SQL lalu di-upgrade ke PBKDF2.
-    private static ResultSet filterPassword(ResultSet hasil, String pass, String tabel) {
+    // userPlain adalah id_user/usere yang sudah dipakai untuk query
+    // (AES_ENCRYPT(?,'nur')), bukan hasil dekripsi kolom.
+    private static ResultSet filterPassword(ResultSet hasil, String userPlain, String pass, String tabel) {
         try {
             String kolomPass = tabel.equals("admin") ? "passworde" : "password";
-            String kolomId = tabel.equals("admin") ? "usere" : "id_user";
-            java.sql.Statement st = koneksi.createStatement(
-                java.sql.ResultSet.TYPE_SCROLL_INSENSITIVE, java.sql.ResultSet.CONCUR_READ_ONLY);
-            // ambil ulang baris mentah untuk id (AES_DECRYPT) + password tersimpan
-            if (!hasil.absolute(1)) {
-                return hasil;
-            }
-            Object idMentah = hasil.getObject(kolomId);
-            String idPlain = (idMentah instanceof byte[])
-                ? PasswordHash.bytesToString((byte[]) idMentah)
-                : String.valueOf(idMentah);
-            Object passMentah = hasil.getObject(kolomPass);
-            String tersimpan = (passMentah instanceof byte[])
-                ? PasswordHash.bytesToString((byte[]) passMentah)
-                : String.valueOf(passMentah);
-            boolean cocok;
-            if (PasswordHash.isHashed(tersimpan)) {
-                cocok = PasswordHash.verify(pass, tersimpan);
-            } else {
-                // legacy: bandingkan dengan dekripsi SQL
-                String plain = dekripsiLegacy(tabel, kolomId, kolomPass, idPlain);
-                cocok = pass != null && pass.equals(plain);
+            int barisCocok = 0;
+            int nomor = 0;
+            hasil.beforeFirst();
+            while (hasil.next()) {
+                nomor++;
+                Object passMentah = hasil.getObject(kolomPass);
+                String tersimpan = (passMentah instanceof byte[])
+                    ? PasswordHash.bytesToString((byte[]) passMentah)
+                    : String.valueOf(passMentah);
+                boolean cocok;
+                if (PasswordHash.isHashed(tersimpan)) {
+                    cocok = PasswordHash.verify(pass, tersimpan);
+                } else {
+                    String plain = dekripsiLegacy(tabel, kolomPass, userPlain);
+                    cocok = pass != null && pass.equals(plain);
+                    if (cocok) {
+                        upgradePassword(tabel, kolomPass, userPlain, pass);
+                    }
+                }
                 if (cocok) {
-                    upgradePassword(tabel, kolomId, kolomPass, idPlain, pass);
+                    barisCocok = nomor;
                 }
             }
             hasil.beforeFirst();
-            if (!cocok) {
-                // kosongkan hasil agar getRow()/last() berikutnya menghasilkan 0
-                while (hasil.next()) { /* habiskan */ }
-                hasil.beforeFirst();
-                hasil.next();
+            if (barisCocok > 0) {
+                hasil.absolute(barisCocok);
             }
         } catch (Exception ex) {
             System.err.println("filterPassword " + tabel + ": " + ex.getMessage());
@@ -5534,30 +5528,33 @@ ps2=koneksi.prepareStatement("select * from user where user.id_user=AES_ENCRYPT(
         return hasil;
     }
 
-    private static String dekripsiLegacy(String tabel, String kolomId, String kolomPass, String idPlain) {
+    private static String dekripsiLegacy(String tabel, String kolomPass, String userPlain) {
         try {
             java.sql.PreparedStatement q = koneksi.prepareStatement(
-                "select AES_DECRYPT(" + kolomPass + ",'windi') from " + tabel + " where " + kolomId + "=AES_ENCRYPT(?,'nur')");
-            q.setString(1, idPlain);
+                "select AES_DECRYPT(" + kolomPass + ",'windi') from " + tabel + " where "
+                + (tabel.equals("admin") ? "usere" : "id_user") + "=AES_ENCRYPT(?,'nur')");
+            q.setString(1, userPlain);
             java.sql.ResultSet r = q.executeQuery();
             String v = r.next() ? PasswordHash.bytesToString(r.getBytes(1)) : null;
-            r.close(); q.close();
+            r.close();
+            q.close();
             return v;
         } catch (Exception ex) {
             return null;
         }
     }
 
-    private static void upgradePassword(String tabel, String kolomId, String kolomPass, String idPlain, String pass) {
+    private static void upgradePassword(String tabel, String kolomPass, String userPlain, String pass) {
         try {
             java.sql.PreparedStatement up = koneksi.prepareStatement(
-                "update " + tabel + " set " + kolomPass + "=? where " + kolomId + "=AES_ENCRYPT(?,'nur')");
+                "update " + tabel + " set " + kolomPass + "=? where "
+                + (tabel.equals("admin") ? "usere" : "id_user") + "=AES_ENCRYPT(?,'nur')");
             up.setString(1, PasswordHash.hash(pass));
-            up.setString(2, idPlain);
+            up.setString(2, userPlain);
             up.executeUpdate();
             up.close();
         } catch (Exception ex) {
             System.err.println("upgradePassword " + tabel + ": " + ex.getMessage());
         }
     }
-}   
+}

@@ -966,6 +966,58 @@
         list($result) =mysqli_fetch_array($hasil);
         return $result;
     }
+
+    // F-03 (#194): verifikasi password akun yang sudah di-hash PBKDF2 oleh
+    // aplikasi desktop, dengan fallback ke perbandingan AES_ENCRYPT legacy.
+    function passwordPbkdf2Cocok($sandi, $tersimpan) {
+        if (!is_string($tersimpan) || strpos($tersimpan, 'pbkdf2$') !== 0) {
+            return false;
+        }
+        $bagian = explode('$', $tersimpan);
+        if (count($bagian) !== 4 || $bagian[0] !== 'pbkdf2') {
+            return false;
+        }
+        $iterasi = (int) $bagian[1];
+        if ($iterasi < 10000 || $iterasi > 2000000) {
+            return false;
+        }
+        $garam = base64_decode($bagian[2], true);
+        $acuan = base64_decode($bagian[3], true);
+        if ($garam === false || $acuan === false || strlen($acuan) === 0) {
+            return false;
+        }
+        $hitung = hash_pbkdf2('sha256', $sandi, $garam, $iterasi, strlen($acuan), true);
+        return hash_equals($acuan, $hitung);
+    }
+
+    function loginPasswordCocok($tabel, $usere, $passworde) {
+        if (!in_array($tabel, array('admin', 'user'), true)) {
+            return false;
+        }
+        $kolomId = ($tabel === 'admin') ? 'usere' : 'id_user';
+        $kolomPass = ($tabel === 'admin') ? 'passworde' : 'password';
+        $konektor = bukakoneksi();
+        $userEsc = mysqli_real_escape_string($konektor, (string) $usere);
+        $passEsc = mysqli_real_escape_string($konektor, (string) $passworde);
+        $ok = false;
+        $hasil = mysqli_query($konektor, "select $kolomPass as pw from $tabel where $kolomId=aes_encrypt('$userEsc','nur')");
+        if ($hasil) {
+            while ($r = mysqli_fetch_assoc($hasil)) {
+                if (passwordPbkdf2Cocok($passworde, (string) $r['pw'])) {
+                    $ok = true;
+                    break;
+                }
+            }
+        }
+        if (!$ok) {
+            $hasil2 = mysqli_query($konektor, "select count(*) as n from $tabel where $kolomId=aes_encrypt('$userEsc','nur') and $kolomPass=aes_encrypt('$passEsc','windi')");
+            if ($hasil2 && ($r2 = mysqli_fetch_assoc($hasil2))) {
+                $ok = ((int) $r2['n'] > 0);
+            }
+        }
+        mysqli_close($konektor);
+        return $ok;
+    }
     
     function getBarisCache($sql) {
         static $cache = array();
