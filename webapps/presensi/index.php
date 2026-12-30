@@ -28,10 +28,10 @@
      $passwordte = validTeks4(trim(isset($_POST["passwordte"])?$_POST["passwordte"]:""),30);
      if(empty($capcay)||($capcay!==preg_replace('/[^0-9]/','',(string)(isset($_POST["inputcaptcha"])?$_POST["inputcaptcha"]:"")))){
          $pesanlogin = "Angka captcha salah..!!";
-     }else if((!empty($usere))&&(!empty($passwordte))&&((getOne("select count(admin.usere) from admin where admin.usere=aes_encrypt('$usere','nur') and admin.passworde=aes_encrypt('$passwordte','windi')")>0)||
-             (getOne("select count(user.id_user) from user where user.id_user=aes_encrypt('$usere','nur') and user.password=aes_encrypt('$passwordte','windi') and user.presensi_harian='true'")>0))){
+     }else if((!empty($usere))&&(!empty($passwordte))&&((loginPasswordCocok('admin',$usere,$passwordte))||
+             ((loginPasswordCocok('user',$usere,$passwordte)&&getOne("select count(user.id_user) from user where user.id_user=aes_encrypt('$usere','nur') and user.presensi_harian='true'")>0)))){
          if(isset($_COOKIE[session_name()])&&($_COOKIE[session_name()]===session_id())){ session_regenerate_id(true); }
-         $_SESSION["ses_admin_presensi"]=encrypt_decrypt($usere,"e");
+         $_SESSION["ses_admin_presensi"]=buatIyemHybrid($usere);
          exit(header("Location:index.php?page=Cari"));
      }else{
          $pesanlogin = "User/password salah atau tidak memiliki hak akses Presensi Harian..!!";

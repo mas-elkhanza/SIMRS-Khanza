@@ -21,10 +21,10 @@
     <body bgcolor='#ffffff'>
 
     <?php
-        $norawat      = isset($_GET['iyem'])?trim($_GET['iyem']):NULL;
-        $norawat      = json_decode(encrypt_decrypt($norawat,"d"),true); 
+        $norawat      = isset($_GET['iyemhybrid'])?trim($_GET['iyemhybrid']):NULL;
+        $norawat      = bukaIyemHybrid((string)($norawat)); 
         $no_rawat     = validTeks4(isset($norawat["no_rawat"])?$norawat["no_rawat"]:"",20);
-        if (($no_rawat!="")&&isset($_SESSION['ses_vedika'])&&(getOne("select count(reg_periksa.no_rawat) from reg_periksa where reg_periksa.no_rawat='$no_rawat' and reg_periksa.kd_pj='".validTeks4(encrypt_decrypt($_SESSION["carabayar"],"d"),3)."'")>0)) {
+        if (($no_rawat!="")&&isset($_SESSION['ses_vedika'])&&(getOne("select count(reg_periksa.no_rawat) from reg_periksa where reg_periksa.no_rawat='$no_rawat' and reg_periksa.kd_pj='".validTeks4(bukaIyemHybrid((string)($_SESSION["carabayar"])),3)."'")>0)) {
             $_sql     = "select billing.no,billing.nm_perawatan,billing.pemisah,if(billing.biaya=0,'',billing.biaya),if(billing.jumlah=0,'',billing.jumlah),if(billing.tambahan=0,'',billing.tambahan),if(billing.totalbiaya=0,'',billing.totalbiaya),billing.totalbiaya from billing where billing.no_rawat='$no_rawat' ";   
             $hasil    = bukaquery($_sql);
             if(mysqli_num_rows($hasil)!=0) { 

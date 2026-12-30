@@ -14,7 +14,7 @@
             reportsqlinjection();      
             $usere      = isset($_GET['usere'])?trim($_GET['usere']):NULL;
             $passwordte = isset($_GET['passwordte'])?trim($_GET['passwordte']):NULL;
-            if((USERHYBRIDWEB===$usere)&&(cekPassHybrid($passwordte))){
+            if(cekAksesHybridSah($usere,$passwordte)){
                 $nonota    = validTeks4(str_replace("_"," ",(isset($_GET['nonota'])?$_GET['nonota']:"")),20); 
                 $_sql      = "SELECT tokopenjualan.tgl_jual,tokopenjualan.nip,tokopenjualan.no_member,tokopenjualan.nm_member,tokopenjualan.keterangan,tokopenjualan.ongkir,tokopenjualan.ppn from tokopenjualan where tokopenjualan.nota_jual='$nonota'";  
                 $hasil     = mysqli_fetch_array(bukaquery($_sql));

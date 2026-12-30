@@ -20,7 +20,7 @@
     }
     $fileName       = namaFileAcak("jpeg");
     $file           = $folderPath . $fileName;
-    $norm           = validTeks((isset($_POST['pasien'])?$_POST['pasien']:(isset($_SESSION['pasien'])?$_SESSION['pasien']:"")));
+    $norm           = validTeks((isset($_SESSION['pasien'])?$_SESSION['pasien']:""));
     $datalama       = mysqli_fetch_array(bukaquery("select personal_pasien.gambar from personal_pasien where personal_pasien.no_rkm_medis='$norm'"));
     if(!$datalama){
         exit("<center><br><br><font face='tahoma' size='4' color='#545454'>Data tidak ditemukan, silahkan ulangi ..!!</font></center>");

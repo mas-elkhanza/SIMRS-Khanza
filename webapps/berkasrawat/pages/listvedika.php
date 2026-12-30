@@ -8,7 +8,7 @@
 	<form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <div style="width: 100%; height: 87.4%; overflow: auto;">
             <?php
-                $carabayar      = validTeks4(encrypt_decrypt($_SESSION["carabayar"],"d"),3);
+                $carabayar      = validTeks4(bukaIyemHybrid((string)($_SESSION["carabayar"])),3);
                 $BtnCari        = isset($_POST['BtnCari'])?$_POST['BtnCari']:NULL;
                 $tahunawal      = "";
                 $bulanawal      = "";
@@ -93,12 +93,12 @@
                             }
                             mysqli_data_seek($hasil,0);
                             while($baris = mysqli_fetch_array($hasil)) {                        
-                                $iyembaris = encrypt_decrypt("{\"no_rawat\":\"".$baris["no_rawat"]."\"}","e");
+                                $iyembaris = buatIyemHybrid("{\"no_rawat\":\"".$baris["no_rawat"]."\"}");
                                 echo "<tr class='isi'>
                                        <td valign='midle'>
                                             <center>
-                                                <a target=_blank href=../berkasrawat/pages/tampilpdf.php?iyem=".$iyembaris.">[Gabung]</a><br>
-                                                <a target=_blank href=../berkasrawat/pages/billing.php?iyem=".$iyembaris.">[Billing]</a>
+                                                <a target=_blank href=../berkasrawat/pages/tampilpdf.php?iyemhybrid=".$iyembaris.">[Gabung]</a><br>
+                                                <a target=_blank href=../berkasrawat/pages/billing.php?iyemhybrid=".$iyembaris.">[Billing]</a>
                                             </center>
                                        </td>
                                        <td bgcolor='#FFFFFF' valign='top'>

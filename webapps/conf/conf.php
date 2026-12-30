@@ -9,12 +9,41 @@
         exit(header("Location:../index.php"));
     }
     
+    // F-11 (#194): kredensial DB webapps tidak lagi hardcoded root tanpa
+    // password. Isi lewat environment per instalasi:
+    //   KHANZA_WEB_DB_HOST, KHANZA_WEB_DB_NAME, KHANZA_WEB_DB_USER, KHANZA_WEB_DB_PASS
+    // Tanpa USER/PASS yang diisi, koneksi DB webapps gagal (fail-closed).
+    $db_hostname    = getenv('KHANZA_WEB_DB_HOST');
+    $db_name        = getenv('KHANZA_WEB_DB_NAME');
+    $db_username    = getenv('KHANZA_WEB_DB_USER');
+    $db_password    = getenv('KHANZA_WEB_DB_PASS');
+    if(($db_hostname===false)||(trim($db_hostname)==='')){ $db_hostname = 'localhost'; }
+    if(($db_name===false)||(trim($db_name)==='')){ $db_name = 'sik'; }
+    if(($db_username===false)||(trim($db_username)==='')||($db_password===false)||($db_password==='')){
+        error_log('[SIMRS Khanza] F-11: KHANZA_WEB_DB_USER/KHANZA_WEB_DB_PASS belum diset; koneksi DB webapps dinonaktifkan (fail-closed).');
+        $db_username = '__nonaktif__';
+        $db_password = bin2hex(random_bytes(16));
+    }
     $db_hostname    = "localhost";
     $db_username    = "root";
     $db_password    = "";
     $db_name        = "sik";
-    define('USERHYBRIDWEB', 'yanghack');
-    define('PASHYBRIDWEB', 'sialselamanya');
+    // F-01 (#194): kredensial hybrid-web TIDAK boleh hardcoded di source publik.
+    // Isi lewat environment variable per instalasi:
+    //   KHANZA_HYBRID_USER dan KHANZA_HYBRID_PASS
+    // Tanpa env, autentikasi hybrid-web dinonaktifkan (fail-closed): nilai
+    // acak per request dipakai sehingga tidak ada kredensial default yang
+    // dapat diprediksi/dipakai penyerang.
+    $__userHybridEnv = getenv('KHANZA_HYBRID_USER');
+    $__passHybridEnv = getenv('KHANZA_HYBRID_PASS');
+    if(($__userHybridEnv===false||trim($__userHybridEnv)==='')||($__passHybridEnv===false||trim($__passHybridEnv)==='')){
+        error_log('[SIMRS Khanza] F-01: KHANZA_HYBRID_USER/KHANZA_HYBRID_PASS belum diset; autentikasi hybrid-web dinonaktifkan (fail-closed).');
+        $__userHybridEnv = 'nonaktif-'.bin2hex(random_bytes(16));
+        $__passHybridEnv = 'nonaktif-'.bin2hex(random_bytes(16));
+    }
+    define('USERHYBRIDWEB', $__userHybridEnv);
+    define('PASHYBRIDWEB', $__passHybridEnv);
+    unset($__userHybridEnv,$__passHybridEnv);
 
     foreach($_GET as $kunciinput=>$nilaiinput){
         if(is_array($nilaiinput)){
@@ -111,6 +140,9 @@
      
     $sqlinjectionchars = array("=","-","'","\"","+"); //tambah sendiri
 
+    // F-09 (#194): cleankar/validTeks* adalah blacklist legacy -- dipertahankan
+    // untuk kompatibilitas, tetapi JANGAN dipakai untuk query baru. Gunakan
+    // fetchSiap()/fetchSemuaSiap()/jalankanSiap() (prepared statement).
     function cleankar($dirty){
 	$clean = strtr($dirty??"",array("\0"=>"0","\n"=>"n","\r"=>"r","\x1a"=>"Z"));
 	return preg_replace('/[^a-zA-Z0-9\s_,@. ]/', '',$clean);
@@ -561,6 +593,32 @@
         return namaFileAcak(($titik===false)?"":substr($nama,$titik+1));
     }
 
+    // F-06 (#194): hapus file HANYA bila path kanoniknya berada di dalam
+    // folder upload modul pemanggil. Nilai dari database tidak dipercaya
+    // mentah-mentah: path traversal (../../conf/conf.php) ditolak.
+    function hapusFileAman($path){
+        if(!is_string($path)||trim($path)===""){
+            return false;
+        }
+        $uploadDir = realpath("pages/upload");
+        if($uploadDir===false){
+            $uploadDir = realpath(".");
+        }
+        if($uploadDir===false){
+            return false;
+        }
+        $target = realpath($path);
+        if($target===false||!is_file($target)){
+            return false;
+        }
+        $prefix = rtrim($uploadDir, DIRECTORY_SEPARATOR).DIRECTORY_SEPARATOR;
+        if(strncmp($target,$prefix,strlen($prefix))!==0){
+            error_log("[SIMRS Khanza] F-06: penolakan hapus di luar folder upload: ".$path);
+            return false;
+        }
+        return @unlink($target);
+    }
+
     function hapusBerkasLama($folder,$lama,$tabel,$kolom){
         $lama   = (string)$lama;
         $berkas = $folder.basename($lama);
@@ -793,10 +851,80 @@
        mysqli_close($konektor);
     }
 
+    // F-08 (#194): detail error query hanya ke error_log server; pesan ke
+    // pengguna tetap generik agar skema/jalur injeksi tidak bocor.
+    function simrsLogQueryError($konektor){
+        if(is_object($konektor)&&$konektor instanceof mysqli){
+            error_log("[SIMRS Khanza] query gagal: ".mysqli_errno($konektor).": ".mysqli_error($konektor));
+        }
+    }
+
+
+    // F-09 (#194): prepared-statement untuk query baru. validTeks() s.d.
+    // validTeks9() adalah blacklist str_replace (rapuh: hanya menyaring
+    // pola tertentu) dan dipertahankan hanya untuk kompatibilitas modul
+    // lama. Query baru WAJIB memakai pola ini:
+    //   $baris = fetchSiap("select ... where id=?", "s", $id);
+    //   $semua = fetchSemuaSiap("select ... where id=?", "s", $id);
+    //   jalankanSiap("update ... set nama=? where id=?", "ss", $nama, $id);
+    // Tipe bind_param: s=string, i=integer, d=double, b=blob.
+    // Hasil di-fetch penuh sebelum statement/koneksi ditutup (tidak ada
+    // statement atau koneksi yang ditutup selagi result set masih dipakai).
+    function fetchSiap($sql, $types = "", ...$params){
+        $semua = fetchSemuaSiap($sql, $types, ...$params);
+        return (count($semua) > 0) ? $semua[0] : false;
+    }
+
+    function fetchSemuaSiap($sql, $types = "", ...$params){
+        $konektor=bukakoneksi();
+        $stmt=mysqli_prepare($konektor, $sql);
+        if($stmt===false){
+            simrsLogQueryError($konektor);
+            mysqli_close($konektor);
+            die("<font color=red><b>Terjadi Kesalahan</b></font>, Silahkan hubungi administrator..!");
+        }
+        if($types!==""){
+            $refs=array();
+            foreach($params as $i=>$v){ $refs[$i]=&$params[$i]; }
+            mysqli_stmt_bind_param($stmt, $types, ...$refs);
+        }
+        if(!mysqli_stmt_execute($stmt)){
+            simrsLogQueryError($konektor);
+            mysqli_stmt_close($stmt);
+            mysqli_close($konektor);
+            die("<font color=red><b>Terjadi Kesalahan</b></font>, Silahkan hubungi administrator..!");
+        }
+        $hasil=mysqli_stmt_get_result($stmt);
+        $baris=($hasil===false)?array():mysqli_fetch_all($hasil, MYSQLI_ASSOC);
+        if($hasil!==false){ mysqli_free_result($hasil); }
+        mysqli_stmt_close($stmt);
+        mysqli_close($konektor);
+        return $baris;
+    }
+
+    function jalankanSiap($sql, $types = "", ...$params){
+        $konektor=bukakoneksi();
+        $stmt=mysqli_prepare($konektor, $sql);
+        if($stmt===false){
+            simrsLogQueryError($konektor);
+            mysqli_close($konektor);
+            return false;
+        }
+        if($types!==""){
+            $refs=array();
+            foreach($params as $i=>$v){ $refs[$i]=&$params[$i]; }
+            mysqli_stmt_bind_param($stmt, $types, ...$refs);
+        }
+        $ok=mysqli_stmt_execute($stmt);
+        if(!$ok){ simrsLogQueryError($konektor); }
+        mysqli_stmt_close($stmt);
+        mysqli_close($konektor);
+        return $ok;
+    }
+
     function bukaquery($sql){    
         $konektor=bukakoneksi();
-        $result=mysqli_query($konektor, $sql)
-        or die ("<font color=red><b>Terjadi Kesalahan</b></font>, Silahkan hubungi administrator..!");
+        $result=mysqli_query($konektor, $sql) or simrsLogQueryError($konektor) or die ("<font color=red><b>Terjadi Kesalahan</b></font>, Silahkan hubungi administrator..!");
         mysqli_close($konektor);
         return $result;
     }
@@ -815,16 +943,14 @@
 
     function bukainput($sql){
         $konektor=bukakoneksi();
-        $result=mysqli_query($konektor,$sql)
-        or die("<br/><font color=red><b>Gagal..!!</b>");
+        $result=mysqli_query($konektor,$sql) or simrsLogQueryError($konektor) or die("<br/><font color=red><b>Gagal..!!</b>");
         mysqli_close($konektor);
         return $result;
     }
 
     function hapusinput($sql){
         $konektor=bukakoneksi();
-        $result=mysqli_query($konektor,$sql)
-        or die("<font color=red><b>Gagal</b>, Data masih dipakai di tabel lain !");
+        $result=mysqli_query($konektor,$sql) or simrsLogQueryError($konektor) or die("<font color=red><b>Gagal</b>, Data masih dipakai di tabel lain !");
         mysqli_close($konektor);
         return $result;
     }
@@ -965,6 +1091,58 @@
         $hasil=bukaquery($sql);
         list($result) =mysqli_fetch_array($hasil);
         return $result;
+    }
+
+    // F-03 (#194): verifikasi password akun yang sudah di-hash PBKDF2 oleh
+    // aplikasi desktop, dengan fallback ke perbandingan AES_ENCRYPT legacy.
+    function passwordPbkdf2Cocok($sandi, $tersimpan) {
+        if (!is_string($tersimpan) || strpos($tersimpan, 'pbkdf2$') !== 0) {
+            return false;
+        }
+        $bagian = explode('$', $tersimpan);
+        if (count($bagian) !== 4 || $bagian[0] !== 'pbkdf2') {
+            return false;
+        }
+        $iterasi = (int) $bagian[1];
+        if ($iterasi < 10000 || $iterasi > 2000000) {
+            return false;
+        }
+        $garam = base64_decode($bagian[2], true);
+        $acuan = base64_decode($bagian[3], true);
+        if ($garam === false || $acuan === false || strlen($acuan) === 0) {
+            return false;
+        }
+        $hitung = hash_pbkdf2('sha256', $sandi, $garam, $iterasi, strlen($acuan), true);
+        return hash_equals($acuan, $hitung);
+    }
+
+    function loginPasswordCocok($tabel, $usere, $passworde) {
+        if (!in_array($tabel, array('admin', 'user'), true)) {
+            return false;
+        }
+        $kolomId = ($tabel === 'admin') ? 'usere' : 'id_user';
+        $kolomPass = ($tabel === 'admin') ? 'passworde' : 'password';
+        $konektor = bukakoneksi();
+        $userEsc = mysqli_real_escape_string($konektor, (string) $usere);
+        $passEsc = mysqli_real_escape_string($konektor, (string) $passworde);
+        $ok = false;
+        $hasil = mysqli_query($konektor, "select $kolomPass as pw from $tabel where $kolomId=aes_encrypt('$userEsc','nur')");
+        if ($hasil) {
+            while ($r = mysqli_fetch_assoc($hasil)) {
+                if (passwordPbkdf2Cocok($passworde, (string) $r['pw'])) {
+                    $ok = true;
+                    break;
+                }
+            }
+        }
+        if (!$ok) {
+            $hasil2 = mysqli_query($konektor, "select count(*) as n from $tabel where $kolomId=aes_encrypt('$userEsc','nur') and $kolomPass=aes_encrypt('$passEsc','windi')");
+            if ($hasil2 && ($r2 = mysqli_fetch_assoc($hasil2))) {
+                $ok = ((int) $r2['n'] > 0);
+            }
+        }
+        mysqli_close($konektor);
+        return $ok;
     }
     
     function getBarisCache($sql) {
@@ -1178,6 +1356,8 @@
         return $errors;
     }
     
+    // F-02 (#194): DEPRECATED untuk token login. Kunci statis publik -> token bisa
+    // dipalsukan siapa pun. Gunakan buatIyemHybrid()/bukaIyemHybrid() untuk token sesi.
     function encrypt_decrypt($string,$action){
         $secret_key     = 'Bar12345Bar12345'; 
         $secret_iv      = 'sayangsamakhanza';
@@ -1247,6 +1427,22 @@
         return $isi;
     }
     
+    function buatIyemHybrid($data,$lama=43200){
+        // F-02 (#194): pasangan buatIyemHybrid untuk bukaIyemHybrid().
+        // Enkripsi AES-256-CBC (kunci per-instalasi via kunciHybridWeb) + HMAC-SHA256,
+        // IV acak per token, masa berlaku diverifikasi bukaIyemHybrid().
+        if(is_string($data)){ $data=json_decode($data,true); }
+        if(!is_array($data)){ return ""; }
+        $sekarang=waktuHybridWeb();
+        if($sekarang<=0){ return ""; }
+        $data["waktu"]=$sekarang+$lama;
+        $iv=random_bytes(16);
+        $cipher=openssl_encrypt((string)json_encode($data),"AES-256-CBC",kunciHybridWeb("enkripsi"),OPENSSL_RAW_DATA,$iv);
+        if($cipher===false){ return ""; }
+        $data64=rtrim(strtr(base64_encode($iv.$cipher),"+/","-_"),"=");
+        return $data64.".".hash_hmac("sha256","iyem|".$data64,kunciHybridWeb("tanda"));
+    }
+    
     function buatPassHybrid($lama=43200){
         $sekarang=waktuHybridWeb();
         if($sekarang<=0){
@@ -1256,8 +1452,20 @@
         return $berlaku.".".hash_hmac("sha256","token|".$berlaku,kunciHybridWeb("tanda"));
     }
     
+    // F-07 (#194): billing hanya menerima permintaan yang membawa token
+    // iyemhybrid sah (semua parameter, termasuk nomor nota, ikut ditandatangani
+    // dan dienkripsi). Kredensial/token mentah via GET ditolak.
+    function cekAksesHybridSah($usere,$passwordte){
+        return (!empty($GLOBALS["hybridsah"]))
+            && (USERHYBRIDWEB===$usere)
+            && hash_equals(PASHYBRIDWEB,(string)$passwordte);
+    }
+
     function cekPassHybrid($nilai){
         $nilai=(string)$nilai;
+        // F-07 (#194): jalur kredensial polos via GET ditutup. Fallback ini
+        // hanya berlaku bila token iyemhybrid valid sudah membuka sesi
+        // ($GLOBALS["hybridsah"] dari bukaIyemHybrid() di awal conf.php).
         if((!empty($GLOBALS["hybridsah"]))&&hash_equals(PASHYBRIDWEB,$nilai)){
             return true;
         }

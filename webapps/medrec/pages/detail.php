@@ -182,7 +182,7 @@
                     $filehapus    = getOne("select retensi_pasien.lokasi_pdf from retensi_pasien where $kondisihapus");
                     Hapus(" retensi_pasien ",$kondisihapus,"?act=Detail&action=TAMBAH&id=$id");
                     if((!empty($filehapus))&&is_file($filehapus)){
-                        unlink($filehapus);
+                        hapusFileAman($filehapus);
                     }
                 } catch(mysqli_sql_exception $e) {
                     echo "<b style='color:red'>Gagal menghapus</b>";

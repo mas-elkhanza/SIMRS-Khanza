@@ -748,22 +748,22 @@
     </form>
        <?php
             if(mysqli_num_rows($hasil)!=0) {
-                $iyemlaporan = encrypt_decrypt("{\"keyword\":\"".$keyword."\",\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".buatPassHybrid()."\"}","e");
+                $iyemlaporan = buatIyemHybrid("{\"keyword\":\"".$keyword."\",\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".buatPassHybrid()."\"}");
                 echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                     <tr class='head'>
-                      <td valign='top'><div align='left'>Data : $jumlah <a target=_blank href=../penggajian/pages/lampiran/LaporanLampiran.php?iyem=".$iyemlaporan.">| Laporan1 </a>
-                      <a target=_blank href=../penggajian/pages/lampiran/LaporanLampiran2.php?iyem=".$iyemlaporan.">| Laporan2 </a>
-                      <a target=_blank href=../penggajian/pages/lampiran/LaporanLampiran3.php?iyem=".$iyemlaporan.">| Laporan3 </a>
-                      <a target=_blank href=../penggajian/pages/lampiran/LaporanLampiran4.php?iyem=".$iyemlaporan.">| Laporan4 </a>
-                      <a target=_blank href=../penggajian/pages/lampiran/LaporanLampiran5.php?iyem=".$iyemlaporan.">| Laporan5 </a>
-                      <a target=_blank href=../penggajian/pages/lampiran/LaporanTransfer.php?iyem=".$iyemlaporan.">| Transfer1 </a>
-                      <a target=_blank href=../penggajian/pages/lampiran/LaporanTransfer2.php?iyem=".$iyemlaporan.">| Transfer2 </a>
-                      <a target=_blank href=../penggajian/pages/lampiran/LaporanCash.php?iyem=".$iyemlaporan.">| Cash1 </a>
-                      <a target=_blank href=../penggajian/pages/lampiran/LaporanCash2.php?iyem=".$iyemlaporan.">| Cash2 </a>
-                      <a target=_blank href=../penggajian/pages/lampiran/LaporanTHR.php?iyem=".$iyemlaporan.">| Laporan THR </a>
-                      <a target=_blank href=../penggajian/pages/lampiran/LaporanTHR2.php?iyem=".$iyemlaporan.">| Laporan THR2 </a>
-                      <a target=_blank href=../penggajian/pages/lampiran/LaporanTHR3.php?iyem=".$iyemlaporan.">| Laporan THR3 </a>
-                      <a target=_blank href=../penggajian/pages/lampiran/listlampiran2.php?iyem=".$iyemlaporan.">| Browser Penggajian </a></div></td>                        
+                      <td valign='top'><div align='left'>Data : $jumlah <a target=_blank href=../penggajian/pages/lampiran/LaporanLampiran.php?iyemhybrid=".$iyemlaporan.">| Laporan1 </a>
+                      <a target=_blank href=../penggajian/pages/lampiran/LaporanLampiran2.php?iyemhybrid=".$iyemlaporan.">| Laporan2 </a>
+                      <a target=_blank href=../penggajian/pages/lampiran/LaporanLampiran3.php?iyemhybrid=".$iyemlaporan.">| Laporan3 </a>
+                      <a target=_blank href=../penggajian/pages/lampiran/LaporanLampiran4.php?iyemhybrid=".$iyemlaporan.">| Laporan4 </a>
+                      <a target=_blank href=../penggajian/pages/lampiran/LaporanLampiran5.php?iyemhybrid=".$iyemlaporan.">| Laporan5 </a>
+                      <a target=_blank href=../penggajian/pages/lampiran/LaporanTransfer.php?iyemhybrid=".$iyemlaporan.">| Transfer1 </a>
+                      <a target=_blank href=../penggajian/pages/lampiran/LaporanTransfer2.php?iyemhybrid=".$iyemlaporan.">| Transfer2 </a>
+                      <a target=_blank href=../penggajian/pages/lampiran/LaporanCash.php?iyemhybrid=".$iyemlaporan.">| Cash1 </a>
+                      <a target=_blank href=../penggajian/pages/lampiran/LaporanCash2.php?iyemhybrid=".$iyemlaporan.">| Cash2 </a>
+                      <a target=_blank href=../penggajian/pages/lampiran/LaporanTHR.php?iyemhybrid=".$iyemlaporan.">| Laporan THR </a>
+                      <a target=_blank href=../penggajian/pages/lampiran/LaporanTHR2.php?iyemhybrid=".$iyemlaporan.">| Laporan THR2 </a>
+                      <a target=_blank href=../penggajian/pages/lampiran/LaporanTHR3.php?iyemhybrid=".$iyemlaporan.">| Laporan THR3 </a>
+                      <a target=_blank href=../penggajian/pages/lampiran/listlampiran2.php?iyemhybrid=".$iyemlaporan.">| Browser Penggajian </a></div></td>                        
                     </tr>     
                  </table>");
             }

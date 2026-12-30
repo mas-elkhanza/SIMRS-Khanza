@@ -7,6 +7,7 @@ package setting;
 
 import fungsi.batasInput;
 import fungsi.sekuel;
+import fungsi.PasswordHash;
 import fungsi.validasi;
 import java.awt.event.KeyEvent;
 import javax.swing.JOptionPane;
@@ -143,14 +144,14 @@ public class WindowInputPassword extends javax.swing.JDialog {
             Valid.textKosong(Passbaru1,"Password Baru");
         }else if(PassBaru2.getText().trim().equals("")){
             Valid.textKosong(PassBaru2,"Password Baru");
-        }else if(!password.trim().equals(PassLama.getText())){
+        }else if(!PasswordHash.verify(PassLama.getText(), password) && !password.trim().equals(PassLama.getText())){
             JOptionPane.showMessageDialog(null,"Maaf, Password lama salah...!!!");
             PassLama.requestFocus();
         }else if(!Passbaru1.getText().trim().equals(PassBaru2.getText())){
             JOptionPane.showMessageDialog(null,"Maaf, Password Baru 1 dan Password Baru 2 tidak sesuai...!!!");
             PassBaru2.requestFocus();
         }else{
-            Sequel.queryu("update user set password=AES_ENCRYPT('"+PassBaru2.getText()+"','windi')  where id_user=AES_ENCRYPT('"+user+"','nur')");
+            Sequel.queryu("update user set password='"+PasswordHash.hash(PassBaru2.getText())+"' where id_user=AES_ENCRYPT('"+user+"','nur')");
             dispose();
         }
     }//GEN-LAST:event_BtnSimpanPassActionPerformed

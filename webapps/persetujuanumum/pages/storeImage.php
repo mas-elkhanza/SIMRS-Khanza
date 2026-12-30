@@ -10,7 +10,7 @@
     if(!isset($_SESSION['ses_admin_persetujuanumum'])){
         exit(header("Location:../index.php"));
     }
-    $nosurat           = validTeks4((isset($_POST["nosurat"])?$_POST["nosurat"]:""),20);
+    $nosurat           = validTeks4((isset($_SESSION["store_nosurat"])?$_SESSION["store_nosurat"]:""),20);
     $pengobatan_kepada = validTeks4((isset($_POST["pengobatan_kepada"])?$_POST["pengobatan_kepada"]:""),20);
     $nilai_kepercayaan = validTeks4((isset($_POST["nilai_kepercayaan"])?$_POST["nilai_kepercayaan"]:""),50);
 
@@ -24,7 +24,7 @@
     $fileName        = namaFileAcak("jpeg");
     $file            = $folderPath . $fileName;
 
-    $urlKembali = '../login.php?iyem='.encrypt_decrypt('{"usere":"'.USERHYBRIDWEB.'","passwordte":"'.buatPassHybrid().'"}','e');
+    $urlKembali = '../login.php?iyemhybrid='.buatIyemHybrid('{"usere":"'.USERHYBRIDWEB.'","passwordte":"'.buatPassHybrid().'"}');
     $htmlHead = "<head><title>SIMKES Khanza</title><link rel='stylesheet' href='../css/bootstrap.min.css'/><style>#results { padding:0px; background:#EEFFEE; width:490; height:390 }</style></head>";
     try {
         Tambah3("surat_persetujuan_umum_pembuat_pernyataan","'".$nosurat."','pages/upload/$fileName'");

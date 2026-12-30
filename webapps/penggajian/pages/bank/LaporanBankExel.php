@@ -11,8 +11,8 @@
     </head>
     <body>
    <?php
-        $cari    = isset($_GET['iyem'])?trim($_GET['iyem']):NULL;
-        $cari    = json_decode(encrypt_decrypt($cari,"d"),true);
+        $cari    = isset($_GET['iyemhybrid'])?trim($_GET['iyemhybrid']):NULL;
+        $cari    = bukaIyemHybrid((string)($cari));
         $keyword = "";
         if (isset($cari["usere"])) {
             if(($cari["usere"]===USERHYBRIDWEB)&&cekPassHybrid($cari["passwordte"])){

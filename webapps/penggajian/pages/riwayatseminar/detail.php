@@ -264,7 +264,7 @@
                 $filehapus    = getOne("select riwayat_seminar.berkas from riwayat_seminar where $kondisihapus");
                 Hapus(" riwayat_seminar ",$kondisihapus,"?act=InputRiwayatSeminar&action=TAMBAH&id=$id");
                 if((!empty($filehapus))&&is_file($filehapus)){
-                    unlink($filehapus);
+                    hapusFileAman($filehapus);
                 }
             } catch(mysqli_sql_exception $e) {
                 echo "<b style='color:red'>Gagal menghapus</b>";

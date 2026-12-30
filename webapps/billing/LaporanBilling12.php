@@ -14,7 +14,7 @@
             reportsqlinjection();    
             $usere      = isset($_GET['usere'])?trim($_GET['usere']):NULL;
             $passwordte = isset($_GET['passwordte'])?trim($_GET['passwordte']):NULL;
-            if((USERHYBRIDWEB===$usere)&&(cekPassHybrid($passwordte))){
+            if(cekAksesHybridSah($usere,$passwordte)){
                 $petugas        = validTeks4(str_replace("_"," ",(isset($_GET['petugas'])?$_GET['petugas']:"")),20); 
                 $norawat        = validTeks4(str_replace("_"," ",(isset($_GET['norawat'])?$_GET['norawat']:"")),20); 
                 $bayar          = validangka(str_replace("_"," ",(isset($_GET['bayar'])?$_GET['bayar']:"")));
