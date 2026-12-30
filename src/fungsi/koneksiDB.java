@@ -75,13 +75,34 @@ public class koneksiDB {
         return connection;
     }
 
+    // F-11 (#194): nilai env bila diset & tidak kosong, selain itu fallback.
+    private static String envDb(String namaEnv, String fallback){
+        String nilai=System.getenv(namaEnv);
+        return (nilai==null||nilai.trim().isEmpty())?fallback:nilai.trim();
+    }
+
     private static void initDataSource() throws Exception {
         try (FileInputStream fis =new FileInputStream("setting/database.xml")) {
             prop.loadFromXML(fis);
         }
-        dataSource.setURL("jdbc:mysql://"+EnkripsiAES.decrypt(prop.getProperty("HOST"))+":"+EnkripsiAES.decrypt(prop.getProperty("PORT"))+"/"+EnkripsiAES.decrypt(prop.getProperty("DATABASE"))+"?zeroDateTimeBehavior=convertToNull&tcpKeepAlive=true&connectTimeout=100000&socketTimeout=600000&maintainTimeStats=false&autoReconnect=true&dontTrackOpenResources=true");
-        dataSource.setUser(EnkripsiAES.decrypt(prop.getProperty("USER")));
-        dataSource.setPassword(EnkripsiAES.decrypt(prop.getProperty("PAS")));
+        // F-11 (#194): kredensial DB per instalasi lewat environment.
+        // Env yang didukung: KHANZA_DB_HOST, KHANZA_DB_PORT, KHANZA_DB_NAME,
+        // KHANZA_DB_USER, KHANZA_DB_PASS, KHANZA_DB_SSL (true/false).
+        // Bila env tidak diset, perilaku lama (database.xml) tetap dipakai.
+        String hostDb=envDb("KHANZA_DB_HOST", EnkripsiAES.decrypt(prop.getProperty("HOST")));
+        String portDb=envDb("KHANZA_DB_PORT", EnkripsiAES.decrypt(prop.getProperty("PORT")));
+        String namaDb=envDb("KHANZA_DB_NAME", EnkripsiAES.decrypt(prop.getProperty("DATABASE")));
+        String userDb=envDb("KHANZA_DB_USER", EnkripsiAES.decrypt(prop.getProperty("USER")));
+        String passDb=envDb("KHANZA_DB_PASS", EnkripsiAES.decrypt(prop.getProperty("PAS")));
+        String sslDb=envDb("KHANZA_DB_SSL", "false");
+        String urlDb="jdbc:mysql://"+hostDb+":"+portDb+"/"+namaDb+"?zeroDateTimeBehavior=convertToNull&tcpKeepAlive=true&connectTimeout=100000&socketTimeout=600000&maintainTimeStats=false&autoReconnect=true&dontTrackOpenResources=true";
+        if("true".equalsIgnoreCase(sslDb.trim())){
+            // TLS ke MySQL; server wajib punya sertifikat yang valid untuk host ini.
+            urlDb+="&useSSL=true&requireSSL=true&verifyServerCertificate=true";
+        }
+        dataSource.setURL(urlDb);
+        dataSource.setUser(userDb);
+        dataSource.setPassword(passDb);
         dataSource.setCachePreparedStatements(true);
         dataSource.setUseCompression(true);
     }
