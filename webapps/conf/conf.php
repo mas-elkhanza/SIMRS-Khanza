@@ -13,8 +13,21 @@
     $db_username    = "root";
     $db_password    = "";
     $db_name        = "sik";
-    define('USERHYBRIDWEB', 'yanghack');
-    define('PASHYBRIDWEB', 'sialselamanya');
+    // F-01 (#194): kredensial hybrid-web TIDAK boleh hardcoded di source publik.
+    // Isi lewat environment variable per instalasi:
+    //   KHANZA_HYBRID_USER dan KHANZA_HYBRID_PASS
+    // Fallback ke nilai legacy hanya agar instalasi lama tetap berjalan selama
+    // masa transisi; WAJIB diganti dengan env sebelum produksi.
+    $__userHybridEnv = getenv('KHANZA_HYBRID_USER');
+    $__passHybridEnv = getenv('KHANZA_HYBRID_PASS');
+    if(($__userHybridEnv===false||$__userHybridEnv==='')||($__passHybridEnv===false||$__passHybridEnv==='')){
+        error_log('[SIMRS Khanza] PERINGATAN F-01: KHANZA_HYBRID_USER/KHANZA_HYBRID_PASS belum diset, memakai kredensial legacy hardcoded. Segera atur env per instalasi.');
+        $__userHybridEnv = ($__userHybridEnv===false||$__userHybridEnv==='') ? 'yanghack' : $__userHybridEnv;
+        $__passHybridEnv = ($__passHybridEnv===false||$__passHybridEnv==='') ? 'sialselamanya' : $__passHybridEnv;
+    }
+    define('USERHYBRIDWEB', $__userHybridEnv);
+    define('PASHYBRIDWEB', $__passHybridEnv);
+    unset($__userHybridEnv,$__passHybridEnv);
 
     foreach($_GET as $kunciinput=>$nilaiinput){
         if(is_array($nilaiinput)){
