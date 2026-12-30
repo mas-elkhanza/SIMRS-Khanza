@@ -282,8 +282,11 @@ public final class akses {
     
     public static void setData(String user, String pass) {
         try {        
-                ps=koneksi.prepareStatement("select * from admin where admin.usere=AES_ENCRYPT(?,'nur') and admin.passworde=AES_ENCRYPT(?,'windi')");               
-                ps2=koneksi.prepareStatement("select * from user where user.id_user=AES_ENCRYPT(?,'nur') and user.password=AES_ENCRYPT(?,'windi')");
+                // F-03 (#194): cocokkan per baris di Java agar password akun yang sudah
+// di-hash PBKDF2 (prefiks pbkdf2$) ikut terverifikasi; akun legacy
+// AES_ENCRYPT diverifikasi lalu di-upgrade otomatis (lihat upgradePassword).
+ps=koneksi.prepareStatement("select * from admin where admin.usere=AES_ENCRYPT(?,'nur')",java.sql.ResultSet.TYPE_SCROLL_INSENSITIVE,java.sql.ResultSet.CONCUR_READ_ONLY);
+ps2=koneksi.prepareStatement("select * from user where user.id_user=AES_ENCRYPT(?,'nur')",java.sql.ResultSet.TYPE_SCROLL_INSENSITIVE,java.sql.ResultSet.CONCUR_READ_ONLY);
                 try {
                     ps.setString(1,user);
                     ps.setString(2,pass);
@@ -294,6 +297,10 @@ public final class akses {
                     ps2.setString(2,pass);
                     rs2=ps2.executeQuery();
                     rs2.last();
+
+                    // F-03 (#194): verifikasi password per-baris + upgrade legacy -> PBKDF2.
+                    rs = filterPassword(rs, pass, "admin");
+                    rs2 = filterPassword(rs2, pass, "user");
 
                     akses.jml1=rs.getRow();
                     akses.jml2=rs2.getRow();               
@@ -5480,4 +5487,77 @@ public final class akses {
     public static boolean getpenilaian_awal_keperawatan_intensif_neonatus(){return akses.penilaian_awal_keperawatan_intensif_neonatus;}
     public static boolean getmaster_masalah_keperawatan_intensif_neonatus(){return akses.master_masalah_keperawatan_intensif_neonatus;}
     public static boolean getmaster_rencana_keperawatan_intensif_neonatus(){return akses.master_rencana_keperawatan_intensif_neonatus;}
+
+    // F-03 (#194): saring ResultSet ke baris yang passwordnya cocok.
+    // Akun PBKDF2 diverifikasi PasswordHash.verify; akun legacy
+    // AES_ENCRYPT (byte mentah, bukan prefiks pbkdf2$) dibandingkan
+    // plaintext hasil AES_DECRYPT di SQL lalu di-upgrade ke PBKDF2.
+    private static ResultSet filterPassword(ResultSet hasil, String pass, String tabel) {
+        try {
+            String kolomPass = tabel.equals("admin") ? "passworde" : "password";
+            String kolomId = tabel.equals("admin") ? "usere" : "id_user";
+            java.sql.Statement st = koneksi.createStatement(
+                java.sql.ResultSet.TYPE_SCROLL_INSENSITIVE, java.sql.ResultSet.CONCUR_READ_ONLY);
+            // ambil ulang baris mentah untuk id (AES_DECRYPT) + password tersimpan
+            if (!hasil.absolute(1)) {
+                return hasil;
+            }
+            Object idMentah = hasil.getObject(kolomId);
+            String idPlain = (idMentah instanceof byte[])
+                ? PasswordHash.bytesToString((byte[]) idMentah)
+                : String.valueOf(idMentah);
+            Object passMentah = hasil.getObject(kolomPass);
+            String tersimpan = (passMentah instanceof byte[])
+                ? PasswordHash.bytesToString((byte[]) passMentah)
+                : String.valueOf(passMentah);
+            boolean cocok;
+            if (PasswordHash.isHashed(tersimpan)) {
+                cocok = PasswordHash.verify(pass, tersimpan);
+            } else {
+                // legacy: bandingkan dengan dekripsi SQL
+                String plain = dekripsiLegacy(tabel, kolomId, kolomPass, idPlain);
+                cocok = pass != null && pass.equals(plain);
+                if (cocok) {
+                    upgradePassword(tabel, kolomId, kolomPass, idPlain, pass);
+                }
+            }
+            hasil.beforeFirst();
+            if (!cocok) {
+                // kosongkan hasil agar getRow()/last() berikutnya menghasilkan 0
+                while (hasil.next()) { /* habiskan */ }
+                hasil.beforeFirst();
+                hasil.next();
+            }
+        } catch (Exception ex) {
+            System.err.println("filterPassword " + tabel + ": " + ex.getMessage());
+        }
+        return hasil;
+    }
+
+    private static String dekripsiLegacy(String tabel, String kolomId, String kolomPass, String idPlain) {
+        try {
+            java.sql.PreparedStatement q = koneksi.prepareStatement(
+                "select AES_DECRYPT(" + kolomPass + ",'windi') from " + tabel + " where " + kolomId + "=AES_ENCRYPT(?,'nur')");
+            q.setString(1, idPlain);
+            java.sql.ResultSet r = q.executeQuery();
+            String v = r.next() ? PasswordHash.bytesToString(r.getBytes(1)) : null;
+            r.close(); q.close();
+            return v;
+        } catch (Exception ex) {
+            return null;
+        }
+    }
+
+    private static void upgradePassword(String tabel, String kolomId, String kolomPass, String idPlain, String pass) {
+        try {
+            java.sql.PreparedStatement up = koneksi.prepareStatement(
+                "update " + tabel + " set " + kolomPass + "=? where " + kolomId + "=AES_ENCRYPT(?,'nur')");
+            up.setString(1, PasswordHash.hash(pass));
+            up.setString(2, idPlain);
+            up.executeUpdate();
+            up.close();
+        } catch (Exception ex) {
+            System.err.println("upgradePassword " + tabel + ": " + ex.getMessage());
+        }
+    }
 }   
