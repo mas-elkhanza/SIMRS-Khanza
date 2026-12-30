@@ -793,10 +793,17 @@
        mysqli_close($konektor);
     }
 
+    // F-08 (#194): detail error query hanya ke error_log server; pesan ke
+    // pengguna tetap generik agar skema/jalur injeksi tidak bocor.
+    function simrsLogQueryError($konektor){
+        if(is_object($konektor)&&$konektor instanceof mysqli){
+            error_log("[SIMRS Khanza] query gagal: ".mysqli_errno($konektor).": ".mysqli_error($konektor));
+        }
+    }
+
     function bukaquery($sql){    
         $konektor=bukakoneksi();
-        $result=mysqli_query($konektor, $sql)
-        or die ("<font color=red><b>Terjadi Kesalahan</b></font>, Silahkan hubungi administrator..!");
+        $result=mysqli_query($konektor, $sql) or simrsLogQueryError($konektor) or die ("<font color=red><b>Terjadi Kesalahan</b></font>, Silahkan hubungi administrator..!");
         mysqli_close($konektor);
         return $result;
     }
@@ -815,16 +822,14 @@
 
     function bukainput($sql){
         $konektor=bukakoneksi();
-        $result=mysqli_query($konektor,$sql)
-        or die("<br/><font color=red><b>Gagal..!!</b>");
+        $result=mysqli_query($konektor,$sql) or simrsLogQueryError($konektor) or die("<br/><font color=red><b>Gagal..!!</b>");
         mysqli_close($konektor);
         return $result;
     }
 
     function hapusinput($sql){
         $konektor=bukakoneksi();
-        $result=mysqli_query($konektor,$sql)
-        or die("<font color=red><b>Gagal</b>, Data masih dipakai di tabel lain !");
+        $result=mysqli_query($konektor,$sql) or simrsLogQueryError($konektor) or die("<font color=red><b>Gagal</b>, Data masih dipakai di tabel lain !");
         mysqli_close($konektor);
         return $result;
     }
