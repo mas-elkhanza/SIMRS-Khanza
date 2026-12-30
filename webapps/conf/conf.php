@@ -9,10 +9,21 @@
         exit(header("Location:../index.php"));
     }
     
-    $db_hostname    = "localhost";
-    $db_username    = "root";
-    $db_password    = "";
-    $db_name        = "sik";
+    // F-11 (#194): kredensial DB webapps tidak lagi hardcoded root tanpa
+    // password. Isi lewat environment per instalasi:
+    //   KHANZA_WEB_DB_HOST, KHANZA_WEB_DB_NAME, KHANZA_WEB_DB_USER, KHANZA_WEB_DB_PASS
+    // Tanpa USER/PASS yang diisi, koneksi DB webapps gagal (fail-closed).
+    $db_hostname    = getenv('KHANZA_WEB_DB_HOST');
+    $db_name        = getenv('KHANZA_WEB_DB_NAME');
+    $db_username    = getenv('KHANZA_WEB_DB_USER');
+    $db_password    = getenv('KHANZA_WEB_DB_PASS');
+    if(($db_hostname===false)||(trim($db_hostname)==='')){ $db_hostname = 'localhost'; }
+    if(($db_name===false)||(trim($db_name)==='')){ $db_name = 'sik'; }
+    if(($db_username===false)||(trim($db_username)==='')||($db_password===false)||($db_password==='')){
+        error_log('[SIMRS Khanza] F-11: KHANZA_WEB_DB_USER/KHANZA_WEB_DB_PASS belum diset; koneksi DB webapps dinonaktifkan (fail-closed).');
+        $db_username = '__nonaktif__';
+        $db_password = bin2hex(random_bytes(16));
+    }
     define('USERHYBRIDWEB', 'yanghack');
     define('PASHYBRIDWEB', 'sialselamanya');
 
