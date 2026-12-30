@@ -5,12 +5,23 @@
     require_once('../../conf/conf.php');
 
     function getKey() {
-       $keyRS = "abcb41899d81dfdc504eceb241af9f52d07c221fbee5cebd425613a49041ad25";   
+       // F-14 (#194): kunci INA-CBG/e-Klaim per instalasi via env
+       // KHANZA_INACBG_KEY (hex 64 karakter = 32 byte). Fallback legacy
+       // hanya selama transisi; kunci lama di source publik wajib dirotasi.
+       $keyRS = getenv("KHANZA_INACBG_KEY");
+       if(($keyRS===false)||(strlen((string)$keyRS)!==64)||(!ctype_xdigit((string)$keyRS))){
+           error_log("[SIMRS Khanza] PERINGATAN F-14: KHANZA_INACBG_KEY belum valid, memakai kunci legacy.");
+           $keyRS = "abcb41899d81dfdc504eceb241af9f52d07c221fbee5cebd425613a49041ad25";
+       }
        return $keyRS;
     }
 
     function getUrlWS() {
-        $UrlWS = "http://192.168.10.153/E-Klaim/ws.php";
+        // F-14 (#194): URL WS internal per instalasi via env KHANZA_INACBG_URL.
+        $UrlWS = getenv("KHANZA_INACBG_URL");
+        if(($UrlWS===false)||(trim((string)$UrlWS)==="")){
+            $UrlWS = "http://192.168.10.153/E-Klaim/ws.php";
+        }
         return $UrlWS;
     }
     
