@@ -20,27 +20,20 @@ public class EnkripsiAES {
     // Isi per instalasi lewat environment variable:
     //   KHANZA_AES_KEY  (tepat 16 karakter untuk AES-128)
     //   KHANZA_AES_IV   (tepat 16 karakter)
-    // Fallback ke nilai legacy HANYA agar instalasi lama tetap membaca
-    // setting/database.xml yang sudah terenkripsi; nilai legacy wajib
-    // dirotasi (enkripsi ulang database.xml) sebelum produksi.
-    private static final String LEGACY_KEY = "Bar12345Bar12345";
-    private static final String LEGACY_IV = "sayangsamakhanza";
-    private static String key = envOrLegacy("KHANZA_AES_KEY", LEGACY_KEY);
-    private static String initVector = envOrLegacy("KHANZA_AES_IV", LEGACY_IV);
-
-    private static String envOrLegacy(String namaEnv, String legacy) {
+    // Tanpa env, enkripsi/dekripsi gagal (fail-closed) — tidak ada
+    // kunci default yang dapat dipakai untuk membuka database.xml.
+    private static String kunciEnv(String namaEnv) {
         String nilai = System.getenv(namaEnv);
         if (nilai == null || nilai.length() != 16) {
-            if (nilai != null && !nilai.isEmpty()) {
-                System.err.println("[SIMRS Khanza] PERINGATAN F-04: " + namaEnv
-                        + " harus tepat 16 karakter, memakai fallback legacy.");
-            }
-            return legacy;
+            throw new IllegalStateException("[SIMRS Khanza] F-04: environment " + namaEnv
+                    + " wajib diisi tepat 16 karakter (kunci/IV AES-128 per instalasi).");
         }
         return nilai;
     }
-        
+
     public static String decrypt(String encrypted) {
+        String key = kunciEnv("KHANZA_AES_KEY");
+        String initVector = kunciEnv("KHANZA_AES_IV");
         try {
             IvParameterSpec iv = new IvParameterSpec(initVector.getBytes("UTF-8"));
             SecretKeySpec skeySpec = new SecretKeySpec(key.getBytes("UTF-8"), "AES");
@@ -59,6 +52,8 @@ public class EnkripsiAES {
     }
     
     public static String encrypt(String value) {
+        String key = kunciEnv("KHANZA_AES_KEY");
+        String initVector = kunciEnv("KHANZA_AES_IV");
         try {
             IvParameterSpec iv = new IvParameterSpec(initVector.getBytes("UTF-8"));
             SecretKeySpec skeySpec = new SecretKeySpec(key.getBytes("UTF-8"), "AES");
