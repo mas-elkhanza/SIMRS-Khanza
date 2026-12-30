@@ -113,7 +113,7 @@
 
     // F-09 (#194): cleankar/validTeks* adalah blacklist legacy -- dipertahankan
     // untuk kompatibilitas, tetapi JANGAN dipakai untuk query baru. Gunakan
-    // bukaquerySiap()/fetchSiap()/jalankanSiap() (prepared statement).
+    // fetchSiap()/fetchSemuaSiap()/jalankanSiap() (prepared statement).
     function cleankar($dirty){
 	$clean = strtr($dirty??"",array("\0"=>"0","\n"=>"n","\r"=>"r","\x1a"=>"Z"));
 	return preg_replace('/[^a-zA-Z0-9\s_,@. ]/', '',$clean);
@@ -800,15 +800,23 @@
     // validTeks9() adalah blacklist str_replace (rapuh: hanya menyaring
     // pola tertentu) dan dipertahankan hanya untuk kompatibilitas modul
     // lama. Query baru WAJIB memakai pola ini:
-    //   bukaquerySiap("select ... where id=?", "s", $id)
     //   $baris = fetchSiap("select ... where id=?", "s", $id);
+    //   $semua = fetchSemuaSiap("select ... where id=?", "s", $id);
     //   jalankanSiap("update ... set nama=? where id=?", "ss", $nama, $id);
     // Tipe bind_param: s=string, i=integer, d=double, b=blob.
-    function bukaquerySiap($sql, $types = "", ...$params){
+    // Hasil di-fetch penuh sebelum statement/koneksi ditutup (tidak ada
+    // statement atau koneksi yang ditutup selagi result set masih dipakai).
+    function fetchSiap($sql, $types = "", ...$params){
+        $semua = fetchSemuaSiap($sql, $types, ...$params);
+        return (count($semua) > 0) ? $semua[0] : false;
+    }
+
+    function fetchSemuaSiap($sql, $types = "", ...$params){
         $konektor=bukakoneksi();
         $stmt=mysqli_prepare($konektor, $sql);
         if($stmt===false){
             simrsLogQueryError($konektor);
+            mysqli_close($konektor);
             die("<font color=red><b>Terjadi Kesalahan</b></font>, Silahkan hubungi administrator..!");
         }
         if($types!==""){
@@ -818,16 +826,16 @@
         }
         if(!mysqli_stmt_execute($stmt)){
             simrsLogQueryError($konektor);
+            mysqli_stmt_close($stmt);
+            mysqli_close($konektor);
             die("<font color=red><b>Terjadi Kesalahan</b></font>, Silahkan hubungi administrator..!");
         }
         $hasil=mysqli_stmt_get_result($stmt);
+        $baris=($hasil===false)?array():mysqli_fetch_all($hasil, MYSQLI_ASSOC);
+        if($hasil!==false){ mysqli_free_result($hasil); }
+        mysqli_stmt_close($stmt);
         mysqli_close($konektor);
-        return $hasil;
-    }
-
-    function fetchSiap($sql, $types = "", ...$params){
-        $hasil=bukaquerySiap($sql, $types, ...$params);
-        return ($hasil===false)?false:mysqli_fetch_assoc($hasil);
+        return $baris;
     }
 
     function jalankanSiap($sql, $types = "", ...$params){
@@ -835,6 +843,7 @@
         $stmt=mysqli_prepare($konektor, $sql);
         if($stmt===false){
             simrsLogQueryError($konektor);
+            mysqli_close($konektor);
             return false;
         }
         if($types!==""){
