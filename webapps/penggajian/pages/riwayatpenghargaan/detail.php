@@ -150,7 +150,7 @@
             $_sql       = "SELECT riwayat_penghargaan.jenis,riwayat_penghargaan.nama_penghargaan,riwayat_penghargaan.tanggal,riwayat_penghargaan.instansi,riwayat_penghargaan.pejabat_pemberi,riwayat_penghargaan.berkas from riwayat_penghargaan where riwayat_penghargaan.id='$id' ORDER BY riwayat_penghargaan.tanggal ASC ";
             $hasil      = bukaquery($_sql);
             $jumlah     = mysqli_num_rows($hasil);
-            if(mysqli_num_rows($hasil)!=0) {
+            if($jumlah!=0) {
                 echo "<table width='99.8%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                         <tr class='head3'>
                             <td width='5%'><div align='center'>Proses</div></td>

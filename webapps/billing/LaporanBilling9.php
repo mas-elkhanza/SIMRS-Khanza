@@ -11,8 +11,8 @@
             window.onload = function() { window.print(); }
         </script>
         <?php
-            $usere      = trim(isset($_GET['usere']))?trim($_GET['usere']):NULL;
-            $passwordte = trim(isset($_GET['passwordte']))?trim($_GET['passwordte']):NULL;
+            $usere      = isset($_GET['usere'])?trim($_GET['usere']):NULL;
+            $passwordte = isset($_GET['passwordte'])?trim($_GET['passwordte']):NULL;
             if((USERHYBRIDWEB===$usere)&&(cekPassHybrid($passwordte))){
                 $petugas       = validTeks4(str_replace("_"," ",(isset($_GET['petugas'])?$_GET['petugas']:"")),20); 
                 $tanggal       = validTeks4(str_replace("_"," ",(isset($_GET['tanggal'])?$_GET['tanggal']:"")),20);

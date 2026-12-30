@@ -15,12 +15,12 @@
     $blncaribayar2 = $blnsekarang;
     $tglcaribayar2 = $tglsekarang;
     if(isset($_POST["BtnCari"])){
-        $thncaribayar  = validTeks(trim(isset($_POST['tgl_cari_bayar']))?substr($_POST['tgl_cari_bayar'],6,4):$thnsekarang);
-        $blncaribayar  = validTeks(trim(isset($_POST['tgl_cari_bayar']))?substr($_POST['tgl_cari_bayar'],3,2):$blnsekarang);
-        $tglcaribayar  = validTeks(trim(isset($_POST['tgl_cari_bayar']))?substr($_POST['tgl_cari_bayar'],0,2):$tglsekarang);
-        $thncaribayar2 = validTeks(trim(isset($_POST['tgl_cari_bayar2']))?substr($_POST['tgl_cari_bayar2'],6,4):$thnsekarang);
-        $blncaribayar2 = validTeks(trim(isset($_POST['tgl_cari_bayar2']))?substr($_POST['tgl_cari_bayar2'],3,2):$blnsekarang);
-        $tglcaribayar2 = validTeks(trim(isset($_POST['tgl_cari_bayar2']))?substr($_POST['tgl_cari_bayar2'],0,2):$tglsekarang);
+        $thncaribayar  = validTeks(isset($_POST['tgl_cari_bayar'])?substr($_POST['tgl_cari_bayar'],6,4):$thnsekarang);
+        $blncaribayar  = validTeks(isset($_POST['tgl_cari_bayar'])?substr($_POST['tgl_cari_bayar'],3,2):$blnsekarang);
+        $tglcaribayar  = validTeks(isset($_POST['tgl_cari_bayar'])?substr($_POST['tgl_cari_bayar'],0,2):$tglsekarang);
+        $thncaribayar2 = validTeks(isset($_POST['tgl_cari_bayar2'])?substr($_POST['tgl_cari_bayar2'],6,4):$thnsekarang);
+        $blncaribayar2 = validTeks(isset($_POST['tgl_cari_bayar2'])?substr($_POST['tgl_cari_bayar2'],3,2):$blnsekarang);
+        $tglcaribayar2 = validTeks(isset($_POST['tgl_cari_bayar2'])?substr($_POST['tgl_cari_bayar2'],0,2):$tglsekarang);
     }
     
     $akunList   = [];

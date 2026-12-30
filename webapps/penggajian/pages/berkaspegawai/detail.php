@@ -10,9 +10,9 @@
         <?php
             echo "";
             $action       = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-            $nik          = validTeks(str_replace("_"," ",isset($_GET['nik']))?str_replace("_"," ",$_GET['nik']):NULL);
-            $keyword      = validTeks(str_replace("_"," ",isset($_GET['keyword']))?str_replace("_"," ",$_GET['keyword']):NULL);
-            $kategori     = validTeks(str_replace("_"," ",isset($_GET['kategori']))?str_replace("_"," ",$_GET['kategori']):NULL);
+            $nik          = validTeks(isset($_GET['nik'])?str_replace("_"," ",$_GET['nik']):NULL);
+            $keyword      = validTeks(isset($_GET['keyword'])?str_replace("_"," ",$_GET['keyword']):NULL);
+            $kategori     = validTeks(isset($_GET['kategori'])?str_replace("_"," ",$_GET['kategori']):NULL);
             echo "<input type=hidden name=nik value='$nik'>
                   <input type=hidden name=kategori value='$kategori'>
                   <input type=hidden name=action value=$action>";
@@ -108,7 +108,7 @@
             $hasil=bukaquery($_sql);
             $jumlah=mysqli_num_rows($hasil);
 
-            if(mysqli_num_rows($hasil)!=0) {
+            if($jumlah!=0) {
                 echo "<table width='99.8%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                         <tr class='head3'>
                             <td width='4%'><div align='center'>Proses</div></td>

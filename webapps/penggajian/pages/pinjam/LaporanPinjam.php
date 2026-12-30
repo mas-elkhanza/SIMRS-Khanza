@@ -23,7 +23,7 @@
         $_sql    = "SELECT pegawai.id,pegawai.nik,pegawai.nama FROM pegawai,keanggotaan where $say and pegawai.nik like '%".$keyword."%' or $say and pegawai.nama like '%".$keyword."%' ORDER BY pegawai.id ASC ";
         $hasil   = bukaquery($_sql);
         $jumlah  = mysqli_num_rows($hasil);
-        if(mysqli_num_rows($hasil)!=0) {
+        if($jumlah!=0) {
             echo "<table width='100%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                     <caption><h1 class=title><font color='999999'>Laporan Peminjaman</font></h1></caption>
                     <tr class='head'>

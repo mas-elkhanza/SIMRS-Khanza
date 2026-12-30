@@ -12,8 +12,8 @@
 
         <?php
             reportsqlinjection();      
-            $usere      = trim(isset($_GET['usere']))?trim($_GET['usere']):NULL;
-            $passwordte = trim(isset($_GET['passwordte']))?trim($_GET['passwordte']):NULL;
+            $usere      = isset($_GET['usere'])?trim($_GET['usere']):NULL;
+            $passwordte = isset($_GET['passwordte'])?trim($_GET['passwordte']):NULL;
             if((USERHYBRIDWEB===$usere)&&(cekPassHybrid($passwordte))){
                 $nonota    = validTeks4(str_replace("_"," ",(isset($_GET['nonota'])?$_GET['nonota']:"")),20); 
                 $_sql      = "SELECT tokopenjualan.tgl_jual,tokopenjualan.nip,tokopenjualan.no_member,tokopenjualan.nm_member,tokopenjualan.keterangan,tokopenjualan.ongkir,tokopenjualan.ppn from tokopenjualan where tokopenjualan.nota_jual='$nonota'";  

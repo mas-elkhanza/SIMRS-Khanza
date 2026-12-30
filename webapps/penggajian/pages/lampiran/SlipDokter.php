@@ -16,6 +16,7 @@
    $tahun     = empty($baristahun[0])?date("Y"):$baristahun[0];
    $blnini    = empty($baristahun[1])?date("m"):$baristahun[1];
    $hari      = empty($baristahun[2])?date("d"):$baristahun[2];
+   $kabupaten = getOne("select setting.kabupaten from setting");
    $bln_leng  = strlen($blnini);
    $bulan     = "0";
    if ($bln_leng==1){
@@ -693,7 +694,7 @@
                                          <TD width='130px' colspan='3'>&nbsp;&nbsp;&nbsp;<i>". Terbilang($ttlditerima)."</i></td>
 				      </TR>
 				      <TR class='isi6'>
-                                         <TD width='130px'></TD><td></td><td><center>".getOne("select setting.kabupaten from setting").", ".date('d-m-Y')."</center> </td>
+                                         <TD width='130px'></TD><td></td><td><center>".$kabupaten.", ".date('d-m-Y')."</center> </td>
 				      </TR>
 				      <TR class='isi6'>
                                          <TD width='130px'><center>Penerima</center></TD>

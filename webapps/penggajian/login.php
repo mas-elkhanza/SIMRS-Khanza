@@ -2,9 +2,9 @@
     include_once "conf/command.php";
     require_once('../conf/conf.php');
     
-    $usere      = trim(isset($_GET['usere']))?trim($_GET['usere']):NULL;
-    $passwordte = trim(isset($_GET['passwordte']))?trim($_GET['passwordte']):NULL;
-    $level      = trim(isset($_GET['level']))?trim($_GET['level']):NULL;
+    $usere      = isset($_GET['usere'])?trim($_GET['usere']):NULL;
+    $passwordte = isset($_GET['passwordte'])?trim($_GET['passwordte']):NULL;
+    $level      = isset($_GET['level'])?trim($_GET['level']):NULL;
     $url        = "index.php?act=Kontak";
     if (isset($_GET['act'])&&($_GET['act']=="login")){
         if((USERHYBRIDWEB===$usere)&&(cekPassHybrid($passwordte))&&($level=="admin")){

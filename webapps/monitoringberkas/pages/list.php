@@ -17,10 +17,10 @@
                 $tanggalakhir   = validTeks4((isset($_GET['tanggalakhir'])?$_GET['tanggalakhir']:NULL),2);  
                 $action         = validTeks(isset($_GET['action'])?$_GET['action']:NULL);
                 $no_rawat       = validTeks4((isset($_GET['no_rawat'])?$_GET['no_rawat']:NULL),20);
-                $keyword        = validTeks4((str_replace("_"," ",isset($_GET['keyword']))?str_replace("_"," ",$_GET['keyword']):NULL),25);
-                $dokter         = validTeks(str_replace("_"," ",isset($_GET['dokter']))?str_replace("_"," ",$_GET['dokter']):NULL);
-                $statusdata     = validTeks(str_replace("_"," ",isset($_GET['statusdata']))?str_replace("_"," ",$_GET['statusdata']):NULL);
-                $poli           = validTeks(str_replace("_"," ",isset($_GET['poli']))?str_replace("_"," ",$_GET['poli']):NULL);
+                $keyword        = validTeks4((isset($_GET['keyword'])?str_replace("_"," ",$_GET['keyword']):NULL),25);
+                $dokter         = validTeks(isset($_GET['dokter'])?str_replace("_"," ",$_GET['dokter']):NULL);
+                $statusdata     = validTeks(isset($_GET['statusdata'])?str_replace("_"," ",$_GET['statusdata']):NULL);
+                $poli           = validTeks(isset($_GET['poli'])?str_replace("_"," ",$_GET['poli']):NULL);
                 echo "<input type=hidden name=statusdata value=$statusdata><input type=hidden name=dokter value=$dokter><input type=hidden name=poli value=$poli><input type=hidden name=keyword value=$keyword>";
             ?>
             <div style="width: 100%; height: 85.4%; overflow: auto;">
@@ -78,7 +78,7 @@
                 $hasil=bukaquery($_sql);
                 $jumlah=mysqli_num_rows($hasil);
                 $i=0;
-                if(mysqli_num_rows($hasil)!=0) {
+                if($jumlah!=0) {
                     echo "<table width='100%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                             <tr class='head2'>
                                 <td width='6%'><div align='center'>No.RM</div></td>

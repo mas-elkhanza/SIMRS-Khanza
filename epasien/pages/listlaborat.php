@@ -31,7 +31,7 @@
                                    <th width="15%"><center>Tarif Laborat</center></th>
                                </tr>
                                <?php 
-                                  $laborat      = trim(isset($_POST['laborat']))?trim($_POST['laborat']):NULL;
+                                  $laborat      = isset($_POST['laborat'])?trim($_POST['laborat']):NULL;
                                   $laborat      = cleankar($laborat);
                                   if(strlen($laborat)>20){
                                         header('Location: https://www.google.com');

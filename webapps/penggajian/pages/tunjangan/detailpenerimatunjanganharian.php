@@ -94,7 +94,7 @@
                 $_sql   = "SELECT pnm_tnj_harian.id,pnm_tnj_harian.id_tnj,master_tunjangan_harian.nama,master_tunjangan_harian.tnj from master_tunjangan_harian inner join pnm_tnj_harian on pnm_tnj_harian.id_tnj=master_tunjangan_harian.id where pnm_tnj_harian.id='$id' ORDER BY master_tunjangan_harian.nama ASC ";
                 $hasil  = bukaquery($_sql);
                 $jumlah = mysqli_num_rows($hasil);
-                if(mysqli_num_rows($hasil)!=0) {
+                if($jumlah!=0) {
                     echo "<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                             <tr class='head'>
                                 <td width='10'><div align='center'>Proses</div></td>

@@ -8,8 +8,8 @@
     <body>
     <?php
         reportsqlinjection();     
-        $usere      = trim(isset($_GET['usere']))?trim($_GET['usere']):NULL;
-        $passwordte = trim(isset($_GET['passwordte']))?trim($_GET['passwordte']):NULL;
+        $usere      = isset($_GET['usere'])?trim($_GET['usere']):NULL;
+        $passwordte = isset($_GET['passwordte'])?trim($_GET['passwordte']):NULL;
         if((USERHYBRIDWEB===$usere)&&(cekPassHybrid($passwordte))){
             $norm       = validTeks4((isset($_GET['norm'])?$_GET['norm']:""),20);
             $pasien     = validTeks4((isset($_GET['pasien'])?$_GET['pasien']:""),50);

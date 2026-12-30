@@ -16,9 +16,9 @@
             <?php
                 $action   = isset($_GET['action'])?validTeks($_GET['action']):NULL;				
 		$id       = validTeks(isset($_GET['id'])?$_GET['id']:NULL);
-		$nama     = validTeks(str_replace("_"," ",isset($_GET['nama']))?str_replace("_"," ",$_GET['nama']):NULL);
+		$nama     = validTeks(isset($_GET['nama'])?str_replace("_"," ",$_GET['nama']):NULL);
 		$jm       = validangka(isset($_GET['jm'])?$_GET['jm']:NULL);
-                $jns      = validTeks(str_replace("_"," ",isset($_GET['jns']))?str_replace("_"," ",$_GET['jns']):NULL);
+                $jns      = validTeks(isset($_GET['jns'])?str_replace("_"," ",$_GET['jns']):NULL);
                 echo "<input type=hidden name=id  value=$id><input type=hidden name=action value=$action>";
             ?>
             <table width="100%" align="center">
@@ -94,7 +94,7 @@
                 $_sql   = "SELECT master_tindakan.id,master_tindakan.nama,master_tindakan.jm,master_tindakan.jns from master_tindakan ORDER BY master_tindakan.nama,master_tindakan.jns ASC ";
                 $hasil  = bukaquery($_sql);
                 $jumlah = mysqli_num_rows($hasil);
-                if(mysqli_num_rows($hasil)!=0) {
+                if($jumlah!=0) {
                     echo "<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                             <tr class='head'>
                                 <td width='12%'><div align='center'>Proses</div></td>

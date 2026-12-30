@@ -2,8 +2,8 @@
     include_once "conf/command.php";
     require_once('../conf/conf.php');
     
-    $usere      = trim(isset($_GET['usere']))?trim($_GET['usere']):NULL;
-    $passwordte = trim(isset($_GET['passwordte']))?trim($_GET['passwordte']):NULL;
+    $usere      = isset($_GET['usere'])?trim($_GET['usere']):NULL;
+    $passwordte = isset($_GET['passwordte'])?trim($_GET['passwordte']):NULL;
     $url        = "index.php?act=HomeAdmin";
     if (isset($_GET['act'])&&($_GET['act']=="login")){
         if((USERHYBRIDWEB===$usere)&&(cekPassHybrid($passwordte))){

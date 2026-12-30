@@ -85,7 +85,7 @@
 			   inner join master_tunjangan_bulanan on harian_kurangi_bulanan.bulanan=master_tunjangan_bulanan.id ORDER BY master_tunjangan_harian.nama ASC ";
                 $hasil  = bukaquery($_sql);
                 $jumlah = mysqli_num_rows($hasil);
-                if(mysqli_num_rows($hasil)!=0) {
+                if($jumlah!=0) {
                     echo "<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                             <tr class='head'>
                                 <td width='12%'><div align='center'>Proses</div></td>

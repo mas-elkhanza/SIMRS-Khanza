@@ -22,7 +22,7 @@
     <div class="entry">
     <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
         <?php
-            $keyword = trim(isset($_POST['keyword']))?trim($_POST['keyword']):NULL;
+            $keyword = isset($_POST['keyword'])?trim($_POST['keyword']):NULL;
             $keyword = validTeks($keyword);
         ?>
         <table width="100%" align="center">
@@ -38,7 +38,7 @@
             $_sql   = "SELECT pegawai.id,pegawai.nik,pegawai.nama,rekap.jmlhb,rekap.lemburhb,rekap.jmlhr,rekap.lemburhr FROM pegawai left join (select presensi.id,nullif(sum(presensi.jns='HB'),0) as jmlhb,sum(if(presensi.jns='HB',presensi.lembur,null)) as lemburhb,nullif(sum(presensi.jns='HR'),0) as jmlhr,sum(if(presensi.jns='HR',presensi.lembur,null)) as lemburhr from presensi where presensi.tgl like '%".$tahun."-".$bulan."%' and presensi.jns in ('HB','HR') group by presensi.id) rekap on rekap.id=pegawai.id where pegawai.stts_aktif='AKTIF' and pegawai.nik like '%".$keyword."%' or pegawai.stts_aktif='AKTIF' and pegawai.nama like '%".$keyword."%' ORDER BY pegawai.id ASC";
             $hasil  = bukaquery($_sql);
             $jumlah = mysqli_num_rows($hasil);
-            if(mysqli_num_rows($hasil)!=0) {
+            if($jumlah!=0) {
                 echo "<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                         <tr class='head'>
                             <td width='7%'><div align='center'>Proses</div></td>

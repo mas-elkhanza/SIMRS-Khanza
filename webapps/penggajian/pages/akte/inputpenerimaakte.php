@@ -20,7 +20,7 @@
             <?php
                 echo "";
                 $action      = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $id          = validTeks(str_replace("_"," ",isset($_GET['id']))?str_replace("_"," ",$_GET['id']):NULL);
+                $id          = validTeks(isset($_GET['id'])?str_replace("_"," ",$_GET['id']):NULL);
                 if($action != "UBAH"){
                     $persen      = "";
                 }else{

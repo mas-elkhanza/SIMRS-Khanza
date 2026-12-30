@@ -3,7 +3,7 @@
         exit(header("Location:../index.php"));
     }
 
-    $nomcuhasil = trim(isset($_GET['iyem']))?trim($_GET['iyem']):NULL;
+    $nomcuhasil = isset($_GET['iyem'])?trim($_GET['iyem']):NULL;
     $nomcuhasil = json_decode(encrypt_decrypt($nomcuhasil,"d"),true);
     if (isset($nomcuhasil["nomcuhasil"])) {
         $nomcuhasil   = cleankar($nomcuhasil["nomcuhasil"]);

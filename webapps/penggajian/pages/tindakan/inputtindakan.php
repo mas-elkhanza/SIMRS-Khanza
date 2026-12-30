@@ -94,7 +94,7 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $id                 = validTeks(trim(isset($_POST['id']))?trim($_POST['id']):NULL);
+                    $id                 = validTeks(isset($_POST['id'])?trim($_POST['id']):NULL);
                     $JamDatang          = validTeks(isset($_POST['JamDatang'])?$_POST['JamDatang']:"00");
                     $MenitDatang        = validTeks(isset($_POST['MenitDatang'])?$_POST['MenitDatang']:"00");
                     $DetikDatang        = validTeks(isset($_POST['DetikDatang'])?$_POST['DetikDatang']:"00");
@@ -105,13 +105,13 @@
                     $hasil              = bukaquery($_sql);
                     $baris              = mysqli_fetch_array($hasil);
                     $jm                 = isset($baris[0])?$baris[0]:0;
-                    $nm_pasien          = trim(isset($_POST['nm_pasien']))?trim($_POST['nm_pasien']):NULL;
+                    $nm_pasien          = isset($_POST['nm_pasien'])?trim($_POST['nm_pasien']):NULL;
                     $nm_pasien          = validTeks($nm_pasien);
-                    $kamar              = trim(isset($_POST['kamar']))?trim($_POST['kamar']):NULL;
+                    $kamar              = isset($_POST['kamar'])?trim($_POST['kamar']):NULL;
                     $kamar              = validTeks($kamar);
                     $diagnosa           = trim(isset($_POST['diagnosa'])?$_POST['diagnosa']:"");
                     $diagnosa           = validTeks($diagnosa);
-                    $jmlh               = trim(isset($_POST['jmlh']))?trim($_POST['jmlh']):NULL;
+                    $jmlh               = isset($_POST['jmlh'])?trim($_POST['jmlh']):NULL;
                     $jmlh               = validangka($jmlh);
                     $ttljm              = $jm*$jmlh;
                     if ((isset($id))&&(isset($tnd))) {
@@ -140,7 +140,7 @@
                 $hasil  = bukaquery($_sql);
                 $jumlah = mysqli_num_rows($hasil);
                 $ttljm  = 0;
-                if(mysqli_num_rows($hasil)!=0) {
+                if($jumlah!=0) {
                     echo "<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                             <tr class='head'>
                                 <td width='7%'><div align='center'>Proses</div></td>

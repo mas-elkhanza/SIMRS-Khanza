@@ -15,12 +15,12 @@
     $blncaripesan2 = $blnsekarang;
     $tglcaripesan2 = $tglsekarang;
     if(isset($_POST["BtnCari"])){
-        $thncaripesan  = validTeks(trim(isset($_POST['tgl_cari_pesan']))?substr($_POST['tgl_cari_pesan'],6,4):$thnsekarang);
-        $blncaripesan  = validTeks(trim(isset($_POST['tgl_cari_pesan']))?substr($_POST['tgl_cari_pesan'],3,2):$blnsekarang);
-        $tglcaripesan  = validTeks(trim(isset($_POST['tgl_cari_pesan']))?substr($_POST['tgl_cari_pesan'],0,2):$tglsekarang);
-        $thncaripesan2 = validTeks(trim(isset($_POST['tgl_cari_pesan2']))?substr($_POST['tgl_cari_pesan2'],6,4):$thnsekarang);
-        $blncaripesan2 = validTeks(trim(isset($_POST['tgl_cari_pesan2']))?substr($_POST['tgl_cari_pesan2'],3,2):$blnsekarang);
-        $tglcaripesan2 = validTeks(trim(isset($_POST['tgl_cari_pesan2']))?substr($_POST['tgl_cari_pesan2'],0,2):$tglsekarang);
+        $thncaripesan  = validTeks(isset($_POST['tgl_cari_pesan'])?substr($_POST['tgl_cari_pesan'],6,4):$thnsekarang);
+        $blncaripesan  = validTeks(isset($_POST['tgl_cari_pesan'])?substr($_POST['tgl_cari_pesan'],3,2):$blnsekarang);
+        $tglcaripesan  = validTeks(isset($_POST['tgl_cari_pesan'])?substr($_POST['tgl_cari_pesan'],0,2):$tglsekarang);
+        $thncaripesan2 = validTeks(isset($_POST['tgl_cari_pesan2'])?substr($_POST['tgl_cari_pesan2'],6,4):$thnsekarang);
+        $blncaripesan2 = validTeks(isset($_POST['tgl_cari_pesan2'])?substr($_POST['tgl_cari_pesan2'],3,2):$blnsekarang);
+        $tglcaripesan2 = validTeks(isset($_POST['tgl_cari_pesan2'])?substr($_POST['tgl_cari_pesan2'],0,2):$tglsekarang);
     }
 ?>
 <link href="plugins/bootstrap-datepicker/css/bootstrap-datepicker.min.css" rel="stylesheet" />

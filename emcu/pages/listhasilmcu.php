@@ -3,8 +3,8 @@
         exit(header("Location:../index.php"));
     }
 
-    $nomcuhasil = trim(isset($_GET['iyem']))?trim($_GET['iyem']):NULL;
-    $halaman    = trim(isset($_GET['halaman']))?preg_replace('/[^A-Za-z0-9]/','',$_GET['halaman']):NULL;
+    $nomcuhasil = isset($_GET['iyem'])?trim($_GET['iyem']):NULL;
+    $halaman    = isset($_GET['halaman'])?preg_replace('/[^A-Za-z0-9]/','',$_GET['halaman']):NULL;
     $iyem       = isset($_GET['iyem'])?htmlspecialchars($_GET['iyem'],ENT_QUOTES):"";
     $nomcuhasil = json_decode(encrypt_decrypt($nomcuhasil,"d"),true);
     if (isset($nomcuhasil["nomcuhasil"])) {

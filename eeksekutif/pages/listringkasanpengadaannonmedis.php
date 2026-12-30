@@ -15,12 +15,12 @@
     $blncaripengadaan2 = $blnsekarang;
     $tglcaripengadaan2 = $tglsekarang;
     if(isset($_POST["BtnCari"])){
-        $thncaripengadaan  = validTeks(trim(isset($_POST['tgl_cari_pengadaan']))?substr($_POST['tgl_cari_pengadaan'],6,4):$thnsekarang);
-        $blncaripengadaan  = validTeks(trim(isset($_POST['tgl_cari_pengadaan']))?substr($_POST['tgl_cari_pengadaan'],3,2):$blnsekarang);
-        $tglcaripengadaan  = validTeks(trim(isset($_POST['tgl_cari_pengadaan']))?substr($_POST['tgl_cari_pengadaan'],0,2):$tglsekarang);
-        $thncaripengadaan2 = validTeks(trim(isset($_POST['tgl_cari_pengadaan2']))?substr($_POST['tgl_cari_pengadaan2'],6,4):$thnsekarang);
-        $blncaripengadaan2 = validTeks(trim(isset($_POST['tgl_cari_pengadaan2']))?substr($_POST['tgl_cari_pengadaan2'],3,2):$blnsekarang);
-        $tglcaripengadaan2 = validTeks(trim(isset($_POST['tgl_cari_pengadaan2']))?substr($_POST['tgl_cari_pengadaan2'],0,2):$tglsekarang);
+        $thncaripengadaan  = validTeks(isset($_POST['tgl_cari_pengadaan'])?substr($_POST['tgl_cari_pengadaan'],6,4):$thnsekarang);
+        $blncaripengadaan  = validTeks(isset($_POST['tgl_cari_pengadaan'])?substr($_POST['tgl_cari_pengadaan'],3,2):$blnsekarang);
+        $tglcaripengadaan  = validTeks(isset($_POST['tgl_cari_pengadaan'])?substr($_POST['tgl_cari_pengadaan'],0,2):$tglsekarang);
+        $thncaripengadaan2 = validTeks(isset($_POST['tgl_cari_pengadaan2'])?substr($_POST['tgl_cari_pengadaan2'],6,4):$thnsekarang);
+        $blncaripengadaan2 = validTeks(isset($_POST['tgl_cari_pengadaan2'])?substr($_POST['tgl_cari_pengadaan2'],3,2):$blnsekarang);
+        $tglcaripengadaan2 = validTeks(isset($_POST['tgl_cari_pengadaan2'])?substr($_POST['tgl_cari_pengadaan2'],0,2):$tglsekarang);
     }
 ?>
 <link href="plugins/bootstrap-datepicker/css/bootstrap-datepicker.min.css" rel="stylesheet" />

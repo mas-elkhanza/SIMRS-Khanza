@@ -80,7 +80,7 @@
         $hasil=bukaquery($_sql);
         $jumlah=mysqli_num_rows($hasil);
 
-        if(mysqli_num_rows($hasil)!=0) {
+        if($jumlah!=0) {
             echo "<table width='2600px' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                     <tr class='head'>
                          <td width='80px'><div align='center'><font size='2' face='Tahoma'><strong>NIP</strong></font></div></td>

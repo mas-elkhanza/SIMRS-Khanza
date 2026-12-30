@@ -15,7 +15,7 @@
         <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
                 $action  = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-		$stts    = validTeks(str_replace("_"," ",isset($_GET['stts']))?str_replace("_"," ",$_GET['stts']):NULL);
+		$stts    = validTeks(isset($_GET['stts'])?str_replace("_"," ",$_GET['stts']):NULL);
                 $biaya   = validangka(isset($_GET['biaya'])?$_GET['biaya']:NULL);
                 echo "<input type=hidden name=stts  value=$stts><input type=hidden name=action value=$action>";
             ?>
@@ -72,7 +72,7 @@
                 $_sql   = "SELECT bpjs.stts,bpjs.biaya from bpjs ORDER BY bpjs.stts ASC ";
                 $hasil  = bukaquery($_sql);
                 $jumlah = mysqli_num_rows($hasil);
-                if(mysqli_num_rows($hasil)!=0) {
+                if($jumlah!=0) {
                     echo "<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                             <tr class='head'>
                                 <td width='12%'><div align='center'>Proses</div></td>

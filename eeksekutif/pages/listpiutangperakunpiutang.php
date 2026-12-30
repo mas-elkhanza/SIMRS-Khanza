@@ -15,12 +15,12 @@
     $blncaripiutang2 = $blnsekarang;
     $tglcaripiutang2 = $tglsekarang;
     if(isset($_POST["BtnCari"])){
-        $thncaripiutang  = validTeks(trim(isset($_POST['tgl_cari_piutang']))?substr($_POST['tgl_cari_piutang'],6,4):$thnsekarang);
-        $blncaripiutang  = validTeks(trim(isset($_POST['tgl_cari_piutang']))?substr($_POST['tgl_cari_piutang'],3,2):$blnsekarang);
-        $tglcaripiutang  = validTeks(trim(isset($_POST['tgl_cari_piutang']))?substr($_POST['tgl_cari_piutang'],0,2):$tglsekarang);
-        $thncaripiutang2 = validTeks(trim(isset($_POST['tgl_cari_piutang2']))?substr($_POST['tgl_cari_piutang2'],6,4):$thnsekarang);
-        $blncaripiutang2 = validTeks(trim(isset($_POST['tgl_cari_piutang2']))?substr($_POST['tgl_cari_piutang2'],3,2):$blnsekarang);
-        $tglcaripiutang2 = validTeks(trim(isset($_POST['tgl_cari_piutang2']))?substr($_POST['tgl_cari_piutang2'],0,2):$tglsekarang);
+        $thncaripiutang  = validTeks(isset($_POST['tgl_cari_piutang'])?substr($_POST['tgl_cari_piutang'],6,4):$thnsekarang);
+        $blncaripiutang  = validTeks(isset($_POST['tgl_cari_piutang'])?substr($_POST['tgl_cari_piutang'],3,2):$blnsekarang);
+        $tglcaripiutang  = validTeks(isset($_POST['tgl_cari_piutang'])?substr($_POST['tgl_cari_piutang'],0,2):$tglsekarang);
+        $thncaripiutang2 = validTeks(isset($_POST['tgl_cari_piutang2'])?substr($_POST['tgl_cari_piutang2'],6,4):$thnsekarang);
+        $blncaripiutang2 = validTeks(isset($_POST['tgl_cari_piutang2'])?substr($_POST['tgl_cari_piutang2'],3,2):$blnsekarang);
+        $tglcaripiutang2 = validTeks(isset($_POST['tgl_cari_piutang2'])?substr($_POST['tgl_cari_piutang2'],0,2):$tglsekarang);
     }
     
     $tglAwalPiutang  = $thncaripiutang."-".$blncaripiutang."-".$tglcaripiutang;

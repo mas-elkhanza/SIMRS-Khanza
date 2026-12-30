@@ -4,7 +4,7 @@
     }
 
     $nopernyataan="";
-    $cari    = trim(isset($_GET['iyem']))?trim($_GET['iyem']):NULL;
+    $cari    = isset($_GET['iyem'])?trim($_GET['iyem']):NULL;
     $cari    = json_decode(encrypt_decrypt($cari,"d"),true);
     if (isset($cari["usere"])) {
         if(($cari["usere"]===USERHYBRIDWEB)&&cekPassHybrid($cari["passwordte"])){

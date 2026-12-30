@@ -31,7 +31,7 @@
      $_sqlbid="select * from bidang";
      $hasilcaribid=bukaquery($_sqlbid);
      $semuanya=0;
-     $cari    = trim(isset($_GET['iyem']))?trim($_GET['iyem']):NULL;
+     $cari    = isset($_GET['iyem'])?trim($_GET['iyem']):NULL;
      $cari    = json_decode(encrypt_decrypt($cari,"d"),true);
      $_sql2   = "SELECT normal-$jumlahlibur,jmlhr,normal FROM set_tahun";
      $hasil2  = bukaquery($_sql2);

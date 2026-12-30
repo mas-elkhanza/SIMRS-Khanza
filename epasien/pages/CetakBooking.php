@@ -14,7 +14,7 @@
     </head>
     <body bgcolor='#ffffff'>
     <?php
-        $nobooking = trim(isset($_GET['iyem']))?trim($_GET['iyem']):NULL;
+        $nobooking = isset($_GET['iyem'])?trim($_GET['iyem']):NULL;
         $nobooking = json_decode(encrypt_decrypt($nobooking,"d"),true); 
         if(isset($nobooking["nobooking"])){
             $nobooking = cleankar2($nobooking["nobooking"]);

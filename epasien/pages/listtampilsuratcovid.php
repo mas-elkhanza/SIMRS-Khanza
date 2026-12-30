@@ -3,7 +3,7 @@
         exit(header("Location:../index.php"));
     }
     
-    $nosurat = trim(isset($_GET['iyem']))?trim($_GET['iyem']):NULL;
+    $nosurat = isset($_GET['iyem'])?trim($_GET['iyem']):NULL;
     $nosurat = json_decode(encrypt_decrypt($nosurat,"d"),true); 
     if (isset($nosurat["nosurat"])) {
         $nosurat = cleankar2($nosurat["nosurat"]);

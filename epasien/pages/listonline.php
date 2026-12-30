@@ -46,7 +46,7 @@
                                       $_SESSION["online"]=$dataonline;
                                   }
 
-                                  $online  = trim(isset($_POST['online']))?trim($_POST['online']):NULL;
+                                  $online  = isset($_POST['online'])?trim($_POST['online']):NULL;
                                   $online  = cleankar($online);
                                   if(!empty($online)){
                                       if(strlen($online)>20){

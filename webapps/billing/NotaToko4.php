@@ -11,8 +11,8 @@
         </script>
         <?php
             reportsqlinjection();   
-            $usere      = trim(isset($_GET['usere']))?trim($_GET['usere']):NULL;
-            $passwordte = trim(isset($_GET['passwordte']))?trim($_GET['passwordte']):NULL;
+            $usere      = isset($_GET['usere'])?trim($_GET['usere']):NULL;
+            $passwordte = isset($_GET['passwordte'])?trim($_GET['passwordte']):NULL;
             if((USERHYBRIDWEB===$usere)&&(cekPassHybrid($passwordte))){
                 $nonota    = validTeks4(str_replace("_"," ",(isset($_GET['nonota'])?$_GET['nonota']:"")),20);  
                 $_sql      = "SELECT tokopiutang.tgl_piutang,tokopiutang.nip,tokopiutang.no_member,tokopiutang.nm_member,tokopiutang.catatan,tokopiutang.ongkir,tokopiutang.uangmuka,tokopiutang.tgltempo from tokopiutang where tokopiutang.nota_piutang='$nonota'";  

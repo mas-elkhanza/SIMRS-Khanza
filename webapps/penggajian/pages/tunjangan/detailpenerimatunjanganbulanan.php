@@ -67,8 +67,8 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-		    $id     = validTeks(trim(isset($_POST['id']))?trim($_POST['id']):NULL);
-                    $id_tnj = validTeks(trim(isset($_POST['id_tnj']))?trim($_POST['id_tnj']):NULL);
+		    $id     = validTeks(isset($_POST['id'])?trim($_POST['id']):NULL);
+                    $id_tnj = validTeks(isset($_POST['id_tnj'])?trim($_POST['id_tnj']):NULL);
                     if ((isset($id))&&(isset($id_tnj))) {
                         switch($action) {
                             case "TAMBAH":
@@ -94,7 +94,7 @@
                 $_sql   = "SELECT pnm_tnj_bulanan.id,pnm_tnj_bulanan.id_tnj,master_tunjangan_bulanan.nama,master_tunjangan_bulanan.tnj from master_tunjangan_bulanan inner join pnm_tnj_bulanan on pnm_tnj_bulanan.id_tnj=master_tunjangan_bulanan.id where pnm_tnj_bulanan.id='$id' ORDER BY master_tunjangan_bulanan.nama ASC ";
                 $hasil  = bukaquery($_sql);
                 $jumlah = mysqli_num_rows($hasil);
-                if(mysqli_num_rows($hasil)!=0) {
+                if($jumlah!=0) {
                     echo "<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                             <tr class='head'>
                                 <td width='10%'><div align='center'>Proses</div></td>

@@ -54,20 +54,20 @@
                 }
 
 
-                $keyword   = trim(isset($_POST['keyword']))?trim($_POST['keyword']):NULL;
+                $keyword   = isset($_POST['keyword'])?trim($_POST['keyword']):NULL;
                 $keyword   = validTeks($keyword);
 
                 $_sql      = "SELECT pegawai.id,pegawai.nik,pegawai.nama,pegawai.departemen,keanggotaan.koperasi,keanggotaan.jamsostek,keanggotaan.bpjs,
                                 potongan.bpjs,potongan.jamsostek,potongan.dansos,potongan.simwajib,potongan.angkop,potongan.angla,potongan.telpri,potongan.pajak, 
                                 potongan.pribadi,potongan.lain,potongan.ktg FROM keanggotaan inner join pegawai on keanggotaan.id=pegawai.id 
-                                inner join potongan on pegawai.id=potongan.id WHERE potongan.tahun like '%".$tahun."%' and potongan.bulan like '%".$bulan."%' 
+                                inner join potongan on pegawai.id=potongan.id WHERE potongan.tahun='".$tahun."' and potongan.bulan='".$bulan."' 
                                 and pegawai.stts_aktif='AKTIF' and (pegawai.nik like '%".$keyword."%' or pegawai.nama like '%".$keyword."%' or pegawai.departemen 
                                 like '%".$keyword."%' or keanggotaan.koperasi like '%".$keyword."%' or keanggotaan.bpjs like '%".$keyword."%' or 
                                 keanggotaan.jamsostek like '%".$keyword."%') order by pegawai.id ASC ";
                 $hasil     = bukaquery($_sql);
                 $jumlah    = mysqli_num_rows($hasil);
                 $jml       = 0;
-                if(mysqli_num_rows($hasil)!=0) {
+                if($jumlah!=0) {
                     echo "<table width='2100px' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                            <tr class='head'>
                                <td width='70px'><div align='center'>Proses</div></td>

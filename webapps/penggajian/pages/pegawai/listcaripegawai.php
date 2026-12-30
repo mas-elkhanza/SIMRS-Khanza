@@ -37,9 +37,9 @@
     </div>
     <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
         <?php
-              $keyword = trim(isset($_POST['keyword']))?trim($_POST['keyword']):NULL;
+              $keyword = isset($_POST['keyword'])?trim($_POST['keyword']):NULL;
               $keyword = validTeks($keyword);
-              $status  = validTeks(trim(isset($_POST['status']))?trim($_POST['status']):"AKTIF");
+              $status  = validTeks(isset($_POST['status'])?trim($_POST['status']):"AKTIF");
               echo "<input type=hidden name=keyword value=$keyword><input type=hidden name=status value=$status><input type=hidden name=action value=$action>";
         ?>
             <table width="100%" align="center">
@@ -104,7 +104,7 @@
             $hasil=bukaquery($_sql);
             $jumlah=mysqli_num_rows($hasil);
 
-            if(mysqli_num_rows($hasil)!=0) {
+            if($jumlah!=0) {
                 echo "<table width='2820px' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                         <tr class='head'>
                              <td width='100px'><div align='center'>Proses</div></td>

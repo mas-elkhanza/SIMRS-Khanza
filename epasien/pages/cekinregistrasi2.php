@@ -4,7 +4,7 @@
     }
     $normpasien = cleankar(encrypt_decrypt($_SESSION["ses_pasien"],"d"));
     
-    $json       = trim(isset($_GET['iyem']))?trim($_GET['iyem']):NULL;
+    $json       = isset($_GET['iyem'])?trim($_GET['iyem']):NULL;
     $json       = json_decode(encrypt_decrypt($json,"d"),true);
     if (isset($json["kd_dokter"])) {
         $kd_dokter  = cleankar2($json["kd_dokter"]);

@@ -12,10 +12,10 @@
             $tgl1     = validTeks(isset($_GET['tgl1'])?$_GET['tgl1']:NULL);
             $tgl2     = validTeks(isset($_GET['tgl2'])?$_GET['tgl2']:NULL);
             $action   = validTeks(isset($_GET['action'])?$_GET['action']:NULL);
-            $keyword  = validTeks(str_replace("_"," ",isset($_GET['keyword']))?str_replace("_"," ",$_GET['keyword']):NULL);
-            $ruang    = validTeks(str_replace("_"," ",isset($_GET['ruang']))?str_replace("_"," ",$_GET['ruang']):NULL);
-            $sttssurat= validTeks(str_replace("_"," ",isset($_GET['sttssurat']))?str_replace("_"," ",$_GET['sttssurat']):NULL);
-            $sttsbalas= validTeks(str_replace("_"," ",isset($_GET['sttsbalas']))?str_replace("_"," ",$_GET['sttsbalas']):NULL);
+            $keyword  = validTeks(isset($_GET['keyword'])?str_replace("_"," ",$_GET['keyword']):NULL);
+            $ruang    = validTeks(isset($_GET['ruang'])?str_replace("_"," ",$_GET['ruang']):NULL);
+            $sttssurat= validTeks(isset($_GET['sttssurat'])?str_replace("_"," ",$_GET['sttssurat']):NULL);
+            $sttsbalas= validTeks(isset($_GET['sttsbalas'])?str_replace("_"," ",$_GET['sttsbalas']):NULL);
         ?>
     <div style="width: 100%; height: 99.9%; overflow: auto;">
     <?php        
@@ -41,7 +41,7 @@
                 surat_status.status like '%".$sttssurat."%' and  surat_ruang.ruang like '%".$ruang."%' and surat_balas.balas like '%".$sttsbalas."%' and surat_keluar.tgl_surat between '".$tgl1."' and '".$tgl2."' and  surat_klasifikasi.klasifikasi like '%".$keyword."%' order by surat_keluar.tgl_surat desc ";
         $hasil=bukaquery($_sql);
         $jumlah=mysqli_num_rows($hasil);
-        if(mysqli_num_rows($hasil)!=0) {
+        if($jumlah!=0) {
             echo "<table width='2350px' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                     <tr class='head2'>
                         <td width='100px'><div align='center'>Proses</div></td>

@@ -9,8 +9,8 @@
     <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype="multipart/form-data">
         <?php
             $action             = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-            $keyword            = validTeks(str_replace("_"," ",isset($_GET['keyword']))?str_replace("_"," ",$_GET['keyword']):NULL);
-            $kode_ebook         = validTeks4((str_replace("_"," ",isset($_GET['kode_ebook']))?str_replace("_"," ",$_GET['kode_ebook']):NULL),10);
+            $keyword            = validTeks(isset($_GET['keyword'])?str_replace("_"," ",$_GET['keyword']):NULL);
+            $kode_ebook         = validTeks4((isset($_GET['kode_ebook'])?str_replace("_"," ",$_GET['kode_ebook']):NULL),10);
             $kode_ebook2        = "";
             $judul_ebook        = "";
             $jml_halaman        = "";
@@ -271,7 +271,7 @@
         $hasil=bukaquery($_sql);
         $jumlah=mysqli_num_rows($hasil);
 
-        if(mysqli_num_rows($hasil)!=0) {
+        if($jumlah!=0) {
             echo "<table width='100%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                     <tr class='head2'>
                         <td width='9%'><div align='center'>Proses</div></td>

@@ -33,7 +33,7 @@
                                    <th width="20%"><center>Jumlah</center></th>
                                </tr>
                                <?php 
-                                  $darah      = trim(isset($_POST['darah']))?trim($_POST['darah']):NULL;
+                                  $darah      = isset($_POST['darah'])?trim($_POST['darah']):NULL;
                                   $darah      = cleankar($darah);
                                   if(strlen($darah)>20){
                                         header('Location: https://www.google.com');

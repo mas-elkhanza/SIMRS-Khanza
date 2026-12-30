@@ -46,7 +46,7 @@
                                       $_SESSION["radiologi"]=$dataradiologi;
                                   }
 
-                                  $radiologi      = trim(isset($_POST['radiologi']))?trim($_POST['radiologi']):NULL;
+                                  $radiologi      = isset($_POST['radiologi'])?trim($_POST['radiologi']):NULL;
                                   $radiologi      = cleankar($radiologi);
                                   if(!empty($radiologi)){
                                       if(strlen($radiologi)>20){

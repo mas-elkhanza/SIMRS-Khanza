@@ -181,7 +181,7 @@
             $_sql   = "SELECT riwayat_pendidikan.pendidikan,riwayat_pendidikan.sekolah,riwayat_pendidikan.jurusan,riwayat_pendidikan.thn_lulus,riwayat_pendidikan.kepala,riwayat_pendidikan.pendanaan,riwayat_pendidikan.keterangan,riwayat_pendidikan.status,riwayat_pendidikan.berkas from riwayat_pendidikan where riwayat_pendidikan.id='$id' ORDER BY riwayat_pendidikan.thn_lulus ASC ";
             $hasil  = bukaquery($_sql);
             $jumlah = mysqli_num_rows($hasil);
-            if(mysqli_num_rows($hasil)!=0) {
+            if($jumlah!=0) {
                 echo "<table width='99.8%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                         <tr class='head3'>
                             <td width='5%'><div align='center'>Proses</div></td>

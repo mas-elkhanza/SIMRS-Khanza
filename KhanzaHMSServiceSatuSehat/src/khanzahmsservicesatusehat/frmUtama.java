@@ -1375,7 +1375,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "]," +
                                             "\"encounter\": {" +
                                                 "\"reference\": \"Encounter/"+rs.getString("id_encounter")+"\"," +
-                                                "\"display\": \"Pemeriksaan Fisik SpO2 di Rawat Jalan/IGD, Pasien "+rs.getString("nm_pasien").replace("\\", "/").replace("\"", "'")+" Pada Tanggal "+rs.getString("tgl_perawatan").replace("\\", "/").replace("\"", "'")+" Jam "+rs.getString("jam_rawat").replace("\\", "/").replace("\"", "'")+"\"" +
+                                                "\"display\": \"Pemeriksaan Fisik SpO2 di Rawat Inap, Pasien "+rs.getString("nm_pasien").replace("\\", "/").replace("\"", "'")+" Pada Tanggal "+rs.getString("tgl_perawatan").replace("\\", "/").replace("\"", "'")+" Jam "+rs.getString("jam_rawat").replace("\\", "/").replace("\"", "'")+"\"" +
                                             "}," +
                                             "\"effectiveDateTime\": \""+rs.getString("tgl_perawatan")+"T"+rs.getString("jam_rawat")+"+07:00\"," +
                                             "\"issued\": \""+rs.getString("tgl_perawatan")+"T"+rs.getString("jam_rawat")+"+07:00\"," +

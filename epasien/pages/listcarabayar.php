@@ -33,7 +33,7 @@
                                    <th width="10%"><center>No.Telp</center></th>
                                </tr>
                                <?php 
-                                  $asuransi      = trim(isset($_POST['asuransi']))?trim($_POST['asuransi']):NULL;
+                                  $asuransi      = isset($_POST['asuransi'])?trim($_POST['asuransi']):NULL;
                                   $asuransi      = cleankar($asuransi);
                                   if(strlen($asuransi)>20){
                                         header('Location: https://www.google.com');

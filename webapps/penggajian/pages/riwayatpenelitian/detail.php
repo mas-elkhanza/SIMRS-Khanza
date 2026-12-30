@@ -154,7 +154,7 @@
             $_sql       = "SELECT riwayat_penelitian.jenis_penelitian,riwayat_penelitian.peranan,riwayat_penelitian.judul_penelitian,riwayat_penelitian.judul_jurnal,riwayat_penelitian.tahun,riwayat_penelitian.biaya_penelitian,riwayat_penelitian.asal_dana,riwayat_penelitian.berkas from riwayat_penelitian where riwayat_penelitian.id='$id' ORDER BY riwayat_penelitian.tahun ASC ";
             $hasil      = bukaquery($_sql);
             $jumlah     = mysqli_num_rows($hasil);
-            if(mysqli_num_rows($hasil)!=0) {
+            if($jumlah!=0) {
                 echo "<table width='99.8%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                         <tr class='head3'>
                             <td width='5%'><div align='center'>Proses</div></td>

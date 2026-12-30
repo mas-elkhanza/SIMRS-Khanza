@@ -11,7 +11,7 @@
             <?php
                 echo "";
                 $action       = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $norawat      = trim(isset($_GET['iyem']))?trim($_GET['iyem']):NULL;
+                $norawat      = isset($_GET['iyem'])?trim($_GET['iyem']):NULL;
                 $norawat      = json_decode(encrypt_decrypt($norawat,"d"),true); 
                 if (isset($norawat["no_rawat"])) {
                     $no_rawat = validTeks4($norawat["no_rawat"],20);
@@ -164,7 +164,7 @@
                 $hasil=bukaquery($_sql);
                 $jumlah=mysqli_num_rows($hasil);
 
-                if(mysqli_num_rows($hasil)!=0) {
+                if($jumlah!=0) {
                     echo "<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                             <tr class='head'>
                                 <td width='35%'><div align='center'>Berkas Digital</div></td>

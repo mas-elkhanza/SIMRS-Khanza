@@ -110,7 +110,7 @@
                               and jasa_lain.thn='".$tahun."' and jasa_lain.bln='".$bulan."' ORDER BY jasa_lain.bsr_jasa ASC ";
                 $hasil      = bukaquery($_sql);
                 $jumlah     = mysqli_num_rows($hasil);
-                if(mysqli_num_rows($hasil)!=0) {
+                if($jumlah!=0) {
                     echo "<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                             <tr class='head'>
                                 <td width='10%'><div align='center'>Proses</div></td>

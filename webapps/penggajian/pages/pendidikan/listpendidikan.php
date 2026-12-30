@@ -13,7 +13,7 @@
         <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
                     $action  = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                    $keyword = trim(isset($_POST['keyword']))?trim($_POST['keyword']):NULL;
+                    $keyword = isset($_POST['keyword'])?trim($_POST['keyword']):NULL;
                     $keyword = validTeks($keyword);
                     echo "<input type=hidden name=keyword value=$keyword><input type=hidden name=action value=$action>";
             ?>
@@ -32,7 +32,7 @@
             $_sql   = "SELECT pendidikan.tingkat,pendidikan.indek,pendidikan.gapok1,pendidikan.kenaikan,pendidikan.maksimal FROM pendidikan where pendidikan.tingkat like '%".$keyword."%' ORDER BY pendidikan.indek DESC,pendidikan.tingkat";
             $hasil  = bukaquery($_sql);
             $jumlah = mysqli_num_rows($hasil);       
-            if(mysqli_num_rows($hasil)!=0) {            
+            if($jumlah!=0) {            
                 echo "<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                         <tr class='head'>
                             <td width='12%'><div align='center'>Proses</div></td>

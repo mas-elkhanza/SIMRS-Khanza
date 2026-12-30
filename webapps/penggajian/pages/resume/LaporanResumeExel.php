@@ -33,7 +33,7 @@
             $jumlah	  = mysqli_num_rows($hasil);
             $total_resume = 0;
             $no		  = 1;
-            if(mysqli_num_rows($hasil)!=0) {
+            if($jumlah!=0) {
                 echo "<table width='100%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                         <tr class='head'>
                             <td width='5%'><div align='center'>No.</strong></div></td>
@@ -70,7 +70,7 @@
         ?>
         <br>&nbsp;Pembagian Resume :
         <?php
-            $keyword      = trim(isset($_POST['keyword']))?trim($_POST['keyword']):NULL;
+            $keyword      = isset($_POST['keyword'])?trim($_POST['keyword']):NULL;
             $keyword      = validTeks($keyword);
             $_sql         = "SELECT pembagian_resume.id,pegawai.nama,pembagian_resume.persen FROM pembagian_resume inner join pegawai on pembagian_resume.id=pegawai.id where pegawai.nama like '%".$keyword."%' ORDER BY pembagian_resume.persen desc";
             $hasil        = bukaquery($_sql);

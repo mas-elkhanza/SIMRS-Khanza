@@ -187,7 +187,7 @@
             $_sql       = "SELECT riwayat_naik_gaji.pangkatjabatan,riwayat_naik_gaji.gapok,riwayat_naik_gaji.tmt_berkala,riwayat_naik_gaji.tmt_berkala_yad,riwayat_naik_gaji.no_sk,riwayat_naik_gaji.tgl_sk,riwayat_naik_gaji.masa_kerja,riwayat_naik_gaji.bulan_kerja,riwayat_naik_gaji.berkas from riwayat_naik_gaji where riwayat_naik_gaji.id='$id' ORDER BY riwayat_naik_gaji.tmt_berkala ASC ";
             $hasil      = bukaquery($_sql);
             $jumlah     = mysqli_num_rows($hasil);
-            if(mysqli_num_rows($hasil)!=0) {
+            if($jumlah!=0) {
                 echo "<table width='99.8%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                         <tr class='head'>
                             <td width='5%'><div align='center'>Proses</div></td>

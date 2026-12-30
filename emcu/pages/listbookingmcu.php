@@ -8,9 +8,9 @@
     $blnbesok    = substr($besok,5,2);
     $tglbesok    = substr($besok,8,2);
     $sekarang    = date("Y-m-d");
-    $thnmcu      = validTeks(trim(isset($_POST['tgl_mcu']))?substr($_POST['tgl_mcu'],6,4):$thnbesok);
-    $blnmcu      = validTeks(trim(isset($_POST['tgl_mcu']))?substr($_POST['tgl_mcu'],3,2):$blnbesok);
-    $tglmcu      = validTeks(trim(isset($_POST['tgl_mcu']))?substr($_POST['tgl_mcu'],0,2):$tglbesok);
+    $thnmcu      = validTeks(isset($_POST['tgl_mcu'])?substr($_POST['tgl_mcu'],6,4):$thnbesok);
+    $blnmcu      = validTeks(isset($_POST['tgl_mcu'])?substr($_POST['tgl_mcu'],3,2):$blnbesok);
+    $tglmcu      = validTeks(isset($_POST['tgl_mcu'])?substr($_POST['tgl_mcu'],0,2):$tglbesok);
     $interval    = getOne2("select (TO_DAYS('$thnmcu-$blnmcu-$tglmcu')-TO_DAYS('$sekarang'))");
     $perusahaan  = validTeks4(encrypt_decrypt($_SESSION["ses_emcu"],"d"),20);
     $status      = "";
@@ -140,25 +140,25 @@
                             $blncarimcu2 = $blnsekarang;
                             $tglcarimcu2 = $tglsekarang;
                             if(isset($_POST["BtnCari"])){
-                                $thncarimcu  = validTeks(trim(isset($_POST['tgl_cari_mcu']))?substr($_POST['tgl_cari_mcu'],6,4):$thnsekarang);
-                                $blncarimcu  = validTeks(trim(isset($_POST['tgl_cari_mcu']))?substr($_POST['tgl_cari_mcu'],3,2):$blnsekarang);
-                                $tglcarimcu  = validTeks(trim(isset($_POST['tgl_cari_mcu']))?substr($_POST['tgl_cari_mcu'],0,2):$tglsekarang);
-                                $thncarimcu2 = validTeks(trim(isset($_POST['tgl_cari_mcu2']))?substr($_POST['tgl_cari_mcu2'],6,4):$thnsekarang);
-                                $blncarimcu2 = validTeks(trim(isset($_POST['tgl_cari_mcu2']))?substr($_POST['tgl_cari_mcu2'],3,2):$blnsekarang);
-                                $tglcarimcu2 = validTeks(trim(isset($_POST['tgl_cari_mcu2']))?substr($_POST['tgl_cari_mcu2'],0,2):$tglsekarang);
+                                $thncarimcu  = validTeks(isset($_POST['tgl_cari_mcu'])?substr($_POST['tgl_cari_mcu'],6,4):$thnsekarang);
+                                $blncarimcu  = validTeks(isset($_POST['tgl_cari_mcu'])?substr($_POST['tgl_cari_mcu'],3,2):$blnsekarang);
+                                $tglcarimcu  = validTeks(isset($_POST['tgl_cari_mcu'])?substr($_POST['tgl_cari_mcu'],0,2):$tglsekarang);
+                                $thncarimcu2 = validTeks(isset($_POST['tgl_cari_mcu2'])?substr($_POST['tgl_cari_mcu2'],6,4):$thnsekarang);
+                                $blncarimcu2 = validTeks(isset($_POST['tgl_cari_mcu2'])?substr($_POST['tgl_cari_mcu2'],3,2):$blnsekarang);
+                                $tglcarimcu2 = validTeks(isset($_POST['tgl_cari_mcu2'])?substr($_POST['tgl_cari_mcu2'],0,2):$tglsekarang);
                             }
                             if(isset($_GET['iyem'])){
                                 $json = json_decode(encrypt_decrypt($_GET['iyem'],"d"),true);
                                 if (isset($json["tgl_cari_mcu"])) {
-                                    $thncarimcu  = validTeks(trim(isset($json['tgl_cari_mcu']))?substr($json['tgl_cari_mcu'],6,4):$thnsekarang);
-                                    $blncarimcu  = validTeks(trim(isset($json['tgl_cari_mcu']))?substr($json['tgl_cari_mcu'],3,2):$blnsekarang);
-                                    $tglcarimcu  = validTeks(trim(isset($json['tgl_cari_mcu']))?substr($json['tgl_cari_mcu'],0,2):$tglsekarang);
+                                    $thncarimcu  = validTeks(isset($json['tgl_cari_mcu'])?substr($json['tgl_cari_mcu'],6,4):$thnsekarang);
+                                    $blncarimcu  = validTeks(isset($json['tgl_cari_mcu'])?substr($json['tgl_cari_mcu'],3,2):$blnsekarang);
+                                    $tglcarimcu  = validTeks(isset($json['tgl_cari_mcu'])?substr($json['tgl_cari_mcu'],0,2):$tglsekarang);
                                 }
 
                                 if (isset($json["tgl_cari_mcu2"])) {
-                                    $thncarimcu2 = validTeks(trim(isset($json['tgl_cari_mcu2']))?substr($json['tgl_cari_mcu2'],6,4):$thnsekarang);
-                                    $blncarimcu2 = validTeks(trim(isset($json['tgl_cari_mcu2']))?substr($json['tgl_cari_mcu2'],3,2):$blnsekarang);
-                                    $tglcarimcu2 = validTeks(trim(isset($json['tgl_cari_mcu2']))?substr($json['tgl_cari_mcu2'],0,2):$tglsekarang);
+                                    $thncarimcu2 = validTeks(isset($json['tgl_cari_mcu2'])?substr($json['tgl_cari_mcu2'],6,4):$thnsekarang);
+                                    $blncarimcu2 = validTeks(isset($json['tgl_cari_mcu2'])?substr($json['tgl_cari_mcu2'],3,2):$blnsekarang);
+                                    $tglcarimcu2 = validTeks(isset($json['tgl_cari_mcu2'])?substr($json['tgl_cari_mcu2'],0,2):$tglsekarang);
                                 }
 
                                 if (isset($json["nomcuhapus"])) {

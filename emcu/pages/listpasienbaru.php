@@ -8,15 +8,15 @@
     $blnbesok         = substr($besok,5,2);
     $tglbesok         = substr($besok,8,2);
     $sekarang         = date("Y-m-d");
-    $thnmcu           = validTeks(trim(isset($_POST['tgl_daftar']))?substr($_POST['tgl_daftar'],6,4):$thnbesok);
-    $blnmcu           = validTeks(trim(isset($_POST['tgl_daftar']))?substr($_POST['tgl_daftar'],3,2):$blnbesok);
-    $tglmcu           = validTeks(trim(isset($_POST['tgl_daftar']))?substr($_POST['tgl_daftar'],0,2):$tglbesok);
+    $thnmcu           = validTeks(isset($_POST['tgl_daftar'])?substr($_POST['tgl_daftar'],6,4):$thnbesok);
+    $blnmcu           = validTeks(isset($_POST['tgl_daftar'])?substr($_POST['tgl_daftar'],3,2):$blnbesok);
+    $tglmcu           = validTeks(isset($_POST['tgl_daftar'])?substr($_POST['tgl_daftar'],0,2):$tglbesok);
     $interval         = getOne2("select (TO_DAYS('$thnmcu-$blnmcu-$tglmcu')-TO_DAYS('$sekarang'))");
     $perusahaan       = validTeks4(encrypt_decrypt($_SESSION["ses_emcu"],"d"),20);
     $thnsekarang      = substr($sekarang,0,4);
     $blnsekarang      = substr($sekarang,5,2);
     $tglsekarang      = substr($sekarang,8,2);
-    $status           = validTeks(trim(isset($_GET['status']))?$_GET['status']:NULL);
+    $status           = validTeks(isset($_GET['status'])?$_GET['status']:NULL);
     $thncarimcu       = $thnsekarang;
     $blncarimcu       = $blnsekarang;
     $tglcarimcu       = $tglsekarang;
@@ -63,15 +63,15 @@
     if(isset($_GET['iyem'])){
         $json = json_decode(encrypt_decrypt($_GET['iyem'],"d"),true);
         if (isset($json["tgl_cari_mcu"])) {
-            $thncarimcu  = validTeks(trim(isset($json['tgl_cari_mcu']))?substr($json['tgl_cari_mcu'],6,4):$thnsekarang);
-            $blncarimcu  = validTeks(trim(isset($json['tgl_cari_mcu']))?substr($json['tgl_cari_mcu'],3,2):$blnsekarang);
-            $tglcarimcu  = validTeks(trim(isset($json['tgl_cari_mcu']))?substr($json['tgl_cari_mcu'],0,2):$tglsekarang);
+            $thncarimcu  = validTeks(isset($json['tgl_cari_mcu'])?substr($json['tgl_cari_mcu'],6,4):$thnsekarang);
+            $blncarimcu  = validTeks(isset($json['tgl_cari_mcu'])?substr($json['tgl_cari_mcu'],3,2):$blnsekarang);
+            $tglcarimcu  = validTeks(isset($json['tgl_cari_mcu'])?substr($json['tgl_cari_mcu'],0,2):$tglsekarang);
         }
 
         if (isset($json["tgl_cari_mcu2"])) {
-            $thncarimcu2 = validTeks(trim(isset($json['tgl_cari_mcu2']))?substr($json['tgl_cari_mcu2'],6,4):$thnsekarang);
-            $blncarimcu2 = validTeks(trim(isset($json['tgl_cari_mcu2']))?substr($json['tgl_cari_mcu2'],3,2):$blnsekarang);
-            $tglcarimcu2 = validTeks(trim(isset($json['tgl_cari_mcu2']))?substr($json['tgl_cari_mcu2'],0,2):$tglsekarang);
+            $thncarimcu2 = validTeks(isset($json['tgl_cari_mcu2'])?substr($json['tgl_cari_mcu2'],6,4):$thnsekarang);
+            $blncarimcu2 = validTeks(isset($json['tgl_cari_mcu2'])?substr($json['tgl_cari_mcu2'],3,2):$blnsekarang);
+            $tglcarimcu2 = validTeks(isset($json['tgl_cari_mcu2'])?substr($json['tgl_cari_mcu2'],0,2):$tglsekarang);
         }
 
         if (isset($json["nopengajuanhapus"])) {
@@ -81,43 +81,43 @@
         
         if (isset($json["nopengajuanubah"])) {
             $nopengajuanubah  = validTeks($json["nopengajuanubah"]);
-            $nm_pasien        = validTeks(trim(isset($json['nm_pasien']))?$json['nm_pasien']:NULL);
-            $no_ktp           = validTeks(trim(isset($json['no_ktp']))?$json['no_ktp']:NULL);
+            $nm_pasien        = validTeks(isset($json['nm_pasien'])?$json['nm_pasien']:NULL);
+            $no_ktp           = validTeks(isset($json['no_ktp'])?$json['no_ktp']:NULL);
             $jk               = NULL;
-            $tmp_lahir        = validTeks(trim(isset($json['tmp_lahir']))?$json['tmp_lahir']:NULL);
-            $tgl_lahir        = validTeks(trim(isset($json['tgl_lahir']))?$json['tgl_lahir']:NULL);
-            $thnlahir         = validTeks(trim(isset($json['tgl_lahir']))?substr($json['tgl_lahir'],0,4):$thnsekarang);
-            $blnlahir         = validTeks(trim(isset($json['tgl_lahir']))?substr($json['tgl_lahir'],5,2):$blnsekarang);
-            $tgllahir         = validTeks(trim(isset($json['tgl_lahir']))?substr($json['tgl_lahir'],8,2):$tglsekarang);
-            $nm_ibu           = validTeks(trim(isset($json['nm_ibu']))?$json['nm_ibu']:NULL);
-            $alamat           = validTeks(trim(isset($json['alamat']))?$json['alamat']:NULL);
-            $gol_darah        = validTeks(trim(isset($json['gol_darah']))?$json['gol_darah']:NULL);
-            $pekerjaan        = validTeks(trim(isset($json['pekerjaan']))?$json['pekerjaan']:"Karyawan");
-            $stts_nikah       = validTeks(trim(isset($json['stts_nikah']))?$json['stts_nikah']:NULL);
-            $agama            = validTeks(trim(isset($json['agama']))?$json['agama']:NULL);
-            $no_tlp           = validTeks(trim(isset($json['no_tlp']))?$json['no_tlp']:NULL);
-            $thnmcu           = validTeks(trim(isset($json['tgl_mcu']))?substr($json['tgl_mcu'],0,4):$thnbesok);
-            $blnmcu           = validTeks(trim(isset($json['tgl_mcu']))?substr($json['tgl_mcu'],5,2):$blnbesok);
-            $tglmcu           = validTeks(trim(isset($json['tgl_mcu']))?substr($json['tgl_mcu'],8,2):$tglbesok);
-            $umur             = validTeks(trim(isset($json['umur']))?$json['umur']:NULL);
-            $pnd              = validTeks(trim(isset($json['pnd']))?$json['pnd']:NULL);
-            $keluarga         = validTeks(trim(isset($json['keluarga']))?$json['keluarga']:NULL);
-            $namakeluarga     = validTeks(trim(isset($json['namakeluarga']))?$json['namakeluarga']:NULL);
-            $kelurahan        = validTeks(trim(isset($json['kelurahan']))?$json['kelurahan']:NULL);
-            $kecamatan        = validTeks(trim(isset($json['kecamatan']))?$json['kecamatan']:NULL);
-            $kabupaten        = validTeks(trim(isset($json['kabupaten']))?$json['kabupaten']:NULL);
-            $pekerjaanpj      = validTeks(trim(isset($json['pekerjaanpj']))?$json['pekerjaanpj']:NULL);
-            $alamatpj         = validTeks(trim(isset($json['alamatpj']))?$json['alamatpj']:NULL);
-            $kelurahanpj      = validTeks(trim(isset($json['kelurahanpj']))?$json['kelurahanpj']:NULL);
-            $kecamatanpj      = validTeks(trim(isset($json['kecamatanpj']))?$json['kecamatanpj']:NULL);
-            $kabupatenpj      = validTeks(trim(isset($json['kabupatenpj']))?$json['kabupatenpj']:NULL);
-            $suku_bangsa      = validTeks(trim(isset($json['suku_bangsa']))?$json['suku_bangsa']:NULL);
-            $bahasa_pasien    = validTeks(trim(isset($json['bahasa_pasien']))?$json['bahasa_pasien']:NULL);
-            $cacat_fisik      = validTeks(trim(isset($json['cacat_fisik']))?$json['cacat_fisik']:NULL);
-            $email            = validTeks2(trim(isset($json['email']))?$json['email']:NULL);
-            $nip              = validTeks(trim(isset($json['nip']))?$json['nip']:NULL);
-            $propinsi         = validTeks(trim(isset($json['propinsi']))?$json['propinsi']:NULL);
-            $propinsipj       = validTeks(trim(isset($json['propinsipj']))?$json['propinsipj']:NULL);
+            $tmp_lahir        = validTeks(isset($json['tmp_lahir'])?$json['tmp_lahir']:NULL);
+            $tgl_lahir        = validTeks(isset($json['tgl_lahir'])?$json['tgl_lahir']:NULL);
+            $thnlahir         = validTeks(isset($json['tgl_lahir'])?substr($json['tgl_lahir'],0,4):$thnsekarang);
+            $blnlahir         = validTeks(isset($json['tgl_lahir'])?substr($json['tgl_lahir'],5,2):$blnsekarang);
+            $tgllahir         = validTeks(isset($json['tgl_lahir'])?substr($json['tgl_lahir'],8,2):$tglsekarang);
+            $nm_ibu           = validTeks(isset($json['nm_ibu'])?$json['nm_ibu']:NULL);
+            $alamat           = validTeks(isset($json['alamat'])?$json['alamat']:NULL);
+            $gol_darah        = validTeks(isset($json['gol_darah'])?$json['gol_darah']:NULL);
+            $pekerjaan        = validTeks(isset($json['pekerjaan'])?$json['pekerjaan']:"Karyawan");
+            $stts_nikah       = validTeks(isset($json['stts_nikah'])?$json['stts_nikah']:NULL);
+            $agama            = validTeks(isset($json['agama'])?$json['agama']:NULL);
+            $no_tlp           = validTeks(isset($json['no_tlp'])?$json['no_tlp']:NULL);
+            $thnmcu           = validTeks(isset($json['tgl_mcu'])?substr($json['tgl_mcu'],0,4):$thnbesok);
+            $blnmcu           = validTeks(isset($json['tgl_mcu'])?substr($json['tgl_mcu'],5,2):$blnbesok);
+            $tglmcu           = validTeks(isset($json['tgl_mcu'])?substr($json['tgl_mcu'],8,2):$tglbesok);
+            $umur             = validTeks(isset($json['umur'])?$json['umur']:NULL);
+            $pnd              = validTeks(isset($json['pnd'])?$json['pnd']:NULL);
+            $keluarga         = validTeks(isset($json['keluarga'])?$json['keluarga']:NULL);
+            $namakeluarga     = validTeks(isset($json['namakeluarga'])?$json['namakeluarga']:NULL);
+            $kelurahan        = validTeks(isset($json['kelurahan'])?$json['kelurahan']:NULL);
+            $kecamatan        = validTeks(isset($json['kecamatan'])?$json['kecamatan']:NULL);
+            $kabupaten        = validTeks(isset($json['kabupaten'])?$json['kabupaten']:NULL);
+            $pekerjaanpj      = validTeks(isset($json['pekerjaanpj'])?$json['pekerjaanpj']:NULL);
+            $alamatpj         = validTeks(isset($json['alamatpj'])?$json['alamatpj']:NULL);
+            $kelurahanpj      = validTeks(isset($json['kelurahanpj'])?$json['kelurahanpj']:NULL);
+            $kecamatanpj      = validTeks(isset($json['kecamatanpj'])?$json['kecamatanpj']:NULL);
+            $kabupatenpj      = validTeks(isset($json['kabupatenpj'])?$json['kabupatenpj']:NULL);
+            $suku_bangsa      = validTeks(isset($json['suku_bangsa'])?$json['suku_bangsa']:NULL);
+            $bahasa_pasien    = validTeks(isset($json['bahasa_pasien'])?$json['bahasa_pasien']:NULL);
+            $cacat_fisik      = validTeks(isset($json['cacat_fisik'])?$json['cacat_fisik']:NULL);
+            $email            = validTeks2(isset($json['email'])?$json['email']:NULL);
+            $nip              = validTeks(isset($json['nip'])?$json['nip']:NULL);
+            $propinsi         = validTeks(isset($json['propinsi'])?$json['propinsi']:NULL);
+            $propinsipj       = validTeks(isset($json['propinsipj'])?$json['propinsipj']:NULL);
 
             if((isset($json['jk'])?$json['jk']:"")=="L"){
                 $jk="LAKI-LAKI";
@@ -128,50 +128,50 @@
     }
     
     if(isset($_POST["BtnCari"])){
-        $thncarimcu  = validTeks(trim(isset($_POST['tgl_cari_mcu']))?substr($_POST['tgl_cari_mcu'],6,4):$thnsekarang);
-        $blncarimcu  = validTeks(trim(isset($_POST['tgl_cari_mcu']))?substr($_POST['tgl_cari_mcu'],3,2):$blnsekarang);
-        $tglcarimcu  = validTeks(trim(isset($_POST['tgl_cari_mcu']))?substr($_POST['tgl_cari_mcu'],0,2):$tglsekarang);
-        $thncarimcu2 = validTeks(trim(isset($_POST['tgl_cari_mcu2']))?substr($_POST['tgl_cari_mcu2'],6,4):$thnsekarang);
-        $blncarimcu2 = validTeks(trim(isset($_POST['tgl_cari_mcu2']))?substr($_POST['tgl_cari_mcu2'],3,2):$blnsekarang);
-        $tglcarimcu2 = validTeks(trim(isset($_POST['tgl_cari_mcu2']))?substr($_POST['tgl_cari_mcu2'],0,2):$tglsekarang);
+        $thncarimcu  = validTeks(isset($_POST['tgl_cari_mcu'])?substr($_POST['tgl_cari_mcu'],6,4):$thnsekarang);
+        $blncarimcu  = validTeks(isset($_POST['tgl_cari_mcu'])?substr($_POST['tgl_cari_mcu'],3,2):$blnsekarang);
+        $tglcarimcu  = validTeks(isset($_POST['tgl_cari_mcu'])?substr($_POST['tgl_cari_mcu'],0,2):$tglsekarang);
+        $thncarimcu2 = validTeks(isset($_POST['tgl_cari_mcu2'])?substr($_POST['tgl_cari_mcu2'],6,4):$thnsekarang);
+        $blncarimcu2 = validTeks(isset($_POST['tgl_cari_mcu2'])?substr($_POST['tgl_cari_mcu2'],3,2):$blnsekarang);
+        $tglcarimcu2 = validTeks(isset($_POST['tgl_cari_mcu2'])?substr($_POST['tgl_cari_mcu2'],0,2):$tglsekarang);
     }
     
     if(isset($_POST["BtnSimpan"])){
-        $nm_pasien        = validTeks(trim(isset($_POST['nm_pasien']))?$_POST['nm_pasien']:NULL);
-        $no_ktp           = validTeks(trim(isset($_POST['no_ktp']))?$_POST['no_ktp']:NULL);
-        $jk               = validTeks(trim(isset($_POST['jk']))?$_POST['jk']:NULL);
-        $tmp_lahir        = validTeks(trim(isset($_POST['tmp_lahir']))?$_POST['tmp_lahir']:NULL);
-        $tgl_lahir        = validTeks(trim(isset($_POST['tgl_lahir']))?$_POST['tgl_lahir']:NULL);
-        $thnlahir         = validTeks(trim(isset($_POST['tgl_lahir']))?substr($_POST['tgl_lahir'],6,4):$thnsekarang);
-        $blnlahir         = validTeks(trim(isset($_POST['tgl_lahir']))?substr($_POST['tgl_lahir'],3,2):$blnsekarang);
-        $tgllahir         = validTeks(trim(isset($_POST['tgl_lahir']))?substr($_POST['tgl_lahir'],0,2):$tglsekarang);
-        $nm_ibu           = validTeks(trim(isset($_POST['nm_ibu']))?$_POST['nm_ibu']:NULL);
-        $alamat           = validTeks(trim(isset($_POST['alamat']))?$_POST['alamat']:NULL);
-        $gol_darah        = validTeks(trim(isset($_POST['gol_darah']))?$_POST['gol_darah']:NULL);
-        $pekerjaan        = validTeks(trim(isset($_POST['pekerjaan']))?$_POST['pekerjaan']:"Karyawan");
-        $stts_nikah       = validTeks(trim(isset($_POST['stts_nikah']))?$_POST['stts_nikah']:NULL);
-        $agama            = validTeks(trim(isset($_POST['agama']))?$_POST['agama']:NULL);
-        $no_tlp           = validTeks(trim(isset($_POST['no_tlp']))?$_POST['no_tlp']:NULL);
-        $umur             = validTeks(trim(isset($_POST['umur']))?$_POST['umur']:NULL);
-        $pnd              = validTeks(trim(isset($_POST['pnd']))?$_POST['pnd']:NULL);
-        $keluarga         = validTeks(trim(isset($_POST['keluarga']))?$_POST['keluarga']:NULL);
-        $namakeluarga     = validTeks(trim(isset($_POST['namakeluarga']))?$_POST['namakeluarga']:NULL);
-        $kelurahan        = validTeks(trim(isset($_POST['kelurahan']))?$_POST['kelurahan']:NULL);
-        $kecamatan        = validTeks(trim(isset($_POST['kecamatan']))?$_POST['kecamatan']:NULL);
-        $kabupaten        = validTeks(trim(isset($_POST['kabupaten']))?$_POST['kabupaten']:NULL);
-        $pekerjaanpj      = validTeks(trim(isset($_POST['pekerjaanpj']))?$_POST['pekerjaanpj']:NULL);
-        $alamatpj         = validTeks(trim(isset($_POST['alamatpj']))?$_POST['alamatpj']:NULL);
-        $kelurahanpj      = validTeks(trim(isset($_POST['kelurahanpj']))?$_POST['kelurahanpj']:NULL);
-        $kecamatanpj      = validTeks(trim(isset($_POST['kecamatanpj']))?$_POST['kecamatanpj']:NULL);
-        $kabupatenpj      = validTeks(trim(isset($_POST['kabupatenpj']))?$_POST['kabupatenpj']:NULL);
-        $suku_bangsa      = validTeks(trim(isset($_POST['suku_bangsa']))?$_POST['suku_bangsa']:NULL);
-        $bahasa_pasien    = validTeks(trim(isset($_POST['bahasa_pasien']))?$_POST['bahasa_pasien']:NULL);
-        $cacat_fisik      = validTeks(trim(isset($_POST['cacat_fisik']))?$_POST['cacat_fisik']:NULL);
-        $email            = validTeks2(trim(isset($_POST['email']))?$_POST['email']:NULL);
-        $nip              = validTeks(trim(isset($_POST['nip']))?$_POST['nip']:NULL);
-        $propinsi         = validTeks(trim(isset($_POST['propinsi']))?$_POST['propinsi']:NULL);
-        $propinsipj       = validTeks(trim(isset($_POST['propinsipj']))?$_POST['propinsipj']:NULL);
-        $nopengajuanubah  = validTeks(trim(isset($_POST['nopengajuanubah']))?$_POST['nopengajuanubah']:NULL);
+        $nm_pasien        = validTeks(isset($_POST['nm_pasien'])?$_POST['nm_pasien']:NULL);
+        $no_ktp           = validTeks(isset($_POST['no_ktp'])?$_POST['no_ktp']:NULL);
+        $jk               = validTeks(isset($_POST['jk'])?$_POST['jk']:NULL);
+        $tmp_lahir        = validTeks(isset($_POST['tmp_lahir'])?$_POST['tmp_lahir']:NULL);
+        $tgl_lahir        = validTeks(isset($_POST['tgl_lahir'])?$_POST['tgl_lahir']:NULL);
+        $thnlahir         = validTeks(isset($_POST['tgl_lahir'])?substr($_POST['tgl_lahir'],6,4):$thnsekarang);
+        $blnlahir         = validTeks(isset($_POST['tgl_lahir'])?substr($_POST['tgl_lahir'],3,2):$blnsekarang);
+        $tgllahir         = validTeks(isset($_POST['tgl_lahir'])?substr($_POST['tgl_lahir'],0,2):$tglsekarang);
+        $nm_ibu           = validTeks(isset($_POST['nm_ibu'])?$_POST['nm_ibu']:NULL);
+        $alamat           = validTeks(isset($_POST['alamat'])?$_POST['alamat']:NULL);
+        $gol_darah        = validTeks(isset($_POST['gol_darah'])?$_POST['gol_darah']:NULL);
+        $pekerjaan        = validTeks(isset($_POST['pekerjaan'])?$_POST['pekerjaan']:"Karyawan");
+        $stts_nikah       = validTeks(isset($_POST['stts_nikah'])?$_POST['stts_nikah']:NULL);
+        $agama            = validTeks(isset($_POST['agama'])?$_POST['agama']:NULL);
+        $no_tlp           = validTeks(isset($_POST['no_tlp'])?$_POST['no_tlp']:NULL);
+        $umur             = validTeks(isset($_POST['umur'])?$_POST['umur']:NULL);
+        $pnd              = validTeks(isset($_POST['pnd'])?$_POST['pnd']:NULL);
+        $keluarga         = validTeks(isset($_POST['keluarga'])?$_POST['keluarga']:NULL);
+        $namakeluarga     = validTeks(isset($_POST['namakeluarga'])?$_POST['namakeluarga']:NULL);
+        $kelurahan        = validTeks(isset($_POST['kelurahan'])?$_POST['kelurahan']:NULL);
+        $kecamatan        = validTeks(isset($_POST['kecamatan'])?$_POST['kecamatan']:NULL);
+        $kabupaten        = validTeks(isset($_POST['kabupaten'])?$_POST['kabupaten']:NULL);
+        $pekerjaanpj      = validTeks(isset($_POST['pekerjaanpj'])?$_POST['pekerjaanpj']:NULL);
+        $alamatpj         = validTeks(isset($_POST['alamatpj'])?$_POST['alamatpj']:NULL);
+        $kelurahanpj      = validTeks(isset($_POST['kelurahanpj'])?$_POST['kelurahanpj']:NULL);
+        $kecamatanpj      = validTeks(isset($_POST['kecamatanpj'])?$_POST['kecamatanpj']:NULL);
+        $kabupatenpj      = validTeks(isset($_POST['kabupatenpj'])?$_POST['kabupatenpj']:NULL);
+        $suku_bangsa      = validTeks(isset($_POST['suku_bangsa'])?$_POST['suku_bangsa']:NULL);
+        $bahasa_pasien    = validTeks(isset($_POST['bahasa_pasien'])?$_POST['bahasa_pasien']:NULL);
+        $cacat_fisik      = validTeks(isset($_POST['cacat_fisik'])?$_POST['cacat_fisik']:NULL);
+        $email            = validTeks2(isset($_POST['email'])?$_POST['email']:NULL);
+        $nip              = validTeks(isset($_POST['nip'])?$_POST['nip']:NULL);
+        $propinsi         = validTeks(isset($_POST['propinsi'])?$_POST['propinsi']:NULL);
+        $propinsipj       = validTeks(isset($_POST['propinsipj'])?$_POST['propinsipj']:NULL);
+        $nopengajuanubah  = validTeks(isset($_POST['nopengajuanubah'])?$_POST['nopengajuanubah']:NULL);
     }
     
     if(isset($_POST["BtnCari"])){

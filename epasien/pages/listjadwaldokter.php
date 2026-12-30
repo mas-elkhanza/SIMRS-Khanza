@@ -1,6 +1,6 @@
 <?php 
     require_once('../conf/conf.php');
-    $keyword    = trim(isset($_POST['value']))?trim($_POST['value']):NULL;
+    $keyword    = isset($_POST['value'])?trim($_POST['value']):NULL;
     $keyword    = cleankar($keyword);
     echo "<div class='table-responsive'>
                 <table class='table table-hover' >

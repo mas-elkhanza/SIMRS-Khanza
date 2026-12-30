@@ -7,7 +7,7 @@
     $tahunsekarang = date("Y");
     $tahuncari     = $tahunsekarang;
     if(isset($_POST["BtnCari"])){
-        $tahuncari = validTeks(trim(isset($_POST['tahun_cari']))?$_POST['tahun_cari']:$tahunsekarang);
+        $tahuncari = validTeks(isset($_POST['tahun_cari'])?$_POST['tahun_cari']:$tahunsekarang);
     }
 ?>
 <div class="block-header">

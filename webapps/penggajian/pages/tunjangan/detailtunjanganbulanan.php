@@ -16,7 +16,7 @@
             <?php
                 $action     = isset($_GET['action'])?validTeks($_GET['action']):NULL;
 		$id         = validTeks(isset($_GET['id'])?$_GET['id']:NULL);
-		$nama       = validTeks(str_replace("_"," ",isset($_GET['nama']))?str_replace("_"," ",$_GET['nama']):NULL);
+		$nama       = validTeks(isset($_GET['nama'])?str_replace("_"," ",$_GET['nama']):NULL);
                 $tnj        = validangka(isset($_GET['tnj'])?$_GET['tnj']:NULL);
                 echo "<input type=hidden name=id  value=$id><input type=hidden name=action value=$action>";
             ?>
@@ -40,10 +40,10 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-		    $id       = validTeks(trim(isset($_POST['id']))?trim($_POST['id']):NULL);
-                    $nama     = trim(isset($_POST['nama']))?trim($_POST['nama']):NULL;
+		    $id       = validTeks(isset($_POST['id'])?trim($_POST['id']):NULL);
+                    $nama     = isset($_POST['nama'])?trim($_POST['nama']):NULL;
                     $nama     = validTeks($nama);
-                    $tnj      = trim(isset($_POST['tnj']))?trim($_POST['tnj']):NULL;
+                    $tnj      = isset($_POST['tnj'])?trim($_POST['tnj']):NULL;
                     $tnj      = validangka($tnj);
                     if ((isset($nama))&&(isset($tnj))) {
                         switch($action) {
@@ -78,7 +78,7 @@
                 $_sql    = "SELECT master_tunjangan_bulanan.id,master_tunjangan_bulanan.nama,master_tunjangan_bulanan.tnj from master_tunjangan_bulanan ORDER BY master_tunjangan_bulanan.nama ASC ";
                 $hasil   = bukaquery($_sql);
                 $jumlah  = mysqli_num_rows($hasil);
-                if(mysqli_num_rows($hasil)!=0) {
+                if($jumlah!=0) {
                     echo "<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                             <tr class='head'>
                                 <td width='12%'><div align='center'>Proses</div></td>

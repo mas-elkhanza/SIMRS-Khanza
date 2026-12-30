@@ -34,7 +34,7 @@
                                    <th width="15%"><center>Status Kamar</center></th>
                                </tr>
                                <?php 
-                                  $kamar      = trim(isset($_POST['kamar']))?trim($_POST['kamar']):NULL;
+                                  $kamar      = isset($_POST['kamar'])?trim($_POST['kamar']):NULL;
                                   $kamar      = cleankar($kamar);
                                   if(strlen($kamar)>20){
                                         header('Location: https://www.google.com');

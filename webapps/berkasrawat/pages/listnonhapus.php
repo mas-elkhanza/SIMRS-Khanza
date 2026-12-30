@@ -11,7 +11,7 @@
 	<form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
         <?php
             $action = validTeks(isset($_GET['action'])?$_GET['action']:NULL);
-            $cari   = trim(isset($_GET['iyem']))?trim($_GET['iyem']):NULL;
+            $cari   = isset($_GET['iyem'])?trim($_GET['iyem']):NULL;
             $cari   = json_decode(encrypt_decrypt($cari,"d"),true); 
             $tahunawal      = "";
             $bulanawal      = "";
@@ -33,9 +33,9 @@
                 $tanggalakhir   = validTeks4((isset($cari['tanggalakhir'])?$cari['tanggalakhir']:NULL),2);  
                 $no_rawat       = validTeks4((isset($cari['no_rawat'])?$cari['no_rawat']:NULL),20);
                 $status         = validTeks4((isset($cari['status'])?$cari['status']:NULL),20);  
-                $keyword        = validTeks4((str_replace("_"," ",isset($cari['keyword']))?str_replace("_"," ",$cari['keyword']):NULL),20);
-                $carabayar      = validTeks4((str_replace("_"," ",isset($cari['carabayar']))?str_replace("_"," ",$cari['carabayar']):NULL),30);
-                $poli           = validTeks4((str_replace("_"," ",isset($cari['poli']))?str_replace("_"," ",$cari['poli']):NULL),50);
+                $keyword        = validTeks4((isset($cari['keyword'])?str_replace("_"," ",$cari['keyword']):NULL),20);
+                $carabayar      = validTeks4((isset($cari['carabayar'])?str_replace("_"," ",$cari['carabayar']):NULL),30);
+                $poli           = validTeks4((isset($cari['poli'])?str_replace("_"," ",$cari['poli']):NULL),50);
                 echo "<input type=hidden name=carabayar value=$carabayar><input type=hidden name=poli value=$poli><input type=hidden name=keyword value=$keyword>";
             }
         ?>
@@ -95,7 +95,7 @@
                 reg_periksa.status_lanjut like '%".$status."%' and poliklinik.nm_poli like '%".$poli."%' and  penjab.png_jawab like '%".$carabayar."%' and tgl_registrasi between '".$tahunawal."-".$bulanawal."-".$tanggalawal."' and '".$tahunakhir."-".$bulanakhir."-".$tanggalakhir."' and  penjab.png_jawab like '%".$keyword."%' order by reg_periksa.tgl_registrasi,reg_periksa.jam_reg desc ";
         $hasil=bukaquery($_sql);
         $jumlah=mysqli_num_rows($hasil);
-        if(mysqli_num_rows($hasil)!=0) {
+        if($jumlah!=0) {
             echo "<table width='100%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                     <tr class='head'>
                         <td width='7%'><div align='center'>Proses</div></td>

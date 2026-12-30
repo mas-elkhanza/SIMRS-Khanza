@@ -15,12 +15,12 @@
     $blncarirekening2 = $blnsekarang;
     $tglcarirekening2 = $tglsekarang;
     if(isset($_POST["BtnCari"])){
-        $thncarirekening  = validTeks(trim(isset($_POST['tgl_cari_rekening']))?substr($_POST['tgl_cari_rekening'],6,4):$thnsekarang);
-        $blncarirekening  = validTeks(trim(isset($_POST['tgl_cari_rekening']))?substr($_POST['tgl_cari_rekening'],3,2):$blnsekarang);
-        $tglcarirekening  = validTeks(trim(isset($_POST['tgl_cari_rekening']))?substr($_POST['tgl_cari_rekening'],0,2):$tglsekarang);
-        $thncarirekening2 = validTeks(trim(isset($_POST['tgl_cari_rekening2']))?substr($_POST['tgl_cari_rekening2'],6,4):$thnsekarang);
-        $blncarirekening2 = validTeks(trim(isset($_POST['tgl_cari_rekening2']))?substr($_POST['tgl_cari_rekening2'],3,2):$blnsekarang);
-        $tglcarirekening2 = validTeks(trim(isset($_POST['tgl_cari_rekening2']))?substr($_POST['tgl_cari_rekening2'],0,2):$tglsekarang);
+        $thncarirekening  = validTeks(isset($_POST['tgl_cari_rekening'])?substr($_POST['tgl_cari_rekening'],6,4):$thnsekarang);
+        $blncarirekening  = validTeks(isset($_POST['tgl_cari_rekening'])?substr($_POST['tgl_cari_rekening'],3,2):$blnsekarang);
+        $tglcarirekening  = validTeks(isset($_POST['tgl_cari_rekening'])?substr($_POST['tgl_cari_rekening'],0,2):$tglsekarang);
+        $thncarirekening2 = validTeks(isset($_POST['tgl_cari_rekening2'])?substr($_POST['tgl_cari_rekening2'],6,4):$thnsekarang);
+        $blncarirekening2 = validTeks(isset($_POST['tgl_cari_rekening2'])?substr($_POST['tgl_cari_rekening2'],3,2):$blnsekarang);
+        $tglcarirekening2 = validTeks(isset($_POST['tgl_cari_rekening2'])?substr($_POST['tgl_cari_rekening2'],0,2):$tglsekarang);
     }
     
     $kategoriKosong = [

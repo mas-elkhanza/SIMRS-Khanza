@@ -15,12 +15,12 @@
     $blncariclosing2 = $blnsekarang;
     $tglcariclosing2 = $tglsekarang;
     if(isset($_POST["BtnCari"])){
-        $thncariclosing  = validTeks(trim(isset($_POST['tgl_cari_closing']))?substr($_POST['tgl_cari_closing'],6,4):$thnsekarang);
-        $blncariclosing  = validTeks(trim(isset($_POST['tgl_cari_closing']))?substr($_POST['tgl_cari_closing'],3,2):$blnsekarang);
-        $tglcariclosing  = validTeks(trim(isset($_POST['tgl_cari_closing']))?substr($_POST['tgl_cari_closing'],0,2):$tglsekarang);
-        $thncariclosing2 = validTeks(trim(isset($_POST['tgl_cari_closing2']))?substr($_POST['tgl_cari_closing2'],6,4):$thnsekarang);
-        $blncariclosing2 = validTeks(trim(isset($_POST['tgl_cari_closing2']))?substr($_POST['tgl_cari_closing2'],3,2):$blnsekarang);
-        $tglcariclosing2 = validTeks(trim(isset($_POST['tgl_cari_closing2']))?substr($_POST['tgl_cari_closing2'],0,2):$tglsekarang);
+        $thncariclosing  = validTeks(isset($_POST['tgl_cari_closing'])?substr($_POST['tgl_cari_closing'],6,4):$thnsekarang);
+        $blncariclosing  = validTeks(isset($_POST['tgl_cari_closing'])?substr($_POST['tgl_cari_closing'],3,2):$blnsekarang);
+        $tglcariclosing  = validTeks(isset($_POST['tgl_cari_closing'])?substr($_POST['tgl_cari_closing'],0,2):$tglsekarang);
+        $thncariclosing2 = validTeks(isset($_POST['tgl_cari_closing2'])?substr($_POST['tgl_cari_closing2'],6,4):$thnsekarang);
+        $blncariclosing2 = validTeks(isset($_POST['tgl_cari_closing2'])?substr($_POST['tgl_cari_closing2'],3,2):$blnsekarang);
+        $tglcariclosing2 = validTeks(isset($_POST['tgl_cari_closing2'])?substr($_POST['tgl_cari_closing2'],0,2):$tglsekarang);
     }
     
     $kategoriKosong = [

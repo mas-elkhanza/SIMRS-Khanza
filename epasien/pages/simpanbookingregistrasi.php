@@ -20,7 +20,7 @@
                   </div>";
             JSRedirect2("index.php?act=BookingRegistrasi&hal=Booking",5);
         }else{
-            $json       = trim(isset($_GET['iyem']))?trim($_GET['iyem']):NULL;
+            $json       = isset($_GET['iyem'])?trim($_GET['iyem']):NULL;
             $json       = json_decode(encrypt_decrypt($json,"d"),true);
             $kd_dokter  = isset($json["kd_dokter"])?validTeks($json["kd_dokter"]):NULL;
             if (isset($kd_dokter)) {
@@ -142,7 +142,7 @@
     $BtnSimpan = isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
     if (isset($BtnSimpan)) {
         $penjab     = validTeks(isset($_POST['penjab'])?$_POST['penjab']:NULL);
-        $json       = trim(isset($_GET['iyem']))?trim($_GET['iyem']):NULL;
+        $json       = isset($_GET['iyem'])?trim($_GET['iyem']):NULL;
         $json       = json_decode(encrypt_decrypt($json,"d"),true);
         $kd_poli    = validTeks(isset($json['kd_poli'])?$json['kd_poli']:NULL);
         $tanggal    = validTeks(isset($json['tanggal'])?$json['tanggal']:NULL);

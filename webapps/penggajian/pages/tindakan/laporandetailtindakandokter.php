@@ -42,7 +42,7 @@
         $hasil     = bukaquery($_sql);
         $jumlah    = mysqli_num_rows($hasil);
 	$ttljm     = 0;
-        if(mysqli_num_rows($hasil)!=0) {
+        if($jumlah!=0) {
             echo "<table width='100%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                     <caption><h1 class=title><font color='999999'>Laporan Tindakan Dokter ".$nik." ".$nama." Tahun ".$tahun." Bulan ".$bulan."</font></h1><br></caption>
                     <tr class='head'>

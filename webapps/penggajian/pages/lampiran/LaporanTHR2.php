@@ -24,7 +24,7 @@
     <body>
 	
    <?php
-        $cari    = trim(isset($_GET['iyem']))?trim($_GET['iyem']):NULL;
+        $cari    = isset($_GET['iyem'])?trim($_GET['iyem']):NULL;
         $cari    = json_decode(encrypt_decrypt($cari,"d"),true);
         $keyword = "";
         if (isset($cari["usere"])) {
@@ -125,7 +125,7 @@
 
                         if(($status=="FT")||($status=="T")||($status=="CPT")||($status=="CK")||($status=="CT")){
                             $_sqlgp    = "SELECT `gapok1`, `kenaikan`, `maksimal`
-                                        from pendidikan  where tingkat like '%".$pendidikan."%' order by gapok1 desc limit 1 ";
+                                        from pendidikan  where tingkat='".$pendidikan."' ";
                             $barisgp = getBarisCache($_sqlgp);
                             $gapokgp    = 0;
                             @$gapok1    = $barisgp["gapok1"];
@@ -143,7 +143,7 @@
                             }
                         }else if($status=="PT"){
                             $_sqlgp    = "SELECT `gapok1`, `kenaikan`, `maksimal`
-                                        from pendidikan  where tingkat like '%".$pendidikan."%' order by gapok1 desc limit 1 ";
+                                        from pendidikan  where tingkat='".$pendidikan."' ";
                             $barisgp = getBarisCache($_sqlgp);
                             $gapokgp    = 0;
                             @$gapok1    = $barisgp["gapok1"];

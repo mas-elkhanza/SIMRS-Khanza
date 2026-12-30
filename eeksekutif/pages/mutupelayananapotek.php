@@ -15,12 +15,12 @@
     $blncariapt2 = $blnsekarang;
     $tglcariapt2 = $tglsekarang;
     if(isset($_POST["BtnCari"])){
-        $thncariapt  = validTeks(trim(isset($_POST['tgl_cari_apt']))?substr($_POST['tgl_cari_apt'],6,4):$thnsekarang);
-        $blncariapt  = validTeks(trim(isset($_POST['tgl_cari_apt']))?substr($_POST['tgl_cari_apt'],3,2):$blnsekarang);
-        $tglcariapt  = validTeks(trim(isset($_POST['tgl_cari_apt']))?substr($_POST['tgl_cari_apt'],0,2):$tglsekarang);
-        $thncariapt2 = validTeks(trim(isset($_POST['tgl_cari_apt2']))?substr($_POST['tgl_cari_apt2'],6,4):$thnsekarang);
-        $blncariapt2 = validTeks(trim(isset($_POST['tgl_cari_apt2']))?substr($_POST['tgl_cari_apt2'],3,2):$blnsekarang);
-        $tglcariapt2 = validTeks(trim(isset($_POST['tgl_cari_apt2']))?substr($_POST['tgl_cari_apt2'],0,2):$tglsekarang);
+        $thncariapt  = validTeks(isset($_POST['tgl_cari_apt'])?substr($_POST['tgl_cari_apt'],6,4):$thnsekarang);
+        $blncariapt  = validTeks(isset($_POST['tgl_cari_apt'])?substr($_POST['tgl_cari_apt'],3,2):$blnsekarang);
+        $tglcariapt  = validTeks(isset($_POST['tgl_cari_apt'])?substr($_POST['tgl_cari_apt'],0,2):$tglsekarang);
+        $thncariapt2 = validTeks(isset($_POST['tgl_cari_apt2'])?substr($_POST['tgl_cari_apt2'],6,4):$thnsekarang);
+        $blncariapt2 = validTeks(isset($_POST['tgl_cari_apt2'])?substr($_POST['tgl_cari_apt2'],3,2):$blnsekarang);
+        $tglcariapt2 = validTeks(isset($_POST['tgl_cari_apt2'])?substr($_POST['tgl_cari_apt2'],0,2):$tglsekarang);
     }
 ?>
 <link href="plugins/bootstrap-datepicker/css/bootstrap-datepicker.min.css" rel="stylesheet" />

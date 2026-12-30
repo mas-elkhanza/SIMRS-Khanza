@@ -13,7 +13,7 @@
         <form name="frm_pendidikan" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
                 $action      = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $tingkat     = validTeks(str_replace("_"," ",isset($_GET['tingkat']))?str_replace("_"," ",$_GET['tingkat']):NULL);
+                $tingkat     = validTeks(isset($_GET['tingkat'])?str_replace("_"," ",$_GET['tingkat']):NULL);
                 $tingkatx    = "";
                 if($action == "TAMBAH"){
                     $indek        = "";

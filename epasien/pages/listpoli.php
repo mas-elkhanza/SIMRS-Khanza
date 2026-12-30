@@ -32,7 +32,7 @@
                                    <th width="25%"><center>Registrasi Pasien Lama</center></th>
                                </tr>
                                <?php 
-                                  $poli      = trim(isset($_POST['poli']))?trim($_POST['poli']):NULL;
+                                  $poli      = isset($_POST['poli'])?trim($_POST['poli']):NULL;
                                   $poli      = cleankar($poli);
                                   if(strlen($poli)>20){
                                         header('Location: https://www.google.com');

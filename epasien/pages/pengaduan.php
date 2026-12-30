@@ -11,7 +11,7 @@
     if(!isset($_SESSION["ses_pasien"])){
         exit();
     }
-    $pesan      = trim(isset($_POST['pesan']))?trim($_POST['pesan']):NULL;
+    $pesan      = isset($_POST['pesan'])?trim($_POST['pesan']):NULL;
     $pesan      = cleankar2($pesan);
     $sekarang   = date("Y-m-d");
     $max        = getOne("select ifnull(MAX(CONVERT(RIGHT(id,6),signed)),0)+1 from pengaduan where id like '".str_replace("-","",$sekarang)."%'");

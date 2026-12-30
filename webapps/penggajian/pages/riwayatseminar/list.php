@@ -4,7 +4,7 @@
     }
     
     $action   = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-    $keyword  = str_replace("_"," ",isset($_GET['keyword']))?str_replace("_"," ",$_GET['keyword']):NULL;
+    $keyword  = isset($_GET['keyword'])?str_replace("_"," ",$_GET['keyword']):NULL;
     $keyword  = validTeks($keyword);
     echo "<input type=hidden name=keyword value=$keyword><input type=hidden name=action value=$action>";
 ?>
@@ -13,7 +13,7 @@
         $_sql   = "SELECT pegawai.id,pegawai.nik,pegawai.nama,pegawai.departemen,pegawai.bidang FROM pegawai where pegawai.stts_aktif='AKTIF' and (pegawai.nik like '%".$keyword."%' or pegawai.nama like '%".$keyword."%') order by pegawai.id ASC ";
         $hasil  = bukaquery($_sql);
         $jumlah = mysqli_num_rows($hasil);
-        if(mysqli_num_rows($hasil)!=0) {
+        if($jumlah!=0) {
             echo "<table width='99.8%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                     <tr class='head2'>
                         <td width='5%'><div align='center'>Proses</div></td>

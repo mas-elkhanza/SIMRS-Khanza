@@ -16,14 +16,14 @@
             <div style="width: 100%; height: 91%; overflow: auto;">
             <?php
 
-                $keyword= trim(isset($_POST['keyword']))?trim($_POST['keyword']):NULL;   
+                $keyword= isset($_POST['keyword'])?trim($_POST['keyword']):NULL;   
                 $keyword= validTeks4($keyword,25);
 
                 $_sql = "SELECT pasien.no_rkm_medis,pasien.nm_pasien,pasien.jk,pasien.tgl_lahir,pasien.nm_ibu from pasien where pasien.no_rkm_medis like '%".$keyword."%' or 
                                pasien.nm_pasien like '%".$keyword."%' or pasien.tgl_lahir like '%".$keyword."%' or pasien.nm_ibu like '%".$keyword."%' order by pasien.no_rkm_medis DESC limit 1000";
                 $hasil=bukaquery($_sql);
                 $jumlah=mysqli_num_rows($hasil);
-                if(mysqli_num_rows($hasil)!=0) {
+                if($jumlah!=0) {
                     echo "<table width='100%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                             <tr class='head2'>
                                 <td width='5%'><div align='center'>Proses</div></td>

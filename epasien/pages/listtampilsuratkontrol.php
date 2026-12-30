@@ -3,7 +3,7 @@
         exit(header("Location:../index.php"));
     }
     
-    $token      = trim(isset($_GET['iyem']))?trim($_GET['iyem']):NULL;
+    $token      = isset($_GET['iyem'])?trim($_GET['iyem']):NULL;
     $token      = json_decode(encrypt_decrypt($token,"d"),true); 
     if (isset($token["noantrian"])) {
         $noantrian  = cleankar2($token["noantrian"]);

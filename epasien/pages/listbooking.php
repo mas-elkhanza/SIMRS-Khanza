@@ -25,9 +25,9 @@
               </section>";
         JSRedirect2("index.php?act=CekBooking",4);
     }else if (isset($btnCekBooking)) {
-        $nohp               = trim(isset($_POST['nohp']))?trim($_POST['nohp']):NULL;
+        $nohp               = isset($_POST['nohp'])?trim($_POST['nohp']):NULL;
         $nohp               = cleankar($nohp);
-        $nobooking          = trim(isset($_POST['nobooking']))?trim($_POST['nobooking']):NULL;
+        $nobooking          = isset($_POST['nobooking'])?trim($_POST['nobooking']):NULL;
         $nobooking          = cleankar($nobooking);
         if(strlen($nobooking)>20){
             header('Location: https://www.google.com');

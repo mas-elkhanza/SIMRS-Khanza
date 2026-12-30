@@ -21,7 +21,7 @@
     <body bgcolor='#ffffff'>
 
     <?php
-        $norawat      = trim(isset($_GET['iyem']))?trim($_GET['iyem']):NULL;
+        $norawat      = isset($_GET['iyem'])?trim($_GET['iyem']):NULL;
         $norawat      = json_decode(encrypt_decrypt($norawat,"d"),true); 
         $no_rawat     = validTeks4(isset($norawat["no_rawat"])?$norawat["no_rawat"]:"",20);
         if (($no_rawat!="")&&isset($_SESSION['ses_vedika'])&&(getOne("select count(reg_periksa.no_rawat) from reg_periksa where reg_periksa.no_rawat='$no_rawat' and reg_periksa.kd_pj='".validTeks4(encrypt_decrypt($_SESSION["carabayar"],"d"),3)."'")>0)) {

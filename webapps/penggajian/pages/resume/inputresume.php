@@ -18,7 +18,7 @@
         <form name="frm_pelatihan" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
                 $action             = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $pendapatan_resume  = validangka(str_replace("_"," ",isset($_GET['pendapatan_resume']))?str_replace("_"," ",$_GET['pendapatan_resume']):NULL);
+                $pendapatan_resume  = validangka(isset($_GET['pendapatan_resume'])?str_replace("_"," ",$_GET['pendapatan_resume']):NULL);
                 if($action != "UBAH"){
                     $persen_rs         = "";
 		    $bagian_rs         = "";
