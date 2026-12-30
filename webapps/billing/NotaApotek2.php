@@ -17,8 +17,8 @@
             if((USERHYBRIDWEB===$usere)&&(cekPassHybrid($passwordte))){
                 $nonota    = validTeks4(str_replace("_"," ",(isset($_GET['nonota'])?$_GET['nonota']:"")),20); 
 
-                $_sql      = "SELECT penjualan.tgl_jual,penjualan.nip,penjualan.no_rkm_medis,penjualan.nm_pasien,penjualan.keterangan,penjualan.ongkir,penjualan.ppn,penjualan.nama_bayar from penjualan where penjualan.nota_jual='$nonota'";            
-                $hasil     = mysqli_fetch_array(bukaquery($_sql));
+                // F-09 (#194): prepared statement untuk lookup nota.
+                $hasil     = fetchSiap("SELECT penjualan.tgl_jual,penjualan.nip,penjualan.no_rkm_medis,penjualan.nm_pasien,penjualan.keterangan,penjualan.ongkir,penjualan.ppn,penjualan.nama_bayar from penjualan where penjualan.nota_jual=?", "s", $nonota);
                 if(!$hasil){
                     $hasil = array_fill_keys(array("keterangan","nama_bayar","nip","nm_pasien","no_rkm_medis","ongkir","ppn","tgl_jual"),"");
                 }
