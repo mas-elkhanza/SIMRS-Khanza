@@ -9,7 +9,9 @@
     $hasil         = bukaquery2($_sql);
     while ($data = mysqli_fetch_array($hasil)){
         $nopernyataan = $data['no_pernyataan'];
+    $_SESSION["store_nopernyataan"]=$nopernyataan;
         $norawat      = $data['no_rawat'];
+    $_SESSION["store_norawat"]=$norawat;
     }
 
     $no_rkm_medis = "";

@@ -23,7 +23,7 @@
     }
     $fileName       = namaFileAcak("jpeg");
     $file           = $folderPath . $fileName;
-    $kdpj           = validTeks4((isset($_POST['kdpj'])?$_POST['kdpj']:(isset($_SESSION['kdpj'])?$_SESSION['kdpj']:"")),3);
+    $kdpj           = validTeks4((isset($_SESSION['kdpj'])?$_SESSION['kdpj']:""),3);
     $datalama       = mysqli_fetch_array(bukaquery("select penjab_dokumen_kerjasama.photo from penjab_dokumen_kerjasama where penjab_dokumen_kerjasama.kd_pj='$kdpj'"));
     if(!$datalama){
         exit("<center><br><br><font face='tahoma' size='4' color='#545454'>Data tidak ditemukan, silahkan ulangi ..!!</font></center>");

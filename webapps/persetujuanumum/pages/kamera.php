@@ -11,7 +11,9 @@
     $hasil        = bukaquery2($_sql);
     while ($data = mysqli_fetch_array ($hasil)){
         $nosurat  = $data['no_surat'];
+    $_SESSION["store_nosurat"]=$nosurat;
         $norawat  = $data['no_rawat'];
+    $_SESSION["store_norawat"]=$norawat;
     }
     
     $no_rkm_medis = "";

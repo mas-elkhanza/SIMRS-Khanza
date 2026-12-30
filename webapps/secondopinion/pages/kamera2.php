@@ -9,6 +9,7 @@
     if (isset($cari["usere"])) {
         if(($cari["usere"]===USERHYBRIDWEB)&&cekPassHybrid($cari["passwordte"])){
             $nopernyataan=validTeks4((isset($cari['nopernyataan'])?$cari['nopernyataan']:""),20);
+    $_SESSION["store_nopernyataan"]=$nopernyataan;
         }else{
             exit(header("Location:../index.php"));
         }

@@ -20,7 +20,7 @@
     }
     $fileName       = namaFileAcak("jpeg");
     $file           = $folderPath . $fileName;
-    $nofaktur       = validTeks((isset($_POST['nofaktur'])?$_POST['nofaktur']:(isset($_SESSION['nofaktur'])?$_SESSION['nofaktur']:"")));
+    $nofaktur       = validTeks((isset($_SESSION['nofaktur'])?$_SESSION['nofaktur']:""));
     $datalama       = mysqli_fetch_array(bukaquery("select inventaris_bukti_pemesanan.photo from inventaris_bukti_pemesanan where inventaris_bukti_pemesanan.no_faktur='$nofaktur'"));
     if(!$datalama){
         exit("<center><br><br><font face='tahoma' size='4' color='#545454'>Data tidak ditemukan, silahkan ulangi ..!!</font></center>");

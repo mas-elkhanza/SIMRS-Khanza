@@ -10,7 +10,7 @@
     if(!isset($_SESSION['ses_admin_persetujuanumum'])){
         exit(header("Location:../index.php"));
     }
-    $nosurat           = validTeks4((isset($_POST["nosurat"])?$_POST["nosurat"]:""),20);
+    $nosurat           = validTeks4((isset($_SESSION["store_nosurat"])?$_SESSION["store_nosurat"]:""),20);
     $pengobatan_kepada = validTeks4((isset($_POST["pengobatan_kepada"])?$_POST["pengobatan_kepada"]:""),20);
     $nilai_kepercayaan = validTeks4((isset($_POST["nilai_kepercayaan"])?$_POST["nilai_kepercayaan"]:""),50);
 

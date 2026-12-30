@@ -12,6 +12,7 @@
         $dataAntrian = mysqli_fetch_assoc($antrian);
         if ($dataAntrian) {
             $no_surat = isset($dataAntrian['no_surat']) ? trim($dataAntrian['no_surat']) : "";
+    $_SESSION["store_no_surat"]=$no_surat;
             $no_rawat = isset($dataAntrian['no_rawat']) ? trim($dataAntrian['no_rawat']) : "";
         }
     }
