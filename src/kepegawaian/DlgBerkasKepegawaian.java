@@ -73,9 +73,14 @@ public final class DlgBerkasKepegawaian extends javax.swing.JDialog {
     /** Creates new form DlgLhtBiaya
      * @param parent
      * @param modal */
+    private String hosthybridweb="",portweb="",hybridweb="";
+
     public DlgBerkasKepegawaian(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        hosthybridweb=koneksiDB.HOSTHYBRIDWEB();
+        portweb=koneksiDB.PORTWEB();
+        hybridweb=koneksiDB.HYBRIDWEB();
         this.setLocation(8,1);
         setSize(885,674);
         
@@ -248,12 +253,12 @@ public final class DlgBerkasKepegawaian extends javax.swing.JDialog {
                     public void changed(ObservableValue ov, Worker.State oldState, Worker.State newState) {
                         if (newState == Worker.State.SUCCEEDED) {
                             try {
-                                if(we.getLocation().replaceAll("http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/","").contains("penggajian/pages")){
+                                if(we.getLocation().replaceAll("http://"+hosthybridweb+":"+portweb+"/"+hybridweb+"/","").contains("penggajian/pages")){
                                     setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-                                    Valid.panggilUrl(we.getLocation().replaceAll("http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/","").replaceAll("http://"+koneksiDB.HOSTHYBRIDWEB()+"/"+koneksiDB.HYBRIDWEB()+"/",""));
+                                    Valid.panggilUrl(we.getLocation().replaceAll("http://"+hosthybridweb+":"+portweb+"/"+hybridweb+"/","").replaceAll("http://"+hosthybridweb+"/"+hybridweb+"/",""));
                                     we.executeScript("history.back()");
                                     setCursor(Cursor.getDefaultCursor());
-                                }else if(we.getLocation().replaceAll("http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/","").contains("Keluar")){
+                                }else if(we.getLocation().replaceAll("http://"+hosthybridweb+":"+portweb+"/"+hybridweb+"/","").contains("Keluar")){
                                     dispose();    
                                 }
                             } catch (Exception ex) {
@@ -776,7 +781,7 @@ public final class DlgBerkasKepegawaian extends javax.swing.JDialog {
             case 0:
                 if(!TKd.getText().equals("")){
                     try {
-                        runBackground(() ->loadURL("http://" +koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/"+"penggajian/index.php?act=DetailBerkasPegawai&action=TAMBAH&nik="+TKd.getText().replaceAll(" ","_")+"&kategori="+CmbKategori.getSelectedItem().toString().replaceAll(" ","_")+"&keyword="+TCari.getText().replaceAll(" ","_")));
+                        runBackground(() ->loadURL("http://" +hosthybridweb+":"+portweb+"/"+hybridweb+"/"+"penggajian/index.php?act=DetailBerkasPegawai&action=TAMBAH&nik="+TKd.getText().replaceAll(" ","_")+"&kategori="+CmbKategori.getSelectedItem().toString().replaceAll(" ","_")+"&keyword="+TCari.getText().replaceAll(" ","_")));
                     } catch (Exception ex) {
                         System.out.println("Notifikasi : "+ex);
                     }
@@ -828,7 +833,7 @@ public final class DlgBerkasKepegawaian extends javax.swing.JDialog {
                         JenjangJabatan.setText(Sequel.cariIsi("select nama from jnj_jabatan where kode=?",pegawai.tbKamar.getValueAt(pegawai.tbKamar.getSelectedRow(),4).toString()));
 
                         try {
-                            runBackground(() ->loadURL("http://" +koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/"+"penggajian/loginberkaspegawai.php?act=login&usere="+koneksiDB.USERHYBRIDWEB()+"&passwordte="+koneksiDB.PASHYBRIDWEB()+"&nik="+TKd.getText().replaceAll(" ","_")+"&kategori="+CmbKategori.getSelectedItem().toString().replaceAll(" ","_")+""));
+                            runBackground(() ->loadURL("http://" +hosthybridweb+":"+portweb+"/"+hybridweb+"/"+"penggajian/loginberkaspegawai.php?act=login&usere="+koneksiDB.USERHYBRIDWEB()+"&passwordte="+koneksiDB.PASHYBRIDWEB()+"&nik="+TKd.getText().replaceAll(" ","_")+"&kategori="+CmbKategori.getSelectedItem().toString().replaceAll(" ","_")+""));
                         } catch (Exception ex) {
                             System.out.println("Notifikasi : "+ex);
                         }
@@ -909,7 +914,7 @@ public final class DlgBerkasKepegawaian extends javax.swing.JDialog {
     private void CmbKategoriItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_CmbKategoriItemStateChanged
         if(!TKd.getText().equals("")){
             try {
-                runBackground(() ->loadURL("http://" +koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/"+"penggajian/loginberkaspegawai.php?act=login&usere="+koneksiDB.USERHYBRIDWEB()+"&passwordte="+koneksiDB.PASHYBRIDWEB()+"&nik="+TKd.getText().replaceAll(" ","_")+"&kategori="+CmbKategori.getSelectedItem().toString().replaceAll(" ","_")+""));
+                runBackground(() ->loadURL("http://" +hosthybridweb+":"+portweb+"/"+hybridweb+"/"+"penggajian/loginberkaspegawai.php?act=login&usere="+koneksiDB.USERHYBRIDWEB()+"&passwordte="+koneksiDB.PASHYBRIDWEB()+"&nik="+TKd.getText().replaceAll(" ","_")+"&kategori="+CmbKategori.getSelectedItem().toString().replaceAll(" ","_")+""));
             } catch (Exception ex) {
                 System.out.println("Notifikasi : "+ex);
             }
@@ -1076,7 +1081,7 @@ public final class DlgBerkasKepegawaian extends javax.swing.JDialog {
                             htmlContent.append("<tr class='isi'>").
                                             append("<td valign='middle' align='center'>").append(i2).append("</td>").
                                             append("<td valign='middle' align='center'>").append(rs2.getString("tgl_uploud")).append("</td>").
-                                            append("<td valign='middle'><a href='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/penggajian/").append(rs2.getString("berkas")).append("'>").append(rs2.getString("nama_berkas")).append("</a></td>").
+                                            append("<td valign='middle'><a href='http://").append(hosthybridweb).append(":").append(portweb).append("/").append(hybridweb).append("/penggajian/").append(rs2.getString("berkas")).append("'>").append(rs2.getString("nama_berkas")).append("</a></td>").
                                         append("</tr>");
                             i2++;
                         }
@@ -1190,7 +1195,7 @@ public final class DlgBerkasKepegawaian extends javax.swing.JDialog {
                             htmlContent.append("<tr class='isi'>").
                                             append("<td valign='middle' align='center'>").append(i2).append("</td>").
                                             append("<td valign='middle' align='center'>").append(rs2.getString("tgl_uploud")).append("</td>").
-                                            append("<td valign='middle'><a href='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/penggajian/").append(rs2.getString("berkas")).append("'>").append(rs2.getString("nama_berkas")).append("</a></td>").
+                                            append("<td valign='middle'><a href='http://").append(hosthybridweb).append(":").append(portweb).append("/").append(hybridweb).append("/penggajian/").append(rs2.getString("berkas")).append("'>").append(rs2.getString("nama_berkas")).append("</a></td>").
                                         append("</tr>");
                             i2++;
                         }
@@ -1304,7 +1309,7 @@ public final class DlgBerkasKepegawaian extends javax.swing.JDialog {
                             htmlContent.append("<tr class='isi'>").
                                             append("<td valign='middle' align='center'>").append(i2).append("</td>").
                                             append("<td valign='middle' align='center'>").append(rs2.getString("tgl_uploud")).append("</td>").
-                                            append("<td valign='middle'><a href='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/penggajian/").append(rs2.getString("berkas")).append("'>").append(rs2.getString("nama_berkas")).append("</a></td>").
+                                            append("<td valign='middle'><a href='http://").append(hosthybridweb).append(":").append(portweb).append("/").append(hybridweb).append("/penggajian/").append(rs2.getString("berkas")).append("'>").append(rs2.getString("nama_berkas")).append("</a></td>").
                                         append("</tr>");
                             i2++;
                         }
@@ -1418,7 +1423,7 @@ public final class DlgBerkasKepegawaian extends javax.swing.JDialog {
                             htmlContent.append("<tr class='isi'>").
                                             append("<td valign='middle' align='center'>").append(i2).append("</td>").
                                             append("<td valign='middle' align='center'>").append(rs2.getString("tgl_uploud")).append("</td>").
-                                            append("<td valign='middle'><a href='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/penggajian/").append(rs2.getString("berkas")).append("'>").append(rs2.getString("nama_berkas")).append("</a></td>").
+                                            append("<td valign='middle'><a href='http://").append(hosthybridweb).append(":").append(portweb).append("/").append(hybridweb).append("/penggajian/").append(rs2.getString("berkas")).append("'>").append(rs2.getString("nama_berkas")).append("</a></td>").
                                         append("</tr>");
                             i2++;
                         }
@@ -1532,7 +1537,7 @@ public final class DlgBerkasKepegawaian extends javax.swing.JDialog {
                             htmlContent.append("<tr class='isi'>").
                                             append("<td valign='middle' align='center'>").append(i2).append("</td>").
                                             append("<td valign='middle' align='center'>").append(rs2.getString("tgl_uploud")).append("</td>").
-                                            append("<td valign='middle'><a href='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/penggajian/").append(rs2.getString("berkas")).append("'>").append(rs2.getString("nama_berkas")).append("</a></td>").
+                                            append("<td valign='middle'><a href='http://").append(hosthybridweb).append(":").append(portweb).append("/").append(hybridweb).append("/penggajian/").append(rs2.getString("berkas")).append("'>").append(rs2.getString("nama_berkas")).append("</a></td>").
                                         append("</tr>");
                             i2++;
                         }

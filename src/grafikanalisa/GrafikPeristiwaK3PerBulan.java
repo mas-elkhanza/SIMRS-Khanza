@@ -571,15 +571,17 @@ public class GrafikPeristiwaK3PerBulan extends javax.swing.JDialog {
                         param.put("emailrs",akses.getemailrs());   
                         param.put("periode","Periode "+Tanggal1.getSelectedItem()+" s.d. "+Tanggal2.getSelectedItem());  
                         param.put("logo",Sequel.cariGambar("select setting.logo from setting"));  
-                        Sequel.queryu("delete from temporary_grafik");
+                        StringBuilder iyemcetak = new StringBuilder();
                         for(int r=0;r<tabMode.getRowCount();r++){ 
-                                Sequel.menyimpan("temporary_grafik","'0','"+
-                                                tabMode.getValueAt(r,0).toString()+"','"+
-                                                tabMode.getValueAt(r,1).toString()+"','"+
-                                                tabMode.getValueAt(r,2).toString()+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","Rekap Nota Pembayaran");
+                                iyemcetak.append("{").
+                                                append("\"temp1\":\"").append(Valid.teksJson(tabMode.getValueAt(r,0).toString())).append("\",").
+                                                append("\"temp2\":\"").append(Valid.teksJson(tabMode.getValueAt(r,1).toString())).append("\",").
+                                                append("\"temp3\":\"").append(Valid.teksJson(tabMode.getValueAt(r,2).toString())).append("\"").
+                                            append("},");
                         }
                
-                        Valid.MyReport("rptPeristiwaK3Perbulan.jasper","report","::[ Laporan Jumlah Peristiwa K3 Per Bulan ]::",param);
+                        Valid.MyReportjson("rptPeristiwaK3Perbulan.jasper","report","::[ Laporan Jumlah Peristiwa K3 Per Bulan ]::",iyemcetak,param);
+                        iyemcetak=null;
                         break;
                 }
             }catch(Exception e){

@@ -124,7 +124,7 @@ public final class DlgCariSatuan extends javax.swing.JDialog {
         Scroll.setName("Scroll"); // NOI18N
         Scroll.setOpaque(true);
 
-        tbKamar.setAutoCreateRowSorter(false);
+        tbKamar.setAutoCreateRowSorter(true);
         tbKamar.setToolTipText("Silahkan klik untuk memilih data yang mau diedit ataupun dihapus");
         tbKamar.setName("tbKamar"); // NOI18N
         tbKamar.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -147,7 +147,7 @@ public final class DlgCariSatuan extends javax.swing.JDialog {
 
         label9.setText("Key Word :");
         label9.setName("label9"); // NOI18N
-        label9.setPreferredSize(new java.awt.Dimension(68, 23));
+        label9.setPreferredSize(new java.awt.Dimension(65, 23));
         panelisi3.add(label9);
 
         TCari.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N

@@ -122,28 +122,6 @@ public final class PCareCekReferensiTindakan extends javax.swing.JDialog {
          
         diagnosa.setDocument(new batasInput((byte)100).getKata(diagnosa));
         
-        if(koneksiDB.CARICEPAT().equals("aktif")){
-            diagnosa.getDocument().addDocumentListener(new javax.swing.event.DocumentListener(){
-                @Override
-                public void insertUpdate(DocumentEvent e) {
-                    if(diagnosa.getText().length()>2){
-                        tampil(Jenis.getSelectedItem().toString().substring(0,2),diagnosa.getText());
-                    }
-                }
-                @Override
-                public void removeUpdate(DocumentEvent e) {
-                    if(diagnosa.getText().length()>2){
-                        tampil(Jenis.getSelectedItem().toString().substring(0,2),diagnosa.getText());
-                    }
-                }
-                @Override
-                public void changedUpdate(DocumentEvent e) {
-                    if(diagnosa.getText().length()>2){
-                        tampil(Jenis.getSelectedItem().toString().substring(0,2),diagnosa.getText());
-                    }
-                }
-            });
-        } 
         
         try {
             try (FileInputStream fisx = new FileInputStream("setting/database.xml")) { prop.loadFromXML(fisx); }  
@@ -186,6 +164,11 @@ public final class PCareCekReferensiTindakan extends javax.swing.JDialog {
         setIconImages(null);
         setUndecorated(true);
         setResizable(false);
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            public void windowOpened(java.awt.event.WindowEvent evt) {
+                formWindowOpened(evt);
+            }
+        });
 
         internalFrame1.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "::[ Pencarian Data Referensi Tindakan PCare ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50,50,50))); // NOI18N
         internalFrame1.setName("internalFrame1"); // NOI18N
@@ -286,6 +269,31 @@ public final class PCareCekReferensiTindakan extends javax.swing.JDialog {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
+        if(koneksiDB.CARICEPAT().equals("aktif")){
+            diagnosa.getDocument().addDocumentListener(new javax.swing.event.DocumentListener(){
+                @Override
+                public void insertUpdate(DocumentEvent e) {
+                    if(diagnosa.getText().length()>2){
+                        tampil(Jenis.getSelectedItem().toString().substring(0,2),diagnosa.getText());
+                    }
+                }
+                @Override
+                public void removeUpdate(DocumentEvent e) {
+                    if(diagnosa.getText().length()>2){
+                        tampil(Jenis.getSelectedItem().toString().substring(0,2),diagnosa.getText());
+                    }
+                }
+                @Override
+                public void changedUpdate(DocumentEvent e) {
+                    if(diagnosa.getText().length()>2){
+                        tampil(Jenis.getSelectedItem().toString().substring(0,2),diagnosa.getText());
+                    }
+                }
+            });
+        } 
+    }//GEN-LAST:event_formWindowOpened
 
     private void BtnKeluarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnKeluarActionPerformed
         dispose();
@@ -470,14 +478,15 @@ public final class PCareCekReferensiTindakan extends javax.swing.JDialog {
                         break;
                     case "Laporan 5 (Jasper)":
                         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-                        Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
+                        StringBuilder iyemcetak = new StringBuilder();
                         int row=tabMode.getRowCount();
                         for(int r=0;r<row;r++){
-                            Sequel.menyimpan("temporary","'0','"+
-                                            tabMode.getValueAt(r,0).toString()+"','"+
-                                            tabMode.getValueAt(r,1).toString()+"','"+
-                                            tabMode.getValueAt(r,2).toString()+"','"+
-                                            Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(r,3).toString()))+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Rekap Harian Pengadaan Ipsrs");
+                            iyemcetak.append("{").
+                                            append("\"temp1\":\"").append(Valid.teksJson(tabMode.getValueAt(r,0).toString())).append("\",").
+                                            append("\"temp2\":\"").append(Valid.teksJson(tabMode.getValueAt(r,1).toString())).append("\",").
+                                            append("\"temp3\":\"").append(Valid.teksJson(tabMode.getValueAt(r,2).toString())).append("\",").
+                                            append("\"temp4\":\"").append(Valid.teksJson(Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(r,3).toString())))).append("\"").
+                                        append("},");
                         }
 
                         Map<String, Object> param = new HashMap<>();
@@ -489,7 +498,8 @@ public final class PCareCekReferensiTindakan extends javax.swing.JDialog {
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
                         param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-                        Valid.MyReportqry("rptCariPCAREReferensiTindakan.jasper","report","[ Pencarian Referensi Tindakan ]","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
+                        Valid.MyReportjson("rptCariPCAREReferensiTindakan.jasper","report","[ Pencarian Referensi Tindakan ]",iyemcetak,param);
+                        iyemcetak=null;
                         this.setCursor(Cursor.getDefaultCursor());
                         break;
                 }

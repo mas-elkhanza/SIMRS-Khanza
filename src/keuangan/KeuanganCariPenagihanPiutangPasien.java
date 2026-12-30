@@ -1101,24 +1101,35 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
 
                     case "Laporan 5 (Jasper)":
                         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-                        Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
+                        StringBuilder iyemcetak = new StringBuilder();
 
                         int row=tabMode.getRowCount();
                         for(i=0;i<row;i++){
-                            Sequel.menyimpan("temporary","'"+i+"','"+
-                                            tabMode.getValueAt(i,0).toString()+"','"+
-                                            tabMode.getValueAt(i,1).toString()+"','"+
-                                            tabMode.getValueAt(i,2).toString()+"','"+
-                                            tabMode.getValueAt(i,3).toString()+"','"+
-                                            tabMode.getValueAt(i,4).toString()+"','"+
-                                            tabMode.getValueAt(i,5).toString()+"','"+
-                                            tabMode.getValueAt(i,6).toString()+"','"+
-                                            tabMode.getValueAt(i,7).toString()+"','"+
-                                            tabMode.getValueAt(i,8).toString()+"','"+
-                                            tabMode.getValueAt(i,9).toString()+"','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Transaksi Penagihan Piutang Pasien");
+                            iyemcetak.append("{").
+                                            append("\"temp1\":\"").append(Valid.teksJson(tabMode.getValueAt(i,0).toString())).append("\",").
+                                            append("\"temp2\":\"").append(Valid.teksJson(tabMode.getValueAt(i,1).toString())).append("\",").
+                                            append("\"temp3\":\"").append(Valid.teksJson(tabMode.getValueAt(i,2).toString())).append("\",").
+                                            append("\"temp4\":\"").append(Valid.teksJson(tabMode.getValueAt(i,3).toString())).append("\",").
+                                            append("\"temp5\":\"").append(Valid.teksJson(tabMode.getValueAt(i,4).toString())).append("\",").
+                                            append("\"temp6\":\"").append(Valid.teksJson(tabMode.getValueAt(i,5).toString())).append("\",").
+                                            append("\"temp7\":\"").append(Valid.teksJson(tabMode.getValueAt(i,6).toString())).append("\",").
+                                            append("\"temp8\":\"").append(Valid.teksJson(tabMode.getValueAt(i,7).toString())).append("\",").
+                                            append("\"temp9\":\"").append(Valid.teksJson(tabMode.getValueAt(i,8).toString())).append("\",").
+                                            append("\"temp10\":\"").append(Valid.teksJson(tabMode.getValueAt(i,9).toString())).append("\"").
+                                        append("},");
                         }
-                        i++;
-                        Sequel.menyimpan("temporary","'"+i+"','Total Tagihan :','','','','','','','"+Valid.SetAngka(totaltagihan)+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Transaksi Penagihan Piutang Pasien");
+                        iyemcetak.append("{").
+                                        append("\"temp1\":\"Total Tagihan :\",").
+                                        append("\"temp2\":\"\",").
+                                        append("\"temp3\":\"\",").
+                                        append("\"temp4\":\"\",").
+                                        append("\"temp5\":\"\",").
+                                        append("\"temp6\":\"\",").
+                                        append("\"temp7\":\"\",").
+                                        append("\"temp8\":\"").append(Valid.teksJson(Valid.SetAngka(totaltagihan))).append("\",").
+                                        append("\"temp9\":\"\",").
+                                        append("\"temp10\":\"\"").
+                                    append("},");
                         Map<String, Object> param = new HashMap<>();
                         param.put("namars",akses.getnamars());
                         param.put("alamatrs",akses.getalamatrs());
@@ -1127,7 +1138,8 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
                         param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-                        Valid.MyReportqry("rptPenagihanPiutangPasien.jasper","report","::[ Data Penagihan Piutang Pasien ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
+                        Valid.MyReportjson("rptPenagihanPiutangPasien.jasper","report","::[ Data Penagihan Piutang Pasien ]::",iyemcetak,param);
+                        iyemcetak=null;
                         this.setCursor(Cursor.getDefaultCursor());
 
                         break;

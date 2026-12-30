@@ -511,11 +511,16 @@ public final class DlgPoliAsalPasienRanap extends javax.swing.JDialog {
                             param.put("periode",Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem());
                             param.put("tanggal",Tgl2.getDate());
                             param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-                            Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
+                            StringBuilder iyemcetak = new StringBuilder();
                             for(int r=0;r<tabMode.getRowCount();r++){
-                                Sequel.menyimpan("temporary","'"+r+"','"+tabMode.getValueAt(r,0).toString()+"','"+tabMode.getValueAt(r,1).toString()+"','"+tabMode.getValueAt(r,2).toString()+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Transaksi");
+                                iyemcetak.append("{").
+                                                append("\"temp1\":\"").append(Valid.teksJson(tabMode.getValueAt(r,0).toString())).append("\",").
+                                                append("\"temp2\":\"").append(Valid.teksJson(tabMode.getValueAt(r,1).toString())).append("\",").
+                                                append("\"temp3\":\"").append(Valid.teksJson(tabMode.getValueAt(r,2).toString())).append("\"").
+                                            append("},");
                             }
-                            Valid.MyReportqry("rptPoliAsalPasienRanap.jasper","report","::[ Laporan Poli Asal Pasien Ranap ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
+                            Valid.MyReportjson("rptPoliAsalPasienRanap.jasper","report","::[ Laporan Poli Asal Pasien Ranap ]::",iyemcetak,param);
+                            iyemcetak=null;
 
                             break;
                     }

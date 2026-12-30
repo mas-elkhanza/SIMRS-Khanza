@@ -453,7 +453,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         break;
                     case "Laporan 5 (Jasper)":
 
-                        Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
+                        StringBuilder iyemcetak = new StringBuilder();
                         int row=tabMode.getRowCount();
                         for(int r=0;r<row;r++){
                             stringjml="";
@@ -468,10 +468,11 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                             } catch (Exception e) {
                                 stringtotal="";
                             }
-                            Sequel.menyimpan("temporary","'"+r+"','"+
-                                            Objects.toString(tabMode.getValueAt(r,0),"")+"','"+
-                                            stringjml+"','"+
-                                            stringtotal+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Rekap Pemasukan Perpoli Dokter");
+                            iyemcetak.append("{").
+                                            append("\"temp1\":\"").append(Valid.teksJson(Objects.toString(tabMode.getValueAt(r,0),""))).append("\",").
+                                            append("\"temp2\":\"").append(Valid.teksJson(stringjml)).append("\",").
+                                            append("\"temp3\":\"").append(Valid.teksJson(stringtotal)).append("\"").
+                                        append("},");
                         }
 
                         Map<String, Object> param = new HashMap<>();
@@ -483,7 +484,8 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                             param.put("tanggal",Tgl1.getSelectedItem()+" SHIFT "+CmbStatus.getSelectedItem().toString().toUpperCase());
                             param.put("emailrs",akses.getemailrs());
                             param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-                        Valid.MyReportqry("rptPembayaranPerPoli.jasper","report","[ Pembayaran Per Bagian/Unit ]","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
+                        Valid.MyReportjson("rptPembayaranPerPoli.jasper","report","[ Pembayaran Per Bagian/Unit ]",iyemcetak,param);
+                        iyemcetak=null;
                         break;
                 }
             }catch(Exception e){

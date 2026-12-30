@@ -27,7 +27,7 @@
 
     <?php
        
-        $order=cleankar(isset($_GET['order']))?cleankar($_GET['order']):NULL;       
+        $order=isset($_GET['order'])?cleankar($_GET['order']):NULL;       
         if (empty($order)) $order=1;
         
         $urut="pegawai.nik asc";

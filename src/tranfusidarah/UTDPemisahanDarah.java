@@ -1294,22 +1294,24 @@ public class UTDPemisahanDarah extends javax.swing.JDialog {
                         break;
                     case "Laporan 5 (Jasper)":
                         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-                        Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
+                        StringBuilder iyemcetak = new StringBuilder();
                         jml=tabMode.getRowCount();
                         for(i=0;i<jml;i++){  
-                            Sequel.menyimpan("temporary","'"+i+"','"+
-                                            Objects.toString(tabMode.getValueAt(i,0),"")+"','"+
-                                            Objects.toString(tabMode.getValueAt(i,1),"")+"','"+
-                                            Objects.toString(tabMode.getValueAt(i,2),"")+"','"+
-                                            Objects.toString(tabMode.getValueAt(i,3),"")+"','"+
-                                            Objects.toString(tabMode.getValueAt(i,4),"")+"','"+
-                                            Objects.toString(tabMode.getValueAt(i,5),"")+"','"+
-                                            Objects.toString(tabMode.getValueAt(i,6),"")+"','"+
-                                            Objects.toString(tabMode.getValueAt(i,7),"")+"','"+
-                                            Objects.toString(tabMode.getValueAt(i,8),"")+"','"+
-                                            Objects.toString(tabMode.getValueAt(i,9),"")+"','"+
-                                            Objects.toString(tabMode.getValueAt(i,10),"")+"','"+
-                                            Objects.toString(tabMode.getValueAt(i,11),"")+"','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Transaksi Pembelian"); 
+                            iyemcetak.append("{").
+                                            append("\"temp1\":\"").append(Valid.teksJson(Objects.toString(tabMode.getValueAt(i,0),""))).append("\",").
+                                            append("\"temp2\":\"").append(Valid.teksJson(Objects.toString(tabMode.getValueAt(i,1),""))).append("\",").
+                                            append("\"temp3\":\"").append(Valid.teksJson(Objects.toString(tabMode.getValueAt(i,2),""))).append("\",").
+                                            append("\"temp4\":\"").append(Valid.teksJson(Objects.toString(tabMode.getValueAt(i,3),""))).append("\",").
+                                            append("\"temp5\":\"").append(Valid.teksJson(Objects.toString(tabMode.getValueAt(i,4),""))).append("\",").
+                                            append("\"temp6\":\"").append(Valid.teksJson(Objects.toString(tabMode.getValueAt(i,5),""))).append("\",").
+                                            append("\"temp7\":\"").append(Valid.teksJson(Objects.toString(tabMode.getValueAt(i,6),""))).append("\",").
+                                            append("\"temp8\":\"").append(Valid.teksJson(Objects.toString(tabMode.getValueAt(i,7),""))).append("\",").
+                                            append("\"temp9\":\"").append(Valid.teksJson(Objects.toString(tabMode.getValueAt(i,8),""))).append("\",").
+                                            append("\"temp10\":\"").append(Valid.teksJson(Objects.toString(tabMode.getValueAt(i,9),""))).append("\",").
+                                            append("\"temp11\":\"").append(Valid.teksJson(Objects.toString(tabMode.getValueAt(i,10),""))).append("\",").
+                                            append("\"temp12\":\"").append(Valid.teksJson(Objects.toString(tabMode.getValueAt(i,11),""))).append("\",").
+                                            append("\"temp13\":\"\"").
+                                        append("},");
                         }           
             
                         Map<String, Object> param = new HashMap<>();    
@@ -1320,7 +1322,8 @@ public class UTDPemisahanDarah extends javax.swing.JDialog {
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());   
                             param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
-                        Valid.MyReportqry("rptUTDPemisahanKomponen.jasper","report","::[ Data Pemisahan Komponen Darah ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
+                        Valid.MyReportjson("rptUTDPemisahanKomponen.jasper","report","::[ Data Pemisahan Komponen Darah ]::",iyemcetak,param);
+                        iyemcetak=null;
                         this.setCursor(Cursor.getDefaultCursor());
                         break;
                 }

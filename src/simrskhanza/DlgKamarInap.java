@@ -267,7 +267,7 @@ public class DlgKamarInap extends javax.swing.JDialog {
     private int i,row=0;
     private boolean ceksukses=false;
     private double hargakamar=0;
-    private String gabungkan="",norawatgabung="",kamaryangdigabung="",dokterranap="",bangsal="",namakamar="",umur="0",sttsumur="Th",order="order by bangsal.nm_bangsal,kamar_inap.tgl_masuk,kamar_inap.jam_masuk";
+    private String gabungkan="",norawatgabung="",kamaryangdigabung="",dokterranap="",bangsal="",kdbangsalkamar="",namakamar="",umur="0",sttsumur="Th",order="order by bangsal.nm_bangsal,kamar_inap.tgl_masuk,kamar_inap.jam_masuk";
 
     /** Creates new form DlgKamarInap
      * @param parent
@@ -6394,13 +6394,14 @@ public class DlgKamarInap extends javax.swing.JDialog {
                                             TCari.requestFocus();
                                         }else{
                                             akses.setform("DlgKamarInap");
-                                            bangsal=Sequel.cariIsi("select set_depo_ranap.kd_depo from set_depo_ranap where set_depo_ranap.kd_bangsal=?",Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText()));
+                                            kdbangsalkamar=Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText());
+                                            bangsal=Sequel.cariIsi("select set_depo_ranap.kd_depo from set_depo_ranap where set_depo_ranap.kd_bangsal=?",kdbangsalkamar);
                                             if(bangsal.equals("")){
                                                 if(lokasidepoutama.getDepoDefault().equals("")){
                                                     lokasidepoutama.SetLokasiDepoUtama();
                                                 }
                                                 if(lokasidepoutama.getAsalStok().equals("Gunakan Stok Bangsal")){
-                                                    akses.setkdbangsal(Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText()));
+                                                    akses.setkdbangsal(kdbangsalkamar);
                                                 }else{
                                                     akses.setkdbangsal(lokasidepoutama.getDepoDefault());
                                                 }
@@ -6432,13 +6433,14 @@ public class DlgKamarInap extends javax.swing.JDialog {
                                 TCari.requestFocus();
                             }else{
                                 akses.setform("DlgKamarInap");
-                                bangsal=Sequel.cariIsi("select set_depo_ranap.kd_depo from set_depo_ranap where set_depo_ranap.kd_bangsal=?",Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText()));
+                                kdbangsalkamar=Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText());
+                                bangsal=Sequel.cariIsi("select set_depo_ranap.kd_depo from set_depo_ranap where set_depo_ranap.kd_bangsal=?",kdbangsalkamar);
                                 if(bangsal.equals("")){
                                     if(lokasidepoutama.getDepoDefault().equals("")){
                                         lokasidepoutama.SetLokasiDepoUtama();
                                     }
                                     if(lokasidepoutama.getAsalStok().equals("Gunakan Stok Bangsal")){
-                                        akses.setkdbangsal(Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText()));
+                                        akses.setkdbangsal(kdbangsalkamar);
                                     }else{
                                         akses.setkdbangsal(lokasidepoutama.getDepoDefault());
                                     }
@@ -6496,13 +6498,14 @@ public class DlgKamarInap extends javax.swing.JDialog {
                                     rs2=psanak.executeQuery();
                                     if(rs2.next()){
                                         akses.setform("DlgKamarInap");
-                                        bangsal=Sequel.cariIsi("select set_depo_ranap.kd_depo from set_depo_ranap where set_depo_ranap.kd_bangsal=?",Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText()));
+                                        kdbangsalkamar=Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText());
+                                        bangsal=Sequel.cariIsi("select set_depo_ranap.kd_depo from set_depo_ranap where set_depo_ranap.kd_bangsal=?",kdbangsalkamar);
                                         if(bangsal.equals("")){
                                             if(lokasidepoutama.getDepoDefault().equals("")){
                                                 lokasidepoutama.SetLokasiDepoUtama();
                                             }
                                             if(lokasidepoutama.getAsalStok().equals("Gunakan Stok Bangsal")){
-                                                akses.setkdbangsal(Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText()));
+                                                akses.setkdbangsal(kdbangsalkamar);
                                             }else{
                                                 akses.setkdbangsal(lokasidepoutama.getDepoDefault());
                                             }
@@ -6535,13 +6538,14 @@ public class DlgKamarInap extends javax.swing.JDialog {
                             } 
                         }else{    
                             akses.setform("DlgKamarInap");
-                            bangsal=Sequel.cariIsi("select set_depo_ranap.kd_depo from set_depo_ranap where set_depo_ranap.kd_bangsal=?",Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText()));
+                            kdbangsalkamar=Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText());
+                            bangsal=Sequel.cariIsi("select set_depo_ranap.kd_depo from set_depo_ranap where set_depo_ranap.kd_bangsal=?",kdbangsalkamar);
                             if(bangsal.equals("")){
                                 if(lokasidepoutama.getDepoDefault().equals("")){
                                     lokasidepoutama.SetLokasiDepoUtama();
                                 }
                                 if(lokasidepoutama.getAsalStok().equals("Gunakan Stok Bangsal")){
-                                    akses.setkdbangsal(Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText()));
+                                    akses.setkdbangsal(kdbangsalkamar);
                                 }else{
                                     akses.setkdbangsal(lokasidepoutama.getDepoDefault());
                                 }
@@ -6643,13 +6647,14 @@ public class DlgKamarInap extends javax.swing.JDialog {
                                 psanak.setString(1,tbKamIn.getValueAt(tbKamIn.getSelectedRow()-1,0).toString());
                                 rs2=psanak.executeQuery();
                                 if(rs2.next()){
-                                      bangsal=Sequel.cariIsi("select set_depo_ranap.kd_depo from set_depo_ranap where set_depo_ranap.kd_bangsal=?",Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText()));
+                                      kdbangsalkamar=Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText());
+                                      bangsal=Sequel.cariIsi("select set_depo_ranap.kd_depo from set_depo_ranap where set_depo_ranap.kd_bangsal=?",kdbangsalkamar);
                                       if(bangsal.equals("")){
                                             if(lokasidepoutama.getDepoDefault().equals("")){
                                                 lokasidepoutama.SetLokasiDepoUtama();
                                             }
                                             if(lokasidepoutama.getAsalStok().equals("Gunakan Stok Bangsal")){
-                                                akses.setkdbangsal(Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText()));
+                                                akses.setkdbangsal(kdbangsalkamar);
                                             }else{
                                                 akses.setkdbangsal(lokasidepoutama.getDepoDefault());
                                             }
@@ -6709,13 +6714,14 @@ public class DlgKamarInap extends javax.swing.JDialog {
                       System.out.println(e);
                   }                
                 }else{
-                    bangsal=Sequel.cariIsi("select set_depo_ranap.kd_depo from set_depo_ranap where set_depo_ranap.kd_bangsal=?",Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText()));
+                    kdbangsalkamar=Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText());
+                    bangsal=Sequel.cariIsi("select set_depo_ranap.kd_depo from set_depo_ranap where set_depo_ranap.kd_bangsal=?",kdbangsalkamar);
                     if(bangsal.equals("")){
                         if(lokasidepoutama.getDepoDefault().equals("")){
                             lokasidepoutama.SetLokasiDepoUtama();
                         }
                         if(lokasidepoutama.getAsalStok().equals("Gunakan Stok Bangsal")){
-                            akses.setkdbangsal(Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText()));
+                            akses.setkdbangsal(kdbangsalkamar);
                         }else{
                             akses.setkdbangsal(lokasidepoutama.getDepoDefault());
                         }
@@ -6776,13 +6782,14 @@ public class DlgKamarInap extends javax.swing.JDialog {
                             rs2=psanak.executeQuery();
                             if(rs2.next()){
                                 akses.setform("DlgKamarInap");
-                                bangsal=Sequel.cariIsi("select set_depo_ranap.kd_depo from set_depo_ranap where set_depo_ranap.kd_bangsal=?",Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText()));
+                                kdbangsalkamar=Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText());
+                                bangsal=Sequel.cariIsi("select set_depo_ranap.kd_depo from set_depo_ranap where set_depo_ranap.kd_bangsal=?",kdbangsalkamar);
                                 if(bangsal.equals("")){
                                     if(lokasidepoutama.getDepoDefault().equals("")){
                                         lokasidepoutama.SetLokasiDepoUtama();
                                     }
                                     if(lokasidepoutama.getAsalStok().equals("Gunakan Stok Bangsal")){
-                                        akses.setkdbangsal(Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText()));
+                                        akses.setkdbangsal(kdbangsalkamar);
                                     }else{
                                         akses.setkdbangsal(lokasidepoutama.getDepoDefault());
                                     }
@@ -6821,13 +6828,14 @@ public class DlgKamarInap extends javax.swing.JDialog {
                     }
                 }else{
                     akses.setform("DlgKamarInap");
-                    bangsal=Sequel.cariIsi("select set_depo_ranap.kd_depo from set_depo_ranap where set_depo_ranap.kd_bangsal=?",Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText()));
+                    kdbangsalkamar=Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText());
+                    bangsal=Sequel.cariIsi("select set_depo_ranap.kd_depo from set_depo_ranap where set_depo_ranap.kd_bangsal=?",kdbangsalkamar);
                     if(bangsal.equals("")){
                         if(lokasidepoutama.getDepoDefault().equals("")){
                             lokasidepoutama.SetLokasiDepoUtama();
                         }
                         if(lokasidepoutama.getAsalStok().equals("Gunakan Stok Bangsal")){
-                            akses.setkdbangsal(Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText()));
+                            akses.setkdbangsal(kdbangsalkamar);
                         }else{
                             akses.setkdbangsal(lokasidepoutama.getDepoDefault());
                         }
@@ -6929,13 +6937,14 @@ public class DlgKamarInap extends javax.swing.JDialog {
                               psanak.setString(1,tbKamIn.getValueAt(tbKamIn.getSelectedRow()-1,0).toString());
                               rs2=psanak.executeQuery();
                               if(rs2.next()){
-                                  bangsal=Sequel.cariIsi("select set_depo_ranap.kd_depo from set_depo_ranap where set_depo_ranap.kd_bangsal=?",Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText()));
+                                  kdbangsalkamar=Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText());
+                                  bangsal=Sequel.cariIsi("select set_depo_ranap.kd_depo from set_depo_ranap where set_depo_ranap.kd_bangsal=?",kdbangsalkamar);
                                   if(bangsal.equals("")){
                                       if(lokasidepoutama.getDepoDefault().equals("")){
                                             lokasidepoutama.SetLokasiDepoUtama();
                                       }
                                       if(lokasidepoutama.getAsalStok().equals("Gunakan Stok Bangsal")){
-                                            akses.setkdbangsal(Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText()));
+                                            akses.setkdbangsal(kdbangsalkamar);
                                       }else{
                                             akses.setkdbangsal(lokasidepoutama.getDepoDefault());
                                       }
@@ -6973,13 +6982,14 @@ public class DlgKamarInap extends javax.swing.JDialog {
                           System.out.println(e);
                       } 
                 }else{    
-                      bangsal=Sequel.cariIsi("select set_depo_ranap.kd_depo from set_depo_ranap where set_depo_ranap.kd_bangsal=?",Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText()));
+                      kdbangsalkamar=Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText());
+                      bangsal=Sequel.cariIsi("select set_depo_ranap.kd_depo from set_depo_ranap where set_depo_ranap.kd_bangsal=?",kdbangsalkamar);
                       if(bangsal.equals("")){
                             if(lokasidepoutama.getDepoDefault().equals("")){
                                 lokasidepoutama.SetLokasiDepoUtama();
                             }
                             if(lokasidepoutama.getAsalStok().equals("Gunakan Stok Bangsal")){
-                                akses.setkdbangsal(Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText()));
+                                akses.setkdbangsal(kdbangsalkamar);
                             }else{
                                 akses.setkdbangsal(lokasidepoutama.getDepoDefault());
                             }
@@ -7031,13 +7041,14 @@ public class DlgKamarInap extends javax.swing.JDialog {
                                      piutang.setLocationRelativeTo(internalFrame1);
                                      piutang.setVisible(true);
                                 }else{
-                                    bangsal=Sequel.cariIsi("select set_depo_ranap.kd_depo from set_depo_ranap where set_depo_ranap.kd_bangsal=?",Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText()));
+                                    kdbangsalkamar=Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText());
+                                    bangsal=Sequel.cariIsi("select set_depo_ranap.kd_depo from set_depo_ranap where set_depo_ranap.kd_bangsal=?",kdbangsalkamar);
                                     if(bangsal.equals("")){
                                         if(lokasidepoutama.getDepoDefault().equals("")){
                                             lokasidepoutama.SetLokasiDepoUtama();
                                         }
                                         if(lokasidepoutama.getAsalStok().equals("Gunakan Stok Bangsal")){
-                                            akses.setkdbangsal(Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText()));
+                                            akses.setkdbangsal(kdbangsalkamar);
                                         }else{
                                             akses.setkdbangsal(lokasidepoutama.getDepoDefault());
                                         }
@@ -7071,13 +7082,14 @@ public class DlgKamarInap extends javax.swing.JDialog {
                                     billing.setVisible(true);
                                 }
                             }else{
-                                bangsal=Sequel.cariIsi("select set_depo_ranap.kd_depo from set_depo_ranap where set_depo_ranap.kd_bangsal=?",Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText()));
+                                kdbangsalkamar=Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText());
+                                bangsal=Sequel.cariIsi("select set_depo_ranap.kd_depo from set_depo_ranap where set_depo_ranap.kd_bangsal=?",kdbangsalkamar);
                                 if(bangsal.equals("")){
                                     if(lokasidepoutama.getDepoDefault().equals("")){
                                         lokasidepoutama.SetLokasiDepoUtama();
                                     }
                                     if(lokasidepoutama.getAsalStok().equals("Gunakan Stok Bangsal")){
-                                        akses.setkdbangsal(Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText()));
+                                        akses.setkdbangsal(kdbangsalkamar);
                                     }else{
                                         akses.setkdbangsal(lokasidepoutama.getDepoDefault());
                                     }
@@ -7833,13 +7845,14 @@ public class DlgKamarInap extends javax.swing.JDialog {
                             psanak.setString(1,tbKamIn.getValueAt(tbKamIn.getSelectedRow()-1,0).toString());
                             rs2=psanak.executeQuery();
                             if(rs2.next()){
-                                bangsal=Sequel.cariIsi("select set_depo_ranap.kd_depo from set_depo_ranap where set_depo_ranap.kd_bangsal=?",Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText()));
+                                kdbangsalkamar=Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText());
+                                bangsal=Sequel.cariIsi("select set_depo_ranap.kd_depo from set_depo_ranap where set_depo_ranap.kd_bangsal=?",kdbangsalkamar);
                                 if(bangsal.equals("")){
                                     if(lokasidepoutama.getDepoDefault().equals("")){
                                         lokasidepoutama.SetLokasiDepoUtama();
                                     }
                                     if(lokasidepoutama.getAsalStok().equals("Gunakan Stok Bangsal")){
-                                        akses.setkdbangsal(Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText()));
+                                        akses.setkdbangsal(kdbangsalkamar);
                                     }else{
                                         akses.setkdbangsal(lokasidepoutama.getDepoDefault());
                                     }
@@ -7871,13 +7884,14 @@ public class DlgKamarInap extends javax.swing.JDialog {
                         System.out.println(e);
                     }
                 }else{
-                    bangsal=Sequel.cariIsi("select set_depo_ranap.kd_depo from set_depo_ranap where set_depo_ranap.kd_bangsal=?",Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText()));
+                    kdbangsalkamar=Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText());
+                    bangsal=Sequel.cariIsi("select set_depo_ranap.kd_depo from set_depo_ranap where set_depo_ranap.kd_bangsal=?",kdbangsalkamar);
                     if(bangsal.equals("")){
                         if(lokasidepoutama.getDepoDefault().equals("")){
                             lokasidepoutama.SetLokasiDepoUtama();
                         }
                         if(lokasidepoutama.getAsalStok().equals("Gunakan Stok Bangsal")){
-                            akses.setkdbangsal(Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText()));
+                            akses.setkdbangsal(kdbangsalkamar);
                         }else{
                             akses.setkdbangsal(lokasidepoutama.getDepoDefault());
                         }
@@ -8446,13 +8460,14 @@ public class DlgKamarInap extends javax.swing.JDialog {
                                 psanak.setString(1,tbKamIn.getValueAt(tbKamIn.getSelectedRow()-1,0).toString());
                                 rs2=psanak.executeQuery();
                                 if(rs2.next()){
-                                    bangsal=Sequel.cariIsi("select set_depo_ranap.kd_depo from set_depo_ranap where set_depo_ranap.kd_bangsal=?",Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText()));
+                                    kdbangsalkamar=Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText());
+                                    bangsal=Sequel.cariIsi("select set_depo_ranap.kd_depo from set_depo_ranap where set_depo_ranap.kd_bangsal=?",kdbangsalkamar);
                                     if(bangsal.equals("")){
                                         if(lokasidepoutama.getDepoDefault().equals("")){
                                             lokasidepoutama.SetLokasiDepoUtama();
                                         }
                                         if(lokasidepoutama.getAsalStok().equals("Gunakan Stok Bangsal")){
-                                            akses.setkdbangsal(Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText()));
+                                            akses.setkdbangsal(kdbangsalkamar);
                                         }else{
                                             akses.setkdbangsal(lokasidepoutama.getDepoDefault());
                                         }
@@ -8489,13 +8504,14 @@ public class DlgKamarInap extends javax.swing.JDialog {
                         JOptionPane.showMessageDialog(rootPane,"Data billing sudah terverifikasi.\nSilahkan hubungi bagian kasir/keuangan ..!!");
                         TCari.requestFocus();
                     }else{
-                        bangsal=Sequel.cariIsi("select set_depo_ranap.kd_depo from set_depo_ranap where set_depo_ranap.kd_bangsal=?",Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText()));
+                        kdbangsalkamar=Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText());
+                        bangsal=Sequel.cariIsi("select set_depo_ranap.kd_depo from set_depo_ranap where set_depo_ranap.kd_bangsal=?",kdbangsalkamar);
                         if(bangsal.equals("")){
                             if(lokasidepoutama.getDepoDefault().equals("")){
                                 lokasidepoutama.SetLokasiDepoUtama();
                             }
                             if(lokasidepoutama.getAsalStok().equals("Gunakan Stok Bangsal")){
-                                akses.setkdbangsal(Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText()));
+                                akses.setkdbangsal(kdbangsalkamar);
                             }else{
                                 akses.setkdbangsal(lokasidepoutama.getDepoDefault());
                             }
@@ -9152,13 +9168,14 @@ public class DlgKamarInap extends javax.swing.JDialog {
                                 rs2=psanak.executeQuery();
                                 if(rs2.next()){
                                     akses.setform("DlgReturJual");
-                                    bangsal=Sequel.cariIsi("select set_depo_ranap.kd_depo from set_depo_ranap where set_depo_ranap.kd_bangsal=?",Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText()));
+                                    kdbangsalkamar=Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText());
+                                    bangsal=Sequel.cariIsi("select set_depo_ranap.kd_depo from set_depo_ranap where set_depo_ranap.kd_bangsal=?",kdbangsalkamar);
                                     if(bangsal.equals("")){
                                         if(lokasidepoutama.getDepoDefault().equals("")){
                                             lokasidepoutama.SetLokasiDepoUtama();
                                         }
                                         if(lokasidepoutama.getAsalStok().equals("Gunakan Stok Bangsal")){
-                                            akses.setkdbangsal(Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText()));
+                                            akses.setkdbangsal(kdbangsalkamar);
                                         }else{
                                             akses.setkdbangsal(lokasidepoutama.getDepoDefault());
                                         }
@@ -9196,13 +9213,14 @@ public class DlgKamarInap extends javax.swing.JDialog {
                         TCari.requestFocus();
                     }else{
                         akses.setform("DlgReturJual");
-                        bangsal=Sequel.cariIsi("select set_depo_ranap.kd_depo from set_depo_ranap where set_depo_ranap.kd_bangsal=?",Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText()));
+                        kdbangsalkamar=Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText());
+                        bangsal=Sequel.cariIsi("select set_depo_ranap.kd_depo from set_depo_ranap where set_depo_ranap.kd_bangsal=?",kdbangsalkamar);
                         if(bangsal.equals("")){
                             if(lokasidepoutama.getDepoDefault().equals("")){
                                 lokasidepoutama.SetLokasiDepoUtama();
                             }
                             if(lokasidepoutama.getAsalStok().equals("Gunakan Stok Bangsal")){
-                                akses.setkdbangsal(Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText()));
+                                akses.setkdbangsal(kdbangsalkamar);
                             }else{
                                 akses.setkdbangsal(lokasidepoutama.getDepoDefault());
                             }
@@ -11022,13 +11040,14 @@ public class DlgKamarInap extends javax.swing.JDialog {
                           rs2=psanak.executeQuery();
                           if(rs2.next()){
                                 this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-                                bangsal=Sequel.cariIsi("select set_depo_ranap.kd_depo from set_depo_ranap where set_depo_ranap.kd_bangsal=?",Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText()));
+                                kdbangsalkamar=Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText());
+                                bangsal=Sequel.cariIsi("select set_depo_ranap.kd_depo from set_depo_ranap where set_depo_ranap.kd_bangsal=?",kdbangsalkamar);
                                 if(bangsal.equals("")){
                                     if(lokasidepoutama.getDepoDefault().equals("")){
                                         lokasidepoutama.SetLokasiDepoUtama();
                                     }
                                     if(lokasidepoutama.getAsalStok().equals("Gunakan Stok Bangsal")){
-                                        akses.setkdbangsal(Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText()));
+                                        akses.setkdbangsal(kdbangsalkamar);
                                     }else{
                                         akses.setkdbangsal(lokasidepoutama.getDepoDefault());
                                     }
@@ -11068,13 +11087,14 @@ public class DlgKamarInap extends javax.swing.JDialog {
                 TCari.requestFocus();
             }else{
                 this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-                bangsal=Sequel.cariIsi("select set_depo_ranap.kd_depo from set_depo_ranap where set_depo_ranap.kd_bangsal=?",Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText()));
+                kdbangsalkamar=Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText());
+                bangsal=Sequel.cariIsi("select set_depo_ranap.kd_depo from set_depo_ranap where set_depo_ranap.kd_bangsal=?",kdbangsalkamar);
                 if(bangsal.equals("")){
                     if(lokasidepoutama.getDepoDefault().equals("")){
                         lokasidepoutama.SetLokasiDepoUtama();
                     }
                     if(lokasidepoutama.getAsalStok().equals("Gunakan Stok Bangsal")){
-                        akses.setkdbangsal(Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText()));
+                        akses.setkdbangsal(kdbangsalkamar);
                     }else{
                         akses.setkdbangsal(lokasidepoutama.getDepoDefault());
                     }
@@ -11884,13 +11904,14 @@ public class DlgKamarInap extends javax.swing.JDialog {
                           rs2=psanak.executeQuery();
                           if(rs2.next()){
                                 this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-                                bangsal=Sequel.cariIsi("select set_depo_ranap.kd_depo from set_depo_ranap where set_depo_ranap.kd_bangsal=?",Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText()));
+                                kdbangsalkamar=Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText());
+                                bangsal=Sequel.cariIsi("select set_depo_ranap.kd_depo from set_depo_ranap where set_depo_ranap.kd_bangsal=?",kdbangsalkamar);
                                 if(bangsal.equals("")){
                                     if(lokasidepoutama.getDepoDefault().equals("")){
                                         lokasidepoutama.SetLokasiDepoUtama();
                                     }
                                     if(lokasidepoutama.getAsalStok().equals("Gunakan Stok Bangsal")){
-                                        akses.setkdbangsal(Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText()));
+                                        akses.setkdbangsal(kdbangsalkamar);
                                     }else{
                                         akses.setkdbangsal(lokasidepoutama.getDepoDefault());
                                     }
@@ -11931,13 +11952,14 @@ public class DlgKamarInap extends javax.swing.JDialog {
                 TCari.requestFocus();
             }else{
                 this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-                bangsal=Sequel.cariIsi("select set_depo_ranap.kd_depo from set_depo_ranap where set_depo_ranap.kd_bangsal=?",Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText()));
+                kdbangsalkamar=Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText());
+                bangsal=Sequel.cariIsi("select set_depo_ranap.kd_depo from set_depo_ranap where set_depo_ranap.kd_bangsal=?",kdbangsalkamar);
                 if(bangsal.equals("")){
                     if(lokasidepoutama.getDepoDefault().equals("")){
                         lokasidepoutama.SetLokasiDepoUtama();
                     }
                     if(lokasidepoutama.getAsalStok().equals("Gunakan Stok Bangsal")){
-                        akses.setkdbangsal(Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText()));
+                        akses.setkdbangsal(kdbangsalkamar);
                     }else{
                         akses.setkdbangsal(lokasidepoutama.getDepoDefault());
                     }
@@ -12807,13 +12829,14 @@ public class DlgKamarInap extends javax.swing.JDialog {
                           rs2=psanak.executeQuery();
                           if(rs2.next()){
                                 this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-                                bangsal=Sequel.cariIsi("select set_depo_ranap.kd_depo from set_depo_ranap where set_depo_ranap.kd_bangsal=?",Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText()));
+                                kdbangsalkamar=Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText());
+                                bangsal=Sequel.cariIsi("select set_depo_ranap.kd_depo from set_depo_ranap where set_depo_ranap.kd_bangsal=?",kdbangsalkamar);
                                 if(bangsal.equals("")){
                                     if(lokasidepoutama.getDepoDefault().equals("")){
                                         lokasidepoutama.SetLokasiDepoUtama();
                                     }
                                     if(lokasidepoutama.getAsalStok().equals("Gunakan Stok Bangsal")){
-                                        akses.setkdbangsal(Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText()));
+                                        akses.setkdbangsal(kdbangsalkamar);
                                     }else{
                                         akses.setkdbangsal(lokasidepoutama.getDepoDefault());
                                     }
@@ -12853,13 +12876,14 @@ public class DlgKamarInap extends javax.swing.JDialog {
                 TCari.requestFocus();
             }else{
                 this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-                bangsal=Sequel.cariIsi("select set_depo_ranap.kd_depo from set_depo_ranap where set_depo_ranap.kd_bangsal=?",Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText()));
+                kdbangsalkamar=Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText());
+                bangsal=Sequel.cariIsi("select set_depo_ranap.kd_depo from set_depo_ranap where set_depo_ranap.kd_bangsal=?",kdbangsalkamar);
                 if(bangsal.equals("")){
                     if(lokasidepoutama.getDepoDefault().equals("")){
                         lokasidepoutama.SetLokasiDepoUtama();
                     }
                     if(lokasidepoutama.getAsalStok().equals("Gunakan Stok Bangsal")){
-                        akses.setkdbangsal(Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",kdkamar.getText()));
+                        akses.setkdbangsal(kdbangsalkamar);
                     }else{
                         akses.setkdbangsal(lokasidepoutama.getDepoDefault());
                     }

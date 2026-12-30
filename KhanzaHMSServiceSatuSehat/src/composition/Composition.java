@@ -10,7 +10,6 @@ import fungsi.sekuel;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-import javax.swing.table.DefaultTableModel;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
@@ -27,8 +26,11 @@ public abstract class Composition {
     protected static final SatuSehatCekNIK cekViaSatuSehat=new SatuSehatCekNIK();
     protected static final ObjectMapper mapper=new ObjectMapper();
     protected final Connection koneksi=koneksiDB.condb();
-    protected final String link=koneksiDB.URLFHIRSATUSEHAT();
-    protected DefaultTableModel tabMode;
+    protected static final String link=koneksiDB.URLFHIRSATUSEHAT();
+    protected PreparedStatement psdata;
+    protected ResultSet rsdata;
+    private boolean modeubah=false;
+    private int jumlahdata=0;
     protected PreparedStatement ps,ps2;
     protected ResultSet rs,rs2;
     protected HttpHeaders headers;
@@ -36,36 +38,39 @@ public abstract class Composition {
     protected String[] arrSplit;
     private String resourceterakhir="",isiterakhir="";
     protected String saring="=''",json="",iddokter="",iddikonsuli="",idpasien="",sistole="0",diastole="0",statuslanjut="",namapenyakit="";
-    protected int i=0,cekada=0;
+    protected int cekada=0;
 
     protected abstract void tampil(String tanggal1,String tanggal2);
 
-    protected abstract void kirim();
+    protected abstract void kirim(Object[] baris);
 
-    protected abstract void ubah();
+    protected abstract void ubah(Object[] baris);
 
-    //RME yang belum punya ID Composition
+    //RME yang belum punya ID Composition, tiap baris langsung dikirim begitu dibaca
     public int jalankan(String tanggal1,String tanggal2) {
         saring="=''";
+        modeubah=false;
+        jumlahdata=0;
         tampil(tanggal1,tanggal2);
-        int jumlah=tabMode.getRowCount();
-        if(jumlah>0){
-            kirim();
-        }
-        tabMode.setRowCount(0);
-        return jumlah;
+        return jumlahdata;
     }
 
     //RME yang sudah punya ID Composition, yang dikirim hanya yang isinya berubah
     public int jalankanUpdate(String tanggal1,String tanggal2) {
         saring="<>''";
+        modeubah=true;
+        jumlahdata=0;
         tampil(tanggal1,tanggal2);
-        int jumlah=tabMode.getRowCount();
-        if(jumlah>0){
-            ubah();
+        return jumlahdata;
+    }
+
+    protected void proses(Object[] baris) {
+        jumlahdata++;
+        if(modeubah){
+            ubah(baris);
+        }else{
+            kirim(baris);
         }
-        tabMode.setRowCount(0);
-        return jumlah;
     }
 
     protected String kirimBaru(String resource) throws Exception {

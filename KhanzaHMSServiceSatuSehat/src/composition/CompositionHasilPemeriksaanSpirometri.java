@@ -1,6 +1,5 @@
 package composition;
 
-import javax.swing.table.DefaultTableModel;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 
@@ -9,22 +8,10 @@ import org.springframework.http.MediaType;
  * @author khanzasoft
  */
 public class CompositionHasilPemeriksaanSpirometri extends Composition {
-    public CompositionHasilPemeriksaanSpirometri() {
-        tabMode=new DefaultTableModel(null,new String[]{
-                "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter","Petugas","No.KTP Praktisi","Tanggal","Diagnosa Klinis","ID Condition Diagnosa Klinis","Kiriman Dari","ID Observation Kiriman","Tinggi Badan","ID Observation Tinggi","Berat Badan",
-                "ID Observation Berat","Etnis","ID Observation Etnis","Persamaan Referensi","ID Observation Persamaan","Suhu Ruangan","ID Observation Suhu","Tekanan Barometrik","ID Observation Barometrik","Obat Dikonsumsi","ID Observation Obat","Bronkodilator",
-                "ID Observation Bronkodilator","Fvc Pre","Fvc Pred","Fvc Lln","Fvc Persen","Fvc Z","Fvc Post","Fvc Post Persen","Fvc Perubahan","ID Observation Fvc","Fev1 Pre","Fev1 Pred","Fev1 Lln","Fev1 Persen","Fev1 Z","Fev1 Post","Fev1 Post Persen","Fev1 Perubahan",
-                "ID Observation Fev1","Rasio Pre","Rasio Pred","Rasio Lln","Rasio Persen","Rasio Z","Rasio Post","Rasio Post Persen","Rasio Perubahan","ID Observation Rasio","Pef Pre","Pef Pred","Pef Lln","Pef Persen","Pef Z","Pef Post","Pef Post Persen","Pef Perubahan",
-                "ID Observation Pef","Fef2575 Pre","Fef2575 Pred","Fef2575 Lln","Fef2575 Persen","Fef2575 Z","Fef2575 Post","Fef2575 Post Persen","Fef2575 Perubahan","ID Observation Fef2575","Manuver Pre","Grade Fvc Pre","Grade Fev1 Pre","ID Observation Manuver pre",
-                "Manuver Post","Grade Fvc Post","Grade Fev1 Post","ID Observation Manuver post","Operator","ID Observation Operator","Catatan Pelaksanaan","ID Observation Catatan","Pola Gangguan","ID Observation Pola","Derajat","ID Observation Derajat",
-                "Respons Bronkodilator","ID Observation Respons","Kesimpulan","ID Observation Kesimpulan","Rekomendasi","ID CarePlan Rekomendasi","Kd Dokter","ID Observation Dokter","ID Composition"
-        });
-    }
-
     @Override
     protected void tampil(String tanggal1,String tanggal2) {
         try{
-            ps=koneksi.prepareStatement(
+            psdata=koneksi.prepareStatement(
                "select reg_periksa.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.no_ktp,satu_sehat_encounter.id_encounter,pegawai.nama,pegawai.no_ktp as ktppraktisi,date_format(hasil_pemeriksaan_spirometri.tanggal,'%Y-%m-%d %H:%i:%s') as tanggal,"+
                "hasil_pemeriksaan_spirometri.diagnosa_klinis,hasil_pemeriksaan_spirometri.id_condition_diagnosa_klinis,hasil_pemeriksaan_spirometri.kiriman_dari,"+
                "hasil_pemeriksaan_spirometri.id_observation_kiriman,hasil_pemeriksaan_spirometri.tinggi_badan,hasil_pemeriksaan_spirometri.id_observation_tinggi,hasil_pemeriksaan_spirometri.berat_badan,"+
@@ -55,40 +42,40 @@ public class CompositionHasilPemeriksaanSpirometri extends Composition {
                "and hasil_pemeriksaan_spirometri.id_composition"+saring+" "
             );
             try {
-                ps.setString(1,tanggal1+" 00:00:00");
-                ps.setString(2,tanggal2+" 23:59:59");
-                rs=ps.executeQuery();
-                while(rs.next()){
-                    tabMode.addRow(new Object[]{
-                        true,rs.getString("no_rawat"),rs.getString("no_rkm_medis"),rs.getString("nm_pasien"),rs.getString("no_ktp"),rs.getString("id_encounter"),rs.getString("nama"),
-                        rs.getString("ktppraktisi"),rs.getString("tanggal"),rs.getString("diagnosa_klinis"),rs.getString("id_condition_diagnosa_klinis"),rs.getString("kiriman_dari"),
-                        rs.getString("id_observation_kiriman"),rs.getString("tinggi_badan"),rs.getString("id_observation_tinggi"),rs.getString("berat_badan"),rs.getString("id_observation_berat"),
-                        rs.getString("etnis"),rs.getString("id_observation_etnis"),rs.getString("persamaan_referensi"),rs.getString("id_observation_persamaan"),rs.getString("suhu_ruangan"),
-                        rs.getString("id_observation_suhu"),rs.getString("tekanan_barometrik"),rs.getString("id_observation_barometrik"),rs.getString("obat_dikonsumsi"),
-                        rs.getString("id_observation_obat"),rs.getString("bronkodilator"),rs.getString("id_observation_bronkodilator"),rs.getString("fvc_pre"),rs.getString("fvc_pred"),
-                        rs.getString("fvc_lln"),rs.getString("fvc_persen"),rs.getString("fvc_z"),rs.getString("fvc_post"),rs.getString("fvc_post_persen"),rs.getString("fvc_perubahan"),
-                        rs.getString("id_observation_fvc"),rs.getString("fev1_pre"),rs.getString("fev1_pred"),rs.getString("fev1_lln"),rs.getString("fev1_persen"),rs.getString("fev1_z"),
-                        rs.getString("fev1_post"),rs.getString("fev1_post_persen"),rs.getString("fev1_perubahan"),rs.getString("id_observation_fev1"),rs.getString("rasio_pre"),
-                        rs.getString("rasio_pred"),rs.getString("rasio_lln"),rs.getString("rasio_persen"),rs.getString("rasio_z"),rs.getString("rasio_post"),rs.getString("rasio_post_persen"),
-                        rs.getString("rasio_perubahan"),rs.getString("id_observation_rasio"),rs.getString("pef_pre"),rs.getString("pef_pred"),rs.getString("pef_lln"),rs.getString("pef_persen"),
-                        rs.getString("pef_z"),rs.getString("pef_post"),rs.getString("pef_post_persen"),rs.getString("pef_perubahan"),rs.getString("id_observation_pef"),rs.getString("fef2575_pre"),
-                        rs.getString("fef2575_pred"),rs.getString("fef2575_lln"),rs.getString("fef2575_persen"),rs.getString("fef2575_z"),rs.getString("fef2575_post"),
-                        rs.getString("fef2575_post_persen"),rs.getString("fef2575_perubahan"),rs.getString("id_observation_fef2575"),rs.getString("manuver_pre"),rs.getString("grade_fvc_pre"),
-                        rs.getString("grade_fev1_pre"),rs.getString("id_observation_manuver_pre"),rs.getString("manuver_post"),rs.getString("grade_fvc_post"),rs.getString("grade_fev1_post"),
-                        rs.getString("id_observation_manuver_post"),rs.getString("operator"),rs.getString("id_observation_operator"),rs.getString("catatan_pelaksanaan"),
-                        rs.getString("id_observation_catatan"),rs.getString("pola_gangguan"),rs.getString("id_observation_pola"),rs.getString("derajat"),rs.getString("id_observation_derajat"),
-                        rs.getString("respons_bronkodilator"),rs.getString("id_observation_respons"),rs.getString("kesimpulan"),rs.getString("id_observation_kesimpulan"),rs.getString("rekomendasi"),
-                        rs.getString("id_careplan_rekomendasi"),rs.getString("kd_dokter"),rs.getString("id_observation_dokter"),rs.getString("id_composition")
+                psdata.setString(1,tanggal1+" 00:00:00");
+                psdata.setString(2,tanggal2+" 23:59:59");
+                rsdata=psdata.executeQuery();
+                while(rsdata.next()){
+                    proses(new Object[]{
+                        true,rsdata.getString("no_rawat"),rsdata.getString("no_rkm_medis"),rsdata.getString("nm_pasien"),rsdata.getString("no_ktp"),rsdata.getString("id_encounter"),rsdata.getString("nama"),
+                        rsdata.getString("ktppraktisi"),rsdata.getString("tanggal"),rsdata.getString("diagnosa_klinis"),rsdata.getString("id_condition_diagnosa_klinis"),rsdata.getString("kiriman_dari"),
+                        rsdata.getString("id_observation_kiriman"),rsdata.getString("tinggi_badan"),rsdata.getString("id_observation_tinggi"),rsdata.getString("berat_badan"),rsdata.getString("id_observation_berat"),
+                        rsdata.getString("etnis"),rsdata.getString("id_observation_etnis"),rsdata.getString("persamaan_referensi"),rsdata.getString("id_observation_persamaan"),rsdata.getString("suhu_ruangan"),
+                        rsdata.getString("id_observation_suhu"),rsdata.getString("tekanan_barometrik"),rsdata.getString("id_observation_barometrik"),rsdata.getString("obat_dikonsumsi"),
+                        rsdata.getString("id_observation_obat"),rsdata.getString("bronkodilator"),rsdata.getString("id_observation_bronkodilator"),rsdata.getString("fvc_pre"),rsdata.getString("fvc_pred"),
+                        rsdata.getString("fvc_lln"),rsdata.getString("fvc_persen"),rsdata.getString("fvc_z"),rsdata.getString("fvc_post"),rsdata.getString("fvc_post_persen"),rsdata.getString("fvc_perubahan"),
+                        rsdata.getString("id_observation_fvc"),rsdata.getString("fev1_pre"),rsdata.getString("fev1_pred"),rsdata.getString("fev1_lln"),rsdata.getString("fev1_persen"),rsdata.getString("fev1_z"),
+                        rsdata.getString("fev1_post"),rsdata.getString("fev1_post_persen"),rsdata.getString("fev1_perubahan"),rsdata.getString("id_observation_fev1"),rsdata.getString("rasio_pre"),
+                        rsdata.getString("rasio_pred"),rsdata.getString("rasio_lln"),rsdata.getString("rasio_persen"),rsdata.getString("rasio_z"),rsdata.getString("rasio_post"),rsdata.getString("rasio_post_persen"),
+                        rsdata.getString("rasio_perubahan"),rsdata.getString("id_observation_rasio"),rsdata.getString("pef_pre"),rsdata.getString("pef_pred"),rsdata.getString("pef_lln"),rsdata.getString("pef_persen"),
+                        rsdata.getString("pef_z"),rsdata.getString("pef_post"),rsdata.getString("pef_post_persen"),rsdata.getString("pef_perubahan"),rsdata.getString("id_observation_pef"),rsdata.getString("fef2575_pre"),
+                        rsdata.getString("fef2575_pred"),rsdata.getString("fef2575_lln"),rsdata.getString("fef2575_persen"),rsdata.getString("fef2575_z"),rsdata.getString("fef2575_post"),
+                        rsdata.getString("fef2575_post_persen"),rsdata.getString("fef2575_perubahan"),rsdata.getString("id_observation_fef2575"),rsdata.getString("manuver_pre"),rsdata.getString("grade_fvc_pre"),
+                        rsdata.getString("grade_fev1_pre"),rsdata.getString("id_observation_manuver_pre"),rsdata.getString("manuver_post"),rsdata.getString("grade_fvc_post"),rsdata.getString("grade_fev1_post"),
+                        rsdata.getString("id_observation_manuver_post"),rsdata.getString("operator"),rsdata.getString("id_observation_operator"),rsdata.getString("catatan_pelaksanaan"),
+                        rsdata.getString("id_observation_catatan"),rsdata.getString("pola_gangguan"),rsdata.getString("id_observation_pola"),rsdata.getString("derajat"),rsdata.getString("id_observation_derajat"),
+                        rsdata.getString("respons_bronkodilator"),rsdata.getString("id_observation_respons"),rsdata.getString("kesimpulan"),rsdata.getString("id_observation_kesimpulan"),rsdata.getString("rekomendasi"),
+                        rsdata.getString("id_careplan_rekomendasi"),rsdata.getString("kd_dokter"),rsdata.getString("id_observation_dokter"),rsdata.getString("id_composition")
                     });
                 }
             } catch (Exception e) {
                 System.out.println("Notif : "+e);
             } finally{
-                if(rs!=null){
-                    rs.close();
+                if(rsdata!=null){
+                    rsdata.close();
                 }
-                if(ps!=null){
-                    ps.close();
+                if(psdata!=null){
+                    psdata.close();
                 }
             }
         }catch(Exception e){
@@ -97,3051 +84,3045 @@ public class CompositionHasilPemeriksaanSpirometri extends Composition {
     }
 
     @Override
-    protected void kirim() {
-        for(i=0;i<tabMode.getRowCount();i++){
-            if(tabMode.getValueAt(i,0).toString().equals("true")&&(!tabMode.getValueAt(i,4).toString().equals(""))&&(!tabMode.getValueAt(i,7).toString().equals(""))){
-                try {
-                    iddokter = cekViaSatuSehat.tampilIDParktisi(tabMode.getValueAt(i,7).toString());
-                    idpasien = cekViaSatuSehat.tampilIDPasien(tabMode.getValueAt(i,4).toString());
-                    StringBuilder masalahbuilder = new StringBuilder();
-                    StringBuilder rencanabuilder = new StringBuilder();
+    protected void kirim(Object[] baris) {
+        if(baris[0].toString().equals("true")&&(!baris[4].toString().equals(""))&&(!baris[7].toString().equals(""))){
+            try {
+                iddokter = cekViaSatuSehat.tampilIDParktisi(baris[7].toString());
+                idpasien = cekViaSatuSehat.tampilIDPasien(baris[4].toString());
+                StringBuilder masalahbuilder = new StringBuilder();
+                StringBuilder rencanabuilder = new StringBuilder();
 
-                    //Kiriman Dari
-                    if(tabMode.getValueAt(i,12).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
+                //Kiriman Dari
+                if(baris[12].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
                                             "\"coding\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"34109-9\"," +
-                                                    "\"display\": \"Note\"" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
                                                 "}" +
-                                            "]," +
-                                            "\"text\": \"Hasil Pemeriksaan Spirometri - Kiriman dari\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
                                             "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"34109-9\"," +
+                                                "\"display\": \"Note\"" +
                                             "}" +
                                         "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,11).toString().equals("")?"-":tabMode.getValueAt(i,11).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimBaru("Observation");
-                            root = mapper.readTree(json);
-                            response = root.path("id");
-                            if(!response.asText().equals("")){
-                                if(simpanID("hasil_pemeriksaan_spirometri","no_rawat=?","id_observation_kiriman=?",2,new String[]{
-                                        response.asText(),tabMode.getValueAt(i,1).toString()
-                                    })==true){
-                                    tabMode.setValueAt(response.asText(), i,12);
-                                }
+                                        "\"text\": \"Hasil Pemeriksaan Spirometri - Kiriman dari\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[11].toString().equals("")?"-":baris[11].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimBaru("Observation");
+                        root = mapper.readTree(json);
+                        response = root.path("id");
+                        if(!response.asText().equals("")){
+                            if(simpanID("hasil_pemeriksaan_spirometri","no_rawat=?","id_observation_kiriman=?",2,new String[]{
+                                    response.asText(),baris[1].toString()
+                                })==true){
+                                baris[12]=response.asText();
                             }
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Kiriman Dari : "+e);
                         }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Kiriman Dari : "+e);
                     }
+                }
 
-                    //Tinggi Badan
-                    if(tabMode.getValueAt(i,14).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
+                //Tinggi Badan
+                if(baris[14].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
                                             "\"coding\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"8302-2\"," +
-                                                    "\"display\": \"Body height\"" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
                                                 "}" +
-                                            "]," +
-                                            "\"text\": \"Hasil Pemeriksaan Spirometri - Tinggi badan\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
                                             "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"8302-2\"," +
+                                                "\"display\": \"Body height\"" +
                                             "}" +
                                         "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,13).toString().equals("")?"-":tabMode.getValueAt(i,13).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimBaru("Observation");
-                            root = mapper.readTree(json);
-                            response = root.path("id");
-                            if(!response.asText().equals("")){
-                                if(simpanID("hasil_pemeriksaan_spirometri","no_rawat=?","id_observation_tinggi=?",2,new String[]{
-                                        response.asText(),tabMode.getValueAt(i,1).toString()
-                                    })==true){
-                                    tabMode.setValueAt(response.asText(), i,14);
-                                }
+                                        "\"text\": \"Hasil Pemeriksaan Spirometri - Tinggi badan\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[13].toString().equals("")?"-":baris[13].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimBaru("Observation");
+                        root = mapper.readTree(json);
+                        response = root.path("id");
+                        if(!response.asText().equals("")){
+                            if(simpanID("hasil_pemeriksaan_spirometri","no_rawat=?","id_observation_tinggi=?",2,new String[]{
+                                    response.asText(),baris[1].toString()
+                                })==true){
+                                baris[14]=response.asText();
                             }
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Tinggi Badan : "+e);
                         }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Tinggi Badan : "+e);
                     }
+                }
 
-                    //Berat Badan
-                    if(tabMode.getValueAt(i,16).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
+                //Berat Badan
+                if(baris[16].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
                                             "\"coding\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"29463-7\"," +
-                                                    "\"display\": \"Body weight\"" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
                                                 "}" +
-                                            "]," +
-                                            "\"text\": \"Hasil Pemeriksaan Spirometri - Berat badan\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
                                             "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"29463-7\"," +
+                                                "\"display\": \"Body weight\"" +
                                             "}" +
                                         "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,15).toString().equals("")?"-":tabMode.getValueAt(i,15).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimBaru("Observation");
-                            root = mapper.readTree(json);
-                            response = root.path("id");
-                            if(!response.asText().equals("")){
-                                if(simpanID("hasil_pemeriksaan_spirometri","no_rawat=?","id_observation_berat=?",2,new String[]{
-                                        response.asText(),tabMode.getValueAt(i,1).toString()
-                                    })==true){
-                                    tabMode.setValueAt(response.asText(), i,16);
-                                }
+                                        "\"text\": \"Hasil Pemeriksaan Spirometri - Berat badan\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[15].toString().equals("")?"-":baris[15].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimBaru("Observation");
+                        root = mapper.readTree(json);
+                        response = root.path("id");
+                        if(!response.asText().equals("")){
+                            if(simpanID("hasil_pemeriksaan_spirometri","no_rawat=?","id_observation_berat=?",2,new String[]{
+                                    response.asText(),baris[1].toString()
+                                })==true){
+                                baris[16]=response.asText();
                             }
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Berat Badan : "+e);
                         }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Berat Badan : "+e);
                     }
+                }
 
-                    //Etnis
-                    if(tabMode.getValueAt(i,18).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
+                //Etnis
+                if(baris[18].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
                                             "\"coding\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"34109-9\"," +
-                                                    "\"display\": \"Note\"" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
                                                 "}" +
-                                            "]," +
-                                            "\"text\": \"Hasil Pemeriksaan Spirometri - Etnis\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
                                             "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"34109-9\"," +
+                                                "\"display\": \"Note\"" +
                                             "}" +
                                         "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,17).toString().equals("")?"-":tabMode.getValueAt(i,17).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimBaru("Observation");
-                            root = mapper.readTree(json);
-                            response = root.path("id");
-                            if(!response.asText().equals("")){
-                                if(simpanID("hasil_pemeriksaan_spirometri","no_rawat=?","id_observation_etnis=?",2,new String[]{
-                                        response.asText(),tabMode.getValueAt(i,1).toString()
-                                    })==true){
-                                    tabMode.setValueAt(response.asText(), i,18);
-                                }
+                                        "\"text\": \"Hasil Pemeriksaan Spirometri - Etnis\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[17].toString().equals("")?"-":baris[17].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimBaru("Observation");
+                        root = mapper.readTree(json);
+                        response = root.path("id");
+                        if(!response.asText().equals("")){
+                            if(simpanID("hasil_pemeriksaan_spirometri","no_rawat=?","id_observation_etnis=?",2,new String[]{
+                                    response.asText(),baris[1].toString()
+                                })==true){
+                                baris[18]=response.asText();
                             }
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Etnis : "+e);
                         }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Etnis : "+e);
                     }
+                }
 
-                    //Persamaan Referensi
-                    if(tabMode.getValueAt(i,20).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
+                //Persamaan Referensi
+                if(baris[20].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
                                             "\"coding\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"34109-9\"," +
-                                                    "\"display\": \"Note\"" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
                                                 "}" +
-                                            "]," +
-                                            "\"text\": \"Hasil Pemeriksaan Spirometri - Persamaan referensi\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
                                             "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"34109-9\"," +
+                                                "\"display\": \"Note\"" +
                                             "}" +
                                         "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,19).toString().equals("")?"-":tabMode.getValueAt(i,19).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimBaru("Observation");
-                            root = mapper.readTree(json);
-                            response = root.path("id");
-                            if(!response.asText().equals("")){
-                                if(simpanID("hasil_pemeriksaan_spirometri","no_rawat=?","id_observation_persamaan=?",2,new String[]{
-                                        response.asText(),tabMode.getValueAt(i,1).toString()
-                                    })==true){
-                                    tabMode.setValueAt(response.asText(), i,20);
-                                }
+                                        "\"text\": \"Hasil Pemeriksaan Spirometri - Persamaan referensi\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[19].toString().equals("")?"-":baris[19].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimBaru("Observation");
+                        root = mapper.readTree(json);
+                        response = root.path("id");
+                        if(!response.asText().equals("")){
+                            if(simpanID("hasil_pemeriksaan_spirometri","no_rawat=?","id_observation_persamaan=?",2,new String[]{
+                                    response.asText(),baris[1].toString()
+                                })==true){
+                                baris[20]=response.asText();
                             }
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Persamaan Referensi : "+e);
                         }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Persamaan Referensi : "+e);
                     }
+                }
 
-                    //Suhu Ruangan
-                    if(tabMode.getValueAt(i,22).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
+                //Suhu Ruangan
+                if(baris[22].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
                                             "\"coding\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"34109-9\"," +
-                                                    "\"display\": \"Note\"" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
                                                 "}" +
-                                            "]," +
-                                            "\"text\": \"Hasil Pemeriksaan Spirometri - Suhu ruangan\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
                                             "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"34109-9\"," +
+                                                "\"display\": \"Note\"" +
                                             "}" +
                                         "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,21).toString().equals("")?"-":tabMode.getValueAt(i,21).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimBaru("Observation");
-                            root = mapper.readTree(json);
-                            response = root.path("id");
-                            if(!response.asText().equals("")){
-                                if(simpanID("hasil_pemeriksaan_spirometri","no_rawat=?","id_observation_suhu=?",2,new String[]{
-                                        response.asText(),tabMode.getValueAt(i,1).toString()
-                                    })==true){
-                                    tabMode.setValueAt(response.asText(), i,22);
-                                }
+                                        "\"text\": \"Hasil Pemeriksaan Spirometri - Suhu ruangan\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[21].toString().equals("")?"-":baris[21].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimBaru("Observation");
+                        root = mapper.readTree(json);
+                        response = root.path("id");
+                        if(!response.asText().equals("")){
+                            if(simpanID("hasil_pemeriksaan_spirometri","no_rawat=?","id_observation_suhu=?",2,new String[]{
+                                    response.asText(),baris[1].toString()
+                                })==true){
+                                baris[22]=response.asText();
                             }
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Suhu Ruangan : "+e);
                         }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Suhu Ruangan : "+e);
                     }
+                }
 
-                    //Tekanan Barometrik
-                    if(tabMode.getValueAt(i,24).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
+                //Tekanan Barometrik
+                if(baris[24].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
                                             "\"coding\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"34109-9\"," +
-                                                    "\"display\": \"Note\"" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
                                                 "}" +
-                                            "]," +
-                                            "\"text\": \"Hasil Pemeriksaan Spirometri - Tekanan barometrik\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
                                             "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"34109-9\"," +
+                                                "\"display\": \"Note\"" +
                                             "}" +
                                         "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,23).toString().equals("")?"-":tabMode.getValueAt(i,23).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimBaru("Observation");
-                            root = mapper.readTree(json);
-                            response = root.path("id");
-                            if(!response.asText().equals("")){
-                                if(simpanID("hasil_pemeriksaan_spirometri","no_rawat=?","id_observation_barometrik=?",2,new String[]{
-                                        response.asText(),tabMode.getValueAt(i,1).toString()
-                                    })==true){
-                                    tabMode.setValueAt(response.asText(), i,24);
-                                }
+                                        "\"text\": \"Hasil Pemeriksaan Spirometri - Tekanan barometrik\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[23].toString().equals("")?"-":baris[23].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimBaru("Observation");
+                        root = mapper.readTree(json);
+                        response = root.path("id");
+                        if(!response.asText().equals("")){
+                            if(simpanID("hasil_pemeriksaan_spirometri","no_rawat=?","id_observation_barometrik=?",2,new String[]{
+                                    response.asText(),baris[1].toString()
+                                })==true){
+                                baris[24]=response.asText();
                             }
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Tekanan Barometrik : "+e);
                         }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Tekanan Barometrik : "+e);
                     }
+                }
 
-                    //Obat Dikonsumsi
-                    if(tabMode.getValueAt(i,26).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
+                //Obat Dikonsumsi
+                if(baris[26].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
                                             "\"coding\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"34109-9\"," +
-                                                    "\"display\": \"Note\"" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
                                                 "}" +
-                                            "]," +
-                                            "\"text\": \"Hasil Pemeriksaan Spirometri - Obat dikonsumsi\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
                                             "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"34109-9\"," +
+                                                "\"display\": \"Note\"" +
                                             "}" +
                                         "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,25).toString().equals("")?"-":tabMode.getValueAt(i,25).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimBaru("Observation");
-                            root = mapper.readTree(json);
-                            response = root.path("id");
-                            if(!response.asText().equals("")){
-                                if(simpanID("hasil_pemeriksaan_spirometri","no_rawat=?","id_observation_obat=?",2,new String[]{
-                                        response.asText(),tabMode.getValueAt(i,1).toString()
-                                    })==true){
-                                    tabMode.setValueAt(response.asText(), i,26);
-                                }
+                                        "\"text\": \"Hasil Pemeriksaan Spirometri - Obat dikonsumsi\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[25].toString().equals("")?"-":baris[25].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimBaru("Observation");
+                        root = mapper.readTree(json);
+                        response = root.path("id");
+                        if(!response.asText().equals("")){
+                            if(simpanID("hasil_pemeriksaan_spirometri","no_rawat=?","id_observation_obat=?",2,new String[]{
+                                    response.asText(),baris[1].toString()
+                                })==true){
+                                baris[26]=response.asText();
                             }
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Obat Dikonsumsi : "+e);
                         }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Obat Dikonsumsi : "+e);
                     }
+                }
 
-                    //Bronkodilator
-                    if(tabMode.getValueAt(i,28).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
+                //Bronkodilator
+                if(baris[28].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
                                             "\"coding\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"34109-9\"," +
-                                                    "\"display\": \"Note\"" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
                                                 "}" +
-                                            "]," +
-                                            "\"text\": \"Hasil Pemeriksaan Spirometri - Bronkodilator\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
                                             "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"34109-9\"," +
+                                                "\"display\": \"Note\"" +
                                             "}" +
                                         "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,27).toString().equals("")?"-":tabMode.getValueAt(i,27).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimBaru("Observation");
-                            root = mapper.readTree(json);
-                            response = root.path("id");
-                            if(!response.asText().equals("")){
-                                if(simpanID("hasil_pemeriksaan_spirometri","no_rawat=?","id_observation_bronkodilator=?",2,new String[]{
-                                        response.asText(),tabMode.getValueAt(i,1).toString()
-                                    })==true){
-                                    tabMode.setValueAt(response.asText(), i,28);
-                                }
+                                        "\"text\": \"Hasil Pemeriksaan Spirometri - Bronkodilator\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[27].toString().equals("")?"-":baris[27].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimBaru("Observation");
+                        root = mapper.readTree(json);
+                        response = root.path("id");
+                        if(!response.asText().equals("")){
+                            if(simpanID("hasil_pemeriksaan_spirometri","no_rawat=?","id_observation_bronkodilator=?",2,new String[]{
+                                    response.asText(),baris[1].toString()
+                                })==true){
+                                baris[28]=response.asText();
                             }
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Bronkodilator : "+e);
                         }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Bronkodilator : "+e);
                     }
+                }
 
-                    //FVC
-                    if(tabMode.getValueAt(i,37).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
+                //FVC
+                if(baris[37].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
                                             "\"coding\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"19868-9\"," +
-                                                    "\"display\": \"Forced vital capacity [Volume] Respiratory system by Spirometry\"" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
                                                 "}" +
-                                            "]," +
-                                            "\"text\": \"Hasil Pemeriksaan Spirometri - FVC (pre, prediksi, LLN, persen, Z, post, perubahan)\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
                                             "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"19868-9\"," +
+                                                "\"display\": \"Forced vital capacity [Volume] Respiratory system by Spirometry\"" +
                                             "}" +
                                         "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Pre : "+tabMode.getValueAt(i,29).toString()+"; Pred : "+tabMode.getValueAt(i,30).toString()+"; LLN : "+tabMode.getValueAt(i,31).toString()+"; Persen : "+tabMode.getValueAt(i,32).toString()+"; Z : "+tabMode.getValueAt(i,33).toString()+"; Post : "+tabMode.getValueAt(i,34).toString()+"; Post Persen : "+tabMode.getValueAt(i,35).toString()+"; Perubahan : "+tabMode.getValueAt(i,36).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimBaru("Observation");
-                            root = mapper.readTree(json);
-                            response = root.path("id");
-                            if(!response.asText().equals("")){
-                                if(simpanID("hasil_pemeriksaan_spirometri","no_rawat=?","id_observation_fvc=?",2,new String[]{
-                                        response.asText(),tabMode.getValueAt(i,1).toString()
-                                    })==true){
-                                    tabMode.setValueAt(response.asText(), i,37);
-                                }
+                                        "\"text\": \"Hasil Pemeriksaan Spirometri - FVC (pre, prediksi, LLN, persen, Z, post, perubahan)\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+("Pre : "+baris[29].toString()+"; Pred : "+baris[30].toString()+"; LLN : "+baris[31].toString()+"; Persen : "+baris[32].toString()+"; Z : "+baris[33].toString()+"; Post : "+baris[34].toString()+"; Post Persen : "+baris[35].toString()+"; Perubahan : "+baris[36].toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimBaru("Observation");
+                        root = mapper.readTree(json);
+                        response = root.path("id");
+                        if(!response.asText().equals("")){
+                            if(simpanID("hasil_pemeriksaan_spirometri","no_rawat=?","id_observation_fvc=?",2,new String[]{
+                                    response.asText(),baris[1].toString()
+                                })==true){
+                                baris[37]=response.asText();
                             }
-                        }catch(Exception e){
-                            System.out.println("Notifikasi FVC : "+e);
                         }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi FVC : "+e);
                     }
+                }
 
-                    //FEV1
-                    if(tabMode.getValueAt(i,46).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
+                //FEV1
+                if(baris[46].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
                                             "\"coding\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"20150-9\"," +
-                                                    "\"display\": \"FEV1\"" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
                                                 "}" +
-                                            "]," +
-                                            "\"text\": \"Hasil Pemeriksaan Spirometri - FEV1 (pre, prediksi, LLN, persen, Z, post, perubahan)\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
                                             "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"20150-9\"," +
+                                                "\"display\": \"FEV1\"" +
                                             "}" +
                                         "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Pre : "+tabMode.getValueAt(i,38).toString()+"; Pred : "+tabMode.getValueAt(i,39).toString()+"; LLN : "+tabMode.getValueAt(i,40).toString()+"; Persen : "+tabMode.getValueAt(i,41).toString()+"; Z : "+tabMode.getValueAt(i,42).toString()+"; Post : "+tabMode.getValueAt(i,43).toString()+"; Post Persen : "+tabMode.getValueAt(i,44).toString()+"; Perubahan : "+tabMode.getValueAt(i,45).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimBaru("Observation");
-                            root = mapper.readTree(json);
-                            response = root.path("id");
-                            if(!response.asText().equals("")){
-                                if(simpanID("hasil_pemeriksaan_spirometri","no_rawat=?","id_observation_fev1=?",2,new String[]{
-                                        response.asText(),tabMode.getValueAt(i,1).toString()
-                                    })==true){
-                                    tabMode.setValueAt(response.asText(), i,46);
-                                }
+                                        "\"text\": \"Hasil Pemeriksaan Spirometri - FEV1 (pre, prediksi, LLN, persen, Z, post, perubahan)\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+("Pre : "+baris[38].toString()+"; Pred : "+baris[39].toString()+"; LLN : "+baris[40].toString()+"; Persen : "+baris[41].toString()+"; Z : "+baris[42].toString()+"; Post : "+baris[43].toString()+"; Post Persen : "+baris[44].toString()+"; Perubahan : "+baris[45].toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimBaru("Observation");
+                        root = mapper.readTree(json);
+                        response = root.path("id");
+                        if(!response.asText().equals("")){
+                            if(simpanID("hasil_pemeriksaan_spirometri","no_rawat=?","id_observation_fev1=?",2,new String[]{
+                                    response.asText(),baris[1].toString()
+                                })==true){
+                                baris[46]=response.asText();
                             }
-                        }catch(Exception e){
-                            System.out.println("Notifikasi FEV1 : "+e);
                         }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi FEV1 : "+e);
                     }
+                }
 
-                    //Rasio FEV1/FVC
-                    if(tabMode.getValueAt(i,55).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
+                //Rasio FEV1/FVC
+                if(baris[55].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
                                             "\"coding\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"19926-5\"," +
-                                                    "\"display\": \"FEV1/FVC\"" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
                                                 "}" +
-                                            "]," +
-                                            "\"text\": \"Hasil Pemeriksaan Spirometri - Rasio FEV1/FVC (pre, prediksi, LLN, persen, Z, post, perubahan)\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
                                             "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"19926-5\"," +
+                                                "\"display\": \"FEV1/FVC\"" +
                                             "}" +
                                         "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Pre : "+tabMode.getValueAt(i,47).toString()+"; Pred : "+tabMode.getValueAt(i,48).toString()+"; LLN : "+tabMode.getValueAt(i,49).toString()+"; Persen : "+tabMode.getValueAt(i,50).toString()+"; Z : "+tabMode.getValueAt(i,51).toString()+"; Post : "+tabMode.getValueAt(i,52).toString()+"; Post Persen : "+tabMode.getValueAt(i,53).toString()+"; Perubahan : "+tabMode.getValueAt(i,54).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimBaru("Observation");
-                            root = mapper.readTree(json);
-                            response = root.path("id");
-                            if(!response.asText().equals("")){
-                                if(simpanID("hasil_pemeriksaan_spirometri","no_rawat=?","id_observation_rasio=?",2,new String[]{
-                                        response.asText(),tabMode.getValueAt(i,1).toString()
-                                    })==true){
-                                    tabMode.setValueAt(response.asText(), i,55);
-                                }
+                                        "\"text\": \"Hasil Pemeriksaan Spirometri - Rasio FEV1/FVC (pre, prediksi, LLN, persen, Z, post, perubahan)\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+("Pre : "+baris[47].toString()+"; Pred : "+baris[48].toString()+"; LLN : "+baris[49].toString()+"; Persen : "+baris[50].toString()+"; Z : "+baris[51].toString()+"; Post : "+baris[52].toString()+"; Post Persen : "+baris[53].toString()+"; Perubahan : "+baris[54].toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimBaru("Observation");
+                        root = mapper.readTree(json);
+                        response = root.path("id");
+                        if(!response.asText().equals("")){
+                            if(simpanID("hasil_pemeriksaan_spirometri","no_rawat=?","id_observation_rasio=?",2,new String[]{
+                                    response.asText(),baris[1].toString()
+                                })==true){
+                                baris[55]=response.asText();
                             }
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Rasio FEV1/FVC : "+e);
                         }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Rasio FEV1/FVC : "+e);
                     }
+                }
 
-                    //PEF
-                    if(tabMode.getValueAt(i,64).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
+                //PEF
+                if(baris[64].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
                                             "\"coding\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"34109-9\"," +
-                                                    "\"display\": \"Note\"" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
                                                 "}" +
-                                            "]," +
-                                            "\"text\": \"Hasil Pemeriksaan Spirometri - PEF (pre, prediksi, LLN, persen, Z, post, perubahan)\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
                                             "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"34109-9\"," +
+                                                "\"display\": \"Note\"" +
                                             "}" +
                                         "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Pre : "+tabMode.getValueAt(i,56).toString()+"; Pred : "+tabMode.getValueAt(i,57).toString()+"; LLN : "+tabMode.getValueAt(i,58).toString()+"; Persen : "+tabMode.getValueAt(i,59).toString()+"; Z : "+tabMode.getValueAt(i,60).toString()+"; Post : "+tabMode.getValueAt(i,61).toString()+"; Post Persen : "+tabMode.getValueAt(i,62).toString()+"; Perubahan : "+tabMode.getValueAt(i,63).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimBaru("Observation");
-                            root = mapper.readTree(json);
-                            response = root.path("id");
-                            if(!response.asText().equals("")){
-                                if(simpanID("hasil_pemeriksaan_spirometri","no_rawat=?","id_observation_pef=?",2,new String[]{
-                                        response.asText(),tabMode.getValueAt(i,1).toString()
-                                    })==true){
-                                    tabMode.setValueAt(response.asText(), i,64);
-                                }
+                                        "\"text\": \"Hasil Pemeriksaan Spirometri - PEF (pre, prediksi, LLN, persen, Z, post, perubahan)\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+("Pre : "+baris[56].toString()+"; Pred : "+baris[57].toString()+"; LLN : "+baris[58].toString()+"; Persen : "+baris[59].toString()+"; Z : "+baris[60].toString()+"; Post : "+baris[61].toString()+"; Post Persen : "+baris[62].toString()+"; Perubahan : "+baris[63].toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimBaru("Observation");
+                        root = mapper.readTree(json);
+                        response = root.path("id");
+                        if(!response.asText().equals("")){
+                            if(simpanID("hasil_pemeriksaan_spirometri","no_rawat=?","id_observation_pef=?",2,new String[]{
+                                    response.asText(),baris[1].toString()
+                                })==true){
+                                baris[64]=response.asText();
                             }
-                        }catch(Exception e){
-                            System.out.println("Notifikasi PEF : "+e);
                         }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi PEF : "+e);
                     }
+                }
 
-                    //FEF 25-75
-                    if(tabMode.getValueAt(i,73).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
+                //FEF 25-75
+                if(baris[73].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
                                             "\"coding\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"34109-9\"," +
-                                                    "\"display\": \"Note\"" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
                                                 "}" +
-                                            "]," +
-                                            "\"text\": \"Hasil Pemeriksaan Spirometri - FEF 25-75 (pre, prediksi, LLN, persen, Z, post, perubahan)\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
                                             "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"34109-9\"," +
+                                                "\"display\": \"Note\"" +
                                             "}" +
                                         "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Pre : "+tabMode.getValueAt(i,65).toString()+"; Pred : "+tabMode.getValueAt(i,66).toString()+"; LLN : "+tabMode.getValueAt(i,67).toString()+"; Persen : "+tabMode.getValueAt(i,68).toString()+"; Z : "+tabMode.getValueAt(i,69).toString()+"; Post : "+tabMode.getValueAt(i,70).toString()+"; Post Persen : "+tabMode.getValueAt(i,71).toString()+"; Perubahan : "+tabMode.getValueAt(i,72).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimBaru("Observation");
-                            root = mapper.readTree(json);
-                            response = root.path("id");
-                            if(!response.asText().equals("")){
-                                if(simpanID("hasil_pemeriksaan_spirometri","no_rawat=?","id_observation_fef2575=?",2,new String[]{
-                                        response.asText(),tabMode.getValueAt(i,1).toString()
-                                    })==true){
-                                    tabMode.setValueAt(response.asText(), i,73);
-                                }
+                                        "\"text\": \"Hasil Pemeriksaan Spirometri - FEF 25-75 (pre, prediksi, LLN, persen, Z, post, perubahan)\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+("Pre : "+baris[65].toString()+"; Pred : "+baris[66].toString()+"; LLN : "+baris[67].toString()+"; Persen : "+baris[68].toString()+"; Z : "+baris[69].toString()+"; Post : "+baris[70].toString()+"; Post Persen : "+baris[71].toString()+"; Perubahan : "+baris[72].toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimBaru("Observation");
+                        root = mapper.readTree(json);
+                        response = root.path("id");
+                        if(!response.asText().equals("")){
+                            if(simpanID("hasil_pemeriksaan_spirometri","no_rawat=?","id_observation_fef2575=?",2,new String[]{
+                                    response.asText(),baris[1].toString()
+                                })==true){
+                                baris[73]=response.asText();
                             }
-                        }catch(Exception e){
-                            System.out.println("Notifikasi FEF 25-75 : "+e);
                         }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi FEF 25-75 : "+e);
                     }
+                }
 
-                    //Kualitas Pre Bronkodilator
-                    if(tabMode.getValueAt(i,77).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
+                //Kualitas Pre Bronkodilator
+                if(baris[77].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
                                             "\"coding\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"34109-9\"," +
-                                                    "\"display\": \"Note\"" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
                                                 "}" +
-                                            "]," +
-                                            "\"text\": \"Hasil Pemeriksaan Spirometri - Kualitas manuver pre bronkodilator\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
                                             "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"34109-9\"," +
+                                                "\"display\": \"Note\"" +
                                             "}" +
                                         "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Manuver : "+tabMode.getValueAt(i,74).toString()+"; Grade FVC : "+tabMode.getValueAt(i,75).toString()+"; Grade FEV1 : "+tabMode.getValueAt(i,76).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimBaru("Observation");
-                            root = mapper.readTree(json);
-                            response = root.path("id");
-                            if(!response.asText().equals("")){
-                                if(simpanID("hasil_pemeriksaan_spirometri","no_rawat=?","id_observation_manuver_pre=?",2,new String[]{
-                                        response.asText(),tabMode.getValueAt(i,1).toString()
-                                    })==true){
-                                    tabMode.setValueAt(response.asText(), i,77);
-                                }
+                                        "\"text\": \"Hasil Pemeriksaan Spirometri - Kualitas manuver pre bronkodilator\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+("Manuver : "+baris[74].toString()+"; Grade FVC : "+baris[75].toString()+"; Grade FEV1 : "+baris[76].toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimBaru("Observation");
+                        root = mapper.readTree(json);
+                        response = root.path("id");
+                        if(!response.asText().equals("")){
+                            if(simpanID("hasil_pemeriksaan_spirometri","no_rawat=?","id_observation_manuver_pre=?",2,new String[]{
+                                    response.asText(),baris[1].toString()
+                                })==true){
+                                baris[77]=response.asText();
                             }
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Kualitas Pre Bronkodilator : "+e);
                         }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Kualitas Pre Bronkodilator : "+e);
                     }
+                }
 
-                    //Kualitas Post Bronkodilator
-                    if(tabMode.getValueAt(i,81).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
+                //Kualitas Post Bronkodilator
+                if(baris[81].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
                                             "\"coding\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"34109-9\"," +
-                                                    "\"display\": \"Note\"" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
                                                 "}" +
-                                            "]," +
-                                            "\"text\": \"Hasil Pemeriksaan Spirometri - Kualitas manuver post bronkodilator\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
                                             "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"34109-9\"," +
+                                                "\"display\": \"Note\"" +
                                             "}" +
                                         "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Manuver : "+tabMode.getValueAt(i,78).toString()+"; Grade FVC : "+tabMode.getValueAt(i,79).toString()+"; Grade FEV1 : "+tabMode.getValueAt(i,80).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimBaru("Observation");
-                            root = mapper.readTree(json);
-                            response = root.path("id");
-                            if(!response.asText().equals("")){
-                                if(simpanID("hasil_pemeriksaan_spirometri","no_rawat=?","id_observation_manuver_post=?",2,new String[]{
-                                        response.asText(),tabMode.getValueAt(i,1).toString()
-                                    })==true){
-                                    tabMode.setValueAt(response.asText(), i,81);
-                                }
+                                        "\"text\": \"Hasil Pemeriksaan Spirometri - Kualitas manuver post bronkodilator\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+("Manuver : "+baris[78].toString()+"; Grade FVC : "+baris[79].toString()+"; Grade FEV1 : "+baris[80].toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimBaru("Observation");
+                        root = mapper.readTree(json);
+                        response = root.path("id");
+                        if(!response.asText().equals("")){
+                            if(simpanID("hasil_pemeriksaan_spirometri","no_rawat=?","id_observation_manuver_post=?",2,new String[]{
+                                    response.asText(),baris[1].toString()
+                                })==true){
+                                baris[81]=response.asText();
                             }
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Kualitas Post Bronkodilator : "+e);
                         }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Kualitas Post Bronkodilator : "+e);
                     }
+                }
 
-                    //Operator
-                    if(tabMode.getValueAt(i,83).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
+                //Operator
+                if(baris[83].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
                                             "\"coding\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"34109-9\"," +
-                                                    "\"display\": \"Note\"" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
                                                 "}" +
-                                            "]," +
-                                            "\"text\": \"Hasil Pemeriksaan Spirometri - Operator\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
                                             "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"34109-9\"," +
+                                                "\"display\": \"Note\"" +
                                             "}" +
                                         "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,82).toString().equals("")?"-":tabMode.getValueAt(i,82).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimBaru("Observation");
-                            root = mapper.readTree(json);
-                            response = root.path("id");
-                            if(!response.asText().equals("")){
-                                if(simpanID("hasil_pemeriksaan_spirometri","no_rawat=?","id_observation_operator=?",2,new String[]{
-                                        response.asText(),tabMode.getValueAt(i,1).toString()
-                                    })==true){
-                                    tabMode.setValueAt(response.asText(), i,83);
-                                }
+                                        "\"text\": \"Hasil Pemeriksaan Spirometri - Operator\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[82].toString().equals("")?"-":baris[82].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimBaru("Observation");
+                        root = mapper.readTree(json);
+                        response = root.path("id");
+                        if(!response.asText().equals("")){
+                            if(simpanID("hasil_pemeriksaan_spirometri","no_rawat=?","id_observation_operator=?",2,new String[]{
+                                    response.asText(),baris[1].toString()
+                                })==true){
+                                baris[83]=response.asText();
                             }
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Operator : "+e);
                         }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Operator : "+e);
                     }
+                }
 
-                    //Catatan Pelaksanaan
-                    if(tabMode.getValueAt(i,85).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
+                //Catatan Pelaksanaan
+                if(baris[85].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
                                             "\"coding\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"34109-9\"," +
-                                                    "\"display\": \"Note\"" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
                                                 "}" +
-                                            "]," +
-                                            "\"text\": \"Hasil Pemeriksaan Spirometri - Catatan pelaksanaan\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
                                             "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"34109-9\"," +
+                                                "\"display\": \"Note\"" +
                                             "}" +
                                         "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,84).toString().equals("")?"-":tabMode.getValueAt(i,84).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimBaru("Observation");
-                            root = mapper.readTree(json);
-                            response = root.path("id");
-                            if(!response.asText().equals("")){
-                                if(simpanID("hasil_pemeriksaan_spirometri","no_rawat=?","id_observation_catatan=?",2,new String[]{
-                                        response.asText(),tabMode.getValueAt(i,1).toString()
-                                    })==true){
-                                    tabMode.setValueAt(response.asText(), i,85);
-                                }
+                                        "\"text\": \"Hasil Pemeriksaan Spirometri - Catatan pelaksanaan\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[84].toString().equals("")?"-":baris[84].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimBaru("Observation");
+                        root = mapper.readTree(json);
+                        response = root.path("id");
+                        if(!response.asText().equals("")){
+                            if(simpanID("hasil_pemeriksaan_spirometri","no_rawat=?","id_observation_catatan=?",2,new String[]{
+                                    response.asText(),baris[1].toString()
+                                })==true){
+                                baris[85]=response.asText();
                             }
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Catatan Pelaksanaan : "+e);
                         }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Catatan Pelaksanaan : "+e);
                     }
+                }
 
-                    //Pola Gangguan
-                    if(tabMode.getValueAt(i,87).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
+                //Pola Gangguan
+                if(baris[87].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
                                             "\"coding\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"34109-9\"," +
-                                                    "\"display\": \"Note\"" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
                                                 "}" +
-                                            "]," +
-                                            "\"text\": \"Hasil Pemeriksaan Spirometri - Pola gangguan\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
                                             "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"34109-9\"," +
+                                                "\"display\": \"Note\"" +
                                             "}" +
                                         "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,86).toString().equals("")?"-":tabMode.getValueAt(i,86).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimBaru("Observation");
-                            root = mapper.readTree(json);
-                            response = root.path("id");
-                            if(!response.asText().equals("")){
-                                if(simpanID("hasil_pemeriksaan_spirometri","no_rawat=?","id_observation_pola=?",2,new String[]{
-                                        response.asText(),tabMode.getValueAt(i,1).toString()
-                                    })==true){
-                                    tabMode.setValueAt(response.asText(), i,87);
-                                }
+                                        "\"text\": \"Hasil Pemeriksaan Spirometri - Pola gangguan\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[86].toString().equals("")?"-":baris[86].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimBaru("Observation");
+                        root = mapper.readTree(json);
+                        response = root.path("id");
+                        if(!response.asText().equals("")){
+                            if(simpanID("hasil_pemeriksaan_spirometri","no_rawat=?","id_observation_pola=?",2,new String[]{
+                                    response.asText(),baris[1].toString()
+                                })==true){
+                                baris[87]=response.asText();
                             }
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Pola Gangguan : "+e);
                         }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Pola Gangguan : "+e);
                     }
+                }
 
-                    //Derajat
-                    if(tabMode.getValueAt(i,89).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
+                //Derajat
+                if(baris[89].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
                                             "\"coding\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"34109-9\"," +
-                                                    "\"display\": \"Note\"" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
                                                 "}" +
-                                            "]," +
-                                            "\"text\": \"Hasil Pemeriksaan Spirometri - Derajat\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
                                             "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"34109-9\"," +
+                                                "\"display\": \"Note\"" +
                                             "}" +
                                         "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,88).toString().equals("")?"-":tabMode.getValueAt(i,88).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimBaru("Observation");
-                            root = mapper.readTree(json);
-                            response = root.path("id");
-                            if(!response.asText().equals("")){
-                                if(simpanID("hasil_pemeriksaan_spirometri","no_rawat=?","id_observation_derajat=?",2,new String[]{
-                                        response.asText(),tabMode.getValueAt(i,1).toString()
-                                    })==true){
-                                    tabMode.setValueAt(response.asText(), i,89);
-                                }
+                                        "\"text\": \"Hasil Pemeriksaan Spirometri - Derajat\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[88].toString().equals("")?"-":baris[88].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimBaru("Observation");
+                        root = mapper.readTree(json);
+                        response = root.path("id");
+                        if(!response.asText().equals("")){
+                            if(simpanID("hasil_pemeriksaan_spirometri","no_rawat=?","id_observation_derajat=?",2,new String[]{
+                                    response.asText(),baris[1].toString()
+                                })==true){
+                                baris[89]=response.asText();
                             }
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Derajat : "+e);
                         }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Derajat : "+e);
                     }
+                }
 
-                    //Respons Bronkodilator
-                    if(tabMode.getValueAt(i,91).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
+                //Respons Bronkodilator
+                if(baris[91].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
                                             "\"coding\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"34109-9\"," +
-                                                    "\"display\": \"Note\"" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
                                                 "}" +
-                                            "]," +
-                                            "\"text\": \"Hasil Pemeriksaan Spirometri - Respons bronkodilator\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
                                             "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"34109-9\"," +
+                                                "\"display\": \"Note\"" +
                                             "}" +
                                         "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,90).toString().equals("")?"-":tabMode.getValueAt(i,90).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimBaru("Observation");
-                            root = mapper.readTree(json);
-                            response = root.path("id");
-                            if(!response.asText().equals("")){
-                                if(simpanID("hasil_pemeriksaan_spirometri","no_rawat=?","id_observation_respons=?",2,new String[]{
-                                        response.asText(),tabMode.getValueAt(i,1).toString()
-                                    })==true){
-                                    tabMode.setValueAt(response.asText(), i,91);
-                                }
+                                        "\"text\": \"Hasil Pemeriksaan Spirometri - Respons bronkodilator\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[90].toString().equals("")?"-":baris[90].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimBaru("Observation");
+                        root = mapper.readTree(json);
+                        response = root.path("id");
+                        if(!response.asText().equals("")){
+                            if(simpanID("hasil_pemeriksaan_spirometri","no_rawat=?","id_observation_respons=?",2,new String[]{
+                                    response.asText(),baris[1].toString()
+                                })==true){
+                                baris[91]=response.asText();
                             }
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Respons Bronkodilator : "+e);
                         }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Respons Bronkodilator : "+e);
                     }
+                }
 
-                    //Kesimpulan
-                    if(tabMode.getValueAt(i,93).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
+                //Kesimpulan
+                if(baris[93].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
                                             "\"coding\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"34109-9\"," +
-                                                    "\"display\": \"Note\"" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
                                                 "}" +
-                                            "]," +
-                                            "\"text\": \"Hasil Pemeriksaan Spirometri - Kesimpulan\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
                                             "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"34109-9\"," +
+                                                "\"display\": \"Note\"" +
                                             "}" +
                                         "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,92).toString().equals("")?"-":tabMode.getValueAt(i,92).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimBaru("Observation");
-                            root = mapper.readTree(json);
-                            response = root.path("id");
-                            if(!response.asText().equals("")){
-                                if(simpanID("hasil_pemeriksaan_spirometri","no_rawat=?","id_observation_kesimpulan=?",2,new String[]{
-                                        response.asText(),tabMode.getValueAt(i,1).toString()
-                                    })==true){
-                                    tabMode.setValueAt(response.asText(), i,93);
-                                }
+                                        "\"text\": \"Hasil Pemeriksaan Spirometri - Kesimpulan\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[92].toString().equals("")?"-":baris[92].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimBaru("Observation");
+                        root = mapper.readTree(json);
+                        response = root.path("id");
+                        if(!response.asText().equals("")){
+                            if(simpanID("hasil_pemeriksaan_spirometri","no_rawat=?","id_observation_kesimpulan=?",2,new String[]{
+                                    response.asText(),baris[1].toString()
+                                })==true){
+                                baris[93]=response.asText();
                             }
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Kesimpulan : "+e);
                         }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Kesimpulan : "+e);
                     }
+                }
 
-                    //Dokter
-                    if(tabMode.getValueAt(i,97).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
+                //Dokter
+                if(baris[97].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
                                             "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
+                                                "\"system\": \"http://snomed.info/sct\"," +
+                                                "\"code\": \"158965000\"," +
+                                                "\"display\": \"Medical practitioner\"" +
                                             "}" +
                                         "]," +
-                                        "\"code\": {" +
+                                        "\"text\": \"Hasil Pemeriksaan Spirometri - Dokter pemeriksa\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[96].toString().equals("")?"-":baris[96].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimBaru("Observation");
+                        root = mapper.readTree(json);
+                        response = root.path("id");
+                        if(!response.asText().equals("")){
+                            if(simpanID("hasil_pemeriksaan_spirometri","no_rawat=?","id_observation_dokter=?",2,new String[]{
+                                    response.asText(),baris[1].toString()
+                                })==true){
+                                baris[97]=response.asText();
+                            }
+                        }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Dokter : "+e);
+                    }
+                }
+
+                //Rekomendasi Spirometri
+                if((baris[95].toString().equals("")||baris[95].toString().equals("-"))&&(!baris[94].toString().equals("")&&!baris[94].toString().equals("-"))){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"CarePlan\"," +
+                                    "\"status\": \"active\"," +
+                                    "\"intent\": \"plan\"," +
+                                    "\"title\": \"Rekomendasi Spirometri\"," +
+                                    "\"description\": \""+baris[94].toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
+                                    "\"subject\": {"+
+                                        "\"reference\": \"Patient/" + idpasien + "\""+
+                                    "}," +
+                                    "\"category\": [" +
+                                        "{" +
                                             "\"coding\": [" +
                                                 "{" +
                                                     "\"system\": \"http://snomed.info/sct\"," +
-                                                    "\"code\": \"158965000\"," +
-                                                    "\"display\": \"Medical practitioner\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Hasil Pemeriksaan Spirometri - Dokter pemeriksa\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,96).toString().equals("")?"-":tabMode.getValueAt(i,96).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimBaru("Observation");
-                            root = mapper.readTree(json);
-                            response = root.path("id");
-                            if(!response.asText().equals("")){
-                                if(simpanID("hasil_pemeriksaan_spirometri","no_rawat=?","id_observation_dokter=?",2,new String[]{
-                                        response.asText(),tabMode.getValueAt(i,1).toString()
-                                    })==true){
-                                    tabMode.setValueAt(response.asText(), i,97);
-                                }
-                            }
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Dokter : "+e);
-                        }
-                    }
-
-                    //Rekomendasi Spirometri
-                    if((tabMode.getValueAt(i,95).toString().equals("")||tabMode.getValueAt(i,95).toString().equals("-"))&&(!tabMode.getValueAt(i,94).toString().equals("")&&!tabMode.getValueAt(i,94).toString().equals("-"))){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"CarePlan\"," +
-                                        "\"status\": \"active\"," +
-                                        "\"intent\": \"plan\"," +
-                                        "\"title\": \"Rekomendasi Spirometri\"," +
-                                        "\"description\": \""+tabMode.getValueAt(i,94).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
-                                        "\"subject\": {"+
-                                            "\"reference\": \"Patient/" + idpasien + "\""+
-                                        "}," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://snomed.info/sct\"," +
-                                                        "\"code\": \"736353004\"," +
-                                                        "\"display\": \"Inpatient care plan\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {"+
-                                            "\"reference\": \"Encounter/" + tabMode.getValueAt(i,5).toString() + "\""+
-                                        "}," +
-                                        "\"author\": {"+
-                                            "\"reference\": \"Practitioner/" + iddokter + "\""+
-                                        "}," +
-                                        "\"period\": {"+
-                                            "\"start\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\""+
-                                        "}" +
-                                   "}";
-                            json=kirimBaru("CarePlan");
-                            root = mapper.readTree(json);
-                            response = root.path("id");
-                            if(!response.asText().equals("")){
-                                if(simpanID("hasil_pemeriksaan_spirometri","no_rawat=?","id_careplan_rekomendasi=?",2,new String[]{
-                                        response.asText(),tabMode.getValueAt(i,1).toString()
-                                    })==true){
-                                    tabMode.setValueAt(response.asText(), i,95);
-                                }
-                            }
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Rencana Intervensi : "+e);
-                        }
-                    }
-
-                    //Diagnosa Klinis
-                    if((tabMode.getValueAt(i,10).toString().equals("")||tabMode.getValueAt(i,10).toString().equals("-"))&&(!tabMode.getValueAt(i,9).toString().equals("")&&!tabMode.getValueAt(i,9).toString().equals("-"))){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Condition\"," +
-                                        "\"clinicalStatus\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
-                                                    "\"code\": \"active\"," +
-                                                    "\"display\": \"Active\"" +
+                                                    "\"code\": \"736353004\"," +
+                                                    "\"display\": \"Inpatient care plan\"" +
                                                 "}" +
                                             "]" +
-                                        "}," +
-                                        "\"category\": [" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {"+
+                                        "\"reference\": \"Encounter/" + baris[5].toString() + "\""+
+                                    "}," +
+                                    "\"author\": {"+
+                                        "\"reference\": \"Practitioner/" + iddokter + "\""+
+                                    "}," +
+                                    "\"period\": {"+
+                                        "\"start\": \""+baris[8].toString().replace(" ", "T")+"+07:00\""+
+                                    "}" +
+                               "}";
+                        json=kirimBaru("CarePlan");
+                        root = mapper.readTree(json);
+                        response = root.path("id");
+                        if(!response.asText().equals("")){
+                            if(simpanID("hasil_pemeriksaan_spirometri","no_rawat=?","id_careplan_rekomendasi=?",2,new String[]{
+                                    response.asText(),baris[1].toString()
+                                })==true){
+                                baris[95]=response.asText();
+                            }
+                        }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Rencana Intervensi : "+e);
+                    }
+                }
+
+                //Diagnosa Klinis
+                if((baris[10].toString().equals("")||baris[10].toString().equals("-"))&&(!baris[9].toString().equals("")&&!baris[9].toString().equals("-"))){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Condition\"," +
+                                    "\"clinicalStatus\": {" +
+                                        "\"coding\": [" +
                                             "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-category\"," +
-                                                        "\"code\": \"problem-list-item\"," +
-                                                        "\"display\": \"Problem List Item\"" +
-                                                    "}" +
-                                                "]" +
+                                                "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
+                                                "\"code\": \"active\"," +
+                                                "\"display\": \"Active\"" +
                                             "}" +
-                                        "]," +
-                                        "\"code\": {" +
-                                            "\"text\": \""+tabMode.getValueAt(i,9).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"recordedDate\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"recorder\": {" +
+                                        "]" +
+                                    "}," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-category\"," +
+                                                    "\"code\": \"problem-list-item\"," +
+                                                    "\"display\": \"Problem List Item\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"text\": \""+baris[9].toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"recordedDate\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"recorder\": {" +
+                                        "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                    "}" +
+                               "}";
+                        json=kirimBaru("Condition");
+                        root = mapper.readTree(json);
+                        response = root.path("id");
+                        if(!response.asText().equals("")){
+                            if(simpanID("hasil_pemeriksaan_spirometri","no_rawat=?","id_condition_diagnosa_klinis=?",2,new String[]{
+                                    response.asText(),baris[1].toString()
+                                })==true){
+                                baris[10]=response.asText();
+                            }
+                        }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Diagnosa Klinis : "+e);
+                    }
+                }
+                if((!baris[9].toString().equals("")&&!baris[9].toString().equals("-"))&&!baris[10].toString().equals("")&&!baris[10].toString().equals("-")){
+                    masalahbuilder.append("{\"reference\": \"Condition/").append(baris[10].toString()).append("\"},");
+                }
+
+                //Composition Hasil Pemeriksaan Spirometri
+                if((!(!baris[9].toString().equals("")&&!baris[9].toString().equals("-"))||(!baris[10].toString().equals("")&&!baris[10].toString().equals("-")))&&!baris[12].toString().equals("")&&!baris[14].toString().equals("")&&!baris[16].toString().equals("")&&!baris[18].toString().equals("")&&!baris[20].toString().equals("")&&!baris[22].toString().equals("")&&!baris[24].toString().equals("")&&!baris[26].toString().equals("")&&!baris[28].toString().equals("")&&!baris[37].toString().equals("")&&!baris[46].toString().equals("")&&!baris[55].toString().equals("")&&!baris[64].toString().equals("")&&!baris[73].toString().equals("")&&!baris[77].toString().equals("")&&!baris[81].toString().equals("")&&!baris[83].toString().equals("")&&!baris[85].toString().equals("")&&!baris[87].toString().equals("")&&!baris[89].toString().equals("")&&!baris[91].toString().equals("")&&!baris[93].toString().equals("")&&!baris[97].toString().equals("")&&(!(!baris[94].toString().equals("")&&!baris[94].toString().equals("-"))||(!baris[95].toString().equals("")&&!baris[95].toString().equals("-")))&&baris[98].toString().equals("")){
+                    try{
+                        StringBuilder iyembuilder2 = new StringBuilder();
+                        if((!baris[94].toString().equals("")&&!baris[94].toString().equals("-"))&&!baris[95].toString().equals("")&&!baris[95].toString().equals("-")){
+                            rencanabuilder.append("{\"reference\": \"CarePlan/").append(baris[95].toString()).append("\"},");
+                        }
+                        if(rencanabuilder.length()>0){
+                            rencanabuilder.setLength(rencanabuilder.length()-1);
+                            iyembuilder2.append("{\"title\": \"Rencana Intervensi\",\"entry\": [").append(rencanabuilder.toString()).append("]}");
+                        }
+                        StringBuilder iyembuilder3 = new StringBuilder();
+                        if(masalahbuilder.length()>0){
+                            masalahbuilder.setLength(masalahbuilder.length()-1);
+                            iyembuilder3.append("{\"title\": \"Diagnosa\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"11450-4\",\"display\": \"Problem list - Reported\"}]},\"entry\": [").append(masalahbuilder.toString()).append("]}");
+                        }
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Composition\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"type\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"34109-9\"," +
+                                                "\"display\": \"Note\"" +
+                                            "}" +
+                                        "]" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"author\": [" +
+                                        "{" +
                                             "\"reference\": \"Practitioner/"+iddokter+"\"" +
                                         "}" +
-                                   "}";
-                            json=kirimBaru("Condition");
-                            root = mapper.readTree(json);
-                            response = root.path("id");
-                            if(!response.asText().equals("")){
-                                if(simpanID("hasil_pemeriksaan_spirometri","no_rawat=?","id_condition_diagnosa_klinis=?",2,new String[]{
-                                        response.asText(),tabMode.getValueAt(i,1).toString()
-                                    })==true){
-                                    tabMode.setValueAt(response.asText(), i,10);
-                                }
-                            }
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Diagnosa Klinis : "+e);
-                        }
-                    }
-                    if((!tabMode.getValueAt(i,9).toString().equals("")&&!tabMode.getValueAt(i,9).toString().equals("-"))&&!tabMode.getValueAt(i,10).toString().equals("")&&!tabMode.getValueAt(i,10).toString().equals("-")){
-                        masalahbuilder.append("{\"reference\": \"Condition/").append(tabMode.getValueAt(i,10).toString()).append("\"},");
-                    }
-
-                    //Composition Hasil Pemeriksaan Spirometri
-                    if((!(!tabMode.getValueAt(i,9).toString().equals("")&&!tabMode.getValueAt(i,9).toString().equals("-"))||(!tabMode.getValueAt(i,10).toString().equals("")&&!tabMode.getValueAt(i,10).toString().equals("-")))&&!tabMode.getValueAt(i,12).toString().equals("")&&!tabMode.getValueAt(i,14).toString().equals("")&&!tabMode.getValueAt(i,16).toString().equals("")&&!tabMode.getValueAt(i,18).toString().equals("")&&!tabMode.getValueAt(i,20).toString().equals("")&&!tabMode.getValueAt(i,22).toString().equals("")&&!tabMode.getValueAt(i,24).toString().equals("")&&!tabMode.getValueAt(i,26).toString().equals("")&&!tabMode.getValueAt(i,28).toString().equals("")&&!tabMode.getValueAt(i,37).toString().equals("")&&!tabMode.getValueAt(i,46).toString().equals("")&&!tabMode.getValueAt(i,55).toString().equals("")&&!tabMode.getValueAt(i,64).toString().equals("")&&!tabMode.getValueAt(i,73).toString().equals("")&&!tabMode.getValueAt(i,77).toString().equals("")&&!tabMode.getValueAt(i,81).toString().equals("")&&!tabMode.getValueAt(i,83).toString().equals("")&&!tabMode.getValueAt(i,85).toString().equals("")&&!tabMode.getValueAt(i,87).toString().equals("")&&!tabMode.getValueAt(i,89).toString().equals("")&&!tabMode.getValueAt(i,91).toString().equals("")&&!tabMode.getValueAt(i,93).toString().equals("")&&!tabMode.getValueAt(i,97).toString().equals("")&&(!(!tabMode.getValueAt(i,94).toString().equals("")&&!tabMode.getValueAt(i,94).toString().equals("-"))||(!tabMode.getValueAt(i,95).toString().equals("")&&!tabMode.getValueAt(i,95).toString().equals("-")))&&tabMode.getValueAt(i,98).toString().equals("")){
-                        try{
-                            StringBuilder iyembuilder2 = new StringBuilder();
-                            if((!tabMode.getValueAt(i,94).toString().equals("")&&!tabMode.getValueAt(i,94).toString().equals("-"))&&!tabMode.getValueAt(i,95).toString().equals("")&&!tabMode.getValueAt(i,95).toString().equals("-")){
-                                rencanabuilder.append("{\"reference\": \"CarePlan/").append(tabMode.getValueAt(i,95).toString()).append("\"},");
-                            }
-                            if(rencanabuilder.length()>0){
-                                rencanabuilder.setLength(rencanabuilder.length()-1);
-                                iyembuilder2.append("{\"title\": \"Rencana Intervensi\",\"entry\": [").append(rencanabuilder.toString()).append("]}");
-                            }
-                            StringBuilder iyembuilder3 = new StringBuilder();
-                            if(masalahbuilder.length()>0){
-                                masalahbuilder.setLength(masalahbuilder.length()-1);
-                                iyembuilder3.append("{\"title\": \"Diagnosa\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"11450-4\",\"display\": \"Problem list - Reported\"}]},\"entry\": [").append(masalahbuilder.toString()).append("]}");
-                            }
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Composition\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"type\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"34109-9\"," +
-                                                    "\"display\": \"Note\"" +
-                                                "}" +
+                                    "]," +
+                                    "\"date\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"title\": \"Hasil Pemeriksaan Spirometri\"," +
+                                    "\"section\": [" +
+                                        "{" +
+                                            "\"title\": \"Data Rujukan\"," +
+                                            "\"entry\": [" +
+                                                "{\"reference\": \"Observation/"+baris[12].toString()+"\"}" +
                                             "]" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"author\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"date\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"title\": \"Hasil Pemeriksaan Spirometri\"," +
-                                        "\"section\": [" +
-                                            "{" +
-                                                "\"title\": \"Data Rujukan\"," +
-                                                "\"entry\": [" +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,12).toString()+"\"}" +
-                                                "]" +
-                                            "}" + "," +
-                                            "{" +
-                                                "\"title\": \"Data Pasien dan Kondisi Pemeriksaan\"," +
-                                                "\"entry\": [" +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,14).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,16).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,18).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,20).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,22).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,24).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,26).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,28).toString()+"\"}" +
-                                                "]" +
-                                            "}" + "," +
-                                            "{" +
-                                                "\"title\": \"Hasil Spirometri\"," +
-                                                "\"entry\": [" +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,37).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,46).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,55).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,64).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,73).toString()+"\"}" +
-                                                "]" +
-                                            "}" + "," +
-                                            "{" +
-                                                "\"title\": \"Kualitas Pemeriksaan\"," +
-                                                "\"entry\": [" +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,77).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,81).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,83).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,85).toString()+"\"}" +
-                                                "]" +
-                                            "}" + "," +
-                                            "{" +
-                                                "\"title\": \"Interpretasi\"," +
-                                                "\"entry\": [" +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,87).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,89).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,91).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,93).toString()+"\"}" +
-                                                "]" +
-                                            "}" + "," +
-                                            "{" +
-                                                "\"title\": \"Dokter\"," +
-                                                "\"entry\": [" +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,97).toString()+"\"}" +
-                                                "]" +
-                                            "}"+
-                                            (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
-                                            (iyembuilder2.length()>0?","+iyembuilder2.toString():"")+
-                                        "]" +
-                                   "}";
-                            json=kirimBaru("Composition");
-                            root = mapper.readTree(json);
-                            response = root.path("id");
-                            if(!response.asText().equals("")){
-                                if(simpanID("hasil_pemeriksaan_spirometri","no_rawat=?","id_composition=?",2,new String[]{
-                                    response.asText(),tabMode.getValueAt(i,1).toString()
-                                })==true){
-                                    tabMode.setValueAt(response.asText(),i,98);
-                                    tabMode.setValueAt(false,i,0);
-                                }
+                                        "}" + "," +
+                                        "{" +
+                                            "\"title\": \"Data Pasien dan Kondisi Pemeriksaan\"," +
+                                            "\"entry\": [" +
+                                                "{\"reference\": \"Observation/"+baris[14].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[16].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[18].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[20].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[22].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[24].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[26].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[28].toString()+"\"}" +
+                                            "]" +
+                                        "}" + "," +
+                                        "{" +
+                                            "\"title\": \"Hasil Spirometri\"," +
+                                            "\"entry\": [" +
+                                                "{\"reference\": \"Observation/"+baris[37].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[46].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[55].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[64].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[73].toString()+"\"}" +
+                                            "]" +
+                                        "}" + "," +
+                                        "{" +
+                                            "\"title\": \"Kualitas Pemeriksaan\"," +
+                                            "\"entry\": [" +
+                                                "{\"reference\": \"Observation/"+baris[77].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[81].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[83].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[85].toString()+"\"}" +
+                                            "]" +
+                                        "}" + "," +
+                                        "{" +
+                                            "\"title\": \"Interpretasi\"," +
+                                            "\"entry\": [" +
+                                                "{\"reference\": \"Observation/"+baris[87].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[89].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[91].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[93].toString()+"\"}" +
+                                            "]" +
+                                        "}" + "," +
+                                        "{" +
+                                            "\"title\": \"Dokter\"," +
+                                            "\"entry\": [" +
+                                                "{\"reference\": \"Observation/"+baris[97].toString()+"\"}" +
+                                            "]" +
+                                        "}"+
+                                        (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
+                                        (iyembuilder2.length()>0?","+iyembuilder2.toString():"")+
+                                    "]" +
+                               "}";
+                        json=kirimBaru("Composition");
+                        root = mapper.readTree(json);
+                        response = root.path("id");
+                        if(!response.asText().equals("")){
+                            if(simpanID("hasil_pemeriksaan_spirometri","no_rawat=?","id_composition=?",2,new String[]{
+                                response.asText(),baris[1].toString()
+                            })==true){
+                                baris[98]=response.asText();
                             }
-                            iyembuilder2=null;
-                            iyembuilder3=null;
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Composition Hasil Pemeriksaan Spirometri : "+e);
                         }
+                        iyembuilder2=null;
+                        iyembuilder3=null;
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Composition Hasil Pemeriksaan Spirometri : "+e);
                     }
-                    masalahbuilder=null;
-                    rencanabuilder=null;
-                } catch (Exception e) {
-                    System.out.println("Notifikasi : "+e);
                 }
+                masalahbuilder=null;
+                rencanabuilder=null;
+            } catch (Exception e) {
+                System.out.println("Notifikasi : "+e);
             }
         }
     }
 
     @Override
-    protected void ubah() {
-        for(i=0;i<tabMode.getRowCount();i++){
-            if(tabMode.getValueAt(i,0).toString().equals("true")&&(!tabMode.getValueAt(i,4).toString().equals(""))&&(!tabMode.getValueAt(i,7).toString().equals(""))){
-                try {
-                    iddokter = cekViaSatuSehat.tampilIDParktisi(tabMode.getValueAt(i,7).toString());
-                    idpasien = cekViaSatuSehat.tampilIDPasien(tabMode.getValueAt(i,4).toString());
-                    StringBuilder masalahbuilder = new StringBuilder();
-                    StringBuilder rencanabuilder = new StringBuilder();
+    protected void ubah(Object[] baris) {
+        if(baris[0].toString().equals("true")&&(!baris[4].toString().equals(""))&&(!baris[7].toString().equals(""))){
+            try {
+                iddokter = cekViaSatuSehat.tampilIDParktisi(baris[7].toString());
+                idpasien = cekViaSatuSehat.tampilIDPasien(baris[4].toString());
+                StringBuilder masalahbuilder = new StringBuilder();
+                StringBuilder rencanabuilder = new StringBuilder();
 
-                    //Kiriman Dari
-                    if(!tabMode.getValueAt(i,12).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tabMode.getValueAt(i,12).toString()+"\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
+                //Kiriman Dari
+                if(!baris[12].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"id\": \""+baris[12].toString()+"\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
                                             "\"coding\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"34109-9\"," +
-                                                    "\"display\": \"Note\"" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
                                                 "}" +
-                                            "]," +
-                                            "\"text\": \"Hasil Pemeriksaan Spirometri - Kiriman dari\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
                                             "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"34109-9\"," +
+                                                "\"display\": \"Note\"" +
                                             "}" +
                                         "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,11).toString().equals("")?"-":tabMode.getValueAt(i,11).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimUbah("Observation",tabMode.getValueAt(i,12).toString());
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Kiriman Dari : "+e);
-                        }
+                                        "\"text\": \"Hasil Pemeriksaan Spirometri - Kiriman dari\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[11].toString().equals("")?"-":baris[11].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimUbah("Observation",baris[12].toString());
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Kiriman Dari : "+e);
                     }
+                }
 
-                    //Tinggi Badan
-                    if(!tabMode.getValueAt(i,14).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tabMode.getValueAt(i,14).toString()+"\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
+                //Tinggi Badan
+                if(!baris[14].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"id\": \""+baris[14].toString()+"\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
                                             "\"coding\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"8302-2\"," +
-                                                    "\"display\": \"Body height\"" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
                                                 "}" +
-                                            "]," +
-                                            "\"text\": \"Hasil Pemeriksaan Spirometri - Tinggi badan\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
                                             "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"8302-2\"," +
+                                                "\"display\": \"Body height\"" +
                                             "}" +
                                         "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,13).toString().equals("")?"-":tabMode.getValueAt(i,13).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimUbah("Observation",tabMode.getValueAt(i,14).toString());
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Tinggi Badan : "+e);
-                        }
+                                        "\"text\": \"Hasil Pemeriksaan Spirometri - Tinggi badan\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[13].toString().equals("")?"-":baris[13].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimUbah("Observation",baris[14].toString());
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Tinggi Badan : "+e);
                     }
+                }
 
-                    //Berat Badan
-                    if(!tabMode.getValueAt(i,16).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tabMode.getValueAt(i,16).toString()+"\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
+                //Berat Badan
+                if(!baris[16].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"id\": \""+baris[16].toString()+"\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
                                             "\"coding\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"29463-7\"," +
-                                                    "\"display\": \"Body weight\"" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
                                                 "}" +
-                                            "]," +
-                                            "\"text\": \"Hasil Pemeriksaan Spirometri - Berat badan\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
                                             "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"29463-7\"," +
+                                                "\"display\": \"Body weight\"" +
                                             "}" +
                                         "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,15).toString().equals("")?"-":tabMode.getValueAt(i,15).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimUbah("Observation",tabMode.getValueAt(i,16).toString());
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Berat Badan : "+e);
-                        }
+                                        "\"text\": \"Hasil Pemeriksaan Spirometri - Berat badan\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[15].toString().equals("")?"-":baris[15].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimUbah("Observation",baris[16].toString());
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Berat Badan : "+e);
                     }
+                }
 
-                    //Etnis
-                    if(!tabMode.getValueAt(i,18).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tabMode.getValueAt(i,18).toString()+"\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
+                //Etnis
+                if(!baris[18].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"id\": \""+baris[18].toString()+"\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
                                             "\"coding\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"34109-9\"," +
-                                                    "\"display\": \"Note\"" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
                                                 "}" +
-                                            "]," +
-                                            "\"text\": \"Hasil Pemeriksaan Spirometri - Etnis\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
                                             "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"34109-9\"," +
+                                                "\"display\": \"Note\"" +
                                             "}" +
                                         "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,17).toString().equals("")?"-":tabMode.getValueAt(i,17).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimUbah("Observation",tabMode.getValueAt(i,18).toString());
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Etnis : "+e);
-                        }
+                                        "\"text\": \"Hasil Pemeriksaan Spirometri - Etnis\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[17].toString().equals("")?"-":baris[17].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimUbah("Observation",baris[18].toString());
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Etnis : "+e);
                     }
+                }
 
-                    //Persamaan Referensi
-                    if(!tabMode.getValueAt(i,20).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tabMode.getValueAt(i,20).toString()+"\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
+                //Persamaan Referensi
+                if(!baris[20].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"id\": \""+baris[20].toString()+"\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
                                             "\"coding\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"34109-9\"," +
-                                                    "\"display\": \"Note\"" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
                                                 "}" +
-                                            "]," +
-                                            "\"text\": \"Hasil Pemeriksaan Spirometri - Persamaan referensi\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
                                             "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"34109-9\"," +
+                                                "\"display\": \"Note\"" +
                                             "}" +
                                         "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,19).toString().equals("")?"-":tabMode.getValueAt(i,19).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimUbah("Observation",tabMode.getValueAt(i,20).toString());
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Persamaan Referensi : "+e);
-                        }
+                                        "\"text\": \"Hasil Pemeriksaan Spirometri - Persamaan referensi\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[19].toString().equals("")?"-":baris[19].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimUbah("Observation",baris[20].toString());
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Persamaan Referensi : "+e);
                     }
+                }
 
-                    //Suhu Ruangan
-                    if(!tabMode.getValueAt(i,22).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tabMode.getValueAt(i,22).toString()+"\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
+                //Suhu Ruangan
+                if(!baris[22].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"id\": \""+baris[22].toString()+"\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
                                             "\"coding\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"34109-9\"," +
-                                                    "\"display\": \"Note\"" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
                                                 "}" +
-                                            "]," +
-                                            "\"text\": \"Hasil Pemeriksaan Spirometri - Suhu ruangan\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
                                             "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"34109-9\"," +
+                                                "\"display\": \"Note\"" +
                                             "}" +
                                         "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,21).toString().equals("")?"-":tabMode.getValueAt(i,21).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimUbah("Observation",tabMode.getValueAt(i,22).toString());
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Suhu Ruangan : "+e);
-                        }
+                                        "\"text\": \"Hasil Pemeriksaan Spirometri - Suhu ruangan\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[21].toString().equals("")?"-":baris[21].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimUbah("Observation",baris[22].toString());
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Suhu Ruangan : "+e);
                     }
+                }
 
-                    //Tekanan Barometrik
-                    if(!tabMode.getValueAt(i,24).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tabMode.getValueAt(i,24).toString()+"\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
+                //Tekanan Barometrik
+                if(!baris[24].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"id\": \""+baris[24].toString()+"\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
                                             "\"coding\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"34109-9\"," +
-                                                    "\"display\": \"Note\"" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
                                                 "}" +
-                                            "]," +
-                                            "\"text\": \"Hasil Pemeriksaan Spirometri - Tekanan barometrik\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
                                             "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"34109-9\"," +
+                                                "\"display\": \"Note\"" +
                                             "}" +
                                         "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,23).toString().equals("")?"-":tabMode.getValueAt(i,23).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimUbah("Observation",tabMode.getValueAt(i,24).toString());
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Tekanan Barometrik : "+e);
-                        }
+                                        "\"text\": \"Hasil Pemeriksaan Spirometri - Tekanan barometrik\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[23].toString().equals("")?"-":baris[23].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimUbah("Observation",baris[24].toString());
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Tekanan Barometrik : "+e);
                     }
+                }
 
-                    //Obat Dikonsumsi
-                    if(!tabMode.getValueAt(i,26).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tabMode.getValueAt(i,26).toString()+"\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
+                //Obat Dikonsumsi
+                if(!baris[26].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"id\": \""+baris[26].toString()+"\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
                                             "\"coding\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"34109-9\"," +
-                                                    "\"display\": \"Note\"" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
                                                 "}" +
-                                            "]," +
-                                            "\"text\": \"Hasil Pemeriksaan Spirometri - Obat dikonsumsi\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
                                             "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"34109-9\"," +
+                                                "\"display\": \"Note\"" +
                                             "}" +
                                         "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,25).toString().equals("")?"-":tabMode.getValueAt(i,25).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimUbah("Observation",tabMode.getValueAt(i,26).toString());
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Obat Dikonsumsi : "+e);
-                        }
+                                        "\"text\": \"Hasil Pemeriksaan Spirometri - Obat dikonsumsi\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[25].toString().equals("")?"-":baris[25].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimUbah("Observation",baris[26].toString());
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Obat Dikonsumsi : "+e);
                     }
+                }
 
-                    //Bronkodilator
-                    if(!tabMode.getValueAt(i,28).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tabMode.getValueAt(i,28).toString()+"\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
+                //Bronkodilator
+                if(!baris[28].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"id\": \""+baris[28].toString()+"\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
                                             "\"coding\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"34109-9\"," +
-                                                    "\"display\": \"Note\"" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
                                                 "}" +
-                                            "]," +
-                                            "\"text\": \"Hasil Pemeriksaan Spirometri - Bronkodilator\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
                                             "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"34109-9\"," +
+                                                "\"display\": \"Note\"" +
                                             "}" +
                                         "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,27).toString().equals("")?"-":tabMode.getValueAt(i,27).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimUbah("Observation",tabMode.getValueAt(i,28).toString());
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Bronkodilator : "+e);
-                        }
+                                        "\"text\": \"Hasil Pemeriksaan Spirometri - Bronkodilator\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[27].toString().equals("")?"-":baris[27].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimUbah("Observation",baris[28].toString());
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Bronkodilator : "+e);
                     }
+                }
 
-                    //FVC
-                    if(!tabMode.getValueAt(i,37).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tabMode.getValueAt(i,37).toString()+"\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
+                //FVC
+                if(!baris[37].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"id\": \""+baris[37].toString()+"\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
                                             "\"coding\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"19868-9\"," +
-                                                    "\"display\": \"Forced vital capacity [Volume] Respiratory system by Spirometry\"" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
                                                 "}" +
-                                            "]," +
-                                            "\"text\": \"Hasil Pemeriksaan Spirometri - FVC (pre, prediksi, LLN, persen, Z, post, perubahan)\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
                                             "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"19868-9\"," +
+                                                "\"display\": \"Forced vital capacity [Volume] Respiratory system by Spirometry\"" +
                                             "}" +
                                         "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Pre : "+tabMode.getValueAt(i,29).toString()+"; Pred : "+tabMode.getValueAt(i,30).toString()+"; LLN : "+tabMode.getValueAt(i,31).toString()+"; Persen : "+tabMode.getValueAt(i,32).toString()+"; Z : "+tabMode.getValueAt(i,33).toString()+"; Post : "+tabMode.getValueAt(i,34).toString()+"; Post Persen : "+tabMode.getValueAt(i,35).toString()+"; Perubahan : "+tabMode.getValueAt(i,36).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimUbah("Observation",tabMode.getValueAt(i,37).toString());
-                        }catch(Exception e){
-                            System.out.println("Notifikasi FVC : "+e);
-                        }
+                                        "\"text\": \"Hasil Pemeriksaan Spirometri - FVC (pre, prediksi, LLN, persen, Z, post, perubahan)\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+("Pre : "+baris[29].toString()+"; Pred : "+baris[30].toString()+"; LLN : "+baris[31].toString()+"; Persen : "+baris[32].toString()+"; Z : "+baris[33].toString()+"; Post : "+baris[34].toString()+"; Post Persen : "+baris[35].toString()+"; Perubahan : "+baris[36].toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimUbah("Observation",baris[37].toString());
+                    }catch(Exception e){
+                        System.out.println("Notifikasi FVC : "+e);
                     }
+                }
 
-                    //FEV1
-                    if(!tabMode.getValueAt(i,46).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tabMode.getValueAt(i,46).toString()+"\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
+                //FEV1
+                if(!baris[46].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"id\": \""+baris[46].toString()+"\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
                                             "\"coding\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"20150-9\"," +
-                                                    "\"display\": \"FEV1\"" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
                                                 "}" +
-                                            "]," +
-                                            "\"text\": \"Hasil Pemeriksaan Spirometri - FEV1 (pre, prediksi, LLN, persen, Z, post, perubahan)\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
                                             "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"20150-9\"," +
+                                                "\"display\": \"FEV1\"" +
                                             "}" +
                                         "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Pre : "+tabMode.getValueAt(i,38).toString()+"; Pred : "+tabMode.getValueAt(i,39).toString()+"; LLN : "+tabMode.getValueAt(i,40).toString()+"; Persen : "+tabMode.getValueAt(i,41).toString()+"; Z : "+tabMode.getValueAt(i,42).toString()+"; Post : "+tabMode.getValueAt(i,43).toString()+"; Post Persen : "+tabMode.getValueAt(i,44).toString()+"; Perubahan : "+tabMode.getValueAt(i,45).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimUbah("Observation",tabMode.getValueAt(i,46).toString());
-                        }catch(Exception e){
-                            System.out.println("Notifikasi FEV1 : "+e);
-                        }
+                                        "\"text\": \"Hasil Pemeriksaan Spirometri - FEV1 (pre, prediksi, LLN, persen, Z, post, perubahan)\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+("Pre : "+baris[38].toString()+"; Pred : "+baris[39].toString()+"; LLN : "+baris[40].toString()+"; Persen : "+baris[41].toString()+"; Z : "+baris[42].toString()+"; Post : "+baris[43].toString()+"; Post Persen : "+baris[44].toString()+"; Perubahan : "+baris[45].toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimUbah("Observation",baris[46].toString());
+                    }catch(Exception e){
+                        System.out.println("Notifikasi FEV1 : "+e);
                     }
+                }
 
-                    //Rasio FEV1/FVC
-                    if(!tabMode.getValueAt(i,55).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tabMode.getValueAt(i,55).toString()+"\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
+                //Rasio FEV1/FVC
+                if(!baris[55].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"id\": \""+baris[55].toString()+"\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
                                             "\"coding\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"19926-5\"," +
-                                                    "\"display\": \"FEV1/FVC\"" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
                                                 "}" +
-                                            "]," +
-                                            "\"text\": \"Hasil Pemeriksaan Spirometri - Rasio FEV1/FVC (pre, prediksi, LLN, persen, Z, post, perubahan)\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
                                             "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"19926-5\"," +
+                                                "\"display\": \"FEV1/FVC\"" +
                                             "}" +
                                         "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Pre : "+tabMode.getValueAt(i,47).toString()+"; Pred : "+tabMode.getValueAt(i,48).toString()+"; LLN : "+tabMode.getValueAt(i,49).toString()+"; Persen : "+tabMode.getValueAt(i,50).toString()+"; Z : "+tabMode.getValueAt(i,51).toString()+"; Post : "+tabMode.getValueAt(i,52).toString()+"; Post Persen : "+tabMode.getValueAt(i,53).toString()+"; Perubahan : "+tabMode.getValueAt(i,54).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimUbah("Observation",tabMode.getValueAt(i,55).toString());
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Rasio FEV1/FVC : "+e);
-                        }
+                                        "\"text\": \"Hasil Pemeriksaan Spirometri - Rasio FEV1/FVC (pre, prediksi, LLN, persen, Z, post, perubahan)\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+("Pre : "+baris[47].toString()+"; Pred : "+baris[48].toString()+"; LLN : "+baris[49].toString()+"; Persen : "+baris[50].toString()+"; Z : "+baris[51].toString()+"; Post : "+baris[52].toString()+"; Post Persen : "+baris[53].toString()+"; Perubahan : "+baris[54].toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimUbah("Observation",baris[55].toString());
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Rasio FEV1/FVC : "+e);
                     }
+                }
 
-                    //PEF
-                    if(!tabMode.getValueAt(i,64).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tabMode.getValueAt(i,64).toString()+"\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
+                //PEF
+                if(!baris[64].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"id\": \""+baris[64].toString()+"\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
                                             "\"coding\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"34109-9\"," +
-                                                    "\"display\": \"Note\"" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
                                                 "}" +
-                                            "]," +
-                                            "\"text\": \"Hasil Pemeriksaan Spirometri - PEF (pre, prediksi, LLN, persen, Z, post, perubahan)\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
                                             "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"34109-9\"," +
+                                                "\"display\": \"Note\"" +
                                             "}" +
                                         "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Pre : "+tabMode.getValueAt(i,56).toString()+"; Pred : "+tabMode.getValueAt(i,57).toString()+"; LLN : "+tabMode.getValueAt(i,58).toString()+"; Persen : "+tabMode.getValueAt(i,59).toString()+"; Z : "+tabMode.getValueAt(i,60).toString()+"; Post : "+tabMode.getValueAt(i,61).toString()+"; Post Persen : "+tabMode.getValueAt(i,62).toString()+"; Perubahan : "+tabMode.getValueAt(i,63).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimUbah("Observation",tabMode.getValueAt(i,64).toString());
-                        }catch(Exception e){
-                            System.out.println("Notifikasi PEF : "+e);
-                        }
+                                        "\"text\": \"Hasil Pemeriksaan Spirometri - PEF (pre, prediksi, LLN, persen, Z, post, perubahan)\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+("Pre : "+baris[56].toString()+"; Pred : "+baris[57].toString()+"; LLN : "+baris[58].toString()+"; Persen : "+baris[59].toString()+"; Z : "+baris[60].toString()+"; Post : "+baris[61].toString()+"; Post Persen : "+baris[62].toString()+"; Perubahan : "+baris[63].toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimUbah("Observation",baris[64].toString());
+                    }catch(Exception e){
+                        System.out.println("Notifikasi PEF : "+e);
                     }
+                }
 
-                    //FEF 25-75
-                    if(!tabMode.getValueAt(i,73).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tabMode.getValueAt(i,73).toString()+"\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
+                //FEF 25-75
+                if(!baris[73].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"id\": \""+baris[73].toString()+"\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
                                             "\"coding\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"34109-9\"," +
-                                                    "\"display\": \"Note\"" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
                                                 "}" +
-                                            "]," +
-                                            "\"text\": \"Hasil Pemeriksaan Spirometri - FEF 25-75 (pre, prediksi, LLN, persen, Z, post, perubahan)\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
                                             "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"34109-9\"," +
+                                                "\"display\": \"Note\"" +
                                             "}" +
                                         "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Pre : "+tabMode.getValueAt(i,65).toString()+"; Pred : "+tabMode.getValueAt(i,66).toString()+"; LLN : "+tabMode.getValueAt(i,67).toString()+"; Persen : "+tabMode.getValueAt(i,68).toString()+"; Z : "+tabMode.getValueAt(i,69).toString()+"; Post : "+tabMode.getValueAt(i,70).toString()+"; Post Persen : "+tabMode.getValueAt(i,71).toString()+"; Perubahan : "+tabMode.getValueAt(i,72).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimUbah("Observation",tabMode.getValueAt(i,73).toString());
-                        }catch(Exception e){
-                            System.out.println("Notifikasi FEF 25-75 : "+e);
-                        }
+                                        "\"text\": \"Hasil Pemeriksaan Spirometri - FEF 25-75 (pre, prediksi, LLN, persen, Z, post, perubahan)\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+("Pre : "+baris[65].toString()+"; Pred : "+baris[66].toString()+"; LLN : "+baris[67].toString()+"; Persen : "+baris[68].toString()+"; Z : "+baris[69].toString()+"; Post : "+baris[70].toString()+"; Post Persen : "+baris[71].toString()+"; Perubahan : "+baris[72].toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimUbah("Observation",baris[73].toString());
+                    }catch(Exception e){
+                        System.out.println("Notifikasi FEF 25-75 : "+e);
                     }
+                }
 
-                    //Kualitas Pre Bronkodilator
-                    if(!tabMode.getValueAt(i,77).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tabMode.getValueAt(i,77).toString()+"\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
+                //Kualitas Pre Bronkodilator
+                if(!baris[77].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"id\": \""+baris[77].toString()+"\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
                                             "\"coding\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"34109-9\"," +
-                                                    "\"display\": \"Note\"" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
                                                 "}" +
-                                            "]," +
-                                            "\"text\": \"Hasil Pemeriksaan Spirometri - Kualitas manuver pre bronkodilator\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
                                             "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"34109-9\"," +
+                                                "\"display\": \"Note\"" +
                                             "}" +
                                         "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Manuver : "+tabMode.getValueAt(i,74).toString()+"; Grade FVC : "+tabMode.getValueAt(i,75).toString()+"; Grade FEV1 : "+tabMode.getValueAt(i,76).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimUbah("Observation",tabMode.getValueAt(i,77).toString());
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Kualitas Pre Bronkodilator : "+e);
-                        }
+                                        "\"text\": \"Hasil Pemeriksaan Spirometri - Kualitas manuver pre bronkodilator\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+("Manuver : "+baris[74].toString()+"; Grade FVC : "+baris[75].toString()+"; Grade FEV1 : "+baris[76].toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimUbah("Observation",baris[77].toString());
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Kualitas Pre Bronkodilator : "+e);
                     }
+                }
 
-                    //Kualitas Post Bronkodilator
-                    if(!tabMode.getValueAt(i,81).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tabMode.getValueAt(i,81).toString()+"\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
+                //Kualitas Post Bronkodilator
+                if(!baris[81].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"id\": \""+baris[81].toString()+"\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
                                             "\"coding\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"34109-9\"," +
-                                                    "\"display\": \"Note\"" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
                                                 "}" +
-                                            "]," +
-                                            "\"text\": \"Hasil Pemeriksaan Spirometri - Kualitas manuver post bronkodilator\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
                                             "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"34109-9\"," +
+                                                "\"display\": \"Note\"" +
                                             "}" +
                                         "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Manuver : "+tabMode.getValueAt(i,78).toString()+"; Grade FVC : "+tabMode.getValueAt(i,79).toString()+"; Grade FEV1 : "+tabMode.getValueAt(i,80).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimUbah("Observation",tabMode.getValueAt(i,81).toString());
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Kualitas Post Bronkodilator : "+e);
-                        }
+                                        "\"text\": \"Hasil Pemeriksaan Spirometri - Kualitas manuver post bronkodilator\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+("Manuver : "+baris[78].toString()+"; Grade FVC : "+baris[79].toString()+"; Grade FEV1 : "+baris[80].toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimUbah("Observation",baris[81].toString());
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Kualitas Post Bronkodilator : "+e);
                     }
+                }
 
-                    //Operator
-                    if(!tabMode.getValueAt(i,83).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tabMode.getValueAt(i,83).toString()+"\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
+                //Operator
+                if(!baris[83].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"id\": \""+baris[83].toString()+"\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
                                             "\"coding\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"34109-9\"," +
-                                                    "\"display\": \"Note\"" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
                                                 "}" +
-                                            "]," +
-                                            "\"text\": \"Hasil Pemeriksaan Spirometri - Operator\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
                                             "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"34109-9\"," +
+                                                "\"display\": \"Note\"" +
                                             "}" +
                                         "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,82).toString().equals("")?"-":tabMode.getValueAt(i,82).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimUbah("Observation",tabMode.getValueAt(i,83).toString());
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Operator : "+e);
-                        }
+                                        "\"text\": \"Hasil Pemeriksaan Spirometri - Operator\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[82].toString().equals("")?"-":baris[82].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimUbah("Observation",baris[83].toString());
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Operator : "+e);
                     }
+                }
 
-                    //Catatan Pelaksanaan
-                    if(!tabMode.getValueAt(i,85).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tabMode.getValueAt(i,85).toString()+"\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
+                //Catatan Pelaksanaan
+                if(!baris[85].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"id\": \""+baris[85].toString()+"\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
                                             "\"coding\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"34109-9\"," +
-                                                    "\"display\": \"Note\"" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
                                                 "}" +
-                                            "]," +
-                                            "\"text\": \"Hasil Pemeriksaan Spirometri - Catatan pelaksanaan\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
                                             "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"34109-9\"," +
+                                                "\"display\": \"Note\"" +
                                             "}" +
                                         "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,84).toString().equals("")?"-":tabMode.getValueAt(i,84).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimUbah("Observation",tabMode.getValueAt(i,85).toString());
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Catatan Pelaksanaan : "+e);
-                        }
+                                        "\"text\": \"Hasil Pemeriksaan Spirometri - Catatan pelaksanaan\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[84].toString().equals("")?"-":baris[84].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimUbah("Observation",baris[85].toString());
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Catatan Pelaksanaan : "+e);
                     }
+                }
 
-                    //Pola Gangguan
-                    if(!tabMode.getValueAt(i,87).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tabMode.getValueAt(i,87).toString()+"\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
+                //Pola Gangguan
+                if(!baris[87].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"id\": \""+baris[87].toString()+"\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
                                             "\"coding\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"34109-9\"," +
-                                                    "\"display\": \"Note\"" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
                                                 "}" +
-                                            "]," +
-                                            "\"text\": \"Hasil Pemeriksaan Spirometri - Pola gangguan\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
                                             "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"34109-9\"," +
+                                                "\"display\": \"Note\"" +
                                             "}" +
                                         "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,86).toString().equals("")?"-":tabMode.getValueAt(i,86).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimUbah("Observation",tabMode.getValueAt(i,87).toString());
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Pola Gangguan : "+e);
-                        }
+                                        "\"text\": \"Hasil Pemeriksaan Spirometri - Pola gangguan\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[86].toString().equals("")?"-":baris[86].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimUbah("Observation",baris[87].toString());
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Pola Gangguan : "+e);
                     }
+                }
 
-                    //Derajat
-                    if(!tabMode.getValueAt(i,89).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tabMode.getValueAt(i,89).toString()+"\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
+                //Derajat
+                if(!baris[89].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"id\": \""+baris[89].toString()+"\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
                                             "\"coding\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"34109-9\"," +
-                                                    "\"display\": \"Note\"" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
                                                 "}" +
-                                            "]," +
-                                            "\"text\": \"Hasil Pemeriksaan Spirometri - Derajat\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
                                             "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"34109-9\"," +
+                                                "\"display\": \"Note\"" +
                                             "}" +
                                         "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,88).toString().equals("")?"-":tabMode.getValueAt(i,88).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimUbah("Observation",tabMode.getValueAt(i,89).toString());
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Derajat : "+e);
-                        }
+                                        "\"text\": \"Hasil Pemeriksaan Spirometri - Derajat\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[88].toString().equals("")?"-":baris[88].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimUbah("Observation",baris[89].toString());
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Derajat : "+e);
                     }
+                }
 
-                    //Respons Bronkodilator
-                    if(!tabMode.getValueAt(i,91).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tabMode.getValueAt(i,91).toString()+"\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
+                //Respons Bronkodilator
+                if(!baris[91].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"id\": \""+baris[91].toString()+"\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
                                             "\"coding\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"34109-9\"," +
-                                                    "\"display\": \"Note\"" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
                                                 "}" +
-                                            "]," +
-                                            "\"text\": \"Hasil Pemeriksaan Spirometri - Respons bronkodilator\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
                                             "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"34109-9\"," +
+                                                "\"display\": \"Note\"" +
                                             "}" +
                                         "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,90).toString().equals("")?"-":tabMode.getValueAt(i,90).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimUbah("Observation",tabMode.getValueAt(i,91).toString());
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Respons Bronkodilator : "+e);
-                        }
+                                        "\"text\": \"Hasil Pemeriksaan Spirometri - Respons bronkodilator\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[90].toString().equals("")?"-":baris[90].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimUbah("Observation",baris[91].toString());
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Respons Bronkodilator : "+e);
                     }
+                }
 
-                    //Kesimpulan
-                    if(!tabMode.getValueAt(i,93).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tabMode.getValueAt(i,93).toString()+"\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
+                //Kesimpulan
+                if(!baris[93].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"id\": \""+baris[93].toString()+"\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
                                             "\"coding\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"34109-9\"," +
-                                                    "\"display\": \"Note\"" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
                                                 "}" +
-                                            "]," +
-                                            "\"text\": \"Hasil Pemeriksaan Spirometri - Kesimpulan\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
                                             "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"34109-9\"," +
+                                                "\"display\": \"Note\"" +
                                             "}" +
                                         "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,92).toString().equals("")?"-":tabMode.getValueAt(i,92).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimUbah("Observation",tabMode.getValueAt(i,93).toString());
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Kesimpulan : "+e);
-                        }
+                                        "\"text\": \"Hasil Pemeriksaan Spirometri - Kesimpulan\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[92].toString().equals("")?"-":baris[92].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimUbah("Observation",baris[93].toString());
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Kesimpulan : "+e);
                     }
+                }
 
-                    //Dokter
-                    if(!tabMode.getValueAt(i,97).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tabMode.getValueAt(i,97).toString()+"\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
+                //Dokter
+                if(!baris[97].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"id\": \""+baris[97].toString()+"\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
                                             "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
+                                                "\"system\": \"http://snomed.info/sct\"," +
+                                                "\"code\": \"158965000\"," +
+                                                "\"display\": \"Medical practitioner\"" +
                                             "}" +
                                         "]," +
-                                        "\"code\": {" +
+                                        "\"text\": \"Hasil Pemeriksaan Spirometri - Dokter pemeriksa\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[96].toString().equals("")?"-":baris[96].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimUbah("Observation",baris[97].toString());
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Dokter : "+e);
+                    }
+                }
+
+                //Rekomendasi Spirometri
+                if(!baris[95].toString().equals("")&&!baris[95].toString().equals("-")&&(!baris[94].toString().equals("")&&!baris[94].toString().equals("-"))){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"CarePlan\"," +
+                                    "\"id\": \""+baris[95].toString()+"\"," +
+                                    "\"status\": \"active\"," +
+                                    "\"intent\": \"plan\"," +
+                                    "\"title\": \"Rekomendasi Spirometri\"," +
+                                    "\"description\": \""+baris[94].toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
+                                    "\"subject\": {"+
+                                        "\"reference\": \"Patient/" + idpasien + "\""+
+                                    "}," +
+                                    "\"category\": [" +
+                                        "{" +
                                             "\"coding\": [" +
                                                 "{" +
                                                     "\"system\": \"http://snomed.info/sct\"," +
-                                                    "\"code\": \"158965000\"," +
-                                                    "\"display\": \"Medical practitioner\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Hasil Pemeriksaan Spirometri - Dokter pemeriksa\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,96).toString().equals("")?"-":tabMode.getValueAt(i,96).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimUbah("Observation",tabMode.getValueAt(i,97).toString());
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Dokter : "+e);
-                        }
-                    }
-
-                    //Rekomendasi Spirometri
-                    if(!tabMode.getValueAt(i,95).toString().equals("")&&!tabMode.getValueAt(i,95).toString().equals("-")&&(!tabMode.getValueAt(i,94).toString().equals("")&&!tabMode.getValueAt(i,94).toString().equals("-"))){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"CarePlan\"," +
-                                        "\"id\": \""+tabMode.getValueAt(i,95).toString()+"\"," +
-                                        "\"status\": \"active\"," +
-                                        "\"intent\": \"plan\"," +
-                                        "\"title\": \"Rekomendasi Spirometri\"," +
-                                        "\"description\": \""+tabMode.getValueAt(i,94).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
-                                        "\"subject\": {"+
-                                            "\"reference\": \"Patient/" + idpasien + "\""+
-                                        "}," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://snomed.info/sct\"," +
-                                                        "\"code\": \"736353004\"," +
-                                                        "\"display\": \"Inpatient care plan\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {"+
-                                            "\"reference\": \"Encounter/" + tabMode.getValueAt(i,5).toString() + "\""+
-                                        "}," +
-                                        "\"author\": {"+
-                                            "\"reference\": \"Practitioner/" + iddokter + "\""+
-                                        "}," +
-                                        "\"period\": {"+
-                                            "\"start\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\""+
-                                        "}" +
-                                   "}";
-                            json=kirimUbah("CarePlan",tabMode.getValueAt(i,95).toString());
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Rencana Intervensi : "+e);
-                        }
-                    }
-
-                    //Diagnosa Klinis
-                    if(!tabMode.getValueAt(i,10).toString().equals("")&&!tabMode.getValueAt(i,10).toString().equals("-")&&(!tabMode.getValueAt(i,9).toString().equals("")&&!tabMode.getValueAt(i,9).toString().equals("-"))){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Condition\"," +
-                                        "\"id\": \""+tabMode.getValueAt(i,10).toString()+"\"," +
-                                        "\"clinicalStatus\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
-                                                    "\"code\": \"active\"," +
-                                                    "\"display\": \"Active\"" +
+                                                    "\"code\": \"736353004\"," +
+                                                    "\"display\": \"Inpatient care plan\"" +
                                                 "}" +
                                             "]" +
-                                        "}," +
-                                        "\"category\": [" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {"+
+                                        "\"reference\": \"Encounter/" + baris[5].toString() + "\""+
+                                    "}," +
+                                    "\"author\": {"+
+                                        "\"reference\": \"Practitioner/" + iddokter + "\""+
+                                    "}," +
+                                    "\"period\": {"+
+                                        "\"start\": \""+baris[8].toString().replace(" ", "T")+"+07:00\""+
+                                    "}" +
+                               "}";
+                        json=kirimUbah("CarePlan",baris[95].toString());
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Rencana Intervensi : "+e);
+                    }
+                }
+
+                //Diagnosa Klinis
+                if(!baris[10].toString().equals("")&&!baris[10].toString().equals("-")&&(!baris[9].toString().equals("")&&!baris[9].toString().equals("-"))){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Condition\"," +
+                                    "\"id\": \""+baris[10].toString()+"\"," +
+                                    "\"clinicalStatus\": {" +
+                                        "\"coding\": [" +
                                             "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-category\"," +
-                                                        "\"code\": \"problem-list-item\"," +
-                                                        "\"display\": \"Problem List Item\"" +
-                                                    "}" +
-                                                "]" +
+                                                "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
+                                                "\"code\": \"active\"," +
+                                                "\"display\": \"Active\"" +
                                             "}" +
-                                        "]," +
-                                        "\"code\": {" +
-                                            "\"text\": \""+tabMode.getValueAt(i,9).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"recordedDate\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"recorder\": {" +
+                                        "]" +
+                                    "}," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-category\"," +
+                                                    "\"code\": \"problem-list-item\"," +
+                                                    "\"display\": \"Problem List Item\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"text\": \""+baris[9].toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"recordedDate\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"recorder\": {" +
+                                        "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                    "}" +
+                               "}";
+                        json=kirimUbah("Condition",baris[10].toString());
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Diagnosa Klinis : "+e);
+                    }
+                }
+                if((!baris[9].toString().equals("")&&!baris[9].toString().equals("-"))&&!baris[10].toString().equals("")&&!baris[10].toString().equals("-")){
+                    masalahbuilder.append("{\"reference\": \"Condition/").append(baris[10].toString()).append("\"},");
+                }
+
+                //Composition Hasil Pemeriksaan Spirometri
+                if((!(!baris[9].toString().equals("")&&!baris[9].toString().equals("-"))||(!baris[10].toString().equals("")&&!baris[10].toString().equals("-")))&&!baris[12].toString().equals("")&&!baris[14].toString().equals("")&&!baris[16].toString().equals("")&&!baris[18].toString().equals("")&&!baris[20].toString().equals("")&&!baris[22].toString().equals("")&&!baris[24].toString().equals("")&&!baris[26].toString().equals("")&&!baris[28].toString().equals("")&&!baris[37].toString().equals("")&&!baris[46].toString().equals("")&&!baris[55].toString().equals("")&&!baris[64].toString().equals("")&&!baris[73].toString().equals("")&&!baris[77].toString().equals("")&&!baris[81].toString().equals("")&&!baris[83].toString().equals("")&&!baris[85].toString().equals("")&&!baris[87].toString().equals("")&&!baris[89].toString().equals("")&&!baris[91].toString().equals("")&&!baris[93].toString().equals("")&&!baris[97].toString().equals("")&&(!(!baris[94].toString().equals("")&&!baris[94].toString().equals("-"))||(!baris[95].toString().equals("")&&!baris[95].toString().equals("-")))&&!baris[98].toString().equals("")){
+                    try{
+                        StringBuilder iyembuilder2 = new StringBuilder();
+                        if((!baris[94].toString().equals("")&&!baris[94].toString().equals("-"))&&!baris[95].toString().equals("")&&!baris[95].toString().equals("-")){
+                            rencanabuilder.append("{\"reference\": \"CarePlan/").append(baris[95].toString()).append("\"},");
+                        }
+                        if(rencanabuilder.length()>0){
+                            rencanabuilder.setLength(rencanabuilder.length()-1);
+                            iyembuilder2.append("{\"title\": \"Rencana Intervensi\",\"entry\": [").append(rencanabuilder.toString()).append("]}");
+                        }
+                        StringBuilder iyembuilder3 = new StringBuilder();
+                        if(masalahbuilder.length()>0){
+                            masalahbuilder.setLength(masalahbuilder.length()-1);
+                            iyembuilder3.append("{\"title\": \"Diagnosa\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"11450-4\",\"display\": \"Problem list - Reported\"}]},\"entry\": [").append(masalahbuilder.toString()).append("]}");
+                        }
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Composition\"," +
+                                    "\"id\": \""+baris[98].toString()+"\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"type\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"34109-9\"," +
+                                                "\"display\": \"Note\"" +
+                                            "}" +
+                                        "]" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"author\": [" +
+                                        "{" +
                                             "\"reference\": \"Practitioner/"+iddokter+"\"" +
                                         "}" +
-                                   "}";
-                            json=kirimUbah("Condition",tabMode.getValueAt(i,10).toString());
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Diagnosa Klinis : "+e);
-                        }
-                    }
-                    if((!tabMode.getValueAt(i,9).toString().equals("")&&!tabMode.getValueAt(i,9).toString().equals("-"))&&!tabMode.getValueAt(i,10).toString().equals("")&&!tabMode.getValueAt(i,10).toString().equals("-")){
-                        masalahbuilder.append("{\"reference\": \"Condition/").append(tabMode.getValueAt(i,10).toString()).append("\"},");
-                    }
-
-                    //Composition Hasil Pemeriksaan Spirometri
-                    if((!(!tabMode.getValueAt(i,9).toString().equals("")&&!tabMode.getValueAt(i,9).toString().equals("-"))||(!tabMode.getValueAt(i,10).toString().equals("")&&!tabMode.getValueAt(i,10).toString().equals("-")))&&!tabMode.getValueAt(i,12).toString().equals("")&&!tabMode.getValueAt(i,14).toString().equals("")&&!tabMode.getValueAt(i,16).toString().equals("")&&!tabMode.getValueAt(i,18).toString().equals("")&&!tabMode.getValueAt(i,20).toString().equals("")&&!tabMode.getValueAt(i,22).toString().equals("")&&!tabMode.getValueAt(i,24).toString().equals("")&&!tabMode.getValueAt(i,26).toString().equals("")&&!tabMode.getValueAt(i,28).toString().equals("")&&!tabMode.getValueAt(i,37).toString().equals("")&&!tabMode.getValueAt(i,46).toString().equals("")&&!tabMode.getValueAt(i,55).toString().equals("")&&!tabMode.getValueAt(i,64).toString().equals("")&&!tabMode.getValueAt(i,73).toString().equals("")&&!tabMode.getValueAt(i,77).toString().equals("")&&!tabMode.getValueAt(i,81).toString().equals("")&&!tabMode.getValueAt(i,83).toString().equals("")&&!tabMode.getValueAt(i,85).toString().equals("")&&!tabMode.getValueAt(i,87).toString().equals("")&&!tabMode.getValueAt(i,89).toString().equals("")&&!tabMode.getValueAt(i,91).toString().equals("")&&!tabMode.getValueAt(i,93).toString().equals("")&&!tabMode.getValueAt(i,97).toString().equals("")&&(!(!tabMode.getValueAt(i,94).toString().equals("")&&!tabMode.getValueAt(i,94).toString().equals("-"))||(!tabMode.getValueAt(i,95).toString().equals("")&&!tabMode.getValueAt(i,95).toString().equals("-")))&&!tabMode.getValueAt(i,98).toString().equals("")){
-                        try{
-                            StringBuilder iyembuilder2 = new StringBuilder();
-                            if((!tabMode.getValueAt(i,94).toString().equals("")&&!tabMode.getValueAt(i,94).toString().equals("-"))&&!tabMode.getValueAt(i,95).toString().equals("")&&!tabMode.getValueAt(i,95).toString().equals("-")){
-                                rencanabuilder.append("{\"reference\": \"CarePlan/").append(tabMode.getValueAt(i,95).toString()).append("\"},");
-                            }
-                            if(rencanabuilder.length()>0){
-                                rencanabuilder.setLength(rencanabuilder.length()-1);
-                                iyembuilder2.append("{\"title\": \"Rencana Intervensi\",\"entry\": [").append(rencanabuilder.toString()).append("]}");
-                            }
-                            StringBuilder iyembuilder3 = new StringBuilder();
-                            if(masalahbuilder.length()>0){
-                                masalahbuilder.setLength(masalahbuilder.length()-1);
-                                iyembuilder3.append("{\"title\": \"Diagnosa\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"11450-4\",\"display\": \"Problem list - Reported\"}]},\"entry\": [").append(masalahbuilder.toString()).append("]}");
-                            }
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Composition\"," +
-                                        "\"id\": \""+tabMode.getValueAt(i,98).toString()+"\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"type\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"34109-9\"," +
-                                                    "\"display\": \"Note\"" +
-                                                "}" +
+                                    "]," +
+                                    "\"date\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"title\": \"Hasil Pemeriksaan Spirometri\"," +
+                                    "\"section\": [" +
+                                        "{" +
+                                            "\"title\": \"Data Rujukan\"," +
+                                            "\"entry\": [" +
+                                                "{\"reference\": \"Observation/"+baris[12].toString()+"\"}" +
                                             "]" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"author\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"date\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"title\": \"Hasil Pemeriksaan Spirometri\"," +
-                                        "\"section\": [" +
-                                            "{" +
-                                                "\"title\": \"Data Rujukan\"," +
-                                                "\"entry\": [" +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,12).toString()+"\"}" +
-                                                "]" +
-                                            "}" + "," +
-                                            "{" +
-                                                "\"title\": \"Data Pasien dan Kondisi Pemeriksaan\"," +
-                                                "\"entry\": [" +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,14).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,16).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,18).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,20).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,22).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,24).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,26).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,28).toString()+"\"}" +
-                                                "]" +
-                                            "}" + "," +
-                                            "{" +
-                                                "\"title\": \"Hasil Spirometri\"," +
-                                                "\"entry\": [" +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,37).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,46).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,55).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,64).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,73).toString()+"\"}" +
-                                                "]" +
-                                            "}" + "," +
-                                            "{" +
-                                                "\"title\": \"Kualitas Pemeriksaan\"," +
-                                                "\"entry\": [" +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,77).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,81).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,83).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,85).toString()+"\"}" +
-                                                "]" +
-                                            "}" + "," +
-                                            "{" +
-                                                "\"title\": \"Interpretasi\"," +
-                                                "\"entry\": [" +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,87).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,89).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,91).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,93).toString()+"\"}" +
-                                                "]" +
-                                            "}" + "," +
-                                            "{" +
-                                                "\"title\": \"Dokter\"," +
-                                                "\"entry\": [" +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,97).toString()+"\"}" +
-                                                "]" +
-                                            "}"+
-                                            (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
-                                            (iyembuilder2.length()>0?","+iyembuilder2.toString():"")+
-                                        "]" +
-                                   "}";
-                            json=kirimUbah("Composition",tabMode.getValueAt(i,98).toString());
-                            tabMode.setValueAt(false,i,0);
-                            iyembuilder2=null;
-                            iyembuilder3=null;
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Composition Hasil Pemeriksaan Spirometri : "+e);
-                        }
+                                        "}" + "," +
+                                        "{" +
+                                            "\"title\": \"Data Pasien dan Kondisi Pemeriksaan\"," +
+                                            "\"entry\": [" +
+                                                "{\"reference\": \"Observation/"+baris[14].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[16].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[18].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[20].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[22].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[24].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[26].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[28].toString()+"\"}" +
+                                            "]" +
+                                        "}" + "," +
+                                        "{" +
+                                            "\"title\": \"Hasil Spirometri\"," +
+                                            "\"entry\": [" +
+                                                "{\"reference\": \"Observation/"+baris[37].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[46].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[55].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[64].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[73].toString()+"\"}" +
+                                            "]" +
+                                        "}" + "," +
+                                        "{" +
+                                            "\"title\": \"Kualitas Pemeriksaan\"," +
+                                            "\"entry\": [" +
+                                                "{\"reference\": \"Observation/"+baris[77].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[81].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[83].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[85].toString()+"\"}" +
+                                            "]" +
+                                        "}" + "," +
+                                        "{" +
+                                            "\"title\": \"Interpretasi\"," +
+                                            "\"entry\": [" +
+                                                "{\"reference\": \"Observation/"+baris[87].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[89].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[91].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[93].toString()+"\"}" +
+                                            "]" +
+                                        "}" + "," +
+                                        "{" +
+                                            "\"title\": \"Dokter\"," +
+                                            "\"entry\": [" +
+                                                "{\"reference\": \"Observation/"+baris[97].toString()+"\"}" +
+                                            "]" +
+                                        "}"+
+                                        (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
+                                        (iyembuilder2.length()>0?","+iyembuilder2.toString():"")+
+                                    "]" +
+                               "}";
+                        json=kirimUbah("Composition",baris[98].toString());
+                        iyembuilder2=null;
+                        iyembuilder3=null;
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Composition Hasil Pemeriksaan Spirometri : "+e);
                     }
-                    masalahbuilder=null;
-                    rencanabuilder=null;
-                } catch (Exception e) {
-                    System.out.println("Notifikasi : "+e);
                 }
+                masalahbuilder=null;
+                rencanabuilder=null;
+            } catch (Exception e) {
+                System.out.println("Notifikasi : "+e);
             }
         }
     }

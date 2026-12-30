@@ -38,8 +38,9 @@ public class SatuSehatRiwayatKirim {
     }
 
     public static void catatBaru(String resource,String id,String json) throws Exception {
-        IDTERKIRIM.put(resource+"#"+sidik(json),id);
-        catat(resource+"/"+id,json);
+        Long sidikisi=sidik(json);
+        IDTERKIRIM.put(resource+"#"+sidikisi,id);
+        RIWAYAT.put(resource+"/"+id,sidikisi);
     }
 
     private static final Pattern RUJUKANKOSONG=Pattern.compile("\"reference\"\\s*:\\s*\"(\\w+)/\"");

@@ -563,29 +563,31 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                             param.put("emailrs",akses.getemailrs());
                             param.put("periode",ThnCari.getSelectedItem().toString());
                             param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-                            Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
+                            StringBuilder iyemcetak = new StringBuilder();
                             for(int r=0;r<tabMode.getRowCount();r++){
                                 if(!tbBangsal.getValueAt(r,0).toString().contains(">>")){
-                                    Sequel.menyimpan("temporary","'"+r+"','"+
-                                        tabMode.getValueAt(r,0).toString()+"','"+
-                                        tabMode.getValueAt(r,1).toString()+"','"+
-                                        tabMode.getValueAt(r,2).toString()+"','"+
-                                        tabMode.getValueAt(r,3).toString()+"','"+
-                                        tabMode.getValueAt(r,4).toString()+"','"+
-                                        tabMode.getValueAt(r,5).toString()+"','"+
-                                        tabMode.getValueAt(r,6).toString()+"','"+
-                                        tabMode.getValueAt(r,7).toString()+"','"+
-                                        tabMode.getValueAt(r,8).toString()+"','"+
-                                        tabMode.getValueAt(r,9).toString()+"','"+
-                                        tabMode.getValueAt(r,10).toString()+"','"+
-                                        tabMode.getValueAt(r,11).toString()+"','"+
-                                        tabMode.getValueAt(r,12).toString()+"','"+
-                                        tabMode.getValueAt(r,13).toString()+"','"+
-                                        tabMode.getValueAt(r,14).toString()+"','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Operasi Per Bulan");
+                                    iyemcetak.append("{").
+                                                    append("\"temp1\":\"").append(Valid.teksJson(tabMode.getValueAt(r,0).toString())).append("\",").
+                                                    append("\"temp2\":\"").append(Valid.teksJson(tabMode.getValueAt(r,1).toString())).append("\",").
+                                                    append("\"temp3\":\"").append(Valid.teksJson(tabMode.getValueAt(r,2).toString())).append("\",").
+                                                    append("\"temp4\":\"").append(Valid.teksJson(tabMode.getValueAt(r,3).toString())).append("\",").
+                                                    append("\"temp5\":\"").append(Valid.teksJson(tabMode.getValueAt(r,4).toString())).append("\",").
+                                                    append("\"temp6\":\"").append(Valid.teksJson(tabMode.getValueAt(r,5).toString())).append("\",").
+                                                    append("\"temp7\":\"").append(Valid.teksJson(tabMode.getValueAt(r,6).toString())).append("\",").
+                                                    append("\"temp8\":\"").append(Valid.teksJson(tabMode.getValueAt(r,7).toString())).append("\",").
+                                                    append("\"temp9\":\"").append(Valid.teksJson(tabMode.getValueAt(r,8).toString())).append("\",").
+                                                    append("\"temp10\":\"").append(Valid.teksJson(tabMode.getValueAt(r,9).toString())).append("\",").
+                                                    append("\"temp11\":\"").append(Valid.teksJson(tabMode.getValueAt(r,10).toString())).append("\",").
+                                                    append("\"temp12\":\"").append(Valid.teksJson(tabMode.getValueAt(r,11).toString())).append("\",").
+                                                    append("\"temp13\":\"").append(Valid.teksJson(tabMode.getValueAt(r,12).toString())).append("\",").
+                                                    append("\"temp14\":\"").append(Valid.teksJson(tabMode.getValueAt(r,13).toString())).append("\",").
+                                                    append("\"temp15\":\"").append(Valid.teksJson(tabMode.getValueAt(r,14).toString())).append("\"").
+                                                append("},");
                                 }
                             }
 
-                            Valid.MyReportqry("rptOperasiPerBulan.jasper","report","::[ Operasi Per Bulan ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
+                            Valid.MyReportjson("rptOperasiPerBulan.jasper","report","::[ Operasi Per Bulan ]::",iyemcetak,param);
+                            iyemcetak=null;
 
                             break;
                     }

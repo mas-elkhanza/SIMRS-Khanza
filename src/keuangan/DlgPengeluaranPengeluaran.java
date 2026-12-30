@@ -2773,12 +2773,17 @@ public final class DlgPengeluaranPengeluaran extends javax.swing.JDialog {
                     }
 
                     if(tabModePengembalianDeposit.getRowCount()!=0){
-                        Sequel.queryu("delete from temporary_payment");
+                        StringBuilder iyemcetak = new StringBuilder();
                         for(int r=0;r<tabModePengembalianDeposit.getRowCount();r++){
-                            Sequel.menyimpan("temporary_payment","'0',?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''",7,new String[]{
-                                tabModePengembalianDeposit.getValueAt(r,0).toString(),tabModePengembalianDeposit.getValueAt(r,1).toString(),tabModePengembalianDeposit.getValueAt(r,2).toString(),tabModePengembalianDeposit.getValueAt(r,3).toString(),
-                                tabModePengembalianDeposit.getValueAt(r,4).toString(),tabModePengembalianDeposit.getValueAt(r,5).toString(),Valid.SetAngka(Double.parseDouble(tabModePengembalianDeposit.getValueAt(r,6).toString()))
-                            });
+                            iyemcetak.append("{").
+                                            append("\"temp1\":\"").append(Valid.teksJson(tabModePengembalianDeposit.getValueAt(r,0).toString())).append("\",").
+                                            append("\"temp2\":\"").append(Valid.teksJson(tabModePengembalianDeposit.getValueAt(r,1).toString())).append("\",").
+                                            append("\"temp3\":\"").append(Valid.teksJson(tabModePengembalianDeposit.getValueAt(r,2).toString())).append("\",").
+                                            append("\"temp4\":\"").append(Valid.teksJson(tabModePengembalianDeposit.getValueAt(r,3).toString())).append("\",").
+                                            append("\"temp5\":\"").append(Valid.teksJson(tabModePengembalianDeposit.getValueAt(r,4).toString())).append("\",").
+                                            append("\"temp6\":\"").append(Valid.teksJson(tabModePengembalianDeposit.getValueAt(r,5).toString())).append("\",").
+                                            append("\"temp7\":\"").append(Valid.teksJson(Valid.SetAngka(Double.parseDouble(tabModePengembalianDeposit.getValueAt(r,6).toString())))).append("\"").
+                                        append("},");
                         }
 
                         Map<String, Object> param = new HashMap<>();
@@ -2790,7 +2795,8 @@ public final class DlgPengeluaranPengeluaran extends javax.swing.JDialog {
                         param.put("emailrs",akses.getemailrs());
                         param.put("total",Valid.SetAngka(pengembaliandeposit));
                         param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-                        Valid.MyReport("rptPengeluaranPengembalianDepositPasien.jasper","report","::[ Pengembalian Deposit Pasien ]::",param);
+                        Valid.MyReportjson("rptPengeluaranPengembalianDepositPasien.jasper","report","::[ Pengembalian Deposit Pasien ]::",iyemcetak,param);
+                        iyemcetak=null;
                     }
                     break;
             }

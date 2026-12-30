@@ -1,6 +1,5 @@
 package composition;
 
-import javax.swing.table.DefaultTableModel;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 
@@ -9,18 +8,10 @@ import org.springframework.http.MediaType;
  * @author khanzasoft
  */
 public class CompositionPemeriksaanGinekologiRanap extends Composition {
-    public CompositionPemeriksaanGinekologiRanap() {
-        tabMode=new DefaultTableModel(null,new String[]{
-                "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter","Petugas","No.KTP Praktisi","Tanggal","Inspeksi","Inspeksi Vulva/Uretra/Vagina","ID Observation Inspeksi","Inspekulo","Inspekulo Vulva/Vagina","ID Observation Vagina","Fluxus",
-                "ID Observation Fluxus","Fluor Albus","ID Observation Fluor","Inspekulo Portio","Pemeriksaan Dalam Portio","ID Observation Portio","Sondage","Pemeriksaan Dalam Bentuk","Pemeriksaan Dalam Cavum Uteri","Mobilitas","Ukuran Cavum Uteri","Nyeri Tekan",
-                "ID Observation Uterus","Adnexa Kanan","ID Observation Adnexa Kanan","Adnexa Kiri","ID Observation Adnexa Kiri","Cavum Douglas","ID Observation Cavum Douglas","ID Composition"
-        });
-    }
-
     @Override
     protected void tampil(String tanggal1,String tanggal2) {
         try{
-            ps=koneksi.prepareStatement(
+            psdata=koneksi.prepareStatement(
                "select reg_periksa.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.no_ktp,satu_sehat_encounter.id_encounter,pegawai.nama,pegawai.no_ktp as ktppraktisi,concat(pemeriksaan_ginekologi_ranap.tgl_perawatan,' ',pemeriksaan_ginekologi_ranap.jam_rawat) as tanggal,"+
                "pemeriksaan_ginekologi_ranap.inspeksi,pemeriksaan_ginekologi_ranap.inspeksi_vulva,pemeriksaan_ginekologi_ranap.id_observation_inspeksi,pemeriksaan_ginekologi_ranap.inspekulo_gine,"+
                "pemeriksaan_ginekologi_ranap.vulva_inspekulo,pemeriksaan_ginekologi_ranap.id_observation_vagina,pemeriksaan_ginekologi_ranap.fluxus_gine,pemeriksaan_ginekologi_ranap.id_observation_fluxus,"+
@@ -34,30 +25,30 @@ public class CompositionPemeriksaanGinekologiRanap extends Composition {
                "and pemeriksaan_ginekologi_ranap.id_composition"+saring+" "
             );
             try {
-                ps.setString(1,tanggal1);
-                ps.setString(2,tanggal2);
-                rs=ps.executeQuery();
-                while(rs.next()){
-                    tabMode.addRow(new Object[]{
-                        true,rs.getString("no_rawat"),rs.getString("no_rkm_medis"),rs.getString("nm_pasien"),rs.getString("no_ktp"),
-                        rs.getString("id_encounter"),rs.getString("nama"),rs.getString("ktppraktisi"),rs.getString("tanggal"),
-                        rs.getString("inspeksi"),rs.getString("inspeksi_vulva"),rs.getString("id_observation_inspeksi"),rs.getString("inspekulo_gine"),
-                        rs.getString("vulva_inspekulo"),rs.getString("id_observation_vagina"),rs.getString("fluxus_gine"),rs.getString("id_observation_fluxus"),
-                        rs.getString("fluor_gine"),rs.getString("id_observation_fluor"),rs.getString("portio_inspekulo"),rs.getString("portio_dalam"),
-                        rs.getString("id_observation_portio"),rs.getString("sondage"),rs.getString("bentuk"),rs.getString("cavum_uteri"),
-                        rs.getString("mobilitas"),rs.getString("ukuran"),rs.getString("nyeri_tekan"),rs.getString("id_observation_uterus"),
-                        rs.getString("adnexa_kanan"),rs.getString("id_observation_adnexa_kanan"),rs.getString("adnexa_kiri"),rs.getString("id_observation_adnexa_kiri"),
-                        rs.getString("cavum_douglas"),rs.getString("id_observation_cavum_douglas"),rs.getString("id_composition")
+                psdata.setString(1,tanggal1);
+                psdata.setString(2,tanggal2);
+                rsdata=psdata.executeQuery();
+                while(rsdata.next()){
+                    proses(new Object[]{
+                        true,rsdata.getString("no_rawat"),rsdata.getString("no_rkm_medis"),rsdata.getString("nm_pasien"),rsdata.getString("no_ktp"),
+                        rsdata.getString("id_encounter"),rsdata.getString("nama"),rsdata.getString("ktppraktisi"),rsdata.getString("tanggal"),
+                        rsdata.getString("inspeksi"),rsdata.getString("inspeksi_vulva"),rsdata.getString("id_observation_inspeksi"),rsdata.getString("inspekulo_gine"),
+                        rsdata.getString("vulva_inspekulo"),rsdata.getString("id_observation_vagina"),rsdata.getString("fluxus_gine"),rsdata.getString("id_observation_fluxus"),
+                        rsdata.getString("fluor_gine"),rsdata.getString("id_observation_fluor"),rsdata.getString("portio_inspekulo"),rsdata.getString("portio_dalam"),
+                        rsdata.getString("id_observation_portio"),rsdata.getString("sondage"),rsdata.getString("bentuk"),rsdata.getString("cavum_uteri"),
+                        rsdata.getString("mobilitas"),rsdata.getString("ukuran"),rsdata.getString("nyeri_tekan"),rsdata.getString("id_observation_uterus"),
+                        rsdata.getString("adnexa_kanan"),rsdata.getString("id_observation_adnexa_kanan"),rsdata.getString("adnexa_kiri"),rsdata.getString("id_observation_adnexa_kiri"),
+                        rsdata.getString("cavum_douglas"),rsdata.getString("id_observation_cavum_douglas"),rsdata.getString("id_composition")
                     });
                 }
             } catch (Exception e) {
                 System.out.println("Notif : "+e);
             } finally{
-                if(rs!=null){
-                    rs.close();
+                if(rsdata!=null){
+                    rsdata.close();
                 }
-                if(ps!=null){
-                    ps.close();
+                if(psdata!=null){
+                    psdata.close();
                 }
             }
         }catch(Exception e){
@@ -66,1185 +57,1179 @@ public class CompositionPemeriksaanGinekologiRanap extends Composition {
     }
 
     @Override
-    protected void kirim() {
-        for(i=0;i<tabMode.getRowCount();i++){
-            if(tabMode.getValueAt(i,0).toString().equals("true")&&(!tabMode.getValueAt(i,4).toString().equals(""))&&(!tabMode.getValueAt(i,7).toString().equals(""))){
-                try {
-                    iddokter = cekViaSatuSehat.tampilIDParktisi(tabMode.getValueAt(i,7).toString());
-                    idpasien = cekViaSatuSehat.tampilIDPasien(tabMode.getValueAt(i,4).toString());
-                    StringBuilder masalahbuilder = new StringBuilder();
+    protected void kirim(Object[] baris) {
+        if(baris[0].toString().equals("true")&&(!baris[4].toString().equals(""))&&(!baris[7].toString().equals(""))){
+            try {
+                iddokter = cekViaSatuSehat.tampilIDParktisi(baris[7].toString());
+                idpasien = cekViaSatuSehat.tampilIDPasien(baris[4].toString());
+                StringBuilder masalahbuilder = new StringBuilder();
 
-                    //Inspeksi
-                    if(tabMode.getValueAt(i,11).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
+                //Inspeksi
+                if(baris[11].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
                                             "\"coding\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"11432-2\"," +
-                                                    "\"display\": \"Physical findings of Female genitalia\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Inspeksi Genitalia\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Inspeksi : "+tabMode.getValueAt(i,9).toString()+", "+"Inspeksi Vulva/Uretra/Vagina : "+tabMode.getValueAt(i,10).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimBaru("Observation");
-                            root = mapper.readTree(json);
-                            response = root.path("id");
-                            if(!response.asText().equals("")){
-                                if(simpanID("pemeriksaan_ginekologi_ranap","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_inspeksi=?",4,new String[]{
-                                        response.asText(),tabMode.getValueAt(i,1).toString(),tabMode.getValueAt(i,8).toString().substring(0,10),tabMode.getValueAt(i,8).toString().substring(11)
-                                    })==true){
-                                    tabMode.setValueAt(response.asText(), i,11);
-                                }
-                            }
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Inspeksi : "+e);
-                        }
-                    }
-
-                    //Inspekulo Vagina
-                    if(tabMode.getValueAt(i,14).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"32487-1\"," +
-                                                    "\"display\": \"Physical findings of Vagina\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Inspekulo Vulva/Vagina\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Inspekulo : "+tabMode.getValueAt(i,12).toString()+", "+"Vulva/Vagina : "+tabMode.getValueAt(i,13).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimBaru("Observation");
-                            root = mapper.readTree(json);
-                            response = root.path("id");
-                            if(!response.asText().equals("")){
-                                if(simpanID("pemeriksaan_ginekologi_ranap","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_vagina=?",4,new String[]{
-                                        response.asText(),tabMode.getValueAt(i,1).toString(),tabMode.getValueAt(i,8).toString().substring(0,10),tabMode.getValueAt(i,8).toString().substring(11)
-                                    })==true){
-                                    tabMode.setValueAt(response.asText(), i,14);
-                                }
-                            }
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Inspekulo Vagina : "+e);
-                        }
-                    }
-
-                    //Fluxus
-                    if(tabMode.getValueAt(i,16).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://snomed.info/sct\"," +
-                                                    "\"code\": \"289530006\"," +
-                                                    "\"display\": \"Vaginal bleeding\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Fluxus\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,15).toString().equals("")?"-":tabMode.getValueAt(i,15).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimBaru("Observation");
-                            root = mapper.readTree(json);
-                            response = root.path("id");
-                            if(!response.asText().equals("")){
-                                if(simpanID("pemeriksaan_ginekologi_ranap","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_fluxus=?",4,new String[]{
-                                        response.asText(),tabMode.getValueAt(i,1).toString(),tabMode.getValueAt(i,8).toString().substring(0,10),tabMode.getValueAt(i,8).toString().substring(11)
-                                    })==true){
-                                    tabMode.setValueAt(response.asText(), i,16);
-                                }
-                            }
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Fluxus : "+e);
-                        }
-                    }
-
-                    //Fluor Albus
-                    if(tabMode.getValueAt(i,18).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://snomed.info/sct\"," +
-                                                    "\"code\": \"271939006\"," +
-                                                    "\"display\": \"Vaginal discharge\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Fluor Albus\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,17).toString().equals("")?"-":tabMode.getValueAt(i,17).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimBaru("Observation");
-                            root = mapper.readTree(json);
-                            response = root.path("id");
-                            if(!response.asText().equals("")){
-                                if(simpanID("pemeriksaan_ginekologi_ranap","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_fluor=?",4,new String[]{
-                                        response.asText(),tabMode.getValueAt(i,1).toString(),tabMode.getValueAt(i,8).toString().substring(0,10),tabMode.getValueAt(i,8).toString().substring(11)
-                                    })==true){
-                                    tabMode.setValueAt(response.asText(), i,18);
-                                }
-                            }
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Fluor Albus : "+e);
-                        }
-                    }
-
-                    //Portio
-                    if(tabMode.getValueAt(i,21).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"32423-6\"," +
-                                                    "\"display\": \"Physical findings of Cervix\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Portio\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Inspekulo Portio : "+tabMode.getValueAt(i,19).toString()+", "+"Pemeriksaan Dalam Portio : "+tabMode.getValueAt(i,20).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimBaru("Observation");
-                            root = mapper.readTree(json);
-                            response = root.path("id");
-                            if(!response.asText().equals("")){
-                                if(simpanID("pemeriksaan_ginekologi_ranap","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_portio=?",4,new String[]{
-                                        response.asText(),tabMode.getValueAt(i,1).toString(),tabMode.getValueAt(i,8).toString().substring(0,10),tabMode.getValueAt(i,8).toString().substring(11)
-                                    })==true){
-                                    tabMode.setValueAt(response.asText(), i,21);
-                                }
-                            }
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Portio : "+e);
-                        }
-                    }
-
-                    //Uterus
-                    if(tabMode.getValueAt(i,28).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"32486-3\"," +
-                                                    "\"display\": \"Physical findings of Uterus\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Uterus\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Sondage : "+tabMode.getValueAt(i,22).toString()+", "+"Bentuk : "+tabMode.getValueAt(i,23).toString()+", "+"Cavum Uteri : "+tabMode.getValueAt(i,24).toString()+", "+"Mobilitas : "+tabMode.getValueAt(i,25).toString()+", "+"Ukuran : "+tabMode.getValueAt(i,26).toString()+", "+"Nyeri Tekan : "+tabMode.getValueAt(i,27).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimBaru("Observation");
-                            root = mapper.readTree(json);
-                            response = root.path("id");
-                            if(!response.asText().equals("")){
-                                if(simpanID("pemeriksaan_ginekologi_ranap","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_uterus=?",4,new String[]{
-                                        response.asText(),tabMode.getValueAt(i,1).toString(),tabMode.getValueAt(i,8).toString().substring(0,10),tabMode.getValueAt(i,8).toString().substring(11)
-                                    })==true){
-                                    tabMode.setValueAt(response.asText(), i,28);
-                                }
-                            }
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Uterus : "+e);
-                        }
-                    }
-
-                    //Adnexa Kanan
-                    if(tabMode.getValueAt(i,30).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"32420-2\"," +
-                                                    "\"display\": \"Physical findings of Adnexa\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Adnexa Kanan\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,29).toString().equals("")?"-":tabMode.getValueAt(i,29).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimBaru("Observation");
-                            root = mapper.readTree(json);
-                            response = root.path("id");
-                            if(!response.asText().equals("")){
-                                if(simpanID("pemeriksaan_ginekologi_ranap","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_adnexa_kanan=?",4,new String[]{
-                                        response.asText(),tabMode.getValueAt(i,1).toString(),tabMode.getValueAt(i,8).toString().substring(0,10),tabMode.getValueAt(i,8).toString().substring(11)
-                                    })==true){
-                                    tabMode.setValueAt(response.asText(), i,30);
-                                }
-                            }
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Adnexa Kanan : "+e);
-                        }
-                    }
-
-                    //Adnexa Kiri
-                    if(tabMode.getValueAt(i,32).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"32420-2\"," +
-                                                    "\"display\": \"Physical findings of Adnexa\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Adnexa Kiri\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,31).toString().equals("")?"-":tabMode.getValueAt(i,31).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimBaru("Observation");
-                            root = mapper.readTree(json);
-                            response = root.path("id");
-                            if(!response.asText().equals("")){
-                                if(simpanID("pemeriksaan_ginekologi_ranap","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_adnexa_kiri=?",4,new String[]{
-                                        response.asText(),tabMode.getValueAt(i,1).toString(),tabMode.getValueAt(i,8).toString().substring(0,10),tabMode.getValueAt(i,8).toString().substring(11)
-                                    })==true){
-                                    tabMode.setValueAt(response.asText(), i,32);
-                                }
-                            }
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Adnexa Kiri : "+e);
-                        }
-                    }
-
-                    //Cavum Douglas
-                    if(tabMode.getValueAt(i,34).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"8707-2\"," +
-                                                    "\"display\": \"Physical findings of Pelvis\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Cavum Douglas\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,33).toString().equals("")?"-":tabMode.getValueAt(i,33).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimBaru("Observation");
-                            root = mapper.readTree(json);
-                            response = root.path("id");
-                            if(!response.asText().equals("")){
-                                if(simpanID("pemeriksaan_ginekologi_ranap","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_cavum_douglas=?",4,new String[]{
-                                        response.asText(),tabMode.getValueAt(i,1).toString(),tabMode.getValueAt(i,8).toString().substring(0,10),tabMode.getValueAt(i,8).toString().substring(11)
-                                    })==true){
-                                    tabMode.setValueAt(response.asText(), i,34);
-                                }
-                            }
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Cavum Douglas : "+e);
-                        }
-                    }
-
-                    //Composition Pemeriksaan Ginekologi Rawat Inap
-                    if(!tabMode.getValueAt(i,11).toString().equals("")&&!tabMode.getValueAt(i,14).toString().equals("")&&!tabMode.getValueAt(i,16).toString().equals("")&&!tabMode.getValueAt(i,18).toString().equals("")&&!tabMode.getValueAt(i,21).toString().equals("")&&!tabMode.getValueAt(i,28).toString().equals("")&&!tabMode.getValueAt(i,30).toString().equals("")&&!tabMode.getValueAt(i,32).toString().equals("")&&!tabMode.getValueAt(i,34).toString().equals("")&&tabMode.getValueAt(i,35).toString().equals("")){
-                        try{
-                            StringBuilder iyembuilder3 = new StringBuilder();
-                            if(masalahbuilder.length()>0){
-                                masalahbuilder.setLength(masalahbuilder.length()-1);
-                                iyembuilder3.append("{\"title\": \"Diagnosa\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"11450-4\",\"display\": \"Problem list - Reported\"}]},\"entry\": [").append(masalahbuilder.toString()).append("]}");
-                            }
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Composition\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"type\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"11506-3\"," +
-                                                    "\"display\": \"Progress Note\"" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
                                                 "}" +
                                             "]" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"author\": [" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
                                             "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"11432-2\"," +
+                                                "\"display\": \"Physical findings of Female genitalia\"" +
                                             "}" +
                                         "]," +
-                                        "\"date\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"title\": \"Pemeriksaan Ginekologi Rawat Inap\"," +
-                                        "\"section\": [" +
-                                            "{" +
-                                                "\"title\": \"Inspeksi dan Inspekulo\"," +
-                                                "\"entry\": [" +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,11).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,14).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,16).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,18).toString()+"\"}" +
-                                                "]" +
-                                            "}" + "," +
-                                            "{" +
-                                                "\"title\": \"Pemeriksaan Dalam\"," +
-                                                "\"entry\": [" +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,21).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,28).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,30).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,32).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,34).toString()+"\"}" +
-                                                "]" +
-                                            "}"+
-                                            (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
-                                        "]" +
-                                   "}";
-                            json=kirimBaru("Composition");
-                            root = mapper.readTree(json);
-                            response = root.path("id");
-                            if(!response.asText().equals("")){
-                                if(simpanID("pemeriksaan_ginekologi_ranap","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_composition=?",4,new String[]{
-                                    response.asText(),tabMode.getValueAt(i,1).toString(),tabMode.getValueAt(i,8).toString().substring(0,10),tabMode.getValueAt(i,8).toString().substring(11)
+                                        "\"text\": \"Inspeksi Genitalia\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+("Inspeksi : "+baris[9].toString()+", "+"Inspeksi Vulva/Uretra/Vagina : "+baris[10].toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimBaru("Observation");
+                        root = mapper.readTree(json);
+                        response = root.path("id");
+                        if(!response.asText().equals("")){
+                            if(simpanID("pemeriksaan_ginekologi_ranap","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_inspeksi=?",4,new String[]{
+                                    response.asText(),baris[1].toString(),baris[8].toString().substring(0,10),baris[8].toString().substring(11)
                                 })==true){
-                                    tabMode.setValueAt(response.asText(),i,35);
-                                    tabMode.setValueAt(false,i,0);
-                                }
+                                baris[11]=response.asText();
                             }
-                            iyembuilder3=null;
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Composition Pemeriksaan Ginekologi Rawat Inap : "+e);
                         }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Inspeksi : "+e);
                     }
-                    masalahbuilder=null;
-                } catch (Exception e) {
-                    System.out.println("Notifikasi : "+e);
                 }
+
+                //Inspekulo Vagina
+                if(baris[14].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"32487-1\"," +
+                                                "\"display\": \"Physical findings of Vagina\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"text\": \"Inspekulo Vulva/Vagina\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+("Inspekulo : "+baris[12].toString()+", "+"Vulva/Vagina : "+baris[13].toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimBaru("Observation");
+                        root = mapper.readTree(json);
+                        response = root.path("id");
+                        if(!response.asText().equals("")){
+                            if(simpanID("pemeriksaan_ginekologi_ranap","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_vagina=?",4,new String[]{
+                                    response.asText(),baris[1].toString(),baris[8].toString().substring(0,10),baris[8].toString().substring(11)
+                                })==true){
+                                baris[14]=response.asText();
+                            }
+                        }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Inspekulo Vagina : "+e);
+                    }
+                }
+
+                //Fluxus
+                if(baris[16].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://snomed.info/sct\"," +
+                                                "\"code\": \"289530006\"," +
+                                                "\"display\": \"Vaginal bleeding\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"text\": \"Fluxus\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[15].toString().equals("")?"-":baris[15].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimBaru("Observation");
+                        root = mapper.readTree(json);
+                        response = root.path("id");
+                        if(!response.asText().equals("")){
+                            if(simpanID("pemeriksaan_ginekologi_ranap","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_fluxus=?",4,new String[]{
+                                    response.asText(),baris[1].toString(),baris[8].toString().substring(0,10),baris[8].toString().substring(11)
+                                })==true){
+                                baris[16]=response.asText();
+                            }
+                        }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Fluxus : "+e);
+                    }
+                }
+
+                //Fluor Albus
+                if(baris[18].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://snomed.info/sct\"," +
+                                                "\"code\": \"271939006\"," +
+                                                "\"display\": \"Vaginal discharge\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"text\": \"Fluor Albus\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[17].toString().equals("")?"-":baris[17].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimBaru("Observation");
+                        root = mapper.readTree(json);
+                        response = root.path("id");
+                        if(!response.asText().equals("")){
+                            if(simpanID("pemeriksaan_ginekologi_ranap","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_fluor=?",4,new String[]{
+                                    response.asText(),baris[1].toString(),baris[8].toString().substring(0,10),baris[8].toString().substring(11)
+                                })==true){
+                                baris[18]=response.asText();
+                            }
+                        }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Fluor Albus : "+e);
+                    }
+                }
+
+                //Portio
+                if(baris[21].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"32423-6\"," +
+                                                "\"display\": \"Physical findings of Cervix\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"text\": \"Portio\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+("Inspekulo Portio : "+baris[19].toString()+", "+"Pemeriksaan Dalam Portio : "+baris[20].toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimBaru("Observation");
+                        root = mapper.readTree(json);
+                        response = root.path("id");
+                        if(!response.asText().equals("")){
+                            if(simpanID("pemeriksaan_ginekologi_ranap","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_portio=?",4,new String[]{
+                                    response.asText(),baris[1].toString(),baris[8].toString().substring(0,10),baris[8].toString().substring(11)
+                                })==true){
+                                baris[21]=response.asText();
+                            }
+                        }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Portio : "+e);
+                    }
+                }
+
+                //Uterus
+                if(baris[28].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"32486-3\"," +
+                                                "\"display\": \"Physical findings of Uterus\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"text\": \"Uterus\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+("Sondage : "+baris[22].toString()+", "+"Bentuk : "+baris[23].toString()+", "+"Cavum Uteri : "+baris[24].toString()+", "+"Mobilitas : "+baris[25].toString()+", "+"Ukuran : "+baris[26].toString()+", "+"Nyeri Tekan : "+baris[27].toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimBaru("Observation");
+                        root = mapper.readTree(json);
+                        response = root.path("id");
+                        if(!response.asText().equals("")){
+                            if(simpanID("pemeriksaan_ginekologi_ranap","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_uterus=?",4,new String[]{
+                                    response.asText(),baris[1].toString(),baris[8].toString().substring(0,10),baris[8].toString().substring(11)
+                                })==true){
+                                baris[28]=response.asText();
+                            }
+                        }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Uterus : "+e);
+                    }
+                }
+
+                //Adnexa Kanan
+                if(baris[30].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"32420-2\"," +
+                                                "\"display\": \"Physical findings of Adnexa\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"text\": \"Adnexa Kanan\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[29].toString().equals("")?"-":baris[29].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimBaru("Observation");
+                        root = mapper.readTree(json);
+                        response = root.path("id");
+                        if(!response.asText().equals("")){
+                            if(simpanID("pemeriksaan_ginekologi_ranap","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_adnexa_kanan=?",4,new String[]{
+                                    response.asText(),baris[1].toString(),baris[8].toString().substring(0,10),baris[8].toString().substring(11)
+                                })==true){
+                                baris[30]=response.asText();
+                            }
+                        }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Adnexa Kanan : "+e);
+                    }
+                }
+
+                //Adnexa Kiri
+                if(baris[32].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"32420-2\"," +
+                                                "\"display\": \"Physical findings of Adnexa\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"text\": \"Adnexa Kiri\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[31].toString().equals("")?"-":baris[31].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimBaru("Observation");
+                        root = mapper.readTree(json);
+                        response = root.path("id");
+                        if(!response.asText().equals("")){
+                            if(simpanID("pemeriksaan_ginekologi_ranap","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_adnexa_kiri=?",4,new String[]{
+                                    response.asText(),baris[1].toString(),baris[8].toString().substring(0,10),baris[8].toString().substring(11)
+                                })==true){
+                                baris[32]=response.asText();
+                            }
+                        }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Adnexa Kiri : "+e);
+                    }
+                }
+
+                //Cavum Douglas
+                if(baris[34].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"8707-2\"," +
+                                                "\"display\": \"Physical findings of Pelvis\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"text\": \"Cavum Douglas\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[33].toString().equals("")?"-":baris[33].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimBaru("Observation");
+                        root = mapper.readTree(json);
+                        response = root.path("id");
+                        if(!response.asText().equals("")){
+                            if(simpanID("pemeriksaan_ginekologi_ranap","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_cavum_douglas=?",4,new String[]{
+                                    response.asText(),baris[1].toString(),baris[8].toString().substring(0,10),baris[8].toString().substring(11)
+                                })==true){
+                                baris[34]=response.asText();
+                            }
+                        }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Cavum Douglas : "+e);
+                    }
+                }
+
+                //Composition Pemeriksaan Ginekologi Rawat Inap
+                if(!baris[11].toString().equals("")&&!baris[14].toString().equals("")&&!baris[16].toString().equals("")&&!baris[18].toString().equals("")&&!baris[21].toString().equals("")&&!baris[28].toString().equals("")&&!baris[30].toString().equals("")&&!baris[32].toString().equals("")&&!baris[34].toString().equals("")&&baris[35].toString().equals("")){
+                    try{
+                        StringBuilder iyembuilder3 = new StringBuilder();
+                        if(masalahbuilder.length()>0){
+                            masalahbuilder.setLength(masalahbuilder.length()-1);
+                            iyembuilder3.append("{\"title\": \"Diagnosa\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"11450-4\",\"display\": \"Problem list - Reported\"}]},\"entry\": [").append(masalahbuilder.toString()).append("]}");
+                        }
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Composition\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"type\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"11506-3\"," +
+                                                "\"display\": \"Progress Note\"" +
+                                            "}" +
+                                        "]" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"author\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"date\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"title\": \"Pemeriksaan Ginekologi Rawat Inap\"," +
+                                    "\"section\": [" +
+                                        "{" +
+                                            "\"title\": \"Inspeksi dan Inspekulo\"," +
+                                            "\"entry\": [" +
+                                                "{\"reference\": \"Observation/"+baris[11].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[14].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[16].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[18].toString()+"\"}" +
+                                            "]" +
+                                        "}" + "," +
+                                        "{" +
+                                            "\"title\": \"Pemeriksaan Dalam\"," +
+                                            "\"entry\": [" +
+                                                "{\"reference\": \"Observation/"+baris[21].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[28].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[30].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[32].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[34].toString()+"\"}" +
+                                            "]" +
+                                        "}"+
+                                        (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
+                                    "]" +
+                               "}";
+                        json=kirimBaru("Composition");
+                        root = mapper.readTree(json);
+                        response = root.path("id");
+                        if(!response.asText().equals("")){
+                            if(simpanID("pemeriksaan_ginekologi_ranap","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_composition=?",4,new String[]{
+                                response.asText(),baris[1].toString(),baris[8].toString().substring(0,10),baris[8].toString().substring(11)
+                            })==true){
+                                baris[35]=response.asText();
+                            }
+                        }
+                        iyembuilder3=null;
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Composition Pemeriksaan Ginekologi Rawat Inap : "+e);
+                    }
+                }
+                masalahbuilder=null;
+            } catch (Exception e) {
+                System.out.println("Notifikasi : "+e);
             }
         }
     }
 
     @Override
-    protected void ubah() {
-        for(i=0;i<tabMode.getRowCount();i++){
-            if(tabMode.getValueAt(i,0).toString().equals("true")&&(!tabMode.getValueAt(i,4).toString().equals(""))&&(!tabMode.getValueAt(i,7).toString().equals(""))){
-                try {
-                    iddokter = cekViaSatuSehat.tampilIDParktisi(tabMode.getValueAt(i,7).toString());
-                    idpasien = cekViaSatuSehat.tampilIDPasien(tabMode.getValueAt(i,4).toString());
-                    StringBuilder masalahbuilder = new StringBuilder();
+    protected void ubah(Object[] baris) {
+        if(baris[0].toString().equals("true")&&(!baris[4].toString().equals(""))&&(!baris[7].toString().equals(""))){
+            try {
+                iddokter = cekViaSatuSehat.tampilIDParktisi(baris[7].toString());
+                idpasien = cekViaSatuSehat.tampilIDPasien(baris[4].toString());
+                StringBuilder masalahbuilder = new StringBuilder();
 
-                    //Inspeksi
-                    if(!tabMode.getValueAt(i,11).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tabMode.getValueAt(i,11).toString()+"\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
+                //Inspeksi
+                if(!baris[11].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"id\": \""+baris[11].toString()+"\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
                                             "\"coding\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"11432-2\"," +
-                                                    "\"display\": \"Physical findings of Female genitalia\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Inspeksi Genitalia\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Inspeksi : "+tabMode.getValueAt(i,9).toString()+", "+"Inspeksi Vulva/Uretra/Vagina : "+tabMode.getValueAt(i,10).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimUbah("Observation",tabMode.getValueAt(i,11).toString());
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Inspeksi : "+e);
-                        }
-                    }
-
-                    //Inspekulo Vagina
-                    if(!tabMode.getValueAt(i,14).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tabMode.getValueAt(i,14).toString()+"\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"32487-1\"," +
-                                                    "\"display\": \"Physical findings of Vagina\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Inspekulo Vulva/Vagina\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Inspekulo : "+tabMode.getValueAt(i,12).toString()+", "+"Vulva/Vagina : "+tabMode.getValueAt(i,13).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimUbah("Observation",tabMode.getValueAt(i,14).toString());
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Inspekulo Vagina : "+e);
-                        }
-                    }
-
-                    //Fluxus
-                    if(!tabMode.getValueAt(i,16).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tabMode.getValueAt(i,16).toString()+"\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://snomed.info/sct\"," +
-                                                    "\"code\": \"289530006\"," +
-                                                    "\"display\": \"Vaginal bleeding\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Fluxus\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,15).toString().equals("")?"-":tabMode.getValueAt(i,15).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimUbah("Observation",tabMode.getValueAt(i,16).toString());
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Fluxus : "+e);
-                        }
-                    }
-
-                    //Fluor Albus
-                    if(!tabMode.getValueAt(i,18).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tabMode.getValueAt(i,18).toString()+"\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://snomed.info/sct\"," +
-                                                    "\"code\": \"271939006\"," +
-                                                    "\"display\": \"Vaginal discharge\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Fluor Albus\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,17).toString().equals("")?"-":tabMode.getValueAt(i,17).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimUbah("Observation",tabMode.getValueAt(i,18).toString());
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Fluor Albus : "+e);
-                        }
-                    }
-
-                    //Portio
-                    if(!tabMode.getValueAt(i,21).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tabMode.getValueAt(i,21).toString()+"\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"32423-6\"," +
-                                                    "\"display\": \"Physical findings of Cervix\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Portio\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Inspekulo Portio : "+tabMode.getValueAt(i,19).toString()+", "+"Pemeriksaan Dalam Portio : "+tabMode.getValueAt(i,20).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimUbah("Observation",tabMode.getValueAt(i,21).toString());
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Portio : "+e);
-                        }
-                    }
-
-                    //Uterus
-                    if(!tabMode.getValueAt(i,28).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tabMode.getValueAt(i,28).toString()+"\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"32486-3\"," +
-                                                    "\"display\": \"Physical findings of Uterus\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Uterus\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Sondage : "+tabMode.getValueAt(i,22).toString()+", "+"Bentuk : "+tabMode.getValueAt(i,23).toString()+", "+"Cavum Uteri : "+tabMode.getValueAt(i,24).toString()+", "+"Mobilitas : "+tabMode.getValueAt(i,25).toString()+", "+"Ukuran : "+tabMode.getValueAt(i,26).toString()+", "+"Nyeri Tekan : "+tabMode.getValueAt(i,27).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimUbah("Observation",tabMode.getValueAt(i,28).toString());
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Uterus : "+e);
-                        }
-                    }
-
-                    //Adnexa Kanan
-                    if(!tabMode.getValueAt(i,30).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tabMode.getValueAt(i,30).toString()+"\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"32420-2\"," +
-                                                    "\"display\": \"Physical findings of Adnexa\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Adnexa Kanan\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,29).toString().equals("")?"-":tabMode.getValueAt(i,29).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimUbah("Observation",tabMode.getValueAt(i,30).toString());
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Adnexa Kanan : "+e);
-                        }
-                    }
-
-                    //Adnexa Kiri
-                    if(!tabMode.getValueAt(i,32).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tabMode.getValueAt(i,32).toString()+"\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"32420-2\"," +
-                                                    "\"display\": \"Physical findings of Adnexa\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Adnexa Kiri\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,31).toString().equals("")?"-":tabMode.getValueAt(i,31).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimUbah("Observation",tabMode.getValueAt(i,32).toString());
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Adnexa Kiri : "+e);
-                        }
-                    }
-
-                    //Cavum Douglas
-                    if(!tabMode.getValueAt(i,34).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tabMode.getValueAt(i,34).toString()+"\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"8707-2\"," +
-                                                    "\"display\": \"Physical findings of Pelvis\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Cavum Douglas\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,33).toString().equals("")?"-":tabMode.getValueAt(i,33).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimUbah("Observation",tabMode.getValueAt(i,34).toString());
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Cavum Douglas : "+e);
-                        }
-                    }
-
-                    //Composition Pemeriksaan Ginekologi Rawat Inap
-                    if(!tabMode.getValueAt(i,11).toString().equals("")&&!tabMode.getValueAt(i,14).toString().equals("")&&!tabMode.getValueAt(i,16).toString().equals("")&&!tabMode.getValueAt(i,18).toString().equals("")&&!tabMode.getValueAt(i,21).toString().equals("")&&!tabMode.getValueAt(i,28).toString().equals("")&&!tabMode.getValueAt(i,30).toString().equals("")&&!tabMode.getValueAt(i,32).toString().equals("")&&!tabMode.getValueAt(i,34).toString().equals("")&&!tabMode.getValueAt(i,35).toString().equals("")){
-                        try{
-                            StringBuilder iyembuilder3 = new StringBuilder();
-                            if(masalahbuilder.length()>0){
-                                masalahbuilder.setLength(masalahbuilder.length()-1);
-                                iyembuilder3.append("{\"title\": \"Diagnosa\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"11450-4\",\"display\": \"Problem list - Reported\"}]},\"entry\": [").append(masalahbuilder.toString()).append("]}");
-                            }
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Composition\"," +
-                                        "\"id\": \""+tabMode.getValueAt(i,35).toString()+"\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"type\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"11506-3\"," +
-                                                    "\"display\": \"Progress Note\"" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
                                                 "}" +
                                             "]" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"author\": [" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
                                             "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"11432-2\"," +
+                                                "\"display\": \"Physical findings of Female genitalia\"" +
                                             "}" +
                                         "]," +
-                                        "\"date\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"title\": \"Pemeriksaan Ginekologi Rawat Inap\"," +
-                                        "\"section\": [" +
-                                            "{" +
-                                                "\"title\": \"Inspeksi dan Inspekulo\"," +
-                                                "\"entry\": [" +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,11).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,14).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,16).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,18).toString()+"\"}" +
-                                                "]" +
-                                            "}" + "," +
-                                            "{" +
-                                                "\"title\": \"Pemeriksaan Dalam\"," +
-                                                "\"entry\": [" +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,21).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,28).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,30).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,32).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,34).toString()+"\"}" +
-                                                "]" +
-                                            "}"+
-                                            (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
-                                        "]" +
-                                   "}";
-                            json=kirimUbah("Composition",tabMode.getValueAt(i,35).toString());
-                            tabMode.setValueAt(false,i,0);
-                            iyembuilder3=null;
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Composition Pemeriksaan Ginekologi Rawat Inap : "+e);
-                        }
+                                        "\"text\": \"Inspeksi Genitalia\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+("Inspeksi : "+baris[9].toString()+", "+"Inspeksi Vulva/Uretra/Vagina : "+baris[10].toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimUbah("Observation",baris[11].toString());
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Inspeksi : "+e);
                     }
-                    masalahbuilder=null;
-                } catch (Exception e) {
-                    System.out.println("Notifikasi : "+e);
                 }
+
+                //Inspekulo Vagina
+                if(!baris[14].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"id\": \""+baris[14].toString()+"\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"32487-1\"," +
+                                                "\"display\": \"Physical findings of Vagina\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"text\": \"Inspekulo Vulva/Vagina\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+("Inspekulo : "+baris[12].toString()+", "+"Vulva/Vagina : "+baris[13].toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimUbah("Observation",baris[14].toString());
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Inspekulo Vagina : "+e);
+                    }
+                }
+
+                //Fluxus
+                if(!baris[16].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"id\": \""+baris[16].toString()+"\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://snomed.info/sct\"," +
+                                                "\"code\": \"289530006\"," +
+                                                "\"display\": \"Vaginal bleeding\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"text\": \"Fluxus\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[15].toString().equals("")?"-":baris[15].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimUbah("Observation",baris[16].toString());
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Fluxus : "+e);
+                    }
+                }
+
+                //Fluor Albus
+                if(!baris[18].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"id\": \""+baris[18].toString()+"\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://snomed.info/sct\"," +
+                                                "\"code\": \"271939006\"," +
+                                                "\"display\": \"Vaginal discharge\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"text\": \"Fluor Albus\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[17].toString().equals("")?"-":baris[17].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimUbah("Observation",baris[18].toString());
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Fluor Albus : "+e);
+                    }
+                }
+
+                //Portio
+                if(!baris[21].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"id\": \""+baris[21].toString()+"\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"32423-6\"," +
+                                                "\"display\": \"Physical findings of Cervix\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"text\": \"Portio\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+("Inspekulo Portio : "+baris[19].toString()+", "+"Pemeriksaan Dalam Portio : "+baris[20].toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimUbah("Observation",baris[21].toString());
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Portio : "+e);
+                    }
+                }
+
+                //Uterus
+                if(!baris[28].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"id\": \""+baris[28].toString()+"\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"32486-3\"," +
+                                                "\"display\": \"Physical findings of Uterus\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"text\": \"Uterus\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+("Sondage : "+baris[22].toString()+", "+"Bentuk : "+baris[23].toString()+", "+"Cavum Uteri : "+baris[24].toString()+", "+"Mobilitas : "+baris[25].toString()+", "+"Ukuran : "+baris[26].toString()+", "+"Nyeri Tekan : "+baris[27].toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimUbah("Observation",baris[28].toString());
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Uterus : "+e);
+                    }
+                }
+
+                //Adnexa Kanan
+                if(!baris[30].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"id\": \""+baris[30].toString()+"\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"32420-2\"," +
+                                                "\"display\": \"Physical findings of Adnexa\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"text\": \"Adnexa Kanan\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[29].toString().equals("")?"-":baris[29].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimUbah("Observation",baris[30].toString());
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Adnexa Kanan : "+e);
+                    }
+                }
+
+                //Adnexa Kiri
+                if(!baris[32].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"id\": \""+baris[32].toString()+"\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"32420-2\"," +
+                                                "\"display\": \"Physical findings of Adnexa\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"text\": \"Adnexa Kiri\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[31].toString().equals("")?"-":baris[31].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimUbah("Observation",baris[32].toString());
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Adnexa Kiri : "+e);
+                    }
+                }
+
+                //Cavum Douglas
+                if(!baris[34].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"id\": \""+baris[34].toString()+"\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"8707-2\"," +
+                                                "\"display\": \"Physical findings of Pelvis\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"text\": \"Cavum Douglas\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[33].toString().equals("")?"-":baris[33].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimUbah("Observation",baris[34].toString());
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Cavum Douglas : "+e);
+                    }
+                }
+
+                //Composition Pemeriksaan Ginekologi Rawat Inap
+                if(!baris[11].toString().equals("")&&!baris[14].toString().equals("")&&!baris[16].toString().equals("")&&!baris[18].toString().equals("")&&!baris[21].toString().equals("")&&!baris[28].toString().equals("")&&!baris[30].toString().equals("")&&!baris[32].toString().equals("")&&!baris[34].toString().equals("")&&!baris[35].toString().equals("")){
+                    try{
+                        StringBuilder iyembuilder3 = new StringBuilder();
+                        if(masalahbuilder.length()>0){
+                            masalahbuilder.setLength(masalahbuilder.length()-1);
+                            iyembuilder3.append("{\"title\": \"Diagnosa\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"11450-4\",\"display\": \"Problem list - Reported\"}]},\"entry\": [").append(masalahbuilder.toString()).append("]}");
+                        }
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Composition\"," +
+                                    "\"id\": \""+baris[35].toString()+"\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"type\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"11506-3\"," +
+                                                "\"display\": \"Progress Note\"" +
+                                            "}" +
+                                        "]" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"author\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"date\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"title\": \"Pemeriksaan Ginekologi Rawat Inap\"," +
+                                    "\"section\": [" +
+                                        "{" +
+                                            "\"title\": \"Inspeksi dan Inspekulo\"," +
+                                            "\"entry\": [" +
+                                                "{\"reference\": \"Observation/"+baris[11].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[14].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[16].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[18].toString()+"\"}" +
+                                            "]" +
+                                        "}" + "," +
+                                        "{" +
+                                            "\"title\": \"Pemeriksaan Dalam\"," +
+                                            "\"entry\": [" +
+                                                "{\"reference\": \"Observation/"+baris[21].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[28].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[30].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[32].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[34].toString()+"\"}" +
+                                            "]" +
+                                        "}"+
+                                        (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
+                                    "]" +
+                               "}";
+                        json=kirimUbah("Composition",baris[35].toString());
+                        iyembuilder3=null;
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Composition Pemeriksaan Ginekologi Rawat Inap : "+e);
+                    }
+                }
+                masalahbuilder=null;
+            } catch (Exception e) {
+                System.out.println("Notifikasi : "+e);
             }
         }
     }

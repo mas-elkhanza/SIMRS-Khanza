@@ -32,7 +32,7 @@ import org.springframework.http.MediaType;
 public class frmUtama extends javax.swing.JFrame {
     private  Connection koneksi=koneksiDB.condb();
     private  sekuel Sequel=new sekuel();
-    private  String requestJson,URL="",utc="",link="",datajam="",
+    private  String requestJson,URL="",utc="",link="",considapi="",userkeyapi="",datajam="",
               nol_jam = "",nol_menit = "",nol_detik = "",jam="",menit="",detik="",hari="",noresep="",task2="",task1="",task3="",task4="",task5="",task6="",task7="",task99="",
               kodepoli="",kodedokter="",kodebpjs=Sequel.cariIsi("select password_asuransi.kd_pj from password_asuransi");
     private  ApiMobileJKN api=new ApiMobileJKN();
@@ -58,6 +58,8 @@ public class frmUtama extends javax.swing.JFrame {
         initComponents();
         try {
             link=koneksiDB.URLAPIMOBILEJKN();
+            considapi=koneksiDB.CONSIDAPIMOBILEJKN();
+            userkeyapi=koneksiDB.USERKEYAPIMOBILEJKN();
         } catch (Exception e) {
             System.out.println("E : "+e);
         }
@@ -263,11 +265,11 @@ public class frmUtama extends javax.swing.JFrame {
                                 try {     
                                     headers = new HttpHeaders();
                                     headers.setContentType(MediaType.APPLICATION_JSON);
-                                    headers.add("x-cons-id",koneksiDB.CONSIDAPIMOBILEJKN());
+                                    headers.add("x-cons-id",considapi);
                                     utc=String.valueOf(api.GetUTCdatetimeAsString());
                                     headers.add("x-timestamp",utc);
                                     headers.add("x-signature",api.getHmac(utc));
-                                    headers.add("user_key",koneksiDB.USERKEYAPIMOBILEJKN());
+                                    headers.add("user_key",userkeyapi);
                                     requestJson ="{" +
                                                      "\"kodebooking\": \""+rs.getString("nobooking")+"\"," +
                                                      "\"keterangan\": \""+rs.getString("keterangan")+"\"" +
@@ -289,11 +291,11 @@ public class frmUtama extends javax.swing.JFrame {
                                                     TeksArea.append("Menjalankan WS taskid batal pelayanan poli Mobile JKN Pasien BPJS\n");
                                                     headers = new HttpHeaders();
                                                     headers.setContentType(MediaType.APPLICATION_JSON);
-                                                    headers.add("x-cons-id",koneksiDB.CONSIDAPIMOBILEJKN());
+                                                    headers.add("x-cons-id",considapi);
                                                     utc=String.valueOf(api.GetUTCdatetimeAsString());
                                                     headers.add("x-timestamp",utc);
                                                     headers.add("x-signature",api.getHmac(utc));
-                                                    headers.add("user_key",koneksiDB.USERKEYAPIMOBILEJKN());
+                                                    headers.add("user_key",userkeyapi);
                                                     requestJson ="{" +
                                                                      "\"kodebooking\": \""+rs.getString("nobooking")+"\"," +
                                                                      "\"taskid\": \"99\"," +
@@ -411,11 +413,11 @@ public class frmUtama extends javax.swing.JFrame {
                                           TeksArea.append("Menjalankan WS taskid mulai tunggu poli Mobile JKN Pasien BPJS\n");
                                           headers = new HttpHeaders();
                                           headers.setContentType(MediaType.APPLICATION_JSON);
-                                          headers.add("x-cons-id", koneksiDB.CONSIDAPIMOBILEJKN());
+                                          headers.add("x-cons-id", considapi);
                                           utc = String.valueOf(api.GetUTCdatetimeAsString());
                                           headers.add("x-timestamp", utc);
                                           headers.add("x-signature", api.getHmac(utc));
-                                          headers.add("user_key", koneksiDB.USERKEYAPIMOBILEJKN());
+                                          headers.add("user_key", userkeyapi);
                                           requestJson = "{\"kodebooking\": \"" + rs.getString("nobooking") + "\",\"taskid\": \"1\",\"waktu\": \"" + parsedDate.getTime() + "\"}";
                                           TeksArea.append("JSON : " + requestJson + "\n");
                                           requestEntity = new HttpEntity(requestJson, headers);
@@ -453,11 +455,11 @@ public class frmUtama extends javax.swing.JFrame {
                                           TeksArea.append("Menjalankan WS taskid mulai tunggu poli Mobile JKN Pasien BPJS\n");
                                           headers = new HttpHeaders();
                                           headers.setContentType(MediaType.APPLICATION_JSON);
-                                          headers.add("x-cons-id", koneksiDB.CONSIDAPIMOBILEJKN());
+                                          headers.add("x-cons-id", considapi);
                                           utc = String.valueOf(api.GetUTCdatetimeAsString());
                                           headers.add("x-timestamp", utc);
                                           headers.add("x-signature", api.getHmac(utc));
-                                          headers.add("user_key", koneksiDB.USERKEYAPIMOBILEJKN());
+                                          headers.add("user_key", userkeyapi);
                                           requestJson = "{\"kodebooking\": \"" + rs.getString("nobooking") + "\",\"taskid\": \"2\",\"waktu\": \"" + parsedDate.getTime() + "\"}";
                                           TeksArea.append("JSON : " + requestJson + "\n");
                                           requestEntity = new HttpEntity(requestJson, headers);
@@ -486,11 +488,11 @@ public class frmUtama extends javax.swing.JFrame {
                                                 TeksArea.append("Menjalankan WS taskid mulai tunggu poli Mobile JKN Pasien BPJS\n");
                                                 headers = new HttpHeaders();
                                                 headers.setContentType(MediaType.APPLICATION_JSON);
-                                                headers.add("x-cons-id",koneksiDB.CONSIDAPIMOBILEJKN());
+                                                headers.add("x-cons-id",considapi);
                                                 utc=String.valueOf(api.GetUTCdatetimeAsString());
                                                 headers.add("x-timestamp",utc);
                                                 headers.add("x-signature",api.getHmac(utc));
-                                                headers.add("user_key",koneksiDB.USERKEYAPIMOBILEJKN());
+                                                headers.add("user_key",userkeyapi);
                                                 requestJson ="{" +
                                                                  "\"kodebooking\": \""+rs.getString("nobooking")+"\"," +
                                                                  "\"taskid\": \"3\"," +
@@ -527,11 +529,11 @@ public class frmUtama extends javax.swing.JFrame {
                                                 TeksArea.append("Menjalankan WS taskid mulai pelayanan poli Mobile JKN Pasien BPJS\n");
                                                 headers = new HttpHeaders();
                                                 headers.setContentType(MediaType.APPLICATION_JSON);
-                                                headers.add("x-cons-id",koneksiDB.CONSIDAPIMOBILEJKN());
+                                                headers.add("x-cons-id",considapi);
                                                 utc=String.valueOf(api.GetUTCdatetimeAsString());
                                                 headers.add("x-timestamp",utc);
                                                 headers.add("x-signature",api.getHmac(utc));
-                                                headers.add("user_key",koneksiDB.USERKEYAPIMOBILEJKN());
+                                                headers.add("user_key",userkeyapi);
                                                 requestJson ="{" +
                                                                  "\"kodebooking\": \""+rs.getString("nobooking")+"\"," +
                                                                  "\"taskid\": \"4\"," +
@@ -568,11 +570,11 @@ public class frmUtama extends javax.swing.JFrame {
                                                 TeksArea.append("Menjalankan WS taskid selesai pelayanan poli Mobile JKN Pasien BPJS\n");
                                                 headers = new HttpHeaders();
                                                 headers.setContentType(MediaType.APPLICATION_JSON);
-                                                headers.add("x-cons-id",koneksiDB.CONSIDAPIMOBILEJKN());
+                                                headers.add("x-cons-id",considapi);
                                                 utc=String.valueOf(api.GetUTCdatetimeAsString());
                                                 headers.add("x-timestamp",utc);
                                                 headers.add("x-signature",api.getHmac(utc));
-                                                headers.add("user_key",koneksiDB.USERKEYAPIMOBILEJKN());
+                                                headers.add("user_key",userkeyapi);
                                                 requestJson ="{" +
                                                                  "\"kodebooking\": \""+rs.getString("nobooking")+"\"," +
                                                                  "\"taskid\": \"5\"," +
@@ -604,11 +606,11 @@ public class frmUtama extends javax.swing.JFrame {
                                             TeksArea.append("Menjalankan WS tambah antrian farmasi Mobile JKN Pasien BPJS\n");
                                             headers = new HttpHeaders();
                                             headers.setContentType(MediaType.APPLICATION_JSON);
-                                            headers.add("x-cons-id",koneksiDB.CONSIDAPIMOBILEJKN());
+                                            headers.add("x-cons-id",considapi);
                                             utc=String.valueOf(api.GetUTCdatetimeAsString());
                                             headers.add("x-timestamp",utc);
                                             headers.add("x-signature",api.getHmac(utc));
-                                            headers.add("user_key",koneksiDB.USERKEYAPIMOBILEJKN());
+                                            headers.add("user_key",userkeyapi);
                                             requestJson ="{" +
                                                              "\"kodebooking\": \""+rs.getString("nobooking")+"\"," +
                                                              "\"jenisresep\": \""+(Sequel.cariInteger("select count(resep_dokter_racikan.no_resep) from resep_dokter_racikan where resep_dokter_racikan.no_resep=?",noresep)>0?"Racikan":"Non Racikan")+"\"," +
@@ -636,11 +638,11 @@ public class frmUtama extends javax.swing.JFrame {
                                                 TeksArea.append("Menjalankan WS taskid permintaan resep poli Mobile JKN Pasien BPJS\n");
                                                 headers = new HttpHeaders();
                                                 headers.setContentType(MediaType.APPLICATION_JSON);
-                                                headers.add("x-cons-id",koneksiDB.CONSIDAPIMOBILEJKN());
+                                                headers.add("x-cons-id",considapi);
                                                 utc=String.valueOf(api.GetUTCdatetimeAsString());
                                                 headers.add("x-timestamp",utc);
                                                 headers.add("x-signature",api.getHmac(utc));
-                                                headers.add("user_key",koneksiDB.USERKEYAPIMOBILEJKN());
+                                                headers.add("user_key",userkeyapi);
                                                 requestJson ="{" +
                                                                  "\"kodebooking\": \""+rs.getString("nobooking")+"\"," +
                                                                  "\"taskid\": \"6\"," +
@@ -674,11 +676,11 @@ public class frmUtama extends javax.swing.JFrame {
                                                 TeksArea.append("Menjalankan WS taskid validasi resep poli Mobile JKN Pasien BPJS\n");
                                                 headers = new HttpHeaders();
                                                 headers.setContentType(MediaType.APPLICATION_JSON);
-                                                headers.add("x-cons-id",koneksiDB.CONSIDAPIMOBILEJKN());
+                                                headers.add("x-cons-id",considapi);
                                                 utc=String.valueOf(api.GetUTCdatetimeAsString());
                                                 headers.add("x-timestamp",utc);
                                                 headers.add("x-signature",api.getHmac(utc));
-                                                headers.add("user_key",koneksiDB.USERKEYAPIMOBILEJKN());
+                                                headers.add("user_key",userkeyapi);
                                                 requestJson ="{" +
                                                                  "\"kodebooking\": \""+rs.getString("nobooking")+"\"," +
                                                                  "\"taskid\": \"7\"," +
@@ -712,11 +714,11 @@ public class frmUtama extends javax.swing.JFrame {
                                                 TeksArea.append("Menjalankan WS taskid batal pelayanan poli Mobile JKN Pasien BPJS\n");
                                                 headers = new HttpHeaders();
                                                 headers.setContentType(MediaType.APPLICATION_JSON);
-                                                headers.add("x-cons-id",koneksiDB.CONSIDAPIMOBILEJKN());
+                                                headers.add("x-cons-id",considapi);
                                                 utc=String.valueOf(api.GetUTCdatetimeAsString());
                                                 headers.add("x-timestamp",utc);
                                                 headers.add("x-signature",api.getHmac(utc));
-                                                headers.add("user_key",koneksiDB.USERKEYAPIMOBILEJKN());
+                                                headers.add("user_key",userkeyapi);
                                                 requestJson ="{" +
                                                                  "\"kodebooking\": \""+rs.getString("nobooking")+"\"," +
                                                                  "\"taskid\": \"99\"," +
@@ -823,11 +825,11 @@ public class frmUtama extends javax.swing.JFrame {
                                                     if(!rs.getString("kd_pj").equals(kodebpjs)){
                                                         headers = new HttpHeaders();
                                                         headers.setContentType(MediaType.APPLICATION_JSON);
-                                                        headers.add("x-cons-id",koneksiDB.CONSIDAPIMOBILEJKN());
+                                                        headers.add("x-cons-id",considapi);
                                                         utc=String.valueOf(api.GetUTCdatetimeAsString());
                                                         headers.add("x-timestamp",utc);
                                                         headers.add("x-signature",api.getHmac(utc));
-                                                        headers.add("user_key",koneksiDB.USERKEYAPIMOBILEJKN());
+                                                        headers.add("user_key",userkeyapi);
                                                         requestJson ="{" +
                                                                         "\"kodebooking\": \""+rs.getString("no_rawat")+"\"," +
                                                                         "\"jenispasien\": \"NON JKN\"," +
@@ -883,11 +885,11 @@ public class frmUtama extends javax.swing.JFrame {
                                                       TeksArea.append("Menjalankan WS taskid mulai tunggu poli Mobile JKN Pasien BPJS\n");
                                                       headers = new HttpHeaders();
                                                       headers.setContentType(MediaType.APPLICATION_JSON);
-                                                      headers.add("x-cons-id", koneksiDB.CONSIDAPIMOBILEJKN());
+                                                      headers.add("x-cons-id", considapi);
                                                       utc = String.valueOf(api.GetUTCdatetimeAsString());
                                                       headers.add("x-timestamp", utc);
                                                       headers.add("x-signature", api.getHmac(utc));
-                                                      headers.add("user_key", koneksiDB.USERKEYAPIMOBILEJKN());
+                                                      headers.add("user_key", userkeyapi);
                                                       requestJson = "{\"kodebooking\": \"" + rs.getString("no_rawat") + "\",\"taskid\": \"1\",\"waktu\": \"" + parsedDate.getTime() + "\"}";
                                                       TeksArea.append("JSON : " + requestJson + "\n");
                                                       requestEntity = new HttpEntity(requestJson, headers);
@@ -925,11 +927,11 @@ public class frmUtama extends javax.swing.JFrame {
                                                       TeksArea.append("Menjalankan WS taskid mulai tunggu poli Mobile JKN Pasien BPJS\n");
                                                       headers = new HttpHeaders();
                                                       headers.setContentType(MediaType.APPLICATION_JSON);
-                                                      headers.add("x-cons-id", koneksiDB.CONSIDAPIMOBILEJKN());
+                                                      headers.add("x-cons-id", considapi);
                                                       utc = String.valueOf(api.GetUTCdatetimeAsString());
                                                       headers.add("x-timestamp", utc);
                                                       headers.add("x-signature", api.getHmac(utc));
-                                                      headers.add("user_key", koneksiDB.USERKEYAPIMOBILEJKN());
+                                                      headers.add("user_key", userkeyapi);
                                                       requestJson = "{\"kodebooking\": \"" + rs.getString("no_rawat") + "\",\"taskid\": \"2\",\"waktu\": \"" + parsedDate.getTime() + "\"}";
                                                       TeksArea.append("JSON : " + requestJson + "\n");
                                                       requestEntity = new HttpEntity(requestJson, headers);
@@ -958,11 +960,11 @@ public class frmUtama extends javax.swing.JFrame {
                                                             TeksArea.append("Menjalankan WS taskid mulai tunggu poli Mobile JKN Pasien Non BPJS/BPS Onsite\n");
                                                             headers = new HttpHeaders();
                                                             headers.setContentType(MediaType.APPLICATION_JSON);
-                                                            headers.add("x-cons-id",koneksiDB.CONSIDAPIMOBILEJKN());
+                                                            headers.add("x-cons-id",considapi);
                                                             utc=String.valueOf(api.GetUTCdatetimeAsString());
                                                             headers.add("x-timestamp",utc);
                                                             headers.add("x-signature",api.getHmac(utc));
-                                                            headers.add("user_key",koneksiDB.USERKEYAPIMOBILEJKN());
+                                                            headers.add("user_key",userkeyapi);
                                                             requestJson ="{" +
                                                                              "\"kodebooking\": \""+rs.getString("no_rawat")+"\"," +
                                                                              "\"taskid\": \"3\"," +
@@ -999,11 +1001,11 @@ public class frmUtama extends javax.swing.JFrame {
                                                             TeksArea.append("Menjalankan WS taskid mulai pelayanan poli Mobile JKN Pasien Non BPJS/BPS Onsite\n");
                                                             headers = new HttpHeaders();
                                                             headers.setContentType(MediaType.APPLICATION_JSON);
-                                                            headers.add("x-cons-id",koneksiDB.CONSIDAPIMOBILEJKN());
+                                                            headers.add("x-cons-id",considapi);
                                                             utc=String.valueOf(api.GetUTCdatetimeAsString());
                                                             headers.add("x-timestamp",utc);
                                                             headers.add("x-signature",api.getHmac(utc));
-                                                            headers.add("user_key",koneksiDB.USERKEYAPIMOBILEJKN());
+                                                            headers.add("user_key",userkeyapi);
                                                             requestJson ="{" +
                                                                              "\"kodebooking\": \""+rs.getString("no_rawat")+"\"," +
                                                                              "\"taskid\": \"4\"," +
@@ -1040,11 +1042,11 @@ public class frmUtama extends javax.swing.JFrame {
                                                             TeksArea.append("Menjalankan WS taskid selesai pelayanan poli Mobile JKN Pasien Non BPJS/BPS Onsite\n");
                                                             headers = new HttpHeaders();
                                                             headers.setContentType(MediaType.APPLICATION_JSON);
-                                                            headers.add("x-cons-id",koneksiDB.CONSIDAPIMOBILEJKN());
+                                                            headers.add("x-cons-id",considapi);
                                                             utc=String.valueOf(api.GetUTCdatetimeAsString());
                                                             headers.add("x-timestamp",utc);
                                                             headers.add("x-signature",api.getHmac(utc));
-                                                            headers.add("user_key",koneksiDB.USERKEYAPIMOBILEJKN());
+                                                            headers.add("user_key",userkeyapi);
                                                             requestJson ="{" +
                                                                              "\"kodebooking\": \""+rs.getString("no_rawat")+"\"," +
                                                                              "\"taskid\": \"5\"," +
@@ -1076,11 +1078,11 @@ public class frmUtama extends javax.swing.JFrame {
                                                         TeksArea.append("Menjalankan WS tambah antrian farmasi Mobile JKN Pasien Non BPJS/BPS Onsite\n");
                                                         headers = new HttpHeaders();
                                                         headers.setContentType(MediaType.APPLICATION_JSON);
-                                                        headers.add("x-cons-id",koneksiDB.CONSIDAPIMOBILEJKN());
+                                                        headers.add("x-cons-id",considapi);
                                                         utc=String.valueOf(api.GetUTCdatetimeAsString());
                                                         headers.add("x-timestamp",utc);
                                                         headers.add("x-signature",api.getHmac(utc));
-                                                        headers.add("user_key",koneksiDB.USERKEYAPIMOBILEJKN());
+                                                        headers.add("user_key",userkeyapi);
                                                         requestJson ="{" +
                                                                          "\"kodebooking\": \""+rs.getString("no_rawat")+"\"," +
                                                                          "\"jenisresep\": \""+(Sequel.cariInteger("select count(resep_dokter_racikan.no_resep) from resep_dokter_racikan where resep_dokter_racikan.no_resep=?",noresep)>0?"Racikan":"Non Racikan")+"\"," +
@@ -1108,11 +1110,11 @@ public class frmUtama extends javax.swing.JFrame {
                                                             TeksArea.append("Menjalankan WS taskid permintaan resep poli Mobile JKN Pasien Non BPJS/BPS Onsite\n");
                                                             headers = new HttpHeaders();
                                                             headers.setContentType(MediaType.APPLICATION_JSON);
-                                                            headers.add("x-cons-id",koneksiDB.CONSIDAPIMOBILEJKN());
+                                                            headers.add("x-cons-id",considapi);
                                                             utc=String.valueOf(api.GetUTCdatetimeAsString());
                                                             headers.add("x-timestamp",utc);
                                                             headers.add("x-signature",api.getHmac(utc));
-                                                            headers.add("user_key",koneksiDB.USERKEYAPIMOBILEJKN());
+                                                            headers.add("user_key",userkeyapi);
                                                             requestJson ="{" +
                                                                              "\"kodebooking\": \""+rs.getString("no_rawat")+"\"," +
                                                                              "\"taskid\": \"6\"," +
@@ -1146,11 +1148,11 @@ public class frmUtama extends javax.swing.JFrame {
                                                             TeksArea.append("Menjalankan WS taskid validasi resep poli Mobile JKN Pasien Non BPJS/BPS Onsite\n");
                                                             headers = new HttpHeaders();
                                                             headers.setContentType(MediaType.APPLICATION_JSON);
-                                                            headers.add("x-cons-id",koneksiDB.CONSIDAPIMOBILEJKN());
+                                                            headers.add("x-cons-id",considapi);
                                                             utc=String.valueOf(api.GetUTCdatetimeAsString());
                                                             headers.add("x-timestamp",utc);
                                                             headers.add("x-signature",api.getHmac(utc));
-                                                            headers.add("user_key",koneksiDB.USERKEYAPIMOBILEJKN());
+                                                            headers.add("user_key",userkeyapi);
                                                             requestJson ="{" +
                                                                              "\"kodebooking\": \""+rs.getString("no_rawat")+"\"," +
                                                                              "\"taskid\": \"7\"," +
@@ -1184,11 +1186,11 @@ public class frmUtama extends javax.swing.JFrame {
                                                             TeksArea.append("Menjalankan WS taskid batal pelayanan poli Mobile JKN Pasien Non BPJS/BPS Onsite\n");
                                                             headers = new HttpHeaders();
                                                             headers.setContentType(MediaType.APPLICATION_JSON);
-                                                            headers.add("x-cons-id",koneksiDB.CONSIDAPIMOBILEJKN());
+                                                            headers.add("x-cons-id",considapi);
                                                             utc=String.valueOf(api.GetUTCdatetimeAsString());
                                                             headers.add("x-timestamp",utc);
                                                             headers.add("x-signature",api.getHmac(utc));
-                                                            headers.add("user_key",koneksiDB.USERKEYAPIMOBILEJKN());
+                                                            headers.add("user_key",userkeyapi);
                                                             requestJson ="{" +
                                                                              "\"kodebooking\": \""+rs.getString("no_rawat")+"\"," +
                                                                              "\"taskid\": \"99\"," +

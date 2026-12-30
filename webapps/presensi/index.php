@@ -46,9 +46,6 @@
     <script src="js/jquery.min.js"></script>
     <script src="js/webcam.min.js"></script>
     <link rel="stylesheet" href="css/bootstrap.min.css" />
-    <style type="text/css">
-        #results { padding: 0px; background:#EEFFEE; width: 490; height: 390 }
-    </style>
     <link href="css/default.css" rel="stylesheet" type="text/css" />
     <script type="text/javascript" src="conf/validator.js"></script>
 </head>

@@ -55,7 +55,6 @@
                 function take_snapshot() {
                     Webcam.snap( function(data_uri) {
                         $(".image-tag").val(data_uri);
-                        document.getElementById('results').innerHTML = '<img src="'+data_uri+'"/>';
                     } );
                 }
             </script>
@@ -134,7 +133,7 @@
                                 echo"<html><head><title></title><meta http-equiv='refresh' content='3;URL=?page=Input'></head><body></body></html>";
                             }                            
                         }elseif(!empty($idcek)){  
-                            $barisjamjaga=mysqli_fetch_array(bukaquery("select jam_jaga.jam_masuk,jam_jaga.jam_pulang from jam_jaga inner join pegawai on pegawai.departemen=jam_jaga.dep_id where jam_jaga.shift='$shift' and pegawai.id='$idcek'"));
+                            $barisjamjaga=mysqli_fetch_array(bukaquery("select jam_jaga.jam_masuk,jam_jaga.jam_pulang from jam_jaga inner join pegawai on pegawai.departemen=jam_jaga.dep_id where jam_jaga.shift='".$bariscek["shift"]."' and pegawai.id='$idcek'"));
                             $jamdatang=isset($barisjamjaga["jam_masuk"])?$barisjamjaga["jam_masuk"]:"";
                             $jampulang=isset($barisjamjaga["jam_pulang"])?$barisjamjaga["jam_pulang"]:"";
 

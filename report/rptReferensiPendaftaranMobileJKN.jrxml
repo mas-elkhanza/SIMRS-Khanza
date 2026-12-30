@@ -24,236 +24,50 @@
 	<parameter name="kontakrs" class="java.lang.String"/>
 	<parameter name="emailrs" class="java.lang.String"/>
 	<parameter name="logo" class="java.io.InputStream"/>
-	<queryString>
-		<![CDATA[SELECT * FROM temporary]]>
+	<queryString language="json">
+		<![CDATA[referensipendaftaranmobilejkncetak]]>
 	</queryString>
-	<field name="no" class="java.lang.Integer">
-		<property name="com.jaspersoft.studio.field.name" value="no"/>
-		<property name="com.jaspersoft.studio.field.label" value="no"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="temporary"/>
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
 	<field name="temp1" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="temp1"/>
-		<property name="com.jaspersoft.studio.field.label" value="temp1"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="temporary"/>
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp1]]></fieldDescription>
 	</field>
 	<field name="temp2" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="temp2"/>
-		<property name="com.jaspersoft.studio.field.label" value="temp2"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="temporary"/>
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp2]]></fieldDescription>
 	</field>
 	<field name="temp3" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="temp3"/>
-		<property name="com.jaspersoft.studio.field.label" value="temp3"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="temporary"/>
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp3]]></fieldDescription>
 	</field>
 	<field name="temp4" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="temp4"/>
-		<property name="com.jaspersoft.studio.field.label" value="temp4"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="temporary"/>
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp4]]></fieldDescription>
 	</field>
 	<field name="temp5" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="temp5"/>
-		<property name="com.jaspersoft.studio.field.label" value="temp5"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="temporary"/>
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp5]]></fieldDescription>
 	</field>
 	<field name="temp6" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="temp6"/>
-		<property name="com.jaspersoft.studio.field.label" value="temp6"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="temporary"/>
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp6]]></fieldDescription>
 	</field>
 	<field name="temp7" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="temp7"/>
-		<property name="com.jaspersoft.studio.field.label" value="temp7"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="temporary"/>
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp7]]></fieldDescription>
 	</field>
 	<field name="temp8" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="temp8"/>
-		<property name="com.jaspersoft.studio.field.label" value="temp8"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="temporary"/>
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp8]]></fieldDescription>
 	</field>
 	<field name="temp9" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="temp9"/>
-		<property name="com.jaspersoft.studio.field.label" value="temp9"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="temporary"/>
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp9]]></fieldDescription>
 	</field>
 	<field name="temp10" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="temp10"/>
-		<property name="com.jaspersoft.studio.field.label" value="temp10"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="temporary"/>
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp10]]></fieldDescription>
 	</field>
 	<field name="temp11" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="temp11"/>
-		<property name="com.jaspersoft.studio.field.label" value="temp11"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="temporary"/>
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp11]]></fieldDescription>
 	</field>
 	<field name="temp12" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="temp12"/>
-		<property name="com.jaspersoft.studio.field.label" value="temp12"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="temporary"/>
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp12]]></fieldDescription>
 	</field>
 	<field name="temp13" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="temp13"/>
-		<property name="com.jaspersoft.studio.field.label" value="temp13"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="temporary"/>
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp13]]></fieldDescription>
 	</field>
 	<field name="temp14" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="temp14"/>
-		<property name="com.jaspersoft.studio.field.label" value="temp14"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="temporary"/>
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="temp15" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="temp15"/>
-		<property name="com.jaspersoft.studio.field.label" value="temp15"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="temporary"/>
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="temp16" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="temp16"/>
-		<property name="com.jaspersoft.studio.field.label" value="temp16"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="temporary"/>
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="temp17" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="temp17"/>
-		<property name="com.jaspersoft.studio.field.label" value="temp17"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="temporary"/>
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="temp18" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="temp18"/>
-		<property name="com.jaspersoft.studio.field.label" value="temp18"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="temporary"/>
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="temp19" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="temp19"/>
-		<property name="com.jaspersoft.studio.field.label" value="temp19"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="temporary"/>
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="temp20" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="temp20"/>
-		<property name="com.jaspersoft.studio.field.label" value="temp20"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="temporary"/>
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="temp21" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="temp21"/>
-		<property name="com.jaspersoft.studio.field.label" value="temp21"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="temporary"/>
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="temp22" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="temp22"/>
-		<property name="com.jaspersoft.studio.field.label" value="temp22"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="temporary"/>
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="temp23" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="temp23"/>
-		<property name="com.jaspersoft.studio.field.label" value="temp23"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="temporary"/>
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="temp24" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="temp24"/>
-		<property name="com.jaspersoft.studio.field.label" value="temp24"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="temporary"/>
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="temp25" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="temp25"/>
-		<property name="com.jaspersoft.studio.field.label" value="temp25"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="temporary"/>
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="temp26" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="temp26"/>
-		<property name="com.jaspersoft.studio.field.label" value="temp26"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="temporary"/>
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="temp27" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="temp27"/>
-		<property name="com.jaspersoft.studio.field.label" value="temp27"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="temporary"/>
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="temp28" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="temp28"/>
-		<property name="com.jaspersoft.studio.field.label" value="temp28"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="temporary"/>
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="temp29" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="temp29"/>
-		<property name="com.jaspersoft.studio.field.label" value="temp29"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="temporary"/>
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="temp30" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="temp30"/>
-		<property name="com.jaspersoft.studio.field.label" value="temp30"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="temporary"/>
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="temp31" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="temp31"/>
-		<property name="com.jaspersoft.studio.field.label" value="temp31"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="temporary"/>
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="temp32" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="temp32"/>
-		<property name="com.jaspersoft.studio.field.label" value="temp32"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="temporary"/>
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="temp33" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="temp33"/>
-		<property name="com.jaspersoft.studio.field.label" value="temp33"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="temporary"/>
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="temp34" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="temp34"/>
-		<property name="com.jaspersoft.studio.field.label" value="temp34"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="temporary"/>
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="temp35" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="temp35"/>
-		<property name="com.jaspersoft.studio.field.label" value="temp35"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="temporary"/>
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="temp36" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="temp36"/>
-		<property name="com.jaspersoft.studio.field.label" value="temp36"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="temporary"/>
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="temp37" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="temp37"/>
-		<property name="com.jaspersoft.studio.field.label" value="temp37"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="temporary"/>
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp14]]></fieldDescription>
 	</field>
 	<background>
 		<band splitType="Stretch"/>

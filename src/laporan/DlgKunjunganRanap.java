@@ -936,30 +936,32 @@ public final class DlgKunjunganRanap extends javax.swing.JDialog {
 
                             case "Laporan 5 (Jasper)":
                                 if(ceksukses==false){
-                                    Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
+                                    StringBuilder iyemcetak = new StringBuilder();
                                     for(int r=0;r<tabMode.getRowCount();r++){
                                         if(!tbBangsal.getValueAt(r,0).toString().contains(">>")){
                                             try {
-                                                Sequel.menyimpan("temporary","'"+r+"','"+
-                                                            tabMode.getValueAt(r,0).toString()+"','"+
-                                                            tabMode.getValueAt(r,1).toString()+"','"+
-                                                            tabMode.getValueAt(r,2).toString()+"','"+
-                                                            tabMode.getValueAt(r,3).toString()+"','"+
-                                                            tabMode.getValueAt(r,4).toString()+"','"+
-                                                            tabMode.getValueAt(r,5).toString()+"','"+
-                                                            tabMode.getValueAt(r,6).toString()+"','"+
-                                                            tabMode.getValueAt(r,7).toString()+"','"+
-                                                            tabMode.getValueAt(r,8).toString()+"','"+
-                                                            tabMode.getValueAt(r,9).toString()+"','"+
-                                                            tabMode.getValueAt(r,10).toString()+"','"+
-                                                            tabMode.getValueAt(r,11).toString()+"','"+
-                                                            tabMode.getValueAt(r,12).toString()+"','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Rekap Nota Pembayaran");
+                                                iyemcetak.append("{").
+                                                                append("\"temp1\":\"").append(Valid.teksJson(tabMode.getValueAt(r,0).toString())).append("\",").
+                                                                append("\"temp2\":\"").append(Valid.teksJson(tabMode.getValueAt(r,1).toString())).append("\",").
+                                                                append("\"temp3\":\"").append(Valid.teksJson(tabMode.getValueAt(r,2).toString())).append("\",").
+                                                                append("\"temp4\":\"").append(Valid.teksJson(tabMode.getValueAt(r,3).toString())).append("\",").
+                                                                append("\"temp5\":\"").append(Valid.teksJson(tabMode.getValueAt(r,4).toString())).append("\",").
+                                                                append("\"temp6\":\"").append(Valid.teksJson(tabMode.getValueAt(r,5).toString())).append("\",").
+                                                                append("\"temp7\":\"").append(Valid.teksJson(tabMode.getValueAt(r,6).toString())).append("\",").
+                                                                append("\"temp8\":\"").append(Valid.teksJson(tabMode.getValueAt(r,7).toString())).append("\",").
+                                                                append("\"temp9\":\"").append(Valid.teksJson(tabMode.getValueAt(r,8).toString())).append("\",").
+                                                                append("\"temp10\":\"").append(Valid.teksJson(tabMode.getValueAt(r,9).toString())).append("\",").
+                                                                append("\"temp11\":\"").append(Valid.teksJson(tabMode.getValueAt(r,10).toString())).append("\",").
+                                                                append("\"temp12\":\"").append(Valid.teksJson(tabMode.getValueAt(r,11).toString())).append("\",").
+                                                                append("\"temp13\":\"").append(Valid.teksJson(tabMode.getValueAt(r,12).toString())).append("\"").
+                                                            append("},");
                                             } catch (Exception e) {
                                             }
                                         }
                                     }
 
-                                    Valid.MyReportqry("rptKunjunganRanap.jasper","report","::[ Laporan Kunjungan Rawat Inap ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
+                                    Valid.MyReportjson("rptKunjunganRanap.jasper","report","::[ Laporan Kunjungan Rawat Inap ]::",iyemcetak,param);
+                                    iyemcetak=null;
                                 }else{
                                     JOptionPane.showMessageDialog(null,"Masih proses menampilkan data, harap tunggu terlebih dahulu...!");
                                 }
@@ -1201,30 +1203,32 @@ public final class DlgKunjunganRanap extends javax.swing.JDialog {
 
                             case "Laporan 5 (Jasper)":
                                 if(ceksukses==false){
-                                    Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
+                                    StringBuilder iyemcetak = new StringBuilder();
                                     for(int r=0;r<tabMode2.getRowCount();r++){
                                         if(!tbBangsal2.getValueAt(r,0).toString().contains(">>")){
                                             try{
-                                                Sequel.menyimpan("temporary","'"+r+"','"+
-                                                            tabMode2.getValueAt(r,0).toString()+"','"+
-                                                            tabMode2.getValueAt(r,1).toString()+"','"+
-                                                            tabMode2.getValueAt(r,2).toString()+"','"+
-                                                            tabMode2.getValueAt(r,3).toString()+"','"+
-                                                            tabMode2.getValueAt(r,4).toString()+"','"+
-                                                            tabMode2.getValueAt(r,5).toString()+"','"+
-                                                            tabMode2.getValueAt(r,6).toString()+"','"+
-                                                            tabMode2.getValueAt(r,7).toString()+"','"+
-                                                            tabMode2.getValueAt(r,8).toString()+"','"+
-                                                            tabMode2.getValueAt(r,9).toString()+"','"+
-                                                            tabMode2.getValueAt(r,10).toString()+"','"+
-                                                            tabMode2.getValueAt(r,11).toString()+"','"+
-                                                            tabMode2.getValueAt(r,12).toString()+"','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Rekap Nota Pembayaran");
+                                                iyemcetak.append("{").
+                                                                append("\"temp1\":\"").append(Valid.teksJson(tabMode2.getValueAt(r,0).toString())).append("\",").
+                                                                append("\"temp2\":\"").append(Valid.teksJson(tabMode2.getValueAt(r,1).toString())).append("\",").
+                                                                append("\"temp3\":\"").append(Valid.teksJson(tabMode2.getValueAt(r,2).toString())).append("\",").
+                                                                append("\"temp4\":\"").append(Valid.teksJson(tabMode2.getValueAt(r,3).toString())).append("\",").
+                                                                append("\"temp5\":\"").append(Valid.teksJson(tabMode2.getValueAt(r,4).toString())).append("\",").
+                                                                append("\"temp6\":\"").append(Valid.teksJson(tabMode2.getValueAt(r,5).toString())).append("\",").
+                                                                append("\"temp7\":\"").append(Valid.teksJson(tabMode2.getValueAt(r,6).toString())).append("\",").
+                                                                append("\"temp8\":\"").append(Valid.teksJson(tabMode2.getValueAt(r,7).toString())).append("\",").
+                                                                append("\"temp9\":\"").append(Valid.teksJson(tabMode2.getValueAt(r,8).toString())).append("\",").
+                                                                append("\"temp10\":\"").append(Valid.teksJson(tabMode2.getValueAt(r,9).toString())).append("\",").
+                                                                append("\"temp11\":\"").append(Valid.teksJson(tabMode2.getValueAt(r,10).toString())).append("\",").
+                                                                append("\"temp12\":\"").append(Valid.teksJson(tabMode2.getValueAt(r,11).toString())).append("\",").
+                                                                append("\"temp13\":\"").append(Valid.teksJson(tabMode2.getValueAt(r,12).toString())).append("\"").
+                                                            append("},");
                                             } catch (Exception e) {
                                             }
                                         }
                                     }
 
-                                    Valid.MyReportqry("rptKunjunganRanap.jasper","report","::[ Laporan Kunjungan Rawat Inap ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
+                                    Valid.MyReportjson("rptKunjunganRanap.jasper","report","::[ Laporan Kunjungan Rawat Inap ]::",iyemcetak,param);
+                                    iyemcetak=null;
                                 }else{
                                     JOptionPane.showMessageDialog(null,"Masih proses menampilkan data, harap tunggu terlebih dahulu...!");
                                 }

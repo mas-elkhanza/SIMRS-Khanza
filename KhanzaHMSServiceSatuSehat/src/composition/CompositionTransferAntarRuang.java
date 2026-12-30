@@ -1,7 +1,6 @@
 package composition;
 
 import fungsi.SatuSehatNilai;
-import javax.swing.table.DefaultTableModel;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 
@@ -10,23 +9,10 @@ import org.springframework.http.MediaType;
  * @author khanzasoft
  */
 public class CompositionTransferAntarRuang extends Composition {
-    public CompositionTransferAntarRuang() {
-        tabMode=new DefaultTableModel(null,new String[]{
-                "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter","Petugas","No.KTP Praktisi","Tanggal","Asal Ruang","Ruang Selanjutnya","Tanggal Pindah","ID Observation Ruang Asal, Ruang Selanjutnya & Tanggal Pindah","Indikasi Pindah Ruang",
-                "Keterangan Indikasi Pindah Ruang","ID Observation Indikasi Pindah Ruang","Metode Pemindahan Pasien","ID Observation Metode Pemindahan Pasien","Peralatan Yang Menyertai","Keterangan Peralatan Yang Menyertai","ID Observation Peralatan Yang Menyertai",
-                "Prosedur Yang Sudah Dilakukan","ID Observation Prosedur Yang Sudah Dilakukan","Obat Yang Telah Diberikan","ID Observation Obat Yang Telah Diberikan","Pemeriksaan Penunjang Yang Dilakukan","ID Observation Pemeriksaan Penunjang Yang Dilakukan",
-                "Pasien Keluarga Menyetujui","Nama Menyetujui","Hubungan Menyetujui","ID Observation Persetujuan Pasien/Keluarga","Nip Menyerahkan","ID Observation Petugas Yang Menyerahkan","Nip Menerima","ID Observation Petugas Yang Menerima",
-                "Keluhan Utama Sebelum Transfer","ID Observation Keluhan Utama Sebelum Transfer","Keadaan Umum Sebelum Transfer","ID Observation Keadaan Umum Sebelum Transfer","Td Sebelum Transfer","ID Observation Tekanan Darah Sebelum Transfer","Nadi Sebelum Transfer",
-                "ID Observation Nadi Sebelum Transfer","Rr Sebelum Transfer","ID Observation Respirasi Sebelum Transfer","Suhu Sebelum Transfer","ID Observation Suhu Sebelum Transfer","Keluhan Utama Sesudah Transfer","ID Observation Keluhan Utama Sesudah Transfer",
-                "Keadaan Umum Sesudah Transfer","ID Observation Keadaan Umum Sesudah Transfer","Td Sesudah Transfer","ID Observation Tekanan Darah Sesudah Transfer","Nadi Sesudah Transfer","ID Observation Nadi Sesudah Transfer","Rr Sesudah Transfer",
-                "ID Observation Respirasi Sesudah Transfer","Suhu Sesudah Transfer","ID Observation Suhu Sesudah Transfer","Diagnosa Utama","ID Condition Diagnosa Utama","Diagnosa Sekunder","ID Condition Diagnosa Sekunder","ID Composition"
-        });
-    }
-
     @Override
     protected void tampil(String tanggal1,String tanggal2) {
         try{
-            ps=koneksi.prepareStatement(
+            psdata=koneksi.prepareStatement(
                "select reg_periksa.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.no_ktp,satu_sehat_encounter.id_encounter,pegawai.nama,pegawai.no_ktp as ktppraktisi,date_format(transfer_pasien_antar_ruang.tanggal_masuk,'%Y-%m-%d %H:%i:%s') as tanggal,"+
                "transfer_pasien_antar_ruang.asal_ruang,transfer_pasien_antar_ruang.ruang_selanjutnya,transfer_pasien_antar_ruang.tanggal_pindah,transfer_pasien_antar_ruang.id_observation_ruang,"+
                "transfer_pasien_antar_ruang.indikasi_pindah_ruang,transfer_pasien_antar_ruang.keterangan_indikasi_pindah_ruang,transfer_pasien_antar_ruang.id_observation_indikasi,"+
@@ -51,36 +37,36 @@ public class CompositionTransferAntarRuang extends Composition {
                "and transfer_pasien_antar_ruang.id_composition"+saring+" "
             );
             try {
-                ps.setString(1,tanggal1+" 00:00:00");
-                ps.setString(2,tanggal2+" 23:59:59");
-                rs=ps.executeQuery();
-                while(rs.next()){
-                    tabMode.addRow(new Object[]{
-                        true,rs.getString("no_rawat"),rs.getString("no_rkm_medis"),rs.getString("nm_pasien"),rs.getString("no_ktp"),rs.getString("id_encounter"),rs.getString("nama"),
-                        rs.getString("ktppraktisi"),rs.getString("tanggal"),rs.getString("asal_ruang"),rs.getString("ruang_selanjutnya"),rs.getString("tanggal_pindah"),
-                        rs.getString("id_observation_ruang"),rs.getString("indikasi_pindah_ruang"),rs.getString("keterangan_indikasi_pindah_ruang"),rs.getString("id_observation_indikasi"),
-                        rs.getString("metode_pemindahan_pasien"),rs.getString("id_observation_metode"),rs.getString("peralatan_yang_menyertai"),rs.getString("keterangan_peralatan_yang_menyertai"),
-                        rs.getString("id_observation_peralatan"),rs.getString("prosedur_yang_sudah_dilakukan"),rs.getString("id_observation_prosedur"),rs.getString("obat_yang_telah_diberikan"),
-                        rs.getString("id_observation_obat"),rs.getString("pemeriksaan_penunjang_yang_dilakukan"),rs.getString("id_observation_penunjang"),rs.getString("pasien_keluarga_menyetujui"),
-                        rs.getString("nama_menyetujui"),rs.getString("hubungan_menyetujui"),rs.getString("id_observation_persetujuan"),rs.getString("nip_menyerahkan"),
-                        rs.getString("id_observation_petugas_menyerahkan"),rs.getString("nip_menerima"),rs.getString("id_observation_petugas_menerima"),rs.getString("keluhan_utama_sebelum_transfer"),
-                        rs.getString("id_observation_keluhan_sebelum"),rs.getString("keadaan_umum_sebelum_transfer"),rs.getString("id_observation_ku_sebelum"),rs.getString("td_sebelum_transfer"),
-                        rs.getString("id_observation_td_sebelum"),rs.getString("nadi_sebelum_transfer"),rs.getString("id_observation_nadi_sebelum"),rs.getString("rr_sebelum_transfer"),
-                        rs.getString("id_observation_rr_sebelum"),rs.getString("suhu_sebelum_transfer"),rs.getString("id_observation_suhu_sebelum"),rs.getString("keluhan_utama_sesudah_transfer"),
-                        rs.getString("id_observation_keluhan_sesudah"),rs.getString("keadaan_umum_sesudah_transfer"),rs.getString("id_observation_ku_sesudah"),rs.getString("td_sesudah_transfer"),
-                        rs.getString("id_observation_td_sesudah"),rs.getString("nadi_sesudah_transfer"),rs.getString("id_observation_nadi_sesudah"),rs.getString("rr_sesudah_transfer"),
-                        rs.getString("id_observation_rr_sesudah"),rs.getString("suhu_sesudah_transfer"),rs.getString("id_observation_suhu_sesudah"),rs.getString("diagnosa_utama"),
-                        rs.getString("id_condition_diagnosa_utama"),rs.getString("diagnosa_sekunder"),rs.getString("id_condition_diagnosa_sekunder"),rs.getString("id_composition")
+                psdata.setString(1,tanggal1+" 00:00:00");
+                psdata.setString(2,tanggal2+" 23:59:59");
+                rsdata=psdata.executeQuery();
+                while(rsdata.next()){
+                    proses(new Object[]{
+                        true,rsdata.getString("no_rawat"),rsdata.getString("no_rkm_medis"),rsdata.getString("nm_pasien"),rsdata.getString("no_ktp"),rsdata.getString("id_encounter"),rsdata.getString("nama"),
+                        rsdata.getString("ktppraktisi"),rsdata.getString("tanggal"),rsdata.getString("asal_ruang"),rsdata.getString("ruang_selanjutnya"),rsdata.getString("tanggal_pindah"),
+                        rsdata.getString("id_observation_ruang"),rsdata.getString("indikasi_pindah_ruang"),rsdata.getString("keterangan_indikasi_pindah_ruang"),rsdata.getString("id_observation_indikasi"),
+                        rsdata.getString("metode_pemindahan_pasien"),rsdata.getString("id_observation_metode"),rsdata.getString("peralatan_yang_menyertai"),rsdata.getString("keterangan_peralatan_yang_menyertai"),
+                        rsdata.getString("id_observation_peralatan"),rsdata.getString("prosedur_yang_sudah_dilakukan"),rsdata.getString("id_observation_prosedur"),rsdata.getString("obat_yang_telah_diberikan"),
+                        rsdata.getString("id_observation_obat"),rsdata.getString("pemeriksaan_penunjang_yang_dilakukan"),rsdata.getString("id_observation_penunjang"),rsdata.getString("pasien_keluarga_menyetujui"),
+                        rsdata.getString("nama_menyetujui"),rsdata.getString("hubungan_menyetujui"),rsdata.getString("id_observation_persetujuan"),rsdata.getString("nip_menyerahkan"),
+                        rsdata.getString("id_observation_petugas_menyerahkan"),rsdata.getString("nip_menerima"),rsdata.getString("id_observation_petugas_menerima"),rsdata.getString("keluhan_utama_sebelum_transfer"),
+                        rsdata.getString("id_observation_keluhan_sebelum"),rsdata.getString("keadaan_umum_sebelum_transfer"),rsdata.getString("id_observation_ku_sebelum"),rsdata.getString("td_sebelum_transfer"),
+                        rsdata.getString("id_observation_td_sebelum"),rsdata.getString("nadi_sebelum_transfer"),rsdata.getString("id_observation_nadi_sebelum"),rsdata.getString("rr_sebelum_transfer"),
+                        rsdata.getString("id_observation_rr_sebelum"),rsdata.getString("suhu_sebelum_transfer"),rsdata.getString("id_observation_suhu_sebelum"),rsdata.getString("keluhan_utama_sesudah_transfer"),
+                        rsdata.getString("id_observation_keluhan_sesudah"),rsdata.getString("keadaan_umum_sesudah_transfer"),rsdata.getString("id_observation_ku_sesudah"),rsdata.getString("td_sesudah_transfer"),
+                        rsdata.getString("id_observation_td_sesudah"),rsdata.getString("nadi_sesudah_transfer"),rsdata.getString("id_observation_nadi_sesudah"),rsdata.getString("rr_sesudah_transfer"),
+                        rsdata.getString("id_observation_rr_sesudah"),rsdata.getString("suhu_sesudah_transfer"),rsdata.getString("id_observation_suhu_sesudah"),rsdata.getString("diagnosa_utama"),
+                        rsdata.getString("id_condition_diagnosa_utama"),rsdata.getString("diagnosa_sekunder"),rsdata.getString("id_condition_diagnosa_sekunder"),rsdata.getString("id_composition")
                     });
                 }
             } catch (Exception e) {
                 System.out.println("Notif : "+e);
             } finally{
-                if(rs!=null){
-                    rs.close();
+                if(rsdata!=null){
+                    rsdata.close();
                 }
-                if(ps!=null){
-                    ps.close();
+                if(psdata!=null){
+                    psdata.close();
                 }
             }
         }catch(Exception e){
@@ -89,2971 +75,2965 @@ public class CompositionTransferAntarRuang extends Composition {
     }
 
     @Override
-    protected void kirim() {
-        for(i=0;i<tabMode.getRowCount();i++){
-            if(tabMode.getValueAt(i,0).toString().equals("true")&&(!tabMode.getValueAt(i,4).toString().equals(""))&&(!tabMode.getValueAt(i,7).toString().equals(""))){
-                try {
-                    iddokter = cekViaSatuSehat.tampilIDParktisi(tabMode.getValueAt(i,7).toString());
-                    idpasien = cekViaSatuSehat.tampilIDPasien(tabMode.getValueAt(i,4).toString());
-                    StringBuilder masalahbuilder = new StringBuilder();
+    protected void kirim(Object[] baris) {
+        if(baris[0].toString().equals("true")&&(!baris[4].toString().equals(""))&&(!baris[7].toString().equals(""))){
+            try {
+                iddokter = cekViaSatuSehat.tampilIDParktisi(baris[7].toString());
+                idpasien = cekViaSatuSehat.tampilIDPasien(baris[4].toString());
+                StringBuilder masalahbuilder = new StringBuilder();
 
-                    //Ruang Asal, Ruang Selanjutnya & Tanggal Pindah
-                    if(tabMode.getValueAt(i,12).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
+                //Ruang Asal, Ruang Selanjutnya & Tanggal Pindah
+                if(baris[12].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
                                             "\"coding\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"104920-4\"," +
-                                                    "\"display\": \"Transfer of care Narrative\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Transfer Pasien Antar Ruang - Ruang Asal, Ruang Selanjutnya & Tanggal Pindah\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Asal Ruang : "+tabMode.getValueAt(i,9).toString()+"; Ruang Selanjutnya : "+tabMode.getValueAt(i,10).toString()+"; Tanggal Pindah : "+tabMode.getValueAt(i,11).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimBaru("Observation");
-                            root = mapper.readTree(json);
-                            response = root.path("id");
-                            if(!response.asText().equals("")){
-                                if(simpanID("transfer_pasien_antar_ruang","no_rawat=? and tanggal_masuk=?","id_observation_ruang=?",3,new String[]{
-                                        response.asText(),tabMode.getValueAt(i,1).toString(),tabMode.getValueAt(i,8).toString()
-                                    })==true){
-                                    tabMode.setValueAt(response.asText(), i,12);
-                                }
-                            }
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Ruang Asal, Ruang Selanjutnya & Tanggal Pindah : "+e);
-                        }
-                    }
-
-                    //Indikasi Pindah Ruang
-                    if(tabMode.getValueAt(i,15).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"104920-4\"," +
-                                                    "\"display\": \"Transfer of care Narrative\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Transfer Pasien Antar Ruang - Indikasi Pindah Ruang\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Indikasi Pindah Ruang : "+tabMode.getValueAt(i,13).toString()+" "+tabMode.getValueAt(i,14).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimBaru("Observation");
-                            root = mapper.readTree(json);
-                            response = root.path("id");
-                            if(!response.asText().equals("")){
-                                if(simpanID("transfer_pasien_antar_ruang","no_rawat=? and tanggal_masuk=?","id_observation_indikasi=?",3,new String[]{
-                                        response.asText(),tabMode.getValueAt(i,1).toString(),tabMode.getValueAt(i,8).toString()
-                                    })==true){
-                                    tabMode.setValueAt(response.asText(), i,15);
-                                }
-                            }
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Indikasi Pindah Ruang : "+e);
-                        }
-                    }
-
-                    //Metode Pemindahan Pasien
-                    if(tabMode.getValueAt(i,17).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"104920-4\"," +
-                                                    "\"display\": \"Transfer of care Narrative\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Transfer Pasien Antar Ruang - Metode Pemindahan Pasien\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Metode Pemindahan : "+tabMode.getValueAt(i,16).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimBaru("Observation");
-                            root = mapper.readTree(json);
-                            response = root.path("id");
-                            if(!response.asText().equals("")){
-                                if(simpanID("transfer_pasien_antar_ruang","no_rawat=? and tanggal_masuk=?","id_observation_metode=?",3,new String[]{
-                                        response.asText(),tabMode.getValueAt(i,1).toString(),tabMode.getValueAt(i,8).toString()
-                                    })==true){
-                                    tabMode.setValueAt(response.asText(), i,17);
-                                }
-                            }
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Metode Pemindahan Pasien : "+e);
-                        }
-                    }
-
-                    //Peralatan Yang Menyertai
-                    if(tabMode.getValueAt(i,20).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"98181-1\"," +
-                                                    "\"display\": \"Medical equipment used\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Transfer Pasien Antar Ruang - Peralatan Yang Menyertai\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Peralatan : "+tabMode.getValueAt(i,18).toString()+" "+tabMode.getValueAt(i,19).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimBaru("Observation");
-                            root = mapper.readTree(json);
-                            response = root.path("id");
-                            if(!response.asText().equals("")){
-                                if(simpanID("transfer_pasien_antar_ruang","no_rawat=? and tanggal_masuk=?","id_observation_peralatan=?",3,new String[]{
-                                        response.asText(),tabMode.getValueAt(i,1).toString(),tabMode.getValueAt(i,8).toString()
-                                    })==true){
-                                    tabMode.setValueAt(response.asText(), i,20);
-                                }
-                            }
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Peralatan Yang Menyertai : "+e);
-                        }
-                    }
-
-                    //Prosedur Yang Sudah Dilakukan
-                    if(tabMode.getValueAt(i,22).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"29554-3\"," +
-                                                    "\"display\": \"Procedure Narrative\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Transfer Pasien Antar Ruang - Prosedur Yang Sudah Dilakukan\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,21).toString().equals("")?"-":tabMode.getValueAt(i,21).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimBaru("Observation");
-                            root = mapper.readTree(json);
-                            response = root.path("id");
-                            if(!response.asText().equals("")){
-                                if(simpanID("transfer_pasien_antar_ruang","no_rawat=? and tanggal_masuk=?","id_observation_prosedur=?",3,new String[]{
-                                        response.asText(),tabMode.getValueAt(i,1).toString(),tabMode.getValueAt(i,8).toString()
-                                    })==true){
-                                    tabMode.setValueAt(response.asText(), i,22);
-                                }
-                            }
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Prosedur Yang Sudah Dilakukan : "+e);
-                        }
-                    }
-
-                    //Obat Yang Telah Diberikan
-                    if(tabMode.getValueAt(i,24).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"10160-0\"," +
-                                                    "\"display\": \"History of Medication use Narrative\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Transfer Pasien Antar Ruang - Obat Yang Telah Diberikan\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,23).toString().equals("")?"-":tabMode.getValueAt(i,23).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimBaru("Observation");
-                            root = mapper.readTree(json);
-                            response = root.path("id");
-                            if(!response.asText().equals("")){
-                                if(simpanID("transfer_pasien_antar_ruang","no_rawat=? and tanggal_masuk=?","id_observation_obat=?",3,new String[]{
-                                        response.asText(),tabMode.getValueAt(i,1).toString(),tabMode.getValueAt(i,8).toString()
-                                    })==true){
-                                    tabMode.setValueAt(response.asText(), i,24);
-                                }
-                            }
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Obat Yang Telah Diberikan : "+e);
-                        }
-                    }
-
-                    //Pemeriksaan Penunjang Yang Dilakukan
-                    if(tabMode.getValueAt(i,26).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"30954-2\"," +
-                                                    "\"display\": \"Relevant diagnostic tests/laboratory data note\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Transfer Pasien Antar Ruang - Pemeriksaan Penunjang Yang Dilakukan\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,25).toString().equals("")?"-":tabMode.getValueAt(i,25).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimBaru("Observation");
-                            root = mapper.readTree(json);
-                            response = root.path("id");
-                            if(!response.asText().equals("")){
-                                if(simpanID("transfer_pasien_antar_ruang","no_rawat=? and tanggal_masuk=?","id_observation_penunjang=?",3,new String[]{
-                                        response.asText(),tabMode.getValueAt(i,1).toString(),tabMode.getValueAt(i,8).toString()
-                                    })==true){
-                                    tabMode.setValueAt(response.asText(), i,26);
-                                }
-                            }
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Pemeriksaan Penunjang Yang Dilakukan : "+e);
-                        }
-                    }
-
-                    //Persetujuan Pasien/Keluarga
-                    if(tabMode.getValueAt(i,30).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"105511-0\"," +
-                                                    "\"display\": \"Was consent given\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Transfer Pasien Antar Ruang - Persetujuan Pasien/Keluarga\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Pasien/Keluarga Menyetujui : "+tabMode.getValueAt(i,27).toString()+"; Nama : "+tabMode.getValueAt(i,28).toString()+"; Hubungan : "+tabMode.getValueAt(i,29).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimBaru("Observation");
-                            root = mapper.readTree(json);
-                            response = root.path("id");
-                            if(!response.asText().equals("")){
-                                if(simpanID("transfer_pasien_antar_ruang","no_rawat=? and tanggal_masuk=?","id_observation_persetujuan=?",3,new String[]{
-                                        response.asText(),tabMode.getValueAt(i,1).toString(),tabMode.getValueAt(i,8).toString()
-                                    })==true){
-                                    tabMode.setValueAt(response.asText(), i,30);
-                                }
-                            }
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Persetujuan Pasien/Keluarga : "+e);
-                        }
-                    }
-
-                    //Petugas Yang Menyerahkan
-                    if(tabMode.getValueAt(i,32).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://snomed.info/sct\"," +
-                                                    "\"code\": \"223366009\"," +
-                                                    "\"display\": \"Healthcare professional\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Transfer Pasien Antar Ruang - Petugas Yang Menyerahkan\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,31).toString().equals("")?"-":tabMode.getValueAt(i,31).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimBaru("Observation");
-                            root = mapper.readTree(json);
-                            response = root.path("id");
-                            if(!response.asText().equals("")){
-                                if(simpanID("transfer_pasien_antar_ruang","no_rawat=? and tanggal_masuk=?","id_observation_petugas_menyerahkan=?",3,new String[]{
-                                        response.asText(),tabMode.getValueAt(i,1).toString(),tabMode.getValueAt(i,8).toString()
-                                    })==true){
-                                    tabMode.setValueAt(response.asText(), i,32);
-                                }
-                            }
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Petugas Yang Menyerahkan : "+e);
-                        }
-                    }
-
-                    //Petugas Yang Menerima
-                    if(tabMode.getValueAt(i,34).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://snomed.info/sct\"," +
-                                                    "\"code\": \"223366009\"," +
-                                                    "\"display\": \"Healthcare professional\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Transfer Pasien Antar Ruang - Petugas Yang Menerima\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,33).toString().equals("")?"-":tabMode.getValueAt(i,33).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimBaru("Observation");
-                            root = mapper.readTree(json);
-                            response = root.path("id");
-                            if(!response.asText().equals("")){
-                                if(simpanID("transfer_pasien_antar_ruang","no_rawat=? and tanggal_masuk=?","id_observation_petugas_menerima=?",3,new String[]{
-                                        response.asText(),tabMode.getValueAt(i,1).toString(),tabMode.getValueAt(i,8).toString()
-                                    })==true){
-                                    tabMode.setValueAt(response.asText(), i,34);
-                                }
-                            }
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Petugas Yang Menerima : "+e);
-                        }
-                    }
-
-                    //Keluhan Utama Sebelum Transfer
-                    if(tabMode.getValueAt(i,36).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"10154-3\"," +
-                                                    "\"display\": \"Chief complaint Narrative - Reported\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Transfer Pasien Antar Ruang - Keluhan Utama Sebelum Transfer\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,35).toString().equals("")?"-":tabMode.getValueAt(i,35).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimBaru("Observation");
-                            root = mapper.readTree(json);
-                            response = root.path("id");
-                            if(!response.asText().equals("")){
-                                if(simpanID("transfer_pasien_antar_ruang","no_rawat=? and tanggal_masuk=?","id_observation_keluhan_sebelum=?",3,new String[]{
-                                        response.asText(),tabMode.getValueAt(i,1).toString(),tabMode.getValueAt(i,8).toString()
-                                    })==true){
-                                    tabMode.setValueAt(response.asText(), i,36);
-                                }
-                            }
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Keluhan Utama Sebelum Transfer : "+e);
-                        }
-                    }
-
-                    //Keadaan Umum Sebelum Transfer
-                    if(tabMode.getValueAt(i,38).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"10210-3\"," +
-                                                    "\"display\": \"Physical findings of General status Narrative\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Transfer Pasien Antar Ruang - Keadaan Umum Sebelum Transfer\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,37).toString().equals("")?"-":tabMode.getValueAt(i,37).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimBaru("Observation");
-                            root = mapper.readTree(json);
-                            response = root.path("id");
-                            if(!response.asText().equals("")){
-                                if(simpanID("transfer_pasien_antar_ruang","no_rawat=? and tanggal_masuk=?","id_observation_ku_sebelum=?",3,new String[]{
-                                        response.asText(),tabMode.getValueAt(i,1).toString(),tabMode.getValueAt(i,8).toString()
-                                    })==true){
-                                    tabMode.setValueAt(response.asText(), i,38);
-                                }
-                            }
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Keadaan Umum Sebelum Transfer : "+e);
-                        }
-                    }
-
-                    //Tekanan Darah Sebelum Transfer
-                    if(tabMode.getValueAt(i,40).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"35094-2\"," +
-                                                    "\"display\": \"Blood pressure panel\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Transfer Pasien Antar Ruang - Tekanan Darah Sebelum Transfer\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,39).toString().equals("")?"-":tabMode.getValueAt(i,39).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimBaru("Observation");
-                            root = mapper.readTree(json);
-                            response = root.path("id");
-                            if(!response.asText().equals("")){
-                                if(simpanID("transfer_pasien_antar_ruang","no_rawat=? and tanggal_masuk=?","id_observation_td_sebelum=?",3,new String[]{
-                                        response.asText(),tabMode.getValueAt(i,1).toString(),tabMode.getValueAt(i,8).toString()
-                                    })==true){
-                                    tabMode.setValueAt(response.asText(), i,40);
-                                }
-                            }
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Tekanan Darah Sebelum Transfer : "+e);
-                        }
-                    }
-
-                    //Nadi Sebelum Transfer
-                    if(tabMode.getValueAt(i,42).toString().equals("")&&!SatuSehatNilai.angka(tabMode.getValueAt(i,41).toString()).equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"vital-signs\"," +
-                                                        "\"display\": \"Vital Signs\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"8867-4\"," +
-                                                    "\"display\": \"Heart rate\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Transfer Pasien Antar Ruang - Nadi Sebelum Transfer\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueQuantity\": {" +
-                                            "\"value\": " + SatuSehatNilai.angka(tabMode.getValueAt(i,41).toString()) + "," +
-                                            "\"unit\": \"/min\"," +
-                                            "\"system\": \"http://unitsofmeasure.org\"," +
-                                            "\"code\": \"/min\"" +
-                                        "}" +
-                                   "}";
-                            json=kirimBaru("Observation");
-                            root = mapper.readTree(json);
-                            response = root.path("id");
-                            if(!response.asText().equals("")){
-                                if(simpanID("transfer_pasien_antar_ruang","no_rawat=? and tanggal_masuk=?","id_observation_nadi_sebelum=?",3,new String[]{
-                                        response.asText(),tabMode.getValueAt(i,1).toString(),tabMode.getValueAt(i,8).toString()
-                                    })==true){
-                                    tabMode.setValueAt(response.asText(), i,42);
-                                }
-                            }
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Nadi Sebelum Transfer : "+e);
-                        }
-                    }
-
-                    //Respirasi Sebelum Transfer
-                    if(tabMode.getValueAt(i,44).toString().equals("")&&!SatuSehatNilai.angka(tabMode.getValueAt(i,43).toString()).equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"vital-signs\"," +
-                                                        "\"display\": \"Vital Signs\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"9279-1\"," +
-                                                    "\"display\": \"Respiratory rate\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Transfer Pasien Antar Ruang - Respirasi Sebelum Transfer\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueQuantity\": {" +
-                                            "\"value\": " + SatuSehatNilai.angka(tabMode.getValueAt(i,43).toString()) + "," +
-                                            "\"unit\": \"/min\"," +
-                                            "\"system\": \"http://unitsofmeasure.org\"," +
-                                            "\"code\": \"/min\"" +
-                                        "}" +
-                                   "}";
-                            json=kirimBaru("Observation");
-                            root = mapper.readTree(json);
-                            response = root.path("id");
-                            if(!response.asText().equals("")){
-                                if(simpanID("transfer_pasien_antar_ruang","no_rawat=? and tanggal_masuk=?","id_observation_rr_sebelum=?",3,new String[]{
-                                        response.asText(),tabMode.getValueAt(i,1).toString(),tabMode.getValueAt(i,8).toString()
-                                    })==true){
-                                    tabMode.setValueAt(response.asText(), i,44);
-                                }
-                            }
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Respirasi Sebelum Transfer : "+e);
-                        }
-                    }
-
-                    //Suhu Sebelum Transfer
-                    if(tabMode.getValueAt(i,46).toString().equals("")&&!SatuSehatNilai.angka(tabMode.getValueAt(i,45).toString()).equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"vital-signs\"," +
-                                                        "\"display\": \"Vital Signs\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"8310-5\"," +
-                                                    "\"display\": \"Body temperature\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Transfer Pasien Antar Ruang - Suhu Sebelum Transfer\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueQuantity\": {" +
-                                            "\"value\": " + SatuSehatNilai.angka(tabMode.getValueAt(i,45).toString()) + "," +
-                                            "\"unit\": \"degree Celsius\"," +
-                                            "\"system\": \"http://unitsofmeasure.org\"," +
-                                            "\"code\": \"Cel\"" +
-                                        "}" +
-                                   "}";
-                            json=kirimBaru("Observation");
-                            root = mapper.readTree(json);
-                            response = root.path("id");
-                            if(!response.asText().equals("")){
-                                if(simpanID("transfer_pasien_antar_ruang","no_rawat=? and tanggal_masuk=?","id_observation_suhu_sebelum=?",3,new String[]{
-                                        response.asText(),tabMode.getValueAt(i,1).toString(),tabMode.getValueAt(i,8).toString()
-                                    })==true){
-                                    tabMode.setValueAt(response.asText(), i,46);
-                                }
-                            }
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Suhu Sebelum Transfer : "+e);
-                        }
-                    }
-
-                    //Keluhan Utama Sesudah Transfer
-                    if(tabMode.getValueAt(i,48).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"10154-3\"," +
-                                                    "\"display\": \"Chief complaint Narrative - Reported\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Transfer Pasien Antar Ruang - Keluhan Utama Sesudah Transfer\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,47).toString().equals("")?"-":tabMode.getValueAt(i,47).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimBaru("Observation");
-                            root = mapper.readTree(json);
-                            response = root.path("id");
-                            if(!response.asText().equals("")){
-                                if(simpanID("transfer_pasien_antar_ruang","no_rawat=? and tanggal_masuk=?","id_observation_keluhan_sesudah=?",3,new String[]{
-                                        response.asText(),tabMode.getValueAt(i,1).toString(),tabMode.getValueAt(i,8).toString()
-                                    })==true){
-                                    tabMode.setValueAt(response.asText(), i,48);
-                                }
-                            }
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Keluhan Utama Sesudah Transfer : "+e);
-                        }
-                    }
-
-                    //Keadaan Umum Sesudah Transfer
-                    if(tabMode.getValueAt(i,50).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"10210-3\"," +
-                                                    "\"display\": \"Physical findings of General status Narrative\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Transfer Pasien Antar Ruang - Keadaan Umum Sesudah Transfer\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,49).toString().equals("")?"-":tabMode.getValueAt(i,49).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimBaru("Observation");
-                            root = mapper.readTree(json);
-                            response = root.path("id");
-                            if(!response.asText().equals("")){
-                                if(simpanID("transfer_pasien_antar_ruang","no_rawat=? and tanggal_masuk=?","id_observation_ku_sesudah=?",3,new String[]{
-                                        response.asText(),tabMode.getValueAt(i,1).toString(),tabMode.getValueAt(i,8).toString()
-                                    })==true){
-                                    tabMode.setValueAt(response.asText(), i,50);
-                                }
-                            }
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Keadaan Umum Sesudah Transfer : "+e);
-                        }
-                    }
-
-                    //Tekanan Darah Sesudah Transfer
-                    if(tabMode.getValueAt(i,52).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"35094-2\"," +
-                                                    "\"display\": \"Blood pressure panel\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Transfer Pasien Antar Ruang - Tekanan Darah Sesudah Transfer\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,51).toString().equals("")?"-":tabMode.getValueAt(i,51).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimBaru("Observation");
-                            root = mapper.readTree(json);
-                            response = root.path("id");
-                            if(!response.asText().equals("")){
-                                if(simpanID("transfer_pasien_antar_ruang","no_rawat=? and tanggal_masuk=?","id_observation_td_sesudah=?",3,new String[]{
-                                        response.asText(),tabMode.getValueAt(i,1).toString(),tabMode.getValueAt(i,8).toString()
-                                    })==true){
-                                    tabMode.setValueAt(response.asText(), i,52);
-                                }
-                            }
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Tekanan Darah Sesudah Transfer : "+e);
-                        }
-                    }
-
-                    //Nadi Sesudah Transfer
-                    if(tabMode.getValueAt(i,54).toString().equals("")&&!SatuSehatNilai.angka(tabMode.getValueAt(i,53).toString()).equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"vital-signs\"," +
-                                                        "\"display\": \"Vital Signs\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"8867-4\"," +
-                                                    "\"display\": \"Heart rate\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Transfer Pasien Antar Ruang - Nadi Sesudah Transfer\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueQuantity\": {" +
-                                            "\"value\": " + SatuSehatNilai.angka(tabMode.getValueAt(i,53).toString()) + "," +
-                                            "\"unit\": \"/min\"," +
-                                            "\"system\": \"http://unitsofmeasure.org\"," +
-                                            "\"code\": \"/min\"" +
-                                        "}" +
-                                   "}";
-                            json=kirimBaru("Observation");
-                            root = mapper.readTree(json);
-                            response = root.path("id");
-                            if(!response.asText().equals("")){
-                                if(simpanID("transfer_pasien_antar_ruang","no_rawat=? and tanggal_masuk=?","id_observation_nadi_sesudah=?",3,new String[]{
-                                        response.asText(),tabMode.getValueAt(i,1).toString(),tabMode.getValueAt(i,8).toString()
-                                    })==true){
-                                    tabMode.setValueAt(response.asText(), i,54);
-                                }
-                            }
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Nadi Sesudah Transfer : "+e);
-                        }
-                    }
-
-                    //Respirasi Sesudah Transfer
-                    if(tabMode.getValueAt(i,56).toString().equals("")&&!SatuSehatNilai.angka(tabMode.getValueAt(i,55).toString()).equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"vital-signs\"," +
-                                                        "\"display\": \"Vital Signs\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"9279-1\"," +
-                                                    "\"display\": \"Respiratory rate\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Transfer Pasien Antar Ruang - Respirasi Sesudah Transfer\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueQuantity\": {" +
-                                            "\"value\": " + SatuSehatNilai.angka(tabMode.getValueAt(i,55).toString()) + "," +
-                                            "\"unit\": \"/min\"," +
-                                            "\"system\": \"http://unitsofmeasure.org\"," +
-                                            "\"code\": \"/min\"" +
-                                        "}" +
-                                   "}";
-                            json=kirimBaru("Observation");
-                            root = mapper.readTree(json);
-                            response = root.path("id");
-                            if(!response.asText().equals("")){
-                                if(simpanID("transfer_pasien_antar_ruang","no_rawat=? and tanggal_masuk=?","id_observation_rr_sesudah=?",3,new String[]{
-                                        response.asText(),tabMode.getValueAt(i,1).toString(),tabMode.getValueAt(i,8).toString()
-                                    })==true){
-                                    tabMode.setValueAt(response.asText(), i,56);
-                                }
-                            }
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Respirasi Sesudah Transfer : "+e);
-                        }
-                    }
-
-                    //Suhu Sesudah Transfer
-                    if(tabMode.getValueAt(i,58).toString().equals("")&&!SatuSehatNilai.angka(tabMode.getValueAt(i,57).toString()).equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"vital-signs\"," +
-                                                        "\"display\": \"Vital Signs\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"8310-5\"," +
-                                                    "\"display\": \"Body temperature\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Transfer Pasien Antar Ruang - Suhu Sesudah Transfer\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueQuantity\": {" +
-                                            "\"value\": " + SatuSehatNilai.angka(tabMode.getValueAt(i,57).toString()) + "," +
-                                            "\"unit\": \"degree Celsius\"," +
-                                            "\"system\": \"http://unitsofmeasure.org\"," +
-                                            "\"code\": \"Cel\"" +
-                                        "}" +
-                                   "}";
-                            json=kirimBaru("Observation");
-                            root = mapper.readTree(json);
-                            response = root.path("id");
-                            if(!response.asText().equals("")){
-                                if(simpanID("transfer_pasien_antar_ruang","no_rawat=? and tanggal_masuk=?","id_observation_suhu_sesudah=?",3,new String[]{
-                                        response.asText(),tabMode.getValueAt(i,1).toString(),tabMode.getValueAt(i,8).toString()
-                                    })==true){
-                                    tabMode.setValueAt(response.asText(), i,58);
-                                }
-                            }
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Suhu Sesudah Transfer : "+e);
-                        }
-                    }
-
-                    //Diagnosa Utama
-                    if((tabMode.getValueAt(i,60).toString().equals("")||tabMode.getValueAt(i,60).toString().equals("-"))&&(!tabMode.getValueAt(i,59).toString().equals("")&&!tabMode.getValueAt(i,59).toString().equals("-"))){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Condition\"," +
-                                        "\"clinicalStatus\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
-                                                    "\"code\": \"active\"," +
-                                                    "\"display\": \"Active\"" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
                                                 "}" +
                                             "]" +
-                                        "}," +
-                                        "\"category\": [" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
                                             "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-category\"," +
-                                                        "\"code\": \"problem-list-item\"," +
-                                                        "\"display\": \"Problem List Item\"" +
-                                                    "}" +
-                                                "]" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"104920-4\"," +
+                                                "\"display\": \"Transfer of care Narrative\"" +
                                             "}" +
                                         "]," +
-                                        "\"code\": {" +
-                                            "\"text\": \""+tabMode.getValueAt(i,59).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"recordedDate\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"recorder\": {" +
+                                        "\"text\": \"Transfer Pasien Antar Ruang - Ruang Asal, Ruang Selanjutnya & Tanggal Pindah\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
                                             "\"reference\": \"Practitioner/"+iddokter+"\"" +
                                         "}" +
-                                   "}";
-                            json=kirimBaru("Condition");
-                            root = mapper.readTree(json);
-                            response = root.path("id");
-                            if(!response.asText().equals("")){
-                                if(simpanID("transfer_pasien_antar_ruang","no_rawat=? and tanggal_masuk=?","id_condition_diagnosa_utama=?",3,new String[]{
-                                        response.asText(),tabMode.getValueAt(i,1).toString(),tabMode.getValueAt(i,8).toString()
-                                    })==true){
-                                    tabMode.setValueAt(response.asText(), i,60);
-                                }
-                            }
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Diagnosa Utama : "+e);
-                        }
-                    }
-                    if((!tabMode.getValueAt(i,59).toString().equals("")&&!tabMode.getValueAt(i,59).toString().equals("-"))&&!tabMode.getValueAt(i,60).toString().equals("")&&!tabMode.getValueAt(i,60).toString().equals("-")){
-                        masalahbuilder.append("{\"reference\": \"Condition/").append(tabMode.getValueAt(i,60).toString()).append("\"},");
-                    }
-
-                    //Diagnosa Sekunder
-                    if((tabMode.getValueAt(i,62).toString().equals("")||tabMode.getValueAt(i,62).toString().equals("-"))&&(!tabMode.getValueAt(i,61).toString().equals("")&&!tabMode.getValueAt(i,61).toString().equals("-"))){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Condition\"," +
-                                        "\"clinicalStatus\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
-                                                    "\"code\": \"active\"," +
-                                                    "\"display\": \"Active\"" +
-                                                "}" +
-                                            "]" +
-                                        "}," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-category\"," +
-                                                        "\"code\": \"problem-list-item\"," +
-                                                        "\"display\": \"Problem List Item\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
-                                            "\"text\": \""+tabMode.getValueAt(i,61).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"recordedDate\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"recorder\": {" +
-                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                        "}" +
-                                   "}";
-                            json=kirimBaru("Condition");
-                            root = mapper.readTree(json);
-                            response = root.path("id");
-                            if(!response.asText().equals("")){
-                                if(simpanID("transfer_pasien_antar_ruang","no_rawat=? and tanggal_masuk=?","id_condition_diagnosa_sekunder=?",3,new String[]{
-                                        response.asText(),tabMode.getValueAt(i,1).toString(),tabMode.getValueAt(i,8).toString()
-                                    })==true){
-                                    tabMode.setValueAt(response.asText(), i,62);
-                                }
-                            }
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Diagnosa Sekunder : "+e);
-                        }
-                    }
-                    if((!tabMode.getValueAt(i,61).toString().equals("")&&!tabMode.getValueAt(i,61).toString().equals("-"))&&!tabMode.getValueAt(i,62).toString().equals("")&&!tabMode.getValueAt(i,62).toString().equals("-")){
-                        masalahbuilder.append("{\"reference\": \"Condition/").append(tabMode.getValueAt(i,62).toString()).append("\"},");
-                    }
-
-                    //Composition Transfer Pasien Antar Ruang
-                    if((!(!tabMode.getValueAt(i,59).toString().equals("")&&!tabMode.getValueAt(i,59).toString().equals("-"))||(!tabMode.getValueAt(i,60).toString().equals("")&&!tabMode.getValueAt(i,60).toString().equals("-")))&&(!(!tabMode.getValueAt(i,61).toString().equals("")&&!tabMode.getValueAt(i,61).toString().equals("-"))||(!tabMode.getValueAt(i,62).toString().equals("")&&!tabMode.getValueAt(i,62).toString().equals("-")))&&!tabMode.getValueAt(i,12).toString().equals("")&&!tabMode.getValueAt(i,15).toString().equals("")&&!tabMode.getValueAt(i,17).toString().equals("")&&!tabMode.getValueAt(i,20).toString().equals("")&&!tabMode.getValueAt(i,22).toString().equals("")&&!tabMode.getValueAt(i,24).toString().equals("")&&!tabMode.getValueAt(i,26).toString().equals("")&&!tabMode.getValueAt(i,30).toString().equals("")&&!tabMode.getValueAt(i,32).toString().equals("")&&!tabMode.getValueAt(i,34).toString().equals("")&&!tabMode.getValueAt(i,36).toString().equals("")&&!tabMode.getValueAt(i,38).toString().equals("")&&!tabMode.getValueAt(i,40).toString().equals("")&&!tabMode.getValueAt(i,42).toString().equals("")&&!tabMode.getValueAt(i,44).toString().equals("")&&!tabMode.getValueAt(i,46).toString().equals("")&&!tabMode.getValueAt(i,48).toString().equals("")&&!tabMode.getValueAt(i,50).toString().equals("")&&!tabMode.getValueAt(i,52).toString().equals("")&&!tabMode.getValueAt(i,54).toString().equals("")&&!tabMode.getValueAt(i,56).toString().equals("")&&!tabMode.getValueAt(i,58).toString().equals("")&&tabMode.getValueAt(i,63).toString().equals("")){
-                        try{
-                            StringBuilder iyembuilder3 = new StringBuilder();
-                            if(masalahbuilder.length()>0){
-                                masalahbuilder.setLength(masalahbuilder.length()-1);
-                                iyembuilder3.append("{\"title\": \"Diagnosa\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"11450-4\",\"display\": \"Problem list - Reported\"}]},\"entry\": [").append(masalahbuilder.toString()).append("]}");
-                            }
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Composition\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"type\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"34746-8\"," +
-                                                    "\"display\": \"Nurse Note\"" +
-                                                "}" +
-                                            "]" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"author\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"date\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"title\": \"Transfer Pasien Antar Ruang\"," +
-                                        "\"section\": [" +
-                                            "{" +
-                                                "\"title\": \"Transfer\"," +
-                                                "\"entry\": [" +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,12).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,15).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,17).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,20).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,22).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,24).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,26).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,30).toString()+"\"}" +
-                                                "]" +
-                                            "}" + "," +
-                                            "{" +
-                                                "\"title\": \"Petugas\"," +
-                                                "\"entry\": [" +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,32).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,34).toString()+"\"}" +
-                                                "]" +
-                                            "}" + "," +
-                                            "{" +
-                                                "\"title\": \"Kondisi Sebelum Transfer\"," +
-                                                "\"entry\": [" +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,36).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,38).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,40).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,42).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,44).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,46).toString()+"\"}" +
-                                                "]" +
-                                            "}" + "," +
-                                            "{" +
-                                                "\"title\": \"Kondisi Sesudah Transfer\"," +
-                                                "\"entry\": [" +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,48).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,50).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,52).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,54).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,56).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,58).toString()+"\"}" +
-                                                "]" +
-                                            "}"+
-                                            (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
-                                        "]" +
-                                   "}";
-                            json=kirimBaru("Composition");
-                            root = mapper.readTree(json);
-                            response = root.path("id");
-                            if(!response.asText().equals("")){
-                                if(simpanID("transfer_pasien_antar_ruang","no_rawat=? and tanggal_masuk=?","id_composition=?",3,new String[]{
-                                    response.asText(),tabMode.getValueAt(i,1).toString(),tabMode.getValueAt(i,8).toString()
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+("Asal Ruang : "+baris[9].toString()+"; Ruang Selanjutnya : "+baris[10].toString()+"; Tanggal Pindah : "+baris[11].toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimBaru("Observation");
+                        root = mapper.readTree(json);
+                        response = root.path("id");
+                        if(!response.asText().equals("")){
+                            if(simpanID("transfer_pasien_antar_ruang","no_rawat=? and tanggal_masuk=?","id_observation_ruang=?",3,new String[]{
+                                    response.asText(),baris[1].toString(),baris[8].toString()
                                 })==true){
-                                    tabMode.setValueAt(response.asText(),i,63);
-                                    tabMode.setValueAt(false,i,0);
-                                }
+                                baris[12]=response.asText();
                             }
-                            iyembuilder3=null;
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Composition Transfer Pasien Antar Ruang : "+e);
                         }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Ruang Asal, Ruang Selanjutnya & Tanggal Pindah : "+e);
                     }
-                    masalahbuilder=null;
-                } catch (Exception e) {
-                    System.out.println("Notifikasi : "+e);
                 }
+
+                //Indikasi Pindah Ruang
+                if(baris[15].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"104920-4\"," +
+                                                "\"display\": \"Transfer of care Narrative\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"text\": \"Transfer Pasien Antar Ruang - Indikasi Pindah Ruang\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+("Indikasi Pindah Ruang : "+baris[13].toString()+" "+baris[14].toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimBaru("Observation");
+                        root = mapper.readTree(json);
+                        response = root.path("id");
+                        if(!response.asText().equals("")){
+                            if(simpanID("transfer_pasien_antar_ruang","no_rawat=? and tanggal_masuk=?","id_observation_indikasi=?",3,new String[]{
+                                    response.asText(),baris[1].toString(),baris[8].toString()
+                                })==true){
+                                baris[15]=response.asText();
+                            }
+                        }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Indikasi Pindah Ruang : "+e);
+                    }
+                }
+
+                //Metode Pemindahan Pasien
+                if(baris[17].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"104920-4\"," +
+                                                "\"display\": \"Transfer of care Narrative\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"text\": \"Transfer Pasien Antar Ruang - Metode Pemindahan Pasien\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+("Metode Pemindahan : "+baris[16].toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimBaru("Observation");
+                        root = mapper.readTree(json);
+                        response = root.path("id");
+                        if(!response.asText().equals("")){
+                            if(simpanID("transfer_pasien_antar_ruang","no_rawat=? and tanggal_masuk=?","id_observation_metode=?",3,new String[]{
+                                    response.asText(),baris[1].toString(),baris[8].toString()
+                                })==true){
+                                baris[17]=response.asText();
+                            }
+                        }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Metode Pemindahan Pasien : "+e);
+                    }
+                }
+
+                //Peralatan Yang Menyertai
+                if(baris[20].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"98181-1\"," +
+                                                "\"display\": \"Medical equipment used\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"text\": \"Transfer Pasien Antar Ruang - Peralatan Yang Menyertai\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+("Peralatan : "+baris[18].toString()+" "+baris[19].toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimBaru("Observation");
+                        root = mapper.readTree(json);
+                        response = root.path("id");
+                        if(!response.asText().equals("")){
+                            if(simpanID("transfer_pasien_antar_ruang","no_rawat=? and tanggal_masuk=?","id_observation_peralatan=?",3,new String[]{
+                                    response.asText(),baris[1].toString(),baris[8].toString()
+                                })==true){
+                                baris[20]=response.asText();
+                            }
+                        }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Peralatan Yang Menyertai : "+e);
+                    }
+                }
+
+                //Prosedur Yang Sudah Dilakukan
+                if(baris[22].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"29554-3\"," +
+                                                "\"display\": \"Procedure Narrative\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"text\": \"Transfer Pasien Antar Ruang - Prosedur Yang Sudah Dilakukan\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[21].toString().equals("")?"-":baris[21].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimBaru("Observation");
+                        root = mapper.readTree(json);
+                        response = root.path("id");
+                        if(!response.asText().equals("")){
+                            if(simpanID("transfer_pasien_antar_ruang","no_rawat=? and tanggal_masuk=?","id_observation_prosedur=?",3,new String[]{
+                                    response.asText(),baris[1].toString(),baris[8].toString()
+                                })==true){
+                                baris[22]=response.asText();
+                            }
+                        }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Prosedur Yang Sudah Dilakukan : "+e);
+                    }
+                }
+
+                //Obat Yang Telah Diberikan
+                if(baris[24].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"10160-0\"," +
+                                                "\"display\": \"History of Medication use Narrative\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"text\": \"Transfer Pasien Antar Ruang - Obat Yang Telah Diberikan\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[23].toString().equals("")?"-":baris[23].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimBaru("Observation");
+                        root = mapper.readTree(json);
+                        response = root.path("id");
+                        if(!response.asText().equals("")){
+                            if(simpanID("transfer_pasien_antar_ruang","no_rawat=? and tanggal_masuk=?","id_observation_obat=?",3,new String[]{
+                                    response.asText(),baris[1].toString(),baris[8].toString()
+                                })==true){
+                                baris[24]=response.asText();
+                            }
+                        }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Obat Yang Telah Diberikan : "+e);
+                    }
+                }
+
+                //Pemeriksaan Penunjang Yang Dilakukan
+                if(baris[26].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"30954-2\"," +
+                                                "\"display\": \"Relevant diagnostic tests/laboratory data note\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"text\": \"Transfer Pasien Antar Ruang - Pemeriksaan Penunjang Yang Dilakukan\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[25].toString().equals("")?"-":baris[25].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimBaru("Observation");
+                        root = mapper.readTree(json);
+                        response = root.path("id");
+                        if(!response.asText().equals("")){
+                            if(simpanID("transfer_pasien_antar_ruang","no_rawat=? and tanggal_masuk=?","id_observation_penunjang=?",3,new String[]{
+                                    response.asText(),baris[1].toString(),baris[8].toString()
+                                })==true){
+                                baris[26]=response.asText();
+                            }
+                        }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Pemeriksaan Penunjang Yang Dilakukan : "+e);
+                    }
+                }
+
+                //Persetujuan Pasien/Keluarga
+                if(baris[30].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"105511-0\"," +
+                                                "\"display\": \"Was consent given\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"text\": \"Transfer Pasien Antar Ruang - Persetujuan Pasien/Keluarga\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+("Pasien/Keluarga Menyetujui : "+baris[27].toString()+"; Nama : "+baris[28].toString()+"; Hubungan : "+baris[29].toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimBaru("Observation");
+                        root = mapper.readTree(json);
+                        response = root.path("id");
+                        if(!response.asText().equals("")){
+                            if(simpanID("transfer_pasien_antar_ruang","no_rawat=? and tanggal_masuk=?","id_observation_persetujuan=?",3,new String[]{
+                                    response.asText(),baris[1].toString(),baris[8].toString()
+                                })==true){
+                                baris[30]=response.asText();
+                            }
+                        }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Persetujuan Pasien/Keluarga : "+e);
+                    }
+                }
+
+                //Petugas Yang Menyerahkan
+                if(baris[32].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://snomed.info/sct\"," +
+                                                "\"code\": \"223366009\"," +
+                                                "\"display\": \"Healthcare professional\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"text\": \"Transfer Pasien Antar Ruang - Petugas Yang Menyerahkan\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[31].toString().equals("")?"-":baris[31].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimBaru("Observation");
+                        root = mapper.readTree(json);
+                        response = root.path("id");
+                        if(!response.asText().equals("")){
+                            if(simpanID("transfer_pasien_antar_ruang","no_rawat=? and tanggal_masuk=?","id_observation_petugas_menyerahkan=?",3,new String[]{
+                                    response.asText(),baris[1].toString(),baris[8].toString()
+                                })==true){
+                                baris[32]=response.asText();
+                            }
+                        }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Petugas Yang Menyerahkan : "+e);
+                    }
+                }
+
+                //Petugas Yang Menerima
+                if(baris[34].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://snomed.info/sct\"," +
+                                                "\"code\": \"223366009\"," +
+                                                "\"display\": \"Healthcare professional\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"text\": \"Transfer Pasien Antar Ruang - Petugas Yang Menerima\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[33].toString().equals("")?"-":baris[33].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimBaru("Observation");
+                        root = mapper.readTree(json);
+                        response = root.path("id");
+                        if(!response.asText().equals("")){
+                            if(simpanID("transfer_pasien_antar_ruang","no_rawat=? and tanggal_masuk=?","id_observation_petugas_menerima=?",3,new String[]{
+                                    response.asText(),baris[1].toString(),baris[8].toString()
+                                })==true){
+                                baris[34]=response.asText();
+                            }
+                        }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Petugas Yang Menerima : "+e);
+                    }
+                }
+
+                //Keluhan Utama Sebelum Transfer
+                if(baris[36].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"10154-3\"," +
+                                                "\"display\": \"Chief complaint Narrative - Reported\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"text\": \"Transfer Pasien Antar Ruang - Keluhan Utama Sebelum Transfer\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[35].toString().equals("")?"-":baris[35].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimBaru("Observation");
+                        root = mapper.readTree(json);
+                        response = root.path("id");
+                        if(!response.asText().equals("")){
+                            if(simpanID("transfer_pasien_antar_ruang","no_rawat=? and tanggal_masuk=?","id_observation_keluhan_sebelum=?",3,new String[]{
+                                    response.asText(),baris[1].toString(),baris[8].toString()
+                                })==true){
+                                baris[36]=response.asText();
+                            }
+                        }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Keluhan Utama Sebelum Transfer : "+e);
+                    }
+                }
+
+                //Keadaan Umum Sebelum Transfer
+                if(baris[38].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"10210-3\"," +
+                                                "\"display\": \"Physical findings of General status Narrative\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"text\": \"Transfer Pasien Antar Ruang - Keadaan Umum Sebelum Transfer\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[37].toString().equals("")?"-":baris[37].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimBaru("Observation");
+                        root = mapper.readTree(json);
+                        response = root.path("id");
+                        if(!response.asText().equals("")){
+                            if(simpanID("transfer_pasien_antar_ruang","no_rawat=? and tanggal_masuk=?","id_observation_ku_sebelum=?",3,new String[]{
+                                    response.asText(),baris[1].toString(),baris[8].toString()
+                                })==true){
+                                baris[38]=response.asText();
+                            }
+                        }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Keadaan Umum Sebelum Transfer : "+e);
+                    }
+                }
+
+                //Tekanan Darah Sebelum Transfer
+                if(baris[40].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"35094-2\"," +
+                                                "\"display\": \"Blood pressure panel\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"text\": \"Transfer Pasien Antar Ruang - Tekanan Darah Sebelum Transfer\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[39].toString().equals("")?"-":baris[39].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimBaru("Observation");
+                        root = mapper.readTree(json);
+                        response = root.path("id");
+                        if(!response.asText().equals("")){
+                            if(simpanID("transfer_pasien_antar_ruang","no_rawat=? and tanggal_masuk=?","id_observation_td_sebelum=?",3,new String[]{
+                                    response.asText(),baris[1].toString(),baris[8].toString()
+                                })==true){
+                                baris[40]=response.asText();
+                            }
+                        }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Tekanan Darah Sebelum Transfer : "+e);
+                    }
+                }
+
+                //Nadi Sebelum Transfer
+                if(baris[42].toString().equals("")&&!SatuSehatNilai.angka(baris[41].toString()).equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"vital-signs\"," +
+                                                    "\"display\": \"Vital Signs\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"8867-4\"," +
+                                                "\"display\": \"Heart rate\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"text\": \"Transfer Pasien Antar Ruang - Nadi Sebelum Transfer\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueQuantity\": {" +
+                                        "\"value\": " + SatuSehatNilai.angka(baris[41].toString()) + "," +
+                                        "\"unit\": \"/min\"," +
+                                        "\"system\": \"http://unitsofmeasure.org\"," +
+                                        "\"code\": \"/min\"" +
+                                    "}" +
+                               "}";
+                        json=kirimBaru("Observation");
+                        root = mapper.readTree(json);
+                        response = root.path("id");
+                        if(!response.asText().equals("")){
+                            if(simpanID("transfer_pasien_antar_ruang","no_rawat=? and tanggal_masuk=?","id_observation_nadi_sebelum=?",3,new String[]{
+                                    response.asText(),baris[1].toString(),baris[8].toString()
+                                })==true){
+                                baris[42]=response.asText();
+                            }
+                        }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Nadi Sebelum Transfer : "+e);
+                    }
+                }
+
+                //Respirasi Sebelum Transfer
+                if(baris[44].toString().equals("")&&!SatuSehatNilai.angka(baris[43].toString()).equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"vital-signs\"," +
+                                                    "\"display\": \"Vital Signs\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"9279-1\"," +
+                                                "\"display\": \"Respiratory rate\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"text\": \"Transfer Pasien Antar Ruang - Respirasi Sebelum Transfer\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueQuantity\": {" +
+                                        "\"value\": " + SatuSehatNilai.angka(baris[43].toString()) + "," +
+                                        "\"unit\": \"/min\"," +
+                                        "\"system\": \"http://unitsofmeasure.org\"," +
+                                        "\"code\": \"/min\"" +
+                                    "}" +
+                               "}";
+                        json=kirimBaru("Observation");
+                        root = mapper.readTree(json);
+                        response = root.path("id");
+                        if(!response.asText().equals("")){
+                            if(simpanID("transfer_pasien_antar_ruang","no_rawat=? and tanggal_masuk=?","id_observation_rr_sebelum=?",3,new String[]{
+                                    response.asText(),baris[1].toString(),baris[8].toString()
+                                })==true){
+                                baris[44]=response.asText();
+                            }
+                        }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Respirasi Sebelum Transfer : "+e);
+                    }
+                }
+
+                //Suhu Sebelum Transfer
+                if(baris[46].toString().equals("")&&!SatuSehatNilai.angka(baris[45].toString()).equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"vital-signs\"," +
+                                                    "\"display\": \"Vital Signs\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"8310-5\"," +
+                                                "\"display\": \"Body temperature\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"text\": \"Transfer Pasien Antar Ruang - Suhu Sebelum Transfer\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueQuantity\": {" +
+                                        "\"value\": " + SatuSehatNilai.angka(baris[45].toString()) + "," +
+                                        "\"unit\": \"degree Celsius\"," +
+                                        "\"system\": \"http://unitsofmeasure.org\"," +
+                                        "\"code\": \"Cel\"" +
+                                    "}" +
+                               "}";
+                        json=kirimBaru("Observation");
+                        root = mapper.readTree(json);
+                        response = root.path("id");
+                        if(!response.asText().equals("")){
+                            if(simpanID("transfer_pasien_antar_ruang","no_rawat=? and tanggal_masuk=?","id_observation_suhu_sebelum=?",3,new String[]{
+                                    response.asText(),baris[1].toString(),baris[8].toString()
+                                })==true){
+                                baris[46]=response.asText();
+                            }
+                        }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Suhu Sebelum Transfer : "+e);
+                    }
+                }
+
+                //Keluhan Utama Sesudah Transfer
+                if(baris[48].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"10154-3\"," +
+                                                "\"display\": \"Chief complaint Narrative - Reported\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"text\": \"Transfer Pasien Antar Ruang - Keluhan Utama Sesudah Transfer\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[47].toString().equals("")?"-":baris[47].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimBaru("Observation");
+                        root = mapper.readTree(json);
+                        response = root.path("id");
+                        if(!response.asText().equals("")){
+                            if(simpanID("transfer_pasien_antar_ruang","no_rawat=? and tanggal_masuk=?","id_observation_keluhan_sesudah=?",3,new String[]{
+                                    response.asText(),baris[1].toString(),baris[8].toString()
+                                })==true){
+                                baris[48]=response.asText();
+                            }
+                        }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Keluhan Utama Sesudah Transfer : "+e);
+                    }
+                }
+
+                //Keadaan Umum Sesudah Transfer
+                if(baris[50].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"10210-3\"," +
+                                                "\"display\": \"Physical findings of General status Narrative\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"text\": \"Transfer Pasien Antar Ruang - Keadaan Umum Sesudah Transfer\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[49].toString().equals("")?"-":baris[49].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimBaru("Observation");
+                        root = mapper.readTree(json);
+                        response = root.path("id");
+                        if(!response.asText().equals("")){
+                            if(simpanID("transfer_pasien_antar_ruang","no_rawat=? and tanggal_masuk=?","id_observation_ku_sesudah=?",3,new String[]{
+                                    response.asText(),baris[1].toString(),baris[8].toString()
+                                })==true){
+                                baris[50]=response.asText();
+                            }
+                        }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Keadaan Umum Sesudah Transfer : "+e);
+                    }
+                }
+
+                //Tekanan Darah Sesudah Transfer
+                if(baris[52].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"35094-2\"," +
+                                                "\"display\": \"Blood pressure panel\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"text\": \"Transfer Pasien Antar Ruang - Tekanan Darah Sesudah Transfer\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[51].toString().equals("")?"-":baris[51].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimBaru("Observation");
+                        root = mapper.readTree(json);
+                        response = root.path("id");
+                        if(!response.asText().equals("")){
+                            if(simpanID("transfer_pasien_antar_ruang","no_rawat=? and tanggal_masuk=?","id_observation_td_sesudah=?",3,new String[]{
+                                    response.asText(),baris[1].toString(),baris[8].toString()
+                                })==true){
+                                baris[52]=response.asText();
+                            }
+                        }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Tekanan Darah Sesudah Transfer : "+e);
+                    }
+                }
+
+                //Nadi Sesudah Transfer
+                if(baris[54].toString().equals("")&&!SatuSehatNilai.angka(baris[53].toString()).equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"vital-signs\"," +
+                                                    "\"display\": \"Vital Signs\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"8867-4\"," +
+                                                "\"display\": \"Heart rate\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"text\": \"Transfer Pasien Antar Ruang - Nadi Sesudah Transfer\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueQuantity\": {" +
+                                        "\"value\": " + SatuSehatNilai.angka(baris[53].toString()) + "," +
+                                        "\"unit\": \"/min\"," +
+                                        "\"system\": \"http://unitsofmeasure.org\"," +
+                                        "\"code\": \"/min\"" +
+                                    "}" +
+                               "}";
+                        json=kirimBaru("Observation");
+                        root = mapper.readTree(json);
+                        response = root.path("id");
+                        if(!response.asText().equals("")){
+                            if(simpanID("transfer_pasien_antar_ruang","no_rawat=? and tanggal_masuk=?","id_observation_nadi_sesudah=?",3,new String[]{
+                                    response.asText(),baris[1].toString(),baris[8].toString()
+                                })==true){
+                                baris[54]=response.asText();
+                            }
+                        }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Nadi Sesudah Transfer : "+e);
+                    }
+                }
+
+                //Respirasi Sesudah Transfer
+                if(baris[56].toString().equals("")&&!SatuSehatNilai.angka(baris[55].toString()).equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"vital-signs\"," +
+                                                    "\"display\": \"Vital Signs\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"9279-1\"," +
+                                                "\"display\": \"Respiratory rate\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"text\": \"Transfer Pasien Antar Ruang - Respirasi Sesudah Transfer\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueQuantity\": {" +
+                                        "\"value\": " + SatuSehatNilai.angka(baris[55].toString()) + "," +
+                                        "\"unit\": \"/min\"," +
+                                        "\"system\": \"http://unitsofmeasure.org\"," +
+                                        "\"code\": \"/min\"" +
+                                    "}" +
+                               "}";
+                        json=kirimBaru("Observation");
+                        root = mapper.readTree(json);
+                        response = root.path("id");
+                        if(!response.asText().equals("")){
+                            if(simpanID("transfer_pasien_antar_ruang","no_rawat=? and tanggal_masuk=?","id_observation_rr_sesudah=?",3,new String[]{
+                                    response.asText(),baris[1].toString(),baris[8].toString()
+                                })==true){
+                                baris[56]=response.asText();
+                            }
+                        }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Respirasi Sesudah Transfer : "+e);
+                    }
+                }
+
+                //Suhu Sesudah Transfer
+                if(baris[58].toString().equals("")&&!SatuSehatNilai.angka(baris[57].toString()).equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"vital-signs\"," +
+                                                    "\"display\": \"Vital Signs\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"8310-5\"," +
+                                                "\"display\": \"Body temperature\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"text\": \"Transfer Pasien Antar Ruang - Suhu Sesudah Transfer\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueQuantity\": {" +
+                                        "\"value\": " + SatuSehatNilai.angka(baris[57].toString()) + "," +
+                                        "\"unit\": \"degree Celsius\"," +
+                                        "\"system\": \"http://unitsofmeasure.org\"," +
+                                        "\"code\": \"Cel\"" +
+                                    "}" +
+                               "}";
+                        json=kirimBaru("Observation");
+                        root = mapper.readTree(json);
+                        response = root.path("id");
+                        if(!response.asText().equals("")){
+                            if(simpanID("transfer_pasien_antar_ruang","no_rawat=? and tanggal_masuk=?","id_observation_suhu_sesudah=?",3,new String[]{
+                                    response.asText(),baris[1].toString(),baris[8].toString()
+                                })==true){
+                                baris[58]=response.asText();
+                            }
+                        }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Suhu Sesudah Transfer : "+e);
+                    }
+                }
+
+                //Diagnosa Utama
+                if((baris[60].toString().equals("")||baris[60].toString().equals("-"))&&(!baris[59].toString().equals("")&&!baris[59].toString().equals("-"))){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Condition\"," +
+                                    "\"clinicalStatus\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
+                                                "\"code\": \"active\"," +
+                                                "\"display\": \"Active\"" +
+                                            "}" +
+                                        "]" +
+                                    "}," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-category\"," +
+                                                    "\"code\": \"problem-list-item\"," +
+                                                    "\"display\": \"Problem List Item\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"text\": \""+baris[59].toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"recordedDate\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"recorder\": {" +
+                                        "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                    "}" +
+                               "}";
+                        json=kirimBaru("Condition");
+                        root = mapper.readTree(json);
+                        response = root.path("id");
+                        if(!response.asText().equals("")){
+                            if(simpanID("transfer_pasien_antar_ruang","no_rawat=? and tanggal_masuk=?","id_condition_diagnosa_utama=?",3,new String[]{
+                                    response.asText(),baris[1].toString(),baris[8].toString()
+                                })==true){
+                                baris[60]=response.asText();
+                            }
+                        }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Diagnosa Utama : "+e);
+                    }
+                }
+                if((!baris[59].toString().equals("")&&!baris[59].toString().equals("-"))&&!baris[60].toString().equals("")&&!baris[60].toString().equals("-")){
+                    masalahbuilder.append("{\"reference\": \"Condition/").append(baris[60].toString()).append("\"},");
+                }
+
+                //Diagnosa Sekunder
+                if((baris[62].toString().equals("")||baris[62].toString().equals("-"))&&(!baris[61].toString().equals("")&&!baris[61].toString().equals("-"))){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Condition\"," +
+                                    "\"clinicalStatus\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
+                                                "\"code\": \"active\"," +
+                                                "\"display\": \"Active\"" +
+                                            "}" +
+                                        "]" +
+                                    "}," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-category\"," +
+                                                    "\"code\": \"problem-list-item\"," +
+                                                    "\"display\": \"Problem List Item\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"text\": \""+baris[61].toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"recordedDate\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"recorder\": {" +
+                                        "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                    "}" +
+                               "}";
+                        json=kirimBaru("Condition");
+                        root = mapper.readTree(json);
+                        response = root.path("id");
+                        if(!response.asText().equals("")){
+                            if(simpanID("transfer_pasien_antar_ruang","no_rawat=? and tanggal_masuk=?","id_condition_diagnosa_sekunder=?",3,new String[]{
+                                    response.asText(),baris[1].toString(),baris[8].toString()
+                                })==true){
+                                baris[62]=response.asText();
+                            }
+                        }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Diagnosa Sekunder : "+e);
+                    }
+                }
+                if((!baris[61].toString().equals("")&&!baris[61].toString().equals("-"))&&!baris[62].toString().equals("")&&!baris[62].toString().equals("-")){
+                    masalahbuilder.append("{\"reference\": \"Condition/").append(baris[62].toString()).append("\"},");
+                }
+
+                //Composition Transfer Pasien Antar Ruang
+                if((!(!baris[59].toString().equals("")&&!baris[59].toString().equals("-"))||(!baris[60].toString().equals("")&&!baris[60].toString().equals("-")))&&(!(!baris[61].toString().equals("")&&!baris[61].toString().equals("-"))||(!baris[62].toString().equals("")&&!baris[62].toString().equals("-")))&&!baris[12].toString().equals("")&&!baris[15].toString().equals("")&&!baris[17].toString().equals("")&&!baris[20].toString().equals("")&&!baris[22].toString().equals("")&&!baris[24].toString().equals("")&&!baris[26].toString().equals("")&&!baris[30].toString().equals("")&&!baris[32].toString().equals("")&&!baris[34].toString().equals("")&&!baris[36].toString().equals("")&&!baris[38].toString().equals("")&&!baris[40].toString().equals("")&&!baris[42].toString().equals("")&&!baris[44].toString().equals("")&&!baris[46].toString().equals("")&&!baris[48].toString().equals("")&&!baris[50].toString().equals("")&&!baris[52].toString().equals("")&&!baris[54].toString().equals("")&&!baris[56].toString().equals("")&&!baris[58].toString().equals("")&&baris[63].toString().equals("")){
+                    try{
+                        StringBuilder iyembuilder3 = new StringBuilder();
+                        if(masalahbuilder.length()>0){
+                            masalahbuilder.setLength(masalahbuilder.length()-1);
+                            iyembuilder3.append("{\"title\": \"Diagnosa\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"11450-4\",\"display\": \"Problem list - Reported\"}]},\"entry\": [").append(masalahbuilder.toString()).append("]}");
+                        }
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Composition\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"type\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"34746-8\"," +
+                                                "\"display\": \"Nurse Note\"" +
+                                            "}" +
+                                        "]" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"author\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"date\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"title\": \"Transfer Pasien Antar Ruang\"," +
+                                    "\"section\": [" +
+                                        "{" +
+                                            "\"title\": \"Transfer\"," +
+                                            "\"entry\": [" +
+                                                "{\"reference\": \"Observation/"+baris[12].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[15].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[17].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[20].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[22].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[24].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[26].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[30].toString()+"\"}" +
+                                            "]" +
+                                        "}" + "," +
+                                        "{" +
+                                            "\"title\": \"Petugas\"," +
+                                            "\"entry\": [" +
+                                                "{\"reference\": \"Observation/"+baris[32].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[34].toString()+"\"}" +
+                                            "]" +
+                                        "}" + "," +
+                                        "{" +
+                                            "\"title\": \"Kondisi Sebelum Transfer\"," +
+                                            "\"entry\": [" +
+                                                "{\"reference\": \"Observation/"+baris[36].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[38].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[40].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[42].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[44].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[46].toString()+"\"}" +
+                                            "]" +
+                                        "}" + "," +
+                                        "{" +
+                                            "\"title\": \"Kondisi Sesudah Transfer\"," +
+                                            "\"entry\": [" +
+                                                "{\"reference\": \"Observation/"+baris[48].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[50].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[52].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[54].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[56].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[58].toString()+"\"}" +
+                                            "]" +
+                                        "}"+
+                                        (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
+                                    "]" +
+                               "}";
+                        json=kirimBaru("Composition");
+                        root = mapper.readTree(json);
+                        response = root.path("id");
+                        if(!response.asText().equals("")){
+                            if(simpanID("transfer_pasien_antar_ruang","no_rawat=? and tanggal_masuk=?","id_composition=?",3,new String[]{
+                                response.asText(),baris[1].toString(),baris[8].toString()
+                            })==true){
+                                baris[63]=response.asText();
+                            }
+                        }
+                        iyembuilder3=null;
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Composition Transfer Pasien Antar Ruang : "+e);
+                    }
+                }
+                masalahbuilder=null;
+            } catch (Exception e) {
+                System.out.println("Notifikasi : "+e);
             }
         }
     }
 
     @Override
-    protected void ubah() {
-        for(i=0;i<tabMode.getRowCount();i++){
-            if(tabMode.getValueAt(i,0).toString().equals("true")&&(!tabMode.getValueAt(i,4).toString().equals(""))&&(!tabMode.getValueAt(i,7).toString().equals(""))){
-                try {
-                    iddokter = cekViaSatuSehat.tampilIDParktisi(tabMode.getValueAt(i,7).toString());
-                    idpasien = cekViaSatuSehat.tampilIDPasien(tabMode.getValueAt(i,4).toString());
-                    StringBuilder masalahbuilder = new StringBuilder();
+    protected void ubah(Object[] baris) {
+        if(baris[0].toString().equals("true")&&(!baris[4].toString().equals(""))&&(!baris[7].toString().equals(""))){
+            try {
+                iddokter = cekViaSatuSehat.tampilIDParktisi(baris[7].toString());
+                idpasien = cekViaSatuSehat.tampilIDPasien(baris[4].toString());
+                StringBuilder masalahbuilder = new StringBuilder();
 
-                    //Ruang Asal, Ruang Selanjutnya & Tanggal Pindah
-                    if(!tabMode.getValueAt(i,12).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tabMode.getValueAt(i,12).toString()+"\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
+                //Ruang Asal, Ruang Selanjutnya & Tanggal Pindah
+                if(!baris[12].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"id\": \""+baris[12].toString()+"\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
                                             "\"coding\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"104920-4\"," +
-                                                    "\"display\": \"Transfer of care Narrative\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Transfer Pasien Antar Ruang - Ruang Asal, Ruang Selanjutnya & Tanggal Pindah\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Asal Ruang : "+tabMode.getValueAt(i,9).toString()+"; Ruang Selanjutnya : "+tabMode.getValueAt(i,10).toString()+"; Tanggal Pindah : "+tabMode.getValueAt(i,11).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimUbah("Observation",tabMode.getValueAt(i,12).toString());
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Ruang Asal, Ruang Selanjutnya & Tanggal Pindah : "+e);
-                        }
-                    }
-
-                    //Indikasi Pindah Ruang
-                    if(!tabMode.getValueAt(i,15).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tabMode.getValueAt(i,15).toString()+"\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"104920-4\"," +
-                                                    "\"display\": \"Transfer of care Narrative\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Transfer Pasien Antar Ruang - Indikasi Pindah Ruang\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Indikasi Pindah Ruang : "+tabMode.getValueAt(i,13).toString()+" "+tabMode.getValueAt(i,14).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimUbah("Observation",tabMode.getValueAt(i,15).toString());
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Indikasi Pindah Ruang : "+e);
-                        }
-                    }
-
-                    //Metode Pemindahan Pasien
-                    if(!tabMode.getValueAt(i,17).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tabMode.getValueAt(i,17).toString()+"\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"104920-4\"," +
-                                                    "\"display\": \"Transfer of care Narrative\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Transfer Pasien Antar Ruang - Metode Pemindahan Pasien\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Metode Pemindahan : "+tabMode.getValueAt(i,16).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimUbah("Observation",tabMode.getValueAt(i,17).toString());
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Metode Pemindahan Pasien : "+e);
-                        }
-                    }
-
-                    //Peralatan Yang Menyertai
-                    if(!tabMode.getValueAt(i,20).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tabMode.getValueAt(i,20).toString()+"\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"98181-1\"," +
-                                                    "\"display\": \"Medical equipment used\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Transfer Pasien Antar Ruang - Peralatan Yang Menyertai\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Peralatan : "+tabMode.getValueAt(i,18).toString()+" "+tabMode.getValueAt(i,19).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimUbah("Observation",tabMode.getValueAt(i,20).toString());
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Peralatan Yang Menyertai : "+e);
-                        }
-                    }
-
-                    //Prosedur Yang Sudah Dilakukan
-                    if(!tabMode.getValueAt(i,22).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tabMode.getValueAt(i,22).toString()+"\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"29554-3\"," +
-                                                    "\"display\": \"Procedure Narrative\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Transfer Pasien Antar Ruang - Prosedur Yang Sudah Dilakukan\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,21).toString().equals("")?"-":tabMode.getValueAt(i,21).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimUbah("Observation",tabMode.getValueAt(i,22).toString());
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Prosedur Yang Sudah Dilakukan : "+e);
-                        }
-                    }
-
-                    //Obat Yang Telah Diberikan
-                    if(!tabMode.getValueAt(i,24).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tabMode.getValueAt(i,24).toString()+"\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"10160-0\"," +
-                                                    "\"display\": \"History of Medication use Narrative\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Transfer Pasien Antar Ruang - Obat Yang Telah Diberikan\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,23).toString().equals("")?"-":tabMode.getValueAt(i,23).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimUbah("Observation",tabMode.getValueAt(i,24).toString());
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Obat Yang Telah Diberikan : "+e);
-                        }
-                    }
-
-                    //Pemeriksaan Penunjang Yang Dilakukan
-                    if(!tabMode.getValueAt(i,26).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tabMode.getValueAt(i,26).toString()+"\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"30954-2\"," +
-                                                    "\"display\": \"Relevant diagnostic tests/laboratory data note\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Transfer Pasien Antar Ruang - Pemeriksaan Penunjang Yang Dilakukan\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,25).toString().equals("")?"-":tabMode.getValueAt(i,25).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimUbah("Observation",tabMode.getValueAt(i,26).toString());
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Pemeriksaan Penunjang Yang Dilakukan : "+e);
-                        }
-                    }
-
-                    //Persetujuan Pasien/Keluarga
-                    if(!tabMode.getValueAt(i,30).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tabMode.getValueAt(i,30).toString()+"\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"105511-0\"," +
-                                                    "\"display\": \"Was consent given\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Transfer Pasien Antar Ruang - Persetujuan Pasien/Keluarga\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Pasien/Keluarga Menyetujui : "+tabMode.getValueAt(i,27).toString()+"; Nama : "+tabMode.getValueAt(i,28).toString()+"; Hubungan : "+tabMode.getValueAt(i,29).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimUbah("Observation",tabMode.getValueAt(i,30).toString());
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Persetujuan Pasien/Keluarga : "+e);
-                        }
-                    }
-
-                    //Petugas Yang Menyerahkan
-                    if(!tabMode.getValueAt(i,32).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tabMode.getValueAt(i,32).toString()+"\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://snomed.info/sct\"," +
-                                                    "\"code\": \"223366009\"," +
-                                                    "\"display\": \"Healthcare professional\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Transfer Pasien Antar Ruang - Petugas Yang Menyerahkan\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,31).toString().equals("")?"-":tabMode.getValueAt(i,31).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimUbah("Observation",tabMode.getValueAt(i,32).toString());
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Petugas Yang Menyerahkan : "+e);
-                        }
-                    }
-
-                    //Petugas Yang Menerima
-                    if(!tabMode.getValueAt(i,34).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tabMode.getValueAt(i,34).toString()+"\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://snomed.info/sct\"," +
-                                                    "\"code\": \"223366009\"," +
-                                                    "\"display\": \"Healthcare professional\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Transfer Pasien Antar Ruang - Petugas Yang Menerima\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,33).toString().equals("")?"-":tabMode.getValueAt(i,33).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimUbah("Observation",tabMode.getValueAt(i,34).toString());
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Petugas Yang Menerima : "+e);
-                        }
-                    }
-
-                    //Keluhan Utama Sebelum Transfer
-                    if(!tabMode.getValueAt(i,36).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tabMode.getValueAt(i,36).toString()+"\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"10154-3\"," +
-                                                    "\"display\": \"Chief complaint Narrative - Reported\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Transfer Pasien Antar Ruang - Keluhan Utama Sebelum Transfer\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,35).toString().equals("")?"-":tabMode.getValueAt(i,35).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimUbah("Observation",tabMode.getValueAt(i,36).toString());
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Keluhan Utama Sebelum Transfer : "+e);
-                        }
-                    }
-
-                    //Keadaan Umum Sebelum Transfer
-                    if(!tabMode.getValueAt(i,38).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tabMode.getValueAt(i,38).toString()+"\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"10210-3\"," +
-                                                    "\"display\": \"Physical findings of General status Narrative\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Transfer Pasien Antar Ruang - Keadaan Umum Sebelum Transfer\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,37).toString().equals("")?"-":tabMode.getValueAt(i,37).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimUbah("Observation",tabMode.getValueAt(i,38).toString());
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Keadaan Umum Sebelum Transfer : "+e);
-                        }
-                    }
-
-                    //Tekanan Darah Sebelum Transfer
-                    if(!tabMode.getValueAt(i,40).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tabMode.getValueAt(i,40).toString()+"\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"35094-2\"," +
-                                                    "\"display\": \"Blood pressure panel\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Transfer Pasien Antar Ruang - Tekanan Darah Sebelum Transfer\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,39).toString().equals("")?"-":tabMode.getValueAt(i,39).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimUbah("Observation",tabMode.getValueAt(i,40).toString());
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Tekanan Darah Sebelum Transfer : "+e);
-                        }
-                    }
-
-                    //Nadi Sebelum Transfer
-                    if(!tabMode.getValueAt(i,42).toString().equals("")&&!SatuSehatNilai.angka(tabMode.getValueAt(i,41).toString()).equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tabMode.getValueAt(i,42).toString()+"\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"vital-signs\"," +
-                                                        "\"display\": \"Vital Signs\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"8867-4\"," +
-                                                    "\"display\": \"Heart rate\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Transfer Pasien Antar Ruang - Nadi Sebelum Transfer\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueQuantity\": {" +
-                                            "\"value\": " + SatuSehatNilai.angka(tabMode.getValueAt(i,41).toString()) + "," +
-                                            "\"unit\": \"/min\"," +
-                                            "\"system\": \"http://unitsofmeasure.org\"," +
-                                            "\"code\": \"/min\"" +
-                                        "}" +
-                                   "}";
-                            json=kirimUbah("Observation",tabMode.getValueAt(i,42).toString());
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Nadi Sebelum Transfer : "+e);
-                        }
-                    }
-
-                    //Respirasi Sebelum Transfer
-                    if(!tabMode.getValueAt(i,44).toString().equals("")&&!SatuSehatNilai.angka(tabMode.getValueAt(i,43).toString()).equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tabMode.getValueAt(i,44).toString()+"\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"vital-signs\"," +
-                                                        "\"display\": \"Vital Signs\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"9279-1\"," +
-                                                    "\"display\": \"Respiratory rate\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Transfer Pasien Antar Ruang - Respirasi Sebelum Transfer\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueQuantity\": {" +
-                                            "\"value\": " + SatuSehatNilai.angka(tabMode.getValueAt(i,43).toString()) + "," +
-                                            "\"unit\": \"/min\"," +
-                                            "\"system\": \"http://unitsofmeasure.org\"," +
-                                            "\"code\": \"/min\"" +
-                                        "}" +
-                                   "}";
-                            json=kirimUbah("Observation",tabMode.getValueAt(i,44).toString());
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Respirasi Sebelum Transfer : "+e);
-                        }
-                    }
-
-                    //Suhu Sebelum Transfer
-                    if(!tabMode.getValueAt(i,46).toString().equals("")&&!SatuSehatNilai.angka(tabMode.getValueAt(i,45).toString()).equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tabMode.getValueAt(i,46).toString()+"\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"vital-signs\"," +
-                                                        "\"display\": \"Vital Signs\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"8310-5\"," +
-                                                    "\"display\": \"Body temperature\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Transfer Pasien Antar Ruang - Suhu Sebelum Transfer\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueQuantity\": {" +
-                                            "\"value\": " + SatuSehatNilai.angka(tabMode.getValueAt(i,45).toString()) + "," +
-                                            "\"unit\": \"degree Celsius\"," +
-                                            "\"system\": \"http://unitsofmeasure.org\"," +
-                                            "\"code\": \"Cel\"" +
-                                        "}" +
-                                   "}";
-                            json=kirimUbah("Observation",tabMode.getValueAt(i,46).toString());
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Suhu Sebelum Transfer : "+e);
-                        }
-                    }
-
-                    //Keluhan Utama Sesudah Transfer
-                    if(!tabMode.getValueAt(i,48).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tabMode.getValueAt(i,48).toString()+"\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"10154-3\"," +
-                                                    "\"display\": \"Chief complaint Narrative - Reported\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Transfer Pasien Antar Ruang - Keluhan Utama Sesudah Transfer\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,47).toString().equals("")?"-":tabMode.getValueAt(i,47).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimUbah("Observation",tabMode.getValueAt(i,48).toString());
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Keluhan Utama Sesudah Transfer : "+e);
-                        }
-                    }
-
-                    //Keadaan Umum Sesudah Transfer
-                    if(!tabMode.getValueAt(i,50).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tabMode.getValueAt(i,50).toString()+"\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"10210-3\"," +
-                                                    "\"display\": \"Physical findings of General status Narrative\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Transfer Pasien Antar Ruang - Keadaan Umum Sesudah Transfer\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,49).toString().equals("")?"-":tabMode.getValueAt(i,49).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimUbah("Observation",tabMode.getValueAt(i,50).toString());
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Keadaan Umum Sesudah Transfer : "+e);
-                        }
-                    }
-
-                    //Tekanan Darah Sesudah Transfer
-                    if(!tabMode.getValueAt(i,52).toString().equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tabMode.getValueAt(i,52).toString()+"\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"Exam\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"35094-2\"," +
-                                                    "\"display\": \"Blood pressure panel\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Transfer Pasien Antar Ruang - Tekanan Darah Sesudah Transfer\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tabMode.getValueAt(i,51).toString().equals("")?"-":tabMode.getValueAt(i,51).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                   "}";
-                            json=kirimUbah("Observation",tabMode.getValueAt(i,52).toString());
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Tekanan Darah Sesudah Transfer : "+e);
-                        }
-                    }
-
-                    //Nadi Sesudah Transfer
-                    if(!tabMode.getValueAt(i,54).toString().equals("")&&!SatuSehatNilai.angka(tabMode.getValueAt(i,53).toString()).equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tabMode.getValueAt(i,54).toString()+"\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"vital-signs\"," +
-                                                        "\"display\": \"Vital Signs\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"8867-4\"," +
-                                                    "\"display\": \"Heart rate\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Transfer Pasien Antar Ruang - Nadi Sesudah Transfer\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueQuantity\": {" +
-                                            "\"value\": " + SatuSehatNilai.angka(tabMode.getValueAt(i,53).toString()) + "," +
-                                            "\"unit\": \"/min\"," +
-                                            "\"system\": \"http://unitsofmeasure.org\"," +
-                                            "\"code\": \"/min\"" +
-                                        "}" +
-                                   "}";
-                            json=kirimUbah("Observation",tabMode.getValueAt(i,54).toString());
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Nadi Sesudah Transfer : "+e);
-                        }
-                    }
-
-                    //Respirasi Sesudah Transfer
-                    if(!tabMode.getValueAt(i,56).toString().equals("")&&!SatuSehatNilai.angka(tabMode.getValueAt(i,55).toString()).equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tabMode.getValueAt(i,56).toString()+"\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"vital-signs\"," +
-                                                        "\"display\": \"Vital Signs\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"9279-1\"," +
-                                                    "\"display\": \"Respiratory rate\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Transfer Pasien Antar Ruang - Respirasi Sesudah Transfer\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueQuantity\": {" +
-                                            "\"value\": " + SatuSehatNilai.angka(tabMode.getValueAt(i,55).toString()) + "," +
-                                            "\"unit\": \"/min\"," +
-                                            "\"system\": \"http://unitsofmeasure.org\"," +
-                                            "\"code\": \"/min\"" +
-                                        "}" +
-                                   "}";
-                            json=kirimUbah("Observation",tabMode.getValueAt(i,56).toString());
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Respirasi Sesudah Transfer : "+e);
-                        }
-                    }
-
-                    //Suhu Sesudah Transfer
-                    if(!tabMode.getValueAt(i,58).toString().equals("")&&!SatuSehatNilai.angka(tabMode.getValueAt(i,57).toString()).equals("")){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tabMode.getValueAt(i,58).toString()+"\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"vital-signs\"," +
-                                                        "\"display\": \"Vital Signs\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"8310-5\"," +
-                                                    "\"display\": \"Body temperature\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Transfer Pasien Antar Ruang - Suhu Sesudah Transfer\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"effectiveDateTime\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueQuantity\": {" +
-                                            "\"value\": " + SatuSehatNilai.angka(tabMode.getValueAt(i,57).toString()) + "," +
-                                            "\"unit\": \"degree Celsius\"," +
-                                            "\"system\": \"http://unitsofmeasure.org\"," +
-                                            "\"code\": \"Cel\"" +
-                                        "}" +
-                                   "}";
-                            json=kirimUbah("Observation",tabMode.getValueAt(i,58).toString());
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Suhu Sesudah Transfer : "+e);
-                        }
-                    }
-
-                    //Diagnosa Utama
-                    if(!tabMode.getValueAt(i,60).toString().equals("")&&!tabMode.getValueAt(i,60).toString().equals("-")&&(!tabMode.getValueAt(i,59).toString().equals("")&&!tabMode.getValueAt(i,59).toString().equals("-"))){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Condition\"," +
-                                        "\"id\": \""+tabMode.getValueAt(i,60).toString()+"\"," +
-                                        "\"clinicalStatus\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
-                                                    "\"code\": \"active\"," +
-                                                    "\"display\": \"Active\"" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
                                                 "}" +
                                             "]" +
-                                        "}," +
-                                        "\"category\": [" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
                                             "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-category\"," +
-                                                        "\"code\": \"problem-list-item\"," +
-                                                        "\"display\": \"Problem List Item\"" +
-                                                    "}" +
-                                                "]" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"104920-4\"," +
+                                                "\"display\": \"Transfer of care Narrative\"" +
                                             "}" +
                                         "]," +
-                                        "\"code\": {" +
-                                            "\"text\": \""+tabMode.getValueAt(i,59).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"recordedDate\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"recorder\": {" +
+                                        "\"text\": \"Transfer Pasien Antar Ruang - Ruang Asal, Ruang Selanjutnya & Tanggal Pindah\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
                                             "\"reference\": \"Practitioner/"+iddokter+"\"" +
                                         "}" +
-                                   "}";
-                            json=kirimUbah("Condition",tabMode.getValueAt(i,60).toString());
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Diagnosa Utama : "+e);
-                        }
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+("Asal Ruang : "+baris[9].toString()+"; Ruang Selanjutnya : "+baris[10].toString()+"; Tanggal Pindah : "+baris[11].toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimUbah("Observation",baris[12].toString());
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Ruang Asal, Ruang Selanjutnya & Tanggal Pindah : "+e);
                     }
-                    if((!tabMode.getValueAt(i,59).toString().equals("")&&!tabMode.getValueAt(i,59).toString().equals("-"))&&!tabMode.getValueAt(i,60).toString().equals("")&&!tabMode.getValueAt(i,60).toString().equals("-")){
-                        masalahbuilder.append("{\"reference\": \"Condition/").append(tabMode.getValueAt(i,60).toString()).append("\"},");
-                    }
-
-                    //Diagnosa Sekunder
-                    if(!tabMode.getValueAt(i,62).toString().equals("")&&!tabMode.getValueAt(i,62).toString().equals("-")&&(!tabMode.getValueAt(i,61).toString().equals("")&&!tabMode.getValueAt(i,61).toString().equals("-"))){
-                        try{
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Condition\"," +
-                                        "\"id\": \""+tabMode.getValueAt(i,62).toString()+"\"," +
-                                        "\"clinicalStatus\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
-                                                    "\"code\": \"active\"," +
-                                                    "\"display\": \"Active\"" +
-                                                "}" +
-                                            "]" +
-                                        "}," +
-                                        "\"category\": [" +
-                                            "{" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-category\"," +
-                                                        "\"code\": \"problem-list-item\"," +
-                                                        "\"display\": \"Problem List Item\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}" +
-                                        "]," +
-                                        "\"code\": {" +
-                                            "\"text\": \""+tabMode.getValueAt(i,61).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"recordedDate\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"recorder\": {" +
-                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                        "}" +
-                                   "}";
-                            json=kirimUbah("Condition",tabMode.getValueAt(i,62).toString());
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Diagnosa Sekunder : "+e);
-                        }
-                    }
-                    if((!tabMode.getValueAt(i,61).toString().equals("")&&!tabMode.getValueAt(i,61).toString().equals("-"))&&!tabMode.getValueAt(i,62).toString().equals("")&&!tabMode.getValueAt(i,62).toString().equals("-")){
-                        masalahbuilder.append("{\"reference\": \"Condition/").append(tabMode.getValueAt(i,62).toString()).append("\"},");
-                    }
-
-                    //Composition Transfer Pasien Antar Ruang
-                    if((!(!tabMode.getValueAt(i,59).toString().equals("")&&!tabMode.getValueAt(i,59).toString().equals("-"))||(!tabMode.getValueAt(i,60).toString().equals("")&&!tabMode.getValueAt(i,60).toString().equals("-")))&&(!(!tabMode.getValueAt(i,61).toString().equals("")&&!tabMode.getValueAt(i,61).toString().equals("-"))||(!tabMode.getValueAt(i,62).toString().equals("")&&!tabMode.getValueAt(i,62).toString().equals("-")))&&!tabMode.getValueAt(i,12).toString().equals("")&&!tabMode.getValueAt(i,15).toString().equals("")&&!tabMode.getValueAt(i,17).toString().equals("")&&!tabMode.getValueAt(i,20).toString().equals("")&&!tabMode.getValueAt(i,22).toString().equals("")&&!tabMode.getValueAt(i,24).toString().equals("")&&!tabMode.getValueAt(i,26).toString().equals("")&&!tabMode.getValueAt(i,30).toString().equals("")&&!tabMode.getValueAt(i,32).toString().equals("")&&!tabMode.getValueAt(i,34).toString().equals("")&&!tabMode.getValueAt(i,36).toString().equals("")&&!tabMode.getValueAt(i,38).toString().equals("")&&!tabMode.getValueAt(i,40).toString().equals("")&&!tabMode.getValueAt(i,42).toString().equals("")&&!tabMode.getValueAt(i,44).toString().equals("")&&!tabMode.getValueAt(i,46).toString().equals("")&&!tabMode.getValueAt(i,48).toString().equals("")&&!tabMode.getValueAt(i,50).toString().equals("")&&!tabMode.getValueAt(i,52).toString().equals("")&&!tabMode.getValueAt(i,54).toString().equals("")&&!tabMode.getValueAt(i,56).toString().equals("")&&!tabMode.getValueAt(i,58).toString().equals("")&&!tabMode.getValueAt(i,63).toString().equals("")){
-                        try{
-                            StringBuilder iyembuilder3 = new StringBuilder();
-                            if(masalahbuilder.length()>0){
-                                masalahbuilder.setLength(masalahbuilder.length()-1);
-                                iyembuilder3.append("{\"title\": \"Diagnosa\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"11450-4\",\"display\": \"Problem list - Reported\"}]},\"entry\": [").append(masalahbuilder.toString()).append("]}");
-                            }
-                            headers = new HttpHeaders();
-                            headers.setContentType(MediaType.APPLICATION_JSON);
-                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                            json = "{" +
-                                        "\"resourceType\": \"Composition\"," +
-                                        "\"id\": \""+tabMode.getValueAt(i,63).toString()+"\"," +
-                                        "\"status\": \"final\"," +
-                                        "\"type\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"34746-8\"," +
-                                                    "\"display\": \"Nurse Note\"" +
-                                                "}" +
-                                            "]" +
-                                        "}," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
-                                        "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tabMode.getValueAt(i,5).toString()+"\"" +
-                                        "}," +
-                                        "\"author\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"date\": \""+tabMode.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"title\": \"Transfer Pasien Antar Ruang\"," +
-                                        "\"section\": [" +
-                                            "{" +
-                                                "\"title\": \"Transfer\"," +
-                                                "\"entry\": [" +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,12).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,15).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,17).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,20).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,22).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,24).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,26).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,30).toString()+"\"}" +
-                                                "]" +
-                                            "}" + "," +
-                                            "{" +
-                                                "\"title\": \"Petugas\"," +
-                                                "\"entry\": [" +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,32).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,34).toString()+"\"}" +
-                                                "]" +
-                                            "}" + "," +
-                                            "{" +
-                                                "\"title\": \"Kondisi Sebelum Transfer\"," +
-                                                "\"entry\": [" +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,36).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,38).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,40).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,42).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,44).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,46).toString()+"\"}" +
-                                                "]" +
-                                            "}" + "," +
-                                            "{" +
-                                                "\"title\": \"Kondisi Sesudah Transfer\"," +
-                                                "\"entry\": [" +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,48).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,50).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,52).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,54).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,56).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tabMode.getValueAt(i,58).toString()+"\"}" +
-                                                "]" +
-                                            "}"+
-                                            (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
-                                        "]" +
-                                   "}";
-                            json=kirimUbah("Composition",tabMode.getValueAt(i,63).toString());
-                            tabMode.setValueAt(false,i,0);
-                            iyembuilder3=null;
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Composition Transfer Pasien Antar Ruang : "+e);
-                        }
-                    }
-                    masalahbuilder=null;
-                } catch (Exception e) {
-                    System.out.println("Notifikasi : "+e);
                 }
+
+                //Indikasi Pindah Ruang
+                if(!baris[15].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"id\": \""+baris[15].toString()+"\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"104920-4\"," +
+                                                "\"display\": \"Transfer of care Narrative\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"text\": \"Transfer Pasien Antar Ruang - Indikasi Pindah Ruang\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+("Indikasi Pindah Ruang : "+baris[13].toString()+" "+baris[14].toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimUbah("Observation",baris[15].toString());
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Indikasi Pindah Ruang : "+e);
+                    }
+                }
+
+                //Metode Pemindahan Pasien
+                if(!baris[17].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"id\": \""+baris[17].toString()+"\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"104920-4\"," +
+                                                "\"display\": \"Transfer of care Narrative\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"text\": \"Transfer Pasien Antar Ruang - Metode Pemindahan Pasien\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+("Metode Pemindahan : "+baris[16].toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimUbah("Observation",baris[17].toString());
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Metode Pemindahan Pasien : "+e);
+                    }
+                }
+
+                //Peralatan Yang Menyertai
+                if(!baris[20].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"id\": \""+baris[20].toString()+"\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"98181-1\"," +
+                                                "\"display\": \"Medical equipment used\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"text\": \"Transfer Pasien Antar Ruang - Peralatan Yang Menyertai\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+("Peralatan : "+baris[18].toString()+" "+baris[19].toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimUbah("Observation",baris[20].toString());
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Peralatan Yang Menyertai : "+e);
+                    }
+                }
+
+                //Prosedur Yang Sudah Dilakukan
+                if(!baris[22].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"id\": \""+baris[22].toString()+"\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"29554-3\"," +
+                                                "\"display\": \"Procedure Narrative\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"text\": \"Transfer Pasien Antar Ruang - Prosedur Yang Sudah Dilakukan\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[21].toString().equals("")?"-":baris[21].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimUbah("Observation",baris[22].toString());
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Prosedur Yang Sudah Dilakukan : "+e);
+                    }
+                }
+
+                //Obat Yang Telah Diberikan
+                if(!baris[24].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"id\": \""+baris[24].toString()+"\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"10160-0\"," +
+                                                "\"display\": \"History of Medication use Narrative\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"text\": \"Transfer Pasien Antar Ruang - Obat Yang Telah Diberikan\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[23].toString().equals("")?"-":baris[23].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimUbah("Observation",baris[24].toString());
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Obat Yang Telah Diberikan : "+e);
+                    }
+                }
+
+                //Pemeriksaan Penunjang Yang Dilakukan
+                if(!baris[26].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"id\": \""+baris[26].toString()+"\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"30954-2\"," +
+                                                "\"display\": \"Relevant diagnostic tests/laboratory data note\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"text\": \"Transfer Pasien Antar Ruang - Pemeriksaan Penunjang Yang Dilakukan\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[25].toString().equals("")?"-":baris[25].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimUbah("Observation",baris[26].toString());
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Pemeriksaan Penunjang Yang Dilakukan : "+e);
+                    }
+                }
+
+                //Persetujuan Pasien/Keluarga
+                if(!baris[30].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"id\": \""+baris[30].toString()+"\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"105511-0\"," +
+                                                "\"display\": \"Was consent given\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"text\": \"Transfer Pasien Antar Ruang - Persetujuan Pasien/Keluarga\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+("Pasien/Keluarga Menyetujui : "+baris[27].toString()+"; Nama : "+baris[28].toString()+"; Hubungan : "+baris[29].toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimUbah("Observation",baris[30].toString());
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Persetujuan Pasien/Keluarga : "+e);
+                    }
+                }
+
+                //Petugas Yang Menyerahkan
+                if(!baris[32].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"id\": \""+baris[32].toString()+"\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://snomed.info/sct\"," +
+                                                "\"code\": \"223366009\"," +
+                                                "\"display\": \"Healthcare professional\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"text\": \"Transfer Pasien Antar Ruang - Petugas Yang Menyerahkan\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[31].toString().equals("")?"-":baris[31].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimUbah("Observation",baris[32].toString());
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Petugas Yang Menyerahkan : "+e);
+                    }
+                }
+
+                //Petugas Yang Menerima
+                if(!baris[34].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"id\": \""+baris[34].toString()+"\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://snomed.info/sct\"," +
+                                                "\"code\": \"223366009\"," +
+                                                "\"display\": \"Healthcare professional\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"text\": \"Transfer Pasien Antar Ruang - Petugas Yang Menerima\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[33].toString().equals("")?"-":baris[33].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimUbah("Observation",baris[34].toString());
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Petugas Yang Menerima : "+e);
+                    }
+                }
+
+                //Keluhan Utama Sebelum Transfer
+                if(!baris[36].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"id\": \""+baris[36].toString()+"\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"10154-3\"," +
+                                                "\"display\": \"Chief complaint Narrative - Reported\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"text\": \"Transfer Pasien Antar Ruang - Keluhan Utama Sebelum Transfer\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[35].toString().equals("")?"-":baris[35].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimUbah("Observation",baris[36].toString());
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Keluhan Utama Sebelum Transfer : "+e);
+                    }
+                }
+
+                //Keadaan Umum Sebelum Transfer
+                if(!baris[38].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"id\": \""+baris[38].toString()+"\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"10210-3\"," +
+                                                "\"display\": \"Physical findings of General status Narrative\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"text\": \"Transfer Pasien Antar Ruang - Keadaan Umum Sebelum Transfer\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[37].toString().equals("")?"-":baris[37].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimUbah("Observation",baris[38].toString());
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Keadaan Umum Sebelum Transfer : "+e);
+                    }
+                }
+
+                //Tekanan Darah Sebelum Transfer
+                if(!baris[40].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"id\": \""+baris[40].toString()+"\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"35094-2\"," +
+                                                "\"display\": \"Blood pressure panel\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"text\": \"Transfer Pasien Antar Ruang - Tekanan Darah Sebelum Transfer\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[39].toString().equals("")?"-":baris[39].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimUbah("Observation",baris[40].toString());
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Tekanan Darah Sebelum Transfer : "+e);
+                    }
+                }
+
+                //Nadi Sebelum Transfer
+                if(!baris[42].toString().equals("")&&!SatuSehatNilai.angka(baris[41].toString()).equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"id\": \""+baris[42].toString()+"\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"vital-signs\"," +
+                                                    "\"display\": \"Vital Signs\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"8867-4\"," +
+                                                "\"display\": \"Heart rate\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"text\": \"Transfer Pasien Antar Ruang - Nadi Sebelum Transfer\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueQuantity\": {" +
+                                        "\"value\": " + SatuSehatNilai.angka(baris[41].toString()) + "," +
+                                        "\"unit\": \"/min\"," +
+                                        "\"system\": \"http://unitsofmeasure.org\"," +
+                                        "\"code\": \"/min\"" +
+                                    "}" +
+                               "}";
+                        json=kirimUbah("Observation",baris[42].toString());
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Nadi Sebelum Transfer : "+e);
+                    }
+                }
+
+                //Respirasi Sebelum Transfer
+                if(!baris[44].toString().equals("")&&!SatuSehatNilai.angka(baris[43].toString()).equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"id\": \""+baris[44].toString()+"\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"vital-signs\"," +
+                                                    "\"display\": \"Vital Signs\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"9279-1\"," +
+                                                "\"display\": \"Respiratory rate\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"text\": \"Transfer Pasien Antar Ruang - Respirasi Sebelum Transfer\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueQuantity\": {" +
+                                        "\"value\": " + SatuSehatNilai.angka(baris[43].toString()) + "," +
+                                        "\"unit\": \"/min\"," +
+                                        "\"system\": \"http://unitsofmeasure.org\"," +
+                                        "\"code\": \"/min\"" +
+                                    "}" +
+                               "}";
+                        json=kirimUbah("Observation",baris[44].toString());
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Respirasi Sebelum Transfer : "+e);
+                    }
+                }
+
+                //Suhu Sebelum Transfer
+                if(!baris[46].toString().equals("")&&!SatuSehatNilai.angka(baris[45].toString()).equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"id\": \""+baris[46].toString()+"\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"vital-signs\"," +
+                                                    "\"display\": \"Vital Signs\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"8310-5\"," +
+                                                "\"display\": \"Body temperature\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"text\": \"Transfer Pasien Antar Ruang - Suhu Sebelum Transfer\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueQuantity\": {" +
+                                        "\"value\": " + SatuSehatNilai.angka(baris[45].toString()) + "," +
+                                        "\"unit\": \"degree Celsius\"," +
+                                        "\"system\": \"http://unitsofmeasure.org\"," +
+                                        "\"code\": \"Cel\"" +
+                                    "}" +
+                               "}";
+                        json=kirimUbah("Observation",baris[46].toString());
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Suhu Sebelum Transfer : "+e);
+                    }
+                }
+
+                //Keluhan Utama Sesudah Transfer
+                if(!baris[48].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"id\": \""+baris[48].toString()+"\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"10154-3\"," +
+                                                "\"display\": \"Chief complaint Narrative - Reported\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"text\": \"Transfer Pasien Antar Ruang - Keluhan Utama Sesudah Transfer\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[47].toString().equals("")?"-":baris[47].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimUbah("Observation",baris[48].toString());
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Keluhan Utama Sesudah Transfer : "+e);
+                    }
+                }
+
+                //Keadaan Umum Sesudah Transfer
+                if(!baris[50].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"id\": \""+baris[50].toString()+"\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"10210-3\"," +
+                                                "\"display\": \"Physical findings of General status Narrative\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"text\": \"Transfer Pasien Antar Ruang - Keadaan Umum Sesudah Transfer\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[49].toString().equals("")?"-":baris[49].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimUbah("Observation",baris[50].toString());
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Keadaan Umum Sesudah Transfer : "+e);
+                    }
+                }
+
+                //Tekanan Darah Sesudah Transfer
+                if(!baris[52].toString().equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"id\": \""+baris[52].toString()+"\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"exam\"," +
+                                                    "\"display\": \"Exam\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"35094-2\"," +
+                                                "\"display\": \"Blood pressure panel\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"text\": \"Transfer Pasien Antar Ruang - Tekanan Darah Sesudah Transfer\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueString\": \""+((baris[51].toString().equals("")?"-":baris[51].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                               "}";
+                        json=kirimUbah("Observation",baris[52].toString());
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Tekanan Darah Sesudah Transfer : "+e);
+                    }
+                }
+
+                //Nadi Sesudah Transfer
+                if(!baris[54].toString().equals("")&&!SatuSehatNilai.angka(baris[53].toString()).equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"id\": \""+baris[54].toString()+"\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"vital-signs\"," +
+                                                    "\"display\": \"Vital Signs\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"8867-4\"," +
+                                                "\"display\": \"Heart rate\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"text\": \"Transfer Pasien Antar Ruang - Nadi Sesudah Transfer\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueQuantity\": {" +
+                                        "\"value\": " + SatuSehatNilai.angka(baris[53].toString()) + "," +
+                                        "\"unit\": \"/min\"," +
+                                        "\"system\": \"http://unitsofmeasure.org\"," +
+                                        "\"code\": \"/min\"" +
+                                    "}" +
+                               "}";
+                        json=kirimUbah("Observation",baris[54].toString());
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Nadi Sesudah Transfer : "+e);
+                    }
+                }
+
+                //Respirasi Sesudah Transfer
+                if(!baris[56].toString().equals("")&&!SatuSehatNilai.angka(baris[55].toString()).equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"id\": \""+baris[56].toString()+"\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"vital-signs\"," +
+                                                    "\"display\": \"Vital Signs\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"9279-1\"," +
+                                                "\"display\": \"Respiratory rate\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"text\": \"Transfer Pasien Antar Ruang - Respirasi Sesudah Transfer\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueQuantity\": {" +
+                                        "\"value\": " + SatuSehatNilai.angka(baris[55].toString()) + "," +
+                                        "\"unit\": \"/min\"," +
+                                        "\"system\": \"http://unitsofmeasure.org\"," +
+                                        "\"code\": \"/min\"" +
+                                    "}" +
+                               "}";
+                        json=kirimUbah("Observation",baris[56].toString());
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Respirasi Sesudah Transfer : "+e);
+                    }
+                }
+
+                //Suhu Sesudah Transfer
+                if(!baris[58].toString().equals("")&&!SatuSehatNilai.angka(baris[57].toString()).equals("")){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Observation\"," +
+                                    "\"id\": \""+baris[58].toString()+"\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                    "\"code\": \"vital-signs\"," +
+                                                    "\"display\": \"Vital Signs\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"8310-5\"," +
+                                                "\"display\": \"Body temperature\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"text\": \"Transfer Pasien Antar Ruang - Suhu Sesudah Transfer\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"performer\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"valueQuantity\": {" +
+                                        "\"value\": " + SatuSehatNilai.angka(baris[57].toString()) + "," +
+                                        "\"unit\": \"degree Celsius\"," +
+                                        "\"system\": \"http://unitsofmeasure.org\"," +
+                                        "\"code\": \"Cel\"" +
+                                    "}" +
+                               "}";
+                        json=kirimUbah("Observation",baris[58].toString());
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Suhu Sesudah Transfer : "+e);
+                    }
+                }
+
+                //Diagnosa Utama
+                if(!baris[60].toString().equals("")&&!baris[60].toString().equals("-")&&(!baris[59].toString().equals("")&&!baris[59].toString().equals("-"))){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Condition\"," +
+                                    "\"id\": \""+baris[60].toString()+"\"," +
+                                    "\"clinicalStatus\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
+                                                "\"code\": \"active\"," +
+                                                "\"display\": \"Active\"" +
+                                            "}" +
+                                        "]" +
+                                    "}," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-category\"," +
+                                                    "\"code\": \"problem-list-item\"," +
+                                                    "\"display\": \"Problem List Item\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"text\": \""+baris[59].toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"recordedDate\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"recorder\": {" +
+                                        "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                    "}" +
+                               "}";
+                        json=kirimUbah("Condition",baris[60].toString());
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Diagnosa Utama : "+e);
+                    }
+                }
+                if((!baris[59].toString().equals("")&&!baris[59].toString().equals("-"))&&!baris[60].toString().equals("")&&!baris[60].toString().equals("-")){
+                    masalahbuilder.append("{\"reference\": \"Condition/").append(baris[60].toString()).append("\"},");
+                }
+
+                //Diagnosa Sekunder
+                if(!baris[62].toString().equals("")&&!baris[62].toString().equals("-")&&(!baris[61].toString().equals("")&&!baris[61].toString().equals("-"))){
+                    try{
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Condition\"," +
+                                    "\"id\": \""+baris[62].toString()+"\"," +
+                                    "\"clinicalStatus\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
+                                                "\"code\": \"active\"," +
+                                                "\"display\": \"Active\"" +
+                                            "}" +
+                                        "]" +
+                                    "}," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-category\"," +
+                                                    "\"code\": \"problem-list-item\"," +
+                                                    "\"display\": \"Problem List Item\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"text\": \""+baris[61].toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"recordedDate\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"recorder\": {" +
+                                        "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                    "}" +
+                               "}";
+                        json=kirimUbah("Condition",baris[62].toString());
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Diagnosa Sekunder : "+e);
+                    }
+                }
+                if((!baris[61].toString().equals("")&&!baris[61].toString().equals("-"))&&!baris[62].toString().equals("")&&!baris[62].toString().equals("-")){
+                    masalahbuilder.append("{\"reference\": \"Condition/").append(baris[62].toString()).append("\"},");
+                }
+
+                //Composition Transfer Pasien Antar Ruang
+                if((!(!baris[59].toString().equals("")&&!baris[59].toString().equals("-"))||(!baris[60].toString().equals("")&&!baris[60].toString().equals("-")))&&(!(!baris[61].toString().equals("")&&!baris[61].toString().equals("-"))||(!baris[62].toString().equals("")&&!baris[62].toString().equals("-")))&&!baris[12].toString().equals("")&&!baris[15].toString().equals("")&&!baris[17].toString().equals("")&&!baris[20].toString().equals("")&&!baris[22].toString().equals("")&&!baris[24].toString().equals("")&&!baris[26].toString().equals("")&&!baris[30].toString().equals("")&&!baris[32].toString().equals("")&&!baris[34].toString().equals("")&&!baris[36].toString().equals("")&&!baris[38].toString().equals("")&&!baris[40].toString().equals("")&&!baris[42].toString().equals("")&&!baris[44].toString().equals("")&&!baris[46].toString().equals("")&&!baris[48].toString().equals("")&&!baris[50].toString().equals("")&&!baris[52].toString().equals("")&&!baris[54].toString().equals("")&&!baris[56].toString().equals("")&&!baris[58].toString().equals("")&&!baris[63].toString().equals("")){
+                    try{
+                        StringBuilder iyembuilder3 = new StringBuilder();
+                        if(masalahbuilder.length()>0){
+                            masalahbuilder.setLength(masalahbuilder.length()-1);
+                            iyembuilder3.append("{\"title\": \"Diagnosa\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"11450-4\",\"display\": \"Problem list - Reported\"}]},\"entry\": [").append(masalahbuilder.toString()).append("]}");
+                        }
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                        json = "{" +
+                                    "\"resourceType\": \"Composition\"," +
+                                    "\"id\": \""+baris[63].toString()+"\"," +
+                                    "\"status\": \"final\"," +
+                                    "\"type\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://loinc.org\"," +
+                                                "\"code\": \"34746-8\"," +
+                                                "\"display\": \"Nurse Note\"" +
+                                            "}" +
+                                        "]" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+baris[5].toString()+"\"" +
+                                    "}," +
+                                    "\"author\": [" +
+                                        "{" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                    "]," +
+                                    "\"date\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"title\": \"Transfer Pasien Antar Ruang\"," +
+                                    "\"section\": [" +
+                                        "{" +
+                                            "\"title\": \"Transfer\"," +
+                                            "\"entry\": [" +
+                                                "{\"reference\": \"Observation/"+baris[12].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[15].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[17].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[20].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[22].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[24].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[26].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[30].toString()+"\"}" +
+                                            "]" +
+                                        "}" + "," +
+                                        "{" +
+                                            "\"title\": \"Petugas\"," +
+                                            "\"entry\": [" +
+                                                "{\"reference\": \"Observation/"+baris[32].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[34].toString()+"\"}" +
+                                            "]" +
+                                        "}" + "," +
+                                        "{" +
+                                            "\"title\": \"Kondisi Sebelum Transfer\"," +
+                                            "\"entry\": [" +
+                                                "{\"reference\": \"Observation/"+baris[36].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[38].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[40].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[42].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[44].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[46].toString()+"\"}" +
+                                            "]" +
+                                        "}" + "," +
+                                        "{" +
+                                            "\"title\": \"Kondisi Sesudah Transfer\"," +
+                                            "\"entry\": [" +
+                                                "{\"reference\": \"Observation/"+baris[48].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[50].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[52].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[54].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[56].toString()+"\"}," +
+                                                "{\"reference\": \"Observation/"+baris[58].toString()+"\"}" +
+                                            "]" +
+                                        "}"+
+                                        (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
+                                    "]" +
+                               "}";
+                        json=kirimUbah("Composition",baris[63].toString());
+                        iyembuilder3=null;
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Composition Transfer Pasien Antar Ruang : "+e);
+                    }
+                }
+                masalahbuilder=null;
+            } catch (Exception e) {
+                System.out.println("Notifikasi : "+e);
             }
         }
     }

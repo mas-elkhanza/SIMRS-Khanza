@@ -1314,18 +1314,19 @@ private void btnPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FI
                 tbDokter.requestFocus();
             }else{
                 this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-                Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
+                StringBuilder iyemcetak = new StringBuilder();
                 row=tabMode.getRowCount();
                 for(i=0;i<row;i++){
                     if(Valid.SetAngka(tbDokter.getValueAt(i,2).toString())>0){
-                        Sequel.menyimpan("temporary","'"+i+"','"+
-                                    tabMode.getValueAt(i,1).toString()+"','"+
-                                    tabMode.getValueAt(i,2).toString()+"','"+
-                                    Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,3).toString()))+"','"+
-                                    Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,4).toString()))+"','"+
-                                    Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,5).toString()))+"','"+
-                                    Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,6).toString()))+"','"+
-                                    Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,7).toString()))+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Transaksi Pemesanan");
+                        iyemcetak.append("{").
+                                        append("\"temp1\":\"").append(Valid.teksJson(tabMode.getValueAt(i,1).toString())).append("\",").
+                                        append("\"temp2\":\"").append(Valid.teksJson(tabMode.getValueAt(i,2).toString())).append("\",").
+                                        append("\"temp3\":\"").append(Valid.teksJson(Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,3).toString())))).append("\",").
+                                        append("\"temp4\":\"").append(Valid.teksJson(Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,4).toString())))).append("\",").
+                                        append("\"temp5\":\"").append(Valid.teksJson(Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,5).toString())))).append("\",").
+                                        append("\"temp6\":\"").append(Valid.teksJson(Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,6).toString())))).append("\",").
+                                        append("\"temp7\":\"").append(Valid.teksJson(Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,7).toString())))).append("\"").
+                                    append("},");
                     }
                 }
 
@@ -1356,7 +1357,8 @@ private void btnPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FI
                 param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
                 String finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",KdPetugas.getText());
                 param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+NmPetugas.getText()+"\nID "+(finger.equals("")?KdPetugas.getText():finger)+"\n"+TanggalPiutang.getSelectedItem());
-                Valid.MyReportqry("rptSuratPiutangJasaPerusahaan.jasper","report","::[ Tagihan Piutang Jasa Perusahaan ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
+                Valid.MyReportjson("rptSuratPiutangJasaPerusahaan.jasper","report","::[ Tagihan Piutang Jasa Perusahaan ]::",iyemcetak,param);
+                iyemcetak=null;
                 this.setCursor(Cursor.getDefaultCursor());
             }
         }else if(pilihan.equals("Laporan PDF E-Sign")){
@@ -1405,18 +1407,19 @@ private void btnPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FI
             }else{
                 if(akses.getkode().equals(KdPetugas.getText())){
                     this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-                    Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
+                    StringBuilder iyemcetak = new StringBuilder();
                     row=tabMode.getRowCount();
                     for(i=0;i<row;i++){
                         if(Valid.SetAngka(tbDokter.getValueAt(i,2).toString())>0){
-                            Sequel.menyimpan("temporary","'"+i+"','"+
-                                        tabMode.getValueAt(i,1).toString()+"','"+
-                                        tabMode.getValueAt(i,2).toString()+"','"+
-                                        Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,3).toString()))+"','"+
-                                        Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,4).toString()))+"','"+
-                                        Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,5).toString()))+"','"+
-                                        Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,6).toString()))+"','"+
-                                        Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,7).toString()))+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Transaksi Pemesanan");
+                            iyemcetak.append("{").
+                                            append("\"temp1\":\"").append(Valid.teksJson(tabMode.getValueAt(i,1).toString())).append("\",").
+                                            append("\"temp2\":\"").append(Valid.teksJson(tabMode.getValueAt(i,2).toString())).append("\",").
+                                            append("\"temp3\":\"").append(Valid.teksJson(Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,3).toString())))).append("\",").
+                                            append("\"temp4\":\"").append(Valid.teksJson(Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,4).toString())))).append("\",").
+                                            append("\"temp5\":\"").append(Valid.teksJson(Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,5).toString())))).append("\",").
+                                            append("\"temp6\":\"").append(Valid.teksJson(Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,6).toString())))).append("\",").
+                                            append("\"temp7\":\"").append(Valid.teksJson(Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,7).toString())))).append("\"").
+                                        append("},");
                         }
                     }
 
@@ -1446,7 +1449,7 @@ private void btnPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FI
                     param.put("terbilang",Valid.terbilang(totaltagihan));
                     param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
                     param.put("finger","#1A");
-                    if(Valid.MyReportqryPDF2("rptSuratPiutangJasaPerusahaanTTE.jasper","report","::[ Tagihan Piutang Jasa Perusahaan ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param)){
+                    if(Valid.MyReportjsonPDF2("rptSuratPiutangJasaPerusahaanTTE.jasper","report","::[ Tagihan Piutang Jasa Perusahaan ]::",iyemcetak,param)){
                         File f = new File("./report/rptSuratPiutangJasaPerusahaanTTE.pdf");
                         emailpenandatangan=Sequel.cariIsi("select dokter.email from dokter where dokter.kd_dokter=?",akses.getkode());
                         if(emailpenandatangan.equals("")){
@@ -1491,6 +1494,7 @@ private void btnPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FI
                             JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal : "+e);
                         }
                     }
+                    iyemcetak=null;
                     this.setCursor(Cursor.getDefaultCursor());
                 }else{
                     JOptionPane.showMessageDialog(null,"Hanya bisa ditandatangani oleh dokter atau petugas yang bersangkutan..!!");
@@ -1568,18 +1572,19 @@ private void btnPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FI
             }else{
                 if(akses.getkode().equals(KdPetugas.getText())){
                     this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-                    Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
+                    StringBuilder iyemcetak = new StringBuilder();
                     row=tabMode.getRowCount();
                     for(i=0;i<row;i++){
                         if(Valid.SetAngka(tbDokter.getValueAt(i,2).toString())>0){
-                            Sequel.menyimpan("temporary","'"+i+"','"+
-                                        tabMode.getValueAt(i,1).toString()+"','"+
-                                        tabMode.getValueAt(i,2).toString()+"','"+
-                                        Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,3).toString()))+"','"+
-                                        Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,4).toString()))+"','"+
-                                        Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,5).toString()))+"','"+
-                                        Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,6).toString()))+"','"+
-                                        Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,7).toString()))+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Transaksi Pemesanan");
+                            iyemcetak.append("{").
+                                            append("\"temp1\":\"").append(Valid.teksJson(tabMode.getValueAt(i,1).toString())).append("\",").
+                                            append("\"temp2\":\"").append(Valid.teksJson(tabMode.getValueAt(i,2).toString())).append("\",").
+                                            append("\"temp3\":\"").append(Valid.teksJson(Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,3).toString())))).append("\",").
+                                            append("\"temp4\":\"").append(Valid.teksJson(Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,4).toString())))).append("\",").
+                                            append("\"temp5\":\"").append(Valid.teksJson(Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,5).toString())))).append("\",").
+                                            append("\"temp6\":\"").append(Valid.teksJson(Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,6).toString())))).append("\",").
+                                            append("\"temp7\":\"").append(Valid.teksJson(Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,7).toString())))).append("\"").
+                                        append("},");
                         }
                     }
 
@@ -1609,7 +1614,7 @@ private void btnPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FI
                     param.put("terbilang",Valid.terbilang(totaltagihan));
                     param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
                     param.put("finger","#");
-                    if(Valid.MyReportqryPDF2("rptSuratPiutangJasaPerusahaanTTE.jasper","report","::[ Tagihan Piutang Jasa Perusahaan ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param)){
+                    if(Valid.MyReportjsonPDF2("rptSuratPiutangJasaPerusahaanTTE.jasper","report","::[ Tagihan Piutang Jasa Perusahaan ]::",iyemcetak,param)){
                         File f = new File("./report/rptSuratPiutangJasaPerusahaanTTE.pdf");
                         try {
                             HttpPost post = new HttpPost(koneksiDB.URLAKSESFILEESIGN());
@@ -1665,6 +1670,7 @@ private void btnPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FI
                             JOptionPane.showMessageDialog(null,""+e);
                         }
                     }
+                    iyemcetak=null;
                     this.setCursor(Cursor.getDefaultCursor());
                 }
             }

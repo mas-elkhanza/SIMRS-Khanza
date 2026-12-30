@@ -41,7 +41,7 @@ import org.springframework.http.MediaType;
 public class frmUtama extends javax.swing.JFrame {
     private Connection koneksi=koneksiDB.condb();
     private sekuel Sequel=new sekuel();
-    private String json="",link="",idpraktisi="",idpasien="",sistole="0",diastole="0",signa1="1",signa2="1",idrequest="",idepisode="",kirimterakhir="",resetterakhir="",rawatinap="''",kadaluarsa="";
+    private String json="",link="",idsatusehat="",idpraktisi="",idpasien="",sistole="0",diastole="0",signa1="1",signa2="1",idrequest="",idepisode="",kirimterakhir="",resetterakhir="",rawatinap="''",kadaluarsa="";
     private boolean modeupdate=false;
     private volatile boolean sibuk=false,mintaupdate=false;
     private final ExecutorService executor=Executors.newSingleThreadExecutor();
@@ -65,6 +65,7 @@ public class frmUtama extends javax.swing.JFrame {
         initComponents();
         try {
             link=koneksiDB.URLFHIRSATUSEHAT();
+            idsatusehat=koneksiDB.IDSATUSEHAT();
         } catch (Exception e) {
             System.out.println("Notif : "+e);
         }
@@ -411,11 +412,11 @@ public class frmUtama extends javax.swing.JFrame {
                                                     "}" +
                                                 "]," +
                                                 "\"serviceProvider\": {" +
-                                                    "\"reference\": \"Organization/"+koneksiDB.IDSATUSEHAT()+"\"" +
+                                                    "\"reference\": \"Organization/"+idsatusehat+"\"" +
                                                 "}," +
                                                 "\"identifier\": [" +
                                                     "{" +
-                                                        "\"system\": \"http://sys-ids.kemkes.go.id/encounter/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                        "\"system\": \"http://sys-ids.kemkes.go.id/encounter/"+idsatusehat+"\"," +
                                                         "\"value\": \""+rs.getString("no_rawat")+"\"" +
                                                     "}" +
                                                 "]" +
@@ -473,12 +474,12 @@ public class frmUtama extends javax.swing.JFrame {
                                                     "}" +
                                                 "]," +
                                                 "\"serviceProvider\": {" +
-                                                    "\"reference\": \"Organization/"+koneksiDB.IDSATUSEHAT()+"\"" +
+                                                    "\"reference\": \"Organization/"+idsatusehat+"\"" +
                                                 "}," +
                                                 (idepisode.equals("")?"":"\"episodeOfCare\": [{\"reference\": \"EpisodeOfCare/"+idepisode+"\"}],") +
                                                 "\"identifier\": [" +
                                                     "{" +
-                                                        "\"system\": \"http://sys-ids.kemkes.go.id/encounter/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                        "\"system\": \"http://sys-ids.kemkes.go.id/encounter/"+idsatusehat+"\"," +
                                                         "\"value\": \""+rs.getString("no_rawat")+"\"" +
                                                     "}" +
                                                     (idepisode.equals("")?"":",{\"system\": \"http://terminology.kemkes.go.id/CodeSystem/episodeofcare/ANC\",\"value\": \"K1A\"}") +
@@ -563,11 +564,11 @@ public class frmUtama extends javax.swing.JFrame {
                                                     "}" +
                                                 "]," +
                                                 "\"serviceProvider\": {" +
-                                                    "\"reference\": \"Organization/"+koneksiDB.IDSATUSEHAT()+"\"" +
+                                                    "\"reference\": \"Organization/"+idsatusehat+"\"" +
                                                 "}," +
                                                 "\"identifier\": [" +
                                                     "{" +
-                                                        "\"system\": \"http://sys-ids.kemkes.go.id/encounter/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                        "\"system\": \"http://sys-ids.kemkes.go.id/encounter/"+idsatusehat+"\"," +
                                                         "\"value\": \""+rs.getString("no_rawat")+"\"" +
                                                     "}" +
                                                 "]" +
@@ -626,12 +627,12 @@ public class frmUtama extends javax.swing.JFrame {
                                                     "}" +
                                                 "]," +
                                                 "\"serviceProvider\": {" +
-                                                    "\"reference\": \"Organization/"+koneksiDB.IDSATUSEHAT()+"\"" +
+                                                    "\"reference\": \"Organization/"+idsatusehat+"\"" +
                                                 "}," +
                                                 (idepisode.equals("")?"":"\"episodeOfCare\": [{\"reference\": \"EpisodeOfCare/"+idepisode+"\"}],") +
                                                 "\"identifier\": [" +
                                                     "{" +
-                                                        "\"system\": \"http://sys-ids.kemkes.go.id/encounter/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                        "\"system\": \"http://sys-ids.kemkes.go.id/encounter/"+idsatusehat+"\"," +
                                                         "\"value\": \""+rs.getString("no_rawat")+"\"" +
                                                     "}" +
                                                     (idepisode.equals("")?"":",{\"system\": \"http://terminology.kemkes.go.id/CodeSystem/episodeofcare/ANC\",\"value\": \"K1A\"}") +
@@ -3109,7 +3110,7 @@ public class frmUtama extends javax.swing.JFrame {
                                 json = "{" +
                                             "\"resourceType\" : \"Composition\"," +
                                             "\"identifier\" : {" +
-                                                "\"system\" : \"http://sys-ids.kemkes.go.id/composition/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                "\"system\" : \"http://sys-ids.kemkes.go.id/composition/"+idsatusehat+"\"," +
                                                 "\"value\" : \""+rs.getString("no_rawat")+"\"" +
                                             "}," +
                                             "\"status\" : \"final\"," +
@@ -3150,7 +3151,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "]," +
                                             "\"title\" : \"Modul Gizi\"," +
                                             "\"custodian\" : {" +
-                                                "\"reference\" : \"Organization/"+koneksiDB.IDSATUSEHAT()+"\"" +
+                                                "\"reference\" : \"Organization/"+idsatusehat+"\"" +
                                             "}," +
                                             "\"section\" : [" +
                                                 "{" +
@@ -3227,7 +3228,7 @@ public class frmUtama extends javax.swing.JFrame {
                                         "}," +
                                         "\"identifier\": [" +
                                             "{" +
-                                                "\"system\" : \"http://sys-ids.kemkes.go.id/medication/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                "\"system\" : \"http://sys-ids.kemkes.go.id/medication/"+idsatusehat+"\"," +
                                                 "\"use\": \"official\"," +
                                                 "\"value\" : \""+rs.getString("kode_brng")+"\"" +
                                             "}" +
@@ -3330,12 +3331,12 @@ public class frmUtama extends javax.swing.JFrame {
                                             "\"resourceType\": \"MedicationRequest\"," +
                                             "\"identifier\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://sys-ids.kemkes.go.id/prescription/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                    "\"system\": \"http://sys-ids.kemkes.go.id/prescription/"+idsatusehat+"\"," +
                                                     "\"use\": \"official\"," +
                                                     "\"value\": \""+rs.getString("no_resep")+"\"" +
                                                 "}," +
                                                 "{" +
-                                                    "\"system\": \"http://sys-ids.kemkes.go.id/prescription-item/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                    "\"system\": \"http://sys-ids.kemkes.go.id/prescription-item/"+idsatusehat+"\"," +
                                                     "\"use\": \"official\"," +
                                                     "\"value\": \""+rs.getString("kode_brng")+"\"" +
                                                 "}" +
@@ -3409,7 +3410,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                     "\"code\": \""+rs.getString("denominator_code")+"\"" +
                                                 "}," +
                                                 "\"performer\": {" +
-                                                    "\"reference\": \"Organization/"+koneksiDB.IDSATUSEHAT()+"\"" +
+                                                    "\"reference\": \"Organization/"+idsatusehat+"\"" +
                                                 "}" +
                                             "}" +
                                         "}";
@@ -3474,12 +3475,12 @@ public class frmUtama extends javax.swing.JFrame {
                                             "\"resourceType\": \"MedicationRequest\"," +
                                             "\"identifier\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://sys-ids.kemkes.go.id/prescription/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                    "\"system\": \"http://sys-ids.kemkes.go.id/prescription/"+idsatusehat+"\"," +
                                                     "\"use\": \"official\"," +
                                                     "\"value\": \""+rs.getString("no_resep")+"\"" +
                                                 "}," +
                                                 "{" +
-                                                    "\"system\": \"http://sys-ids.kemkes.go.id/prescription-item/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                    "\"system\": \"http://sys-ids.kemkes.go.id/prescription-item/"+idsatusehat+"\"," +
                                                     "\"use\": \"official\"," +
                                                     "\"value\": \""+rs.getString("kode_brng")+"\"" +
                                                 "}" +
@@ -3553,7 +3554,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                     "\"code\": \""+rs.getString("denominator_code")+"\"" +
                                                 "}," +
                                                 "\"performer\": {" +
-                                                    "\"reference\": \"Organization/"+koneksiDB.IDSATUSEHAT()+"\"" +
+                                                    "\"reference\": \"Organization/"+idsatusehat+"\"" +
                                                 "}" +
                                             "}" +
                                         "}";
@@ -3620,12 +3621,12 @@ public class frmUtama extends javax.swing.JFrame {
                                             "\"resourceType\": \"MedicationRequest\"," +
                                             "\"identifier\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://sys-ids.kemkes.go.id/prescription/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                    "\"system\": \"http://sys-ids.kemkes.go.id/prescription/"+idsatusehat+"\"," +
                                                     "\"use\": \"official\"," +
                                                     "\"value\": \""+rs.getString("no_resep")+"\"" +
                                                 "}," +
                                                 "{" +
-                                                    "\"system\": \"http://sys-ids.kemkes.go.id/prescription-item/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                    "\"system\": \"http://sys-ids.kemkes.go.id/prescription-item/"+idsatusehat+"\"," +
                                                     "\"use\": \"official\"," +
                                                     "\"value\": \""+rs.getString("kode_brng")+"-"+rs.getString("no_racik")+"\"" +
                                                 "}" +
@@ -3699,7 +3700,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                     "\"code\": \""+rs.getString("denominator_code")+"\"" +
                                                 "}," +
                                                 "\"performer\": {" +
-                                                    "\"reference\": \"Organization/"+koneksiDB.IDSATUSEHAT()+"\"" +
+                                                    "\"reference\": \"Organization/"+idsatusehat+"\"" +
                                                 "}" +
                                             "}" +
                                         "}";
@@ -3766,12 +3767,12 @@ public class frmUtama extends javax.swing.JFrame {
                                             "\"resourceType\": \"MedicationRequest\"," +
                                             "\"identifier\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://sys-ids.kemkes.go.id/prescription/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                    "\"system\": \"http://sys-ids.kemkes.go.id/prescription/"+idsatusehat+"\"," +
                                                     "\"use\": \"official\"," +
                                                     "\"value\": \""+rs.getString("no_resep")+"\"" +
                                                 "}," +
                                                 "{" +
-                                                    "\"system\": \"http://sys-ids.kemkes.go.id/prescription-item/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                    "\"system\": \"http://sys-ids.kemkes.go.id/prescription-item/"+idsatusehat+"\"," +
                                                     "\"use\": \"official\"," +
                                                     "\"value\": \""+rs.getString("kode_brng")+"-"+rs.getString("no_racik")+"\"" +
                                                 "}" +
@@ -3845,7 +3846,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                     "\"code\": \""+rs.getString("denominator_code")+"\"" +
                                                 "}," +
                                                 "\"performer\": {" +
-                                                    "\"reference\": \"Organization/"+koneksiDB.IDSATUSEHAT()+"\"" +
+                                                    "\"reference\": \"Organization/"+idsatusehat+"\"" +
                                                 "}" +
                                             "}" +
                                         "}";
@@ -3929,12 +3930,12 @@ public class frmUtama extends javax.swing.JFrame {
                                             "\"resourceType\": \"MedicationDispense\"," +
                                             "\"identifier\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://sys-ids.kemkes.go.id/prescription/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                    "\"system\": \"http://sys-ids.kemkes.go.id/prescription/"+idsatusehat+"\"," +
                                                     "\"use\": \"official\"," +
                                                     "\"value\": \""+rs.getString("no_resep")+"\"" +
                                                 "}," +
                                                 "{" +
-                                                    "\"system\": \"http://sys-ids.kemkes.go.id/prescription-item/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                    "\"system\": \"http://sys-ids.kemkes.go.id/prescription-item/"+idsatusehat+"\"," +
                                                     "\"use\": \"official\"," +
                                                     "\"value\": \""+rs.getString("kode_brng")+"\"" +
                                                 "}" +
@@ -4091,12 +4092,12 @@ public class frmUtama extends javax.swing.JFrame {
                                             "\"resourceType\": \"MedicationDispense\"," +
                                             "\"identifier\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://sys-ids.kemkes.go.id/prescription/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                    "\"system\": \"http://sys-ids.kemkes.go.id/prescription/"+idsatusehat+"\"," +
                                                     "\"use\": \"official\"," +
                                                     "\"value\": \""+rs.getString("no_resep")+"\"" +
                                                 "}," +
                                                 "{" +
-                                                    "\"system\": \"http://sys-ids.kemkes.go.id/prescription-item/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                    "\"system\": \"http://sys-ids.kemkes.go.id/prescription-item/"+idsatusehat+"\"," +
                                                     "\"use\": \"official\"," +
                                                     "\"value\": \""+rs.getString("kode_brng")+"\"" +
                                                 "}" +
@@ -4242,7 +4243,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "\"resourceType\": \"ServiceRequest\"," +
                                             "\"identifier\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://sys-ids.kemkes.go.id/acsn/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                    "\"system\": \"http://sys-ids.kemkes.go.id/acsn/"+idsatusehat+"\"," +
                                                     "\"value\": \""+rs.getString("noorder").toString().replaceAll("PR","")+rs.getString("kd_jenis_prw")+"\"" +
                                                 "}" +
                                             "]," +
@@ -4282,7 +4283,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                 "\"display\": \""+rs.getString("nama").replace("\\", "/").replace("\"", "'")+"\"" +
                                             "}," +
                                             "\"performer\": [{" +
-                                                "\"reference\": \"Organization/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                "\"reference\": \"Organization/"+idsatusehat+"\"," +
                                                 "\"display\": \"Ruang Radiologi/Petugas Radiologi\"" +
                                             "}]," +
                                             "\"reasonCode\": [" +
@@ -4353,7 +4354,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "\"resourceType\": \"Specimen\"," +
                                             "\"identifier\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://sys-ids.kemkes.go.id/specimen/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                    "\"system\": \"http://sys-ids.kemkes.go.id/specimen/"+idsatusehat+"\"," +
                                                     "\"value\": \""+rs.getString("noorder")+"."+rs.getString("kd_jenis_prw")+"\"" +
                                                 "}" +
                                             "]," +
@@ -4438,7 +4439,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "\"resourceType\": \"Specimen\"," +
                                             "\"identifier\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://sys-ids.kemkes.go.id/specimen/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                    "\"system\": \"http://sys-ids.kemkes.go.id/specimen/"+idsatusehat+"\"," +
                                                     "\"value\": \""+rs.getString("noorder")+"."+rs.getString("kd_jenis_prw")+"\"" +
                                                 "}" +
                                             "]," +
@@ -4534,7 +4535,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "\"resourceType\": \"Observation\"," +
                                             "\"identifier\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://sys-ids.kemkes.go.id/observation/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                    "\"system\": \"http://sys-ids.kemkes.go.id/observation/"+idsatusehat+"\"," +
                                                     "\"value\": \""+rs.getString("noorder")+"."+rs.getString("kd_jenis_prw")+"\"" +
                                                 "}" +
                                             "]," +
@@ -4647,7 +4648,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "\"resourceType\": \"Observation\"," +
                                             "\"identifier\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://sys-ids.kemkes.go.id/observation/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                    "\"system\": \"http://sys-ids.kemkes.go.id/observation/"+idsatusehat+"\"," +
                                                     "\"value\": \""+rs.getString("noorder")+"."+rs.getString("kd_jenis_prw")+"\"" +
                                                 "}" +
                                             "]," +
@@ -4766,7 +4767,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "\"resourceType\": \"DiagnosticReport\"," +
                                             "\"identifier\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://sys-ids.kemkes.go.id/diagnostic/"+koneksiDB.IDSATUSEHAT()+"/rad\"," +
+                                                    "\"system\": \"http://sys-ids.kemkes.go.id/diagnostic/"+idsatusehat+"/rad\"," +
                                                     "\"use\": \"official\"," +
                                                     "\"value\": \""+rs.getString("noorder")+"."+rs.getString("kd_jenis_prw")+"\"" +
                                                 "}" +
@@ -4893,7 +4894,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "\"resourceType\": \"DiagnosticReport\"," +
                                             "\"identifier\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://sys-ids.kemkes.go.id/diagnostic/"+koneksiDB.IDSATUSEHAT()+"/rad\"," +
+                                                    "\"system\": \"http://sys-ids.kemkes.go.id/diagnostic/"+idsatusehat+"/rad\"," +
                                                     "\"use\": \"official\"," +
                                                     "\"value\": \""+rs.getString("noorder")+"."+rs.getString("kd_jenis_prw")+"\"" +
                                                 "}" +
@@ -5011,7 +5012,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "\"resourceType\": \"ServiceRequest\"," +
                                             "\"identifier\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://sys-ids.kemkes.go.id/servicerequest/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                    "\"system\": \"http://sys-ids.kemkes.go.id/servicerequest/"+idsatusehat+"\"," +
                                                     "\"value\": \""+rs.getString("noorder")+"."+rs.getString("id_template")+"\"" +
                                                 "}" +
                                             "]," +
@@ -5051,7 +5052,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                 "\"display\": \""+rs.getString("nama").replace("\\", "/").replace("\"", "'")+"\"" +
                                             "}," +
                                             "\"performer\": [{" +
-                                                "\"reference\": \"Organization/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                "\"reference\": \"Organization/"+idsatusehat+"\"," +
                                                 "\"display\": \"Ruang Laborat/Petugas Laborat\"" +
                                             "}]," +
                                             "\"reasonCode\": [" +
@@ -5122,7 +5123,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "\"resourceType\": \"ServiceRequest\"," +
                                             "\"identifier\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://sys-ids.kemkes.go.id/servicerequest/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                    "\"system\": \"http://sys-ids.kemkes.go.id/servicerequest/"+idsatusehat+"\"," +
                                                     "\"value\": \""+rs.getString("noorder")+"."+rs.getString("id_template")+"\"" +
                                                 "}" +
                                             "]," +
@@ -5162,7 +5163,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                 "\"display\": \""+rs.getString("nama").replace("\\", "/").replace("\"", "'")+"\"" +
                                             "}," +
                                             "\"performer\": [{" +
-                                                "\"reference\": \"Organization/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                "\"reference\": \"Organization/"+idsatusehat+"\"," +
                                                 "\"display\": \"Ruang Laborat/Petugas Laborat\"" +
                                             "}]," +
                                             "\"reasonCode\": [" +
@@ -5235,7 +5236,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "\"resourceType\": \"ServiceRequest\"," +
                                             "\"identifier\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://sys-ids.kemkes.go.id/servicerequest/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                    "\"system\": \"http://sys-ids.kemkes.go.id/servicerequest/"+idsatusehat+"\"," +
                                                     "\"value\": \""+rs.getString("noorder")+"."+rs.getString("id_template")+"\"" +
                                                 "}" +
                                             "]," +
@@ -5275,7 +5276,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                 "\"display\": \""+rs.getString("nama").replace("\\", "/").replace("\"", "'")+"\"" +
                                             "}," +
                                             "\"performer\": [{" +
-                                                "\"reference\": \"Organization/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                "\"reference\": \"Organization/"+idsatusehat+"\"," +
                                                 "\"display\": \"Ruang Laborat/Petugas Laborat\"" +
                                             "}]," +
                                             "\"reasonCode\": [" +
@@ -5346,7 +5347,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "\"resourceType\": \"ServiceRequest\"," +
                                             "\"identifier\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://sys-ids.kemkes.go.id/servicerequest/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                    "\"system\": \"http://sys-ids.kemkes.go.id/servicerequest/"+idsatusehat+"\"," +
                                                     "\"value\": \""+rs.getString("noorder")+"."+rs.getString("id_template")+"\"" +
                                                 "}" +
                                             "]," +
@@ -5386,7 +5387,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                 "\"display\": \""+rs.getString("nama").replace("\\", "/").replace("\"", "'")+"\"" +
                                             "}," +
                                             "\"performer\": [{" +
-                                                "\"reference\": \"Organization/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                "\"reference\": \"Organization/"+idsatusehat+"\"," +
                                                 "\"display\": \"Ruang Laborat/Petugas Laborat\"" +
                                             "}]," +
                                             "\"reasonCode\": [" +
@@ -5460,7 +5461,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "\"resourceType\": \"Specimen\"," +
                                             "\"identifier\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://sys-ids.kemkes.go.id/specimen/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                    "\"system\": \"http://sys-ids.kemkes.go.id/specimen/"+idsatusehat+"\"," +
                                                     "\"value\": \""+rs.getString("noorder")+"."+rs.getString("id_template")+"\"" +
                                                 "}" +
                                             "]," +
@@ -5548,7 +5549,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "\"resourceType\": \"Specimen\"," +
                                             "\"identifier\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://sys-ids.kemkes.go.id/specimen/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                    "\"system\": \"http://sys-ids.kemkes.go.id/specimen/"+idsatusehat+"\"," +
                                                     "\"value\": \""+rs.getString("noorder")+"."+rs.getString("id_template")+"\"" +
                                                 "}" +
                                             "]," +
@@ -5638,7 +5639,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "\"resourceType\": \"Specimen\"," +
                                             "\"identifier\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://sys-ids.kemkes.go.id/specimen/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                    "\"system\": \"http://sys-ids.kemkes.go.id/specimen/"+idsatusehat+"\"," +
                                                     "\"value\": \""+rs.getString("noorder")+"."+rs.getString("id_template")+"\"" +
                                                 "}" +
                                             "]," +
@@ -5726,7 +5727,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "\"resourceType\": \"Specimen\"," +
                                             "\"identifier\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://sys-ids.kemkes.go.id/specimen/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                    "\"system\": \"http://sys-ids.kemkes.go.id/specimen/"+idsatusehat+"\"," +
                                                     "\"value\": \""+rs.getString("noorder")+"."+rs.getString("id_template")+"\"" +
                                                 "}" +
                                             "]," +
@@ -5826,7 +5827,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "\"resourceType\": \"Observation\"," +
                                             "\"identifier\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://sys-ids.kemkes.go.id/observation/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                    "\"system\": \"http://sys-ids.kemkes.go.id/observation/"+idsatusehat+"\"," +
                                                     "\"value\": \""+rs.getString("noorder")+"."+rs.getString("id_template")+"\"" +
                                                 "}" +
                                             "]," +
@@ -5943,7 +5944,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "\"resourceType\": \"Observation\"," +
                                             "\"identifier\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://sys-ids.kemkes.go.id/observation/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                    "\"system\": \"http://sys-ids.kemkes.go.id/observation/"+idsatusehat+"\"," +
                                                     "\"value\": \""+rs.getString("noorder")+"."+rs.getString("id_template")+"\"" +
                                                 "}" +
                                             "]," +
@@ -6062,7 +6063,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "\"resourceType\": \"Observation\"," +
                                             "\"identifier\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://sys-ids.kemkes.go.id/observation/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                    "\"system\": \"http://sys-ids.kemkes.go.id/observation/"+idsatusehat+"\"," +
                                                     "\"value\": \""+rs.getString("noorder")+"."+rs.getString("id_template")+"\"" +
                                                 "}" +
                                             "]," +
@@ -6179,7 +6180,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "\"resourceType\": \"Observation\"," +
                                             "\"identifier\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://sys-ids.kemkes.go.id/observation/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                    "\"system\": \"http://sys-ids.kemkes.go.id/observation/"+idsatusehat+"\"," +
                                                     "\"value\": \""+rs.getString("noorder")+"."+rs.getString("id_template")+"\"" +
                                                 "}" +
                                             "]," +
@@ -6302,7 +6303,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "\"resourceType\": \"DiagnosticReport\"," +
                                             "\"identifier\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://sys-ids.kemkes.go.id/diagnostic/"+koneksiDB.IDSATUSEHAT()+"/lab\"," +
+                                                    "\"system\": \"http://sys-ids.kemkes.go.id/diagnostic/"+idsatusehat+"/lab\"," +
                                                     "\"use\": \"official\"," +
                                                     "\"value\": \""+rs.getString("noorder")+"."+rs.getString("id_template")+"\"" +
                                                 "}" +
@@ -6433,7 +6434,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "\"resourceType\": \"DiagnosticReport\"," +
                                             "\"identifier\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://sys-ids.kemkes.go.id/diagnostic/"+koneksiDB.IDSATUSEHAT()+"/lab\"," +
+                                                    "\"system\": \"http://sys-ids.kemkes.go.id/diagnostic/"+idsatusehat+"/lab\"," +
                                                     "\"use\": \"official\"," +
                                                     "\"value\": \""+rs.getString("noorder")+"."+rs.getString("id_template")+"\"" +
                                                 "}" +
@@ -6566,7 +6567,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "\"resourceType\": \"DiagnosticReport\"," +
                                             "\"identifier\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://sys-ids.kemkes.go.id/diagnostic/"+koneksiDB.IDSATUSEHAT()+"/lab\"," +
+                                                    "\"system\": \"http://sys-ids.kemkes.go.id/diagnostic/"+idsatusehat+"/lab\"," +
                                                     "\"use\": \"official\"," +
                                                     "\"value\": \""+rs.getString("noorder")+"."+rs.getString("id_template")+"\"" +
                                                 "}" +
@@ -6697,7 +6698,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "\"resourceType\": \"DiagnosticReport\"," +
                                             "\"identifier\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://sys-ids.kemkes.go.id/diagnostic/"+koneksiDB.IDSATUSEHAT()+"/lab\"," +
+                                                    "\"system\": \"http://sys-ids.kemkes.go.id/diagnostic/"+idsatusehat+"/lab\"," +
                                                     "\"use\": \"official\"," +
                                                     "\"value\": \""+rs.getString("noorder")+"."+rs.getString("id_template")+"\"" +
                                                 "}" +
@@ -6813,7 +6814,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "\"resourceType\" : \"CarePlan\"," +
                                             "\"identifier\" : [" +
                                                 "{" +
-                                                    "\"system\" : \"http://sys-ids.kemkes.go.id/careplan/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                    "\"system\" : \"http://sys-ids.kemkes.go.id/careplan/"+idsatusehat+"\"," +
                                                     "\"value\" : \""+rs.getString("no_rawat")+"\"" +
                                                 "}" +
                                             "]," +
@@ -6902,7 +6903,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "\"resourceType\" : \"CarePlan\"," +
                                             "\"identifier\" : [" +
                                                 "{" +
-                                                    "\"system\" : \"http://sys-ids.kemkes.go.id/careplan/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                    "\"system\" : \"http://sys-ids.kemkes.go.id/careplan/"+idsatusehat+"\"," +
                                                     "\"value\" : \""+rs.getString("no_rawat")+"\"" +
                                                 "}" +
                                             "]," +
@@ -7000,7 +7001,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "\"resourceType\": \"MedicationStatement\"," +
                                             "\"identifier\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://sys-ids.kemkes.go.id/medicationstatement/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                    "\"system\": \"http://sys-ids.kemkes.go.id/medicationstatement/"+idsatusehat+"\"," +
                                                     "\"use\": \"official\"," +
                                                     "\"value\": \""+rs.getString("no_resep")+"-"+rs.getString("kode_brng")+"\"" +
                                                 "}" +
@@ -7123,7 +7124,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "\"resourceType\": \"MedicationStatement\"," +
                                             "\"identifier\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://sys-ids.kemkes.go.id/medicationstatement/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                    "\"system\": \"http://sys-ids.kemkes.go.id/medicationstatement/"+idsatusehat+"\"," +
                                                     "\"use\": \"official\"," +
                                                     "\"value\": \""+rs.getString("no_resep")+"-"+rs.getString("kode_brng")+"\"" +
                                                 "}" +
@@ -7248,7 +7249,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "\"resourceType\": \"MedicationStatement\"," +
                                             "\"identifier\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://sys-ids.kemkes.go.id/medicationstatement/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                    "\"system\": \"http://sys-ids.kemkes.go.id/medicationstatement/"+idsatusehat+"\"," +
                                                     "\"use\": \"official\"," +
                                                     "\"value\": \""+rs.getString("no_resep")+"-"+rs.getString("kode_brng")+"-"+rs.getString("no_racik")+"\"" +
                                                 "}" +
@@ -7373,7 +7374,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             "\"resourceType\": \"MedicationStatement\"," +
                                             "\"identifier\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://sys-ids.kemkes.go.id/medicationstatement/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                    "\"system\": \"http://sys-ids.kemkes.go.id/medicationstatement/"+idsatusehat+"\"," +
                                                     "\"use\": \"official\"," +
                                                     "\"value\": \""+rs.getString("no_resep")+"-"+rs.getString("kode_brng")+"-"+rs.getString("no_racik")+"\"" +
                                                 "}" +
@@ -7545,12 +7546,12 @@ public class frmUtama extends javax.swing.JFrame {
                                                 "}" +
                                             "]," +
                                             "\"serviceProvider\": {" +
-                                                "\"reference\": \"Organization/"+koneksiDB.IDSATUSEHAT()+"\"" +
+                                                "\"reference\": \"Organization/"+idsatusehat+"\"" +
                                             "}," +
                                             (idepisode.equals("")?"":"\"episodeOfCare\": [{\"reference\": \"EpisodeOfCare/"+idepisode+"\"}],") +
                                             "\"identifier\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://sys-ids.kemkes.go.id/encounter/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                    "\"system\": \"http://sys-ids.kemkes.go.id/encounter/"+idsatusehat+"\"," +
                                                     "\"value\": \""+rs.getString("no_rawat")+"\"" +
                                                 "}" +
                                                 (idepisode.equals("")?"":",{\"system\": \"http://terminology.kemkes.go.id/CodeSystem/episodeofcare/ANC\",\"value\": \"K1A\"}") +
@@ -7811,7 +7812,18 @@ public class frmUtama extends javax.swing.JFrame {
         }
     }
     
+    //daftar kata kunci alergi dibaca sekali tiap pengiriman, tidak di setiap baris data
+    private JsonNode bacaDaftarAlergi() {
+        try (FileReader myObj=new FileReader("./cache/alergisatusehat.iyem")) {
+            return mapper.readTree(myObj).path("alergi");
+        } catch (Exception e) {
+            System.out.println("Notifikasi : "+e);
+            return mapper.createArrayNode();
+        }
+    }
+
     private void alergi() {
+        JsonNode daftaralergi=bacaDaftarAlergi();
         try{
             ps=koneksi.prepareStatement(
                    "select reg_periksa.tgl_registrasi,reg_periksa.jam_reg,reg_periksa.no_rawat,reg_periksa.no_rkm_medis,"+
@@ -7832,16 +7844,13 @@ public class frmUtama extends javax.swing.JFrame {
                 rs=ps.executeQuery();
                 while(rs.next()){
                     if((!rs.getString("no_ktp").equals(""))&&(!rs.getString("ktppraktisi").equals(""))&&(modeupdate||rs.getString("satu_sehat_allergy_intolerance").equals(""))){
-                        FileReader myObj=null;
                         try {
-                            String dicari=" "+rs.getString("alergi").toLowerCase().replaceAll("[^a-z0-9]+"," ")+" ",kunci="",category="",coding_system="",coding_code="",coding_display="",text="";
-                            myObj = new FileReader("./cache/alergisatusehat.iyem");
-                            root = mapper.readTree(myObj);
-                            response = root.path("alergi");
-                            if(response.isArray()&&(!dicari.trim().matches("(tidak|tdk|tak|belum|blm|bukan)( .*)?"))){
-                                for(JsonNode list:response){
-                                    if((list.path("keyword").asText().length()>kunci.length())&&dicari.contains(" "+list.path("keyword").asText().toLowerCase()+" ")){
-                                        kunci=list.path("keyword").asText();
+                            String dicari=" "+rs.getString("alergi").toLowerCase().replaceAll("[^a-z0-9]+"," ")+" ",kunci="",kata="",category="",coding_system="",coding_code="",coding_display="",text="";
+                            if(daftaralergi.isArray()&&(!dicari.trim().matches("(tidak|tdk|tak|belum|blm|bukan)( .*)?"))){
+                                for(JsonNode list:daftaralergi){
+                                    kata=list.path("keyword").asText();
+                                    if((kata.length()>kunci.length())&&dicari.contains(" "+kata.toLowerCase()+" ")){
+                                        kunci=kata;
                                         category=list.path("category").asText();
                                         coding_system=list.path("coding_system").asText();
                                         coding_code=list.path("coding_code").asText();
@@ -7861,7 +7870,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                 "\"resourceType\": \"AllergyIntolerance\"," +
                                                 "\"identifier\": [" +
                                                     "{" +
-                                                        "\"system\": \"http://sys-ids.kemkes.go.id/allergy/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                        "\"system\": \"http://sys-ids.kemkes.go.id/allergy/"+idsatusehat+"\"," +
                                                         "\"value\" : \""+rs.getString("no_rawat")+"\"" +
                                                     "}" +
                                                 "]," +
@@ -7922,11 +7931,9 @@ public class frmUtama extends javax.swing.JFrame {
                                     System.out.println("Notifikasi Bridging : "+e);
                                 }
                             }
-                            myObj.close();
                         } catch (Exception e) {
                             System.out.println("Notifikasi : "+e);
                         }finally {
-                            if (myObj != null) try { myObj.close(); } catch (Exception e) {}
                             response = null;
                             root = null;
                         }
@@ -7962,16 +7969,13 @@ public class frmUtama extends javax.swing.JFrame {
                 rs=ps.executeQuery();
                 while(rs.next()){
                     if((!rs.getString("no_ktp").equals(""))&&(!rs.getString("ktppraktisi").equals(""))&&(modeupdate||rs.getString("satu_sehat_allergy_intolerance").equals(""))){
-                        FileReader myObj=null;
                         try {
-                            String dicari=" "+rs.getString("alergi").toLowerCase().replaceAll("[^a-z0-9]+"," ")+" ",kunci="",category="",coding_system="",coding_code="",coding_display="",text="";
-                            myObj = new FileReader("./cache/alergisatusehat.iyem");
-                            root = mapper.readTree(myObj);
-                            response = root.path("alergi");
-                            if(response.isArray()&&(!dicari.trim().matches("(tidak|tdk|tak|belum|blm|bukan)( .*)?"))){
-                                for(JsonNode list:response){
-                                    if((list.path("keyword").asText().length()>kunci.length())&&dicari.contains(" "+list.path("keyword").asText().toLowerCase()+" ")){
-                                        kunci=list.path("keyword").asText();
+                            String dicari=" "+rs.getString("alergi").toLowerCase().replaceAll("[^a-z0-9]+"," ")+" ",kunci="",kata="",category="",coding_system="",coding_code="",coding_display="",text="";
+                            if(daftaralergi.isArray()&&(!dicari.trim().matches("(tidak|tdk|tak|belum|blm|bukan)( .*)?"))){
+                                for(JsonNode list:daftaralergi){
+                                    kata=list.path("keyword").asText();
+                                    if((kata.length()>kunci.length())&&dicari.contains(" "+kata.toLowerCase()+" ")){
+                                        kunci=kata;
                                         category=list.path("category").asText();
                                         coding_system=list.path("coding_system").asText();
                                         coding_code=list.path("coding_code").asText();
@@ -7991,7 +7995,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                 "\"resourceType\": \"AllergyIntolerance\"," +
                                                 "\"identifier\": [" +
                                                     "{" +
-                                                        "\"system\": \"http://sys-ids.kemkes.go.id/allergy/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                        "\"system\": \"http://sys-ids.kemkes.go.id/allergy/"+idsatusehat+"\"," +
                                                         "\"value\" : \""+rs.getString("no_rawat")+"\"" +
                                                     "}" +
                                                 "]," +
@@ -8052,11 +8056,9 @@ public class frmUtama extends javax.swing.JFrame {
                                     System.out.println("Notifikasi Bridging : "+e);
                                 }
                             }
-                            myObj.close();
                         } catch (Exception e) {
                             System.out.println("Notifikasi : "+e);
                         }finally {
-                            if (myObj != null) try { myObj.close(); } catch (Exception e) {}
                             response = null;
                             root = null;
                         }
@@ -8081,7 +8083,7 @@ public class frmUtama extends javax.swing.JFrame {
         ApiOrthanc orthanc=new ApiOrthanc();
         try{
             ps=koneksi.prepareStatement(
-                   "select reg_periksa.no_rkm_medis from periksa_radiologi inner join reg_periksa on reg_periksa.no_rawat=periksa_radiologi.no_rawat where periksa_radiologi.tgl_periksa between ? and ? "
+                   "select reg_periksa.no_rkm_medis from periksa_radiologi inner join reg_periksa on reg_periksa.no_rawat=periksa_radiologi.no_rawat where periksa_radiologi.tgl_periksa between ? and ? group by reg_periksa.no_rkm_medis"
             );
             try {
                 ps.setString(1,Tanggal1.getText());
@@ -8159,7 +8161,7 @@ public class frmUtama extends javax.swing.JFrame {
                             "\"resourceType\": \"EpisodeOfCare\"," +
                             "\"identifier\": [" +
                                 "{" +
-                                    "\"system\": \"http://sys-ids.kemkes.go.id/episode-of-care/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                    "\"system\": \"http://sys-ids.kemkes.go.id/episode-of-care/"+idsatusehat+"\"," +
                                     "\"value\": \""+norawat+"\"" +
                                 "}" +
                             "]," +
@@ -8191,7 +8193,7 @@ public class frmUtama extends javax.swing.JFrame {
                                 "\"start\": \""+mulai+"\"" +
                             "}," +
                             "\"managingOrganization\": {" +
-                                "\"reference\": \"Organization/"+koneksiDB.IDSATUSEHAT()+"\"" +
+                                "\"reference\": \"Organization/"+idsatusehat+"\"" +
                             "}" +
                         "}";
                     catat("URL : "+link+"/EpisodeOfCare"+"\n");

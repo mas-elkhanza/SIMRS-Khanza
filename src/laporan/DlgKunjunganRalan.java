@@ -916,25 +916,26 @@ public final class DlgKunjunganRalan extends javax.swing.JDialog {
                             param.put("laki",laki);
                             param.put("perempuan",per);
                             param.put("tanggal",Tgl2.getDate());
-                            Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
+                            StringBuilder iyemcetak = new StringBuilder();
                             if(TabRawat.getSelectedIndex()==0){
                                 if(tabMode.getRowCount()>0){
                                     for(int r=0;r<tabMode.getRowCount();r++){
                                         if(!table1.getValueAt(r,0).toString().contains(">>")){
-                                            Sequel.menyimpan("temporary","'"+r+"','"+
-                                                            tabMode.getValueAt(r,0).toString()+"','"+
-                                                            tabMode.getValueAt(r,1).toString()+"','"+
-                                                            tabMode.getValueAt(r,2).toString()+"','"+
-                                                            tabMode.getValueAt(r,3).toString()+"','"+
-                                                            tabMode.getValueAt(r,4).toString()+"','"+
-                                                            tabMode.getValueAt(r,5).toString()+"','"+
-                                                            tabMode.getValueAt(r,6).toString()+"','"+
-                                                            tabMode.getValueAt(r,7).toString()+"','"+
-                                                            tabMode.getValueAt(r,8).toString()+"','"+
-                                                            tabMode.getValueAt(r,9).toString()+"','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Rekap Nota Pembayaran");
+                                            iyemcetak.append("{").
+                                                            append("\"temp1\":\"").append(Valid.teksJson(tabMode.getValueAt(r,0).toString())).append("\",").
+                                                            append("\"temp2\":\"").append(Valid.teksJson(tabMode.getValueAt(r,1).toString())).append("\",").
+                                                            append("\"temp3\":\"").append(Valid.teksJson(tabMode.getValueAt(r,2).toString())).append("\",").
+                                                            append("\"temp4\":\"").append(Valid.teksJson(tabMode.getValueAt(r,3).toString())).append("\",").
+                                                            append("\"temp5\":\"").append(Valid.teksJson(tabMode.getValueAt(r,4).toString())).append("\",").
+                                                            append("\"temp6\":\"").append(Valid.teksJson(tabMode.getValueAt(r,5).toString())).append("\",").
+                                                            append("\"temp7\":\"").append(Valid.teksJson(tabMode.getValueAt(r,6).toString())).append("\",").
+                                                            append("\"temp8\":\"").append(Valid.teksJson(tabMode.getValueAt(r,7).toString())).append("\",").
+                                                            append("\"temp9\":\"").append(Valid.teksJson(tabMode.getValueAt(r,8).toString())).append("\",").
+                                                            append("\"temp10\":\"").append(Valid.teksJson(tabMode.getValueAt(r,9).toString())).append("\"").
+                                                        append("},");
                                         }
                                     }
-                                    Valid.MyReportqry("rptKunjunganRalan.jasper","report","::[ Laporan Kunjungan Rawat Jalan ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
+                                    Valid.MyReportjson("rptKunjunganRalan.jasper","report","::[ Laporan Kunjungan Rawat Jalan ]::",iyemcetak,param);
                                 }else{
                                     JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
                                     BtnPrint.requestFocus();
@@ -943,25 +944,27 @@ public final class DlgKunjunganRalan extends javax.swing.JDialog {
                                 if(tabMode2.getRowCount()>0){
                                     for(int r=0;r<tabMode2.getRowCount();r++){
                                         if(!table2.getValueAt(r,0).toString().contains(">>")){
-                                            Sequel.menyimpan("temporary","'"+r+"','"+
-                                                            tabMode2.getValueAt(r,0).toString()+"','"+
-                                                            tabMode2.getValueAt(r,1).toString()+"','"+
-                                                            tabMode2.getValueAt(r,2).toString()+"','"+
-                                                            tabMode2.getValueAt(r,3).toString()+"','"+
-                                                            tabMode2.getValueAt(r,4).toString()+"','"+
-                                                            tabMode2.getValueAt(r,5).toString()+"','"+
-                                                            tabMode2.getValueAt(r,6).toString()+"','"+
-                                                            tabMode2.getValueAt(r,7).toString()+"','"+
-                                                            tabMode2.getValueAt(r,8).toString()+"','"+
-                                                            tabMode2.getValueAt(r,9).toString()+"','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Rekap Nota Pembayaran");
+                                            iyemcetak.append("{").
+                                                            append("\"temp1\":\"").append(Valid.teksJson(tabMode2.getValueAt(r,0).toString())).append("\",").
+                                                            append("\"temp2\":\"").append(Valid.teksJson(tabMode2.getValueAt(r,1).toString())).append("\",").
+                                                            append("\"temp3\":\"").append(Valid.teksJson(tabMode2.getValueAt(r,2).toString())).append("\",").
+                                                            append("\"temp4\":\"").append(Valid.teksJson(tabMode2.getValueAt(r,3).toString())).append("\",").
+                                                            append("\"temp5\":\"").append(Valid.teksJson(tabMode2.getValueAt(r,4).toString())).append("\",").
+                                                            append("\"temp6\":\"").append(Valid.teksJson(tabMode2.getValueAt(r,5).toString())).append("\",").
+                                                            append("\"temp7\":\"").append(Valid.teksJson(tabMode2.getValueAt(r,6).toString())).append("\",").
+                                                            append("\"temp8\":\"").append(Valid.teksJson(tabMode2.getValueAt(r,7).toString())).append("\",").
+                                                            append("\"temp9\":\"").append(Valid.teksJson(tabMode2.getValueAt(r,8).toString())).append("\",").
+                                                            append("\"temp10\":\"").append(Valid.teksJson(tabMode2.getValueAt(r,9).toString())).append("\"").
+                                                        append("},");
                                         }
                                     }
-                                    Valid.MyReportqry("rptKunjunganRalan.jasper","report","::[ Laporan Kunjungan Rawat Jalan ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
+                                    Valid.MyReportjson("rptKunjunganRalan.jasper","report","::[ Laporan Kunjungan Rawat Jalan ]::",iyemcetak,param);
                                 }else{
                                     JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
                                     BtnPrint.requestFocus();
                                 }
                             }
+                            iyemcetak=null;
                         break;
                 }
             } catch (Exception e) {

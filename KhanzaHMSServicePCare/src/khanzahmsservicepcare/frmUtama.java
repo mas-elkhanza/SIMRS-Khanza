@@ -36,7 +36,7 @@ public class frmUtama extends javax.swing.JFrame {
     private PreparedStatement ps,pscari;
     private ResultSet rs,rscari;
     private ApiPcare api=new ApiPcare();
-    private String URL="",requestJson="",diagnosa2="",diagnosa3="",otorisasi,terapiobat="",bmhp="",waktuterakhir="";
+    private String URL="",considapi="",userkeyapi="",requestJson="",diagnosa2="",diagnosa3="",otorisasi,terapiobat="",bmhp="",waktuterakhir="";
     private HttpHeaders headers,headerscari;
     private HttpEntity requestEntity;
     private ObjectMapper mapper = new ObjectMapper();
@@ -53,7 +53,9 @@ public class frmUtama extends javax.swing.JFrame {
         initComponents();
         try {
             otorisasi=koneksiDB.USERPCARE()+":"+koneksiDB.PASSPCARE()+":095";
-            URL=koneksiDB.URLAPIPCARE(); 
+            URL=koneksiDB.URLAPIPCARE();
+            considapi=koneksiDB.CONSIDAPIPCARE();
+            userkeyapi=koneksiDB.USERKEYAPIPCARE(); 
         } catch (Exception e) {
             TeksArea.append("E : "+e);
         } 
@@ -453,12 +455,12 @@ public class frmUtama extends javax.swing.JFrame {
                                 try {
                                     headers = new HttpHeaders();
                                     headers.setContentType(MediaType.TEXT_PLAIN);
-                                    headers.add("X-cons-id",koneksiDB.CONSIDAPIPCARE());
+                                    headers.add("X-cons-id",considapi);
                                     utc=String.valueOf(api.GetUTCdatetimeAsString());
                                     headers.add("X-timestamp",utc);            
                                     headers.add("X-signature",api.getHmac());
                                     headers.add("X-authorization","Basic "+Base64.encodeBase64String(otorisasi.getBytes()));
-                                    headers.add("user_key",koneksiDB.USERKEYAPIPCARE());
+                                    headers.add("user_key",userkeyapi);
                                     requestJson ="{" +
                                                     "\"kdProviderPeserta\": \""+rs.getString("kdProviderPeserta")+"\"," +
                                                     "\"tglDaftar\": \""+Valid.SetTgl3(rs.getString("tglDaftar"))+"\"," +
@@ -494,7 +496,7 @@ public class frmUtama extends javax.swing.JFrame {
                                             });
                                         }
                                             
-                                        Sequel.mengedit("pcare_pendaftaran","no_rawat=?","noUrut=?,status='Terkirim'",2,new String[]{response.asText(),rs.getString("no_rawat")});
+                                        Sequel.mengedit3("pcare_pendaftaran","no_rawat=?","noUrut=?,status='Terkirim'",2,new String[]{response.asText(),rs.getString("no_rawat")});
                                     }
                                 }catch (Exception ex) {
                                     TeksArea.append("Notifikasi Bridging : "+ex+"\n");
@@ -561,12 +563,12 @@ public class frmUtama extends javax.swing.JFrame {
                                                     try {
                                                         headerscari = new HttpHeaders();
                                                         headerscari.setContentType(MediaType.TEXT_PLAIN);
-                                                        headerscari.add("X-cons-id",koneksiDB.CONSIDAPIPCARE());
+                                                        headerscari.add("X-cons-id",considapi);
                                                         utc=String.valueOf(api.GetUTCdatetimeAsString());
                                                         headerscari.add("X-timestamp",utc);
                                                         headerscari.add("X-signature",api.getHmac());
                                                         headerscari.add("X-authorization","Basic "+Base64.encodeBase64String(otorisasi.getBytes()));
-                                                        headerscari.add("user_key",koneksiDB.USERKEYAPIPCARE());
+                                                        headerscari.add("user_key",userkeyapi);
                                                         if(ChkRujukLanjut.isSelected()==false){
                                                             diagnosa2="null";
                                                             if(!KdDiagnosa2.getText().equals("")){
@@ -725,12 +727,12 @@ public class frmUtama extends javax.swing.JFrame {
                                     TeksArea.append("No.Rawat : "+rs.getString("no_rawat")+" ditemukan, proses mengirim kunjungan ke server PCare BPJS.. "+"\n");
                                     headerscari = new HttpHeaders();
                                     headerscari.setContentType(MediaType.TEXT_PLAIN);
-                                    headerscari.add("X-cons-id",koneksiDB.CONSIDAPIPCARE());
+                                    headerscari.add("X-cons-id",considapi);
                                     utc=String.valueOf(api.GetUTCdatetimeAsString());
                                     headerscari.add("X-timestamp",utc);
                                     headerscari.add("X-signature",api.getHmac());
                                     headerscari.add("X-authorization","Basic "+Base64.encodeBase64String(otorisasi.getBytes()));
-                                    headerscari.add("user_key",koneksiDB.USERKEYAPIPCARE());
+                                    headerscari.add("user_key",userkeyapi);
                                     requestJson ="{" +
                                                     "\"noKunjungan\": null," +
                                                     "\"noKartu\": \""+NoKartu.getText()+"\"," +
@@ -777,7 +779,7 @@ public class frmUtama extends javax.swing.JFrame {
                                         for(JsonNode list:mapper.readTree(api.Decrypt(root.path("response").asText(),utc))){
                                             response=list.path("message");
                                         }
-                                        Sequel.mengedit("pcare_kunjungan_umum","no_rawat=?","noKunjungan=?,status='Terkirim'", 2,new String[]{
+                                        Sequel.mengedit3("pcare_kunjungan_umum","no_rawat=?","noKunjungan=?,status='Terkirim'", 2,new String[]{
                                             response.asText(),rs.getString("no_rawat")
                                         });
                                     }
@@ -853,12 +855,12 @@ public class frmUtama extends javax.swing.JFrame {
                                             try {
                                                 headers = new HttpHeaders();
                                                 headers.setContentType(MediaType.TEXT_PLAIN);
-                                                headers.add("X-cons-id",koneksiDB.CONSIDAPIPCARE());
+                                                headers.add("X-cons-id",considapi);
                                                 utc=String.valueOf(api.GetUTCdatetimeAsString());
                                                 headers.add("X-timestamp",utc);            
                                                 headers.add("X-signature",api.getHmac());
                                                 headers.add("X-authorization","Basic "+Base64.encodeBase64String(otorisasi.getBytes()));
-                                                headers.add("user_key",koneksiDB.USERKEYAPIPCARE());
+                                                headers.add("user_key",userkeyapi);
                                                 requestJson ="{" +
                                                     "\"kdObatSK\": 0," +
                                                     "\"noKunjungan\": \""+rs.getString("noKunjungan")+"\"," +
@@ -940,12 +942,12 @@ public class frmUtama extends javax.swing.JFrame {
                                             try {
                                                 headers = new HttpHeaders();
                                                 headers.setContentType(MediaType.APPLICATION_JSON);
-                                                headers.add("X-cons-id",koneksiDB.CONSIDAPIPCARE());
+                                                headers.add("X-cons-id",considapi);
                                                 utc=String.valueOf(api.GetUTCdatetimeAsString());
                                                 headers.add("X-timestamp",utc);            
                                                 headers.add("X-signature",api.getHmac());
                                                 headers.add("X-authorization","Basic "+Base64.encodeBase64String(otorisasi.getBytes()));
-                                                headers.add("user_key",koneksiDB.USERKEYAPIPCARE());
+                                                headers.add("user_key",userkeyapi);
                                                 requestJson ="{" +
                                                     "\"kdTindakanSK\": 0," +
                                                     "\"noKunjungan\": \""+rs.getString("noKunjungan")+"\"," +
@@ -1017,12 +1019,12 @@ public class frmUtama extends javax.swing.JFrame {
                                             try {
                                                 headers = new HttpHeaders();
                                                 headers.setContentType(MediaType.APPLICATION_JSON);
-                                                headers.add("X-cons-id",koneksiDB.CONSIDAPIPCARE());
+                                                headers.add("X-cons-id",considapi);
                                                 utc=String.valueOf(api.GetUTCdatetimeAsString());
                                                 headers.add("X-timestamp",utc);            
                                                 headers.add("X-signature",api.getHmac());
                                                 headers.add("X-authorization","Basic "+Base64.encodeBase64String(otorisasi.getBytes()));
-                                                headers.add("user_key",koneksiDB.USERKEYAPIPCARE());
+                                                headers.add("user_key",userkeyapi);
                                                 requestJson ="{" +
                                                     "\"kdTindakanSK\": 0," +
                                                     "\"noKunjungan\": \""+rs.getString("noKunjungan")+"\"," +
@@ -1094,12 +1096,12 @@ public class frmUtama extends javax.swing.JFrame {
                                             try {
                                                 headers = new HttpHeaders();
                                                 headers.setContentType(MediaType.APPLICATION_JSON);
-                                                headers.add("X-cons-id",koneksiDB.CONSIDAPIPCARE());
+                                                headers.add("X-cons-id",considapi);
                                                 utc=String.valueOf(api.GetUTCdatetimeAsString());
                                                 headers.add("X-timestamp",utc);            
                                                 headers.add("X-signature",api.getHmac());
                                                 headers.add("X-authorization","Basic "+Base64.encodeBase64String(otorisasi.getBytes()));
-                                                headers.add("user_key",koneksiDB.USERKEYAPIPCARE());
+                                                headers.add("user_key",userkeyapi);
                                                 requestJson ="{" +
                                                     "\"kdTindakanSK\": 0," +
                                                     "\"noKunjungan\": \""+rs.getString("noKunjungan")+"\"," +
@@ -1171,12 +1173,12 @@ public class frmUtama extends javax.swing.JFrame {
                                             try {
                                                 headers = new HttpHeaders();
                                                 headers.setContentType(MediaType.APPLICATION_JSON);
-                                                headers.add("X-cons-id",koneksiDB.CONSIDAPIPCARE());
+                                                headers.add("X-cons-id",considapi);
                                                 utc=String.valueOf(api.GetUTCdatetimeAsString());
                                                 headers.add("X-timestamp",utc);            
                                                 headers.add("X-signature",api.getHmac());
                                                 headers.add("X-authorization","Basic "+Base64.encodeBase64String(otorisasi.getBytes()));
-                                                headers.add("user_key",koneksiDB.USERKEYAPIPCARE());
+                                                headers.add("user_key",userkeyapi);
                                                 requestJson ="{" +
                                                     "\"kdTindakanSK\": 0," +
                                                     "\"noKunjungan\": \""+rs.getString("noKunjungan")+"\"," +
@@ -1248,12 +1250,12 @@ public class frmUtama extends javax.swing.JFrame {
                                             try {
                                                 headers = new HttpHeaders();
                                                 headers.setContentType(MediaType.APPLICATION_JSON);
-                                                headers.add("X-cons-id",koneksiDB.CONSIDAPIPCARE());
+                                                headers.add("X-cons-id",considapi);
                                                 utc=String.valueOf(api.GetUTCdatetimeAsString());
                                                 headers.add("X-timestamp",utc);            
                                                 headers.add("X-signature",api.getHmac());
                                                 headers.add("X-authorization","Basic "+Base64.encodeBase64String(otorisasi.getBytes()));
-                                                headers.add("user_key",koneksiDB.USERKEYAPIPCARE());
+                                                headers.add("user_key",userkeyapi);
                                                 requestJson ="{" +
                                                     "\"kdTindakanSK\": 0," +
                                                     "\"noKunjungan\": \""+rs.getString("noKunjungan")+"\"," +
@@ -1325,12 +1327,12 @@ public class frmUtama extends javax.swing.JFrame {
                                             try {
                                                 headers = new HttpHeaders();
                                                 headers.setContentType(MediaType.APPLICATION_JSON);
-                                                headers.add("X-cons-id",koneksiDB.CONSIDAPIPCARE());
+                                                headers.add("X-cons-id",considapi);
                                                 utc=String.valueOf(api.GetUTCdatetimeAsString());
                                                 headers.add("X-timestamp",utc);            
                                                 headers.add("X-signature",api.getHmac());
                                                 headers.add("X-authorization","Basic "+Base64.encodeBase64String(otorisasi.getBytes()));
-                                                headers.add("user_key",koneksiDB.USERKEYAPIPCARE());
+                                                headers.add("user_key",userkeyapi);
                                                 requestJson ="{" +
                                                     "\"kdTindakanSK\": 0," +
                                                     "\"noKunjungan\": \""+rs.getString("noKunjungan")+"\"," +

@@ -1519,30 +1519,32 @@ public class SuratKontrol extends javax.swing.JDialog {
                         param.put("emailrs",akses.getemailrs());   
                         param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
             
-                        Sequel.queryu("delete from temporary_booking_registrasi");
+                        StringBuilder iyemcetak = new StringBuilder();
                         for(i=0;i<tabMode.getRowCount();i++){ 
-                            Sequel.menyimpan("temporary_booking_registrasi","'0','"+
-                                tabMode.getValueAt(i,0).toString()+"','"+
-                                tabMode.getValueAt(i,1).toString()+"','"+
-                                tabMode.getValueAt(i,2).toString()+"','"+
-                                tabMode.getValueAt(i,3).toString()+"','"+
-                                tabMode.getValueAt(i,4).toString()+"','"+
-                                tabMode.getValueAt(i,5).toString()+"','"+
-                                tabMode.getValueAt(i,6).toString()+"','"+
-                                tabMode.getValueAt(i,7).toString()+"','"+
-                                tabMode.getValueAt(i,8).toString()+"','"+
-                                tabMode.getValueAt(i,9).toString()+"','"+
-                                tabMode.getValueAt(i,10).toString()+"','"+
-                                tabMode.getValueAt(i,11).toString()+"','"+
-                                tabMode.getValueAt(i,12).toString()+"','"+
-                                tabMode.getValueAt(i,13).toString()+"','"+
-                                tabMode.getValueAt(i,14).toString()+"','"+
-                                tabMode.getValueAt(i,15).toString()+"','"+
-                                tabMode.getValueAt(i,16).toString()+"','"+
-                                tabMode.getValueAt(i,17).toString()+"','','','','','','','','','','','','','','','','','','',''","Rekap Nota Pembayaran");
+                            iyemcetak.append("{").
+                                            append("\"temp1\":\"").append(Valid.teksJson(tabMode.getValueAt(i,0).toString())).append("\",").
+                                            append("\"temp2\":\"").append(Valid.teksJson(tabMode.getValueAt(i,1).toString())).append("\",").
+                                            append("\"temp3\":\"").append(Valid.teksJson(tabMode.getValueAt(i,2).toString())).append("\",").
+                                            append("\"temp4\":\"").append(Valid.teksJson(tabMode.getValueAt(i,3).toString())).append("\",").
+                                            append("\"temp5\":\"").append(Valid.teksJson(tabMode.getValueAt(i,4).toString())).append("\",").
+                                            append("\"temp6\":\"").append(Valid.teksJson(tabMode.getValueAt(i,5).toString())).append("\",").
+                                            append("\"temp7\":\"").append(Valid.teksJson(tabMode.getValueAt(i,6).toString())).append("\",").
+                                            append("\"temp8\":\"").append(Valid.teksJson(tabMode.getValueAt(i,7).toString())).append("\",").
+                                            append("\"temp9\":\"").append(Valid.teksJson(tabMode.getValueAt(i,8).toString())).append("\",").
+                                            append("\"temp10\":\"").append(Valid.teksJson(tabMode.getValueAt(i,9).toString())).append("\",").
+                                            append("\"temp11\":\"").append(Valid.teksJson(tabMode.getValueAt(i,10).toString())).append("\",").
+                                            append("\"temp12\":\"").append(Valid.teksJson(tabMode.getValueAt(i,11).toString())).append("\",").
+                                            append("\"temp13\":\"").append(Valid.teksJson(tabMode.getValueAt(i,12).toString())).append("\",").
+                                            append("\"temp14\":\"").append(Valid.teksJson(tabMode.getValueAt(i,13).toString())).append("\",").
+                                            append("\"temp15\":\"").append(Valid.teksJson(tabMode.getValueAt(i,14).toString())).append("\",").
+                                            append("\"temp16\":\"").append(Valid.teksJson(tabMode.getValueAt(i,15).toString())).append("\",").
+                                            append("\"temp17\":\"").append(Valid.teksJson(tabMode.getValueAt(i,16).toString())).append("\",").
+                                            append("\"temp18\":\"").append(Valid.teksJson(tabMode.getValueAt(i,17).toString())).append("\"").
+                                        append("},");
                         }
              
-                        Valid.MyReport("rptSKDPBPJS.jasper","report","::[ Laporan Daftar Surat Kontrol ]::",param);
+                        Valid.MyReportjson("rptSKDPBPJS.jasper","report","::[ Laporan Daftar Surat Kontrol ]::",iyemcetak,param);
+                        iyemcetak=null;
                         break;
                 }
             }catch(Exception e){
@@ -2006,28 +2008,30 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                 param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
                 finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),13).toString());
                 param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),14).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),13).toString():finger)+"\n"+Valid.SetTgl3(tbObat.getValueAt(tbObat.getSelectedRow(),10).toString()));
-                Sequel.queryu("delete from temporary_booking_registrasi");                
-                Sequel.menyimpan("temporary_booking_registrasi","'0','"+
-                    tabMode.getValueAt(tbObat.getSelectedRow(),0).toString()+"','"+
-                    tabMode.getValueAt(tbObat.getSelectedRow(),1).toString()+"','"+
-                    tabMode.getValueAt(tbObat.getSelectedRow(),2).toString()+"','"+
-                    tabMode.getValueAt(tbObat.getSelectedRow(),3).toString()+"','"+
-                    tabMode.getValueAt(tbObat.getSelectedRow(),4).toString()+"','"+
-                    tabMode.getValueAt(tbObat.getSelectedRow(),5).toString()+"','"+
-                    tabMode.getValueAt(tbObat.getSelectedRow(),6).toString()+"','"+
-                    tabMode.getValueAt(tbObat.getSelectedRow(),7).toString()+"','"+
-                    tabMode.getValueAt(tbObat.getSelectedRow(),8).toString()+"','"+
-                    TanggalPeriksa.getSelectedItem()+"','"+
-                    TanggalSurat.getSelectedItem()+"','"+
-                    tabMode.getValueAt(tbObat.getSelectedRow(),11).toString()+"','"+
-                    tabMode.getValueAt(tbObat.getSelectedRow(),12).toString()+"','"+
-                    tabMode.getValueAt(tbObat.getSelectedRow(),13).toString()+"','"+
-                    tabMode.getValueAt(tbObat.getSelectedRow(),14).toString()+"','"+
-                    tabMode.getValueAt(tbObat.getSelectedRow(),15).toString()+"','"+
-                    tabMode.getValueAt(tbObat.getSelectedRow(),16).toString()+"','"+
-                    tabMode.getValueAt(tbObat.getSelectedRow(),17).toString()+"','','','','','','','','','','','','','','','','','','',''","Surat Kotrol");
+                StringBuilder iyemcetak = new StringBuilder();
+                iyemcetak.append("{").
+                                append("\"temp1\":\"").append(Valid.teksJson(tabMode.getValueAt(tbObat.getSelectedRow(),0).toString())).append("\",").
+                                append("\"temp2\":\"").append(Valid.teksJson(tabMode.getValueAt(tbObat.getSelectedRow(),1).toString())).append("\",").
+                                append("\"temp3\":\"").append(Valid.teksJson(tabMode.getValueAt(tbObat.getSelectedRow(),2).toString())).append("\",").
+                                append("\"temp4\":\"").append(Valid.teksJson(tabMode.getValueAt(tbObat.getSelectedRow(),3).toString())).append("\",").
+                                append("\"temp5\":\"").append(Valid.teksJson(tabMode.getValueAt(tbObat.getSelectedRow(),4).toString())).append("\",").
+                                append("\"temp6\":\"").append(Valid.teksJson(tabMode.getValueAt(tbObat.getSelectedRow(),5).toString())).append("\",").
+                                append("\"temp7\":\"").append(Valid.teksJson(tabMode.getValueAt(tbObat.getSelectedRow(),6).toString())).append("\",").
+                                append("\"temp8\":\"").append(Valid.teksJson(tabMode.getValueAt(tbObat.getSelectedRow(),7).toString())).append("\",").
+                                append("\"temp9\":\"").append(Valid.teksJson(tabMode.getValueAt(tbObat.getSelectedRow(),8).toString())).append("\",").
+                                append("\"temp10\":\"").append(Valid.teksJson(TanggalPeriksa.getSelectedItem())).append("\",").
+                                append("\"temp11\":\"").append(Valid.teksJson(TanggalSurat.getSelectedItem())).append("\",").
+                                append("\"temp12\":\"").append(Valid.teksJson(tabMode.getValueAt(tbObat.getSelectedRow(),11).toString())).append("\",").
+                                append("\"temp13\":\"").append(Valid.teksJson(tabMode.getValueAt(tbObat.getSelectedRow(),12).toString())).append("\",").
+                                append("\"temp14\":\"").append(Valid.teksJson(tabMode.getValueAt(tbObat.getSelectedRow(),13).toString())).append("\",").
+                                append("\"temp15\":\"").append(Valid.teksJson(tabMode.getValueAt(tbObat.getSelectedRow(),14).toString())).append("\",").
+                                append("\"temp16\":\"").append(Valid.teksJson(tabMode.getValueAt(tbObat.getSelectedRow(),15).toString())).append("\",").
+                                append("\"temp17\":\"").append(Valid.teksJson(tabMode.getValueAt(tbObat.getSelectedRow(),16).toString())).append("\",").
+                                append("\"temp18\":\"").append(Valid.teksJson(tabMode.getValueAt(tbObat.getSelectedRow(),17).toString())).append("\"").
+                            append("},");
 
-                Valid.MyReport("rptSuratSKDPBPJS.jasper","report","::[ Surat Kontrol ]::",param); 
+                Valid.MyReportjson("rptSuratSKDPBPJS.jasper","report","::[ Surat Kontrol ]::",iyemcetak,param);
+                iyemcetak=null;
                 this.setCursor(Cursor.getDefaultCursor());
             }else{
                 JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih terlebih dulu data yang mau anda hapus...\n Klik data pada table untuk memilih data...!!!!");
@@ -2068,28 +2072,29 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                     param.put("emailrs",akses.getemailrs());
                     param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
                     param.put("finger","#1A");
-                    Sequel.queryu("delete from temporary_booking_registrasi");
-                    Sequel.menyimpan("temporary_booking_registrasi","'0','"+
-                        tabMode.getValueAt(tbObat.getSelectedRow(),0).toString()+"','"+
-                        tabMode.getValueAt(tbObat.getSelectedRow(),1).toString()+"','"+
-                        tabMode.getValueAt(tbObat.getSelectedRow(),2).toString()+"','"+
-                        tabMode.getValueAt(tbObat.getSelectedRow(),3).toString()+"','"+
-                        tabMode.getValueAt(tbObat.getSelectedRow(),4).toString()+"','"+
-                        tabMode.getValueAt(tbObat.getSelectedRow(),5).toString()+"','"+
-                        tabMode.getValueAt(tbObat.getSelectedRow(),6).toString()+"','"+
-                        tabMode.getValueAt(tbObat.getSelectedRow(),7).toString()+"','"+
-                        tabMode.getValueAt(tbObat.getSelectedRow(),8).toString()+"','"+
-                        TanggalPeriksa.getSelectedItem()+"','"+
-                        TanggalSurat.getSelectedItem()+"','"+
-                        tabMode.getValueAt(tbObat.getSelectedRow(),11).toString()+"','"+
-                        tabMode.getValueAt(tbObat.getSelectedRow(),12).toString()+"','"+
-                        tabMode.getValueAt(tbObat.getSelectedRow(),13).toString()+"','"+
-                        tabMode.getValueAt(tbObat.getSelectedRow(),14).toString()+"','"+
-                        tabMode.getValueAt(tbObat.getSelectedRow(),15).toString()+"','"+
-                        tabMode.getValueAt(tbObat.getSelectedRow(),16).toString()+"','"+
-                        tabMode.getValueAt(tbObat.getSelectedRow(),17).toString()+"','','','','','','','','','','','','','','','','','','',''","Surat Kotrol");
+                    StringBuilder iyemcetak = new StringBuilder();
+                    iyemcetak.append("{").
+                                    append("\"temp1\":\"").append(Valid.teksJson(tabMode.getValueAt(tbObat.getSelectedRow(),0).toString())).append("\",").
+                                    append("\"temp2\":\"").append(Valid.teksJson(tabMode.getValueAt(tbObat.getSelectedRow(),1).toString())).append("\",").
+                                    append("\"temp3\":\"").append(Valid.teksJson(tabMode.getValueAt(tbObat.getSelectedRow(),2).toString())).append("\",").
+                                    append("\"temp4\":\"").append(Valid.teksJson(tabMode.getValueAt(tbObat.getSelectedRow(),3).toString())).append("\",").
+                                    append("\"temp5\":\"").append(Valid.teksJson(tabMode.getValueAt(tbObat.getSelectedRow(),4).toString())).append("\",").
+                                    append("\"temp6\":\"").append(Valid.teksJson(tabMode.getValueAt(tbObat.getSelectedRow(),5).toString())).append("\",").
+                                    append("\"temp7\":\"").append(Valid.teksJson(tabMode.getValueAt(tbObat.getSelectedRow(),6).toString())).append("\",").
+                                    append("\"temp8\":\"").append(Valid.teksJson(tabMode.getValueAt(tbObat.getSelectedRow(),7).toString())).append("\",").
+                                    append("\"temp9\":\"").append(Valid.teksJson(tabMode.getValueAt(tbObat.getSelectedRow(),8).toString())).append("\",").
+                                    append("\"temp10\":\"").append(Valid.teksJson(TanggalPeriksa.getSelectedItem())).append("\",").
+                                    append("\"temp11\":\"").append(Valid.teksJson(TanggalSurat.getSelectedItem())).append("\",").
+                                    append("\"temp12\":\"").append(Valid.teksJson(tabMode.getValueAt(tbObat.getSelectedRow(),11).toString())).append("\",").
+                                    append("\"temp13\":\"").append(Valid.teksJson(tabMode.getValueAt(tbObat.getSelectedRow(),12).toString())).append("\",").
+                                    append("\"temp14\":\"").append(Valid.teksJson(tabMode.getValueAt(tbObat.getSelectedRow(),13).toString())).append("\",").
+                                    append("\"temp15\":\"").append(Valid.teksJson(tabMode.getValueAt(tbObat.getSelectedRow(),14).toString())).append("\",").
+                                    append("\"temp16\":\"").append(Valid.teksJson(tabMode.getValueAt(tbObat.getSelectedRow(),15).toString())).append("\",").
+                                    append("\"temp17\":\"").append(Valid.teksJson(tabMode.getValueAt(tbObat.getSelectedRow(),16).toString())).append("\",").
+                                    append("\"temp18\":\"").append(Valid.teksJson(tabMode.getValueAt(tbObat.getSelectedRow(),17).toString())).append("\"").
+                                append("},");
 
-                    if(Valid.MyReportPDF2("rptSuratSKDPBPJSTTE.jasper","report","::[ Surat Kontrol ]::",param)){
+                    if(Valid.MyReportjsonPDF2("rptSuratSKDPBPJSTTE.jasper","report","::[ Surat Kontrol ]::",iyemcetak,param)){
                         File f = new File("./report/rptSuratSKDPBPJSTTE.pdf");
                         try {
                             HttpPost post = new HttpPost(koneksiDB.URLAPISERTISIGN());
@@ -2130,6 +2135,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                             JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal : "+e);
                         }
                     }
+                    iyemcetak=null;
                     this.setCursor(Cursor.getDefaultCursor());
                 }else{
                     JOptionPane.showMessageDialog(null,"Hanya bisa ditandatangani oleh dokter yang bersangkutan..!!");
@@ -2207,28 +2213,29 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                     param.put("emailrs",akses.getemailrs());
                     param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
                     param.put("finger","#");
-                    Sequel.queryu("delete from temporary_booking_registrasi");
-                    Sequel.menyimpan("temporary_booking_registrasi","'0','"+
-                        tabMode.getValueAt(tbObat.getSelectedRow(),0).toString()+"','"+
-                        tabMode.getValueAt(tbObat.getSelectedRow(),1).toString()+"','"+
-                        tabMode.getValueAt(tbObat.getSelectedRow(),2).toString()+"','"+
-                        tabMode.getValueAt(tbObat.getSelectedRow(),3).toString()+"','"+
-                        tabMode.getValueAt(tbObat.getSelectedRow(),4).toString()+"','"+
-                        tabMode.getValueAt(tbObat.getSelectedRow(),5).toString()+"','"+
-                        tabMode.getValueAt(tbObat.getSelectedRow(),6).toString()+"','"+
-                        tabMode.getValueAt(tbObat.getSelectedRow(),7).toString()+"','"+
-                        tabMode.getValueAt(tbObat.getSelectedRow(),8).toString()+"','"+
-                        TanggalPeriksa.getSelectedItem()+"','"+
-                        TanggalSurat.getSelectedItem()+"','"+
-                        tabMode.getValueAt(tbObat.getSelectedRow(),11).toString()+"','"+
-                        tabMode.getValueAt(tbObat.getSelectedRow(),12).toString()+"','"+
-                        tabMode.getValueAt(tbObat.getSelectedRow(),13).toString()+"','"+
-                        tabMode.getValueAt(tbObat.getSelectedRow(),14).toString()+"','"+
-                        tabMode.getValueAt(tbObat.getSelectedRow(),15).toString()+"','"+
-                        tabMode.getValueAt(tbObat.getSelectedRow(),16).toString()+"','"+
-                        tabMode.getValueAt(tbObat.getSelectedRow(),17).toString()+"','','','','','','','','','','','','','','','','','','',''","Surat Kotrol");
+                    StringBuilder iyemcetak = new StringBuilder();
+                    iyemcetak.append("{").
+                                    append("\"temp1\":\"").append(Valid.teksJson(tabMode.getValueAt(tbObat.getSelectedRow(),0).toString())).append("\",").
+                                    append("\"temp2\":\"").append(Valid.teksJson(tabMode.getValueAt(tbObat.getSelectedRow(),1).toString())).append("\",").
+                                    append("\"temp3\":\"").append(Valid.teksJson(tabMode.getValueAt(tbObat.getSelectedRow(),2).toString())).append("\",").
+                                    append("\"temp4\":\"").append(Valid.teksJson(tabMode.getValueAt(tbObat.getSelectedRow(),3).toString())).append("\",").
+                                    append("\"temp5\":\"").append(Valid.teksJson(tabMode.getValueAt(tbObat.getSelectedRow(),4).toString())).append("\",").
+                                    append("\"temp6\":\"").append(Valid.teksJson(tabMode.getValueAt(tbObat.getSelectedRow(),5).toString())).append("\",").
+                                    append("\"temp7\":\"").append(Valid.teksJson(tabMode.getValueAt(tbObat.getSelectedRow(),6).toString())).append("\",").
+                                    append("\"temp8\":\"").append(Valid.teksJson(tabMode.getValueAt(tbObat.getSelectedRow(),7).toString())).append("\",").
+                                    append("\"temp9\":\"").append(Valid.teksJson(tabMode.getValueAt(tbObat.getSelectedRow(),8).toString())).append("\",").
+                                    append("\"temp10\":\"").append(Valid.teksJson(TanggalPeriksa.getSelectedItem())).append("\",").
+                                    append("\"temp11\":\"").append(Valid.teksJson(TanggalSurat.getSelectedItem())).append("\",").
+                                    append("\"temp12\":\"").append(Valid.teksJson(tabMode.getValueAt(tbObat.getSelectedRow(),11).toString())).append("\",").
+                                    append("\"temp13\":\"").append(Valid.teksJson(tabMode.getValueAt(tbObat.getSelectedRow(),12).toString())).append("\",").
+                                    append("\"temp14\":\"").append(Valid.teksJson(tabMode.getValueAt(tbObat.getSelectedRow(),13).toString())).append("\",").
+                                    append("\"temp15\":\"").append(Valid.teksJson(tabMode.getValueAt(tbObat.getSelectedRow(),14).toString())).append("\",").
+                                    append("\"temp16\":\"").append(Valid.teksJson(tabMode.getValueAt(tbObat.getSelectedRow(),15).toString())).append("\",").
+                                    append("\"temp17\":\"").append(Valid.teksJson(tabMode.getValueAt(tbObat.getSelectedRow(),16).toString())).append("\",").
+                                    append("\"temp18\":\"").append(Valid.teksJson(tabMode.getValueAt(tbObat.getSelectedRow(),17).toString())).append("\"").
+                                append("},");
 
-                    if(Valid.MyReportPDF2("rptSuratSKDPBPJSTTE.jasper","report","::[ Surat Kontrol ]::",param)){
+                    if(Valid.MyReportjsonPDF2("rptSuratSKDPBPJSTTE.jasper","report","::[ Surat Kontrol ]::",iyemcetak,param)){
                         File f = new File("./report/rptSuratSKDPBPJSTTE.pdf");
                         try {
                             HttpPost post = new HttpPost(koneksiDB.URLAKSESFILEESIGN());
@@ -2284,6 +2291,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                             JOptionPane.showMessageDialog(null,""+e);
                         }
                     }
+                    iyemcetak=null;
                     this.setCursor(Cursor.getDefaultCursor());
                 }else{
                     JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih terlebih dulu data yang mau anda hapus...\n Klik data pada table untuk memilih data...!!!!");

@@ -1078,13 +1078,16 @@ public final class DlgPeriksaLaboratoriumPA extends javax.swing.JDialog {
             }else if(jml==0){
                 Valid.textKosong(Pemeriksaan,"Data Pemeriksaan");
             }else{
-                Sequel.queryu("delete from temporary_lab");
+                StringBuilder iyemcetak = new StringBuilder();
                 for(i=0;i<tbPemeriksaan.getRowCount();i++){
-                    Sequel.menyimpan("temporary_lab","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?",38,new String[]{
-                        ""+i,tbPemeriksaan.getValueAt(i,0).toString(),tbPemeriksaan.getValueAt(i,1).toString(),tbPemeriksaan.getValueAt(i,2).toString(),
-                        tbPemeriksaan.getValueAt(i,3).toString(),tbPemeriksaan.getValueAt(i,4).toString(),tbPemeriksaan.getValueAt(i,5).toString(),
-                        "","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""
-                    });
+                    iyemcetak.append("{").
+                                    append("\"temp1\":\"").append(Valid.teksJson(tbPemeriksaan.getValueAt(i,0).toString())).append("\",").
+                                    append("\"temp2\":\"").append(Valid.teksJson(tbPemeriksaan.getValueAt(i,1).toString())).append("\",").
+                                    append("\"temp3\":\"").append(Valid.teksJson(tbPemeriksaan.getValueAt(i,2).toString())).append("\",").
+                                    append("\"temp4\":\"").append(Valid.teksJson(tbPemeriksaan.getValueAt(i,3).toString())).append("\",").
+                                    append("\"temp5\":\"").append(Valid.teksJson(tbPemeriksaan.getValueAt(i,4).toString())).append("\",").
+                                    append("\"temp6\":\"").append(Valid.teksJson(tbPemeriksaan.getValueAt(i,5).toString())).append("\"").
+                                append("},");
                 }
 
                 Map<String, Object> param = new HashMap<>();
@@ -1117,13 +1120,14 @@ public final class DlgPeriksaLaboratoriumPA extends javax.swing.JDialog {
                 finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",KdPtg.getText());
                 param.put("finger2","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+NmPtg.getText()+"\nID "+(finger.equals("")?KdPtg.getText():finger)+"\n"+Tanggal.getSelectedItem());
                 if(noorder.equals("")){
-                    Valid.MyReport("rptPeriksaLabPA.jasper","report","::[ Pemeriksaan Laboratorium ]::",param);
+                    Valid.MyReportjson("rptPeriksaLabPA.jasper","report","::[ Pemeriksaan Laboratorium ]::",iyemcetak,param);
                 }else{
                     param.put("nopermintaan",noorder);
                     param.put("tanggalpermintaan",Sequel.cariIsi("select DATE_FORMAT(tgl_permintaan,'%d-%m-%Y') from permintaan_labpa where noorder=?",noorder));
                     param.put("jampermintaan",Sequel.cariIsi("select jam_permintaan from permintaan_labpa where noorder=?",noorder));
-                    Valid.MyReport("rptPeriksaLabPermintaanPA.jasper","report","::[ Pemeriksaan Laboratorium ]::",param);
+                    Valid.MyReportjson("rptPeriksaLabPermintaanPA.jasper","report","::[ Pemeriksaan Laboratorium ]::",iyemcetak,param);
                 }
+                iyemcetak=null;
 
             }
             this.setCursor(Cursor.getDefaultCursor());
@@ -1180,13 +1184,16 @@ public final class DlgPeriksaLaboratoriumPA extends javax.swing.JDialog {
             }else{
                 if(akses.getkode().equals(KodePj.getText())){
                     String laporan;
-                    Sequel.queryu("delete from temporary_lab");
+                    StringBuilder iyemcetak = new StringBuilder();
                     for(i=0;i<tbPemeriksaan.getRowCount();i++){
-                        Sequel.menyimpan("temporary_lab","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?",38,new String[]{
-                            ""+i,tbPemeriksaan.getValueAt(i,0).toString(),tbPemeriksaan.getValueAt(i,1).toString(),tbPemeriksaan.getValueAt(i,2).toString(),
-                            tbPemeriksaan.getValueAt(i,3).toString(),tbPemeriksaan.getValueAt(i,4).toString(),tbPemeriksaan.getValueAt(i,5).toString(),
-                            "","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""
-                        });
+                        iyemcetak.append("{").
+                                        append("\"temp1\":\"").append(Valid.teksJson(tbPemeriksaan.getValueAt(i,0).toString())).append("\",").
+                                        append("\"temp2\":\"").append(Valid.teksJson(tbPemeriksaan.getValueAt(i,1).toString())).append("\",").
+                                        append("\"temp3\":\"").append(Valid.teksJson(tbPemeriksaan.getValueAt(i,2).toString())).append("\",").
+                                        append("\"temp4\":\"").append(Valid.teksJson(tbPemeriksaan.getValueAt(i,3).toString())).append("\",").
+                                        append("\"temp5\":\"").append(Valid.teksJson(tbPemeriksaan.getValueAt(i,4).toString())).append("\",").
+                                        append("\"temp6\":\"").append(Valid.teksJson(tbPemeriksaan.getValueAt(i,5).toString())).append("\"").
+                                    append("},");
                     }
 
                     Map<String, Object> param = new HashMap<>();
@@ -1221,7 +1228,7 @@ public final class DlgPeriksaLaboratoriumPA extends javax.swing.JDialog {
                         param.put("jampermintaan",Sequel.cariIsi("select jam_permintaan from permintaan_labpa where noorder=?",noorder));
                         laporan="rptPeriksaLabPermintaanPA";
                     }
-                    if(Valid.MyReportPDF2(laporan+"TTE.jasper","report","::[ Pemeriksaan Laboratorium ]::",param)){
+                    if(Valid.MyReportjsonPDF2(laporan+"TTE.jasper","report","::[ Pemeriksaan Laboratorium ]::",iyemcetak,param)){
                         File f = new File("./report/"+laporan+"TTE.pdf");
                         try {
                             HttpPost post = new HttpPost(koneksiDB.URLAPISERTISIGN());
@@ -1262,6 +1269,7 @@ public final class DlgPeriksaLaboratoriumPA extends javax.swing.JDialog {
                             JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal : "+e);
                         }
                     }
+                    iyemcetak=null;
 
                 }else{
                     JOptionPane.showMessageDialog(null,"Hanya bisa ditandatangani oleh dokter yang bersangkutan..!!");
@@ -1343,13 +1351,16 @@ public final class DlgPeriksaLaboratoriumPA extends javax.swing.JDialog {
             }else{
                 if(akses.getkode().equals(KodePj.getText())){
                     String laporan;
-                    Sequel.queryu("delete from temporary_lab");
+                    StringBuilder iyemcetak = new StringBuilder();
                     for(i=0;i<tbPemeriksaan.getRowCount();i++){
-                        Sequel.menyimpan("temporary_lab","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?",38,new String[]{
-                            ""+i,tbPemeriksaan.getValueAt(i,0).toString(),tbPemeriksaan.getValueAt(i,1).toString(),tbPemeriksaan.getValueAt(i,2).toString(),
-                            tbPemeriksaan.getValueAt(i,3).toString(),tbPemeriksaan.getValueAt(i,4).toString(),tbPemeriksaan.getValueAt(i,5).toString(),
-                            "","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""
-                        });
+                        iyemcetak.append("{").
+                                        append("\"temp1\":\"").append(Valid.teksJson(tbPemeriksaan.getValueAt(i,0).toString())).append("\",").
+                                        append("\"temp2\":\"").append(Valid.teksJson(tbPemeriksaan.getValueAt(i,1).toString())).append("\",").
+                                        append("\"temp3\":\"").append(Valid.teksJson(tbPemeriksaan.getValueAt(i,2).toString())).append("\",").
+                                        append("\"temp4\":\"").append(Valid.teksJson(tbPemeriksaan.getValueAt(i,3).toString())).append("\",").
+                                        append("\"temp5\":\"").append(Valid.teksJson(tbPemeriksaan.getValueAt(i,4).toString())).append("\",").
+                                        append("\"temp6\":\"").append(Valid.teksJson(tbPemeriksaan.getValueAt(i,5).toString())).append("\"").
+                                    append("},");
                     }
 
                     Map<String, Object> param = new HashMap<>();
@@ -1384,7 +1395,7 @@ public final class DlgPeriksaLaboratoriumPA extends javax.swing.JDialog {
                         param.put("jampermintaan",Sequel.cariIsi("select jam_permintaan from permintaan_labpa where noorder=?",noorder));
                         laporan="rptPeriksaLabPermintaanPA";
                     }
-                    if(Valid.MyReportPDF2(laporan+"TTE.jasper","report","::[ Pemeriksaan Laboratorium ]::",param)){
+                    if(Valid.MyReportjsonPDF2(laporan+"TTE.jasper","report","::[ Pemeriksaan Laboratorium ]::",iyemcetak,param)){
                         File f = new File("./report/"+laporan+"TTE.pdf");
                         try {
                             HttpPost post = new HttpPost(koneksiDB.URLAKSESFILEESIGN());
@@ -1440,6 +1451,7 @@ public final class DlgPeriksaLaboratoriumPA extends javax.swing.JDialog {
                             JOptionPane.showMessageDialog(null,""+e);
                         }
                     }
+                    iyemcetak=null;
 
                 }
             }

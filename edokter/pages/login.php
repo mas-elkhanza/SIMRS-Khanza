@@ -14,10 +14,9 @@
     <link rel="icon" href="favicon.ico" type="image/x-icon">
     <link href="css/style3.css" rel="stylesheet" type="text/css">
     <link href="css/style4.css" rel="stylesheet" type="text/css">
-    <link href="plugins/bootstrap/css/bootstrap.css" rel="stylesheet">
-    <link href="plugins/node-waves/waves.css" rel="stylesheet" />
-    <link href="plugins/animate-css/animate.css" rel="stylesheet" />
-    <link href="plugins/jquery-datatable/skin/bootstrap/css/dataTables.bootstrap.css" rel="stylesheet">
+    <link href="plugins/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="plugins/node-waves/waves.min.css" rel="stylesheet" />
+    <link href="plugins/animate-css/animate.min.css" rel="stylesheet" />
     <link href="css/style2.css" rel="stylesheet">
     <link href="css/themes/all-themes.css" rel="stylesheet" />
     <link href="css/login.css" rel="stylesheet" type="text/css" />
@@ -80,8 +79,8 @@
                             </div>
                         </div>
                         <div class="row">
-                            <div class="col-xs-4">
-                                <button class="btn btn-block bg-pink waves-effect" name="BtnLogin" type="submit">LOG IN</button>
+                            <div class="col-xs-4 col-xs-offset-2">
+                                <button class="btn btn-block bg-pink waves-effect" name="BtnLogin" type="submit">Log In</button>
                             </div>
                             <div class="col-xs-4">
                                 <button class="btn btn-block bg-pink waves-effect" name="BtnReset" type="reset">Reset</button>
@@ -118,22 +117,11 @@
     </div>
     
     <script src="plugins/jquery/jquery.min.js"></script>
-    <script src="plugins/bootstrap/js/bootstrap.js"></script>
-    <script src="plugins/bootstrap-select/js/bootstrap-select.js"></script>
+    <script src="plugins/bootstrap/js/bootstrap.min.js"></script>
+    <script src="plugins/bootstrap-select/js/bootstrap-select.min.js"></script>
     <script src="plugins/jquery-slimscroll/jquery.slimscroll.js"></script>
-    <script src="plugins/node-waves/waves.js"></script>
-    <script src="plugins/jquery-countto/jquery.countTo.js"></script>
-    <script src="plugins/flot-charts/jquery.flot.js"></script>
-    <script src="plugins/flot-charts/jquery.flot.resize.js"></script>
-    <script src="plugins/flot-charts/jquery.flot.pie.js"></script>
-    <script src="plugins/flot-charts/jquery.flot.categories.js"></script>
-    <script src="plugins/flot-charts/jquery.flot.time.js"></script>
-    <script src="plugins/jquery-datatable/jquery.dataTables.js"></script>
-    <script src="plugins/jquery-datatable/skin/bootstrap/js/dataTables.bootstrap.js"></script>
+    <script src="plugins/node-waves/waves.min.js"></script>
     <script src="js/admin.js"></script>
-    <script src="js/pages/tables/jquery-datatable.js"></script>
-    <script src="js/pages/index.js"></script>
-    <script src="js/demo.js"></script>
     <script src="conf/validator.js" type="text/javascript"></script>
 </body>
 

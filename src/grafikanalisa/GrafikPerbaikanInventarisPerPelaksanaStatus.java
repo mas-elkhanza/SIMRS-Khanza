@@ -578,16 +578,18 @@ public class GrafikPerbaikanInventarisPerPelaksanaStatus extends javax.swing.JDi
                         param.put("emailrs",akses.getemailrs());
                         param.put("periode","Periode "+Tanggal1.getSelectedItem()+" s.d. "+Tanggal2.getSelectedItem());
                         param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-                        Sequel.queryu("delete from temporary_grafik");
+                        StringBuilder iyemcetak = new StringBuilder();
                         for(int r=0;r<tabMode.getRowCount();r++){
-                            Sequel.menyimpan("temporary_grafik","'0','"+
-                                tabMode.getValueAt(r,0).toString()+"','"+
-                                tabMode.getValueAt(r,1).toString()+"','"+
-                                tabMode.getValueAt(r,2).toString()+"','"+
-                                tabMode.getValueAt(r,3).toString()+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","Rekap");
+                            iyemcetak.append("{").
+                                            append("\"temp1\":\"").append(Valid.teksJson(tabMode.getValueAt(r,0).toString())).append("\",").
+                                            append("\"temp2\":\"").append(Valid.teksJson(tabMode.getValueAt(r,1).toString())).append("\",").
+                                            append("\"temp3\":\"").append(Valid.teksJson(tabMode.getValueAt(r,2).toString())).append("\",").
+                                            append("\"temp4\":\"").append(Valid.teksJson(tabMode.getValueAt(r,3).toString())).append("\"").
+                                        append("},");
                         }
 
-                        Valid.MyReport("rptPerbaikanInventarisPerPelaksanaStatus.jasper","report","::[ Laporan Jumlah Perbaikan Inventaris Per Pelaksana & Status ]::",param);
+                        Valid.MyReportjson("rptPerbaikanInventarisPerPelaksanaStatus.jasper","report","::[ Laporan Jumlah Perbaikan Inventaris Per Pelaksana & Status ]::",iyemcetak,param);
+                        iyemcetak=null;
                         break;
                 }
             }catch(Exception e){

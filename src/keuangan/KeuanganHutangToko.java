@@ -1072,26 +1072,50 @@ public final class KeuanganHutangToko extends javax.swing.JDialog {
                         break;
                     case "Laporan 5 (Jasper)":
 
-                        Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
+                        StringBuilder iyemcetak = new StringBuilder();
                         row=tabMode.getRowCount();
                         for(i=0;i<row;i++){
-                                Sequel.menyimpan("temporary","'"+i+"','"+
-                                            tabMode.getValueAt(i,1).toString()+"','"+
-                                            tabMode.getValueAt(i,2).toString()+"','"+
-                                            tabMode.getValueAt(i,3).toString()+"','"+
-                                            tabMode.getValueAt(i,4).toString()+"','"+
-                                            tabMode.getValueAt(i,5).toString()+"','"+
-                                            tabMode.getValueAt(i,6).toString()+"','"+
-                                            tabMode.getValueAt(i,7).toString()+"','"+
-                                            Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,8).toString()))+"','"+
-                                            Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,9).toString()))+"','"+
-                                            tabMode.getValueAt(i,12).toString()+"','"+
-                                            tabMode.getValueAt(i,13).toString()+"','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Hutang");
+                                iyemcetak.append("{").
+                                                append("\"temp1\":\"").append(Valid.teksJson(tabMode.getValueAt(i,1).toString())).append("\",").
+                                                append("\"temp2\":\"").append(Valid.teksJson(tabMode.getValueAt(i,2).toString())).append("\",").
+                                                append("\"temp3\":\"").append(Valid.teksJson(tabMode.getValueAt(i,3).toString())).append("\",").
+                                                append("\"temp4\":\"").append(Valid.teksJson(tabMode.getValueAt(i,4).toString())).append("\",").
+                                                append("\"temp5\":\"").append(Valid.teksJson(tabMode.getValueAt(i,5).toString())).append("\",").
+                                                append("\"temp6\":\"").append(Valid.teksJson(tabMode.getValueAt(i,6).toString())).append("\",").
+                                                append("\"temp7\":\"").append(Valid.teksJson(tabMode.getValueAt(i,7).toString())).append("\",").
+                                                append("\"temp8\":\"").append(Valid.teksJson(Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,8).toString())))).append("\",").
+                                                append("\"temp9\":\"").append(Valid.teksJson(Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,9).toString())))).append("\",").
+                                                append("\"temp10\":\"").append(Valid.teksJson(tabMode.getValueAt(i,12).toString())).append("\",").
+                                                append("\"temp11\":\"").append(Valid.teksJson(tabMode.getValueAt(i,13).toString())).append("\"").
+                                            append("},");
                         }
                         i++;
-                        Sequel.menyimpan("temporary","'"+i+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Hutang");
-                        i++;
-                        Sequel.menyimpan("temporary","'"+i+"','','','','','','','TOTAL HUTANG :','"+LCount.getText()+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Hutang");
+                        iyemcetak.append("{").
+                                        append("\"temp1\":\"\",").
+                                        append("\"temp2\":\"\",").
+                                        append("\"temp3\":\"\",").
+                                        append("\"temp4\":\"\",").
+                                        append("\"temp5\":\"\",").
+                                        append("\"temp6\":\"\",").
+                                        append("\"temp7\":\"\",").
+                                        append("\"temp8\":\"\",").
+                                        append("\"temp9\":\"\",").
+                                        append("\"temp10\":\"\",").
+                                        append("\"temp11\":\"\"").
+                                    append("},");
+                        iyemcetak.append("{").
+                                        append("\"temp1\":\"\",").
+                                        append("\"temp2\":\"\",").
+                                        append("\"temp3\":\"\",").
+                                        append("\"temp4\":\"\",").
+                                        append("\"temp5\":\"\",").
+                                        append("\"temp6\":\"\",").
+                                        append("\"temp7\":\"TOTAL HUTANG :\",").
+                                        append("\"temp8\":\"").append(Valid.teksJson(LCount.getText())).append("\",").
+                                        append("\"temp9\":\"\",").
+                                        append("\"temp10\":\"\",").
+                                        append("\"temp11\":\"\"").
+                                    append("},");
 
                         Map<String, Object> param = new HashMap<>();
                         param.put("namars",akses.getnamars());
@@ -1101,7 +1125,8 @@ public final class KeuanganHutangToko extends javax.swing.JDialog {
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
                         param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-                        Valid.MyReportqry("rptHutangTokoBelumLunas.jasper","report","::[ Data Hutang Barang Toko / Minimarket / Koperasi ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
+                        Valid.MyReportjson("rptHutangTokoBelumLunas.jasper","report","::[ Data Hutang Barang Toko / Minimarket / Koperasi ]::",iyemcetak,param);
+                        iyemcetak=null;
                         break;
                 }
             }catch(Exception e){

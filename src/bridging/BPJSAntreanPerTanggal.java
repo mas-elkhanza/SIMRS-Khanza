@@ -632,8 +632,8 @@ public final class BPJSAntreanPerTanggal extends javax.swing.JDialog {
 
         sep = Sequel.cariInteger("select count(bridging_sep.no_rawat) from bridging_sep where bridging_sep.tglsep between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+"' and bridging_sep.jnspelayanan = '2' and bridging_sep.kdpolitujuan <> 'IGD'")+
                 Sequel.cariInteger("select count(bridging_sep_internal.no_rawat) from bridging_sep_internal where bridging_sep_internal.tglsep between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+"' and bridging_sep_internal.jnspelayanan = '2' and bridging_sep_internal.kdpolitujuan <> 'IGD'");
-        jkn_capaian = (jkn_selesai/sep)*100;
-        mjkn_capaian = (mjkn_selesai/sep)*100;
+        jkn_capaian = (sep>0?(jkn_selesai/sep)*100:0);
+        mjkn_capaian = (sep>0?(mjkn_selesai/sep)*100:0);
         jkn_capaian_angka = (int)jkn_capaian;
         mjkn_capaian_angka = (int)mjkn_capaian;
         LCount.setText(""+tabMode.getRowCount());

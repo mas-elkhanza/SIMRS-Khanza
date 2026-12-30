@@ -60,6 +60,7 @@ public class ApiOrthanc {
     
     public JsonNode AmbilSeries(String Norm,String Tanggal1,String Tanggal2){
         System.out.println("Percobaan Mengambil Photo Pasien : "+Norm);
+        root=mapper.createArrayNode();
         try{
             headers = new HttpHeaders();
             System.out.println("Auth : "+authEncrypt);

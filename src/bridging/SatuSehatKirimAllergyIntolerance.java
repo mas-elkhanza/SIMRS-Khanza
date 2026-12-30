@@ -52,7 +52,7 @@ public final class SatuSehatKirimAllergyIntolerance extends javax.swing.JDialog 
     private PreparedStatement ps;
     private ResultSet rs;   
     private int i=0;
-    private String link="",json="",idpasien="",idpraktisi="";
+    private String link="",idsatusehat="",json="",idpasien="",idpraktisi="";
     private ApiSatuSehat api=new ApiSatuSehat();
     private HttpHeaders headers ;
     private HttpEntity requestEntity;
@@ -139,6 +139,7 @@ public final class SatuSehatKirimAllergyIntolerance extends javax.swing.JDialog 
         
         try {
             link=koneksiDB.URLFHIRSATUSEHAT();
+            idsatusehat=koneksiDB.IDSATUSEHAT();
         } catch (Exception e) {
             System.out.println("Notif : "+e);
         }   
@@ -599,19 +600,17 @@ public final class SatuSehatKirimAllergyIntolerance extends javax.swing.JDialog 
     }//GEN-LAST:event_BtnCariKeyPressed
 
     private void BtnKirimActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnKirimActionPerformed
+        JsonNode daftaralergi=bacaDaftarAlergi();
         for(i=0;i<tbObat.getRowCount();i++){
             if(tbObat.getValueAt(i,0).toString().equals("true")&&(!tbObat.getValueAt(i,5).toString().equals(""))&&(!tbObat.getValueAt(i,6).toString().equals(""))&&(!tbObat.getValueAt(i,9).toString().equals(""))&&tbObat.getValueAt(i,11).toString().equals("")){
-                FileReader myObj=null;
                 try {
                     String dicari=" "+tbObat.getValueAt(i,7).toString().toLowerCase().replaceAll("[^a-z0-9]+"," ")+" ",
-                           kunci="",category="",coding_system="",coding_code="",coding_display="",text="";
-                    myObj = new FileReader("./cache/alergisatusehat.iyem");
-                    root = mapper.readTree(myObj);
-                    response = root.path("alergi");
-                    if(response.isArray()&&(!dicari.trim().matches("(tidak|tdk|tak|belum|blm|bukan)( .*)?"))){
-                        for(JsonNode list:response){
-                            if((list.path("keyword").asText().length()>kunci.length())&&dicari.contains(" "+list.path("keyword").asText().toLowerCase()+" ")){
-                                kunci=list.path("keyword").asText();
+                           kunci="",kata="",category="",coding_system="",coding_code="",coding_display="",text="";
+                    if(daftaralergi.isArray()&&(!dicari.trim().matches("(tidak|tdk|tak|belum|blm|bukan)( .*)?"))){
+                        for(JsonNode list:daftaralergi){
+                            kata=list.path("keyword").asText();
+                            if((kata.length()>kunci.length())&&dicari.contains(" "+kata.toLowerCase()+" ")){
+                                kunci=kata;
                                 category=list.path("category").asText();
                                 coding_system=list.path("coding_system").asText();
                                 coding_code=list.path("coding_code").asText();
@@ -631,7 +630,7 @@ public final class SatuSehatKirimAllergyIntolerance extends javax.swing.JDialog 
                                         "\"resourceType\": \"AllergyIntolerance\"," +
                                         "\"identifier\": [" +
                                             "{" +
-                                                "\"system\": \"http://sys-ids.kemkes.go.id/allergy/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                "\"system\": \"http://sys-ids.kemkes.go.id/allergy/"+idsatusehat+"\"," +
                                                 "\"value\" : \""+tbObat.getValueAt(i,2).toString()+"\"" +
                                             "}" +
                                         "]," +
@@ -699,11 +698,9 @@ public final class SatuSehatKirimAllergyIntolerance extends javax.swing.JDialog 
                             System.out.println("Notifikasi Bridging : "+e);
                         }
                     }
-                    myObj.close();
                 } catch (Exception e) {
                     System.out.println("Notifikasi : "+e);
                 }finally {
-                    if (myObj != null) try { myObj.close(); } catch (Exception e) {}
                     response = null;
                     root = null;
                 }
@@ -724,19 +721,17 @@ public final class SatuSehatKirimAllergyIntolerance extends javax.swing.JDialog 
     }//GEN-LAST:event_ppBersihkanActionPerformed
 
     private void BtnUpdateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnUpdateActionPerformed
+        JsonNode daftaralergi=bacaDaftarAlergi();
         for(i=0;i<tbObat.getRowCount();i++){
             if(tbObat.getValueAt(i,0).toString().equals("true")&&(!tbObat.getValueAt(i,5).toString().equals(""))&&(!tbObat.getValueAt(i,6).toString().equals(""))&&(!tbObat.getValueAt(i,9).toString().equals(""))&&(!tbObat.getValueAt(i,11).toString().equals(""))){
-                FileReader myObj=null;
                 try {
                     String dicari=" "+tbObat.getValueAt(i,7).toString().toLowerCase().replaceAll("[^a-z0-9]+"," ")+" ",
-                           kunci="",category="",coding_system="",coding_code="",coding_display="",text="";
-                    myObj = new FileReader("./cache/alergisatusehat.iyem");
-                    root = mapper.readTree(myObj);
-                    response = root.path("alergi");
-                    if(response.isArray()&&(!dicari.trim().matches("(tidak|tdk|tak|belum|blm|bukan)( .*)?"))){
-                        for(JsonNode list:response){
-                            if((list.path("keyword").asText().length()>kunci.length())&&dicari.contains(" "+list.path("keyword").asText().toLowerCase()+" ")){
-                                kunci=list.path("keyword").asText();
+                           kunci="",kata="",category="",coding_system="",coding_code="",coding_display="",text="";
+                    if(daftaralergi.isArray()&&(!dicari.trim().matches("(tidak|tdk|tak|belum|blm|bukan)( .*)?"))){
+                        for(JsonNode list:daftaralergi){
+                            kata=list.path("keyword").asText();
+                            if((kata.length()>kunci.length())&&dicari.contains(" "+kata.toLowerCase()+" ")){
+                                kunci=kata;
                                 category=list.path("category").asText();
                                 coding_system=list.path("coding_system").asText();
                                 coding_code=list.path("coding_code").asText();
@@ -757,7 +752,7 @@ public final class SatuSehatKirimAllergyIntolerance extends javax.swing.JDialog 
                                         "\"id\": \""+tbObat.getValueAt(i,11).toString()+"\"," +
                                         "\"identifier\": [" +
                                             "{" +
-                                                "\"system\": \"http://sys-ids.kemkes.go.id/allergy/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                "\"system\": \"http://sys-ids.kemkes.go.id/allergy/"+idsatusehat+"\"," +
                                                 "\"value\" : \""+tbObat.getValueAt(i,2).toString()+"\"" +
                                             "}" +
                                         "]," +
@@ -816,11 +811,9 @@ public final class SatuSehatKirimAllergyIntolerance extends javax.swing.JDialog 
                             System.out.println("Notifikasi Bridging : "+e);
                         }
                     }
-                    myObj.close();
                 } catch (Exception e) {
                     System.out.println("Notifikasi : "+e);
                 }finally {
-                    if (myObj != null) try { myObj.close(); } catch (Exception e) {}
                     response = null;
                     root = null;
                 }
@@ -1004,6 +997,16 @@ public final class SatuSehatKirimAllergyIntolerance extends javax.swing.JDialog 
             System.out.println("Notifikasi : "+e);
         }
         LCount.setText(""+tabMode.getRowCount());
+    }
+
+    //daftar kata kunci alergi dibaca sekali tiap pengiriman, tidak di setiap baris data
+    private JsonNode bacaDaftarAlergi() {
+        try (FileReader myObj=new FileReader("./cache/alergisatusehat.iyem")) {
+            return mapper.readTree(myObj).path("alergi");
+        } catch (Exception e) {
+            System.out.println("Notifikasi : "+e);
+            return mapper.createArrayNode();
+        }
     }
 
     public void isCek(){

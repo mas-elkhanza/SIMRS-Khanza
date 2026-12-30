@@ -278,7 +278,7 @@ public final class akses {
             rekap_kepatuhan_bundle_hais=false,rekap_kepatuhan_audit_ppi=false,rekap_pasien_isolasi=false,penilaian_awal_keperawatan_invasif_non_bedah=false,penilaian_awal_fungsi_kognitif_moca_ina=false,
             penilaian_awal_keperawatan_intensif_dewasa=false,master_masalah_keperawatan_intensif=false,master_rencana_keperawatan_intensif=false,penilaian_awal_keperawatan_intensif_anak=false,
             master_masalah_keperawatan_intensif_anak=false,master_rencana_keperawatan_intensif_anak=false,penilaian_awal_keperawatan_intensif_neonatus=false,master_masalah_keperawatan_intensif_neonatus=false,
-            master_rencana_keperawatan_intensif_neonatus=false;
+            master_rencana_keperawatan_intensif_neonatus=false,rencana_kebutuhan_obat=false;
     
     public static void setData(String user, String pass) {
         try {        
@@ -1576,6 +1576,7 @@ public final class akses {
                         akses.penilaian_awal_keperawatan_intensif_neonatus=true;
                         akses.master_masalah_keperawatan_intensif_neonatus=true;
                         akses.master_rencana_keperawatan_intensif_neonatus=true;
+                        akses.rencana_kebutuhan_obat=true;
                     }else if(rs2.getRow()>=1){   
                         rs2.beforeFirst();
                         rs2.next();
@@ -2857,6 +2858,7 @@ public final class akses {
                         akses.penilaian_awal_keperawatan_intensif_neonatus=rs2.getBoolean("penilaian_awal_keperawatan_intensif_neonatus");
                         akses.master_masalah_keperawatan_intensif_neonatus=rs2.getBoolean("master_masalah_keperawatan_intensif_neonatus");
                         akses.master_rencana_keperawatan_intensif_neonatus=rs2.getBoolean("master_rencana_keperawatan_intensif_neonatus");
+                        akses.rencana_kebutuhan_obat=rs2.getBoolean("rencana_kebutuhan_obat");
                     }else if((rs.getRow()==0)&&(rs2.getRow()==0)){
                         setLogOut();
                     }
@@ -4160,6 +4162,7 @@ public final class akses {
         akses.penilaian_awal_keperawatan_intensif_neonatus=false;
         akses.master_masalah_keperawatan_intensif_neonatus=false;
         akses.master_rencana_keperawatan_intensif_neonatus=false;
+        akses.rencana_kebutuhan_obat=false;
     }
     
     public static int getjml1() {return akses.jml1;}    
@@ -5480,4 +5483,5 @@ public final class akses {
     public static boolean getpenilaian_awal_keperawatan_intensif_neonatus(){return akses.penilaian_awal_keperawatan_intensif_neonatus;}
     public static boolean getmaster_masalah_keperawatan_intensif_neonatus(){return akses.master_masalah_keperawatan_intensif_neonatus;}
     public static boolean getmaster_rencana_keperawatan_intensif_neonatus(){return akses.master_rencana_keperawatan_intensif_neonatus;}
+    public static boolean getrencana_kebutuhan_obat(){return akses.rencana_kebutuhan_obat;}
 }   

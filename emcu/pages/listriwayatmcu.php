@@ -12,7 +12,7 @@
         $nm_pasien    = validTeks(isset($iyem["nm_pasien"])?$iyem["nm_pasien"]:"");
         $no_rkm_medis = validTeks($iyem["no_rkm_medis"]);
     }else{
-        exit(header("Location:../index.php"));
+        exit(header("Location:index.php?act=Pasien"));
     }
 ?>
 <div class="block-header">

@@ -16,7 +16,7 @@
                 if (isset($norawat["no_rawat"])) {
                     $no_rawat = validTeks4($norawat["no_rawat"],20);
                 }else{
-                    exit(header("Location:../index.php"));
+                    exit(header("Location:index.php"));
                 }
                 
                 $_sql         = "select reg_periksa.no_reg,reg_periksa.no_rawat,reg_periksa.tgl_registrasi,reg_periksa.jam_reg,

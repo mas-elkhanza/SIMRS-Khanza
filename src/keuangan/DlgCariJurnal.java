@@ -773,7 +773,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 5 (Jasper)":
-                        Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
+                        StringBuilder iyemcetak = new StringBuilder();
                         Map<String, Object> param = new HashMap<>();
                             param.put("namars",akses.getnamars());
                             param.put("alamatrs",akses.getalamatrs());
@@ -784,20 +784,37 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                             param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
                         int row=tabMode.getRowCount();
                         for(i=0;i<row;i++){
-                            Sequel.menyimpan("temporary","'"+i+"','"+
-                                            tabMode.getValueAt(i,0).toString()+"','"+
-                                            tabMode.getValueAt(i,1).toString()+"','"+
-                                            tabMode.getValueAt(i,2).toString()+"','"+
-                                            tabMode.getValueAt(i,3).toString()+"','"+
-                                            tabMode.getValueAt(i,4).toString()+"','"+
-                                            tabMode.getValueAt(i,5).toString()+"','"+
-                                            tabMode.getValueAt(i,6).toString()+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Posting Jurnal");
+                            iyemcetak.append("{").
+                                            append("\"temp1\":\"").append(Valid.teksJson(tabMode.getValueAt(i,0).toString())).append("\",").
+                                            append("\"temp2\":\"").append(Valid.teksJson(tabMode.getValueAt(i,1).toString())).append("\",").
+                                            append("\"temp3\":\"").append(Valid.teksJson(tabMode.getValueAt(i,2).toString())).append("\",").
+                                            append("\"temp4\":\"").append(Valid.teksJson(tabMode.getValueAt(i,3).toString())).append("\",").
+                                            append("\"temp5\":\"").append(Valid.teksJson(tabMode.getValueAt(i,4).toString())).append("\",").
+                                            append("\"temp6\":\"").append(Valid.teksJson(tabMode.getValueAt(i,5).toString())).append("\",").
+                                            append("\"temp7\":\"").append(Valid.teksJson(tabMode.getValueAt(i,6).toString())).append("\"").
+                                        append("},");
                         }
                         i++;
-                        Sequel.menyimpan("temporary","'"+i+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Posting Jurnal");
-                        i++;
-                        Sequel.menyimpan("temporary","'"+i+"','Jumlah Total :','','','','','"+debet.getText()+"','"+kredit.getText()+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Transaksi Pembelian");
-                        Valid.MyReportqry("rptJurnal.jasper","report","::[ Transaksi Posting Jurnal ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
+                        iyemcetak.append("{").
+                                        append("\"temp1\":\"\",").
+                                        append("\"temp2\":\"\",").
+                                        append("\"temp3\":\"\",").
+                                        append("\"temp4\":\"\",").
+                                        append("\"temp5\":\"\",").
+                                        append("\"temp6\":\"\",").
+                                        append("\"temp7\":\"\"").
+                                    append("},");
+                        iyemcetak.append("{").
+                                        append("\"temp1\":\"Jumlah Total :\",").
+                                        append("\"temp2\":\"\",").
+                                        append("\"temp3\":\"\",").
+                                        append("\"temp4\":\"\",").
+                                        append("\"temp5\":\"\",").
+                                        append("\"temp6\":\"").append(Valid.teksJson(debet.getText())).append("\",").
+                                        append("\"temp7\":\"").append(Valid.teksJson(kredit.getText())).append("\"").
+                                    append("},");
+                        Valid.MyReportjson("rptJurnal.jasper","report","::[ Transaksi Posting Jurnal ]::",iyemcetak,param);
+                        iyemcetak=null;
                         break;
                 }
             }catch(Exception e){

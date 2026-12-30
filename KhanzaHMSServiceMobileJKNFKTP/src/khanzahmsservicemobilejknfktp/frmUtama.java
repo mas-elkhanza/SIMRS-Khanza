@@ -32,7 +32,7 @@ import org.springframework.http.MediaType;
 public class frmUtama extends javax.swing.JFrame {
     private  Connection koneksi=koneksiDB.condb();
     private  sekuel Sequel=new sekuel();
-    private  String requestJson,URL="",utc="",link="",datajam="",
+    private  String requestJson,URL="",utc="",link="",considapi="",userkeyapi="",datajam="",
               nol_jam = "",nol_menit = "",nol_detik = "",jam="",menit="",detik="",hari="",otorisasi="",task1="",task2="",
               kodepoli="",kodedokter="",kodebpjs=Sequel.cariIsi("select password_asuransi.kd_pj from password_asuransi");
     private  ApiMobileJKN api=new ApiMobileJKN();
@@ -59,6 +59,8 @@ public class frmUtama extends javax.swing.JFrame {
         try {
             otorisasi=koneksiDB.USERMOBILEJKNFKTP()+":"+koneksiDB.PASSMOBILEJKNFKTP()+":095";
             link=koneksiDB.URLMOBILEJKNFKTP();
+            considapi=koneksiDB.CONSIDMOBILEJKNFKTP();
+            userkeyapi=koneksiDB.USERKEYMOBILEJKNFKTP();
         } catch (Exception e) {
             System.out.println("E : "+e);
         }
@@ -301,12 +303,12 @@ public class frmUtama extends javax.swing.JFrame {
                                                 if(!rs.getString("kd_pj").equals(kodebpjs)){
                                                     headers = new HttpHeaders();
                                                     headers.setContentType(MediaType.APPLICATION_JSON);
-                                                    headers.add("X-cons-id",koneksiDB.CONSIDMOBILEJKNFKTP());
+                                                    headers.add("X-cons-id",considapi);
                                                     utc=String.valueOf(api.GetUTCdatetimeAsString());
                                                     headers.add("X-timestamp",utc);            
                                                     headers.add("X-signature",api.getHmac());
                                                     headers.add("X-authorization","Basic "+Base64.encodeBase64String(otorisasi.getBytes()));
-                                                    headers.add("user_key",koneksiDB.USERKEYMOBILEJKNFKTP());
+                                                    headers.add("user_key",userkeyapi);
                                                     requestJson ="{" +
                                                                     "\"nomorkartu\": \"\"," +
                                                                     "\"nik\": \""+rs.getString("no_ktp")+"\"," +
@@ -343,12 +345,12 @@ public class frmUtama extends javax.swing.JFrame {
                                                             TeksArea.append("Menjalankan WS taskid mulai pelayanan poli Mobile JKN Pasien Non BPJS/BPS\n");
                                                             headers = new HttpHeaders();
                                                             headers.setContentType(MediaType.APPLICATION_JSON);
-                                                            headers.add("X-cons-id",koneksiDB.CONSIDMOBILEJKNFKTP());
+                                                            headers.add("X-cons-id",considapi);
                                                             utc=String.valueOf(api.GetUTCdatetimeAsString());
                                                             headers.add("X-timestamp",utc);            
                                                             headers.add("X-signature",api.getHmac());
                                                             headers.add("X-authorization","Basic "+Base64.encodeBase64String(otorisasi.getBytes()));
-                                                            headers.add("user_key",koneksiDB.USERKEYMOBILEJKNFKTP());
+                                                            headers.add("user_key",userkeyapi);
                                                             requestJson ="{" +
                                                                              "\"tanggalperiksa\": \""+rs.getString("tgl_registrasi")+"\"," +
                                                                              "\"kodepoli\": \""+kodepoli+"\"," +
@@ -384,12 +386,12 @@ public class frmUtama extends javax.swing.JFrame {
                                                             TeksArea.append("Menjalankan WS taskid batal pelayanan poli Mobile JKN Pasien Non BPJS/BPS Onsite\n");
                                                             headers = new HttpHeaders();
                                                             headers.setContentType(MediaType.APPLICATION_JSON);
-                                                            headers.add("X-cons-id",koneksiDB.CONSIDMOBILEJKNFKTP());
+                                                            headers.add("X-cons-id",considapi);
                                                             utc=String.valueOf(api.GetUTCdatetimeAsString());
                                                             headers.add("X-timestamp",utc);            
                                                             headers.add("X-signature",api.getHmac());
                                                             headers.add("X-authorization","Basic "+Base64.encodeBase64String(otorisasi.getBytes()));
-                                                            headers.add("user_key",koneksiDB.USERKEYMOBILEJKNFKTP());
+                                                            headers.add("user_key",userkeyapi);
                                                             requestJson ="{" +
                                                                              "\"tanggalperiksa\": \""+rs.getString("tgl_registrasi")+"\"," +
                                                                              "\"kodepoli\": \""+kodepoli+"\"," +
@@ -416,12 +418,12 @@ public class frmUtama extends javax.swing.JFrame {
                                                         try {     
                                                             headers = new HttpHeaders();
                                                             headers.setContentType(MediaType.APPLICATION_JSON);
-                                                            headers.add("X-cons-id",koneksiDB.CONSIDMOBILEJKNFKTP());
+                                                            headers.add("X-cons-id",considapi);
                                                             utc=String.valueOf(api.GetUTCdatetimeAsString());
                                                             headers.add("X-timestamp",utc);            
                                                             headers.add("X-signature",api.getHmac());
                                                             headers.add("X-authorization","Basic "+Base64.encodeBase64String(otorisasi.getBytes()));
-                                                            headers.add("user_key",koneksiDB.USERKEYMOBILEJKNFKTP());
+                                                            headers.add("user_key",userkeyapi);
                                                             requestJson ="{" +
                                                                              "\"tanggalperiksa\": \""+rs.getString("tgl_registrasi")+"\"," +
                                                                              "\"kodepoli\": \""+kodepoli+"\"," +

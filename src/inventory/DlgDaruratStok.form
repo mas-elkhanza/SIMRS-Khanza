@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 
-<Form version="1.5" maxVersion="1.7" type="org.netbeans.modules.form.forminfo.JDialogFormInfo">
+<Form version="1.8" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JDialogFormInfo">
   <NonVisualComponents>
     <Component class="widget.editorpane" name="LoadHTML">
       <Properties>
@@ -33,7 +33,7 @@
     <AuxValue name="FormSettings_listenerGenerationStyle" type="java.lang.Integer" value="0"/>
     <AuxValue name="FormSettings_variablesLocal" type="java.lang.Boolean" value="false"/>
     <AuxValue name="FormSettings_variablesModifier" type="java.lang.Integer" value="2"/>
-    <AuxValue name="designerSize" type="java.awt.Dimension" value="-84,-19,0,5,115,114,0,18,106,97,118,97,46,97,119,116,46,68,105,109,101,110,115,105,111,110,65,-114,-39,-41,-84,95,68,20,2,0,2,73,0,6,104,101,105,103,104,116,73,0,5,119,105,100,116,104,120,112,0,0,1,74,0,0,3,62"/>
+    <AuxValue name="designerSize" type="java.awt.Dimension" value="-84,-19,0,5,115,114,0,18,106,97,118,97,46,97,119,116,46,68,105,109,101,110,115,105,111,110,65,-114,-39,-41,-84,95,68,20,2,0,2,73,0,6,104,101,105,103,104,116,73,0,5,119,105,100,116,104,120,112,0,0,1,74,0,0,3,70"/>
   </AuxValues>
 
   <Layout class="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout"/>
@@ -68,6 +68,7 @@
       <SubComponents>
         <Container class="widget.ScrollPane" name="scrollPane1">
           <Properties>
+            <Property name="toolTipText" type="java.lang.String" value="&lt;html&gt;&#xa;  &lt;b&gt;Panduan Hitung Darurat Stok&lt;/b&gt;&#xa;  &lt;br&gt;Pakai/Hari = (jumlah keluar - jumlah masuk) pada periode Pemakaian / jumlah hari periode&#xa;  &lt;br&gt;Titik Pesan = Pakai/Hari x (Lead Time + Buffer), dibulatkan ke atas, minimal sama dengan Stok Minimal&#xa;  &lt;br&gt;Target Stok = Titik Pesan + (Pakai/Hari x Pesan Untuk)&#xa;  &lt;br&gt;Saran Pesan = (Target Stok - Stok Saat Ini) / Isi, dibulatkan ke atas, dalam Sat.Beli&#xa;  &lt;br&gt;Cukup(Hari) = Stok Saat Ini / Pakai/Hari, tampil - jika tidak ada pemakaian&#xa;  &lt;br&gt;&lt;br&gt;&#xa;  &lt;b&gt;Contoh :&lt;/b&gt; pemakaian 3 bulan (92 hari) 4.600 tablet, stok 900, minimal 500, 1 box = 100 tablet, Lead Time 7, Buffer 3, Pesan Untuk 30&#xa;  &lt;br&gt;Pakai/Hari = 4.600 / 92 = 50, Titik Pesan = 50 x (7 + 3) = 500, Target Stok = 500 + (50 x 30) = 2.000&#xa;  &lt;br&gt;Saran Pesan = (2.000 - 900) / 100 = 11 box, Cukup(Hari) = 900 / 50 = 18 hari&#xa;  &lt;br&gt;&lt;br&gt;&#xa;  Centang barang yang mau dipesan lalu klik Pesan, Saran Pesan bisa diubah sebelum dipesan.&#xa;&lt;/html&gt;"/>
             <Property name="name" type="java.lang.String" value="scrollPane1" noResource="true"/>
             <Property name="opaque" type="boolean" value="true"/>
           </Properties>
@@ -84,11 +85,15 @@
                 <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
                   <Table columnCount="0" rowCount="4"/>
                 </Property>
+                <Property name="toolTipText" type="java.lang.String" value="&lt;html&gt;&#xa;  &lt;b&gt;Panduan Hitung Darurat Stok&lt;/b&gt;&#xa;  &lt;br&gt;Pakai/Hari = (jumlah keluar - jumlah masuk) pada periode Pemakaian / jumlah hari periode&#xa;  &lt;br&gt;Titik Pesan = Pakai/Hari x (Lead Time + Buffer), dibulatkan ke atas, minimal sama dengan Stok Minimal&#xa;  &lt;br&gt;Target Stok = Titik Pesan + (Pakai/Hari x Pesan Untuk)&#xa;  &lt;br&gt;Saran Pesan = (Target Stok - Stok Saat Ini) / Isi, dibulatkan ke atas, dalam Sat.Beli&#xa;  &lt;br&gt;Cukup(Hari) = Stok Saat Ini / Pakai/Hari, tampil - jika tidak ada pemakaian&#xa;  &lt;br&gt;&lt;br&gt;&#xa;  &lt;b&gt;Contoh :&lt;/b&gt; pemakaian 3 bulan (92 hari) 4.600 tablet, stok 900, minimal 500, 1 box = 100 tablet, Lead Time 7, Buffer 3, Pesan Untuk 30&#xa;  &lt;br&gt;Pakai/Hari = 4.600 / 92 = 50, Titik Pesan = 50 x (7 + 3) = 500, Target Stok = 500 + (50 x 30) = 2.000&#xa;  &lt;br&gt;Saran Pesan = (2.000 - 900) / 100 = 11 box, Cukup(Hari) = 900 / 50 = 18 hari&#xa;  &lt;br&gt;&lt;br&gt;&#xa;  Centang barang yang mau dipesan lalu klik Pesan, Saran Pesan bisa diubah sebelum dipesan.&#xa;&lt;/html&gt;"/>
                 <Property name="name" type="java.lang.String" value="tbDokter" noResource="true"/>
                 <Property name="tableHeader" type="javax.swing.table.JTableHeader" editor="org.netbeans.modules.form.editors2.JTableHeaderEditor">
                   <TableHeader reorderingAllowed="true" resizingAllowed="true"/>
                 </Property>
               </Properties>
+              <Events>
+                <EventHandler event="propertyChange" listener="java.beans.PropertyChangeListener" parameters="java.beans.PropertyChangeEvent" handler="tbDokterPropertyChange"/>
+              </Events>
             </Component>
           </SubComponents>
         </Container>
@@ -107,6 +112,7 @@
 
           <Layout class="org.netbeans.modules.form.compat2.layouts.DesignFlowLayout">
             <Property name="alignment" type="int" value="0"/>
+            <Property name="horizontalGap" type="int" value="4"/>
             <Property name="verticalGap" type="int" value="9"/>
           </Layout>
           <SubComponents>
@@ -115,7 +121,7 @@
                 <Property name="text" type="java.lang.String" value="Key Word :"/>
                 <Property name="name" type="java.lang.String" value="label10" noResource="true"/>
                 <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
-                  <Dimension value="[69, 23]"/>
+                  <Dimension value="[60, 23]"/>
                 </Property>
               </Properties>
             </Component>
@@ -123,7 +129,7 @@
               <Properties>
                 <Property name="name" type="java.lang.String" value="TCari" noResource="true"/>
                 <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
-                  <Dimension value="[300, 23]"/>
+                  <Dimension value="[150, 23]"/>
                 </Property>
               </Properties>
               <Events>
@@ -164,16 +170,60 @@
                 <EventHandler event="keyPressed" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="BtnAllKeyPressed"/>
               </Events>
             </Component>
-            <Component class="widget.Label" name="label9">
+            <Component class="widget.Label" name="label19">
               <Properties>
-                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="Tahoma" size="12" style="0"/>
-                </Property>
-                <Property name="name" type="java.lang.String" value="label9" noResource="true"/>
+                <Property name="text" type="java.lang.String" value="Record :"/>
+                <Property name="name" type="java.lang.String" value="label19" noResource="true"/>
                 <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
-                  <Dimension value="[70, 30]"/>
+                  <Dimension value="[64, 23]"/>
                 </Property>
               </Properties>
+            </Component>
+            <Component class="widget.Label" name="LCount">
+              <Properties>
+                <Property name="horizontalAlignment" type="int" value="2"/>
+                <Property name="text" type="java.lang.String" value="0"/>
+                <Property name="name" type="java.lang.String" value="LCount" noResource="true"/>
+                <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                  <Dimension value="[50, 23]"/>
+                </Property>
+              </Properties>
+            </Component>
+            <Component class="widget.Button" name="BtnPengajuan">
+              <Properties>
+                <Property name="icon" type="javax.swing.Icon" noResource="true" editor="org.netbeans.modules.form.editors2.IconEditor">
+                  <Image iconType="3" name="/picture/file-edit-16x16.png"/>
+                </Property>
+                <Property name="mnemonic" type="int" value="74"/>
+                <Property name="text" type="java.lang.String" value="Pengajuan"/>
+                <Property name="toolTipText" type="java.lang.String" value="Alt+J"/>
+                <Property name="name" type="java.lang.String" value="BtnPengajuan" noResource="true"/>
+                <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                  <Dimension value="[105, 30]"/>
+                </Property>
+              </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="BtnPengajuanActionPerformed"/>
+                <EventHandler event="keyPressed" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="BtnPengajuanKeyPressed"/>
+              </Events>
+            </Component>
+            <Component class="widget.Button" name="BtnPesan">
+              <Properties>
+                <Property name="icon" type="javax.swing.Icon" noResource="true" editor="org.netbeans.modules.form.editors2.IconEditor">
+                  <Image iconType="3" name="/picture/Agenda-1-16x16.png"/>
+                </Property>
+                <Property name="mnemonic" type="int" value="83"/>
+                <Property name="text" type="java.lang.String" value="Pesan"/>
+                <Property name="toolTipText" type="java.lang.String" value="Alt+S"/>
+                <Property name="name" type="java.lang.String" value="BtnPesan" noResource="true"/>
+                <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                  <Dimension value="[100, 30]"/>
+                </Property>
+              </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="BtnPesanActionPerformed"/>
+                <EventHandler event="keyPressed" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="BtnPesanKeyPressed"/>
+              </Events>
             </Component>
             <Component class="widget.Button" name="BtnPrint">
               <Properties>
@@ -209,6 +259,185 @@
               <Events>
                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="BtnKeluarActionPerformed"/>
                 <EventHandler event="keyPressed" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="BtnKeluarKeyPressed"/>
+              </Events>
+            </Component>
+          </SubComponents>
+        </Container>
+        <Container class="widget.panelisi" name="panelisi2">
+          <Properties>
+            <Property name="name" type="java.lang.String" value="panelisi2" noResource="true"/>
+            <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+              <Dimension value="[100, 43]"/>
+            </Property>
+          </Properties>
+          <Constraints>
+            <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout" value="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout$BorderConstraintsDescription">
+              <BorderConstraints direction="First"/>
+            </Constraint>
+          </Constraints>
+
+          <Layout class="org.netbeans.modules.form.compat2.layouts.DesignFlowLayout">
+            <Property name="alignment" type="int" value="0"/>
+            <Property name="horizontalGap" type="int" value="4"/>
+            <Property name="verticalGap" type="int" value="10"/>
+          </Layout>
+          <SubComponents>
+            <Component class="widget.Label" name="label11">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Pemakaian :"/>
+                <Property name="toolTipText" type="java.lang.String" value="&lt;html&gt;&lt;b&gt;Pemakaian&lt;/b&gt;&lt;br&gt;Pakai/Hari = (jumlah keluar - jumlah masuk) / jumlah hari periode.&lt;br&gt;Data diambil dari riwayat obat/alkes/bhp pada periode yang dipilih sampai hari ini, hanya transaksi pemakaian :&lt;br&gt;Pemberian Obat, Penjualan, Piutang, Resep Pulang, Stok Keluar, Pengambilan Medis, Stok Pasien Ranap, Retur Pasien, Retur Jual dan Retur Piutang.&lt;br&gt;Retur dan transaksi yang dihapus tercatat sebagai masuk sehingga otomatis mengurangi pemakaian. Mutasi antar depo dan Opname tidak dihitung.&lt;br&gt;Jumlah hari dihitung dari tanggal awal sampai hari ini (3 bulan sekitar 92 hari). Jika hasilnya minus dianggap 0.&lt;br&gt;Pakai/Hari adalah rata-rata, jika barang sempat kosong rata-ratanya lebih rendah. Untuk barang musiman gunakan periode 12 bulan.&lt;/html&gt;"/>
+                <Property name="name" type="java.lang.String" value="label11" noResource="true"/>
+                <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                  <Dimension value="[68, 23]"/>
+                </Property>
+              </Properties>
+            </Component>
+            <Component class="widget.ComboBox" name="CmbPeriode">
+              <Properties>
+                <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
+                  <StringArray count="4">
+                    <StringItem index="0" value="1 Bulan"/>
+                    <StringItem index="1" value="3 Bulan"/>
+                    <StringItem index="2" value="6 Bulan"/>
+                    <StringItem index="3" value="12 Bulan"/>
+                  </StringArray>
+                </Property>
+                <Property name="selectedIndex" type="int" value="1"/>
+                <Property name="toolTipText" type="java.lang.String" value="&lt;html&gt;&lt;b&gt;Pemakaian&lt;/b&gt;&lt;br&gt;Pakai/Hari = (jumlah keluar - jumlah masuk) / jumlah hari periode.&lt;br&gt;Data diambil dari riwayat obat/alkes/bhp pada periode yang dipilih sampai hari ini, hanya transaksi pemakaian :&lt;br&gt;Pemberian Obat, Penjualan, Piutang, Resep Pulang, Stok Keluar, Pengambilan Medis, Stok Pasien Ranap, Retur Pasien, Retur Jual dan Retur Piutang.&lt;br&gt;Retur dan transaksi yang dihapus tercatat sebagai masuk sehingga otomatis mengurangi pemakaian. Mutasi antar depo dan Opname tidak dihitung.&lt;br&gt;Jumlah hari dihitung dari tanggal awal sampai hari ini (3 bulan sekitar 92 hari). Jika hasilnya minus dianggap 0.&lt;br&gt;Pakai/Hari adalah rata-rata, jika barang sempat kosong rata-ratanya lebih rendah. Untuk barang musiman gunakan periode 12 bulan.&lt;/html&gt;"/>
+                <Property name="name" type="java.lang.String" value="CmbPeriode" noResource="true"/>
+                <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                  <Dimension value="[80, 23]"/>
+                </Property>
+              </Properties>
+              <Events>
+                <EventHandler event="keyPressed" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="CmbPeriodeKeyPressed"/>
+              </Events>
+            </Component>
+            <Component class="widget.Label" name="label12">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Lead Time :"/>
+                <Property name="toolTipText" type="java.lang.String" value="&lt;html&gt;&lt;b&gt;Lead Time&lt;/b&gt;&lt;br&gt;Lama hari sejak barang dipesan sampai barang diterima.&lt;br&gt;Titik Pesan = Pakai/Hari x (Lead Time + Buffer), dibulatkan ke atas.&lt;br&gt;Jika hasilnya lebih kecil dari Stok Minimal di data barang, yang dipakai adalah Stok Minimal.&lt;/html&gt;"/>
+                <Property name="name" type="java.lang.String" value="label12" noResource="true"/>
+                <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                  <Dimension value="[77, 23]"/>
+                </Property>
+              </Properties>
+            </Component>
+            <Component class="widget.TextBox" name="LeadTime">
+              <Properties>
+                <Property name="toolTipText" type="java.lang.String" value="&lt;html&gt;&lt;b&gt;Lead Time&lt;/b&gt;&lt;br&gt;Lama hari sejak barang dipesan sampai barang diterima.&lt;br&gt;Titik Pesan = Pakai/Hari x (Lead Time + Buffer), dibulatkan ke atas.&lt;br&gt;Jika hasilnya lebih kecil dari Stok Minimal di data barang, yang dipakai adalah Stok Minimal.&lt;/html&gt;"/>
+                <Property name="name" type="java.lang.String" value="LeadTime" noResource="true"/>
+                <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                  <Dimension value="[40, 23]"/>
+                </Property>
+              </Properties>
+              <Events>
+                <EventHandler event="keyPressed" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="LeadTimeKeyPressed"/>
+              </Events>
+            </Component>
+            <Component class="widget.Label" name="label13">
+              <Properties>
+                <Property name="horizontalAlignment" type="int" value="2"/>
+                <Property name="text" type="java.lang.String" value="Hari"/>
+                <Property name="toolTipText" type="java.lang.String" value="&lt;html&gt;&lt;b&gt;Lead Time&lt;/b&gt;&lt;br&gt;Lama hari sejak barang dipesan sampai barang diterima.&lt;br&gt;Titik Pesan = Pakai/Hari x (Lead Time + Buffer), dibulatkan ke atas.&lt;br&gt;Jika hasilnya lebih kecil dari Stok Minimal di data barang, yang dipakai adalah Stok Minimal.&lt;/html&gt;"/>
+                <Property name="name" type="java.lang.String" value="label13" noResource="true"/>
+                <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                  <Dimension value="[25, 23]"/>
+                </Property>
+              </Properties>
+            </Component>
+            <Component class="widget.Label" name="label14">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Buffer :"/>
+                <Property name="toolTipText" type="java.lang.String" value="&lt;html&gt;&lt;b&gt;Buffer&lt;/b&gt;&lt;br&gt;Cadangan hari untuk berjaga-jaga jika pengiriman terlambat atau pemakaian naik.&lt;br&gt;Titik Pesan = Pakai/Hari x (Lead Time + Buffer), dibulatkan ke atas.&lt;br&gt;Jika hasilnya lebih kecil dari Stok Minimal di data barang, yang dipakai adalah Stok Minimal.&lt;/html&gt;"/>
+                <Property name="name" type="java.lang.String" value="label14" noResource="true"/>
+                <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                  <Dimension value="[53, 23]"/>
+                </Property>
+              </Properties>
+            </Component>
+            <Component class="widget.TextBox" name="Buffer">
+              <Properties>
+                <Property name="toolTipText" type="java.lang.String" value="&lt;html&gt;&lt;b&gt;Buffer&lt;/b&gt;&lt;br&gt;Cadangan hari untuk berjaga-jaga jika pengiriman terlambat atau pemakaian naik.&lt;br&gt;Titik Pesan = Pakai/Hari x (Lead Time + Buffer), dibulatkan ke atas.&lt;br&gt;Jika hasilnya lebih kecil dari Stok Minimal di data barang, yang dipakai adalah Stok Minimal.&lt;/html&gt;"/>
+                <Property name="name" type="java.lang.String" value="Buffer" noResource="true"/>
+                <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                  <Dimension value="[40, 23]"/>
+                </Property>
+              </Properties>
+              <Events>
+                <EventHandler event="keyPressed" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="BufferKeyPressed"/>
+              </Events>
+            </Component>
+            <Component class="widget.Label" name="label15">
+              <Properties>
+                <Property name="horizontalAlignment" type="int" value="2"/>
+                <Property name="text" type="java.lang.String" value="Hari"/>
+                <Property name="toolTipText" type="java.lang.String" value="&lt;html&gt;&lt;b&gt;Buffer&lt;/b&gt;&lt;br&gt;Cadangan hari untuk berjaga-jaga jika pengiriman terlambat atau pemakaian naik.&lt;br&gt;Titik Pesan = Pakai/Hari x (Lead Time + Buffer), dibulatkan ke atas.&lt;br&gt;Jika hasilnya lebih kecil dari Stok Minimal di data barang, yang dipakai adalah Stok Minimal.&lt;/html&gt;"/>
+                <Property name="name" type="java.lang.String" value="label15" noResource="true"/>
+                <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                  <Dimension value="[25, 23]"/>
+                </Property>
+              </Properties>
+            </Component>
+            <Component class="widget.Label" name="label16">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Pesan Untuk :"/>
+                <Property name="toolTipText" type="java.lang.String" value="&lt;html&gt;&lt;b&gt;Pesan Untuk&lt;/b&gt;&lt;br&gt;Jumlah hari kebutuhan yang ingin dicukupi dari satu kali pemesanan.&lt;br&gt;Target Stok = Titik Pesan + (Pakai/Hari x Pesan Untuk).&lt;br&gt;Saran Pesan = (Target Stok - Stok Saat Ini) / Isi, dibulatkan ke atas, hasilnya dalam Sat.Beli.&lt;br&gt;Isi adalah konversi satuan beli ke satuan kecil, misalnya 1 box = 100 tablet.&lt;br&gt;Jika Stok Saat Ini sudah &gt;= Target Stok, Saran Pesan = 0.&lt;/html&gt;"/>
+                <Property name="name" type="java.lang.String" value="label16" noResource="true"/>
+                <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                  <Dimension value="[84, 23]"/>
+                </Property>
+              </Properties>
+            </Component>
+            <Component class="widget.TextBox" name="PesanUntuk">
+              <Properties>
+                <Property name="toolTipText" type="java.lang.String" value="&lt;html&gt;&lt;b&gt;Pesan Untuk&lt;/b&gt;&lt;br&gt;Jumlah hari kebutuhan yang ingin dicukupi dari satu kali pemesanan.&lt;br&gt;Target Stok = Titik Pesan + (Pakai/Hari x Pesan Untuk).&lt;br&gt;Saran Pesan = (Target Stok - Stok Saat Ini) / Isi, dibulatkan ke atas, hasilnya dalam Sat.Beli.&lt;br&gt;Isi adalah konversi satuan beli ke satuan kecil, misalnya 1 box = 100 tablet.&lt;br&gt;Jika Stok Saat Ini sudah &gt;= Target Stok, Saran Pesan = 0.&lt;/html&gt;"/>
+                <Property name="name" type="java.lang.String" value="PesanUntuk" noResource="true"/>
+                <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                  <Dimension value="[40, 23]"/>
+                </Property>
+              </Properties>
+              <Events>
+                <EventHandler event="keyPressed" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="PesanUntukKeyPressed"/>
+              </Events>
+            </Component>
+            <Component class="widget.Label" name="label17">
+              <Properties>
+                <Property name="horizontalAlignment" type="int" value="2"/>
+                <Property name="text" type="java.lang.String" value="Hari"/>
+                <Property name="toolTipText" type="java.lang.String" value="&lt;html&gt;&lt;b&gt;Pesan Untuk&lt;/b&gt;&lt;br&gt;Jumlah hari kebutuhan yang ingin dicukupi dari satu kali pemesanan.&lt;br&gt;Target Stok = Titik Pesan + (Pakai/Hari x Pesan Untuk).&lt;br&gt;Saran Pesan = (Target Stok - Stok Saat Ini) / Isi, dibulatkan ke atas, hasilnya dalam Sat.Beli.&lt;br&gt;Isi adalah konversi satuan beli ke satuan kecil, misalnya 1 box = 100 tablet.&lt;br&gt;Jika Stok Saat Ini sudah &gt;= Target Stok, Saran Pesan = 0.&lt;/html&gt;"/>
+                <Property name="name" type="java.lang.String" value="label17" noResource="true"/>
+                <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                  <Dimension value="[25, 23]"/>
+                </Property>
+              </Properties>
+            </Component>
+            <Component class="widget.Label" name="label18">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Tampilkan :"/>
+                <Property name="toolTipText" type="java.lang.String" value="&lt;html&gt;&lt;b&gt;Tampilkan&lt;/b&gt;&lt;br&gt;Stok &amp;lt;= Minimal : hanya barang yang stoknya &amp;lt;= Stok Minimal di data barang.&lt;br&gt;Stok &amp;lt;= Titik Pesan : barang yang stoknya sudah &amp;lt;= Titik Pesan hasil hitungan.&lt;/html&gt;"/>
+                <Property name="name" type="java.lang.String" value="label18" noResource="true"/>
+                <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                  <Dimension value="[74, 23]"/>
+                </Property>
+              </Properties>
+            </Component>
+            <Component class="widget.ComboBox" name="CmbTampil">
+              <Properties>
+                <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
+                  <StringArray count="2">
+                    <StringItem index="0" value="Stok &lt;= Minimal"/>
+                    <StringItem index="1" value="Stok &lt;= Titik Pesan"/>
+                  </StringArray>
+                </Property>
+                <Property name="toolTipText" type="java.lang.String" value="&lt;html&gt;&lt;b&gt;Tampilkan&lt;/b&gt;&lt;br&gt;Stok &amp;lt;= Minimal : hanya barang yang stoknya &amp;lt;= Stok Minimal di data barang.&lt;br&gt;Stok &amp;lt;= Titik Pesan : barang yang stoknya sudah &amp;lt;= Titik Pesan hasil hitungan.&lt;/html&gt;"/>
+                <Property name="name" type="java.lang.String" value="CmbTampil" noResource="true"/>
+                <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                  <Dimension value="[135, 23]"/>
+                </Property>
+              </Properties>
+              <Events>
+                <EventHandler event="keyPressed" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="CmbTampilKeyPressed"/>
               </Events>
             </Component>
           </SubComponents>

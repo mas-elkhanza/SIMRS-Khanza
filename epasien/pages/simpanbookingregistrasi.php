@@ -148,7 +148,14 @@
         $tanggal    = validTeks(isset($json['tanggal'])?$json['tanggal']:NULL);
         $kd_dokter  = validTeks(isset($json['kd_dokter'])?$json['kd_dokter']:NULL);
         $kuota      = validTeks(isset($json['kuota'])?$json['kuota']:"0");
-        if ((!empty($penjab))&&(!empty($kd_poli))&&(!empty($tanggal))&&(!empty($kd_dokter))&&
+        //syarat rawat inap dan tagihan belum closing dicek ulang saat simpan, tidak hanya saat form verifikasi ditampilkan
+        $alasan     = "";
+        if(getOne2("select count(pasien.no_rkm_medis) from pasien inner join reg_periksa on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join kamar_inap on reg_periksa.no_rawat=kamar_inap.no_rawat where kamar_inap.stts_pulang='-' and pasien.no_rkm_medis='$normpasien'")>0){
+            $alasan = "Pasien sedang dalam masa perawatan di kamar inap..!!";
+        }else if((getOne2("select wajib_closing_kasir from set_validasi_registrasi")=="Yes")&&(getOne("select count(no_rkm_medis) from reg_periksa where no_rkm_medis='$normpasien' and status_bayar='Belum Bayar' and stts<>'Batal'")>0)){
+            $alasan = "Maaf, No.RM Anda pada kunjungan sebelumnya memiliki tagihan yang belum di closing. Silahkan konfirmasi dengan pihak admin.. !!";
+        }
+        if (($alasan=="")&&(!empty($penjab))&&(!empty($kd_poli))&&(!empty($tanggal))&&(!empty($kd_dokter))&&
             (getOne2("select (TO_DAYS('$tanggal')-TO_DAYS(CURRENT_DATE()))")>0)&&
             (($kuota<=0)||(getOne("select count(no_rkm_medis) from booking_registrasi where tanggal_periksa='$tanggal' and kd_dokter='$kd_dokter' and kd_poli='$kd_poli'")<$kuota))) {
             $nourut = "";
@@ -215,7 +222,7 @@
                      <div class='col-lg-12 col-md-12 col-sm-12 col-xs-12'>
                         <div class='card'>
                             <div class='body'>
-                                <center>Semua field wajib diisi, tanggal periksa harus setelah hari ini dan kuota belum terpenuhi</center><br/>
+                                <center>".($alasan!=""?$alasan:"Semua field wajib diisi, tanggal periksa harus setelah hari ini dan kuota belum terpenuhi")."</center><br/>
                                 <center><a href='index.php?act=BookingRegistrasi&hal=Booking' class='btn btn-danger waves-effect'>Kembali</a></center>
                             </div>
                         </div>

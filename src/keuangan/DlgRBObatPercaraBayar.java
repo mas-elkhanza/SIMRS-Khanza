@@ -613,7 +613,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         break;
                     case "Laporan 5 (Jasper)":
 
-                        Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
+                        StringBuilder iyemcetak = new StringBuilder();
                         for(i=0;i<tabMode.getRowCount();i++){
                             jumlah="";
                             try {
@@ -639,12 +639,16 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                             } catch (Exception e) {
                                 tsl="";
                             }
-                            Sequel.menyimpan("temporary","'"+i+"','"+
-                                            Objects.toString(tabMode.getValueAt(i,0),"").replaceAll("'","`")+"','"+
-                                            Objects.toString(tabMode.getValueAt(i,1),"").replaceAll("'","`")+"','"+
-                                            Objects.toString(tabMode.getValueAt(i,2),"").replaceAll("'","`")+"','"+
-                                            Objects.toString(tabMode.getValueAt(i,3),"").replaceAll("'","`")+"','"+
-                                            jumlah+"','"+total+"','"+emb+"','"+tsl+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Rekap Obat Perpenjab Poli");
+                            iyemcetak.append("{").
+                                            append("\"temp1\":\"").append(Valid.teksJson(Objects.toString(tabMode.getValueAt(i,0),"").replaceAll("'","`"))).append("\",").
+                                            append("\"temp2\":\"").append(Valid.teksJson(Objects.toString(tabMode.getValueAt(i,1),"").replaceAll("'","`"))).append("\",").
+                                            append("\"temp3\":\"").append(Valid.teksJson(Objects.toString(tabMode.getValueAt(i,2),"").replaceAll("'","`"))).append("\",").
+                                            append("\"temp4\":\"").append(Valid.teksJson(Objects.toString(tabMode.getValueAt(i,3),"").replaceAll("'","`"))).append("\",").
+                                            append("\"temp5\":\"").append(Valid.teksJson(jumlah)).append("\",").
+                                            append("\"temp6\":\"").append(Valid.teksJson(total)).append("\",").
+                                            append("\"temp7\":\"").append(Valid.teksJson(emb)).append("\",").
+                                            append("\"temp8\":\"").append(Valid.teksJson(tsl)).append("\"").
+                                        append("},");
                         }
 
                         Map<String, Object> param = new HashMap<>();
@@ -655,7 +659,8 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());
                             param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-                        Valid.MyReportqry("rptRBObatPerCaraBayar.jasper","report","[ Rekap Obat Per Cara Bayar ]","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
+                        Valid.MyReportjson("rptRBObatPerCaraBayar.jasper","report","[ Rekap Obat Per Cara Bayar ]",iyemcetak,param);
+                        iyemcetak=null;
                         break;
                 }
             }catch(Exception e){

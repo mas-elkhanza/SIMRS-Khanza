@@ -1172,19 +1172,21 @@ public final class DlgCariPPNObat extends javax.swing.JDialog {
                                 Valid.panggilUrl2(f.toString());
                                 break;
                             case "Laporan 5 (Jasper)":
-                                Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
+                                StringBuilder iyemcetak = new StringBuilder();
 
                                 for(int r=0;r<tabMode3.getRowCount();r++){ 
-                                        Sequel.menyimpan("temporary","'"+r+"','"+
-                                                    tabMode3.getValueAt(r,0).toString()+"','"+
-                                                    tabMode3.getValueAt(r,1).toString()+"','"+
-                                                    tabMode3.getValueAt(r,2).toString()+"','"+
-                                                    Valid.SetAngka(Double.parseDouble(tabMode3.getValueAt(r,3).toString()))+"','"+
-                                                    Valid.SetAngka(Double.parseDouble(tabMode3.getValueAt(r,4).toString()))+"','"+
-                                                    Valid.SetAngka(Double.parseDouble(tabMode3.getValueAt(r,5).toString()))+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Rekap Nota Pembayaran");
+                                        iyemcetak.append("{").
+                                                        append("\"temp1\":\"").append(Valid.teksJson(tabMode3.getValueAt(r,0).toString())).append("\",").
+                                                        append("\"temp2\":\"").append(Valid.teksJson(tabMode3.getValueAt(r,1).toString())).append("\",").
+                                                        append("\"temp3\":\"").append(Valid.teksJson(tabMode3.getValueAt(r,2).toString())).append("\",").
+                                                        append("\"temp4\":\"").append(Valid.teksJson(Valid.SetAngka(Double.parseDouble(tabMode3.getValueAt(r,3).toString())))).append("\",").
+                                                        append("\"temp5\":\"").append(Valid.teksJson(Valid.SetAngka(Double.parseDouble(tabMode3.getValueAt(r,4).toString())))).append("\",").
+                                                        append("\"temp6\":\"").append(Valid.teksJson(Valid.SetAngka(Double.parseDouble(tabMode3.getValueAt(r,5).toString())))).append("\"").
+                                                    append("},");
                                 }
 
-                                Valid.MyReportqry("rptPPNRalan.jasper","report","::[ Laporan PPN Obat Ralan ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
+                                Valid.MyReportjson("rptPPNRalan.jasper","report","::[ Laporan PPN Obat Ralan ]::",iyemcetak,param);
+                                iyemcetak=null;
                                 break;
                         }
                     }catch(Exception e){
@@ -1584,19 +1586,21 @@ public final class DlgCariPPNObat extends javax.swing.JDialog {
                                 Valid.panggilUrl2(f.toString());
                                 break;
                             case "Laporan 5 (Jasper)":
-                                Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
+                                StringBuilder iyemcetak = new StringBuilder();
 
                                 for(int r=0;r<tabMode5.getRowCount();r++){ 
-                                        Sequel.menyimpan("temporary","'"+r+"','"+
-                                                    tabMode5.getValueAt(r,0).toString()+"','"+
-                                                    tabMode5.getValueAt(r,1).toString()+"','"+
-                                                    tabMode5.getValueAt(r,2).toString()+"','"+
-                                                    Valid.SetAngka(Double.parseDouble(tabMode5.getValueAt(r,3).toString()))+"','"+
-                                                    Valid.SetAngka(Double.parseDouble(tabMode5.getValueAt(r,4).toString()))+"','"+
-                                                    Valid.SetAngka(Double.parseDouble(tabMode5.getValueAt(r,5).toString()))+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Rekap Nota Pembayaran");
+                                        iyemcetak.append("{").
+                                                        append("\"temp1\":\"").append(Valid.teksJson(tabMode5.getValueAt(r,0).toString())).append("\",").
+                                                        append("\"temp2\":\"").append(Valid.teksJson(tabMode5.getValueAt(r,1).toString())).append("\",").
+                                                        append("\"temp3\":\"").append(Valid.teksJson(tabMode5.getValueAt(r,2).toString())).append("\",").
+                                                        append("\"temp4\":\"").append(Valid.teksJson(Valid.SetAngka(Double.parseDouble(tabMode5.getValueAt(r,3).toString())))).append("\",").
+                                                        append("\"temp5\":\"").append(Valid.teksJson(Valid.SetAngka(Double.parseDouble(tabMode5.getValueAt(r,4).toString())))).append("\",").
+                                                        append("\"temp6\":\"").append(Valid.teksJson(Valid.SetAngka(Double.parseDouble(tabMode5.getValueAt(r,5).toString())))).append("\"").
+                                                    append("},");
                                 }
 
-                                Valid.MyReportqry("rptPPNRanap.jasper","report","::[ Laporan PPN Obat Ranap ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
+                                Valid.MyReportjson("rptPPNRanap.jasper","report","::[ Laporan PPN Obat Ranap ]::",iyemcetak,param);
+                                iyemcetak=null;
                                 break;
                         }
                     }catch(Exception e){

@@ -723,45 +723,47 @@ public class DlgPengadaanIPSRSPerTanggal extends javax.swing.JDialog {
                         break;
                     case "Laporan 5 (Jasper)":
                         if(ceksukses==false){
-                            Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
+                            StringBuilder iyemcetak = new StringBuilder();
                             int row=tabMode.getRowCount();
                             for(int r=0;r<row;r++){  
-                                Sequel.menyimpan("temporary","'"+r+"','"+
-                                                tabMode.getValueAt(r,0).toString()+"','"+
-                                                tabMode.getValueAt(r,1).toString()+"','"+
-                                                tabMode.getValueAt(r,2).toString()+"','"+
-                                                Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,5).toString()))+"','"+
-                                                Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,6).toString()))+"','"+
-                                                Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,7).toString()))+"','"+
-                                                Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,8).toString()))+"','"+
-                                                Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,9).toString()))+"','"+
-                                                Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,10).toString()))+"','"+
-                                                Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,11).toString()))+"','"+
-                                                Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,12).toString()))+"','"+
-                                                Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,13).toString()))+"','"+
-                                                Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,14).toString()))+"','"+
-                                                Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,15).toString()))+"','"+
-                                                Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,16).toString()))+"','"+
-                                                Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,17).toString()))+"','"+
-                                                Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,18).toString()))+"','"+
-                                                Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,19).toString()))+"','"+
-                                                Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,20).toString()))+"','"+
-                                                Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,21).toString()))+"','"+
-                                                Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,22).toString()))+"','"+
-                                                Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,23).toString()))+"','"+
-                                                Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,24).toString()))+"','"+
-                                                Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,25).toString()))+"','"+
-                                                Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,26).toString()))+"','"+
-                                                Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,27).toString()))+"','"+
-                                                Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,28).toString()))+"','"+
-                                                Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,29).toString()))+"','"+
-                                                Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,30).toString()))+"','"+
-                                                Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,31).toString()))+"','"+
-                                                Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,32).toString()))+"','"+
-                                                Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,33).toString()))+"','"+
-                                                Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,34).toString()))+"','"+
-                                                Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,35).toString()))+"','"+
-                                                Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,36).toString()))+"','','"+akses.getalamatip()+"'","Rekap Presensi"); 
+                                iyemcetak.append("{").
+                                                append("\"no\":\"").append(r).append("\",").
+                                                append("\"temp1\":\"").append(Valid.teksJson(tabMode.getValueAt(r,0).toString())).append("\",").
+                                                append("\"temp2\":\"").append(Valid.teksJson(tabMode.getValueAt(r,1).toString())).append("\",").
+                                                append("\"temp3\":\"").append(Valid.teksJson(tabMode.getValueAt(r,2).toString())).append("\",").
+                                                append("\"temp4\":\"").append(Valid.teksJson(Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,5).toString())))).append("\",").
+                                                append("\"temp5\":\"").append(Valid.teksJson(Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,6).toString())))).append("\",").
+                                                append("\"temp6\":\"").append(Valid.teksJson(Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,7).toString())))).append("\",").
+                                                append("\"temp7\":\"").append(Valid.teksJson(Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,8).toString())))).append("\",").
+                                                append("\"temp8\":\"").append(Valid.teksJson(Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,9).toString())))).append("\",").
+                                                append("\"temp9\":\"").append(Valid.teksJson(Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,10).toString())))).append("\",").
+                                                append("\"temp10\":\"").append(Valid.teksJson(Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,11).toString())))).append("\",").
+                                                append("\"temp11\":\"").append(Valid.teksJson(Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,12).toString())))).append("\",").
+                                                append("\"temp12\":\"").append(Valid.teksJson(Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,13).toString())))).append("\",").
+                                                append("\"temp13\":\"").append(Valid.teksJson(Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,14).toString())))).append("\",").
+                                                append("\"temp14\":\"").append(Valid.teksJson(Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,15).toString())))).append("\",").
+                                                append("\"temp15\":\"").append(Valid.teksJson(Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,16).toString())))).append("\",").
+                                                append("\"temp16\":\"").append(Valid.teksJson(Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,17).toString())))).append("\",").
+                                                append("\"temp17\":\"").append(Valid.teksJson(Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,18).toString())))).append("\",").
+                                                append("\"temp18\":\"").append(Valid.teksJson(Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,19).toString())))).append("\",").
+                                                append("\"temp19\":\"").append(Valid.teksJson(Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,20).toString())))).append("\",").
+                                                append("\"temp20\":\"").append(Valid.teksJson(Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,21).toString())))).append("\",").
+                                                append("\"temp21\":\"").append(Valid.teksJson(Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,22).toString())))).append("\",").
+                                                append("\"temp22\":\"").append(Valid.teksJson(Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,23).toString())))).append("\",").
+                                                append("\"temp23\":\"").append(Valid.teksJson(Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,24).toString())))).append("\",").
+                                                append("\"temp24\":\"").append(Valid.teksJson(Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,25).toString())))).append("\",").
+                                                append("\"temp25\":\"").append(Valid.teksJson(Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,26).toString())))).append("\",").
+                                                append("\"temp26\":\"").append(Valid.teksJson(Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,27).toString())))).append("\",").
+                                                append("\"temp27\":\"").append(Valid.teksJson(Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,28).toString())))).append("\",").
+                                                append("\"temp28\":\"").append(Valid.teksJson(Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,29).toString())))).append("\",").
+                                                append("\"temp29\":\"").append(Valid.teksJson(Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,30).toString())))).append("\",").
+                                                append("\"temp30\":\"").append(Valid.teksJson(Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,31).toString())))).append("\",").
+                                                append("\"temp31\":\"").append(Valid.teksJson(Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,32).toString())))).append("\",").
+                                                append("\"temp32\":\"").append(Valid.teksJson(Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,33).toString())))).append("\",").
+                                                append("\"temp33\":\"").append(Valid.teksJson(Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,34).toString())))).append("\",").
+                                                append("\"temp34\":\"").append(Valid.teksJson(Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,35).toString())))).append("\",").
+                                                append("\"temp35\":\"").append(Valid.teksJson(Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,36).toString())))).append("\"").
+                                            append("},");
                             }
 
                             Map<String, Object> param = new HashMap<>();   
@@ -804,7 +806,8 @@ public class DlgPengadaanIPSRSPerTanggal extends javax.swing.JDialog {
                             param.put("jd29","("+konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),29)+")");
                             param.put("jd30","("+konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),30)+")");
                             param.put("jd31","("+konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),31)+")");
-                            Valid.MyReportqry("rptPengadaanIPSRSPerTanggal.jasper","report","::[ Pengadaan Barang Non Medis Per Tanggal ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);  
+                            Valid.MyReportjson("rptPengadaanIPSRSPerTanggal.jasper","report","::[ Pengadaan Barang Non Medis Per Tanggal ]::",iyemcetak,param);
+                            iyemcetak=null;
                         }else{
                             JOptionPane.showMessageDialog(null,"Masih proses menampilkan data, harap tunggu terlebih dahulu...!");
                         }                 

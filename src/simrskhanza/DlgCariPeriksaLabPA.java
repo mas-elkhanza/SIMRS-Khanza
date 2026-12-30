@@ -1436,7 +1436,7 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                         param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+rs.getString("nm_dokter")+"\nID "+(finger.equals("")?rs.getString("kd_dokter"):finger)+"\n"+rs.getString("tgl_periksa"));  
                         finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",rs.getString("nip"));
                         param.put("finger2","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+rs.getString("nama")+"\nID "+(finger.equals("")?rs.getString("nip"):finger)+"\n"+rs.getString("tgl_periksa"));  
-                        Sequel.queryu("delete from temporary_lab");
+                        StringBuilder iyemcetak = new StringBuilder();
 
                         ps2=koneksi.prepareStatement(
                             "select jns_perawatan_lab.kd_jenis_prw,jns_perawatan_lab.nm_perawatan,periksa_lab.biaya from periksa_lab inner join jns_perawatan_lab "+
@@ -1447,7 +1447,6 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                             ps2.setString(2,Valid.SetTgl(rs.getString("tgl_periksa")));
                             ps2.setString(3,rs.getString("jam"));
                             rs2=ps2.executeQuery();
-                            i=0;
                             while(rs2.next()){
                                 ps3=koneksi.prepareStatement(
                                     "select diagnosa_klinik, makroskopik, mikroskopik, kesimpulan, kesan from detail_periksa_labpa "+
@@ -1459,9 +1458,14 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                                     ps3.setString(4,rs.getString("jam"));
                                     rs3=ps3.executeQuery();
                                     while(rs3.next()){
-                                        Sequel.menyimpan("temporary_lab","'"+i+"','"+rs2.getString("nm_perawatan").replaceAll("'","")+"','"+rs3.getString("diagnosa_klinik").replaceAll("'","")+"','"+rs3.getString("makroskopik").replaceAll("'","")
-                                                +"','"+rs3.getString("mikroskopik").replaceAll("'","")+"','"+rs3.getString("kesimpulan").replaceAll("'","")+"','"+rs3.getString("kesan").replaceAll("'","")+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","Data User"); 
-                                        i++;
+                                        iyemcetak.append("{").
+                                                        append("\"temp1\":\"").append(Valid.teksJson(rs2.getString("nm_perawatan").replaceAll("'",""))).append("\",").
+                                                        append("\"temp2\":\"").append(Valid.teksJson(rs3.getString("diagnosa_klinik").replaceAll("'",""))).append("\",").
+                                                        append("\"temp3\":\"").append(Valid.teksJson(rs3.getString("makroskopik").replaceAll("'",""))).append("\",").
+                                                        append("\"temp4\":\"").append(Valid.teksJson(rs3.getString("mikroskopik").replaceAll("'",""))).append("\",").
+                                                        append("\"temp5\":\"").append(Valid.teksJson(rs3.getString("kesimpulan").replaceAll("'",""))).append("\",").
+                                                        append("\"temp6\":\"").append(Valid.teksJson(rs3.getString("kesan").replaceAll("'",""))).append("\"").
+                                                    append("},");
                                     }
                                 } catch (Exception e) {
                                     System.out.println("Notif ps3 : "+e);
@@ -1504,9 +1508,9 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                                 param.put("nopermintaan",rspermintaan.getString("noorder"));   
                                 param.put("tanggalpermintaan",rspermintaan.getString("tgl_permintaan"));  
                                 param.put("jampermintaan",rspermintaan.getString("jam_permintaan"));
-                                Valid.MyReport("rptPeriksaLabPermintaanPA.jasper","report","::[ Pemeriksaan Laboratorium ]::",param);   
+                                Valid.MyReportjson("rptPeriksaLabPermintaanPA.jasper","report","::[ Pemeriksaan Laboratorium ]::",iyemcetak,param);
                             }else{
-                                Valid.MyReport("rptPeriksaLabPA.jasper","report","::[ Pemeriksaan Laboratorium ]::",param);   
+                                Valid.MyReportjson("rptPeriksaLabPA.jasper","report","::[ Pemeriksaan Laboratorium ]::",iyemcetak,param);
                             }
                         } catch (Exception e) {
                             System.out.println("Notif : "+e);
@@ -1518,6 +1522,7 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                                 pspermintaan.close();
                             }
                         }
+                        iyemcetak=null;
                     }
                 } catch (Exception e) {
                     System.out.println("Notif ps4 : "+e);
@@ -1638,7 +1643,7 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                             param.put("finger","#1A");
                             finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",rs.getString("nip"));
                             param.put("finger2","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+rs.getString("nama")+"\nID "+(finger.equals("")?rs.getString("nip"):finger)+"\n"+rs.getString("tgl_periksa"));
-                            Sequel.queryu("delete from temporary_lab");
+                            StringBuilder iyemcetak = new StringBuilder();
 
                             ps2=koneksi.prepareStatement(
                                 "select jns_perawatan_lab.kd_jenis_prw,jns_perawatan_lab.nm_perawatan,periksa_lab.biaya from periksa_lab inner join jns_perawatan_lab "+
@@ -1649,7 +1654,6 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                                 ps2.setString(2,Valid.SetTgl(rs.getString("tgl_periksa")));
                                 ps2.setString(3,rs.getString("jam"));
                                 rs2=ps2.executeQuery();
-                                i=0;
                                 while(rs2.next()){
                                     ps3=koneksi.prepareStatement(
                                         "select diagnosa_klinik, makroskopik, mikroskopik, kesimpulan, kesan from detail_periksa_labpa "+
@@ -1661,9 +1665,14 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                                         ps3.setString(4,rs.getString("jam"));
                                         rs3=ps3.executeQuery();
                                         while(rs3.next()){
-                                            Sequel.menyimpan("temporary_lab","'"+i+"','"+rs2.getString("nm_perawatan").replaceAll("'","")+"','"+rs3.getString("diagnosa_klinik").replaceAll("'","")+"','"+rs3.getString("makroskopik").replaceAll("'","")
-                                                    +"','"+rs3.getString("mikroskopik").replaceAll("'","")+"','"+rs3.getString("kesimpulan").replaceAll("'","")+"','"+rs3.getString("kesan").replaceAll("'","")+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","Data User");
-                                            i++;
+                                            iyemcetak.append("{").
+                                                            append("\"temp1\":\"").append(Valid.teksJson(rs2.getString("nm_perawatan").replaceAll("'",""))).append("\",").
+                                                            append("\"temp2\":\"").append(Valid.teksJson(rs3.getString("diagnosa_klinik").replaceAll("'",""))).append("\",").
+                                                            append("\"temp3\":\"").append(Valid.teksJson(rs3.getString("makroskopik").replaceAll("'",""))).append("\",").
+                                                            append("\"temp4\":\"").append(Valid.teksJson(rs3.getString("mikroskopik").replaceAll("'",""))).append("\",").
+                                                            append("\"temp5\":\"").append(Valid.teksJson(rs3.getString("kesimpulan").replaceAll("'",""))).append("\",").
+                                                            append("\"temp6\":\"").append(Valid.teksJson(rs3.getString("kesan").replaceAll("'",""))).append("\"").
+                                                        append("},");
                                         }
                                     } catch (Exception e) {
                                         System.out.println("Notif ps3 : "+e);
@@ -1710,7 +1719,7 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                                 }else{
                                     laporan="rptPeriksaLabPA";
                                 }
-                                if(Valid.MyReportPDF2(laporan+"TTE.jasper","report","::[ Pemeriksaan Laboratorium ]::",param)){
+                                if(Valid.MyReportjsonPDF2(laporan+"TTE.jasper","report","::[ Pemeriksaan Laboratorium ]::",iyemcetak,param)){
                                     File f = new File("./report/"+laporan+"TTE.pdf");
                                     try {
                                         HttpPost post = new HttpPost(koneksiDB.URLAPISERTISIGN());
@@ -1761,6 +1770,7 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                                     pspermintaan.close();
                                 }
                             }
+                            iyemcetak=null;
                         }else{
                             JOptionPane.showMessageDialog(null,"Hanya bisa ditandatangani oleh dokter yang bersangkutan..!!");
                         }
@@ -1882,7 +1892,7 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                                 param.put("finger","#");
                                 finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",rs.getString("nip"));
                                 param.put("finger2","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+rs.getString("nama")+"\nID "+(finger.equals("")?rs.getString("nip"):finger)+"\n"+rs.getString("tgl_periksa"));
-                                Sequel.queryu("delete from temporary_lab");
+                                StringBuilder iyemcetak = new StringBuilder();
 
                                 ps2=koneksi.prepareStatement(
                                     "select jns_perawatan_lab.kd_jenis_prw,jns_perawatan_lab.nm_perawatan,periksa_lab.biaya from periksa_lab inner join jns_perawatan_lab "+
@@ -1893,7 +1903,6 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                                     ps2.setString(2,Valid.SetTgl(rs.getString("tgl_periksa")));
                                     ps2.setString(3,rs.getString("jam"));
                                     rs2=ps2.executeQuery();
-                                    i=0;
                                     while(rs2.next()){
                                         ps3=koneksi.prepareStatement(
                                             "select diagnosa_klinik, makroskopik, mikroskopik, kesimpulan, kesan from detail_periksa_labpa "+
@@ -1905,9 +1914,14 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                                             ps3.setString(4,rs.getString("jam"));
                                             rs3=ps3.executeQuery();
                                             while(rs3.next()){
-                                                Sequel.menyimpan("temporary_lab","'"+i+"','"+rs2.getString("nm_perawatan").replaceAll("'","")+"','"+rs3.getString("diagnosa_klinik").replaceAll("'","")+"','"+rs3.getString("makroskopik").replaceAll("'","")
-                                                        +"','"+rs3.getString("mikroskopik").replaceAll("'","")+"','"+rs3.getString("kesimpulan").replaceAll("'","")+"','"+rs3.getString("kesan").replaceAll("'","")+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","Data User");
-                                                i++;
+                                                iyemcetak.append("{").
+                                                                append("\"temp1\":\"").append(Valid.teksJson(rs2.getString("nm_perawatan").replaceAll("'",""))).append("\",").
+                                                                append("\"temp2\":\"").append(Valid.teksJson(rs3.getString("diagnosa_klinik").replaceAll("'",""))).append("\",").
+                                                                append("\"temp3\":\"").append(Valid.teksJson(rs3.getString("makroskopik").replaceAll("'",""))).append("\",").
+                                                                append("\"temp4\":\"").append(Valid.teksJson(rs3.getString("mikroskopik").replaceAll("'",""))).append("\",").
+                                                                append("\"temp5\":\"").append(Valid.teksJson(rs3.getString("kesimpulan").replaceAll("'",""))).append("\",").
+                                                                append("\"temp6\":\"").append(Valid.teksJson(rs3.getString("kesan").replaceAll("'",""))).append("\"").
+                                                            append("},");
                                             }
                                         } catch (Exception e) {
                                             System.out.println("Notif ps3 : "+e);
@@ -1954,7 +1968,7 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                                     }else{
                                         laporan="rptPeriksaLabPA";
                                     }
-                                    if(Valid.MyReportPDF2(laporan+"TTE.jasper","report","::[ Pemeriksaan Laboratorium ]::",param)){
+                                    if(Valid.MyReportjsonPDF2(laporan+"TTE.jasper","report","::[ Pemeriksaan Laboratorium ]::",iyemcetak,param)){
                                         File f = new File("./report/"+laporan+"TTE.pdf");
                                         try {
                                             HttpPost post = new HttpPost(koneksiDB.URLAKSESFILEESIGN());
@@ -2020,6 +2034,7 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                                         pspermintaan.close();
                                     }
                                 }
+                                iyemcetak=null;
                             }
                         }
                     } catch (Exception e) {
@@ -2207,7 +2222,7 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                         param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+rs.getString("nm_dokter")+"\nID "+(finger.equals("")?rs.getString("kd_dokter"):finger)+"\n"+rs.getString("tgl_periksa"));  
                         finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",rs.getString("nip"));
                         param.put("finger2","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+rs.getString("nama")+"\nID "+(finger.equals("")?rs.getString("nip"):finger)+"\n"+rs.getString("tgl_periksa"));  
-                        Sequel.queryu("delete from temporary_lab");
+                        StringBuilder iyemcetak = new StringBuilder();
 
                         ps2=koneksi.prepareStatement(
                             "select jns_perawatan_lab.kd_jenis_prw,jns_perawatan_lab.nm_perawatan,periksa_lab.biaya from periksa_lab inner join jns_perawatan_lab "+
@@ -2218,7 +2233,6 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                             ps2.setString(2,Valid.SetTgl(rs.getString("tgl_periksa")));
                             ps2.setString(3,rs.getString("jam"));
                             rs2=ps2.executeQuery();
-                            i=0;
                             while(rs2.next()){
                                 ps3=koneksi.prepareStatement(
                                     "select diagnosa_klinik, makroskopik, mikroskopik, kesimpulan, kesan from detail_periksa_labpa "+
@@ -2230,9 +2244,14 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                                     ps3.setString(4,rs.getString("jam"));
                                     rs3=ps3.executeQuery();
                                     while(rs3.next()){
-                                        Sequel.menyimpan("temporary_lab","'"+i+"','"+rs2.getString("nm_perawatan").replaceAll("'","")+"','"+rs3.getString("diagnosa_klinik").replaceAll("'","")+"','"+rs3.getString("makroskopik").replaceAll("'","")
-                                                +"','"+rs3.getString("mikroskopik").replaceAll("'","")+"','"+rs3.getString("kesimpulan").replaceAll("'","")+"','"+rs3.getString("kesan").replaceAll("'","")+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","Data User"); 
-                                        i++;
+                                        iyemcetak.append("{").
+                                                        append("\"temp1\":\"").append(Valid.teksJson(rs2.getString("nm_perawatan").replaceAll("'",""))).append("\",").
+                                                        append("\"temp2\":\"").append(Valid.teksJson(rs3.getString("diagnosa_klinik").replaceAll("'",""))).append("\",").
+                                                        append("\"temp3\":\"").append(Valid.teksJson(rs3.getString("makroskopik").replaceAll("'",""))).append("\",").
+                                                        append("\"temp4\":\"").append(Valid.teksJson(rs3.getString("mikroskopik").replaceAll("'",""))).append("\",").
+                                                        append("\"temp5\":\"").append(Valid.teksJson(rs3.getString("kesimpulan").replaceAll("'",""))).append("\",").
+                                                        append("\"temp6\":\"").append(Valid.teksJson(rs3.getString("kesan").replaceAll("'",""))).append("\"").
+                                                    append("},");
                                     }
                                 } catch (Exception e) {
                                     System.out.println("Notif ps3 : "+e);
@@ -2275,9 +2294,9 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                                 param.put("nopermintaan",rspermintaan.getString("noorder"));   
                                 param.put("tanggalpermintaan",rspermintaan.getString("tgl_permintaan"));  
                                 param.put("jampermintaan",rspermintaan.getString("jam_permintaan"));
-                                Valid.MyReportPDF("rptPeriksaLabPermintaanPA.jasper","report","::[ Pemeriksaan Laboratorium ]::",param);   
+                                Valid.MyReportjsonPDF("rptPeriksaLabPermintaanPA.jasper","report","::[ Pemeriksaan Laboratorium ]::",iyemcetak,param);
                             }else{
-                                Valid.MyReportPDF("rptPeriksaLabPA.jasper","report","::[ Pemeriksaan Laboratorium ]::",param);   
+                                Valid.MyReportjsonPDF("rptPeriksaLabPA.jasper","report","::[ Pemeriksaan Laboratorium ]::",iyemcetak,param);
                             }
                         } catch (Exception e) {
                             System.out.println("Notif : "+e);
@@ -2289,6 +2308,7 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                                 pspermintaan.close();
                             }
                         }
+                        iyemcetak=null;
                     }
                 } catch (Exception e) {
                     System.out.println("Notif ps4 : "+e);
@@ -2401,24 +2421,25 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                 TCari.requestFocus();
             }else if(tabMode.getRowCount()!=0){
 
-                Sequel.queryu("delete from temporary_lab");
+                StringBuilder iyemcetak = new StringBuilder();
                 int row=tabMode.getRowCount();
                 for(i=0;i<row;i++){
-                    Sequel.menyimpan("temporary_lab","'"+i+"','"+
-                        tabMode.getValueAt(i,0).toString()+"','"+
-                        tabMode.getValueAt(i,1).toString()+"','"+
-                        tabMode.getValueAt(i,2).toString()+"','"+
-                        tabMode.getValueAt(i,3).toString()+"','"+
-                        tabMode.getValueAt(i,4).toString()+"','"+
-                        tabMode.getValueAt(i,5).toString()+"','"+
-                        tabMode.getValueAt(i,6).toString()+"','"+
-                        tabMode.getValueAt(i,7).toString()+"','"+
-                        tabMode.getValueAt(i,8).toString()+"','"+
-                        tabMode.getValueAt(i,9).toString()+"','"+
-                        tabMode.getValueAt(i,10).toString()+"','"+
-                        tabMode.getValueAt(i,11).toString()+"','"+
-                        tabMode.getValueAt(i,12).toString()+"','"+
-                        tabMode.getValueAt(i,13).toString()+"','','','','','','','','','','','','','','','','','','','','','','',''","Periksa Lab");
+                    iyemcetak.append("{").
+                                    append("\"temp1\":\"").append(Valid.teksJson(tabMode.getValueAt(i,0).toString())).append("\",").
+                                    append("\"temp2\":\"").append(Valid.teksJson(tabMode.getValueAt(i,1).toString())).append("\",").
+                                    append("\"temp3\":\"").append(Valid.teksJson(tabMode.getValueAt(i,2).toString())).append("\",").
+                                    append("\"temp4\":\"").append(Valid.teksJson(tabMode.getValueAt(i,3).toString())).append("\",").
+                                    append("\"temp5\":\"").append(Valid.teksJson(tabMode.getValueAt(i,4).toString())).append("\",").
+                                    append("\"temp6\":\"").append(Valid.teksJson(tabMode.getValueAt(i,5).toString())).append("\",").
+                                    append("\"temp7\":\"").append(Valid.teksJson(tabMode.getValueAt(i,6).toString())).append("\",").
+                                    append("\"temp8\":\"").append(Valid.teksJson(tabMode.getValueAt(i,7).toString())).append("\",").
+                                    append("\"temp9\":\"").append(Valid.teksJson(tabMode.getValueAt(i,8).toString())).append("\",").
+                                    append("\"temp10\":\"").append(Valid.teksJson(tabMode.getValueAt(i,9).toString())).append("\",").
+                                    append("\"temp11\":\"").append(Valid.teksJson(tabMode.getValueAt(i,10).toString())).append("\",").
+                                    append("\"temp12\":\"").append(Valid.teksJson(tabMode.getValueAt(i,11).toString())).append("\",").
+                                    append("\"temp13\":\"").append(Valid.teksJson(tabMode.getValueAt(i,12).toString())).append("\",").
+                                    append("\"temp14\":\"").append(Valid.teksJson(tabMode.getValueAt(i,13).toString())).append("\"").
+                                append("},");
                 }
 
                 Map<String, Object> param = new HashMap<>();
@@ -2429,7 +2450,8 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());
                 param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-                Valid.MyReport("rptDataLabPA.jasper","report","::[ Data Pemeriksaan Laboratorium ]::",param);
+                Valid.MyReportjson("rptDataLabPA.jasper","report","::[ Data Pemeriksaan Laboratorium ]::",iyemcetak,param);
+                iyemcetak=null;
             }   break;
             case 1:
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));

@@ -51,7 +51,7 @@ public final class SatuSehatKirimDiagnosticReportRadiologi extends javax.swing.J
     private PreparedStatement ps;
     private ResultSet rs;   
     private int i=0;
-    private String link="",json="",iddokter="",idpasien="";
+    private String link="",idsatusehat="",json="",iddokter="",idpasien="";
     private ApiSatuSehat api=new ApiSatuSehat();
     private HttpHeaders headers ;
     private HttpEntity requestEntity;
@@ -160,6 +160,7 @@ public final class SatuSehatKirimDiagnosticReportRadiologi extends javax.swing.J
         
         try {
             link=koneksiDB.URLFHIRSATUSEHAT();
+            idsatusehat=koneksiDB.IDSATUSEHAT();
         } catch (Exception e) {
             System.out.println("Notif : "+e);
         }  
@@ -653,7 +654,7 @@ public final class SatuSehatKirimDiagnosticReportRadiologi extends javax.swing.J
                                     "\"resourceType\": \"DiagnosticReport\"," +
                                     "\"identifier\": [" +
                                         "{" +
-                                            "\"system\": \"http://sys-ids.kemkes.go.id/diagnostic/"+koneksiDB.IDSATUSEHAT()+"/rad\"," +
+                                            "\"system\": \"http://sys-ids.kemkes.go.id/diagnostic/"+idsatusehat+"/rad\"," +
                                             "\"use\": \"official\"," +
                                             "\"value\": \""+tbObat.getValueAt(i,9).toString()+"."+tbObat.getValueAt(i,17).toString()+"\"" +
                                         "}" +
@@ -759,7 +760,7 @@ public final class SatuSehatKirimDiagnosticReportRadiologi extends javax.swing.J
                                     "\"id\": \""+tbObat.getValueAt(i,20).toString()+"\"," +
                                     "\"identifier\": [" +
                                         "{" +
-                                            "\"system\": \"http://sys-ids.kemkes.go.id/diagnostic/"+koneksiDB.IDSATUSEHAT()+"/rad\"," +
+                                            "\"system\": \"http://sys-ids.kemkes.go.id/diagnostic/"+idsatusehat+"/rad\"," +
                                             "\"use\": \"official\"," +
                                             "\"value\": \""+tbObat.getValueAt(i,9).toString()+"."+tbObat.getValueAt(i,17).toString()+"\"" +
                                         "}" +

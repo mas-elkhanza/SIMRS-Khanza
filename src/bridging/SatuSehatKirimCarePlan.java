@@ -51,7 +51,7 @@ public final class SatuSehatKirimCarePlan extends javax.swing.JDialog {
     private PreparedStatement ps;
     private ResultSet rs;   
     private int i=0;
-    private String link="",json="",idpasien="",idpraktisi="";
+    private String link="",idsatusehat="",json="",idpasien="",idpraktisi="";
     private ApiSatuSehat api=new ApiSatuSehat();
     private HttpHeaders headers ;
     private HttpEntity requestEntity;
@@ -138,6 +138,7 @@ public final class SatuSehatKirimCarePlan extends javax.swing.JDialog {
         
         try {
             link=koneksiDB.URLFHIRSATUSEHAT();
+            idsatusehat=koneksiDB.IDSATUSEHAT();
         } catch (Exception e) {
             System.out.println("Notif : "+e);
         }   
@@ -613,7 +614,7 @@ public final class SatuSehatKirimCarePlan extends javax.swing.JDialog {
                                     "\"resourceType\" : \"CarePlan\"," +
                                     "\"identifier\" : [" +
                                         "{" +
-                                            "\"system\" : \"http://sys-ids.kemkes.go.id/careplan/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                            "\"system\" : \"http://sys-ids.kemkes.go.id/careplan/"+idsatusehat+"\"," +
                                             "\"value\" : \""+tbObat.getValueAt(i,2).toString()+"\"" +
                                         "}" +
                                     "]," +
@@ -711,7 +712,7 @@ public final class SatuSehatKirimCarePlan extends javax.swing.JDialog {
                                     "\"id\": \""+tbObat.getValueAt(i,11).toString()+"\"," +
                                     "\"identifier\" : [" +
                                         "{" +
-                                            "\"system\" : \"http://sys-ids.kemkes.go.id/careplan/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                            "\"system\" : \"http://sys-ids.kemkes.go.id/careplan/"+idsatusehat+"\"," +
                                             "\"value\" : \""+tbObat.getValueAt(i,2).toString()+"\"" +
                                         "}" +
                                     "]," +

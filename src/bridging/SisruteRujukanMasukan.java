@@ -1098,45 +1098,46 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                         break;
                     case "Laporan 5 (Jasper)":
                         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-                        Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
+                        StringBuilder iyemcetak = new StringBuilder();
                         int row=tabMode.getRowCount();
                         for(int r=0;r<row;r++){
-                            Sequel.menyimpan("temporary","'"+r+"','"+
-                                tabMode.getValueAt(r,0).toString().replaceAll("'","`")+"','"+
-                                tabMode.getValueAt(r,1).toString().replaceAll("'","`")+"','"+
-                                tabMode.getValueAt(r,2).toString().replaceAll("'","`")+"','"+
-                                tabMode.getValueAt(r,3).toString().replaceAll("'","`")+"','"+
-                                tabMode.getValueAt(r,4).toString().replaceAll("'","`")+"','"+
-                                tabMode.getValueAt(r,5).toString().replaceAll("'","`")+"','"+
-                                tabMode.getValueAt(r,6).toString().replaceAll("'","`")+"','"+
-                                tabMode.getValueAt(r,7).toString().replaceAll("'","`")+"','"+
-                                tabMode.getValueAt(r,8).toString().replaceAll("'","`")+"','"+
-                                tabMode.getValueAt(r,9).toString().replaceAll("'","`")+"','"+
-                                tabMode.getValueAt(r,10).toString().replaceAll("'","`")+"','"+
-                                tabMode.getValueAt(r,11).toString().replaceAll("'","`")+"','"+
-                                tabMode.getValueAt(r,12).toString().replaceAll("'","`")+"','"+
-                                tabMode.getValueAt(r,13).toString().replaceAll("'","`")+"','"+
-                                tabMode.getValueAt(r,14).toString().replaceAll("'","`")+"','"+
-                                tabMode.getValueAt(r,15).toString().replaceAll("'","`")+"','"+
-                                tabMode.getValueAt(r,16).toString().replaceAll("'","`")+"','"+
-                                tabMode.getValueAt(r,17).toString().replaceAll("'","`")+"','"+
-                                tabMode.getValueAt(r,18).toString().replaceAll("'","`")+"','"+
-                                tabMode.getValueAt(r,19).toString().replaceAll("'","`")+"','"+
-                                tabMode.getValueAt(r,20).toString().replaceAll("'","`")+"','"+
-                                tabMode.getValueAt(r,21).toString().replaceAll("'","`")+"','"+
-                                tabMode.getValueAt(r,22).toString().replaceAll("'","`")+"','"+
-                                tabMode.getValueAt(r,23).toString().replaceAll("'","`")+"','"+
-                                tabMode.getValueAt(r,24).toString().replaceAll("'","`")+"','"+
-                                tabMode.getValueAt(r,25).toString().replaceAll("'","`")+"','"+
-                                tabMode.getValueAt(r,26).toString().replaceAll("'","`")+"','"+
-                                tabMode.getValueAt(r,27).toString().replaceAll("'","`")+"','"+
-                                tabMode.getValueAt(r,28).toString().replaceAll("'","`")+"','"+
-                                tabMode.getValueAt(r,29).toString().replaceAll("'","`")+"','"+
-                                tabMode.getValueAt(r,30).toString().replaceAll("'","`")+"','"+
-                                tabMode.getValueAt(r,31).toString().replaceAll("'","`")+"','"+
-                                tabMode.getValueAt(r,32).toString().replaceAll("'","`")+"','"+
-                                tabMode.getValueAt(r,33).toString().replaceAll("'","`")+"','"+
-                                tabMode.getValueAt(r,34).toString().replaceAll("'","`")+"','','"+akses.getalamatip()+"'","Rekap Harian Pengadaan Ipsrs");
+                            iyemcetak.append("{").
+                                            append("\"temp1\":\"").append(Valid.teksJson(tabMode.getValueAt(r,0).toString().replaceAll("'","`"))).append("\",").
+                                            append("\"temp2\":\"").append(Valid.teksJson(tabMode.getValueAt(r,1).toString().replaceAll("'","`"))).append("\",").
+                                            append("\"temp3\":\"").append(Valid.teksJson(tabMode.getValueAt(r,2).toString().replaceAll("'","`"))).append("\",").
+                                            append("\"temp4\":\"").append(Valid.teksJson(tabMode.getValueAt(r,3).toString().replaceAll("'","`"))).append("\",").
+                                            append("\"temp5\":\"").append(Valid.teksJson(tabMode.getValueAt(r,4).toString().replaceAll("'","`"))).append("\",").
+                                            append("\"temp6\":\"").append(Valid.teksJson(tabMode.getValueAt(r,5).toString().replaceAll("'","`"))).append("\",").
+                                            append("\"temp7\":\"").append(Valid.teksJson(tabMode.getValueAt(r,6).toString().replaceAll("'","`"))).append("\",").
+                                            append("\"temp8\":\"").append(Valid.teksJson(tabMode.getValueAt(r,7).toString().replaceAll("'","`"))).append("\",").
+                                            append("\"temp9\":\"").append(Valid.teksJson(tabMode.getValueAt(r,8).toString().replaceAll("'","`"))).append("\",").
+                                            append("\"temp10\":\"").append(Valid.teksJson(tabMode.getValueAt(r,9).toString().replaceAll("'","`"))).append("\",").
+                                            append("\"temp11\":\"").append(Valid.teksJson(tabMode.getValueAt(r,10).toString().replaceAll("'","`"))).append("\",").
+                                            append("\"temp12\":\"").append(Valid.teksJson(tabMode.getValueAt(r,11).toString().replaceAll("'","`"))).append("\",").
+                                            append("\"temp13\":\"").append(Valid.teksJson(tabMode.getValueAt(r,12).toString().replaceAll("'","`"))).append("\",").
+                                            append("\"temp14\":\"").append(Valid.teksJson(tabMode.getValueAt(r,13).toString().replaceAll("'","`"))).append("\",").
+                                            append("\"temp15\":\"").append(Valid.teksJson(tabMode.getValueAt(r,14).toString().replaceAll("'","`"))).append("\",").
+                                            append("\"temp16\":\"").append(Valid.teksJson(tabMode.getValueAt(r,15).toString().replaceAll("'","`"))).append("\",").
+                                            append("\"temp17\":\"").append(Valid.teksJson(tabMode.getValueAt(r,16).toString().replaceAll("'","`"))).append("\",").
+                                            append("\"temp18\":\"").append(Valid.teksJson(tabMode.getValueAt(r,17).toString().replaceAll("'","`"))).append("\",").
+                                            append("\"temp19\":\"").append(Valid.teksJson(tabMode.getValueAt(r,18).toString().replaceAll("'","`"))).append("\",").
+                                            append("\"temp20\":\"").append(Valid.teksJson(tabMode.getValueAt(r,19).toString().replaceAll("'","`"))).append("\",").
+                                            append("\"temp21\":\"").append(Valid.teksJson(tabMode.getValueAt(r,20).toString().replaceAll("'","`"))).append("\",").
+                                            append("\"temp22\":\"").append(Valid.teksJson(tabMode.getValueAt(r,21).toString().replaceAll("'","`"))).append("\",").
+                                            append("\"temp23\":\"").append(Valid.teksJson(tabMode.getValueAt(r,22).toString().replaceAll("'","`"))).append("\",").
+                                            append("\"temp24\":\"").append(Valid.teksJson(tabMode.getValueAt(r,23).toString().replaceAll("'","`"))).append("\",").
+                                            append("\"temp25\":\"").append(Valid.teksJson(tabMode.getValueAt(r,24).toString().replaceAll("'","`"))).append("\",").
+                                            append("\"temp26\":\"").append(Valid.teksJson(tabMode.getValueAt(r,25).toString().replaceAll("'","`"))).append("\",").
+                                            append("\"temp27\":\"").append(Valid.teksJson(tabMode.getValueAt(r,26).toString().replaceAll("'","`"))).append("\",").
+                                            append("\"temp28\":\"").append(Valid.teksJson(tabMode.getValueAt(r,27).toString().replaceAll("'","`"))).append("\",").
+                                            append("\"temp29\":\"").append(Valid.teksJson(tabMode.getValueAt(r,28).toString().replaceAll("'","`"))).append("\",").
+                                            append("\"temp30\":\"").append(Valid.teksJson(tabMode.getValueAt(r,29).toString().replaceAll("'","`"))).append("\",").
+                                            append("\"temp31\":\"").append(Valid.teksJson(tabMode.getValueAt(r,30).toString().replaceAll("'","`"))).append("\",").
+                                            append("\"temp32\":\"").append(Valid.teksJson(tabMode.getValueAt(r,31).toString().replaceAll("'","`"))).append("\",").
+                                            append("\"temp33\":\"").append(Valid.teksJson(tabMode.getValueAt(r,32).toString().replaceAll("'","`"))).append("\",").
+                                            append("\"temp34\":\"").append(Valid.teksJson(tabMode.getValueAt(r,33).toString().replaceAll("'","`"))).append("\",").
+                                            append("\"temp35\":\"").append(Valid.teksJson(tabMode.getValueAt(r,34).toString().replaceAll("'","`"))).append("\"").
+                                        append("},");
                         }
 
                         Map<String, Object> param = new HashMap<>();
@@ -1147,7 +1148,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
                         param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-                        Valid.MyReportqry("rptCariSisruteRujukanMasuk.jasper","report","[ Pencarian Rujukan Masuk Sisrute ]","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
+                        Valid.MyReportjson("rptCariSisruteRujukanMasuk.jasper","report","[ Pencarian Rujukan Masuk Sisrute ]",iyemcetak,param);
+                        iyemcetak=null;
                         this.setCursor(Cursor.getDefaultCursor());
                         break;
                 }

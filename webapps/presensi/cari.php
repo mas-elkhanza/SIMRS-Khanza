@@ -65,7 +65,7 @@
     <div style="width: 100%; height: 350px; overflow: auto; ">
 
     <?php     
-        $order= validTeks(isset($_GET['order']))?cleankar($_GET['order']):NULL;
+        $order= isset($_GET['order'])?cleankar($_GET['order']):NULL;
         if (empty($order)) $order=1;
         
         $urut="pegawai.nik asc";

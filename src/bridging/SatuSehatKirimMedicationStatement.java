@@ -53,7 +53,7 @@ public final class SatuSehatKirimMedicationStatement extends javax.swing.JDialog
     private PreparedStatement ps;
     private ResultSet rs;   
     private int i=0;
-    private String link="",json="",idpasien="",signa1="1",signa2="1";
+    private String link="",idsatusehat="",json="",idpasien="",signa1="1",signa2="1";
     private ApiSatuSehat api=new ApiSatuSehat();
     private HttpHeaders headers ;
     private HttpEntity requestEntity;
@@ -176,6 +176,7 @@ public final class SatuSehatKirimMedicationStatement extends javax.swing.JDialog
         
         try {
             link=koneksiDB.URLFHIRSATUSEHAT();
+            idsatusehat=koneksiDB.IDSATUSEHAT();
         } catch (Exception e) {
             System.out.println("Notif : "+e);
         }   
@@ -689,7 +690,7 @@ public final class SatuSehatKirimMedicationStatement extends javax.swing.JDialog
                                         "\"resourceType\": \"MedicationStatement\"," +
                                         "\"identifier\": [" +
                                             "{" +
-                                                "\"system\": \"http://sys-ids.kemkes.go.id/medicationstatement/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                "\"system\": \"http://sys-ids.kemkes.go.id/medicationstatement/"+idsatusehat+"\"," +
                                                 "\"use\": \"official\"," +
                                                 "\"value\": \""+tbObat.getValueAt(i,25).toString()+"-"+tbObat.getValueAt(i,11).toString()+"\"" +
                                             "}" +
@@ -780,7 +781,7 @@ public final class SatuSehatKirimMedicationStatement extends javax.swing.JDialog
                                         "\"resourceType\": \"MedicationStatement\"," +
                                         "\"identifier\": [" +
                                             "{" +
-                                                "\"system\": \"http://sys-ids.kemkes.go.id/medicationstatement/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                "\"system\": \"http://sys-ids.kemkes.go.id/medicationstatement/"+idsatusehat+"\"," +
                                                 "\"use\": \"official\"," +
                                                 "\"value\": \""+tbObat.getValueAt(i,25).toString()+"-"+tbObat.getValueAt(i,11).toString()+"-"+tbObat.getValueAt(i,27).toString()+"\"" +
                                             "}" +
@@ -898,7 +899,7 @@ public final class SatuSehatKirimMedicationStatement extends javax.swing.JDialog
                                         "\"id\": \""+tbObat.getValueAt(i,26).toString()+"\"," +
                                         "\"identifier\": [" +
                                             "{" +
-                                                "\"system\": \"http://sys-ids.kemkes.go.id/medicationstatement/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                "\"system\": \"http://sys-ids.kemkes.go.id/medicationstatement/"+idsatusehat+"\"," +
                                                 "\"use\": \"official\"," +
                                                 "\"value\": \""+tbObat.getValueAt(i,25).toString()+"-"+tbObat.getValueAt(i,11).toString()+"\"" +
                                             "}" +
@@ -981,7 +982,7 @@ public final class SatuSehatKirimMedicationStatement extends javax.swing.JDialog
                                         "\"id\": \""+tbObat.getValueAt(i,26).toString()+"\"," +
                                         "\"identifier\": [" +
                                             "{" +
-                                                "\"system\": \"http://sys-ids.kemkes.go.id/medicationstatement/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                "\"system\": \"http://sys-ids.kemkes.go.id/medicationstatement/"+idsatusehat+"\"," +
                                                 "\"use\": \"official\"," +
                                                 "\"value\": \""+tbObat.getValueAt(i,25).toString()+"-"+tbObat.getValueAt(i,11).toString()+"-"+tbObat.getValueAt(i,27).toString()+"\"" +
                                             "}" +

@@ -331,7 +331,7 @@ public final class validasi {
             nilai_field.requestFocus();
         }else if(nilai_field.getSelectedItem().equals("")){
             JOptionPane.showMessageDialog(null,"Maaf, Gagal mengedit. Pilih dulu data yang mau diedit.\nKlik data pada table untuk memilih...!!!!");
-        }else if(nilai_field.getSelectedItem()!=""){            
+        }else{            
             sek.mengedit(table,field_acuan+"='"+nilai_field.getSelectedItem()+"'", update);            
             
         }
@@ -391,7 +391,7 @@ public final class validasi {
             nilai_field.requestFocus();
         }else if(nilai_field.getSelectedItem().equals("")){
             JOptionPane.showMessageDialog(null,"Maaf, Gagal menghapus. Pilih dulu data yang mau dihapus.\nKlik data pada table untuk memilih...!!!!");
-        }else if(nilai_field.getSelectedItem()!=""){            
+        }else{            
             String data=nilai_field.getSelectedItem().toString();
             sek.meghapus(table,field,data);     
         }

@@ -1183,24 +1183,44 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         break;
                     case "Laporan 5 (Jasper)":
                         if(ceksukses==false){
-                            Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
+                            StringBuilder iyemcetak = new StringBuilder();
                             int row=tabMode.getRowCount();
                             for(i=0;i<row;i++){  
-                                Sequel.menyimpan("temporary","'"+i+"','"+
-                                                tabMode.getValueAt(i,0).toString()+"','"+
-                                                tabMode.getValueAt(i,1).toString()+"','"+
-                                                tabMode.getValueAt(i,2).toString()+"','"+
-                                                tabMode.getValueAt(i,3).toString()+"','"+
-                                                tabMode.getValueAt(i,4).toString()+"','"+
-                                                tabMode.getValueAt(i,5).toString()+"','"+
-                                                tabMode.getValueAt(i,6).toString()+"','"+
-                                                tabMode.getValueAt(i,7).toString()+"','"+
-                                                tabMode.getValueAt(i,8).toString()+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Transaksi Penerimaan"); 
+                                iyemcetak.append("{").
+                                                append("\"temp1\":\"").append(Valid.teksJson(tabMode.getValueAt(i,0).toString())).append("\",").
+                                                append("\"temp2\":\"").append(Valid.teksJson(tabMode.getValueAt(i,1).toString())).append("\",").
+                                                append("\"temp3\":\"").append(Valid.teksJson(tabMode.getValueAt(i,2).toString())).append("\",").
+                                                append("\"temp4\":\"").append(Valid.teksJson(tabMode.getValueAt(i,3).toString())).append("\",").
+                                                append("\"temp5\":\"").append(Valid.teksJson(tabMode.getValueAt(i,4).toString())).append("\",").
+                                                append("\"temp6\":\"").append(Valid.teksJson(tabMode.getValueAt(i,5).toString())).append("\",").
+                                                append("\"temp7\":\"").append(Valid.teksJson(tabMode.getValueAt(i,6).toString())).append("\",").
+                                                append("\"temp8\":\"").append(Valid.teksJson(tabMode.getValueAt(i,7).toString())).append("\",").
+                                                append("\"temp9\":\"").append(Valid.teksJson(tabMode.getValueAt(i,8).toString())).append("\"").
+                                            append("},");
                             }
                             i++;
-                            Sequel.menyimpan("temporary","'"+i+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Transaksi Penerimaan"); 
-                            i++;
-                            Sequel.menyimpan("temporary","'"+i+"','Jml.Total :','','','','','','','','"+LTotal.getText()+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Transaksi Penerimaan"); 
+                            iyemcetak.append("{").
+                                            append("\"temp1\":\"\",").
+                                            append("\"temp2\":\"\",").
+                                            append("\"temp3\":\"\",").
+                                            append("\"temp4\":\"\",").
+                                            append("\"temp5\":\"\",").
+                                            append("\"temp6\":\"\",").
+                                            append("\"temp7\":\"\",").
+                                            append("\"temp8\":\"\",").
+                                            append("\"temp9\":\"\"").
+                                        append("},");
+                            iyemcetak.append("{").
+                                            append("\"temp1\":\"Jml.Total :\",").
+                                            append("\"temp2\":\"\",").
+                                            append("\"temp3\":\"\",").
+                                            append("\"temp4\":\"\",").
+                                            append("\"temp5\":\"\",").
+                                            append("\"temp6\":\"\",").
+                                            append("\"temp7\":\"\",").
+                                            append("\"temp8\":\"\",").
+                                            append("\"temp9\":\"").append(Valid.teksJson(LTotal.getText())).append("\"").
+                                        append("},");
                             Map<String, Object> param = new HashMap<>();    
                             param.put("namars",akses.getnamars());
                             param.put("alamatrs",akses.getalamatrs());
@@ -1209,7 +1229,8 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());   
                             param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
-                            Valid.MyReportqry("rptDataPemesananNonMedis.jasper","report","::[ Data Surat Pemesanan Barang Non Medis dan Penunjang ( Lab & Radiologi) ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
+                            Valid.MyReportjson("rptDataPemesananNonMedis.jasper","report","::[ Data Surat Pemesanan Barang Non Medis dan Penunjang ( Lab & Radiologi) ]::",iyemcetak,param);
+                            iyemcetak=null;
                         }else{
                             JOptionPane.showMessageDialog(null,"Masih proses menampilkan data, harap tunggu terlebih dahulu...!");
                         }
@@ -1333,9 +1354,8 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
             TCari.requestFocus();
         }else if(tbDokter.getRowCount()!=0){
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-            Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
+            StringBuilder iyemcetak = new StringBuilder();
             try {
-                i=0;
                 ps=koneksi.prepareStatement(
                     "select surat_pemesanan_non_medis.tanggal,surat_pemesanan_non_medis.no_pemesanan, "+
                     "surat_pemesanan_non_medis.kode_suplier,ipsrssuplier.nama_suplier, "+
@@ -1386,13 +1406,17 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                             ps2.setString(1,rs.getString("no_pemesanan"));
                             rs2=ps2.executeQuery();
                             while(rs2.next()){
-                                Sequel.menyimpan(
-                                    "temporary","'"+i+"','"+rs2.getString("jumlah")+"','"+rs2.getString("satuan")+"','"+rs2.getString("kode_brng")+"','"+
-                                    rs2.getString("nama_brng")+"','"+Valid.SetAngka(rs2.getDouble("h_pesan"))+"','"+Valid.SetAngka(rs2.getDouble("subtotal"))+"','"+
-                                    rs2.getDouble("dis")+"','"+Valid.SetAngka(rs2.getDouble("besardis"))+"','"+Valid.SetAngka(rs2.getDouble("total"))+
-                                    "','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Transaksi Pemesanan"
-                                );
-                                i++;
+                                iyemcetak.append("{").
+                                                append("\"temp1\":\"").append(Valid.teksJson(rs2.getString("jumlah"))).append("\",").
+                                                append("\"temp2\":\"").append(Valid.teksJson(rs2.getString("satuan"))).append("\",").
+                                                append("\"temp3\":\"").append(Valid.teksJson(rs2.getString("kode_brng"))).append("\",").
+                                                append("\"temp4\":\"").append(Valid.teksJson(rs2.getString("nama_brng"))).append("\",").
+                                                append("\"temp5\":\"").append(Valid.teksJson(Valid.SetAngka(rs2.getDouble("h_pesan")))).append("\",").
+                                                append("\"temp6\":\"").append(Valid.teksJson(Valid.SetAngka(rs2.getDouble("subtotal")))).append("\",").
+                                                append("\"temp7\":\"").append(Valid.teksJson(rs2.getDouble("dis"))).append("\",").
+                                                append("\"temp8\":\"").append(Valid.teksJson(Valid.SetAngka(rs2.getDouble("besardis")))).append("\",").
+                                                append("\"temp9\":\"").append(Valid.teksJson(Valid.SetAngka(rs2.getDouble("total")))).append("\"").
+                                            append("},");
                             }                        
                         } catch (Exception e) {
                             System.out.println("Notifikasi : "+e);
@@ -1404,7 +1428,7 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                                 ps2.close();
                             }
                         }
-                        Valid.MyReportqry("rptSuratPemesananNonMedis.jasper","report","::[ Transaksi Pemesanan Barang ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
+                        Valid.MyReportjson("rptSuratPemesananNonMedis.jasper","report","::[ Transaksi Pemesanan Barang ]::",iyemcetak,param);
                     }
                 } catch (Exception e) {
                     System.out.println("Notif : "+e);
@@ -1418,7 +1442,8 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                 }
             } catch (Exception e) {
                 System.out.println("Notif : "+e);
-            }   
+            }
+            iyemcetak=null;
             this.setCursor(Cursor.getDefaultCursor());
         }
     }//GEN-LAST:event_BtnPrint5ActionPerformed

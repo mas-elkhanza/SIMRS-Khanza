@@ -1,5 +1,8 @@
 <?php
     require_once('conf/conf.php');
+    if(!$GLOBALS["hybridsah"]){
+        exit();
+    }
     $nopermintaan = validTeks4((isset($_GET["nopermintaan"])?$_GET["nopermintaan"]:NULL),25);
     $json         = "";
     

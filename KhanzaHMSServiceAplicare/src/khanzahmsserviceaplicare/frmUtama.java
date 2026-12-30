@@ -30,7 +30,7 @@ import org.springframework.http.MediaType;
 public class frmUtama extends javax.swing.JFrame {
     private  Connection koneksi=koneksiDB.condb();
     private final sekuel Sequel=new sekuel();
-    private String requestJson,utc="";
+    private String requestJson,utc="",tersedia="";
     private final String kodeppk = Sequel.cariIsi("select setting.kode_ppk from setting");
     private final BPJSApiAplicare api=new BPJSApiAplicare();
     private  HttpHeaders headers;
@@ -188,14 +188,16 @@ public class frmUtama extends javax.swing.JFrame {
                                     headers.add("X-Timestamp",utc);
                                     headers.add("X-Signature",api.getHmac(utc));
                                     headers.add("user_key",koneksiDB.USERKEYAPIAPLICARE());
+                                    //jumlah kamar kosong sama untuk tersedia, tersediapria, tersediawanita dan tersediapriawanita, cukup dihitung sekali
+                                    tersedia=Sequel.cariIsi("select count(kd_kamar) from kamar where statusdata='1' and kelas='"+rs.getString("kelas")+"' and kd_bangsal='"+rs.getString("kd_bangsal")+"' and status='KOSONG'");
                                     requestJson ="{\"kodekelas\":\""+rs.getString("kode_kelas_aplicare")+"\", "+
                                                   "\"koderuang\":\""+rs.getString("kd_bangsal")+"\","+ 
                                                   "\"namaruang\":\""+rs.getString("nm_bangsal")+"\","+ 
                                                   "\"kapasitas\":\""+Sequel.cariIsi("select count(kd_kamar) from kamar where statusdata='1' and kelas='"+rs.getString("kelas")+"' and kd_bangsal='"+rs.getString("kd_bangsal")+"'")+"\","+ 
-                                                  "\"tersedia\":\""+Sequel.cariIsi("select count(kd_kamar) from kamar where statusdata='1' and kelas='"+rs.getString("kelas")+"' and kd_bangsal='"+rs.getString("kd_bangsal")+"' and status='KOSONG'")+"\","+
-                                                  "\"tersediapria\":\""+Sequel.cariIsi("select count(kd_kamar) from kamar where statusdata='1' and kelas='"+rs.getString("kelas")+"' and kd_bangsal='"+rs.getString("kd_bangsal")+"' and status='KOSONG'")+"\","+ 
-                                                  "\"tersediawanita\":\""+Sequel.cariIsi("select count(kd_kamar) from kamar where statusdata='1' and kelas='"+rs.getString("kelas")+"' and kd_bangsal='"+rs.getString("kd_bangsal")+"' and status='KOSONG'")+"\","+ 
-                                                  "\"tersediapriawanita\":\""+Sequel.cariIsi("select count(kd_kamar) from kamar where statusdata='1' and kelas='"+rs.getString("kelas")+"' and kd_bangsal='"+rs.getString("kd_bangsal")+"' and status='KOSONG'")+"\""+
+                                                  "\"tersedia\":\""+tersedia+"\","+
+                                                  "\"tersediapria\":\""+tersedia+"\","+ 
+                                                  "\"tersediawanita\":\""+tersedia+"\","+ 
+                                                  "\"tersediapriawanita\":\""+tersedia+"\""+
                                                   "}";
                                     TeksArea.append("JSON dikirim : "+requestJson+"\n");
                                     requestEntity = new HttpEntity(requestJson,headers);

@@ -705,23 +705,25 @@ public final class DlgHitungBOR extends javax.swing.JDialog {
                                 param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
                                 param.put("periode",Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem());
                                 param.put("tanggal",Tgl2.getDate());
-                                Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
+                                StringBuilder iyemcetak = new StringBuilder();
                                 for(int r=0;r<tabMode.getRowCount();r++){
                                     if(!Tabel1.getValueAt(r,0).toString().contains(">>")){
-                                        Sequel.menyimpan("temporary","'"+r+"','"+
-                                                        tabMode.getValueAt(r,0).toString()+"','"+
-                                                        tabMode.getValueAt(r,1).toString()+"','"+
-                                                        tabMode.getValueAt(r,2).toString()+"','"+
-                                                        tabMode.getValueAt(r,3).toString()+"','"+
-                                                        tabMode.getValueAt(r,4).toString()+"','"+
-                                                        tabMode.getValueAt(r,5).toString()+"','"+
-                                                        tabMode.getValueAt(r,6).toString()+"','"+
-                                                        tabMode.getValueAt(r,7).toString()+"','"+
-                                                        tabMode.getValueAt(r,8).toString()+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Transaksi");
+                                        iyemcetak.append("{").
+                                                        append("\"temp1\":\"").append(Valid.teksJson(tabMode.getValueAt(r,0).toString())).append("\",").
+                                                        append("\"temp2\":\"").append(Valid.teksJson(tabMode.getValueAt(r,1).toString())).append("\",").
+                                                        append("\"temp3\":\"").append(Valid.teksJson(tabMode.getValueAt(r,2).toString())).append("\",").
+                                                        append("\"temp4\":\"").append(Valid.teksJson(tabMode.getValueAt(r,3).toString())).append("\",").
+                                                        append("\"temp5\":\"").append(Valid.teksJson(tabMode.getValueAt(r,4).toString())).append("\",").
+                                                        append("\"temp6\":\"").append(Valid.teksJson(tabMode.getValueAt(r,5).toString())).append("\",").
+                                                        append("\"temp7\":\"").append(Valid.teksJson(tabMode.getValueAt(r,6).toString())).append("\",").
+                                                        append("\"temp8\":\"").append(Valid.teksJson(tabMode.getValueAt(r,7).toString())).append("\",").
+                                                        append("\"temp9\":\"").append(Valid.teksJson(tabMode.getValueAt(r,8).toString())).append("\"").
+                                                    append("},");
                                     }
                                 }
 
-                                Valid.MyReportqry("rptHitungBor.jasper","report","::[ Data Hitung BOR ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
+                                Valid.MyReportjson("rptHitungBor.jasper","report","::[ Data Hitung BOR ]::",iyemcetak,param);
+                                iyemcetak=null;
 
                                 break;
                         }
@@ -945,23 +947,25 @@ public final class DlgHitungBOR extends javax.swing.JDialog {
                                 param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
                                 param.put("periode",Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem());
                                 param.put("tanggal",Tgl2.getDate());
-                                Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
+                                StringBuilder iyemcetak = new StringBuilder();
                                 for(int r=0;r<tabMode2.getRowCount();r++){
                                     if(!Tabel2.getValueAt(r,0).toString().contains(">>")){
-                                        Sequel.menyimpan("temporary","'"+r+"','"+
-                                                        tabMode2.getValueAt(r,0).toString()+"','"+
-                                                        tabMode2.getValueAt(r,1).toString()+"','"+
-                                                        tabMode2.getValueAt(r,2).toString()+"','"+
-                                                        tabMode2.getValueAt(r,3).toString()+"','"+
-                                                        tabMode2.getValueAt(r,4).toString()+"','"+
-                                                        tabMode2.getValueAt(r,5).toString()+"','"+
-                                                        tabMode2.getValueAt(r,6).toString()+"','"+
-                                                        tabMode2.getValueAt(r,7).toString()+"','"+
-                                                        tabMode2.getValueAt(r,8).toString()+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Transaksi");
+                                        iyemcetak.append("{").
+                                                        append("\"temp1\":\"").append(Valid.teksJson(tabMode2.getValueAt(r,0).toString())).append("\",").
+                                                        append("\"temp2\":\"").append(Valid.teksJson(tabMode2.getValueAt(r,1).toString())).append("\",").
+                                                        append("\"temp3\":\"").append(Valid.teksJson(tabMode2.getValueAt(r,2).toString())).append("\",").
+                                                        append("\"temp4\":\"").append(Valid.teksJson(tabMode2.getValueAt(r,3).toString())).append("\",").
+                                                        append("\"temp5\":\"").append(Valid.teksJson(tabMode2.getValueAt(r,4).toString())).append("\",").
+                                                        append("\"temp6\":\"").append(Valid.teksJson(tabMode2.getValueAt(r,5).toString())).append("\",").
+                                                        append("\"temp7\":\"").append(Valid.teksJson(tabMode2.getValueAt(r,6).toString())).append("\",").
+                                                        append("\"temp8\":\"").append(Valid.teksJson(tabMode2.getValueAt(r,7).toString())).append("\",").
+                                                        append("\"temp9\":\"").append(Valid.teksJson(tabMode2.getValueAt(r,8).toString())).append("\"").
+                                                    append("},");
                                     }
                                 }
 
-                                Valid.MyReportqry("rptHitungBor.jasper","report","::[ Data Hitung BOR ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
+                                Valid.MyReportjson("rptHitungBor.jasper","report","::[ Data Hitung BOR ]::",iyemcetak,param);
+                                iyemcetak=null;
 
                                 break;
                         }

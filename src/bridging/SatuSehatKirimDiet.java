@@ -51,7 +51,7 @@ public final class SatuSehatKirimDiet extends javax.swing.JDialog {
     private PreparedStatement ps;
     private ResultSet rs;   
     private int i=0;
-    private String link="",json="",idpasien="",idpraktisi="";
+    private String link="",idsatusehat="",json="",idpasien="",idpraktisi="";
     private ApiSatuSehat api=new ApiSatuSehat();
     private HttpHeaders headers ;
     private HttpEntity requestEntity;
@@ -133,6 +133,7 @@ public final class SatuSehatKirimDiet extends javax.swing.JDialog {
         
         try {
             link=koneksiDB.URLFHIRSATUSEHAT();
+            idsatusehat=koneksiDB.IDSATUSEHAT();
         } catch (Exception e) {
             System.out.println("Notif : "+e);
         }   
@@ -692,7 +693,7 @@ public final class SatuSehatKirimDiet extends javax.swing.JDialog {
                         json = "{" +
                                     "\"resourceType\" : \"Composition\"," +
                                     "\"identifier\" : {" +
-                                        "\"system\" : \"http://sys-ids.kemkes.go.id/composition/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                        "\"system\" : \"http://sys-ids.kemkes.go.id/composition/"+idsatusehat+"\"," +
                                         "\"value\" : \""+tbObat.getValueAt(i,2).toString()+"\"" +
                                     "}," +
                                     "\"status\" : \"final\"," +
@@ -733,7 +734,7 @@ public final class SatuSehatKirimDiet extends javax.swing.JDialog {
                                     "]," +
                                     "\"title\" : \"Modul Gizi\"," +
                                     "\"custodian\" : {" +
-                                        "\"reference\" : \"Organization/"+koneksiDB.IDSATUSEHAT()+"\"" +
+                                        "\"reference\" : \"Organization/"+idsatusehat+"\"" +
                                     "}," +
                                     "\"section\" : [" +
                                         "{" +
@@ -804,7 +805,7 @@ public final class SatuSehatKirimDiet extends javax.swing.JDialog {
                                     "\"resourceType\" : \"Composition\"," +
                                     "\"id\": \""+tbObat.getValueAt(i,11).toString()+"\"," +
                                     "\"identifier\" : {" +
-                                        "\"system\" : \"http://sys-ids.kemkes.go.id/composition/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                        "\"system\" : \"http://sys-ids.kemkes.go.id/composition/"+idsatusehat+"\"," +
                                         "\"value\" : \""+tbObat.getValueAt(i,2).toString()+"\"" +
                                     "}," +
                                     "\"status\" : \"final\"," +
@@ -845,7 +846,7 @@ public final class SatuSehatKirimDiet extends javax.swing.JDialog {
                                     "]," +
                                     "\"title\" : \"Modul Gizi\" ," +
                                     "\"custodian\" : {" +
-                                        "\"reference\" : \"Organization/"+koneksiDB.IDSATUSEHAT()+"\"" +
+                                        "\"reference\" : \"Organization/"+idsatusehat+"\"" +
                                     "}," +
                                     "\"section\" : [" +
                                         "{" +

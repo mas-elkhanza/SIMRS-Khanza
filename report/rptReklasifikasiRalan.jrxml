@@ -10,311 +10,278 @@
 	<parameter name="kontakrs" class="java.lang.String"/>
 	<parameter name="emailrs" class="java.lang.String"/>
 	<parameter name="logo" class="java.io.InputStream"/>
-	<queryString>
-		<![CDATA[select * from temporary2 order by no asc]]>
+	<queryString language="json">
+		<![CDATA[reklasifikasiralancetak]]>
 	</queryString>
-	<field name="no" class="java.lang.Integer">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
 	<field name="temp1" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp1]]></fieldDescription>
 	</field>
 	<field name="temp2" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp2]]></fieldDescription>
 	</field>
 	<field name="temp3" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp3]]></fieldDescription>
 	</field>
 	<field name="temp4" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp4]]></fieldDescription>
 	</field>
 	<field name="temp5" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp5]]></fieldDescription>
 	</field>
 	<field name="temp6" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp6]]></fieldDescription>
 	</field>
 	<field name="temp7" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp7]]></fieldDescription>
 	</field>
 	<field name="temp8" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp8]]></fieldDescription>
 	</field>
 	<field name="temp9" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp9]]></fieldDescription>
 	</field>
 	<field name="temp10" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp10]]></fieldDescription>
 	</field>
 	<field name="temp11" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp11]]></fieldDescription>
 	</field>
 	<field name="temp12" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp12]]></fieldDescription>
 	</field>
 	<field name="temp13" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp13]]></fieldDescription>
 	</field>
 	<field name="temp14" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp14]]></fieldDescription>
 	</field>
 	<field name="temp15" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp15]]></fieldDescription>
 	</field>
 	<field name="temp16" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp16]]></fieldDescription>
 	</field>
 	<field name="temp17" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp17]]></fieldDescription>
 	</field>
 	<field name="temp18" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp18]]></fieldDescription>
 	</field>
 	<field name="temp19" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp19]]></fieldDescription>
 	</field>
 	<field name="temp20" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp20]]></fieldDescription>
 	</field>
 	<field name="temp21" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp21]]></fieldDescription>
 	</field>
 	<field name="temp22" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp22]]></fieldDescription>
 	</field>
 	<field name="temp23" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp23]]></fieldDescription>
 	</field>
 	<field name="temp24" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp24]]></fieldDescription>
 	</field>
 	<field name="temp25" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp25]]></fieldDescription>
 	</field>
 	<field name="temp26" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp26]]></fieldDescription>
 	</field>
 	<field name="temp27" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp27]]></fieldDescription>
 	</field>
 	<field name="temp28" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp28]]></fieldDescription>
 	</field>
 	<field name="temp29" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp29]]></fieldDescription>
 	</field>
 	<field name="temp30" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp30]]></fieldDescription>
 	</field>
 	<field name="temp31" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp31]]></fieldDescription>
 	</field>
 	<field name="temp32" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp32]]></fieldDescription>
 	</field>
 	<field name="temp33" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp33]]></fieldDescription>
 	</field>
 	<field name="temp34" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp34]]></fieldDescription>
 	</field>
 	<field name="temp35" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp35]]></fieldDescription>
 	</field>
 	<field name="temp36" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp36]]></fieldDescription>
 	</field>
 	<field name="temp37" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp37]]></fieldDescription>
 	</field>
 	<field name="temp38" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp38]]></fieldDescription>
 	</field>
 	<field name="temp39" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp39]]></fieldDescription>
 	</field>
 	<field name="temp40" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp40]]></fieldDescription>
 	</field>
 	<field name="temp41" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp41]]></fieldDescription>
 	</field>
 	<field name="temp42" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp42]]></fieldDescription>
 	</field>
 	<field name="temp43" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp43]]></fieldDescription>
 	</field>
 	<field name="temp44" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp44]]></fieldDescription>
 	</field>
 	<field name="temp45" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp45]]></fieldDescription>
 	</field>
 	<field name="temp46" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp46]]></fieldDescription>
 	</field>
 	<field name="temp47" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp47]]></fieldDescription>
 	</field>
 	<field name="temp48" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp48]]></fieldDescription>
 	</field>
 	<field name="temp49" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp49]]></fieldDescription>
 	</field>
 	<field name="temp50" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp50]]></fieldDescription>
 	</field>
 	<field name="temp51" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp51]]></fieldDescription>
 	</field>
 	<field name="temp52" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp52]]></fieldDescription>
 	</field>
 	<field name="temp53" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp53]]></fieldDescription>
 	</field>
 	<field name="temp54" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp54]]></fieldDescription>
 	</field>
 	<field name="temp55" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp55]]></fieldDescription>
 	</field>
 	<field name="temp56" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp56]]></fieldDescription>
 	</field>
 	<field name="temp57" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp57]]></fieldDescription>
 	</field>
 	<field name="temp58" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp58]]></fieldDescription>
 	</field>
 	<field name="temp59" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp59]]></fieldDescription>
 	</field>
 	<field name="temp60" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp60]]></fieldDescription>
 	</field>
 	<field name="temp61" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp61]]></fieldDescription>
 	</field>
 	<field name="temp62" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp62]]></fieldDescription>
 	</field>
 	<field name="temp63" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp63]]></fieldDescription>
 	</field>
 	<field name="temp64" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp64]]></fieldDescription>
 	</field>
 	<field name="temp65" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp65]]></fieldDescription>
 	</field>
 	<field name="temp66" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp66]]></fieldDescription>
 	</field>
 	<field name="temp67" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp67]]></fieldDescription>
 	</field>
 	<field name="temp68" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp68]]></fieldDescription>
 	</field>
 	<field name="temp69" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp69]]></fieldDescription>
 	</field>
 	<field name="temp70" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp70]]></fieldDescription>
 	</field>
 	<field name="temp71" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp71]]></fieldDescription>
 	</field>
 	<field name="temp72" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp72]]></fieldDescription>
 	</field>
 	<field name="temp73" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp73]]></fieldDescription>
 	</field>
 	<field name="temp74" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp74]]></fieldDescription>
 	</field>
 	<field name="temp75" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp75]]></fieldDescription>
 	</field>
 	<field name="temp76" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp76]]></fieldDescription>
 	</field>
 	<field name="temp77" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp77]]></fieldDescription>
 	</field>
 	<field name="temp78" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp78]]></fieldDescription>
 	</field>
 	<field name="temp79" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp79]]></fieldDescription>
 	</field>
 	<field name="temp80" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp80]]></fieldDescription>
 	</field>
 	<field name="temp81" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp81]]></fieldDescription>
 	</field>
 	<field name="temp82" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp82]]></fieldDescription>
 	</field>
 	<field name="temp83" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp83]]></fieldDescription>
 	</field>
 	<field name="temp84" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp84]]></fieldDescription>
 	</field>
 	<field name="temp85" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp85]]></fieldDescription>
 	</field>
 	<field name="temp86" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp86]]></fieldDescription>
 	</field>
 	<field name="temp87" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp87]]></fieldDescription>
 	</field>
 	<field name="temp88" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp88]]></fieldDescription>
 	</field>
 	<field name="temp89" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp89]]></fieldDescription>
 	</field>
 	<field name="temp90" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="temp91" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="temp92" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="temp93" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="temp94" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="temp95" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="temp96" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="temp97" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="temp98" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="temp99" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="temp100" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
+		<fieldDescription><![CDATA[temp90]]></fieldDescription>
 	</field>
 	<background>
 		<band splitType="Stretch"/>

@@ -51,7 +51,7 @@ public final class SatuSehatKirimMedication extends javax.swing.JDialog {
     private PreparedStatement ps;
     private ResultSet rs;   
     private int i=0;
-    private String link="",json="";
+    private String link="",idsatusehat="",json="";
     private ApiSatuSehat api=new ApiSatuSehat();
     private HttpHeaders headers ;
     private HttpEntity requestEntity;
@@ -127,6 +127,7 @@ public final class SatuSehatKirimMedication extends javax.swing.JDialog {
         
         try {
             link=koneksiDB.URLFHIRSATUSEHAT();
+            idsatusehat=koneksiDB.IDSATUSEHAT();
         } catch (Exception e) {
             System.out.println("Notif : "+e);
         }   
@@ -577,7 +578,7 @@ public final class SatuSehatKirimMedication extends javax.swing.JDialog {
                                     "}," +
                                     "\"identifier\": [" +
                                         "{" +
-                                            "\"system\" : \"http://sys-ids.kemkes.go.id/medication/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                            "\"system\" : \"http://sys-ids.kemkes.go.id/medication/"+idsatusehat+"\"," +
                                             "\"use\": \"official\"," +
                                             "\"value\" : \""+tbObat.getValueAt(i,3).toString()+"\"" +
                                         "}" +
@@ -671,7 +672,7 @@ public final class SatuSehatKirimMedication extends javax.swing.JDialog {
                                     "}," +
                                     "\"identifier\": [" +
                                         "{" +
-                                            "\"system\" : \"http://sys-ids.kemkes.go.id/medication/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                            "\"system\" : \"http://sys-ids.kemkes.go.id/medication/"+idsatusehat+"\"," +
                                             "\"use\": \"official\"," +
                                             "\"value\" : \""+tbObat.getValueAt(i,3).toString()+"\"" +
                                         "}" +

@@ -847,20 +847,21 @@ private void TanggalKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_T
                     pspasien.setString(1,TNoRw.getText());
                     rspasien=pspasien.executeQuery();
                     while(rspasien.next()){
-                        Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
+                        StringBuilder iyemcetak = new StringBuilder();
                         for(i=0;i<tbObat.getRowCount();i++){
-                            Sequel.menyimpan("temporary","'"+i+"','"+
-                                    tbObat.getValueAt(i,2).toString()+"','"+
-                                    tbObat.getValueAt(i,3).toString()+"','"+
-                                    tbObat.getValueAt(i,4).toString()+"','"+
-                                    tbObat.getValueAt(i,5).toString()+"','"+
-                                    tbObat.getValueAt(i,6).toString()+"','"+
-                                    tbObat.getValueAt(i,7).toString()+"','"+
-                                    tbObat.getValueAt(i,8).toString()+"','"+
-                                    tbObat.getValueAt(i,9).toString()+"','"+
-                                    tbObat.getValueAt(i,10).toString()+"','"+
-                                    tbObat.getValueAt(i,11).toString()+"','"+
-                                    tbObat.getValueAt(i,12).toString()+"','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Data User");
+                            iyemcetak.append("{").
+                                            append("\"temp1\":\"").append(Valid.teksJson(tbObat.getValueAt(i,2).toString())).append("\",").
+                                            append("\"temp2\":\"").append(Valid.teksJson(tbObat.getValueAt(i,3).toString())).append("\",").
+                                            append("\"temp3\":\"").append(Valid.teksJson(tbObat.getValueAt(i,4).toString())).append("\",").
+                                            append("\"temp4\":\"").append(Valid.teksJson(tbObat.getValueAt(i,5).toString())).append("\",").
+                                            append("\"temp5\":\"").append(Valid.teksJson(tbObat.getValueAt(i,6).toString())).append("\",").
+                                            append("\"temp6\":\"").append(Valid.teksJson(tbObat.getValueAt(i,7).toString())).append("\",").
+                                            append("\"temp7\":\"").append(Valid.teksJson(tbObat.getValueAt(i,8).toString())).append("\",").
+                                            append("\"temp8\":\"").append(Valid.teksJson(tbObat.getValueAt(i,9).toString())).append("\",").
+                                            append("\"temp9\":\"").append(Valid.teksJson(tbObat.getValueAt(i,10).toString())).append("\",").
+                                            append("\"temp10\":\"").append(Valid.teksJson(tbObat.getValueAt(i,11).toString())).append("\",").
+                                            append("\"temp11\":\"").append(Valid.teksJson(tbObat.getValueAt(i,12).toString())).append("\"").
+                                        append("},");
                         }
                         Map<String, Object> param = new HashMap<>();
                         param.put("norm",rspasien.getString("no_rkm_medis"));
@@ -874,7 +875,8 @@ private void TanggalKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_T
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
                         param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-                        Valid.MyReportqry("rptObatPasien.jasper","report","::[ Obat Keluar Masuk ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
+                        Valid.MyReportjson("rptObatPasien.jasper","report","::[ Obat Keluar Masuk ]::",iyemcetak,param);
+                        iyemcetak=null;
                     }
                 } finally{
                     if(rspasien!=null){

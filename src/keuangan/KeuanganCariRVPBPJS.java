@@ -1191,7 +1191,7 @@ public final class KeuanganCariRVPBPJS extends javax.swing.JDialog {
                         Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 5 (Jasper)":
-                        Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
+                        StringBuilder iyemcetak = new StringBuilder();
                         row=tabMode.getRowCount();
                         ttlpiutang=0;ttliur=0;ttlsudahdibayar=0;ttlsisapiutang=0;ttlinacbg=0;total=0;rugi=0;lebih=0;
                         for(i=0;i<row;i++){
@@ -1209,23 +1209,37 @@ public final class KeuanganCariRVPBPJS extends javax.swing.JDialog {
                             total=total+sisapiutang;
                             rugi=rugi+Double.parseDouble(tabMode.getValueAt(i,12).toString());
                             lebih=lebih+Double.parseDouble(tabMode.getValueAt(i,13).toString());
-                            Sequel.menyimpan("temporary","'"+i+"','"+
-                                        tabMode.getValueAt(i,1).toString()+"','"+
-                                        tabMode.getValueAt(i,2).toString()+"','"+
-                                        tabMode.getValueAt(i,3).toString()+"','"+
-                                        tabMode.getValueAt(i,4).toString()+"','"+
-                                        Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,5).toString()))+"','"+
-                                        Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,6).toString()))+"','"+
-                                        Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,7).toString()))+"','"+
-                                        Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,8).toString()))+"','"+
-                                        Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,9).toString()))+"','"+
-                                        Valid.SetAngka(sisapiutang)+"','"+
-                                        Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,11).toString()))+"','"+
-                                        Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,12).toString()))+"','"+
-                                        Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,13).toString()))+"','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","RVP Piutang");
+                            iyemcetak.append("{").
+                                            append("\"temp1\":\"").append(Valid.teksJson(tabMode.getValueAt(i,1).toString())).append("\",").
+                                            append("\"temp2\":\"").append(Valid.teksJson(tabMode.getValueAt(i,2).toString())).append("\",").
+                                            append("\"temp3\":\"").append(Valid.teksJson(tabMode.getValueAt(i,3).toString())).append("\",").
+                                            append("\"temp4\":\"").append(Valid.teksJson(tabMode.getValueAt(i,4).toString())).append("\",").
+                                            append("\"temp5\":\"").append(Valid.teksJson(Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,5).toString())))).append("\",").
+                                            append("\"temp6\":\"").append(Valid.teksJson(Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,6).toString())))).append("\",").
+                                            append("\"temp7\":\"").append(Valid.teksJson(Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,7).toString())))).append("\",").
+                                            append("\"temp8\":\"").append(Valid.teksJson(Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,8).toString())))).append("\",").
+                                            append("\"temp9\":\"").append(Valid.teksJson(Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,9).toString())))).append("\",").
+                                            append("\"temp10\":\"").append(Valid.teksJson(Valid.SetAngka(sisapiutang))).append("\",").
+                                            append("\"temp11\":\"").append(Valid.teksJson(Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,11).toString())))).append("\",").
+                                            append("\"temp12\":\"").append(Valid.teksJson(Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,12).toString())))).append("\",").
+                                            append("\"temp13\":\"").append(Valid.teksJson(Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,13).toString())))).append("\"").
+                                        append("},");
                         }
-                        i++;
-                        Sequel.menyimpan("temporary","'"+i+"','Total :','','','','"+Valid.SetAngka(ttlpiutang)+"','"+Valid.SetAngka(ttliur)+"','"+Valid.SetAngka(ttlsudahdibayar)+"','"+Valid.SetAngka(ttlsisapiutang)+"','"+Valid.SetAngka(ttlinacbg)+"','"+Valid.SetAngka(total)+"','','"+Valid.SetAngka(rugi)+"','"+Valid.SetAngka(lebih)+"','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","RVP Piutang");
+                        iyemcetak.append("{").
+                                        append("\"temp1\":\"Total :\",").
+                                        append("\"temp2\":\"\",").
+                                        append("\"temp3\":\"\",").
+                                        append("\"temp4\":\"\",").
+                                        append("\"temp5\":\"").append(Valid.teksJson(Valid.SetAngka(ttlpiutang))).append("\",").
+                                        append("\"temp6\":\"").append(Valid.teksJson(Valid.SetAngka(ttliur))).append("\",").
+                                        append("\"temp7\":\"").append(Valid.teksJson(Valid.SetAngka(ttlsudahdibayar))).append("\",").
+                                        append("\"temp8\":\"").append(Valid.teksJson(Valid.SetAngka(ttlsisapiutang))).append("\",").
+                                        append("\"temp9\":\"").append(Valid.teksJson(Valid.SetAngka(ttlinacbg))).append("\",").
+                                        append("\"temp10\":\"").append(Valid.teksJson(Valid.SetAngka(total))).append("\",").
+                                        append("\"temp11\":\"\",").
+                                        append("\"temp12\":\"").append(Valid.teksJson(Valid.SetAngka(rugi))).append("\",").
+                                        append("\"temp13\":\"").append(Valid.teksJson(Valid.SetAngka(lebih))).append("\"").
+                                    append("},");
 
                         Map<String, Object> param = new HashMap<>();
                         param.put("namars",akses.getnamars());
@@ -1235,7 +1249,8 @@ public final class KeuanganCariRVPBPJS extends javax.swing.JDialog {
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
                         param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-                        Valid.MyReportqry("rptRVPPiutang2.jasper","report","::[ Data RVP Piutang BPJS ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
+                        Valid.MyReportjson("rptRVPPiutang2.jasper","report","::[ Data RVP Piutang BPJS ]::",iyemcetak,param);
+                        iyemcetak=null;
                         break;
                 }
             }catch(Exception e){

@@ -2119,32 +2119,33 @@ public final class UTDDonor extends javax.swing.JDialog {
                         Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 5 (Jasper)":
-                        Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
+                        StringBuilder iyemcetak = new StringBuilder();
                         jml=tabModeTranfusi.getRowCount();
                         for(i=0;i<jml;i++){  
-                            Sequel.menyimpan("temporary","'"+i+"','"+
-                                            tabModeTranfusi.getValueAt(i,0).toString()+"','"+
-                                            tabModeTranfusi.getValueAt(i,1).toString()+" "+tabModeTranfusi.getValueAt(i,2).toString()+"','"+
-                                            tabModeTranfusi.getValueAt(i,3).toString()+"','"+
-                                            tabModeTranfusi.getValueAt(i,4).toString()+"','"+
-                                            tabModeTranfusi.getValueAt(i,5).toString()+"','"+
-                                            tabModeTranfusi.getValueAt(i,6).toString()+"','"+
-                                            tabModeTranfusi.getValueAt(i,7).toString()+"','"+
-                                            tabModeTranfusi.getValueAt(i,8).toString()+"','"+
-                                            tabModeTranfusi.getValueAt(i,9).toString()+"','"+
-                                            tabModeTranfusi.getValueAt(i,10).toString()+"','"+
-                                            tabModeTranfusi.getValueAt(i,11).toString()+"','"+
-                                            tabModeTranfusi.getValueAt(i,12).toString()+"','"+
-                                            tabModeTranfusi.getValueAt(i,13).toString()+"','"+
-                                            tabModeTranfusi.getValueAt(i,14).toString()+"','"+
-                                            tabModeTranfusi.getValueAt(i,15).toString()+"','"+
-                                            tabModeTranfusi.getValueAt(i,16).toString()+"','"+
-                                            tabModeTranfusi.getValueAt(i,17).toString()+"','"+
-                                            tabModeTranfusi.getValueAt(i,18).toString()+"','"+
-                                            tabModeTranfusi.getValueAt(i,19).toString()+"','"+
-                                            tabModeTranfusi.getValueAt(i,20).toString()+"','"+
-                                            tabModeTranfusi.getValueAt(i,21).toString()+"','"+
-                                            tabModeTranfusi.getValueAt(i,22).toString()+"','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Transaksi Donor"); 
+                            iyemcetak.append("{").
+                                            append("\"temp1\":\"").append(Valid.teksJson(tabModeTranfusi.getValueAt(i,0).toString())).append("\",").
+                                            append("\"temp2\":\"").append(Valid.teksJson(tabModeTranfusi.getValueAt(i,1).toString()+" "+tabModeTranfusi.getValueAt(i,2).toString())).append("\",").
+                                            append("\"temp3\":\"").append(Valid.teksJson(tabModeTranfusi.getValueAt(i,3).toString())).append("\",").
+                                            append("\"temp4\":\"").append(Valid.teksJson(tabModeTranfusi.getValueAt(i,4).toString())).append("\",").
+                                            append("\"temp5\":\"").append(Valid.teksJson(tabModeTranfusi.getValueAt(i,5).toString())).append("\",").
+                                            append("\"temp6\":\"").append(Valid.teksJson(tabModeTranfusi.getValueAt(i,6).toString())).append("\",").
+                                            append("\"temp7\":\"").append(Valid.teksJson(tabModeTranfusi.getValueAt(i,7).toString())).append("\",").
+                                            append("\"temp8\":\"").append(Valid.teksJson(tabModeTranfusi.getValueAt(i,8).toString())).append("\",").
+                                            append("\"temp9\":\"").append(Valid.teksJson(tabModeTranfusi.getValueAt(i,9).toString())).append("\",").
+                                            append("\"temp10\":\"").append(Valid.teksJson(tabModeTranfusi.getValueAt(i,10).toString())).append("\",").
+                                            append("\"temp11\":\"").append(Valid.teksJson(tabModeTranfusi.getValueAt(i,11).toString())).append("\",").
+                                            append("\"temp12\":\"").append(Valid.teksJson(tabModeTranfusi.getValueAt(i,12).toString())).append("\",").
+                                            append("\"temp13\":\"").append(Valid.teksJson(tabModeTranfusi.getValueAt(i,13).toString())).append("\",").
+                                            append("\"temp14\":\"").append(Valid.teksJson(tabModeTranfusi.getValueAt(i,14).toString())).append("\",").
+                                            append("\"temp15\":\"").append(Valid.teksJson(tabModeTranfusi.getValueAt(i,15).toString())).append("\",").
+                                            append("\"temp16\":\"").append(Valid.teksJson(tabModeTranfusi.getValueAt(i,16).toString())).append("\",").
+                                            append("\"temp17\":\"").append(Valid.teksJson(tabModeTranfusi.getValueAt(i,17).toString())).append("\",").
+                                            append("\"temp18\":\"").append(Valid.teksJson(tabModeTranfusi.getValueAt(i,18).toString())).append("\",").
+                                            append("\"temp19\":\"").append(Valid.teksJson(tabModeTranfusi.getValueAt(i,19).toString())).append("\",").
+                                            append("\"temp20\":\"").append(Valid.teksJson(tabModeTranfusi.getValueAt(i,20).toString())).append("\",").
+                                            append("\"temp21\":\"").append(Valid.teksJson(tabModeTranfusi.getValueAt(i,21).toString())).append("\",").
+                                            append("\"temp22\":\"").append(Valid.teksJson(tabModeTranfusi.getValueAt(i,22).toString())).append("\"").
+                                        append("},");
                         }           
             
                         Map<String, Object> param = new HashMap<>();    
@@ -2155,7 +2156,8 @@ public final class UTDDonor extends javax.swing.JDialog {
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());   
                             param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
-                        Valid.MyReportqry("rptDonorDarah.jasper","report","::[ Data Donor Darah ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
+                        Valid.MyReportjson("rptDonorDarah.jasper","report","::[ Data Donor Darah ]::",iyemcetak,param);
+                        iyemcetak=null;
                         break;
                 }
             }catch(Exception e){

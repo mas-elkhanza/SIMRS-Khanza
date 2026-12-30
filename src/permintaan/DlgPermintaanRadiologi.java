@@ -1014,13 +1014,13 @@ private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                 Valid.textKosong(TCariPeriksa,"Data Permintaan");
             }else{
 
-                Sequel.queryu("delete from temporary_permintaan_radiologi");
+                StringBuilder iyemcetak = new StringBuilder();
                 for(i=0;i<tbPemeriksaan.getRowCount();i++){
                     if(tbPemeriksaan.getValueAt(i,0).toString().equals("true")){
-                        Sequel.menyimpan("temporary_permintaan_radiologi","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?",38,new String[]{
-                            "0",tbPemeriksaan.getValueAt(i,1).toString(),
-                            tbPemeriksaan.getValueAt(i,2).toString(),"","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""
-                        });
+                        iyemcetak.append("{").
+                                        append("\"temp1\":\"").append(Valid.teksJson(tbPemeriksaan.getValueAt(i,1).toString())).append("\",").
+                                        append("\"temp2\":\"").append(Valid.teksJson(tbPemeriksaan.getValueAt(i,2).toString())).append("\"").
+                                    append("},");
                     }
                 }
 
@@ -1051,7 +1051,8 @@ private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                 finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",KodePerujuk.getText());
                 param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+NmPerujuk.getText()+"\nID "+(finger.equals("")?KodePerujuk.getText():finger)+"\n"+Tanggal.getSelectedItem());
 
-                Valid.MyReport("rptPermintaanRadiologi.jasper","report","::[ Permintaan Radiologi ]::",param);
+                Valid.MyReportjson("rptPermintaanRadiologi.jasper","report","::[ Permintaan Radiologi ]::",iyemcetak,param);
+                iyemcetak=null;
                 ChkJln.setSelected(false);
             }
             this.setCursor(Cursor.getDefaultCursor());
@@ -1100,13 +1101,13 @@ private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
             }else{
                 if(akses.getkode().equals(KodePerujuk.getText())){
 
-                    Sequel.queryu("delete from temporary_permintaan_radiologi");
+                    StringBuilder iyemcetak = new StringBuilder();
                     for(i=0;i<tbPemeriksaan.getRowCount();i++){
                         if(tbPemeriksaan.getValueAt(i,0).toString().equals("true")){
-                            Sequel.menyimpan("temporary_permintaan_radiologi","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?",38,new String[]{
-                                "0",tbPemeriksaan.getValueAt(i,1).toString(),
-                                tbPemeriksaan.getValueAt(i,2).toString(),"","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""
-                            });
+                            iyemcetak.append("{").
+                                            append("\"temp1\":\"").append(Valid.teksJson(tbPemeriksaan.getValueAt(i,1).toString())).append("\",").
+                                            append("\"temp2\":\"").append(Valid.teksJson(tbPemeriksaan.getValueAt(i,2).toString())).append("\"").
+                                        append("},");
                         }
                     }
 
@@ -1133,7 +1134,7 @@ private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                     param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
                     param.put("finger","#1A");
 
-                    if(Valid.MyReportPDF2("rptPermintaanRadiologiTTE.jasper","report","::[ Permintaan Radiologi ]::",param)){
+                    if(Valid.MyReportjsonPDF2("rptPermintaanRadiologiTTE.jasper","report","::[ Permintaan Radiologi ]::",iyemcetak,param)){
                         File f = new File("./report/rptPermintaanRadiologiTTE.pdf");
                         try {
                             HttpPost post = new HttpPost(koneksiDB.URLAPISERTISIGN());
@@ -1174,6 +1175,7 @@ private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                             JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal : "+e);
                         }
                     }
+                    iyemcetak=null;
                     ChkJln.setSelected(false);
                 }else{
                     JOptionPane.showMessageDialog(null,"Hanya bisa ditandatangani oleh dokter yang bersangkutan..!!");
@@ -1251,13 +1253,13 @@ private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
             }else{
                 if(akses.getkode().equals(KodePerujuk.getText())){
 
-                    Sequel.queryu("delete from temporary_permintaan_radiologi");
+                    StringBuilder iyemcetak = new StringBuilder();
                     for(i=0;i<tbPemeriksaan.getRowCount();i++){
                         if(tbPemeriksaan.getValueAt(i,0).toString().equals("true")){
-                            Sequel.menyimpan("temporary_permintaan_radiologi","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?",38,new String[]{
-                                "0",tbPemeriksaan.getValueAt(i,1).toString(),
-                                tbPemeriksaan.getValueAt(i,2).toString(),"","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""
-                            });
+                            iyemcetak.append("{").
+                                            append("\"temp1\":\"").append(Valid.teksJson(tbPemeriksaan.getValueAt(i,1).toString())).append("\",").
+                                            append("\"temp2\":\"").append(Valid.teksJson(tbPemeriksaan.getValueAt(i,2).toString())).append("\"").
+                                        append("},");
                         }
                     }
 
@@ -1284,7 +1286,7 @@ private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                     param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
                     param.put("finger","#");
 
-                    if(Valid.MyReportPDF2("rptPermintaanRadiologiTTE.jasper","report","::[ Permintaan Radiologi ]::",param)){
+                    if(Valid.MyReportjsonPDF2("rptPermintaanRadiologiTTE.jasper","report","::[ Permintaan Radiologi ]::",iyemcetak,param)){
                         File f = new File("./report/rptPermintaanRadiologiTTE.pdf");
                         try {
                             HttpPost post = new HttpPost(koneksiDB.URLAKSESFILEESIGN());
@@ -1340,6 +1342,7 @@ private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                             JOptionPane.showMessageDialog(null,""+e);
                         }
                     }
+                    iyemcetak=null;
                     ChkJln.setSelected(false);
                 }
             }

@@ -4,10 +4,10 @@
     }
     
     function title(){
-            $judul ="Hasil USG SIMRS Khanza --)(*!!@#$%";
-            $judul = preg_replace("[^A-Za-z0-9_\-\./,|]"," ",$judul);
+            $judul ="Hasil Endoskopi Faring Laring SIMRS Khanza --)(*!!@#$%";
+            $judul = preg_replace("/[^A-Za-z0-9_\-\.\/,| ]/","",$judul);
             $judul = str_replace(array('.','-','/',',')," ",$judul);
-            $judul = trim($judul);
+            $judul = trim(preg_replace("/\s+/"," ",$judul));
             echo "$judul";	
     }
 

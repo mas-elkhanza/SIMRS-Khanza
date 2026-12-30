@@ -47,7 +47,9 @@ function kedip(element)
 function setDefault(element, msg)
 {
  	element.style.backgroundColor = '#EEEEEE';
- 	msg.innerHTML = "";
+ 	if(msg){
+ 		msg.innerHTML = "";
+ 	}
 }
 
 function validasiLogin()

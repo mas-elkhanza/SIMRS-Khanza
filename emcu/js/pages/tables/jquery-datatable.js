@@ -1,10 +1,10 @@
 $(function () {
-    $('.js-basic-example').DataTable({
+    $('.js-basic-example').filter(function () { return this.tHead; }).DataTable({
         responsive: true
     });
 
     //Exportable table
-    $('.js-exportable').DataTable({
+    $('.js-exportable').filter(function () { return this.tHead; }).DataTable({
         dom: 'Bfrtip',
         responsive: true,
         buttons: [

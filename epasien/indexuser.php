@@ -44,11 +44,11 @@
     <link rel="icon" href="favicon.ico" type="image/x-icon">
     <link href="css/style3.css" rel="stylesheet" type="text/css">
     <link href="css/style4.css" rel="stylesheet" type="text/css">
-    <link href="plugins/bootstrap/css/bootstrap.css" rel="stylesheet">
-    <link href="plugins/node-waves/waves.css" rel="stylesheet" />
-    <link href="plugins/animate-css/animate.css" rel="stylesheet" />
+    <link href="plugins/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="plugins/node-waves/waves.min.css" rel="stylesheet" />
+    <link href="plugins/animate-css/animate.min.css" rel="stylesheet" />
     <link href="plugins/jquery-datatable/skin/bootstrap/css/dataTables.bootstrap.css" rel="stylesheet">
-    <link href="plugins/bootstrap-select/css/bootstrap-select.css" rel="stylesheet" />
+    <link href="plugins/bootstrap-select/css/bootstrap-select.min.css" rel="stylesheet" />
     <link href="css/style2.css" rel="stylesheet">
     <link href="css/themes/all-themes.css" rel="stylesheet" />
     <script src="plugins/jquery/jquery.min.js"></script>
@@ -559,10 +559,10 @@
             <?php actionPages();?>
         </div>
     </section>
-    <script src="plugins/bootstrap/js/bootstrap.js"></script>
-    <script src="plugins/bootstrap-select/js/bootstrap-select.js"></script>
+    <script src="plugins/bootstrap/js/bootstrap.min.js"></script>
+    <script src="plugins/bootstrap-select/js/bootstrap-select.min.js"></script>
     <script src="plugins/jquery-slimscroll/jquery.slimscroll.js"></script>
-    <script src="plugins/node-waves/waves.js"></script>
+    <script src="plugins/node-waves/waves.min.js"></script>
     <script src="plugins/jquery-countto/jquery.countTo.js"></script>
     <script src="plugins/flot-charts/jquery.flot.js"></script>
     <script src="plugins/flot-charts/jquery.flot.resize.js"></script>
