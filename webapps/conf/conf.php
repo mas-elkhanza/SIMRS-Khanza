@@ -1258,6 +1258,9 @@
     
     function cekPassHybrid($nilai){
         $nilai=(string)$nilai;
+        // F-07 (#194): jalur kredensial polos via GET ditutup. Fallback ini
+        // hanya berlaku bila token iyemhybrid valid sudah membuka sesi
+        // ($GLOBALS["hybridsah"] dari bukaIyemHybrid() di awal conf.php).
         if((!empty($GLOBALS["hybridsah"]))&&hash_equals(PASHYBRIDWEB,$nilai)){
             return true;
         }
