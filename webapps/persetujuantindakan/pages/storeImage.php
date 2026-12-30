@@ -10,7 +10,7 @@
     if(!isset($_SESSION['ses_admin_persetujuantindakan'])){
         exit(header("Location:../index.php"));
     }
-    $nopernyataan           = validTeks4((isset($_POST["nopernyataan"])?$_POST["nopernyataan"]:""),20);
+    $nopernyataan           = validTeks4((isset($_SESSION["store_nopernyataan"])?$_SESSION["store_nopernyataan"]:""),20);
     $tindakan_konfirmasi          = "false";
     $diagnosa_konfirmasi          = "false";
     $indikasi_tindakan_konfirmasi = "false";
@@ -68,7 +68,7 @@
     $fileName       = namaFileAcak("jpeg");
     $file           = $folderPath . $fileName;
 
-    $urlLanjutkan = '../login2.php?iyem='.encrypt_decrypt('{"usere":"'.USERHYBRIDWEB.'","passwordte":"'.buatPassHybrid().'","nopernyataan":"'.$nopernyataan.'"}','e');
+    $urlLanjutkan = '../login2.php?iyemhybrid='.buatIyemHybrid('{"usere":"'.USERHYBRIDWEB.'","passwordte":"'.buatPassHybrid().'","nopernyataan":"'.$nopernyataan.'"}');
     $htmlHead = "<head><title>SIMKES Khanza</title><link rel='stylesheet' href='../css/bootstrap.min.css'/><style>#results { padding:0px; background:#EEFFEE; width:490; height:390 }</style></head>";
 
     try {

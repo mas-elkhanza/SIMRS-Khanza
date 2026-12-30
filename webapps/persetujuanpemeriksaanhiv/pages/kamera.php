@@ -13,6 +13,8 @@
     $hasil         = bukaquery2($_sql);
     while ($data = mysqli_fetch_array ($hasil)){
         $nopersetujuan = $data['no_persetujuan'];
+        $_SESSION["store_nopersetujuan"]=$nopersetujuan;
+        $_SESSION["store_norawat"]=$norawat;
         $norawat       = $data['no_rawat'];
     }
     

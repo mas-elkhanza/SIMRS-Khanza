@@ -74,10 +74,10 @@
     </div>
     <?php
         if(mysqli_num_rows($hasil)!=0) {
-            $iyemlaporan = encrypt_decrypt("{\"keyword\":\"".$keyword."\",\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".buatPassHybrid()."\"}","e");
+            $iyemlaporan = buatIyemHybrid("{\"keyword\":\"".$keyword."\",\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".buatPassHybrid()."\"}");
             echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                     <tr class='head'>
-                        <td><div align='left'>Data : $jumlah | <a target=_blank href=../penggajian/pages/bank/LaporanBank.php?iyem=".$iyemlaporan.">Laporan</a> | <a target=_blank href=../penggajian/pages/bank/LaporanBankExel.php?iyem=".$iyemlaporan.">Excel</a> |</div></td>                        
+                        <td><div align='left'>Data : $jumlah | <a target=_blank href=../penggajian/pages/bank/LaporanBank.php?iyemhybrid=".$iyemlaporan.">Laporan</a> | <a target=_blank href=../penggajian/pages/bank/LaporanBankExel.php?iyemhybrid=".$iyemlaporan.">Excel</a> |</div></td>                        
                     </tr>     
                  </table>");
         }

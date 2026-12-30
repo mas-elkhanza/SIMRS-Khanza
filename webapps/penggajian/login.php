@@ -17,7 +17,7 @@
             session_start();
             if(isset($_COOKIE[session_name()])&&($_COOKIE[session_name()]===session_id())){ session_regenerate_id(true); }
             $_SESSION['ses_admin_kepegawaian']="admin";
-            $_SESSION["level"]=encrypt_decrypt($level,"e");
+            $_SESSION["level"]=buatIyemHybrid($level);
             $url = "index.php?act=HomeAdmin";
         }elseif((USERHYBRIDWEB===$usere)&&(cekPassHybrid($passwordte))&&($level=="user")){
             ini_set("session.cookie_httponly","1");
@@ -29,7 +29,7 @@
             session_start();
             if(isset($_COOKIE[session_name()])&&($_COOKIE[session_name()]===session_id())){ session_regenerate_id(true); }
             $_SESSION['ses_admin_kepegawaian']="paijo";
-            $_SESSION["level"]=encrypt_decrypt($level,"e");
+            $_SESSION["level"]=buatIyemHybrid($level);
             $url = "index.php?act=HomeAdmin";
         }else{
             ini_set("session.cookie_httponly","1");

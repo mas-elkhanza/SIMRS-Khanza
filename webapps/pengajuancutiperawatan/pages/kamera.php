@@ -11,6 +11,8 @@
     while ($data = mysqli_fetch_array ($hasil)){
         $nopernyataan = $data['no_surat'];
         $norawat      = $data['no_rawat'];
+    $_SESSION["store_nopernyataan"]=$nopernyataan;
+    $_SESSION["store_norawat"]=$norawat;
     }
     
     $no_rkm_medis = "";

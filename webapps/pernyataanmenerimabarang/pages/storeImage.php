@@ -10,7 +10,7 @@
     if(!isset($_SESSION['ses_admin_pernyataanmenerimabarang'])){
         exit(header("Location:../index.php"));
     }
-    $nopernyataan = validTeks4((isset($_POST["nopernyataan"])?$_POST["nopernyataan"]:""),20);
+    $nopernyataan = validTeks4((isset($_SESSION["store_nopernyataan"])?$_SESSION["store_nopernyataan"]:""),20);
     $img            = isset($_POST["image"])?$_POST["image"]:"";
     $folderPath     = "upload/";
     $image_parts    = explode(";base64,", $img);
@@ -21,7 +21,7 @@
     $fileName       = namaFileAcak("jpeg");
     $file           = $folderPath . $fileName;
 
-    $urlKembali = '../login.php?iyem='.encrypt_decrypt('{"usere":"'.USERHYBRIDWEB.'","passwordte":"'.buatPassHybrid().'"}','e');
+    $urlKembali = '../login.php?iyemhybrid='.buatIyemHybrid('{"usere":"'.USERHYBRIDWEB.'","passwordte":"'.buatPassHybrid().'"}');
     $htmlHead   = "<head><title>SIMKES Khanza</title><link rel='stylesheet' href='../css/bootstrap.min.css'/><style>#results { padding:0px; background:#EEFFEE; width:490; height:390 }</style></head>";
 
     try {

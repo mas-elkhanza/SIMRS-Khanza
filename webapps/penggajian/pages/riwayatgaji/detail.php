@@ -251,7 +251,7 @@
                 $filehapus    = getOne("select riwayat_naik_gaji.berkas from riwayat_naik_gaji where $kondisihapus");
                 Hapus(" riwayat_naik_gaji ",$kondisihapus,"?act=InputRiwayatGaji&action=TAMBAH&id=$id");
                 if((!empty($filehapus))&&is_file($filehapus)){
-                    unlink($filehapus);
+                    hapusFileAman($filehapus);
                 }
             } catch(mysqli_sql_exception $e) {
                 echo "<b style='color:red'>Gagal menghapus</b>";

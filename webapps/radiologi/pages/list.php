@@ -129,7 +129,7 @@
                     $filehapus    = getOne("select gambar_radiologi.lokasi_gambar from gambar_radiologi where $kondisihapus");
                     Hapus(" gambar_radiologi ",$kondisihapus,"?act=List&action=TAMBAH&no_rawat=$no_rawat&tanggal=$tanggal&jam=$jam");
                     if((!empty($filehapus))&&is_file($filehapus)){
-                        unlink($filehapus);
+                        hapusFileAman($filehapus);
                     }
                 } catch(mysqli_sql_exception $e) {
                     echo "<b style='color:red'>Gagal menghapus</b>";

@@ -5,13 +5,24 @@
     require_once('../conf/conf.php');
 
     function getKey() {
-       $keyRS = "b90e2ce71f832a7254c378ddb415b14bd46c5dbf4ff0463f9deae30d3fe911e0";   
+       // F-14 (#194): kunci INA-CBG/e-Klaim per instalasi via env
+       // KHANZA_INACBG_KEY (hex 64 karakter = 32 byte). Tanpa env, gagal
+       // (fail-closed) - kunci lama di source publik dianggap bocor.
+       $keyRS = getenv("KHANZA_INACBG_KEY");
+       if(($keyRS===false)||(strlen((string)$keyRS)!==64)||(!ctype_xdigit((string)$keyRS))){
+           throw new RuntimeException("F-14: environment KHANZA_INACBG_KEY wajib diisi hex 64 karakter (kunci AES-256 per instalasi).");
+       }
        return $keyRS;
     }
 
     function getUrlWS() {
-        $UrlWS = "http://192.168.128.247/E-Klaim/ws.php";
-        return $UrlWS;
+        // F-14 (#194): URL WS e-Klaim per instalasi via env KHANZA_INACBG_URL,
+        // wajib https:// agar data klaim (PHI) tidak dikirim lewat HTTP polos.
+        $UrlWS = getenv("KHANZA_INACBG_URL");
+        if(($UrlWS===false)||(trim((string)$UrlWS)==="")||(strtolower(substr(trim((string)$UrlWS),0,8))!=="https://")){
+            throw new RuntimeException("F-14: environment KHANZA_INACBG_URL wajib diisi URL https:// ke WS e-Klaim.");
+        }
+        return trim($UrlWS);
     }
     
     function getKelasRS() {

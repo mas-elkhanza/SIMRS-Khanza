@@ -129,7 +129,7 @@
                     $filehapus    = getOne("select detail_periksa_labpa_gambar.photo from detail_periksa_labpa_gambar where $kondisihapus");
                     Hapus(" detail_periksa_labpa_gambar ",$kondisihapus,"?act=List&action=TAMBAH&no_rawat=$no_rawat&tanggal=$tanggal&jam=$jam&kd_jenis_prw=$kd_jenis_prw");
                     if((!empty($filehapus))&&is_file($filehapus)){
-                        unlink($filehapus);
+                        hapusFileAman($filehapus);
                     }
                 } catch(mysqli_sql_exception $e) {
                     echo "<b style='color:red'>Gagal menghapus</b>";

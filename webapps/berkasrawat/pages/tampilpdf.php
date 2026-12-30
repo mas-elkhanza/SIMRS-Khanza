@@ -22,10 +22,10 @@
 <body>
     <table width="100%" border="0" align="center" cellpadding="0" cellspacing="0" class="tbl_form">
     <?php
-        $norawat      = isset($_GET['iyem'])?trim($_GET['iyem']):NULL;
-        $norawat      = json_decode(encrypt_decrypt($norawat,"d"),true); 
+        $norawat      = isset($_GET['iyemhybrid'])?trim($_GET['iyemhybrid']):NULL;
+        $norawat      = bukaIyemHybrid((string)($norawat)); 
         $no_rawat     = validTeks4(isset($norawat["no_rawat"])?$norawat["no_rawat"]:"",20);
-        if (($no_rawat!="")&&isset($_SESSION['ses_vedika'])&&(getOne("select count(reg_periksa.no_rawat) from reg_periksa where reg_periksa.no_rawat='$no_rawat' and reg_periksa.kd_pj='".validTeks4(encrypt_decrypt($_SESSION["carabayar"],"d"),3)."'")>0)) {
+        if (($no_rawat!="")&&isset($_SESSION['ses_vedika'])&&(getOne("select count(reg_periksa.no_rawat) from reg_periksa where reg_periksa.no_rawat='$no_rawat' and reg_periksa.kd_pj='".validTeks4(bukaIyemHybrid((string)($_SESSION["carabayar"])),3)."'")>0)) {
             $_sql2 = "SELECT berkas_digital_perawatan.no_rawat,berkas_digital_perawatan.kode, 
                       master_berkas_digital.nama,berkas_digital_perawatan.lokasi_file 
                       from berkas_digital_perawatan inner join master_berkas_digital 

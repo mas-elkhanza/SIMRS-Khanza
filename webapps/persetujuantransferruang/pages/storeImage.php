@@ -10,7 +10,7 @@
     if(!isset($_SESSION['ses_admin_transferruang'])){
         exit(header("Location:../index.php"));
     }
-    $norawat       = validTeks4((isset($_POST["norawat"])?$_POST["norawat"]:""),20);
+    $norawat       = validTeks4((isset($_SESSION["store_norawat"])?$_SESSION["store_norawat"]:""),20);
     $tanggal_masuk = validTeks5((isset($_POST["tanggal_masuk"])?$_POST["tanggal_masuk"]:""),20);
     $img            = isset($_POST["image"])?$_POST["image"]:"";
     $folderPath     = "upload/";
@@ -22,7 +22,7 @@
     $fileName       = namaFileAcak("jpeg");
     $file           = $folderPath.$fileName;
 
-    $urlKembali = '../login.php?iyem='.encrypt_decrypt('{"usere":"'.USERHYBRIDWEB.'","passwordte":"'.buatPassHybrid().'"}','e');
+    $urlKembali = '../login.php?iyemhybrid='.buatIyemHybrid('{"usere":"'.USERHYBRIDWEB.'","passwordte":"'.buatPassHybrid().'"}');
     $htmlHead   = "<head><title>SIMKES Khanza</title><link rel='stylesheet' href='../css/bootstrap.min.css'/><style>#results { padding:0px; background:#EEFFEE; width:490; height:390 }</style></head>";
 
     try {

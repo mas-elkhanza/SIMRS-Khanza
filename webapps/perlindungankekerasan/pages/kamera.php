@@ -11,7 +11,9 @@
     $hasil         = bukaquery2($_sql);
     while ($data = mysqli_fetch_array($hasil)){
         $no_permintaan = isset($data['no_permintaan']) ? $data['no_permintaan'] : "";
+    $_SESSION["store_nopernyataan"]=$no_permintaan;
         $norawat      = isset($data['no_rawat']) ? $data['no_rawat'] : "";
+    $_SESSION["store_norawat"]=$norawat;
     }
     $no_rkm_medis = "";
     $nm_pasien    = "";

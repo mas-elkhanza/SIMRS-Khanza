@@ -123,7 +123,7 @@
                 $filehapus    = getOne("select surat_keluar.file_url from surat_keluar where $kondisihapus");
                 Hapus(" surat_keluar ",$kondisihapus,"?act=List2&tgl1=".validTeks(isset($_GET['tgl1'])?$_GET['tgl1']:"")."&tgl2=".validTeks(isset($_GET['tgl2'])?$_GET['tgl2']:"")."&ruang=".urlencode(validTeks(isset($_GET['ruang'])?$_GET['ruang']:""))."&sttssurat=".validTeks(isset($_GET['sttssurat'])?$_GET['sttssurat']:"")."&sttsbalas=".validTeks(isset($_GET['sttsbalas'])?$_GET['sttsbalas']:"")."&keyword=".validTeks(isset($_GET['keyword'])?$_GET['keyword']:""));
                 if((!empty($filehapus))&&is_file($filehapus)){
-                    unlink($filehapus);
+                    hapusFileAman($filehapus);
                 }
             } catch(mysqli_sql_exception $e) {
                 echo "<b style='color:red'>Gagal menghapus: ".$e->getMessage()."</b>";

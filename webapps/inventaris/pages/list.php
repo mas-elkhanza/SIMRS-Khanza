@@ -103,7 +103,7 @@
                     $filehapus    = getOne("select inventaris_gambar.photo from inventaris_gambar where $kondisihapus");
                     Hapus(" inventaris_gambar ",$kondisihapus,"?act=List&action=TAMBAH&no_inventaris=$no_inventaris");
                     if((!empty($filehapus))&&is_file($filehapus)){
-                        unlink($filehapus);
+                        hapusFileAman($filehapus);
                     }
                 } catch(mysqli_sql_exception $e) {
                     echo "<b style='color:red'>Gagal menghapus</b>";

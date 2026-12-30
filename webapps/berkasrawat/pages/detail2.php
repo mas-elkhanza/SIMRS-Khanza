@@ -11,8 +11,8 @@
             <?php
                 echo "";
                 $action       = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $norawat      = isset($_GET['iyem'])?trim($_GET['iyem']):NULL;
-                $norawat      = json_decode(encrypt_decrypt($norawat,"d"),true); 
+                $norawat      = isset($_GET['iyemhybrid'])?trim($_GET['iyemhybrid']):NULL;
+                $norawat      = bukaIyemHybrid((string)($norawat)); 
                 if (isset($norawat["no_rawat"])) {
                     $no_rawat = validTeks4($norawat["no_rawat"],20);
                 }else{
@@ -41,7 +41,7 @@
                 @$png_jawab    = $baris["png_jawab"];
 
                 $dokumen       = "";
-                $urlDetail     = "?act=Detail2&action=TAMBAH&iyem=".encrypt_decrypt("{\"no_rawat\":\"".validTeks($no_rawat)."\"}","e");
+                $urlDetail     = "?act=Detail2&action=TAMBAH&iyemhybrid=".buatIyemHybrid("{\"no_rawat\":\"".validTeks($no_rawat)."\"}");
 
                 echo "<input type=hidden name=no_rawat  value=$no_rawat>
                       <input type=hidden name=action value=$action>";
@@ -147,7 +147,7 @@
                       echo "<tr class='isi'>
                                 <td>
                                     <center>
-                                    <a href='?act=Detail2&action=HAPUS&iyem=".encrypt_decrypt("{\"no_rawat\":\"".$baris["no_rawat"]."\",\"kode\":\"".$baris["kode"]."\",\"lokasi_file\":\"".$baris["lokasi_file"]."\"}","e")."'>[hapus]</a>
+                                    <a href='?act=Detail2&action=HAPUS&iyemhybrid=".buatIyemHybrid("{\"no_rawat\":\"".$baris["no_rawat"]."\",\"kode\":\"".$baris["kode"]."\",\"lokasi_file\":\"".$baris["lokasi_file"]."\"}")."'>[hapus]</a>
                                    </center>
                                 </td>
                                 <td>".$baris["nama"]."</td>
@@ -172,7 +172,7 @@
                     $filehapus    = getOne("select berkas_digital_perawatan.lokasi_file from berkas_digital_perawatan where $kondisihapus");
                     Hapus(" berkas_digital_perawatan ",$kondisihapus,$urlDetail);
                     if((!empty($filehapus))&&is_file($filehapus)){
-                        unlink($filehapus);
+                        hapusFileAman($filehapus);
                     }
                 } catch(mysqli_sql_exception $e) {
                     echo "<b style='color:red'>Gagal menghapus</b>";

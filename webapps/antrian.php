@@ -35,8 +35,8 @@
 
 <div align="left">
      <?php
-        $token      = isset($_GET['iyem'])?trim($_GET['iyem']):NULL;
-        $token      = json_decode(encrypt_decrypt($token,"d"),true);
+        $token      = isset($_GET['iyemhybrid'])?trim($_GET['iyemhybrid']):NULL;
+        $token      = bukaIyemHybrid((string)($token));
         $kd_poli    = "";
         $kd_dokter  = "";
         if (isset($token["kd_poli"])) {
@@ -125,5 +125,5 @@
      <img src="ft-2.jpg" alt="bar-pic" width="100%" height="83">
 </body>
 <?php 
-  echo "<meta http-equiv='refresh' content='10;URL=?iyem=".encrypt_decrypt("{\"kd_poli\":\"".$kd_poli."\",\"kd_dokter\":\"".$kd_dokter."\"}","e")."'>";
+  echo "<meta http-equiv='refresh' content='10;URL=?iyemhybrid=".buatIyemHybrid("{\"kd_poli\":\"".$kd_poli."\",\"kd_dokter\":\"".$kd_dokter."\"}")."'>";
 ?>

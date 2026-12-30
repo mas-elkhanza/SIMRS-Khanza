@@ -2,8 +2,8 @@
     include_once "conf/command.php";
     require_once('../conf/conf.php');
     
-    $cari    = isset($_GET['iyem'])?trim($_GET['iyem']):NULL;
-    $cari    = json_decode(encrypt_decrypt($cari,"d"),true);
+    $cari    = isset($_GET['iyemhybrid'])?trim($_GET['iyemhybrid']):NULL;
+    $cari    = bukaIyemHybrid((string)($cari));
     $url     = "index.php?act=Home";
     if (isset($cari["usere"])) {
         if(($cari["usere"]===USERHYBRIDWEB)&&cekPassHybrid($cari["passwordte"])){

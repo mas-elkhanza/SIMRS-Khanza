@@ -1,4 +1,10 @@
 Options -Indexes
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteCond %{REQUEST_URI} !/(index|service)\.php$
+RewriteRule ^(.+)$ index.php?f=$1 [B,L,QSA]
+</IfModule>
 <FilesMatch "(?i)\.(php[0-9]?|phtml|phar|pht|phps|cgi|pl|py|sh|shtml|html?|svg|js)$">
     Require all denied
 </FilesMatch>

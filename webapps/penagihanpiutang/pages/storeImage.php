@@ -20,7 +20,7 @@
     }
     $fileName       = namaFileAcak("jpeg");
     $file           = $folderPath . $fileName;
-    $notagihan      = validTeks((isset($_POST['notagihan'])?$_POST['notagihan']:(isset($_SESSION['notagihan'])?$_SESSION['notagihan']:"")));
+    $notagihan      = validTeks((isset($_SESSION['notagihan'])?$_SESSION['notagihan']:""));
     $datalama       = mysqli_fetch_array(bukaquery("select bukti_penagihan_piutang.photo from bukti_penagihan_piutang where bukti_penagihan_piutang.no_tagihan='$notagihan'"));
     if(!$datalama){
         exit("<center><br><br><font face='tahoma' size='4' color='#545454'>Data tidak ditemukan, silahkan ulangi ..!!</font></center>");

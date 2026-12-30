@@ -16,10 +16,24 @@ import org.apache.commons.codec.binary.Base64;
  * @author khanzamedia
  */
 public class EnkripsiAES {
-    private static String key = "Bar12345Bar12345"; // 128 bit key
-    private static String initVector = "sayangsamakhanza"; // 16 bytes IV
-        
+    // F-04 (#194): kunci/IV tidak lagi hardcoded di source publik.
+    // Isi per instalasi lewat environment variable:
+    //   KHANZA_AES_KEY  (tepat 16 karakter untuk AES-128)
+    //   KHANZA_AES_IV   (tepat 16 karakter)
+    // Tanpa env, enkripsi/dekripsi gagal (fail-closed) — tidak ada
+    // kunci default yang dapat dipakai untuk membuka database.xml.
+    private static String kunciEnv(String namaEnv) {
+        String nilai = System.getenv(namaEnv);
+        if (nilai == null || nilai.length() != 16) {
+            throw new IllegalStateException("[SIMRS Khanza] F-04: environment " + namaEnv
+                    + " wajib diisi tepat 16 karakter (kunci/IV AES-128 per instalasi).");
+        }
+        return nilai;
+    }
+
     public static String decrypt(String encrypted) {
+        String key = kunciEnv("KHANZA_AES_KEY");
+        String initVector = kunciEnv("KHANZA_AES_IV");
         try {
             IvParameterSpec iv = new IvParameterSpec(initVector.getBytes("UTF-8"));
             SecretKeySpec skeySpec = new SecretKeySpec(key.getBytes("UTF-8"), "AES");
@@ -38,6 +52,8 @@ public class EnkripsiAES {
     }
     
     public static String encrypt(String value) {
+        String key = kunciEnv("KHANZA_AES_KEY");
+        String initVector = kunciEnv("KHANZA_AES_IV");
         try {
             IvParameterSpec iv = new IvParameterSpec(initVector.getBytes("UTF-8"));
             SecretKeySpec skeySpec = new SecretKeySpec(key.getBytes("UTF-8"), "AES");

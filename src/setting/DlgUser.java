@@ -12,6 +12,8 @@
 
 
 package setting;
+
+import fungsi.PasswordHash;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
@@ -2150,7 +2152,7 @@ public class DlgUser extends javax.swing.JDialog {
         }else if(TPass.getText().trim().equals("")){
             Valid.textKosong(TPass,"Password");
         }else{
-            if(Sequel.menyimpantf("user","AES_ENCRYPT('"+TKd.getText()+"','nur'),AES_ENCRYPT('"+TPass.getText()+"','windi'),'false','false','false','false','false','false','false','false',"+
+            if(Sequel.menyimpantf("user","AES_ENCRYPT('"+TKd.getText()+"','nur'),'"+PasswordHash.hash(TPass.getText())+"','false','false','false','false','false','false','false','false',"+
                     "'false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false',"+
                     "'false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false',"+
                     "'false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false',"+
@@ -2264,7 +2266,7 @@ public class DlgUser extends javax.swing.JDialog {
             if(i!= -1){
                 if(Sequel.mengedittf("user","id_user=AES_ENCRYPT('"+tbUser.getValueAt(i,0).toString()+"','nur')",
                     "id_user=AES_ENCRYPT('"+TKd.getText()+"','nur'),"+
-                    "password=AES_ENCRYPT('"+TPass.getText()+"','windi'),"+
+                    "password='"+PasswordHash.hash(TPass.getText())+"',"+
                     "penyakit='"+tbUser.getValueAt(i,4).toString()+"', "+
                     "obat_penyakit='"+tbUser.getValueAt(i,5).toString()+"',"+
                     "dokter='"+tbUser.getValueAt(i,6).toString()+"',"+
@@ -3828,7 +3830,7 @@ private void BtnPrintKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                                 if(i!= -1){
                                     Sequel.mengedit("user","id_user=AES_ENCRYPT('"+tbUser.getValueAt(i,0).toString()+"','nur')",
                                         "id_user=AES_ENCRYPT('"+TKd.getText()+"','nur'),"+
-                                        "password=AES_ENCRYPT('"+TPass.getText()+"','windi'),"+
+                                        "password='"+PasswordHash.hash(TPass.getText())+"',"+
                                         "penyakit='"+tbUser.getValueAt(barisdicopy,4).toString()+"', "+
                                         "obat_penyakit='"+tbUser.getValueAt(barisdicopy,5).toString()+"',"+
                                         "dokter='"+tbUser.getValueAt(barisdicopy,6).toString()+"',"+
@@ -5207,7 +5209,7 @@ private void BtnPrintKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                     @Override
                     protected Void doInBackground() throws Exception {
                         ps=koneksi.prepareStatement(
-                            "select AES_DECRYPT(user.id_user,'nur'),AES_DECRYPT(user.password,'windi'),user.penyakit,user.obat_penyakit,user.dokter,"+
+                            "select AES_DECRYPT(user.id_user,'nur'),'********PBKDF2********',user.penyakit,user.obat_penyakit,user.dokter,"+
                             "user.jadwal_praktek,user.petugas,user.pasien,user.registrasi,user.tindakan_ralan,user.kamar_inap,user.tindakan_ranap,user.operasi,"+
                             "user.rujukan_keluar,user.rujukan_masuk,user.beri_obat,user.resep_pulang,user.pasien_meninggal,user.diet_pasien,user.kelahiran_bayi,"+
                             "user.periksa_lab,user.periksa_radiologi,user.kasir_ralan,user.deposit_pasien,user.piutang_pasien,user.peminjaman_berkas,user.barcode,"+
