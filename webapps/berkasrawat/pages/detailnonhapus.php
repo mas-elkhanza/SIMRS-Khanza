@@ -11,8 +11,8 @@
             <?php
                 echo "";
                 $action       = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $norawat      = isset($_GET['iyem'])?trim($_GET['iyem']):NULL;
-                $norawat      = json_decode(encrypt_decrypt($norawat,"d"),true); 
+                $norawat      = isset($_GET['iyemhybrid'])?trim($_GET['iyemhybrid']):NULL;
+                $norawat      = bukaIyemHybrid((string)($norawat)); 
                 if (isset($norawat["no_rawat"])) {
                     $no_rawat = validTeks4($norawat["no_rawat"],20);
                 }else{
@@ -41,7 +41,7 @@
                 @$png_jawab    = $baris["png_jawab"];
 
                 $dokumen       = "";
-                $urlDetail     = "?act=DetailNonHapus&action=TAMBAH&iyem=".encrypt_decrypt("{\"no_rawat\":\"".validTeks($no_rawat)."\"}","e");
+                $urlDetail     = "?act=DetailNonHapus&action=TAMBAH&iyemhybrid=".buatIyemHybrid("{\"no_rawat\":\"".validTeks($no_rawat)."\"}");
 
                 echo "<input type=hidden name=no_rawat value=$no_rawat>
                       <input type=hidden name=action value=$action>";

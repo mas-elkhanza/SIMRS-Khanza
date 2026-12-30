@@ -4,8 +4,8 @@
     }
 
     $nopernyataan="";
-    $cari    = isset($_GET['iyem'])?trim($_GET['iyem']):NULL;
-    $cari    = json_decode(encrypt_decrypt($cari,"d"),true);
+    $cari    = isset($_GET['iyemhybrid'])?trim($_GET['iyemhybrid']):NULL;
+    $cari    = bukaIyemHybrid((string)($cari));
     if (isset($cari["usere"])) {
         if(($cari["usere"]===USERHYBRIDWEB)&&cekPassHybrid($cari["passwordte"])){
             $nopernyataan=validTeks4((isset($cari['nopernyataan'])?$cari['nopernyataan']:""),20);

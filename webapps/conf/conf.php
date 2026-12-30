@@ -1178,6 +1178,8 @@
         return $errors;
     }
     
+    // F-02 (#194): DEPRECATED untuk token login. Kunci statis publik -> token bisa
+    // dipalsukan siapa pun. Gunakan buatIyemHybrid()/bukaIyemHybrid() untuk token sesi.
     function encrypt_decrypt($string,$action){
         $secret_key     = 'Bar12345Bar12345'; 
         $secret_iv      = 'sayangsamakhanza';
@@ -1245,6 +1247,22 @@
         }
         unset($isi["waktu"]);
         return $isi;
+    }
+    
+    function buatIyemHybrid($data,$lama=43200){
+        // F-02 (#194): pasangan buatIyemHybrid untuk bukaIyemHybrid().
+        // Enkripsi AES-256-CBC (kunci per-instalasi via kunciHybridWeb) + HMAC-SHA256,
+        // IV acak per token, masa berlaku diverifikasi bukaIyemHybrid().
+        if(is_string($data)){ $data=json_decode($data,true); }
+        if(!is_array($data)){ return ""; }
+        $sekarang=waktuHybridWeb();
+        if($sekarang<=0){ return ""; }
+        $data["waktu"]=$sekarang+$lama;
+        $iv=random_bytes(16);
+        $cipher=openssl_encrypt((string)json_encode($data),"AES-256-CBC",kunciHybridWeb("enkripsi"),OPENSSL_RAW_DATA,$iv);
+        if($cipher===false){ return ""; }
+        $data64=rtrim(strtr(base64_encode($iv.$cipher),"+/","-_"),"=");
+        return $data64.".".hash_hmac("sha256","iyem|".$data64,kunciHybridWeb("tanda"));
     }
     
     function buatPassHybrid($lama=43200){

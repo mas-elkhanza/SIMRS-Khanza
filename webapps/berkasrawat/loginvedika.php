@@ -23,7 +23,7 @@
         if($baris = mysqli_fetch_array($hasil)) {
             if(isset($_COOKIE[session_name()])&&($_COOKIE[session_name()]===session_id())){ session_regenerate_id(true); }
             $_SESSION["ses_vedika"]="admin";
-            $_SESSION["carabayar"]=encrypt_decrypt($baris[0],"e");
+            $_SESSION["carabayar"]=buatIyemHybrid($baris[0]);
             header("Location:index.php?act=ListVedika");
         }else{
             $_SESSION["ses_vedika"]=null;

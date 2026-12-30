@@ -756,19 +756,19 @@
             </form>
        <?php
             if(mysqli_num_rows($hasil)!=0) {
-                $iyemlaporan = encrypt_decrypt("{\"keyword\":\"".$keyword."\",\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".buatPassHybrid()."\"}","e");
-                echo("Data : $jumlah <a target=_blank href=../lampiran/LaporanLampiran.php?iyem=".$iyemlaporan.">| Laporan1 </a>
-                      <a target=_blank href=../lampiran/LaporanLampiran2.php?iyem=".$iyemlaporan.">| Laporan2 </a>
-                      <a target=_blank href=../lampiran/LaporanLampiran3.php?iyem=".$iyemlaporan.">| Laporan3 </a>
-                      <a target=_blank href=../lampiran/LaporanLampiran4.php?iyem=".$iyemlaporan.">| Laporan4 </a>
-                      <a target=_blank href=../lampiran/LaporanLampiran5.php?iyem=".$iyemlaporan.">| Laporan5 </a>
-                      <a target=_blank href=../lampiran/LaporanTransfer.php?iyem=".$iyemlaporan.">| Transfer1 </a>
-                      <a target=_blank href=../lampiran/LaporanTransfer2.php?iyem=".$iyemlaporan.">| Transfer2 </a>
-                      <a target=_blank href=../lampiran/LaporanCash.php?iyem=".$iyemlaporan.">| Casdiv </a>
-                      <a target=_blank href=../lampiran/LaporanCash2.php?iyem=".$iyemlaporan.">| Cash2 </a>
-                      <a target=_blank href=../lampiran/LaporanTHR.php?iyem=".$iyemlaporan.">| Laporan THR </a>
-                      <a target=_blank href=../lampiran/LaporanTHR2.php?iyem=".$iyemlaporan.">| Laporan THR2 </a>
-                      <a target=_blank href=../lampiran/LaporanTHR3.php?iyem=".$iyemlaporan.">| Laporan THR3 </a>");
+                $iyemlaporan = buatIyemHybrid("{\"keyword\":\"".$keyword."\",\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".buatPassHybrid()."\"}");
+                echo("Data : $jumlah <a target=_blank href=../lampiran/LaporanLampiran.php?iyemhybrid=".$iyemlaporan.">| Laporan1 </a>
+                      <a target=_blank href=../lampiran/LaporanLampiran2.php?iyemhybrid=".$iyemlaporan.">| Laporan2 </a>
+                      <a target=_blank href=../lampiran/LaporanLampiran3.php?iyemhybrid=".$iyemlaporan.">| Laporan3 </a>
+                      <a target=_blank href=../lampiran/LaporanLampiran4.php?iyemhybrid=".$iyemlaporan.">| Laporan4 </a>
+                      <a target=_blank href=../lampiran/LaporanLampiran5.php?iyemhybrid=".$iyemlaporan.">| Laporan5 </a>
+                      <a target=_blank href=../lampiran/LaporanTransfer.php?iyemhybrid=".$iyemlaporan.">| Transfer1 </a>
+                      <a target=_blank href=../lampiran/LaporanTransfer2.php?iyemhybrid=".$iyemlaporan.">| Transfer2 </a>
+                      <a target=_blank href=../lampiran/LaporanCash.php?iyemhybrid=".$iyemlaporan.">| Casdiv </a>
+                      <a target=_blank href=../lampiran/LaporanCash2.php?iyemhybrid=".$iyemlaporan.">| Cash2 </a>
+                      <a target=_blank href=../lampiran/LaporanTHR.php?iyemhybrid=".$iyemlaporan.">| Laporan THR </a>
+                      <a target=_blank href=../lampiran/LaporanTHR2.php?iyemhybrid=".$iyemlaporan.">| Laporan THR2 </a>
+                      <a target=_blank href=../lampiran/LaporanTHR3.php?iyemhybrid=".$iyemlaporan.">| Laporan THR3 </a>");
              }
        ?>
     </div>

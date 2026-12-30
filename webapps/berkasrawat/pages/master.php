@@ -9,8 +9,8 @@
             <?php
                 echo "";
                 $action  = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $kode    = isset($_GET['iyem'])?trim($_GET['iyem']):NULL;
-                $kode    = json_decode(encrypt_decrypt($kode,"d"),true); 
+                $kode    = isset($_GET['iyemhybrid'])?trim($_GET['iyemhybrid']):NULL;
+                $kode    = bukaIyemHybrid((string)($kode)); 
                 if (isset($kode["kode"])) {
                     $kode = validTeks4($kode["kode"],10);
                 }else{
@@ -84,7 +84,7 @@
                       echo "<tr class='isi'>
                                 <td width='70'>
                                     <center>
-                                    <a href=?act=MasterBerkas&action=HAPUS&iyem=".encrypt_decrypt("{\"kode\":\"".$baris[0]."\"}","e").">[hapus]</a>
+                                    <a href=?act=MasterBerkas&action=HAPUS&iyemhybrid=".buatIyemHybrid("{\"kode\":\"".$baris[0]."\"}").">[hapus]</a>
                                     </center>
                                 </td>
                                 <td>$baris[0]</td>

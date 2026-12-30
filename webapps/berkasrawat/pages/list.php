@@ -12,8 +12,8 @@
 	<form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
         <?php
             $action = validTeks(isset($_GET['action'])?$_GET['action']:NULL);
-            $cari   = isset($_GET['iyem'])?trim($_GET['iyem']):NULL;
-            $cari   = json_decode(encrypt_decrypt($cari,"d"),true); 
+            $cari   = isset($_GET['iyemhybrid'])?trim($_GET['iyemhybrid']):NULL;
+            $cari   = bukaIyemHybrid((string)($cari)); 
             $tahunawal      = "";
             $bulanawal      = "";
             $tanggalawal    = "";
@@ -119,11 +119,11 @@
                         echo "<tr class='isi'>
                                <td valign='midle'>
                                     <center>
-                                        <a href=?act=Detail&action=TAMBAH&iyem=".encrypt_decrypt("{\"no_rawat\":\"".$baris["no_rawat"]."\"}","e").">[Detail Berkas]</a>
+                                        <a href=?act=Detail&action=TAMBAH&iyemhybrid=".buatIyemHybrid("{\"no_rawat\":\"".$baris["no_rawat"]."\"}").">[Detail Berkas]</a>
                                     </center>
                                     <br>
                                     <center>
-                                        <a href=?act=List&iyem=".encrypt_decrypt("{\"keyword\":\"".str_replace(" ","_",$keyword)."\",\"carabayar\":\"".str_replace(" ","_",$carabayar)."\",\"poli\":\"".str_replace(" ","_",$poli)."\",\"tahunawal\":\"".$tahunawal."\",\"bulanawal\":\"".$bulanawal."\",\"tanggalawal\":\"".$tanggalawal."\",\"tahunakhir\":\"".$tahunakhir."\",\"bulanakhir\":\"".$bulanakhir."\",\"tanggalakhir\":\"".$tanggalakhir."\",\"no_rawat\":\"".$baris["no_rawat"]."\"}","e")."&action=GABUNG>[Gabung PDF]</a>
+                                        <a href=?act=List&iyemhybrid=".buatIyemHybrid("{\"keyword\":\"".str_replace(" ","_",$keyword)."\",\"carabayar\":\"".str_replace(" ","_",$carabayar)."\",\"poli\":\"".str_replace(" ","_",$poli)."\",\"tahunawal\":\"".$tahunawal."\",\"bulanawal\":\"".$bulanawal."\",\"tanggalawal\":\"".$tanggalawal."\",\"tahunakhir\":\"".$tahunakhir."\",\"bulanakhir\":\"".$bulanakhir."\",\"tanggalakhir\":\"".$tanggalakhir."\",\"no_rawat\":\"".$baris["no_rawat"]."\"}")."&action=GABUNG>[Gabung PDF]</a>
                                     </center>
                                </td>
                                <td bgcolor='#FF0040' valign='top'>
@@ -194,7 +194,7 @@
             try {
                 HapusAll("temppanggilnorawat");
                 Tambah3(" temppanggilnorawat "," '$no_rawat'");
-                echo "<meta http-equiv='refresh' content='1;URL=?act=List&iyem=".encrypt_decrypt("{\"keyword\":\"".str_replace(" ","_",$keyword)."\",\"carabayar\":\"".str_replace(" ","_",$carabayar)."\",\"poli\":\"".str_replace(" ","_",$poli)."\",\"tahunawal\":\"".$tahunawal."\",\"bulanawal\":\"".$bulanawal."\",\"tanggalawal\":\"".$tanggalawal."\",\"tahunakhir\":\"".$tahunakhir."\",\"bulanakhir\":\"".$bulanakhir."\",\"tanggalakhir\":\"".$tanggalakhir."\"}","e")."&action=no'>";
+                echo "<meta http-equiv='refresh' content='1;URL=?act=List&iyemhybrid=".buatIyemHybrid("{\"keyword\":\"".str_replace(" ","_",$keyword)."\",\"carabayar\":\"".str_replace(" ","_",$carabayar)."\",\"poli\":\"".str_replace(" ","_",$poli)."\",\"tahunawal\":\"".$tahunawal."\",\"bulanawal\":\"".$bulanawal."\",\"tanggalawal\":\"".$tanggalawal."\",\"tahunakhir\":\"".$tahunakhir."\",\"bulanakhir\":\"".$bulanakhir."\",\"tanggalakhir\":\"".$tanggalakhir."\"}")."&action=no'>";
             } catch(mysqli_sql_exception $e) {
                 if($e->getCode()==1062)
                     echo "<b style='color:red'>Data sudah ada..!!!</b>";
