@@ -10,7 +10,7 @@
     if(!isset($_SESSION['ses_admin_layananprogramkfr'])){
         exit(header("Location:../index.php"));
     }
-    $norawat = validTeks4((isset($_POST["norawat"])?$_POST["norawat"]:""),20);
+    $norawat = validTeks4((isset($_SESSION["store_norawat"])?$_SESSION["store_norawat"]:""),20);
     $img            = isset($_POST["image"])?$_POST["image"]:"";
     $folderPath     = "upload/";
     $image_parts    = explode(";base64,", $img);

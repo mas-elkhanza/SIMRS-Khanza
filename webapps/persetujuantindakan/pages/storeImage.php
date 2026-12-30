@@ -10,7 +10,7 @@
     if(!isset($_SESSION['ses_admin_persetujuantindakan'])){
         exit(header("Location:../index.php"));
     }
-    $nopernyataan           = validTeks4((isset($_POST["nopernyataan"])?$_POST["nopernyataan"]:""),20);
+    $nopernyataan           = validTeks4((isset($_SESSION["store_nopernyataan"])?$_SESSION["store_nopernyataan"]:""),20);
     $tindakan_konfirmasi          = "false";
     $diagnosa_konfirmasi          = "false";
     $indikasi_tindakan_konfirmasi = "false";
