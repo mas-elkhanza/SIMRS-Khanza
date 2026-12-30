@@ -16,14 +16,15 @@
     // F-01 (#194): kredensial hybrid-web TIDAK boleh hardcoded di source publik.
     // Isi lewat environment variable per instalasi:
     //   KHANZA_HYBRID_USER dan KHANZA_HYBRID_PASS
-    // Fallback ke nilai legacy hanya agar instalasi lama tetap berjalan selama
-    // masa transisi; WAJIB diganti dengan env sebelum produksi.
+    // Tanpa env, autentikasi hybrid-web dinonaktifkan (fail-closed): nilai
+    // acak per request dipakai sehingga tidak ada kredensial default yang
+    // dapat diprediksi/dipakai penyerang.
     $__userHybridEnv = getenv('KHANZA_HYBRID_USER');
     $__passHybridEnv = getenv('KHANZA_HYBRID_PASS');
-    if(($__userHybridEnv===false||$__userHybridEnv==='')||($__passHybridEnv===false||$__passHybridEnv==='')){
-        error_log('[SIMRS Khanza] PERINGATAN F-01: KHANZA_HYBRID_USER/KHANZA_HYBRID_PASS belum diset, memakai kredensial legacy hardcoded. Segera atur env per instalasi.');
-        $__userHybridEnv = ($__userHybridEnv===false||$__userHybridEnv==='') ? 'yanghack' : $__userHybridEnv;
-        $__passHybridEnv = ($__passHybridEnv===false||$__passHybridEnv==='') ? 'sialselamanya' : $__passHybridEnv;
+    if(($__userHybridEnv===false||trim($__userHybridEnv)==='')||($__passHybridEnv===false||trim($__passHybridEnv)==='')){
+        error_log('[SIMRS Khanza] F-01: KHANZA_HYBRID_USER/KHANZA_HYBRID_PASS belum diset; autentikasi hybrid-web dinonaktifkan (fail-closed).');
+        $__userHybridEnv = 'nonaktif-'.bin2hex(random_bytes(16));
+        $__passHybridEnv = 'nonaktif-'.bin2hex(random_bytes(16));
     }
     define('USERHYBRIDWEB', $__userHybridEnv);
     define('PASHYBRIDWEB', $__passHybridEnv);
