@@ -13,7 +13,7 @@
     <?php
         $usere      = isset($_GET['usere'])?trim($_GET['usere']):NULL;
         $passwordte = isset($_GET['passwordte'])?trim($_GET['passwordte']):NULL;
-        if((USERHYBRIDWEB===$usere)&&(cekPassHybrid($passwordte))){
+        if(cekAksesHybridSah($usere,$passwordte)){
             $petugas = validTeks4(str_replace("_"," ",(isset($_GET['petugas'])?$_GET['petugas']:"")),20); 
             $nonota  = validTeks4(str_replace("_"," ",(isset($_GET['nonota'])?$_GET['nonota']:"")),20); 
             $nonota2 = str_replace(": ","",(string)getOne("select temp2 from temporary_bayar_ranap where temp1='No.Nota'"));

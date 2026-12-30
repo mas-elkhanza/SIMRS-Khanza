@@ -13,7 +13,7 @@
             reportsqlinjection();  
             $usere      = isset($_GET['usere'])?trim($_GET['usere']):NULL;
             $passwordte = isset($_GET['passwordte'])?trim($_GET['passwordte']):NULL;
-            if((USERHYBRIDWEB===$usere)&&(cekPassHybrid($passwordte))){
+            if(cekAksesHybridSah($usere,$passwordte)){
                 $KdKategori =validTeks4((isset($_GET['kode'])?$_GET['kode']:""),20); 
                 $petugas    =validTeks4((isset($_GET['petugas'])?$_GET['petugas']:""),50); 
                 $tanggal    =validTeks4((isset($_GET['Tanggal'])?$_GET['Tanggal']:""),20); 

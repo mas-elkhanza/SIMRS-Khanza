@@ -1256,6 +1256,15 @@
         return $berlaku.".".hash_hmac("sha256","token|".$berlaku,kunciHybridWeb("tanda"));
     }
     
+    // F-07 (#194): billing hanya menerima permintaan yang membawa token
+    // iyemhybrid sah (semua parameter, termasuk nomor nota, ikut ditandatangani
+    // dan dienkripsi). Kredensial/token mentah via GET ditolak.
+    function cekAksesHybridSah($usere,$passwordte){
+        return (!empty($GLOBALS["hybridsah"]))
+            && (USERHYBRIDWEB===$usere)
+            && hash_equals(PASHYBRIDWEB,(string)$passwordte);
+    }
+
     function cekPassHybrid($nilai){
         $nilai=(string)$nilai;
         // F-07 (#194): jalur kredensial polos via GET ditutup. Fallback ini
