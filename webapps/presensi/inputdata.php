@@ -128,7 +128,7 @@
                                     if(TIME_TO_SEC(now())-TIME_TO_SEC($jam)>($toleransi*60),SEC_TO_TIME(TIME_TO_SEC(now())-TIME_TO_SEC($jam)),''),'','$file'", 
                                     " Presensi Masuk jam $jam_masuk ".getOne("select if(TIME_TO_SEC(now())-TIME_TO_SEC($jam)>($toleransi*60),concat('Keterlambatan ',SEC_TO_TIME(TIME_TO_SEC(now())-TIME_TO_SEC($jam))),'')"));
                                 }catch(mysqli_sql_exception $e){
-                                    @unlink($file);
+                                    @hapusFileAman($file);
                                     echo "<font size='9'>Presensi masuk gagal disimpan, silahkan ulangi</font>";
                                 }
                                 echo"<html><head><title></title><meta http-equiv='refresh' content='3;URL=?page=Input'></head><body></body></html>";
@@ -173,7 +173,7 @@
                             }catch(mysqli_sql_exception $e){
                                 $simpanpulang = ($e->getCode()==1062);
                                 if($file!=$fotomasuk){
-                                    @unlink($file);
+                                    @hapusFileAman($file);
                                 }
                                 if(!$simpanpulang){
                                     echo "<font size='9'>Presensi pulang gagal disimpan, silahkan ulangi</font>";

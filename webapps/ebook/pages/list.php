@@ -328,7 +328,7 @@
                 $filehapus    = getOne("select perpustakaan_ebook.berkas from perpustakaan_ebook where $kondisihapus");
                 Hapus(" perpustakaan_ebook ",$kondisihapus,"?act=List&action=TAMBAH");
                 if((!empty($filehapus))&&is_file($filehapus)){
-                    unlink($filehapus);
+                    hapusFileAman($filehapus);
                 }
             } catch(mysqli_sql_exception $e) {
                 echo "<b style='color:red'>Gagal menghapus</b>";

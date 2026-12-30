@@ -201,7 +201,7 @@
                     $filehapus    = getOne("select berkas_digital_perawatan.lokasi_file from berkas_digital_perawatan where $kondisihapus");
                     Hapus(" berkas_digital_perawatan ",$kondisihapus,$urlDetail);
                     if((!empty($filehapus))&&is_file($filehapus)){
-                        unlink($filehapus);
+                        hapusFileAman($filehapus);
                     }
                 } catch(mysqli_sql_exception $e) {
                     echo "<b style='color:red'>Gagal menghapus</b>";

@@ -561,6 +561,32 @@
         return namaFileAcak(($titik===false)?"":substr($nama,$titik+1));
     }
 
+    // F-06 (#194): hapus file HANYA bila path kanoniknya berada di dalam
+    // folder upload modul pemanggil. Nilai dari database tidak dipercaya
+    // mentah-mentah: path traversal (../../conf/conf.php) ditolak.
+    function hapusFileAman($path){
+        if(!is_string($path)||trim($path)===""){
+            return false;
+        }
+        $uploadDir = realpath("pages/upload");
+        if($uploadDir===false){
+            $uploadDir = realpath(".");
+        }
+        if($uploadDir===false){
+            return false;
+        }
+        $target = realpath($path);
+        if($target===false||!is_file($target)){
+            return false;
+        }
+        $prefix = rtrim($uploadDir, DIRECTORY_SEPARATOR).DIRECTORY_SEPARATOR;
+        if(strncmp($target,$prefix,strlen($prefix))!==0){
+            error_log("[SIMRS Khanza] F-06: penolakan hapus di luar folder upload: ".$path);
+            return false;
+        }
+        return @unlink($target);
+    }
+
     function hapusBerkasLama($folder,$lama,$tabel,$kolom){
         $lama   = (string)$lama;
         $berkas = $folder.basename($lama);
