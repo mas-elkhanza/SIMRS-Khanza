@@ -16,8 +16,29 @@ import org.apache.commons.codec.binary.Base64;
  * @author khanzamedia
  */
 public class EnkripsiAES {
-    private static String key = "Bar12345Bar12345"; // 128 bit key
-    private static String initVector = "sayangsamakhanza"; // 16 bytes IV
+    // F-04 (#194): kunci/IV tidak lagi hardcoded di source publik.
+    // Isi per instalasi lewat environment variable:
+    //   KHANZA_AES_KEY  (tepat 16 karakter untuk AES-128)
+    //   KHANZA_AES_IV   (tepat 16 karakter)
+    // Fallback ke nilai legacy HANYA agar instalasi lama tetap membaca
+    // setting/database.xml yang sudah terenkripsi; nilai legacy wajib
+    // dirotasi (enkripsi ulang database.xml) sebelum produksi.
+    private static final String LEGACY_KEY = "Bar12345Bar12345";
+    private static final String LEGACY_IV = "sayangsamakhanza";
+    private static String key = envOrLegacy("KHANZA_AES_KEY", LEGACY_KEY);
+    private static String initVector = envOrLegacy("KHANZA_AES_IV", LEGACY_IV);
+
+    private static String envOrLegacy(String namaEnv, String legacy) {
+        String nilai = System.getenv(namaEnv);
+        if (nilai == null || nilai.length() != 16) {
+            if (nilai != null && !nilai.isEmpty()) {
+                System.err.println("[SIMRS Khanza] PERINGATAN F-04: " + namaEnv
+                        + " harus tepat 16 karakter, memakai fallback legacy.");
+            }
+            return legacy;
+        }
+        return nilai;
+    }
         
     public static String decrypt(String encrypted) {
         try {
