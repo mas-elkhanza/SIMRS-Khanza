@@ -550,7 +550,7 @@ public final class BPJSCekReferensiSpesialistikSisrute extends javax.swing.JDial
             requestEntity = new HttpEntity(headers);
             URL = link+"/Rujukan/GetSpesialistik";
             System.out.println("URL : "+URL);
-            root = mapper.readTree(api.bacaRespon(api.getRest().exchange(URL, HttpMethod.GET, requestEntity, byte[].class).getBody()));
+            root = api.kirim(HttpMethod.GET,URL,requestEntity,utc);
             nameNode = root.path("metaData");
             if(nameNode.path("code").asText().equals("200")){
                 Valid.tabelKosong(tabMode);

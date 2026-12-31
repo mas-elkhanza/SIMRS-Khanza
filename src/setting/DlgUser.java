@@ -131,7 +131,7 @@ public class DlgUser extends javax.swing.JDialog {
                 "[E]Stok Opname Non Medis","[E]Sirkulasi Non Medis","[J]Rekap Lab Per Tahun","[J]Perujuk Lab Per Tahun","[J]Rekap Radiologi Per Tahun",
                 "[J]Perujuk Radiologi Per Tahun","[J]Rekap Bulanan Porsi Diet","[J]Rekap Bulanan Macam Diet","[I]Payment Point 2","[I]Pembayaran Per Akun Bayar 2",
                 "[I]Hapus Nota Salah","[A]Asesmen Awal Rawat Inap","[J]HAIs Per Kamar/Bangsal","[D]PPN Obat","[K]Saldo Akun Per Bulan","[U]Display Antrian Apotek",
-                "[L]Referensi Faskes Sisrute","[L]Referensi Alasan Rujuk Sisrute","[L]Referensi Diagnosa Sisrute","[L]Rujukan Masuk Sisrute","[L]Rujukan Berbasis Kompetensi",
+                "[L]Referensi Faskes Sisrute","[L]Referensi Alasan Rujuk Sisrute","[L]Referensi Diagnosa Sisrute","[L]Rujukan Masuk Satu Sehat","[L]Rujukan Berbasis Kompetensi",
                 "[L]Cek SKDP VClaim","[D]Data Batch","[J]Kunjungan Lab Ralan","[J]Kunjungan Lab Ranap","[J]Kunjungan Radiologi Ralan","[J]Kunjungan Radiologi Ranap",
                 "[L]Pemberian Obat PCare","[L]Pemberian Tindakan PCare","[I]Pembayaran Per Akun Bayar 3","[U]Password BPJS","[J]Data TB","[L]Ketersediaan Kamar SIRANAP",
                 "[O]Periode Laporan TB","[O]Rujukan TB","[O]Riwayat TB","[O]Tipe Diagnosis TB","[O]Status HIV TB","[O]Skoring Anak TB","[O]Konfirmasi Skoring 5 TB",
@@ -303,7 +303,7 @@ public class DlgUser extends javax.swing.JDialog {
                 "[M]Pengkajian Awal Fungsi Kognitif MoCA-INA","[L]Mapping Jenis Bayar Satu Sehat","[L]Coverage/Kepesertaan Pasien Satu Sehat","[M]Pengkajian Awal Keperawatan Intensif Dewasa",
                 "[M]Master Masalah Keperawatan HCU/ICU","[M]Master Rencana Keperawatan HCU/ICU","[M]Pengkajian Awal Keperawatan Intensif Anak","[M]Master Masalah Keperawatan PICU",
                 "[M]Master Rencana Keperawatan PICU","[M]Pengkajian Awal Keperawatan Intensif Neonatus","[M]Master Masalah Keperawatan NICU","[M]Master Rencana Keperawatan NICU",
-                "[D]Rencana Kebutuhan Obat","[D]Indikator Pengelolaan Obat"
+                "[D]Rencana Kebutuhan Obat","[D]Indikator Pengelolaan Obat","[L]Monitoring API BPJS & Satu Sehat"
         };
         
         tabMode=new DefaultTableModel(null,row){
@@ -652,7 +652,7 @@ public class DlgUser extends javax.swing.JDialog {
         tbUser.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbUser.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        for (i = 0; i < 1279;i++) {
+        for (i = 0; i < 1280;i++) {
             TableColumn column = tbUser.getColumnModel().getColumn(i);
             switch (i) {
                 case 0 -> column.setPreferredWidth(130);
@@ -1096,10 +1096,7 @@ public class DlgUser extends javax.swing.JDialog {
                     column.setMinWidth(0);
                     column.setMaxWidth(0);
                 }
-                case 429 -> {
-                    column.setMinWidth(0);
-                    column.setMaxWidth(0);
-                }
+                case 429 -> column.setPreferredWidth(152);
                 case 430 -> column.setPreferredWidth(166);
                 case 431 -> column.setPreferredWidth(107);
                 case 432 -> column.setPreferredWidth(78);
@@ -1949,6 +1946,7 @@ public class DlgUser extends javax.swing.JDialog {
                 case 1276 -> column.setPreferredWidth(198);
                 case 1277 -> column.setPreferredWidth(148);
                 case 1278 -> column.setPreferredWidth(157);
+                case 1279 -> column.setPreferredWidth(188);
                 default -> column.setPreferredWidth(133);
             }
         }
@@ -2380,7 +2378,7 @@ public class DlgUser extends javax.swing.JDialog {
                     "'false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false',"+
                     "'false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false',"+
                     "'false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false',"+
-                    "'false','false','false','false','false','false','false'","User")==true){
+                    "'false','false','false','false','false','false','false','false'","User")==true){
                 tabMode.addRow(new Object[]{
                     TKd.getText(),TNmUser.getText(),Jabatan.getText(),TPass.getText(),false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,
                     false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,
@@ -3738,7 +3736,8 @@ public class DlgUser extends javax.swing.JDialog {
                     "master_masalah_keperawatan_intensif_neonatus='"+tbUser.getValueAt(i,1275).toString()+"',"+
                     "master_rencana_keperawatan_intensif_neonatus='"+tbUser.getValueAt(i,1276).toString()+"',"+
                     "rencana_kebutuhan_obat='"+tbUser.getValueAt(i,1277).toString()+"',"+
-                    "indikator_pengelolaan_obat='"+tbUser.getValueAt(i,1278).toString()+"'")==true){
+                    "indikator_pengelolaan_obat='"+tbUser.getValueAt(i,1278).toString()+"',"+
+                    "bridging_log_api='"+tbUser.getValueAt(i,1279).toString()+"'")==true){
                     emptTeks();
                 }
             }         
@@ -5303,7 +5302,8 @@ private void BtnPrintKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                                         "master_masalah_keperawatan_intensif_neonatus='"+tbUser.getValueAt(barisdicopy,1275).toString()+"',"+
                                         "master_rencana_keperawatan_intensif_neonatus='"+tbUser.getValueAt(barisdicopy,1276).toString()+"',"+
                                         "rencana_kebutuhan_obat='"+tbUser.getValueAt(barisdicopy,1277).toString()+"',"+
-                                        "indikator_pengelolaan_obat='"+tbUser.getValueAt(barisdicopy,1278).toString()+"'");
+                                        "indikator_pengelolaan_obat='"+tbUser.getValueAt(barisdicopy,1278).toString()+"',"+
+                                        "bridging_log_api='"+tbUser.getValueAt(barisdicopy,1279).toString()+"'");
                                 }
                                 userdicopy="";
                                 copyhakakses="";
@@ -5656,7 +5656,7 @@ private void BtnPrintKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                             "user.penilaian_awal_keperawatan_invasif_non_bedah,user.satu_sehat_kirim_nutritionorder,user.satu_sehat_mapping_diet,user.penilaian_awal_fungsi_kognitif_moca_ina,"+
                             "user.satu_sehat_mapping_penjab,user.satu_sehat_coverage,user.penilaian_awal_keperawatan_intensif_dewasa,user.master_masalah_keperawatan_intensif,user.master_rencana_keperawatan_intensif,"+
                             "user.penilaian_awal_keperawatan_intensif_anak,user.master_masalah_keperawatan_intensif_anak,user.master_rencana_keperawatan_intensif_anak,user.penilaian_awal_keperawatan_intensif_neonatus,"+
-                            "user.master_masalah_keperawatan_intensif_neonatus,user.master_rencana_keperawatan_intensif_neonatus,user.rencana_kebutuhan_obat,user.indikator_pengelolaan_obat from user order by AES_DECRYPT(user.id_user,'nur')");
+                            "user.master_masalah_keperawatan_intensif_neonatus,user.master_rencana_keperawatan_intensif_neonatus,user.rencana_kebutuhan_obat,user.indikator_pengelolaan_obat,user.bridging_log_api from user order by AES_DECRYPT(user.id_user,'nur')");
                         try {
                             rs=ps.executeQuery();
                             i=0;
@@ -6949,7 +6949,8 @@ private void BtnPrintKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                                            rs.getBoolean("master_masalah_keperawatan_intensif_neonatus"),
                                            rs.getBoolean("master_rencana_keperawatan_intensif_neonatus"),
                                            rs.getBoolean("rencana_kebutuhan_obat"),
-                                           rs.getBoolean("indikator_pengelolaan_obat")
+                                           rs.getBoolean("indikator_pengelolaan_obat"),
+                                           rs.getBoolean("bridging_log_api")
                                         });
                                     }   
                                 } catch (Exception e) {
@@ -8230,7 +8231,8 @@ private void BtnPrintKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                                        rs.getBoolean("master_masalah_keperawatan_intensif_neonatus"),
                                        rs.getBoolean("master_rencana_keperawatan_intensif_neonatus"),
                                        rs.getBoolean("rencana_kebutuhan_obat"),
-                                       rs.getBoolean("indikator_pengelolaan_obat")
+                                       rs.getBoolean("indikator_pengelolaan_obat"),
+                                       rs.getBoolean("bridging_log_api")
                                     });
                                 }                                             
                              }

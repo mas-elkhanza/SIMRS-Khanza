@@ -550,7 +550,7 @@ public final class BPJSCekReferensiKelompokLayananSisrute extends javax.swing.JD
             requestEntity = new HttpEntity(headers);
             URL = link+"/Referensi/kelompoklayanan"+(diagnosa.equals("")?"":"/diagnosa/"+diagnosa);
             System.out.println("URL : "+URL);
-            root = mapper.readTree(api.bacaRespon(api.getRest().exchange(URL, HttpMethod.GET, requestEntity, byte[].class).getBody()));
+            root = api.kirim(HttpMethod.GET,URL,requestEntity,utc);
             nameNode = root.path("metaData");
             if(nameNode.path("code").asText().equals("200")){
                 Valid.tabelKosong(tabMode);

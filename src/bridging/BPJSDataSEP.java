@@ -6653,6 +6653,12 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
 
     private void MnRujukanKompetensiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnRujukanKompetensiActionPerformed
         if((TabRawat.getSelectedIndex()==1)&&(tbDataSEP.getSelectedRow()!= -1)){
+            //rujukan rawat inap dan IGD menurut Playbook langsung ke Satu Sehat, hanya rawat jalan yang melalui BPJS
+            if(Sequel.cariInteger("select count(bridging_sep.no_sep) from bridging_sep where (bridging_sep.jnspelayanan='1' or bridging_sep.kdpolitujuan='IGD') and bridging_sep.no_sep=?",tbDataSEP.getValueAt(tbDataSEP.getSelectedRow(),0).toString())>0){
+                if(JOptionPane.showConfirmDialog(rootPane,"SEP ini rawat inap/IGD, rujukannya langsung ke Satu Sehat melalui menu di Kamar Inap/IGD.\nTetap lanjutkan rujukan melalui BPJS..??","Konfirmasi",JOptionPane.YES_NO_OPTION)!=JOptionPane.YES_OPTION){
+                    return;
+                }
+            }
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             BPJSRujukanKompetensi form=new BPJSRujukanKompetensi(null,false);
             form.isCek();

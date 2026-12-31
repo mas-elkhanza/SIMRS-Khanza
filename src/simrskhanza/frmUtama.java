@@ -483,7 +483,11 @@ import bridging.SatuSehatKirimDiet;
 import bridging.SatuSehatKirimEncounter;
 import bridging.SatuSehatKirimNutritionOrder;
 import bridging.SatuSehatMapingDiet;
+import bridging.BridgingMonitoringAPI;
 import bridging.SatuSehatCoverage;
+import bridging.SatuSehatRujukBalik;
+import bridging.SatuSehatRujukanKeluar;
+import bridging.SatuSehatRujukanMasuk;
 import bridging.SatuSehatMapingPenjab;
 import bridging.SatuSehatKirimMedication;
 import bridging.SatuSehatKirimMedicationDispense;
@@ -21160,6 +21164,56 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
         this.setCursor(Cursor.getDefaultCursor());
     }
 
+    private void btnRujukanKeluarSatuSehatActionPerformed(java.awt.event.ActionEvent evt) {
+        isTutup();
+        DlgHome.dispose();
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        SatuSehatRujukanKeluar form=new SatuSehatRujukanKeluar(this,false);
+        form.isCek();
+        form.tutupInput();
+        form.setSize(PanelUtama.getWidth(), PanelUtama.getHeight());
+        form.setLocationRelativeTo(PanelUtama);
+        form.setVisible(true);
+        this.setCursor(Cursor.getDefaultCursor());
+    }
+
+    private void btnRujukBalikSatuSehatActionPerformed(java.awt.event.ActionEvent evt) {
+        isTutup();
+        DlgHome.dispose();
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        SatuSehatRujukBalik form=new SatuSehatRujukBalik(this,false);
+        form.isCek();
+        form.tutupInput();
+        form.setSize(PanelUtama.getWidth(), PanelUtama.getHeight());
+        form.setLocationRelativeTo(PanelUtama);
+        form.setVisible(true);
+        this.setCursor(Cursor.getDefaultCursor());
+    }
+
+    private void btnRujukanMasukSatuSehatActionPerformed(java.awt.event.ActionEvent evt) {
+        isTutup();
+        DlgHome.dispose();
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        SatuSehatRujukanMasuk form=new SatuSehatRujukanMasuk(this,false);
+        form.isCek();
+        form.setSize(PanelUtama.getWidth(), PanelUtama.getHeight());
+        form.setLocationRelativeTo(PanelUtama);
+        form.setVisible(true);
+        this.setCursor(Cursor.getDefaultCursor());
+    }
+
+    private void btnMonitoringAPIActionPerformed(java.awt.event.ActionEvent evt) {
+        isTutup();
+        DlgHome.dispose();
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        BridgingMonitoringAPI form=new BridgingMonitoringAPI(this,false);
+        form.isCek();
+        form.setSize(PanelUtama.getWidth(), PanelUtama.getHeight());
+        form.setLocationRelativeTo(PanelUtama);
+        form.setVisible(true);
+        this.setCursor(Cursor.getDefaultCursor());
+    }
+
     private void btnCoverageSatuSehatActionPerformed(java.awt.event.ActionEvent evt) {
         isTutup();
         DlgHome.dispose();
@@ -25100,7 +25154,7 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
             btnPCRAICRAJadwalMonitoringKonstruksi,btnPCRAICRAJadwalMonitoringInfeksi,btnPCRAICRAPengingatMonitoringKonstruksi,btnPCRAICRAPengingatMonitoringInfeksi,btnPCRAICRAAnalisisTemuanKonstruksi,
             btnPCRAICRAAnalisisTemuanInfeksi,btnPCRAICRARekapKinerjaKontraktor,btnPCRAICRARekapKepatuhanKonstruksi,btnPCRAICRARekapKepatuhanInfeksi,btnKirimNutritionOrderSatuSehat,
             btnPenilaianAwalKeperawatanInvasifNonBedah,btnKirimObservationRadiologiSatuSehat,btnMappingDietSatuSehat,btnMappingPenjabSatuSehat,btnCoverageSatuSehat,
-            btnPenilaianAwalFungsiKognitifMoCAINA,btnRencanaKebutuhanObat,btnIndikatorPengelolaanObat;
+            btnPenilaianAwalFungsiKognitifMoCAINA,btnRencanaKebutuhanObat,btnIndikatorPengelolaanObat,btnRujukanKeluarSatuSehat,btnRujukBalikSatuSehat,btnRujukanMasukSatuSehat,btnMonitoringAPI;
     
     public void isWall(){
         try{            
@@ -28591,6 +28645,26 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
 
             if(akses.getsatu_sehat_coverage()==true){
                 Panelmenu.add(btnCoverageSatuSehat);
+                jmlmenu++;
+            }
+
+            if(akses.getsisrute_rujukan_keluar()==true){
+                Panelmenu.add(btnRujukanKeluarSatuSehat);
+                jmlmenu++;
+            }
+
+            if(akses.getsisrute_rujukan_keluar()==true){
+                Panelmenu.add(btnRujukBalikSatuSehat);
+                jmlmenu++;
+            }
+
+            if(akses.getsisrute_rujukan_masuk()==true){
+                Panelmenu.add(btnRujukanMasukSatuSehat);
+                jmlmenu++;
+            }
+
+            if(akses.getbridging_log_api()==true){
+                Panelmenu.add(btnMonitoringAPI);
                 jmlmenu++;
             }
             
@@ -34915,6 +34989,26 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
 
         if(akses.getsatu_sehat_coverage()==true){
             Panelmenu.add(btnCoverageSatuSehat);
+            jmlmenu++;
+        }
+
+        if(akses.getsisrute_rujukan_keluar()==true){
+            Panelmenu.add(btnRujukanKeluarSatuSehat);
+            jmlmenu++;
+        }
+
+        if(akses.getsisrute_rujukan_keluar()==true){
+            Panelmenu.add(btnRujukBalikSatuSehat);
+            jmlmenu++;
+        }
+
+        if(akses.getsisrute_rujukan_masuk()==true){
+            Panelmenu.add(btnRujukanMasukSatuSehat);
+            jmlmenu++;
+        }
+
+        if(akses.getbridging_log_api()==true){
+            Panelmenu.add(btnMonitoringAPI);
             jmlmenu++;
         }
         
@@ -42563,6 +42657,34 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
         if(akses.getsatu_sehat_coverage()==true){
             if(btnCoverageSatuSehat.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
                 Panelmenu.add(btnCoverageSatuSehat);
+                jmlmenu++;
+            }
+        }
+
+        if(akses.getsisrute_rujukan_keluar()==true){
+            if(btnRujukanKeluarSatuSehat.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
+                Panelmenu.add(btnRujukanKeluarSatuSehat);
+                jmlmenu++;
+            }
+        }
+
+        if(akses.getsisrute_rujukan_keluar()==true){
+            if(btnRujukBalikSatuSehat.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
+                Panelmenu.add(btnRujukBalikSatuSehat);
+                jmlmenu++;
+            }
+        }
+
+        if(akses.getsisrute_rujukan_masuk()==true){
+            if(btnRujukanMasukSatuSehat.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
+                Panelmenu.add(btnRujukanMasukSatuSehat);
+                jmlmenu++;
+            }
+        }
+
+        if(akses.getbridging_log_api()==true){
+            if(btnMonitoringAPI.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
+                Panelmenu.add(btnMonitoringAPI);
                 jmlmenu++;
             }
         }
@@ -53274,5 +53396,37 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
         btnIndikatorPengelolaanObat.setName("btnIndikatorPengelolaanObat");
         btnIndikatorPengelolaanObat.setPreferredSize(new java.awt.Dimension(200, 90));
         btnIndikatorPengelolaanObat.addActionListener(this::btnIndikatorPengelolaanObatActionPerformed);
+
+        btnRujukanKeluarSatuSehat = new widget.ButtonBig();
+        btnRujukanKeluarSatuSehat.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/satusehat.png")));
+        btnRujukanKeluarSatuSehat.setText("Rujukan IGD & Ranap Satu Sehat");
+        btnRujukanKeluarSatuSehat.setIconTextGap(0);
+        btnRujukanKeluarSatuSehat.setName("btnRujukanKeluarSatuSehat");
+        btnRujukanKeluarSatuSehat.setPreferredSize(new java.awt.Dimension(200, 90));
+        btnRujukanKeluarSatuSehat.addActionListener(this::btnRujukanKeluarSatuSehatActionPerformed);
+
+        btnRujukBalikSatuSehat = new widget.ButtonBig();
+        btnRujukBalikSatuSehat.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/satusehat.png")));
+        btnRujukBalikSatuSehat.setText("Rujuk Balik Satu Sehat");
+        btnRujukBalikSatuSehat.setIconTextGap(0);
+        btnRujukBalikSatuSehat.setName("btnRujukBalikSatuSehat");
+        btnRujukBalikSatuSehat.setPreferredSize(new java.awt.Dimension(200, 90));
+        btnRujukBalikSatuSehat.addActionListener(this::btnRujukBalikSatuSehatActionPerformed);
+
+        btnRujukanMasukSatuSehat = new widget.ButtonBig();
+        btnRujukanMasukSatuSehat.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/satusehat.png")));
+        btnRujukanMasukSatuSehat.setText("Rujukan Masuk Satu Sehat");
+        btnRujukanMasukSatuSehat.setIconTextGap(0);
+        btnRujukanMasukSatuSehat.setName("btnRujukanMasukSatuSehat");
+        btnRujukanMasukSatuSehat.setPreferredSize(new java.awt.Dimension(200, 90));
+        btnRujukanMasukSatuSehat.addActionListener(this::btnRujukanMasukSatuSehatActionPerformed);
+
+        btnMonitoringAPI = new widget.ButtonBig();
+        btnMonitoringAPI.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/satusehat.png")));
+        btnMonitoringAPI.setText("Monitoring API BPJS & Satu Sehat");
+        btnMonitoringAPI.setIconTextGap(0);
+        btnMonitoringAPI.setName("btnMonitoringAPI");
+        btnMonitoringAPI.setPreferredSize(new java.awt.Dimension(200, 90));
+        btnMonitoringAPI.addActionListener(this::btnMonitoringAPIActionPerformed);
     }
 }

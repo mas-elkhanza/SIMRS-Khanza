@@ -41801,15 +41801,31 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
         if (norm.equals(NoRMSatuSehat)) {
             return;
         }
+        NoRMSatuSehat = "";
+        if (webRMESatuSehat != null) {
+            Platform.runLater(() -> {
+                WebEngine engine = webRMESatuSehat;
+                if (engine != null) {
+                    engine.loadContent("");
+                }
+            });
+        }
         try {
             SatuSehatCekNIK cekID = new SatuSehatCekNIK();
-            String idpasien = cekID.tampilIDPasien(Sequel.cariIsi("select pasien.no_ktp from pasien where pasien.no_rkm_medis=?", norm));
+            String idpasien = "";
+            String nikpasien = Sequel.cariIsi("select pasien.no_ktp from pasien where pasien.no_rkm_medis=?", norm);
+            if ((nikpasien != null) && (nikpasien.trim().length() == 16)) {
+                idpasien = cekID.tampilIDPasien(nikpasien.trim());
+            }
             if (idpasien.equals("")) {
                 JOptionPane.showMessageDialog(null, "Pasien belum terdaftar di SATUSEHAT atau NIK pasien belum diisi");
                 return;
             }
             String[] datapegawai2=Sequel.cariIsiArray("select pegawai.no_ktp,pegawai.nama from pegawai where pegawai.nik=?",2,akses.getkode());
-            String idpraktisi = cekID.tampilIDParktisi(datapegawai2[0]);
+            String idpraktisi = "";
+            if ((datapegawai2[0] != null) && (datapegawai2[0].trim().length() == 16)) {
+                idpraktisi = cekID.tampilIDParktisi(datapegawai2[0].trim());
+            }
             if (idpraktisi.equals("")) {
                 JOptionPane.showMessageDialog(null, "Praktisi belum terdaftar di SATUSEHAT atau NIK praktisi belum diisi");
                 return;

@@ -41,7 +41,7 @@ import org.springframework.http.MediaType;
 public class frmUtama extends javax.swing.JFrame {
     private Connection koneksi=koneksiDB.condb();
     private sekuel Sequel=new sekuel();
-    private String json="",link="",idsatusehat="",idpraktisi="",idpasien="",sistole="0",diastole="0",signa1="1",signa2="1",idrequest="",idepisode="",kirimterakhir="",resetterakhir="",rawatinap="''",kadaluarsa="";
+    private String json="",link="",idsatusehat="",idpraktisi="",idpasien="",sistole="0",diastole="0",signa1="1",signa2="1",idrequest="",idepisode="",idrujukan="",kirimterakhir="",resetterakhir="",rawatinap="''",kadaluarsa="";
     private boolean modeupdate=false;
     private volatile boolean sibuk=false,mintaupdate=false;
     private final ExecutorService executor=Executors.newSingleThreadExecutor();
@@ -355,6 +355,7 @@ public class frmUtama extends javax.swing.JFrame {
                             idpraktisi=cekViaSatuSehat.tampilIDParktisi(rs.getString("ktpdokter"));
                             idpasien=cekViaSatuSehat.tampilIDPasien(rs.getString("no_ktp"));
                             episodeofcare(rs.getString("no_rawat"),rs.getString("nm_poli"),rs.getString("nm_pasien"),rs.getString("tgl_registrasi")+"T"+rs.getString("jam_reg")+"+07:00");
+                            idrujukan=Sequel.cariIsi("select satu_sehat_rujukan_masuk.id_servicerequest from satu_sehat_rujukan_masuk where satu_sehat_rujukan_masuk.no_rawat=?",rs.getString("no_rawat"));
                             try{
                                 headers = new HttpHeaders();
                                 headers.setContentType(MediaType.APPLICATION_JSON);
@@ -411,6 +412,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                         "}" +
                                                     "}" +
                                                 "]," +
+                                                (idrujukan.equals("")?"":"\"basedOn\": [{\"reference\": \"ServiceRequest/"+idrujukan+"\"}],") +
                                                 "\"serviceProvider\": {" +
                                                     "\"reference\": \"Organization/"+idsatusehat+"\"" +
                                                 "}," +
@@ -473,6 +475,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                         "}" +
                                                     "}" +
                                                 "]," +
+                                                (idrujukan.equals("")?"":"\"basedOn\": [{\"reference\": \"ServiceRequest/"+idrujukan+"\"}],") +
                                                 "\"serviceProvider\": {" +
                                                     "\"reference\": \"Organization/"+idsatusehat+"\"" +
                                                 "}," +
@@ -506,6 +509,7 @@ public class frmUtama extends javax.swing.JFrame {
                             idpraktisi=cekViaSatuSehat.tampilIDParktisi(rs.getString("ktpdokter"));
                             idpasien=cekViaSatuSehat.tampilIDPasien(rs.getString("no_ktp"));
                             episodeofcare(rs.getString("no_rawat"),rs.getString("nm_poli"),rs.getString("nm_pasien"),rs.getString("tgl_registrasi")+"T"+rs.getString("jam_reg")+"+07:00");
+                            idrujukan=Sequel.cariIsi("select satu_sehat_rujukan_masuk.id_servicerequest from satu_sehat_rujukan_masuk where satu_sehat_rujukan_masuk.no_rawat=?",rs.getString("no_rawat"));
                             try{
                                 headers = new HttpHeaders();
                                 headers.setContentType(MediaType.APPLICATION_JSON);
@@ -563,6 +567,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                         "}" +
                                                     "}" +
                                                 "]," +
+                                                (idrujukan.equals("")?"":"\"basedOn\": [{\"reference\": \"ServiceRequest/"+idrujukan+"\"}],") +
                                                 "\"serviceProvider\": {" +
                                                     "\"reference\": \"Organization/"+idsatusehat+"\"" +
                                                 "}," +
@@ -626,6 +631,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                         "}" +
                                                     "}" +
                                                 "]," +
+                                                (idrujukan.equals("")?"":"\"basedOn\": [{\"reference\": \"ServiceRequest/"+idrujukan+"\"}],") +
                                                 "\"serviceProvider\": {" +
                                                     "\"reference\": \"Organization/"+idsatusehat+"\"" +
                                                 "}," +
@@ -7490,6 +7496,7 @@ public class frmUtama extends javax.swing.JFrame {
                             idpraktisi=cekViaSatuSehat.tampilIDParktisi(rs.getString("ktpdokter"));
                             idpasien=cekViaSatuSehat.tampilIDPasien(rs.getString("no_ktp"));
                             episodeofcare(rs.getString("no_rawat"),rs.getString("nm_poli"),rs.getString("nm_pasien"),rs.getString("tgl_registrasi")+"T"+rs.getString("jam_reg")+"+07:00");
+                            idrujukan=Sequel.cariIsi("select satu_sehat_rujukan_masuk.id_servicerequest from satu_sehat_rujukan_masuk where satu_sehat_rujukan_masuk.no_rawat=?",rs.getString("no_rawat"));
                             try{
                                 headers = new HttpHeaders();
                                 headers.setContentType(MediaType.APPLICATION_JSON);
@@ -7545,6 +7552,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                     "}" +
                                                 "}" +
                                             "]," +
+                                            (idrujukan.equals("")?"":"\"basedOn\": [{\"reference\": \"ServiceRequest/"+idrujukan+"\"}],") +
                                             "\"serviceProvider\": {" +
                                                 "\"reference\": \"Organization/"+idsatusehat+"\"" +
                                             "}," +

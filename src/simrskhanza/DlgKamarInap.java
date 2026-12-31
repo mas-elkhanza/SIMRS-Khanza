@@ -11,7 +11,8 @@
  */
 
 package simrskhanza;
-import bridging.BPJSRujukanKompetensi;
+import bridging.SatuSehatRujukBalik;
+import bridging.SatuSehatRujukanKeluar;
 import bridging.BPJSCekDataIndukKecelakaan;
 import bridging.BPJSCekSuplesiJasaRaharja;
 import rekammedis.RMRiwayatPerawatan;
@@ -11043,11 +11044,11 @@ public class DlgKamarInap extends javax.swing.JDialog {
                               if(rs2.next()){
                                     this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
                                     akses.setform("DlgKamarInap");
-                                    BPJSRujukanKompetensi dlgki=new BPJSRujukanKompetensi(null,false);
+                                    SatuSehatRujukanKeluar dlgki=new SatuSehatRujukanKeluar(null,false);
                                     dlgki.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
                                     dlgki.setLocationRelativeTo(internalFrame1);
                                     dlgki.isCek();
-                                    dlgki.setNoRm(rs2.getString("no_rawat2"),"1");
+                                    dlgki.setNoRm(rs2.getString("no_rawat2"),"Ranap");
                                     dlgki.setVisible(true);
                                     this.setCursor(Cursor.getDefaultCursor());
                               }else{
@@ -11070,11 +11071,11 @@ public class DlgKamarInap extends javax.swing.JDialog {
                 }else{
                     this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
                     akses.setform("DlgKamarInap");
-                    BPJSRujukanKompetensi dlgki=new BPJSRujukanKompetensi(null,false);
+                    SatuSehatRujukanKeluar dlgki=new SatuSehatRujukanKeluar(null,false);
                     dlgki.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
                     dlgki.setLocationRelativeTo(internalFrame1);
                     dlgki.isCek();
-                    dlgki.setNoRm(norawat.getText(),"1");
+                    dlgki.setNoRm(norawat.getText(),"Ranap");
                     dlgki.setVisible(true);
                     this.setCursor(Cursor.getDefaultCursor());
                 }
@@ -20168,6 +20169,61 @@ public class DlgKamarInap extends javax.swing.JDialog {
         }
     }
     
+    private void MnRujukBalikSatuSehatActionPerformed(java.awt.event.ActionEvent evt) {
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, table masih kosong...!!!!");
+            TCari.requestFocus();
+        }else{
+            if(tbKamIn.getSelectedRow()>-1){
+                if(tbKamIn.getValueAt(tbKamIn.getSelectedRow(),0).toString().equals("")){
+                    try {
+                        psanak=koneksi.prepareStatement(
+                              "select ranap_gabung.no_rawat2 from ranap_gabung where ranap_gabung.no_rawat=?");
+                        try {
+                              psanak.setString(1,tbKamIn.getValueAt(tbKamIn.getSelectedRow()-1,0).toString());
+                              rs2=psanak.executeQuery();
+                              if(rs2.next()){
+                                    this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+                                    akses.setform("DlgKamarInap");
+                                    SatuSehatRujukBalik dlgki=new SatuSehatRujukBalik(null,false);
+                                    dlgki.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+                                    dlgki.setLocationRelativeTo(internalFrame1);
+                                    dlgki.isCek();
+                                    dlgki.setNoRm(rs2.getString("no_rawat2"),"Ranap");
+                                    dlgki.setVisible(true);
+                                    this.setCursor(Cursor.getDefaultCursor());
+                              }else{
+                                  JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu pasien...!!!");
+                                  tbKamIn.requestFocus();
+                              }
+                        } catch(Exception ex){
+                              System.out.println("Notifikasi : "+ex);
+                        }finally{
+                              if(rs2 != null){
+                                  rs2.close();
+                              }
+                              if(psanak != null){
+                                  psanak.close();
+                              }
+                        }
+                    } catch (Exception e) {
+                        System.out.println(e);
+                    }
+                }else{
+                    this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+                    akses.setform("DlgKamarInap");
+                    SatuSehatRujukBalik dlgki=new SatuSehatRujukBalik(null,false);
+                    dlgki.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+                    dlgki.setLocationRelativeTo(internalFrame1);
+                    dlgki.isCek();
+                    dlgki.setNoRm(norawat.getText(),"Ranap");
+                    dlgki.setVisible(true);
+                    this.setCursor(Cursor.getDefaultCursor());
+                }
+            }
+        }
+    }
+
     private void MnLaporanMESOActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnKonselingFarmasiActionPerformed
         if(tabMode.getRowCount()==0){
             JOptionPane.showMessageDialog(null,"Maaf, table masih kosong...!!!!");
@@ -20621,7 +20677,7 @@ public class DlgKamarInap extends javax.swing.JDialog {
                                   MnCheckListKriteriaMasukPICU,MnCheckListKriteriaKeluarPICU,MnHasilPemeriksaanTreadmill,MnHasilPemeriksaanECHOPediatrik,MnPenilaianAwalMedisJantung,MnSkriningGiziKehamilan,MnSerahTerimaBarangAnggotaTubuh,MnPermintaanKonsultasiPerawat,
                                   MnPersetujuanBimbinganRohani,MnPermintaanPerlindunganDariKekerasan,MnSuratPermohonanPrivasi,MnSuratPermintaanSecondOpinion,MnSuratPenolakanResusitasi,MnCatatanObservasiRuangOperasi,MnHasilPemeriksaanUSGAbdomen,MnIntervensiNyeriFarmakologi,
                                   MnIntervensiNyeriNonFarmakologi,MnPengajuanCutiPerawatanPasien,MnCheckListKriteriaMasukIsolasi,MnCheckListKriteriaKeluarIsolasi,MnAdmisiSkoringTOLAC,MnMonitoringTOLAC,MnHasilPersalinanTOLAC,MnLaporanReaksiTranfusi,MnPenilaianBISHOPScore,MnPenilaianAwalKeperawatanInvasifNonBedah,MnPenilaianAwalFungsiKognitifMoCAINA,
-                                  MnHasilPemeriksaanUSGTestis,MnHasilPemeriksaanUSGKepala,MnHasilPemeriksaanUSGMammae,MnHasilPemeriksaanSpirometri,MnLaporanMESO;
+                                  MnHasilPemeriksaanUSGTestis,MnHasilPemeriksaanUSGKepala,MnHasilPemeriksaanUSGMammae,MnHasilPemeriksaanSpirometri,MnLaporanMESO,MnRujukBalikSatuSehat;
     private widget.Menu MnHasilUSG,MnHasilEndoskopi,MnCatatanObservasi,MnEdukasi,MnSuratPersetujuan,MnHasilPemeriksaanAlat;
     
     private void tampil() {
@@ -21084,6 +21140,7 @@ public class DlgKamarInap extends javax.swing.JDialog {
         MnCekKepesertaan.setEnabled(akses.getbpjs_cek_kartu());
         MnCekNIK.setEnabled(akses.getbpjs_cek_nik());
         MnRujukanKompetensi.setEnabled(akses.getsisrute_rujukan_keluar());
+        MnRujukBalikSatuSehat.setEnabled(akses.getsisrute_rujukan_keluar());
         ppKlasifikasiPasien.setEnabled(akses.getklasifikasi_pasien_ranap());
         MnTeridentifikasiTB.setEnabled(akses.getkemenkes_sitt());
         MnPenilaianAwalKeperawatanRanap.setEnabled(akses.getpenilaian_awal_keperawatan_ranap());
@@ -22229,6 +22286,18 @@ public class DlgKamarInap extends javax.swing.JDialog {
         MnLaporanMESO.setName("MnLaporanMESO");
         MnLaporanMESO.setPreferredSize(new java.awt.Dimension(170, 26));
         MnLaporanMESO.addActionListener(this::MnLaporanMESOActionPerformed);
+
+        MnRujukBalikSatuSehat = new widget.MenuItem();
+        MnRujukBalikSatuSehat.setBackground(new java.awt.Color(255, 255, 254));
+        MnRujukBalikSatuSehat.setFont(new java.awt.Font("Tahoma", 0, 11));
+        MnRujukBalikSatuSehat.setForeground(new java.awt.Color(50, 50, 50));
+        MnRujukBalikSatuSehat.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png")));
+        MnRujukBalikSatuSehat.setText("Rujuk Balik Satu Sehat");
+        MnRujukBalikSatuSehat.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        MnRujukBalikSatuSehat.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        MnRujukBalikSatuSehat.setName("MnRujukBalikSatuSehat");
+        MnRujukBalikSatuSehat.setPreferredSize(new java.awt.Dimension(330, 26));
+        MnRujukBalikSatuSehat.addActionListener(this::MnRujukBalikSatuSehatActionPerformed);
         
         MnHasilUSG = new widget.Menu();
         MnHasilUSG.setBackground(new java.awt.Color(255, 255, 254));
@@ -22395,6 +22464,7 @@ public class DlgKamarInap extends javax.swing.JDialog {
         MenuBPJS.add(MnBelumTerbitSEP);
         MenuBPJS.add(MnSudahTerbitSEP);
         MenuBPJS.add(MnRujukanKompetensi);
+        MenuBPJS.add(MnRujukBalikSatuSehat);
         MenuBPJS.add(ppPasienCorona);
         MenuBPJS.add(ppPerawatanCorona);
         MenuBPJS.add(MnTeridentifikasiTB);

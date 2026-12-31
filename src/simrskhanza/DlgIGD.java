@@ -11,7 +11,7 @@
  */
 
 package simrskhanza;
-import bridging.BPJSRujukanKompetensi;
+import bridging.SatuSehatRujukanKeluar;
 import bridging.BPJSCekDataIndukKecelakaan;
 import bridging.BPJSCekSuplesiJasaRaharja;
 import rekammedis.RMRiwayatPerawatan;
@@ -9430,11 +9430,11 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
         }else{
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             akses.setform("DlgIGD");
-            BPJSRujukanKompetensi dlgki=new BPJSRujukanKompetensi(null,false);
+            SatuSehatRujukanKeluar dlgki=new SatuSehatRujukanKeluar(null,false);
             dlgki.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
             dlgki.setLocationRelativeTo(internalFrame1);
             dlgki.isCek();
-            dlgki.setNoRm(TNoRw.getText(),"2");
+            dlgki.setNoRm(TNoRw.getText(),"IGD");
             dlgki.setVisible(true);
             this.setCursor(Cursor.getDefaultCursor());
         }

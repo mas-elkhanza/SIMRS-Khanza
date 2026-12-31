@@ -1,5 +1,7 @@
 package bridging;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import fungsi.koneksiDB;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
@@ -26,6 +28,7 @@ import javax.net.ssl.X509TrustManager;
 import org.apache.http.client.methods.HttpUriRequest;
 import org.apache.http.conn.scheme.Scheme;
 import org.apache.http.conn.ssl.SSLSocketFactory;
+import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.client.ClientHttpResponse;
 import org.springframework.http.client.HttpComponentsClientHttpRequestFactory;
@@ -47,6 +50,8 @@ public class ApiBPJSSisrute {
     private HttpComponentsClientHttpRequestFactory factory;
     private RestTemplate rest;
     private ApiBPJSAesKeySpec mykey;
+    private final ObjectMapper mapper=new ObjectMapper();
+    private String sistem="BPJS";
 
     public ApiBPJSSisrute(){
         try {
@@ -61,6 +66,7 @@ public class ApiBPJSSisrute {
     public ApiBPJSSisrute(String secretkey,String consid){
         Key = secretkey;
         Consid = consid;
+        sistem="PCare";
     }
 
     public String getHmac(String utc) {
@@ -138,6 +144,36 @@ public class ApiBPJSSisrute {
             });
         }
         return rest;
+    }
+
+    //semua permintaan dicatat ke monitoring API, isi respon dicatat setelah didekripsi
+    public JsonNode kirim(HttpMethod method,String url,HttpEntity permintaan,String utc) throws Exception {
+        long mulai=System.currentTimeMillis();
+        String request=(permintaan.getBody()==null?"":permintaan.getBody().toString()),isi="",kode="0";
+        boolean berhasil=false;
+        try {
+            byte[] respon=bacaRespon(getRest().exchange(url,method,permintaan,byte[].class).getBody());
+            isi=new String(respon,"UTF-8");
+            JsonNode root=mapper.readTree(respon);
+            isi=root.toString();
+            kode=root.path("metaData").path("code").asText();
+            berhasil=kode.equals("200")||(kode.equals("201")&&(root.path("response").isTextual()||root.path("response").isObject()));
+            if(root.path("response").isTextual()){
+                try {
+                    isi="{\"metaData\":"+root.path("metaData").toString()+",\"response\":"+Decrypt(root.path("response").asText(),utc)+"}";
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : "+e);
+                }
+            }
+            return root;
+        } catch (Exception e) {
+            if(isi.equals("")){
+                isi=e.toString();
+            }
+            throw e;
+        } finally {
+            BridgingLogAPI.catat(sistem,method.name(),url,kode,berhasil,mulai,request,isi);
+        }
     }
 
     //respon bisa terkompres gzip, isinya dikembalikan dalam byte karena bisa UTF-8 atau UTF-16

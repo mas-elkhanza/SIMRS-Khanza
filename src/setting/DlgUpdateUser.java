@@ -242,7 +242,7 @@ public class DlgUpdateUser extends javax.swing.JDialog {
             dapur_ringkasan_pembelian=false,penilaian_awal_fungsi_kognitif_moca_ina=false,satu_sehat_mapping_penjab=false,satu_sehat_coverage=false,penilaian_awal_keperawatan_intensif_dewasa=false,
             master_masalah_keperawatan_intensif=false,master_rencana_keperawatan_intensif=false,penilaian_awal_keperawatan_intensif_anak=false,master_masalah_keperawatan_intensif_anak=false,
             master_rencana_keperawatan_intensif_anak=false,penilaian_awal_keperawatan_intensif_neonatus=false,master_masalah_keperawatan_intensif_neonatus=false,master_rencana_keperawatan_intensif_neonatus=false,
-            rencana_kebutuhan_obat=false,indikator_pengelolaan_obat=false;
+            rencana_kebutuhan_obat=false,indikator_pengelolaan_obat=false,bridging_log_api=false;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
 
@@ -926,7 +926,7 @@ public class DlgUpdateUser extends javax.swing.JDialog {
         dapur_ringkasan_pembelian=false;penilaian_awal_fungsi_kognitif_moca_ina=false;satu_sehat_mapping_penjab=false;satu_sehat_coverage=false;penilaian_awal_keperawatan_intensif_dewasa=false;
         master_masalah_keperawatan_intensif=false;master_rencana_keperawatan_intensif=false;penilaian_awal_keperawatan_intensif_anak=false;master_masalah_keperawatan_intensif_anak=false;master_rencana_keperawatan_intensif_anak=false;
         penilaian_awal_keperawatan_intensif_neonatus=false;master_masalah_keperawatan_intensif_neonatus=false;master_rencana_keperawatan_intensif_neonatus=false;
-        rencana_kebutuhan_obat=false;indikator_pengelolaan_obat=false;
+        rencana_kebutuhan_obat=false;indikator_pengelolaan_obat=false;bridging_log_api=false;
         try{    
             jml=0;
             for(i=0;i<tbUser.getRowCount();i++){
@@ -1209,7 +1209,7 @@ public class DlgUpdateUser extends javax.swing.JDialog {
                 "user.penilaian_awal_keperawatan_invasif_non_bedah,user.satu_sehat_mapping_diet,user.satu_sehat_mapping_obat,user.penilaian_awal_fungsi_kognitif_moca_ina,user.satu_sehat_mapping_penjab,"+
                 "user.satu_sehat_coverage,user.penilaian_awal_keperawatan_intensif_dewasa,user.master_masalah_keperawatan_intensif,user.master_rencana_keperawatan_intensif,"+
                 "user.penilaian_awal_keperawatan_intensif_anak,user.master_masalah_keperawatan_intensif_anak,user.master_rencana_keperawatan_intensif_anak,user.penilaian_awal_keperawatan_intensif_neonatus,"+
-                "user.master_masalah_keperawatan_intensif_neonatus,user.master_rencana_keperawatan_intensif_neonatus,user.rencana_kebutuhan_obat,user.indikator_pengelolaan_obat from user where user.id_user=AES_ENCRYPT(?,'nur')");
+                "user.master_masalah_keperawatan_intensif_neonatus,user.master_rencana_keperawatan_intensif_neonatus,user.rencana_kebutuhan_obat,user.indikator_pengelolaan_obat,user.bridging_log_api from user where user.id_user=AES_ENCRYPT(?,'nur')");
             try {
                 ps.setString(1,user);
                 rs=ps.executeQuery();
@@ -1358,7 +1358,7 @@ public class DlgUpdateUser extends javax.swing.JDialog {
                     pcra_icra_rekap_kepatuhan_infeksi=rs.getBoolean("pcra_icra_rekap_kepatuhan_infeksi");rekap_kepatuhan_kebersihan_tangan=rs.getBoolean("rekap_kepatuhan_kebersihan_tangan");skp_rekap_kepatuhan_petugas=rs.getBoolean("skp_rekap_kepatuhan_petugas");rekap_kepatuhan_bundle_hais=rs.getBoolean("rekap_kepatuhan_bundle_hais");rekap_kepatuhan_audit_ppi=rs.getBoolean("rekap_kepatuhan_audit_ppi");rekap_pasien_isolasi=rs.getBoolean("rekap_pasien_isolasi");penilaian_awal_keperawatan_invasif_non_bedah=rs.getBoolean("penilaian_awal_keperawatan_invasif_non_bedah");satu_sehat_kirim_nutritionorder=rs.getBoolean("satu_sehat_kirim_nutritionorder");
                     satu_sehat_mapping_diet=rs.getBoolean("satu_sehat_mapping_diet");penilaian_awal_fungsi_kognitif_moca_ina=rs.getBoolean("penilaian_awal_fungsi_kognitif_moca_ina");satu_sehat_mapping_penjab=rs.getBoolean("satu_sehat_mapping_penjab");satu_sehat_coverage=rs.getBoolean("satu_sehat_coverage");penilaian_awal_keperawatan_intensif_dewasa=rs.getBoolean("penilaian_awal_keperawatan_intensif_dewasa");master_masalah_keperawatan_intensif=rs.getBoolean("master_masalah_keperawatan_intensif");master_rencana_keperawatan_intensif=rs.getBoolean("master_rencana_keperawatan_intensif");
                     penilaian_awal_keperawatan_intensif_anak=rs.getBoolean("penilaian_awal_keperawatan_intensif_anak");master_masalah_keperawatan_intensif_anak=rs.getBoolean("master_masalah_keperawatan_intensif_anak");master_rencana_keperawatan_intensif_anak=rs.getBoolean("master_rencana_keperawatan_intensif_anak");penilaian_awal_keperawatan_intensif_neonatus=rs.getBoolean("penilaian_awal_keperawatan_intensif_neonatus");master_masalah_keperawatan_intensif_neonatus=rs.getBoolean("master_masalah_keperawatan_intensif_neonatus");master_rencana_keperawatan_intensif_neonatus=rs.getBoolean("master_rencana_keperawatan_intensif_neonatus");
-                    rencana_kebutuhan_obat=rs.getBoolean("rencana_kebutuhan_obat");indikator_pengelolaan_obat=rs.getBoolean("indikator_pengelolaan_obat");
+                    rencana_kebutuhan_obat=rs.getBoolean("rencana_kebutuhan_obat");indikator_pengelolaan_obat=rs.getBoolean("indikator_pengelolaan_obat");bridging_log_api=rs.getBoolean("bridging_log_api");
                     setTampil();setTampil2();
                 }       
                 LCount.setText(""+tabMode.getRowCount());
@@ -3735,6 +3735,10 @@ public class DlgUpdateUser extends javax.swing.JDialog {
 
         if("[L]Rujukan Berbasis Kompetensi".toLowerCase().contains(TCari.getText().toLowerCase())){
             tabMode.addRow(new Object[]{false,"[L]Rujukan Berbasis Kompetensi",sisrute_rujukan_keluar});
+        }
+
+        if("[L]Rujukan Masuk Satu Sehat".toLowerCase().contains(TCari.getText().toLowerCase())){
+            tabMode.addRow(new Object[]{false,"[L]Rujukan Masuk Satu Sehat",sisrute_rujukan_masuk});
         }
 
         if("[L]Cek SKDP VClaim".toLowerCase().contains(TCari.getText().toLowerCase())){
@@ -6195,6 +6199,10 @@ public class DlgUpdateUser extends javax.swing.JDialog {
 
         if("[D]Indikator Pengelolaan Obat".toLowerCase().contains(TCari.getText().toLowerCase())){
             tabMode.addRow(new Object[]{false,"[D]Indikator Pengelolaan Obat",indikator_pengelolaan_obat});
+        }
+
+        if("[L]Monitoring API BPJS & Satu Sehat".toLowerCase().contains(TCari.getText().toLowerCase())){
+            tabMode.addRow(new Object[]{false,"[L]Monitoring API BPJS & Satu Sehat",bridging_log_api});
         }
                 
         if("[S]Suplier Toko".toLowerCase().contains(TCari.getText().toLowerCase())){
@@ -8832,6 +8840,10 @@ public class DlgUpdateUser extends javax.swing.JDialog {
                 Sequel.mengedit("user","id_user=AES_ENCRYPT('"+TKd.getText()+"','nur')","sisrute_rujukan_keluar='"+tbUser.getValueAt(i,2).toString()+"'");
             }
 
+            if("[L]Rujukan Masuk Satu Sehat".equals(tbUser.getValueAt(i,1).toString())){
+                Sequel.mengedit("user","id_user=AES_ENCRYPT('"+TKd.getText()+"','nur')","sisrute_rujukan_masuk='"+tbUser.getValueAt(i,2).toString()+"'");
+            }
+
             if("[L]Cek SKDP VClaim".equals(tbUser.getValueAt(i,1).toString())){
                 Sequel.mengedit("user","id_user=AES_ENCRYPT('"+TKd.getText()+"','nur')","bpjs_cek_skdp='"+tbUser.getValueAt(i,2).toString()+"'");
             }
@@ -11294,6 +11306,10 @@ public class DlgUpdateUser extends javax.swing.JDialog {
 
             if("[D]Indikator Pengelolaan Obat".equals(tbUser.getValueAt(i,1).toString())){
                 Sequel.mengedit("user","id_user=AES_ENCRYPT('"+TKd.getText()+"','nur')","indikator_pengelolaan_obat='"+tbUser.getValueAt(i,2).toString()+"'");
+            }
+
+            if("[L]Monitoring API BPJS & Satu Sehat".equals(tbUser.getValueAt(i,1).toString())){
+                Sequel.mengedit("user","id_user=AES_ENCRYPT('"+TKd.getText()+"','nur')","bridging_log_api='"+tbUser.getValueAt(i,2).toString()+"'");
             }
                     
             if("[S]Suplier Toko".equals(tbUser.getValueAt(i,1).toString())){
