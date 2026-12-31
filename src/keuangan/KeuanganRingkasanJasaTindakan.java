@@ -1002,22 +1002,25 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                             rs2=ps2.executeQuery();
                             while(rs2.next()){
                                 jasasarana=0;jasamedis=0;jasamenejemen=0;bhp=0;total=0;
-                                jasasarana=Sequel.cariIsiAngka("select sum(rawat_jl_dr.material)+sum(rawat_jl_dr.kso) from rawat_jl_dr where rawat_jl_dr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                           Sequel.cariIsiAngka("select sum(rawat_jl_pr.material)+sum(rawat_jl_pr.kso) from rawat_jl_pr where rawat_jl_pr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                           Sequel.cariIsiAngka("select sum(rawat_jl_drpr.material)+sum(rawat_jl_drpr.kso) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=? ",rs2.getString("no_rawat"));
+                                double[] datarawatjldrpr=Sequel.cariIsiAngkaArray("select sum(rawat_jl_drpr.material)+sum(rawat_jl_drpr.kso),sum(rawat_jl_drpr.menejemen),sum(rawat_jl_drpr.bhp),sum(rawat_jl_drpr.biaya_rawat) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=?",4,rs2.getString("no_rawat"));
+                                double[] datarawatjlpr=Sequel.cariIsiAngkaArray("select sum(rawat_jl_pr.material)+sum(rawat_jl_pr.kso),sum(rawat_jl_pr.menejemen),sum(rawat_jl_pr.bhp),sum(rawat_jl_pr.biaya_rawat) from rawat_jl_pr where rawat_jl_pr.no_rawat=?",4,rs2.getString("no_rawat"));
+                                double[] datarawatjldr=Sequel.cariIsiAngkaArray("select sum(rawat_jl_dr.material)+sum(rawat_jl_dr.kso),sum(rawat_jl_dr.menejemen),sum(rawat_jl_dr.bhp),sum(rawat_jl_dr.biaya_rawat) from rawat_jl_dr where rawat_jl_dr.no_rawat=?",4,rs2.getString("no_rawat"));
+                                jasasarana=datarawatjldr[0]+
+                                           datarawatjlpr[0]+
+                                           datarawatjldrpr[0];
                                 jasamedis=Sequel.cariIsiAngka("select sum(rawat_jl_dr.tarif_tindakandr) from rawat_jl_dr where rawat_jl_dr.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and rawat_jl_dr.kd_dokter='"+KdDokter.getText()+"' "),rs2.getString("no_rawat"))+
                                           Sequel.cariIsiAngka("select sum(rawat_jl_pr.tarif_tindakanpr) from rawat_jl_pr where rawat_jl_pr.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and rawat_jl_pr.nip='"+KdDokter.getText()+"' "),rs2.getString("no_rawat"))+
                                           Sequel.cariIsiAngka("select sum(rawat_jl_drpr.tarif_tindakandr) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=?"+(NmDokter.getText().trim().equals("")?"":" and rawat_jl_drpr.kd_dokter='"+KdDokter.getText()+"' "),rs2.getString("no_rawat"))+
                                           Sequel.cariIsiAngka("select sum(rawat_jl_drpr.tarif_tindakanpr) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=?"+(NmDokter.getText().trim().equals("")?"":" and rawat_jl_drpr.nip='"+KdDokter.getText()+"' "),rs2.getString("no_rawat"));
-                                jasamenejemen=Sequel.cariIsiAngka("select sum(rawat_jl_dr.menejemen) from rawat_jl_dr where rawat_jl_dr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                              Sequel.cariIsiAngka("select sum(rawat_jl_pr.menejemen) from rawat_jl_pr where rawat_jl_pr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                              Sequel.cariIsiAngka("select sum(rawat_jl_drpr.menejemen) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=? ",rs2.getString("no_rawat"));
-                                bhp=Sequel.cariIsiAngka("select sum(rawat_jl_dr.bhp) from rawat_jl_dr where rawat_jl_dr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                    Sequel.cariIsiAngka("select sum(rawat_jl_pr.bhp) from rawat_jl_pr where rawat_jl_pr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                    Sequel.cariIsiAngka("select sum(rawat_jl_drpr.bhp) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=? ",rs2.getString("no_rawat"));
-                                total=Sequel.cariIsiAngka("select sum(rawat_jl_dr.biaya_rawat) from rawat_jl_dr where rawat_jl_dr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                      Sequel.cariIsiAngka("select sum(rawat_jl_pr.biaya_rawat) from rawat_jl_pr where rawat_jl_pr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                      Sequel.cariIsiAngka("select sum(rawat_jl_drpr.biaya_rawat) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=? ",rs2.getString("no_rawat"));
+                                jasamenejemen=datarawatjldr[1]+
+                                              datarawatjlpr[1]+
+                                              datarawatjldrpr[1];
+                                bhp=datarawatjldr[2]+
+                                    datarawatjlpr[2]+
+                                    datarawatjldrpr[2];
+                                total=datarawatjldr[3]+
+                                      datarawatjlpr[3]+
+                                      datarawatjldrpr[3];
 
                                 subjasasarana=subjasasarana+jasasarana;
                                 ttljasasarana=ttljasasarana+jasasarana;
@@ -1080,22 +1083,25 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     while(rs.next()){
                         jasasarana=0;jasamedis=0;jasamenejemen=0;bhp=0;total=0;
-                        jasasarana=Sequel.cariIsiAngka("select sum(rawat_inap_dr.material)+sum(rawat_inap_dr.kso) from rawat_inap_dr where rawat_inap_dr.no_rawat=? ",rs.getString("no_rawat"))+
-                                   Sequel.cariIsiAngka("select sum(rawat_inap_pr.material)+sum(rawat_inap_pr.kso) from rawat_inap_pr where rawat_inap_pr.no_rawat=? ",rs.getString("no_rawat"))+
-                                   Sequel.cariIsiAngka("select sum(rawat_inap_drpr.material)+sum(rawat_inap_drpr.kso) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=? ",rs.getString("no_rawat"));
+                        double[] datarawatinapdrpr=Sequel.cariIsiAngkaArray("select sum(rawat_inap_drpr.material)+sum(rawat_inap_drpr.kso),sum(rawat_inap_drpr.menejemen),sum(rawat_inap_drpr.bhp),sum(rawat_inap_drpr.biaya_rawat) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=?",4,rs.getString("no_rawat"));
+                        double[] datarawatinappr=Sequel.cariIsiAngkaArray("select sum(rawat_inap_pr.material)+sum(rawat_inap_pr.kso),sum(rawat_inap_pr.menejemen),sum(rawat_inap_pr.bhp),sum(rawat_inap_pr.biaya_rawat) from rawat_inap_pr where rawat_inap_pr.no_rawat=?",4,rs.getString("no_rawat"));
+                        double[] datarawatinapdr=Sequel.cariIsiAngkaArray("select sum(rawat_inap_dr.material)+sum(rawat_inap_dr.kso),sum(rawat_inap_dr.menejemen),sum(rawat_inap_dr.bhp),sum(rawat_inap_dr.biaya_rawat) from rawat_inap_dr where rawat_inap_dr.no_rawat=?",4,rs.getString("no_rawat"));
+                        jasasarana=datarawatinapdr[0]+
+                                   datarawatinappr[0]+
+                                   datarawatinapdrpr[0];
                         jasamedis=Sequel.cariIsiAngka("select sum(rawat_inap_dr.tarif_tindakandr) from rawat_inap_dr where rawat_inap_dr.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and rawat_inap_dr.kd_dokter='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(rawat_inap_pr.tarif_tindakanpr) from rawat_inap_pr where rawat_inap_pr.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and rawat_inap_pr.nip='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(rawat_inap_drpr.tarif_tindakandr) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=?"+(NmDokter.getText().trim().equals("")?"":" and rawat_inap_drpr.kd_dokter='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(rawat_inap_drpr.tarif_tindakanpr) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=?"+(NmDokter.getText().trim().equals("")?"":" and rawat_inap_drpr.nip='"+KdDokter.getText()+"' "),rs.getString("no_rawat"));
-                        jasamenejemen=Sequel.cariIsiAngka("select sum(rawat_inap_dr.menejemen) from rawat_inap_dr where rawat_inap_dr.no_rawat=? ",rs.getString("no_rawat"))+
-                                      Sequel.cariIsiAngka("select sum(rawat_inap_pr.menejemen) from rawat_inap_pr where rawat_inap_pr.no_rawat=? ",rs.getString("no_rawat"))+
-                                      Sequel.cariIsiAngka("select sum(rawat_inap_drpr.menejemen) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=? ",rs.getString("no_rawat"));
-                        bhp=Sequel.cariIsiAngka("select sum(rawat_inap_dr.bhp) from rawat_inap_dr where rawat_inap_dr.no_rawat=? ",rs.getString("no_rawat"))+
-                            Sequel.cariIsiAngka("select sum(rawat_inap_pr.bhp) from rawat_inap_pr where rawat_inap_pr.no_rawat=? ",rs.getString("no_rawat"))+
-                            Sequel.cariIsiAngka("select sum(rawat_inap_drpr.bhp) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=? ",rs.getString("no_rawat"));
-                        total=Sequel.cariIsiAngka("select sum(rawat_inap_dr.biaya_rawat) from rawat_inap_dr where rawat_inap_dr.no_rawat=? ",rs.getString("no_rawat"))+
-                              Sequel.cariIsiAngka("select sum(rawat_inap_pr.biaya_rawat) from rawat_inap_pr where rawat_inap_pr.no_rawat=? ",rs.getString("no_rawat"))+
-                              Sequel.cariIsiAngka("select sum(rawat_inap_drpr.biaya_rawat) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=? ",rs.getString("no_rawat"));
+                        jasamenejemen=datarawatinapdr[1]+
+                                      datarawatinappr[1]+
+                                      datarawatinapdrpr[1];
+                        bhp=datarawatinapdr[2]+
+                            datarawatinappr[2]+
+                            datarawatinapdrpr[2];
+                        total=datarawatinapdr[3]+
+                              datarawatinappr[3]+
+                              datarawatinapdrpr[3];
 
                         subjasasarana=subjasasarana+jasasarana;
                         ttljasasarana=ttljasasarana+jasasarana;
@@ -1148,7 +1154,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     while(rs.next()){
                         jasasarana=0;jasamedis=0;jasamenejemen=0;total=0;
-                        jasasarana=Sequel.cariIsiAngka("select sum(operasi.biayaalat)+sum(operasi.biayasewaok)+sum(operasi.akomodasi)+sum(operasi.biayasarpras) from operasi where operasi.no_rawat=? ",rs.getString("no_rawat"));
+                        double[] dataoperasi=Sequel.cariIsiAngkaArray("select sum(operasi.biayaalat)+sum(operasi.biayasewaok)+sum(operasi.akomodasi)+sum(operasi.biayasarpras),sum(operasi.bagian_rs) from operasi where operasi.no_rawat=?",2,rs.getString("no_rawat"));
+                        jasasarana=dataoperasi[0];
                         jasamedis=Sequel.cariIsiAngka("select sum(operasi.biayaoperator1) from operasi where operasi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and operasi.operator1='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(operasi.biayaoperator2) from operasi where operasi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and operasi.operator2='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(operasi.biayaoperator3) from operasi where operasi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and operasi.operator3='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
@@ -1172,7 +1179,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                                   Sequel.cariIsiAngka("select sum(operasi.biaya_omloop3) from operasi where operasi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and operasi.omloop3='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(operasi.biaya_omloop4) from operasi where operasi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and operasi.omloop4='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(operasi.biaya_omloop5) from operasi where operasi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and operasi.omloop5='"+KdDokter.getText()+"' "),rs.getString("no_rawat"));
-                        jasamenejemen=Sequel.cariIsiAngka("select sum(operasi.bagian_rs) from operasi where operasi.no_rawat=? ",rs.getString("no_rawat"));
+                        jasamenejemen=dataoperasi[1];
                         total=Sequel.cariIsiAngka("select sum(operasi.biayaoperator1)+sum(operasi.biayaoperator2)+"+
                                 "sum(operasi.biayaoperator3)+sum(operasi.biayaasisten_operator1)+sum(operasi.biayaasisten_operator2)+"+
                                 "sum(operasi.biayaasisten_operator3)+sum(operasi.biayainstrumen)+sum(operasi.biayadokter_anak)+"+
@@ -1235,8 +1242,10 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     while(rs.next()){
                         jasasarana=0;jasamedis=0;jasamenejemen=0;bhp=0;total=0;
-                        jasasarana=Sequel.cariIsiAngka("select sum(periksa_lab.bagian_rs)+sum(periksa_lab.kso) from periksa_lab where periksa_lab.no_rawat=? ",rs.getString("no_rawat"))+
-                                   Sequel.cariIsiAngka("select sum(detail_periksa_lab.bagian_rs)+sum(detail_periksa_lab.kso) from detail_periksa_lab where detail_periksa_lab.no_rawat=? ",rs.getString("no_rawat"));
+                        double[] datadetailperiksalab=Sequel.cariIsiAngkaArray("select sum(detail_periksa_lab.bagian_rs)+sum(detail_periksa_lab.kso),sum(detail_periksa_lab.menejemen),sum(detail_periksa_lab.bhp),sum(detail_periksa_lab.biaya_item) from detail_periksa_lab where detail_periksa_lab.no_rawat=?",4,rs.getString("no_rawat"));
+                        double[] dataperiksalab=Sequel.cariIsiAngkaArray("select sum(periksa_lab.bagian_rs)+sum(periksa_lab.kso),sum(periksa_lab.menejemen),sum(periksa_lab.bhp),sum(periksa_lab.biaya) from periksa_lab where periksa_lab.no_rawat=?",4,rs.getString("no_rawat"));
+                        jasasarana=dataperiksalab[0]+
+                                   datadetailperiksalab[0];
                         jasamedis=Sequel.cariIsiAngka("select sum(periksa_lab.tarif_tindakan_dokter) from periksa_lab where periksa_lab.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and periksa_lab.kd_dokter='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(periksa_lab.tarif_perujuk) from periksa_lab where periksa_lab.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and periksa_lab.dokter_perujuk='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(periksa_lab.tarif_tindakan_petugas) from periksa_lab where periksa_lab.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and periksa_lab.nip='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
@@ -1252,12 +1261,12 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                                                       "on periksa_lab.no_rawat=detail_periksa_lab.no_rawat and periksa_lab.kd_jenis_prw=detail_periksa_lab.kd_jenis_prw "+
                                                       "and periksa_lab.tgl_periksa=detail_periksa_lab.tgl_periksa and periksa_lab.jam=detail_periksa_lab.jam "+
                                                       " where detail_periksa_lab.no_rawat=?"+(NmDokter.getText().trim().equals("")?"":" and periksa_lab.nip='"+KdDokter.getText()+"' "),rs.getString("no_rawat"));
-                        jasamenejemen=Sequel.cariIsiAngka("select sum(periksa_lab.menejemen) from periksa_lab where periksa_lab.no_rawat=? ",rs.getString("no_rawat"))+
-                                      Sequel.cariIsiAngka("select sum(detail_periksa_lab.menejemen) from detail_periksa_lab where detail_periksa_lab.no_rawat=? ",rs.getString("no_rawat"));
-                        bhp=Sequel.cariIsiAngka("select sum(periksa_lab.bhp) from periksa_lab where periksa_lab.no_rawat=? ",rs.getString("no_rawat"))+
-                            Sequel.cariIsiAngka("select sum(detail_periksa_lab.bhp) from detail_periksa_lab where detail_periksa_lab.no_rawat=? ",rs.getString("no_rawat"));
-                        total=Sequel.cariIsiAngka("select sum(periksa_lab.biaya) from periksa_lab where periksa_lab.no_rawat=? ",rs.getString("no_rawat"))+
-                              Sequel.cariIsiAngka("select sum(detail_periksa_lab.biaya_item) from detail_periksa_lab where detail_periksa_lab.no_rawat=? ",rs.getString("no_rawat"));
+                        jasamenejemen=dataperiksalab[1]+
+                                      datadetailperiksalab[1];
+                        bhp=dataperiksalab[2]+
+                            datadetailperiksalab[2];
+                        total=dataperiksalab[3]+
+                              datadetailperiksalab[3];
 
                         subjasasarana=subjasasarana+jasasarana;
                         ttljasasarana=ttljasasarana+jasasarana;
@@ -1310,13 +1319,14 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     while(rs.next()){
                         jasasarana=0;jasamedis=0;jasamenejemen=0;bhp=0;total=0;
-                        jasasarana=Sequel.cariIsiAngka("select sum(periksa_radiologi.bagian_rs)+sum(periksa_radiologi.kso) from periksa_radiologi where periksa_radiologi.no_rawat=? ",rs.getString("no_rawat"));
+                        double[] dataperiksaradiologi=Sequel.cariIsiAngkaArray("select sum(periksa_radiologi.bagian_rs)+sum(periksa_radiologi.kso),sum(periksa_radiologi.menejemen),sum(periksa_radiologi.bhp),sum(periksa_radiologi.biaya) from periksa_radiologi where periksa_radiologi.no_rawat=?",4,rs.getString("no_rawat"));
+                        jasasarana=dataperiksaradiologi[0];
                         jasamedis=Sequel.cariIsiAngka("select sum(periksa_radiologi.tarif_tindakan_dokter) from periksa_radiologi where periksa_radiologi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and periksa_radiologi.kd_dokter='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(periksa_radiologi.tarif_perujuk) from periksa_radiologi where periksa_radiologi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and periksa_radiologi.dokter_perujuk='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(periksa_radiologi.tarif_tindakan_petugas) from periksa_radiologi where periksa_radiologi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and periksa_radiologi.nip='"+KdDokter.getText()+"' "),rs.getString("no_rawat"));
-                        jasamenejemen=Sequel.cariIsiAngka("select sum(periksa_radiologi.menejemen) from periksa_radiologi where periksa_radiologi.no_rawat=? ",rs.getString("no_rawat"));
-                        bhp=Sequel.cariIsiAngka("select sum(periksa_radiologi.bhp) from periksa_radiologi where periksa_radiologi.no_rawat=? ",rs.getString("no_rawat"));
-                        total=Sequel.cariIsiAngka("select sum(periksa_radiologi.biaya) from periksa_radiologi where periksa_radiologi.no_rawat=? ",rs.getString("no_rawat"));
+                        jasamenejemen=dataperiksaradiologi[1];
+                        bhp=dataperiksaradiologi[2];
+                        total=dataperiksaradiologi[3];
 
                         subjasasarana=subjasasarana+jasasarana;
                         ttljasasarana=ttljasasarana+jasasarana;
@@ -1423,22 +1433,25 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                             rs2=ps2.executeQuery();
                             while(rs2.next()){
                                 jasasarana=0;jasamedis=0;jasamenejemen=0;bhp=0;total=0;
-                                jasasarana=Sequel.cariIsiAngka("select sum(rawat_jl_dr.material)+sum(rawat_jl_dr.kso) from rawat_jl_dr where rawat_jl_dr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                           Sequel.cariIsiAngka("select sum(rawat_jl_pr.material)+sum(rawat_jl_pr.kso) from rawat_jl_pr where rawat_jl_pr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                           Sequel.cariIsiAngka("select sum(rawat_jl_drpr.material)+sum(rawat_jl_drpr.kso) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=? ",rs2.getString("no_rawat"));
+                                double[] datarawatjldrpr2=Sequel.cariIsiAngkaArray("select sum(rawat_jl_drpr.material)+sum(rawat_jl_drpr.kso),sum(rawat_jl_drpr.menejemen),sum(rawat_jl_drpr.bhp),sum(rawat_jl_drpr.biaya_rawat) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=?",4,rs2.getString("no_rawat"));
+                                double[] datarawatjlpr2=Sequel.cariIsiAngkaArray("select sum(rawat_jl_pr.material)+sum(rawat_jl_pr.kso),sum(rawat_jl_pr.menejemen),sum(rawat_jl_pr.bhp),sum(rawat_jl_pr.biaya_rawat) from rawat_jl_pr where rawat_jl_pr.no_rawat=?",4,rs2.getString("no_rawat"));
+                                double[] datarawatjldr2=Sequel.cariIsiAngkaArray("select sum(rawat_jl_dr.material)+sum(rawat_jl_dr.kso),sum(rawat_jl_dr.menejemen),sum(rawat_jl_dr.bhp),sum(rawat_jl_dr.biaya_rawat) from rawat_jl_dr where rawat_jl_dr.no_rawat=?",4,rs2.getString("no_rawat"));
+                                jasasarana=datarawatjldr2[0]+
+                                           datarawatjlpr2[0]+
+                                           datarawatjldrpr2[0];
                                 jasamedis=Sequel.cariIsiAngka("select sum(rawat_jl_dr.tarif_tindakandr) from rawat_jl_dr where rawat_jl_dr.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and rawat_jl_dr.kd_dokter='"+KdDokter.getText()+"' "),rs2.getString("no_rawat"))+
                                           Sequel.cariIsiAngka("select sum(rawat_jl_pr.tarif_tindakanpr) from rawat_jl_pr where rawat_jl_pr.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and rawat_jl_pr.nip='"+KdDokter.getText()+"' "),rs2.getString("no_rawat"))+
                                           Sequel.cariIsiAngka("select sum(rawat_jl_drpr.tarif_tindakandr) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=?"+(NmDokter.getText().trim().equals("")?"":" and rawat_jl_drpr.kd_dokter='"+KdDokter.getText()+"' "),rs2.getString("no_rawat"))+
                                           Sequel.cariIsiAngka("select sum(rawat_jl_drpr.tarif_tindakanpr) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=?"+(NmDokter.getText().trim().equals("")?"":" and rawat_jl_drpr.nip='"+KdDokter.getText()+"' "),rs2.getString("no_rawat"));
-                                jasamenejemen=Sequel.cariIsiAngka("select sum(rawat_jl_dr.menejemen) from rawat_jl_dr where rawat_jl_dr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                              Sequel.cariIsiAngka("select sum(rawat_jl_pr.menejemen) from rawat_jl_pr where rawat_jl_pr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                              Sequel.cariIsiAngka("select sum(rawat_jl_drpr.menejemen) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=? ",rs2.getString("no_rawat"));
-                                bhp=Sequel.cariIsiAngka("select sum(rawat_jl_dr.bhp) from rawat_jl_dr where rawat_jl_dr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                    Sequel.cariIsiAngka("select sum(rawat_jl_pr.bhp) from rawat_jl_pr where rawat_jl_pr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                    Sequel.cariIsiAngka("select sum(rawat_jl_drpr.bhp) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=? ",rs2.getString("no_rawat"));
-                                total=Sequel.cariIsiAngka("select sum(rawat_jl_dr.biaya_rawat) from rawat_jl_dr where rawat_jl_dr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                      Sequel.cariIsiAngka("select sum(rawat_jl_pr.biaya_rawat) from rawat_jl_pr where rawat_jl_pr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                      Sequel.cariIsiAngka("select sum(rawat_jl_drpr.biaya_rawat) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=? ",rs2.getString("no_rawat"));
+                                jasamenejemen=datarawatjldr2[1]+
+                                              datarawatjlpr2[1]+
+                                              datarawatjldrpr2[1];
+                                bhp=datarawatjldr2[2]+
+                                    datarawatjlpr2[2]+
+                                    datarawatjldrpr2[2];
+                                total=datarawatjldr2[3]+
+                                      datarawatjlpr2[3]+
+                                      datarawatjldrpr2[3];
 
                                 subjasasarana=subjasasarana+jasasarana;
                                 ttljasasarana=ttljasasarana+jasasarana;
@@ -1503,22 +1516,25 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     while(rs.next()){
                         jasasarana=0;jasamedis=0;jasamenejemen=0;bhp=0;total=0;
-                        jasasarana=Sequel.cariIsiAngka("select sum(rawat_inap_dr.material)+sum(rawat_inap_dr.kso) from rawat_inap_dr where rawat_inap_dr.no_rawat=? ",rs.getString("no_rawat"))+
-                                   Sequel.cariIsiAngka("select sum(rawat_inap_pr.material)+sum(rawat_inap_pr.kso) from rawat_inap_pr where rawat_inap_pr.no_rawat=? ",rs.getString("no_rawat"))+
-                                   Sequel.cariIsiAngka("select sum(rawat_inap_drpr.material)+sum(rawat_inap_drpr.kso) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=? ",rs.getString("no_rawat"));
+                        double[] datarawatinapdrpr2=Sequel.cariIsiAngkaArray("select sum(rawat_inap_drpr.material)+sum(rawat_inap_drpr.kso),sum(rawat_inap_drpr.menejemen),sum(rawat_inap_drpr.bhp),sum(rawat_inap_drpr.biaya_rawat) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=?",4,rs.getString("no_rawat"));
+                        double[] datarawatinappr2=Sequel.cariIsiAngkaArray("select sum(rawat_inap_pr.material)+sum(rawat_inap_pr.kso),sum(rawat_inap_pr.menejemen),sum(rawat_inap_pr.bhp),sum(rawat_inap_pr.biaya_rawat) from rawat_inap_pr where rawat_inap_pr.no_rawat=?",4,rs.getString("no_rawat"));
+                        double[] datarawatinapdr2=Sequel.cariIsiAngkaArray("select sum(rawat_inap_dr.material)+sum(rawat_inap_dr.kso),sum(rawat_inap_dr.menejemen),sum(rawat_inap_dr.bhp),sum(rawat_inap_dr.biaya_rawat) from rawat_inap_dr where rawat_inap_dr.no_rawat=?",4,rs.getString("no_rawat"));
+                        jasasarana=datarawatinapdr2[0]+
+                                   datarawatinappr2[0]+
+                                   datarawatinapdrpr2[0];
                         jasamedis=Sequel.cariIsiAngka("select sum(rawat_inap_dr.tarif_tindakandr) from rawat_inap_dr where rawat_inap_dr.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and rawat_inap_dr.kd_dokter='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(rawat_inap_pr.tarif_tindakanpr) from rawat_inap_pr where rawat_inap_pr.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and rawat_inap_pr.nip='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(rawat_inap_drpr.tarif_tindakandr) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=?"+(NmDokter.getText().trim().equals("")?"":" and rawat_inap_drpr.kd_dokter='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(rawat_inap_drpr.tarif_tindakanpr) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=?"+(NmDokter.getText().trim().equals("")?"":" and rawat_inap_drpr.nip='"+KdDokter.getText()+"' "),rs.getString("no_rawat"));
-                        jasamenejemen=Sequel.cariIsiAngka("select sum(rawat_inap_dr.menejemen) from rawat_inap_dr where rawat_inap_dr.no_rawat=? ",rs.getString("no_rawat"))+
-                                      Sequel.cariIsiAngka("select sum(rawat_inap_pr.menejemen) from rawat_inap_pr where rawat_inap_pr.no_rawat=? ",rs.getString("no_rawat"))+
-                                      Sequel.cariIsiAngka("select sum(rawat_inap_drpr.menejemen) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=? ",rs.getString("no_rawat"));
-                        bhp=Sequel.cariIsiAngka("select sum(rawat_inap_dr.bhp) from rawat_inap_dr where rawat_inap_dr.no_rawat=? ",rs.getString("no_rawat"))+
-                            Sequel.cariIsiAngka("select sum(rawat_inap_pr.bhp) from rawat_inap_pr where rawat_inap_pr.no_rawat=? ",rs.getString("no_rawat"))+
-                            Sequel.cariIsiAngka("select sum(rawat_inap_drpr.bhp) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=? ",rs.getString("no_rawat"));
-                        total=Sequel.cariIsiAngka("select sum(rawat_inap_dr.biaya_rawat) from rawat_inap_dr where rawat_inap_dr.no_rawat=? ",rs.getString("no_rawat"))+
-                              Sequel.cariIsiAngka("select sum(rawat_inap_pr.biaya_rawat) from rawat_inap_pr where rawat_inap_pr.no_rawat=? ",rs.getString("no_rawat"))+
-                              Sequel.cariIsiAngka("select sum(rawat_inap_drpr.biaya_rawat) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=? ",rs.getString("no_rawat"));
+                        jasamenejemen=datarawatinapdr2[1]+
+                                      datarawatinappr2[1]+
+                                      datarawatinapdrpr2[1];
+                        bhp=datarawatinapdr2[2]+
+                            datarawatinappr2[2]+
+                            datarawatinapdrpr2[2];
+                        total=datarawatinapdr2[3]+
+                              datarawatinappr2[3]+
+                              datarawatinapdrpr2[3];
 
                         subjasasarana=subjasasarana+jasasarana;
                         ttljasasarana=ttljasasarana+jasasarana;
@@ -1573,7 +1589,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     while(rs.next()){
                         jasasarana=0;jasamedis=0;jasamenejemen=0;total=0;
-                        jasasarana=Sequel.cariIsiAngka("select sum(operasi.biayaalat)+sum(operasi.biayasewaok)+sum(operasi.akomodasi)+sum(operasi.biayasarpras) from operasi where operasi.no_rawat=? ",rs.getString("no_rawat"));
+                        double[] dataoperasi2=Sequel.cariIsiAngkaArray("select sum(operasi.biayaalat)+sum(operasi.biayasewaok)+sum(operasi.akomodasi)+sum(operasi.biayasarpras),sum(operasi.bagian_rs) from operasi where operasi.no_rawat=?",2,rs.getString("no_rawat"));
+                        jasasarana=dataoperasi2[0];
                         jasamedis=Sequel.cariIsiAngka("select sum(operasi.biayaoperator1) from operasi where operasi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and operasi.operator1='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(operasi.biayaoperator2) from operasi where operasi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and operasi.operator2='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(operasi.biayaoperator3) from operasi where operasi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and operasi.operator3='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
@@ -1597,7 +1614,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                                   Sequel.cariIsiAngka("select sum(operasi.biaya_omloop3) from operasi where operasi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and operasi.omloop3='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(operasi.biaya_omloop4) from operasi where operasi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and operasi.omloop4='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(operasi.biaya_omloop5) from operasi where operasi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and operasi.omloop5='"+KdDokter.getText()+"' "),rs.getString("no_rawat"));
-                        jasamenejemen=Sequel.cariIsiAngka("select sum(operasi.bagian_rs) from operasi where operasi.no_rawat=? ",rs.getString("no_rawat"));
+                        jasamenejemen=dataoperasi2[1];
                         total=Sequel.cariIsiAngka("select sum(operasi.biayaoperator1)+sum(operasi.biayaoperator2)+"+
                                 "sum(operasi.biayaoperator3)+sum(operasi.biayaasisten_operator1)+sum(operasi.biayaasisten_operator2)+"+
                                 "sum(operasi.biayaasisten_operator3)+sum(operasi.biayainstrumen)+sum(operasi.biayadokter_anak)+"+
@@ -1662,8 +1679,10 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     while(rs.next()){
                         jasasarana=0;jasamedis=0;jasamenejemen=0;bhp=0;total=0;
-                        jasasarana=Sequel.cariIsiAngka("select sum(periksa_lab.bagian_rs)+sum(periksa_lab.kso) from periksa_lab where periksa_lab.no_rawat=? ",rs.getString("no_rawat"))+
-                                   Sequel.cariIsiAngka("select sum(detail_periksa_lab.bagian_rs)+sum(detail_periksa_lab.kso) from detail_periksa_lab where detail_periksa_lab.no_rawat=? ",rs.getString("no_rawat"));
+                        double[] datadetailperiksalab2=Sequel.cariIsiAngkaArray("select sum(detail_periksa_lab.bagian_rs)+sum(detail_periksa_lab.kso),sum(detail_periksa_lab.menejemen),sum(detail_periksa_lab.bhp),sum(detail_periksa_lab.biaya_item) from detail_periksa_lab where detail_periksa_lab.no_rawat=?",4,rs.getString("no_rawat"));
+                        double[] dataperiksalab2=Sequel.cariIsiAngkaArray("select sum(periksa_lab.bagian_rs)+sum(periksa_lab.kso),sum(periksa_lab.menejemen),sum(periksa_lab.bhp),sum(periksa_lab.biaya) from periksa_lab where periksa_lab.no_rawat=?",4,rs.getString("no_rawat"));
+                        jasasarana=dataperiksalab2[0]+
+                                   datadetailperiksalab2[0];
                         jasamedis=Sequel.cariIsiAngka("select sum(periksa_lab.tarif_tindakan_dokter) from periksa_lab where periksa_lab.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and periksa_lab.kd_dokter='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(periksa_lab.tarif_perujuk) from periksa_lab where periksa_lab.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and periksa_lab.dokter_perujuk='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(periksa_lab.tarif_tindakan_petugas) from periksa_lab where periksa_lab.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and periksa_lab.nip='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
@@ -1679,12 +1698,12 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                                                       "on periksa_lab.no_rawat=detail_periksa_lab.no_rawat and periksa_lab.kd_jenis_prw=detail_periksa_lab.kd_jenis_prw "+
                                                       "and periksa_lab.tgl_periksa=detail_periksa_lab.tgl_periksa and periksa_lab.jam=detail_periksa_lab.jam "+
                                                       " where detail_periksa_lab.no_rawat=?"+(NmDokter.getText().trim().equals("")?"":" and periksa_lab.nip='"+KdDokter.getText()+"' "),rs.getString("no_rawat"));
-                        jasamenejemen=Sequel.cariIsiAngka("select sum(periksa_lab.menejemen) from periksa_lab where periksa_lab.no_rawat=? ",rs.getString("no_rawat"))+
-                                      Sequel.cariIsiAngka("select sum(detail_periksa_lab.menejemen) from detail_periksa_lab where detail_periksa_lab.no_rawat=? ",rs.getString("no_rawat"));
-                        bhp=Sequel.cariIsiAngka("select sum(periksa_lab.bhp) from periksa_lab where periksa_lab.no_rawat=? ",rs.getString("no_rawat"))+
-                            Sequel.cariIsiAngka("select sum(detail_periksa_lab.bhp) from detail_periksa_lab where detail_periksa_lab.no_rawat=? ",rs.getString("no_rawat"));
-                        total=Sequel.cariIsiAngka("select sum(periksa_lab.biaya) from periksa_lab where periksa_lab.no_rawat=? ",rs.getString("no_rawat"))+
-                              Sequel.cariIsiAngka("select sum(detail_periksa_lab.biaya_item) from detail_periksa_lab where detail_periksa_lab.no_rawat=? ",rs.getString("no_rawat"));
+                        jasamenejemen=dataperiksalab2[1]+
+                                      datadetailperiksalab2[1];
+                        bhp=dataperiksalab2[2]+
+                            datadetailperiksalab2[2];
+                        total=dataperiksalab2[3]+
+                              datadetailperiksalab2[3];
 
                         subjasasarana=subjasasarana+jasasarana;
                         ttljasasarana=ttljasasarana+jasasarana;
@@ -1739,13 +1758,14 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     while(rs.next()){
                         jasasarana=0;jasamedis=0;jasamenejemen=0;bhp=0;total=0;
-                        jasasarana=Sequel.cariIsiAngka("select sum(periksa_radiologi.bagian_rs)+sum(periksa_radiologi.kso) from periksa_radiologi where periksa_radiologi.no_rawat=? ",rs.getString("no_rawat"));
+                        double[] dataperiksaradiologi2=Sequel.cariIsiAngkaArray("select sum(periksa_radiologi.bagian_rs)+sum(periksa_radiologi.kso),sum(periksa_radiologi.menejemen),sum(periksa_radiologi.bhp),sum(periksa_radiologi.biaya) from periksa_radiologi where periksa_radiologi.no_rawat=?",4,rs.getString("no_rawat"));
+                        jasasarana=dataperiksaradiologi2[0];
                         jasamedis=Sequel.cariIsiAngka("select sum(periksa_radiologi.tarif_tindakan_dokter) from periksa_radiologi where periksa_radiologi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and periksa_radiologi.kd_dokter='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(periksa_radiologi.tarif_perujuk) from periksa_radiologi where periksa_radiologi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and periksa_radiologi.dokter_perujuk='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(periksa_radiologi.tarif_tindakan_petugas) from periksa_radiologi where periksa_radiologi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and periksa_radiologi.nip='"+KdDokter.getText()+"' "),rs.getString("no_rawat"));
-                        jasamenejemen=Sequel.cariIsiAngka("select sum(periksa_radiologi.menejemen) from periksa_radiologi where periksa_radiologi.no_rawat=? ",rs.getString("no_rawat"));
-                        bhp=Sequel.cariIsiAngka("select sum(periksa_radiologi.bhp) from periksa_radiologi where periksa_radiologi.no_rawat=? ",rs.getString("no_rawat"));
-                        total=Sequel.cariIsiAngka("select sum(periksa_radiologi.biaya) from periksa_radiologi where periksa_radiologi.no_rawat=? ",rs.getString("no_rawat"));
+                        jasamenejemen=dataperiksaradiologi2[1];
+                        bhp=dataperiksaradiologi2[2];
+                        total=dataperiksaradiologi2[3];
 
                         subjasasarana=subjasasarana+jasasarana;
                         ttljasasarana=ttljasasarana+jasasarana;
@@ -1852,22 +1872,25 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                             rs2=ps2.executeQuery();
                             while(rs2.next()){
                                 jasasarana=0;jasamedis=0;jasamenejemen=0;bhp=0;total=0;
-                                jasasarana=Sequel.cariIsiAngka("select sum(rawat_jl_dr.material)+sum(rawat_jl_dr.kso) from rawat_jl_dr where rawat_jl_dr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                           Sequel.cariIsiAngka("select sum(rawat_jl_pr.material)+sum(rawat_jl_pr.kso) from rawat_jl_pr where rawat_jl_pr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                           Sequel.cariIsiAngka("select sum(rawat_jl_drpr.material)+sum(rawat_jl_drpr.kso) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=? ",rs2.getString("no_rawat"));
+                                double[] datarawatjldrpr3=Sequel.cariIsiAngkaArray("select sum(rawat_jl_drpr.material)+sum(rawat_jl_drpr.kso),sum(rawat_jl_drpr.menejemen),sum(rawat_jl_drpr.bhp),sum(rawat_jl_drpr.biaya_rawat) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=?",4,rs2.getString("no_rawat"));
+                                double[] datarawatjlpr3=Sequel.cariIsiAngkaArray("select sum(rawat_jl_pr.material)+sum(rawat_jl_pr.kso),sum(rawat_jl_pr.menejemen),sum(rawat_jl_pr.bhp),sum(rawat_jl_pr.biaya_rawat) from rawat_jl_pr where rawat_jl_pr.no_rawat=?",4,rs2.getString("no_rawat"));
+                                double[] datarawatjldr3=Sequel.cariIsiAngkaArray("select sum(rawat_jl_dr.material)+sum(rawat_jl_dr.kso),sum(rawat_jl_dr.menejemen),sum(rawat_jl_dr.bhp),sum(rawat_jl_dr.biaya_rawat) from rawat_jl_dr where rawat_jl_dr.no_rawat=?",4,rs2.getString("no_rawat"));
+                                jasasarana=datarawatjldr3[0]+
+                                           datarawatjlpr3[0]+
+                                           datarawatjldrpr3[0];
                                 jasamedis=Sequel.cariIsiAngka("select sum(rawat_jl_dr.tarif_tindakandr) from rawat_jl_dr where rawat_jl_dr.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and rawat_jl_dr.kd_dokter='"+KdDokter.getText()+"' "),rs2.getString("no_rawat"))+
                                           Sequel.cariIsiAngka("select sum(rawat_jl_pr.tarif_tindakanpr) from rawat_jl_pr where rawat_jl_pr.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and rawat_jl_pr.nip='"+KdDokter.getText()+"' "),rs2.getString("no_rawat"))+
                                           Sequel.cariIsiAngka("select sum(rawat_jl_drpr.tarif_tindakandr) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=?"+(NmDokter.getText().trim().equals("")?"":" and rawat_jl_drpr.kd_dokter='"+KdDokter.getText()+"' "),rs2.getString("no_rawat"))+
                                           Sequel.cariIsiAngka("select sum(rawat_jl_drpr.tarif_tindakanpr) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=?"+(NmDokter.getText().trim().equals("")?"":" and rawat_jl_drpr.nip='"+KdDokter.getText()+"' "),rs2.getString("no_rawat"));
-                                jasamenejemen=Sequel.cariIsiAngka("select sum(rawat_jl_dr.menejemen) from rawat_jl_dr where rawat_jl_dr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                              Sequel.cariIsiAngka("select sum(rawat_jl_pr.menejemen) from rawat_jl_pr where rawat_jl_pr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                              Sequel.cariIsiAngka("select sum(rawat_jl_drpr.menejemen) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=? ",rs2.getString("no_rawat"));
-                                bhp=Sequel.cariIsiAngka("select sum(rawat_jl_dr.bhp) from rawat_jl_dr where rawat_jl_dr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                    Sequel.cariIsiAngka("select sum(rawat_jl_pr.bhp) from rawat_jl_pr where rawat_jl_pr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                    Sequel.cariIsiAngka("select sum(rawat_jl_drpr.bhp) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=? ",rs2.getString("no_rawat"));
-                                total=Sequel.cariIsiAngka("select sum(rawat_jl_dr.biaya_rawat) from rawat_jl_dr where rawat_jl_dr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                      Sequel.cariIsiAngka("select sum(rawat_jl_pr.biaya_rawat) from rawat_jl_pr where rawat_jl_pr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                      Sequel.cariIsiAngka("select sum(rawat_jl_drpr.biaya_rawat) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=? ",rs2.getString("no_rawat"));
+                                jasamenejemen=datarawatjldr3[1]+
+                                              datarawatjlpr3[1]+
+                                              datarawatjldrpr3[1];
+                                bhp=datarawatjldr3[2]+
+                                    datarawatjlpr3[2]+
+                                    datarawatjldrpr3[2];
+                                total=datarawatjldr3[3]+
+                                      datarawatjlpr3[3]+
+                                      datarawatjldrpr3[3];
 
                                 subjasasarana=subjasasarana+jasasarana;
                                 ttljasasarana=ttljasasarana+jasasarana;
@@ -1932,22 +1955,25 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     while(rs.next()){
                         jasasarana=0;jasamedis=0;jasamenejemen=0;bhp=0;total=0;
-                        jasasarana=Sequel.cariIsiAngka("select sum(rawat_inap_dr.material)+sum(rawat_inap_dr.kso) from rawat_inap_dr where rawat_inap_dr.no_rawat=? ",rs.getString("no_rawat"))+
-                                   Sequel.cariIsiAngka("select sum(rawat_inap_pr.material)+sum(rawat_inap_pr.kso) from rawat_inap_pr where rawat_inap_pr.no_rawat=? ",rs.getString("no_rawat"))+
-                                   Sequel.cariIsiAngka("select sum(rawat_inap_drpr.material)+sum(rawat_inap_drpr.kso) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=? ",rs.getString("no_rawat"));
+                        double[] datarawatinapdrpr3=Sequel.cariIsiAngkaArray("select sum(rawat_inap_drpr.material)+sum(rawat_inap_drpr.kso),sum(rawat_inap_drpr.menejemen),sum(rawat_inap_drpr.bhp),sum(rawat_inap_drpr.biaya_rawat) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=?",4,rs.getString("no_rawat"));
+                        double[] datarawatinappr3=Sequel.cariIsiAngkaArray("select sum(rawat_inap_pr.material)+sum(rawat_inap_pr.kso),sum(rawat_inap_pr.menejemen),sum(rawat_inap_pr.bhp),sum(rawat_inap_pr.biaya_rawat) from rawat_inap_pr where rawat_inap_pr.no_rawat=?",4,rs.getString("no_rawat"));
+                        double[] datarawatinapdr3=Sequel.cariIsiAngkaArray("select sum(rawat_inap_dr.material)+sum(rawat_inap_dr.kso),sum(rawat_inap_dr.menejemen),sum(rawat_inap_dr.bhp),sum(rawat_inap_dr.biaya_rawat) from rawat_inap_dr where rawat_inap_dr.no_rawat=?",4,rs.getString("no_rawat"));
+                        jasasarana=datarawatinapdr3[0]+
+                                   datarawatinappr3[0]+
+                                   datarawatinapdrpr3[0];
                         jasamedis=Sequel.cariIsiAngka("select sum(rawat_inap_dr.tarif_tindakandr) from rawat_inap_dr where rawat_inap_dr.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and rawat_inap_dr.kd_dokter='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(rawat_inap_pr.tarif_tindakanpr) from rawat_inap_pr where rawat_inap_pr.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and rawat_inap_pr.nip='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(rawat_inap_drpr.tarif_tindakandr) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=?"+(NmDokter.getText().trim().equals("")?"":" and rawat_inap_drpr.kd_dokter='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(rawat_inap_drpr.tarif_tindakanpr) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=?"+(NmDokter.getText().trim().equals("")?"":" and rawat_inap_drpr.nip='"+KdDokter.getText()+"' "),rs.getString("no_rawat"));
-                        jasamenejemen=Sequel.cariIsiAngka("select sum(rawat_inap_dr.menejemen) from rawat_inap_dr where rawat_inap_dr.no_rawat=? ",rs.getString("no_rawat"))+
-                                      Sequel.cariIsiAngka("select sum(rawat_inap_pr.menejemen) from rawat_inap_pr where rawat_inap_pr.no_rawat=? ",rs.getString("no_rawat"))+
-                                      Sequel.cariIsiAngka("select sum(rawat_inap_drpr.menejemen) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=? ",rs.getString("no_rawat"));
-                        bhp=Sequel.cariIsiAngka("select sum(rawat_inap_dr.bhp) from rawat_inap_dr where rawat_inap_dr.no_rawat=? ",rs.getString("no_rawat"))+
-                            Sequel.cariIsiAngka("select sum(rawat_inap_pr.bhp) from rawat_inap_pr where rawat_inap_pr.no_rawat=? ",rs.getString("no_rawat"))+
-                            Sequel.cariIsiAngka("select sum(rawat_inap_drpr.bhp) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=? ",rs.getString("no_rawat"));
-                        total=Sequel.cariIsiAngka("select sum(rawat_inap_dr.biaya_rawat) from rawat_inap_dr where rawat_inap_dr.no_rawat=? ",rs.getString("no_rawat"))+
-                              Sequel.cariIsiAngka("select sum(rawat_inap_pr.biaya_rawat) from rawat_inap_pr where rawat_inap_pr.no_rawat=? ",rs.getString("no_rawat"))+
-                              Sequel.cariIsiAngka("select sum(rawat_inap_drpr.biaya_rawat) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=? ",rs.getString("no_rawat"));
+                        jasamenejemen=datarawatinapdr3[1]+
+                                      datarawatinappr3[1]+
+                                      datarawatinapdrpr3[1];
+                        bhp=datarawatinapdr3[2]+
+                            datarawatinappr3[2]+
+                            datarawatinapdrpr3[2];
+                        total=datarawatinapdr3[3]+
+                              datarawatinappr3[3]+
+                              datarawatinapdrpr3[3];
 
                         subjasasarana=subjasasarana+jasasarana;
                         ttljasasarana=ttljasasarana+jasasarana;
@@ -2002,7 +2028,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     while(rs.next()){
                         jasasarana=0;jasamedis=0;jasamenejemen=0;total=0;
-                        jasasarana=Sequel.cariIsiAngka("select sum(operasi.biayaalat)+sum(operasi.biayasewaok)+sum(operasi.akomodasi)+sum(operasi.biayasarpras) from operasi where operasi.no_rawat=? ",rs.getString("no_rawat"));
+                        double[] dataoperasi3=Sequel.cariIsiAngkaArray("select sum(operasi.biayaalat)+sum(operasi.biayasewaok)+sum(operasi.akomodasi)+sum(operasi.biayasarpras),sum(operasi.bagian_rs) from operasi where operasi.no_rawat=?",2,rs.getString("no_rawat"));
+                        jasasarana=dataoperasi3[0];
                         jasamedis=Sequel.cariIsiAngka("select sum(operasi.biayaoperator1) from operasi where operasi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and operasi.operator1='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(operasi.biayaoperator2) from operasi where operasi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and operasi.operator2='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(operasi.biayaoperator3) from operasi where operasi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and operasi.operator3='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
@@ -2026,7 +2053,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                                   Sequel.cariIsiAngka("select sum(operasi.biaya_omloop3) from operasi where operasi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and operasi.omloop3='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(operasi.biaya_omloop4) from operasi where operasi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and operasi.omloop4='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(operasi.biaya_omloop5) from operasi where operasi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and operasi.omloop5='"+KdDokter.getText()+"' "),rs.getString("no_rawat"));
-                        jasamenejemen=Sequel.cariIsiAngka("select sum(operasi.bagian_rs) from operasi where operasi.no_rawat=? ",rs.getString("no_rawat"));
+                        jasamenejemen=dataoperasi3[1];
                         total=Sequel.cariIsiAngka("select sum(operasi.biayaoperator1)+sum(operasi.biayaoperator2)+"+
                                 "sum(operasi.biayaoperator3)+sum(operasi.biayaasisten_operator1)+sum(operasi.biayaasisten_operator2)+"+
                                 "sum(operasi.biayaasisten_operator3)+sum(operasi.biayainstrumen)+sum(operasi.biayadokter_anak)+"+
@@ -2091,8 +2118,10 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     while(rs.next()){
                         jasasarana=0;jasamedis=0;jasamenejemen=0;bhp=0;total=0;
-                        jasasarana=Sequel.cariIsiAngka("select sum(periksa_lab.bagian_rs)+sum(periksa_lab.kso) from periksa_lab where periksa_lab.no_rawat=? ",rs.getString("no_rawat"))+
-                                   Sequel.cariIsiAngka("select sum(detail_periksa_lab.bagian_rs)+sum(detail_periksa_lab.kso) from detail_periksa_lab where detail_periksa_lab.no_rawat=? ",rs.getString("no_rawat"));
+                        double[] datadetailperiksalab3=Sequel.cariIsiAngkaArray("select sum(detail_periksa_lab.bagian_rs)+sum(detail_periksa_lab.kso),sum(detail_periksa_lab.menejemen),sum(detail_periksa_lab.bhp),sum(detail_periksa_lab.biaya_item) from detail_periksa_lab where detail_periksa_lab.no_rawat=?",4,rs.getString("no_rawat"));
+                        double[] dataperiksalab3=Sequel.cariIsiAngkaArray("select sum(periksa_lab.bagian_rs)+sum(periksa_lab.kso),sum(periksa_lab.menejemen),sum(periksa_lab.bhp),sum(periksa_lab.biaya) from periksa_lab where periksa_lab.no_rawat=?",4,rs.getString("no_rawat"));
+                        jasasarana=dataperiksalab3[0]+
+                                   datadetailperiksalab3[0];
                         jasamedis=Sequel.cariIsiAngka("select sum(periksa_lab.tarif_tindakan_dokter) from periksa_lab where periksa_lab.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and periksa_lab.kd_dokter='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(periksa_lab.tarif_perujuk) from periksa_lab where periksa_lab.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and periksa_lab.dokter_perujuk='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(periksa_lab.tarif_tindakan_petugas) from periksa_lab where periksa_lab.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and periksa_lab.nip='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
@@ -2108,12 +2137,12 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                                                       "on periksa_lab.no_rawat=detail_periksa_lab.no_rawat and periksa_lab.kd_jenis_prw=detail_periksa_lab.kd_jenis_prw "+
                                                       "and periksa_lab.tgl_periksa=detail_periksa_lab.tgl_periksa and periksa_lab.jam=detail_periksa_lab.jam "+
                                                       " where detail_periksa_lab.no_rawat=?"+(NmDokter.getText().trim().equals("")?"":" and periksa_lab.nip='"+KdDokter.getText()+"' "),rs.getString("no_rawat"));
-                        jasamenejemen=Sequel.cariIsiAngka("select sum(periksa_lab.menejemen) from periksa_lab where periksa_lab.no_rawat=? ",rs.getString("no_rawat"))+
-                                      Sequel.cariIsiAngka("select sum(detail_periksa_lab.menejemen) from detail_periksa_lab where detail_periksa_lab.no_rawat=? ",rs.getString("no_rawat"));
-                        bhp=Sequel.cariIsiAngka("select sum(periksa_lab.bhp) from periksa_lab where periksa_lab.no_rawat=? ",rs.getString("no_rawat"))+
-                            Sequel.cariIsiAngka("select sum(detail_periksa_lab.bhp) from detail_periksa_lab where detail_periksa_lab.no_rawat=? ",rs.getString("no_rawat"));
-                        total=Sequel.cariIsiAngka("select sum(periksa_lab.biaya) from periksa_lab where periksa_lab.no_rawat=? ",rs.getString("no_rawat"))+
-                              Sequel.cariIsiAngka("select sum(detail_periksa_lab.biaya_item) from detail_periksa_lab where detail_periksa_lab.no_rawat=? ",rs.getString("no_rawat"));
+                        jasamenejemen=dataperiksalab3[1]+
+                                      datadetailperiksalab3[1];
+                        bhp=dataperiksalab3[2]+
+                            datadetailperiksalab3[2];
+                        total=dataperiksalab3[3]+
+                              datadetailperiksalab3[3];
 
                         subjasasarana=subjasasarana+jasasarana;
                         ttljasasarana=ttljasasarana+jasasarana;
@@ -2168,13 +2197,14 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     while(rs.next()){
                         jasasarana=0;jasamedis=0;jasamenejemen=0;bhp=0;total=0;
-                        jasasarana=Sequel.cariIsiAngka("select sum(periksa_radiologi.bagian_rs)+sum(periksa_radiologi.kso) from periksa_radiologi where periksa_radiologi.no_rawat=? ",rs.getString("no_rawat"));
+                        double[] dataperiksaradiologi3=Sequel.cariIsiAngkaArray("select sum(periksa_radiologi.bagian_rs)+sum(periksa_radiologi.kso),sum(periksa_radiologi.menejemen),sum(periksa_radiologi.bhp),sum(periksa_radiologi.biaya) from periksa_radiologi where periksa_radiologi.no_rawat=?",4,rs.getString("no_rawat"));
+                        jasasarana=dataperiksaradiologi3[0];
                         jasamedis=Sequel.cariIsiAngka("select sum(periksa_radiologi.tarif_tindakan_dokter) from periksa_radiologi where periksa_radiologi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and periksa_radiologi.kd_dokter='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(periksa_radiologi.tarif_perujuk) from periksa_radiologi where periksa_radiologi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and periksa_radiologi.dokter_perujuk='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(periksa_radiologi.tarif_tindakan_petugas) from periksa_radiologi where periksa_radiologi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and periksa_radiologi.nip='"+KdDokter.getText()+"' "),rs.getString("no_rawat"));
-                        jasamenejemen=Sequel.cariIsiAngka("select sum(periksa_radiologi.menejemen) from periksa_radiologi where periksa_radiologi.no_rawat=? ",rs.getString("no_rawat"));
-                        bhp=Sequel.cariIsiAngka("select sum(periksa_radiologi.bhp) from periksa_radiologi where periksa_radiologi.no_rawat=? ",rs.getString("no_rawat"));
-                        total=Sequel.cariIsiAngka("select sum(periksa_radiologi.biaya) from periksa_radiologi where periksa_radiologi.no_rawat=? ",rs.getString("no_rawat"));
+                        jasamenejemen=dataperiksaradiologi3[1];
+                        bhp=dataperiksaradiologi3[2];
+                        total=dataperiksaradiologi3[3];
 
                         subjasasarana=subjasasarana+jasasarana;
                         ttljasasarana=ttljasasarana+jasasarana;
@@ -2280,22 +2310,25 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                             rs2=ps2.executeQuery();
                             while(rs2.next()){
                                 jasasarana=0;jasamedis=0;jasamenejemen=0;bhp=0;total=0;
-                                jasasarana=Sequel.cariIsiAngka("select sum(rawat_jl_dr.material)+sum(rawat_jl_dr.kso) from rawat_jl_dr where rawat_jl_dr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                           Sequel.cariIsiAngka("select sum(rawat_jl_pr.material)+sum(rawat_jl_pr.kso) from rawat_jl_pr where rawat_jl_pr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                           Sequel.cariIsiAngka("select sum(rawat_jl_drpr.material)+sum(rawat_jl_drpr.kso) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=? ",rs2.getString("no_rawat"));
+                                double[] datarawatjldrpr4=Sequel.cariIsiAngkaArray("select sum(rawat_jl_drpr.material)+sum(rawat_jl_drpr.kso),sum(rawat_jl_drpr.menejemen),sum(rawat_jl_drpr.bhp),sum(rawat_jl_drpr.biaya_rawat) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=?",4,rs2.getString("no_rawat"));
+                                double[] datarawatjlpr4=Sequel.cariIsiAngkaArray("select sum(rawat_jl_pr.material)+sum(rawat_jl_pr.kso),sum(rawat_jl_pr.menejemen),sum(rawat_jl_pr.bhp),sum(rawat_jl_pr.biaya_rawat) from rawat_jl_pr where rawat_jl_pr.no_rawat=?",4,rs2.getString("no_rawat"));
+                                double[] datarawatjldr4=Sequel.cariIsiAngkaArray("select sum(rawat_jl_dr.material)+sum(rawat_jl_dr.kso),sum(rawat_jl_dr.menejemen),sum(rawat_jl_dr.bhp),sum(rawat_jl_dr.biaya_rawat) from rawat_jl_dr where rawat_jl_dr.no_rawat=?",4,rs2.getString("no_rawat"));
+                                jasasarana=datarawatjldr4[0]+
+                                           datarawatjlpr4[0]+
+                                           datarawatjldrpr4[0];
                                 jasamedis=Sequel.cariIsiAngka("select sum(rawat_jl_dr.tarif_tindakandr) from rawat_jl_dr where rawat_jl_dr.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and rawat_jl_dr.kd_dokter='"+KdDokter.getText()+"' "),rs2.getString("no_rawat"))+
                                           Sequel.cariIsiAngka("select sum(rawat_jl_pr.tarif_tindakanpr) from rawat_jl_pr where rawat_jl_pr.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and rawat_jl_pr.nip='"+KdDokter.getText()+"' "),rs2.getString("no_rawat"))+
                                           Sequel.cariIsiAngka("select sum(rawat_jl_drpr.tarif_tindakandr) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=?"+(NmDokter.getText().trim().equals("")?"":" and rawat_jl_drpr.kd_dokter='"+KdDokter.getText()+"' "),rs2.getString("no_rawat"))+
                                           Sequel.cariIsiAngka("select sum(rawat_jl_drpr.tarif_tindakanpr) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=?"+(NmDokter.getText().trim().equals("")?"":" and rawat_jl_drpr.nip='"+KdDokter.getText()+"' "),rs2.getString("no_rawat"));
-                                jasamenejemen=Sequel.cariIsiAngka("select sum(rawat_jl_dr.menejemen) from rawat_jl_dr where rawat_jl_dr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                              Sequel.cariIsiAngka("select sum(rawat_jl_pr.menejemen) from rawat_jl_pr where rawat_jl_pr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                              Sequel.cariIsiAngka("select sum(rawat_jl_drpr.menejemen) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=? ",rs2.getString("no_rawat"));
-                                bhp=Sequel.cariIsiAngka("select sum(rawat_jl_dr.bhp) from rawat_jl_dr where rawat_jl_dr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                    Sequel.cariIsiAngka("select sum(rawat_jl_pr.bhp) from rawat_jl_pr where rawat_jl_pr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                    Sequel.cariIsiAngka("select sum(rawat_jl_drpr.bhp) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=? ",rs2.getString("no_rawat"));
-                                total=Sequel.cariIsiAngka("select sum(rawat_jl_dr.biaya_rawat) from rawat_jl_dr where rawat_jl_dr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                      Sequel.cariIsiAngka("select sum(rawat_jl_pr.biaya_rawat) from rawat_jl_pr where rawat_jl_pr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                      Sequel.cariIsiAngka("select sum(rawat_jl_drpr.biaya_rawat) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=? ",rs2.getString("no_rawat"));
+                                jasamenejemen=datarawatjldr4[1]+
+                                              datarawatjlpr4[1]+
+                                              datarawatjldrpr4[1];
+                                bhp=datarawatjldr4[2]+
+                                    datarawatjlpr4[2]+
+                                    datarawatjldrpr4[2];
+                                total=datarawatjldr4[3]+
+                                      datarawatjlpr4[3]+
+                                      datarawatjldrpr4[3];
 
                                 subjasasarana=subjasasarana+jasasarana;
                                 ttljasasarana=ttljasasarana+jasasarana;
@@ -2359,22 +2392,25 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     while(rs.next()){
                         jasasarana=0;jasamedis=0;jasamenejemen=0;bhp=0;total=0;
-                        jasasarana=Sequel.cariIsiAngka("select sum(rawat_inap_dr.material)+sum(rawat_inap_dr.kso) from rawat_inap_dr where rawat_inap_dr.no_rawat=? ",rs.getString("no_rawat"))+
-                                   Sequel.cariIsiAngka("select sum(rawat_inap_pr.material)+sum(rawat_inap_pr.kso) from rawat_inap_pr where rawat_inap_pr.no_rawat=? ",rs.getString("no_rawat"))+
-                                   Sequel.cariIsiAngka("select sum(rawat_inap_drpr.material)+sum(rawat_inap_drpr.kso) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=? ",rs.getString("no_rawat"));
+                        double[] datarawatinapdrpr4=Sequel.cariIsiAngkaArray("select sum(rawat_inap_drpr.material)+sum(rawat_inap_drpr.kso),sum(rawat_inap_drpr.menejemen),sum(rawat_inap_drpr.bhp),sum(rawat_inap_drpr.biaya_rawat) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=?",4,rs.getString("no_rawat"));
+                        double[] datarawatinappr4=Sequel.cariIsiAngkaArray("select sum(rawat_inap_pr.material)+sum(rawat_inap_pr.kso),sum(rawat_inap_pr.menejemen),sum(rawat_inap_pr.bhp),sum(rawat_inap_pr.biaya_rawat) from rawat_inap_pr where rawat_inap_pr.no_rawat=?",4,rs.getString("no_rawat"));
+                        double[] datarawatinapdr4=Sequel.cariIsiAngkaArray("select sum(rawat_inap_dr.material)+sum(rawat_inap_dr.kso),sum(rawat_inap_dr.menejemen),sum(rawat_inap_dr.bhp),sum(rawat_inap_dr.biaya_rawat) from rawat_inap_dr where rawat_inap_dr.no_rawat=?",4,rs.getString("no_rawat"));
+                        jasasarana=datarawatinapdr4[0]+
+                                   datarawatinappr4[0]+
+                                   datarawatinapdrpr4[0];
                         jasamedis=Sequel.cariIsiAngka("select sum(rawat_inap_dr.tarif_tindakandr) from rawat_inap_dr where rawat_inap_dr.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and rawat_inap_dr.kd_dokter='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(rawat_inap_pr.tarif_tindakanpr) from rawat_inap_pr where rawat_inap_pr.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and rawat_inap_pr.nip='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(rawat_inap_drpr.tarif_tindakandr) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=?"+(NmDokter.getText().trim().equals("")?"":" and rawat_inap_drpr.kd_dokter='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(rawat_inap_drpr.tarif_tindakanpr) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=?"+(NmDokter.getText().trim().equals("")?"":" and rawat_inap_drpr.nip='"+KdDokter.getText()+"' "),rs.getString("no_rawat"));
-                        jasamenejemen=Sequel.cariIsiAngka("select sum(rawat_inap_dr.menejemen) from rawat_inap_dr where rawat_inap_dr.no_rawat=? ",rs.getString("no_rawat"))+
-                                      Sequel.cariIsiAngka("select sum(rawat_inap_pr.menejemen) from rawat_inap_pr where rawat_inap_pr.no_rawat=? ",rs.getString("no_rawat"))+
-                                      Sequel.cariIsiAngka("select sum(rawat_inap_drpr.menejemen) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=? ",rs.getString("no_rawat"));
-                        bhp=Sequel.cariIsiAngka("select sum(rawat_inap_dr.bhp) from rawat_inap_dr where rawat_inap_dr.no_rawat=? ",rs.getString("no_rawat"))+
-                            Sequel.cariIsiAngka("select sum(rawat_inap_pr.bhp) from rawat_inap_pr where rawat_inap_pr.no_rawat=? ",rs.getString("no_rawat"))+
-                            Sequel.cariIsiAngka("select sum(rawat_inap_drpr.bhp) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=? ",rs.getString("no_rawat"));
-                        total=Sequel.cariIsiAngka("select sum(rawat_inap_dr.biaya_rawat) from rawat_inap_dr where rawat_inap_dr.no_rawat=? ",rs.getString("no_rawat"))+
-                              Sequel.cariIsiAngka("select sum(rawat_inap_pr.biaya_rawat) from rawat_inap_pr where rawat_inap_pr.no_rawat=? ",rs.getString("no_rawat"))+
-                              Sequel.cariIsiAngka("select sum(rawat_inap_drpr.biaya_rawat) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=? ",rs.getString("no_rawat"));
+                        jasamenejemen=datarawatinapdr4[1]+
+                                      datarawatinappr4[1]+
+                                      datarawatinapdrpr4[1];
+                        bhp=datarawatinapdr4[2]+
+                            datarawatinappr4[2]+
+                            datarawatinapdrpr4[2];
+                        total=datarawatinapdr4[3]+
+                              datarawatinappr4[3]+
+                              datarawatinapdrpr4[3];
 
                         subjasasarana=subjasasarana+jasasarana;
                         ttljasasarana=ttljasasarana+jasasarana;
@@ -2428,7 +2464,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     while(rs.next()){
                         jasasarana=0;jasamedis=0;jasamenejemen=0;total=0;
-                        jasasarana=Sequel.cariIsiAngka("select sum(operasi.biayaalat)+sum(operasi.biayasewaok)+sum(operasi.akomodasi)+sum(operasi.biayasarpras) from operasi where operasi.no_rawat=? ",rs.getString("no_rawat"));
+                        double[] dataoperasi4=Sequel.cariIsiAngkaArray("select sum(operasi.biayaalat)+sum(operasi.biayasewaok)+sum(operasi.akomodasi)+sum(operasi.biayasarpras),sum(operasi.bagian_rs) from operasi where operasi.no_rawat=?",2,rs.getString("no_rawat"));
+                        jasasarana=dataoperasi4[0];
                         jasamedis=Sequel.cariIsiAngka("select sum(operasi.biayaoperator1) from operasi where operasi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and operasi.operator1='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(operasi.biayaoperator2) from operasi where operasi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and operasi.operator2='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(operasi.biayaoperator3) from operasi where operasi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and operasi.operator3='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
@@ -2452,7 +2489,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                                   Sequel.cariIsiAngka("select sum(operasi.biaya_omloop3) from operasi where operasi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and operasi.omloop3='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(operasi.biaya_omloop4) from operasi where operasi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and operasi.omloop4='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(operasi.biaya_omloop5) from operasi where operasi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and operasi.omloop5='"+KdDokter.getText()+"' "),rs.getString("no_rawat"));
-                        jasamenejemen=Sequel.cariIsiAngka("select sum(operasi.bagian_rs) from operasi where operasi.no_rawat=? ",rs.getString("no_rawat"));
+                        jasamenejemen=dataoperasi4[1];
                         total=Sequel.cariIsiAngka("select sum(operasi.biayaoperator1)+sum(operasi.biayaoperator2)+"+
                                 "sum(operasi.biayaoperator3)+sum(operasi.biayaasisten_operator1)+sum(operasi.biayaasisten_operator2)+"+
                                 "sum(operasi.biayaasisten_operator3)+sum(operasi.biayainstrumen)+sum(operasi.biayadokter_anak)+"+
@@ -2516,8 +2553,10 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     while(rs.next()){
                         jasasarana=0;jasamedis=0;jasamenejemen=0;bhp=0;total=0;
-                        jasasarana=Sequel.cariIsiAngka("select sum(periksa_lab.bagian_rs)+sum(periksa_lab.kso) from periksa_lab where periksa_lab.no_rawat=? ",rs.getString("no_rawat"))+
-                                   Sequel.cariIsiAngka("select sum(detail_periksa_lab.bagian_rs)+sum(detail_periksa_lab.kso) from detail_periksa_lab where detail_periksa_lab.no_rawat=? ",rs.getString("no_rawat"));
+                        double[] datadetailperiksalab4=Sequel.cariIsiAngkaArray("select sum(detail_periksa_lab.bagian_rs)+sum(detail_periksa_lab.kso),sum(detail_periksa_lab.menejemen),sum(detail_periksa_lab.bhp),sum(detail_periksa_lab.biaya_item) from detail_periksa_lab where detail_periksa_lab.no_rawat=?",4,rs.getString("no_rawat"));
+                        double[] dataperiksalab4=Sequel.cariIsiAngkaArray("select sum(periksa_lab.bagian_rs)+sum(periksa_lab.kso),sum(periksa_lab.menejemen),sum(periksa_lab.bhp),sum(periksa_lab.biaya) from periksa_lab where periksa_lab.no_rawat=?",4,rs.getString("no_rawat"));
+                        jasasarana=dataperiksalab4[0]+
+                                   datadetailperiksalab4[0];
                         jasamedis=Sequel.cariIsiAngka("select sum(periksa_lab.tarif_tindakan_dokter) from periksa_lab where periksa_lab.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and periksa_lab.kd_dokter='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(periksa_lab.tarif_perujuk) from periksa_lab where periksa_lab.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and periksa_lab.dokter_perujuk='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(periksa_lab.tarif_tindakan_petugas) from periksa_lab where periksa_lab.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and periksa_lab.nip='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
@@ -2533,12 +2572,12 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                                                       "on periksa_lab.no_rawat=detail_periksa_lab.no_rawat and periksa_lab.kd_jenis_prw=detail_periksa_lab.kd_jenis_prw "+
                                                       "and periksa_lab.tgl_periksa=detail_periksa_lab.tgl_periksa and periksa_lab.jam=detail_periksa_lab.jam "+
                                                       " where detail_periksa_lab.no_rawat=?"+(NmDokter.getText().trim().equals("")?"":" and periksa_lab.nip='"+KdDokter.getText()+"' "),rs.getString("no_rawat"));
-                        jasamenejemen=Sequel.cariIsiAngka("select sum(periksa_lab.menejemen) from periksa_lab where periksa_lab.no_rawat=? ",rs.getString("no_rawat"))+
-                                      Sequel.cariIsiAngka("select sum(detail_periksa_lab.menejemen) from detail_periksa_lab where detail_periksa_lab.no_rawat=? ",rs.getString("no_rawat"));
-                        bhp=Sequel.cariIsiAngka("select sum(periksa_lab.bhp) from periksa_lab where periksa_lab.no_rawat=? ",rs.getString("no_rawat"))+
-                            Sequel.cariIsiAngka("select sum(detail_periksa_lab.bhp) from detail_periksa_lab where detail_periksa_lab.no_rawat=? ",rs.getString("no_rawat"));
-                        total=Sequel.cariIsiAngka("select sum(periksa_lab.biaya) from periksa_lab where periksa_lab.no_rawat=? ",rs.getString("no_rawat"))+
-                              Sequel.cariIsiAngka("select sum(detail_periksa_lab.biaya_item) from detail_periksa_lab where detail_periksa_lab.no_rawat=? ",rs.getString("no_rawat"));
+                        jasamenejemen=dataperiksalab4[1]+
+                                      datadetailperiksalab4[1];
+                        bhp=dataperiksalab4[2]+
+                            datadetailperiksalab4[2];
+                        total=dataperiksalab4[3]+
+                              datadetailperiksalab4[3];
 
                         subjasasarana=subjasasarana+jasasarana;
                         ttljasasarana=ttljasasarana+jasasarana;
@@ -2592,13 +2631,14 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     while(rs.next()){
                         jasasarana=0;jasamedis=0;jasamenejemen=0;bhp=0;total=0;
-                        jasasarana=Sequel.cariIsiAngka("select sum(periksa_radiologi.bagian_rs)+sum(periksa_radiologi.kso) from periksa_radiologi where periksa_radiologi.no_rawat=? ",rs.getString("no_rawat"));
+                        double[] dataperiksaradiologi4=Sequel.cariIsiAngkaArray("select sum(periksa_radiologi.bagian_rs)+sum(periksa_radiologi.kso),sum(periksa_radiologi.menejemen),sum(periksa_radiologi.bhp),sum(periksa_radiologi.biaya) from periksa_radiologi where periksa_radiologi.no_rawat=?",4,rs.getString("no_rawat"));
+                        jasasarana=dataperiksaradiologi4[0];
                         jasamedis=Sequel.cariIsiAngka("select sum(periksa_radiologi.tarif_tindakan_dokter) from periksa_radiologi where periksa_radiologi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and periksa_radiologi.kd_dokter='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(periksa_radiologi.tarif_perujuk) from periksa_radiologi where periksa_radiologi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and periksa_radiologi.dokter_perujuk='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(periksa_radiologi.tarif_tindakan_petugas) from periksa_radiologi where periksa_radiologi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and periksa_radiologi.nip='"+KdDokter.getText()+"' "),rs.getString("no_rawat"));
-                        jasamenejemen=Sequel.cariIsiAngka("select sum(periksa_radiologi.menejemen) from periksa_radiologi where periksa_radiologi.no_rawat=? ",rs.getString("no_rawat"));
-                        bhp=Sequel.cariIsiAngka("select sum(periksa_radiologi.bhp) from periksa_radiologi where periksa_radiologi.no_rawat=? ",rs.getString("no_rawat"));
-                        total=Sequel.cariIsiAngka("select sum(periksa_radiologi.biaya) from periksa_radiologi where periksa_radiologi.no_rawat=? ",rs.getString("no_rawat"));
+                        jasamenejemen=dataperiksaradiologi4[1];
+                        bhp=dataperiksaradiologi4[2];
+                        total=dataperiksaradiologi4[3];
 
                         subjasasarana=subjasasarana+jasasarana;
                         ttljasasarana=ttljasasarana+jasasarana;
@@ -2703,22 +2743,25 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                             rs2=ps2.executeQuery();
                             while(rs2.next()){
                                 jasasarana=0;jasamedis=0;jasamenejemen=0;bhp=0;total=0;
-                                jasasarana=Sequel.cariIsiAngka("select sum(rawat_jl_dr.material)+sum(rawat_jl_dr.kso) from rawat_jl_dr where rawat_jl_dr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                           Sequel.cariIsiAngka("select sum(rawat_jl_pr.material)+sum(rawat_jl_pr.kso) from rawat_jl_pr where rawat_jl_pr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                           Sequel.cariIsiAngka("select sum(rawat_jl_drpr.material)+sum(rawat_jl_drpr.kso) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=? ",rs2.getString("no_rawat"));
+                                double[] datarawatjldrpr5=Sequel.cariIsiAngkaArray("select sum(rawat_jl_drpr.material)+sum(rawat_jl_drpr.kso),sum(rawat_jl_drpr.menejemen),sum(rawat_jl_drpr.bhp),sum(rawat_jl_drpr.biaya_rawat) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=?",4,rs2.getString("no_rawat"));
+                                double[] datarawatjlpr5=Sequel.cariIsiAngkaArray("select sum(rawat_jl_pr.material)+sum(rawat_jl_pr.kso),sum(rawat_jl_pr.menejemen),sum(rawat_jl_pr.bhp),sum(rawat_jl_pr.biaya_rawat) from rawat_jl_pr where rawat_jl_pr.no_rawat=?",4,rs2.getString("no_rawat"));
+                                double[] datarawatjldr5=Sequel.cariIsiAngkaArray("select sum(rawat_jl_dr.material)+sum(rawat_jl_dr.kso),sum(rawat_jl_dr.menejemen),sum(rawat_jl_dr.bhp),sum(rawat_jl_dr.biaya_rawat) from rawat_jl_dr where rawat_jl_dr.no_rawat=?",4,rs2.getString("no_rawat"));
+                                jasasarana=datarawatjldr5[0]+
+                                           datarawatjlpr5[0]+
+                                           datarawatjldrpr5[0];
                                 jasamedis=Sequel.cariIsiAngka("select sum(rawat_jl_dr.tarif_tindakandr) from rawat_jl_dr where rawat_jl_dr.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and rawat_jl_dr.kd_dokter='"+KdDokter.getText()+"' "),rs2.getString("no_rawat"))+
                                           Sequel.cariIsiAngka("select sum(rawat_jl_pr.tarif_tindakanpr) from rawat_jl_pr where rawat_jl_pr.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and rawat_jl_pr.nip='"+KdDokter.getText()+"' "),rs2.getString("no_rawat"))+
                                           Sequel.cariIsiAngka("select sum(rawat_jl_drpr.tarif_tindakandr) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=?"+(NmDokter.getText().trim().equals("")?"":" and rawat_jl_drpr.kd_dokter='"+KdDokter.getText()+"' "),rs2.getString("no_rawat"))+
                                           Sequel.cariIsiAngka("select sum(rawat_jl_drpr.tarif_tindakanpr) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=?"+(NmDokter.getText().trim().equals("")?"":" and rawat_jl_drpr.nip='"+KdDokter.getText()+"' "),rs2.getString("no_rawat"));
-                                jasamenejemen=Sequel.cariIsiAngka("select sum(rawat_jl_dr.menejemen) from rawat_jl_dr where rawat_jl_dr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                              Sequel.cariIsiAngka("select sum(rawat_jl_pr.menejemen) from rawat_jl_pr where rawat_jl_pr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                              Sequel.cariIsiAngka("select sum(rawat_jl_drpr.menejemen) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=? ",rs2.getString("no_rawat"));
-                                bhp=Sequel.cariIsiAngka("select sum(rawat_jl_dr.bhp) from rawat_jl_dr where rawat_jl_dr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                    Sequel.cariIsiAngka("select sum(rawat_jl_pr.bhp) from rawat_jl_pr where rawat_jl_pr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                    Sequel.cariIsiAngka("select sum(rawat_jl_drpr.bhp) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=? ",rs2.getString("no_rawat"));
-                                total=Sequel.cariIsiAngka("select sum(rawat_jl_dr.biaya_rawat) from rawat_jl_dr where rawat_jl_dr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                      Sequel.cariIsiAngka("select sum(rawat_jl_pr.biaya_rawat) from rawat_jl_pr where rawat_jl_pr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                      Sequel.cariIsiAngka("select sum(rawat_jl_drpr.biaya_rawat) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=? ",rs2.getString("no_rawat"));
+                                jasamenejemen=datarawatjldr5[1]+
+                                              datarawatjlpr5[1]+
+                                              datarawatjldrpr5[1];
+                                bhp=datarawatjldr5[2]+
+                                    datarawatjlpr5[2]+
+                                    datarawatjldrpr5[2];
+                                total=datarawatjldr5[3]+
+                                      datarawatjlpr5[3]+
+                                      datarawatjldrpr5[3];
 
                                 subjasasarana=subjasasarana+jasasarana;
                                 ttljasasarana=ttljasasarana+jasasarana;
@@ -2782,22 +2825,25 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     while(rs.next()){
                         jasasarana=0;jasamedis=0;jasamenejemen=0;bhp=0;total=0;
-                        jasasarana=Sequel.cariIsiAngka("select sum(rawat_inap_dr.material)+sum(rawat_inap_dr.kso) from rawat_inap_dr where rawat_inap_dr.no_rawat=? ",rs.getString("no_rawat"))+
-                                   Sequel.cariIsiAngka("select sum(rawat_inap_pr.material)+sum(rawat_inap_pr.kso) from rawat_inap_pr where rawat_inap_pr.no_rawat=? ",rs.getString("no_rawat"))+
-                                   Sequel.cariIsiAngka("select sum(rawat_inap_drpr.material)+sum(rawat_inap_drpr.kso) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=? ",rs.getString("no_rawat"));
+                        double[] datarawatinapdrpr5=Sequel.cariIsiAngkaArray("select sum(rawat_inap_drpr.material)+sum(rawat_inap_drpr.kso),sum(rawat_inap_drpr.menejemen),sum(rawat_inap_drpr.bhp),sum(rawat_inap_drpr.biaya_rawat) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=?",4,rs.getString("no_rawat"));
+                        double[] datarawatinappr5=Sequel.cariIsiAngkaArray("select sum(rawat_inap_pr.material)+sum(rawat_inap_pr.kso),sum(rawat_inap_pr.menejemen),sum(rawat_inap_pr.bhp),sum(rawat_inap_pr.biaya_rawat) from rawat_inap_pr where rawat_inap_pr.no_rawat=?",4,rs.getString("no_rawat"));
+                        double[] datarawatinapdr5=Sequel.cariIsiAngkaArray("select sum(rawat_inap_dr.material)+sum(rawat_inap_dr.kso),sum(rawat_inap_dr.menejemen),sum(rawat_inap_dr.bhp),sum(rawat_inap_dr.biaya_rawat) from rawat_inap_dr where rawat_inap_dr.no_rawat=?",4,rs.getString("no_rawat"));
+                        jasasarana=datarawatinapdr5[0]+
+                                   datarawatinappr5[0]+
+                                   datarawatinapdrpr5[0];
                         jasamedis=Sequel.cariIsiAngka("select sum(rawat_inap_dr.tarif_tindakandr) from rawat_inap_dr where rawat_inap_dr.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and rawat_inap_dr.kd_dokter='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(rawat_inap_pr.tarif_tindakanpr) from rawat_inap_pr where rawat_inap_pr.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and rawat_inap_pr.nip='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(rawat_inap_drpr.tarif_tindakandr) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=?"+(NmDokter.getText().trim().equals("")?"":" and rawat_inap_drpr.kd_dokter='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(rawat_inap_drpr.tarif_tindakanpr) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=?"+(NmDokter.getText().trim().equals("")?"":" and rawat_inap_drpr.nip='"+KdDokter.getText()+"' "),rs.getString("no_rawat"));
-                        jasamenejemen=Sequel.cariIsiAngka("select sum(rawat_inap_dr.menejemen) from rawat_inap_dr where rawat_inap_dr.no_rawat=? ",rs.getString("no_rawat"))+
-                                      Sequel.cariIsiAngka("select sum(rawat_inap_pr.menejemen) from rawat_inap_pr where rawat_inap_pr.no_rawat=? ",rs.getString("no_rawat"))+
-                                      Sequel.cariIsiAngka("select sum(rawat_inap_drpr.menejemen) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=? ",rs.getString("no_rawat"));
-                        bhp=Sequel.cariIsiAngka("select sum(rawat_inap_dr.bhp) from rawat_inap_dr where rawat_inap_dr.no_rawat=? ",rs.getString("no_rawat"))+
-                            Sequel.cariIsiAngka("select sum(rawat_inap_pr.bhp) from rawat_inap_pr where rawat_inap_pr.no_rawat=? ",rs.getString("no_rawat"))+
-                            Sequel.cariIsiAngka("select sum(rawat_inap_drpr.bhp) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=? ",rs.getString("no_rawat"));
-                        total=Sequel.cariIsiAngka("select sum(rawat_inap_dr.biaya_rawat) from rawat_inap_dr where rawat_inap_dr.no_rawat=? ",rs.getString("no_rawat"))+
-                              Sequel.cariIsiAngka("select sum(rawat_inap_pr.biaya_rawat) from rawat_inap_pr where rawat_inap_pr.no_rawat=? ",rs.getString("no_rawat"))+
-                              Sequel.cariIsiAngka("select sum(rawat_inap_drpr.biaya_rawat) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=? ",rs.getString("no_rawat"));
+                        jasamenejemen=datarawatinapdr5[1]+
+                                      datarawatinappr5[1]+
+                                      datarawatinapdrpr5[1];
+                        bhp=datarawatinapdr5[2]+
+                            datarawatinappr5[2]+
+                            datarawatinapdrpr5[2];
+                        total=datarawatinapdr5[3]+
+                              datarawatinappr5[3]+
+                              datarawatinapdrpr5[3];
 
                         subjasasarana=subjasasarana+jasasarana;
                         ttljasasarana=ttljasasarana+jasasarana;
@@ -2850,7 +2896,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     while(rs.next()){
                         jasasarana=0;jasamedis=0;jasamenejemen=0;total=0;
-                        jasasarana=Sequel.cariIsiAngka("select sum(operasi.biayaalat)+sum(operasi.biayasewaok)+sum(operasi.akomodasi)+sum(operasi.biayasarpras) from operasi where operasi.no_rawat=? ",rs.getString("no_rawat"));
+                        double[] dataoperasi5=Sequel.cariIsiAngkaArray("select sum(operasi.biayaalat)+sum(operasi.biayasewaok)+sum(operasi.akomodasi)+sum(operasi.biayasarpras),sum(operasi.bagian_rs) from operasi where operasi.no_rawat=?",2,rs.getString("no_rawat"));
+                        jasasarana=dataoperasi5[0];
                         jasamedis=Sequel.cariIsiAngka("select sum(operasi.biayaoperator1) from operasi where operasi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and operasi.operator1='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(operasi.biayaoperator2) from operasi where operasi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and operasi.operator2='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(operasi.biayaoperator3) from operasi where operasi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and operasi.operator3='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
@@ -2874,7 +2921,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                                   Sequel.cariIsiAngka("select sum(operasi.biaya_omloop3) from operasi where operasi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and operasi.omloop3='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(operasi.biaya_omloop4) from operasi where operasi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and operasi.omloop4='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(operasi.biaya_omloop5) from operasi where operasi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and operasi.omloop5='"+KdDokter.getText()+"' "),rs.getString("no_rawat"));
-                        jasamenejemen=Sequel.cariIsiAngka("select sum(operasi.bagian_rs) from operasi where operasi.no_rawat=? ",rs.getString("no_rawat"));
+                        jasamenejemen=dataoperasi5[1];
                         total=Sequel.cariIsiAngka("select sum(operasi.biayaoperator1)+sum(operasi.biayaoperator2)+"+
                                 "sum(operasi.biayaoperator3)+sum(operasi.biayaasisten_operator1)+sum(operasi.biayaasisten_operator2)+"+
                                 "sum(operasi.biayaasisten_operator3)+sum(operasi.biayainstrumen)+sum(operasi.biayadokter_anak)+"+
@@ -2937,8 +2984,10 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     while(rs.next()){
                         jasasarana=0;jasamedis=0;jasamenejemen=0;bhp=0;total=0;
-                        jasasarana=Sequel.cariIsiAngka("select sum(periksa_lab.bagian_rs)+sum(periksa_lab.kso) from periksa_lab where periksa_lab.no_rawat=? ",rs.getString("no_rawat"))+
-                                   Sequel.cariIsiAngka("select sum(detail_periksa_lab.bagian_rs)+sum(detail_periksa_lab.kso) from detail_periksa_lab where detail_periksa_lab.no_rawat=? ",rs.getString("no_rawat"));
+                        double[] datadetailperiksalab5=Sequel.cariIsiAngkaArray("select sum(detail_periksa_lab.bagian_rs)+sum(detail_periksa_lab.kso),sum(detail_periksa_lab.menejemen),sum(detail_periksa_lab.bhp),sum(detail_periksa_lab.biaya_item) from detail_periksa_lab where detail_periksa_lab.no_rawat=?",4,rs.getString("no_rawat"));
+                        double[] dataperiksalab5=Sequel.cariIsiAngkaArray("select sum(periksa_lab.bagian_rs)+sum(periksa_lab.kso),sum(periksa_lab.menejemen),sum(periksa_lab.bhp),sum(periksa_lab.biaya) from periksa_lab where periksa_lab.no_rawat=?",4,rs.getString("no_rawat"));
+                        jasasarana=dataperiksalab5[0]+
+                                   datadetailperiksalab5[0];
                         jasamedis=Sequel.cariIsiAngka("select sum(periksa_lab.tarif_tindakan_dokter) from periksa_lab where periksa_lab.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and periksa_lab.kd_dokter='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(periksa_lab.tarif_perujuk) from periksa_lab where periksa_lab.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and periksa_lab.dokter_perujuk='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(periksa_lab.tarif_tindakan_petugas) from periksa_lab where periksa_lab.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and periksa_lab.nip='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
@@ -2954,12 +3003,12 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                                                       "on periksa_lab.no_rawat=detail_periksa_lab.no_rawat and periksa_lab.kd_jenis_prw=detail_periksa_lab.kd_jenis_prw "+
                                                       "and periksa_lab.tgl_periksa=detail_periksa_lab.tgl_periksa and periksa_lab.jam=detail_periksa_lab.jam "+
                                                       " where detail_periksa_lab.no_rawat=?"+(NmDokter.getText().trim().equals("")?"":" and periksa_lab.nip='"+KdDokter.getText()+"' "),rs.getString("no_rawat"));
-                        jasamenejemen=Sequel.cariIsiAngka("select sum(periksa_lab.menejemen) from periksa_lab where periksa_lab.no_rawat=? ",rs.getString("no_rawat"))+
-                                      Sequel.cariIsiAngka("select sum(detail_periksa_lab.menejemen) from detail_periksa_lab where detail_periksa_lab.no_rawat=? ",rs.getString("no_rawat"));
-                        bhp=Sequel.cariIsiAngka("select sum(periksa_lab.bhp) from periksa_lab where periksa_lab.no_rawat=? ",rs.getString("no_rawat"))+
-                            Sequel.cariIsiAngka("select sum(detail_periksa_lab.bhp) from detail_periksa_lab where detail_periksa_lab.no_rawat=? ",rs.getString("no_rawat"));
-                        total=Sequel.cariIsiAngka("select sum(periksa_lab.biaya) from periksa_lab where periksa_lab.no_rawat=? ",rs.getString("no_rawat"))+
-                              Sequel.cariIsiAngka("select sum(detail_periksa_lab.biaya_item) from detail_periksa_lab where detail_periksa_lab.no_rawat=? ",rs.getString("no_rawat"));
+                        jasamenejemen=dataperiksalab5[1]+
+                                      datadetailperiksalab5[1];
+                        bhp=dataperiksalab5[2]+
+                            datadetailperiksalab5[2];
+                        total=dataperiksalab5[3]+
+                              datadetailperiksalab5[3];
 
                         subjasasarana=subjasasarana+jasasarana;
                         ttljasasarana=ttljasasarana+jasasarana;
@@ -3012,13 +3061,14 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     while(rs.next()){
                         jasasarana=0;jasamedis=0;jasamenejemen=0;bhp=0;total=0;
-                        jasasarana=Sequel.cariIsiAngka("select sum(periksa_radiologi.bagian_rs)+sum(periksa_radiologi.kso) from periksa_radiologi where periksa_radiologi.no_rawat=? ",rs.getString("no_rawat"));
+                        double[] dataperiksaradiologi5=Sequel.cariIsiAngkaArray("select sum(periksa_radiologi.bagian_rs)+sum(periksa_radiologi.kso),sum(periksa_radiologi.menejemen),sum(periksa_radiologi.bhp),sum(periksa_radiologi.biaya) from periksa_radiologi where periksa_radiologi.no_rawat=?",4,rs.getString("no_rawat"));
+                        jasasarana=dataperiksaradiologi5[0];
                         jasamedis=Sequel.cariIsiAngka("select sum(periksa_radiologi.tarif_tindakan_dokter) from periksa_radiologi where periksa_radiologi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and periksa_radiologi.kd_dokter='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(periksa_radiologi.tarif_perujuk) from periksa_radiologi where periksa_radiologi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and periksa_radiologi.dokter_perujuk='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(periksa_radiologi.tarif_tindakan_petugas) from periksa_radiologi where periksa_radiologi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and periksa_radiologi.nip='"+KdDokter.getText()+"' "),rs.getString("no_rawat"));
-                        jasamenejemen=Sequel.cariIsiAngka("select sum(periksa_radiologi.menejemen) from periksa_radiologi where periksa_radiologi.no_rawat=? ",rs.getString("no_rawat"));
-                        bhp=Sequel.cariIsiAngka("select sum(periksa_radiologi.bhp) from periksa_radiologi where periksa_radiologi.no_rawat=? ",rs.getString("no_rawat"));
-                        total=Sequel.cariIsiAngka("select sum(periksa_radiologi.biaya) from periksa_radiologi where periksa_radiologi.no_rawat=? ",rs.getString("no_rawat"));
+                        jasamenejemen=dataperiksaradiologi5[1];
+                        bhp=dataperiksaradiologi5[2];
+                        total=dataperiksaradiologi5[3];
 
                         subjasasarana=subjasasarana+jasasarana;
                         ttljasasarana=ttljasasarana+jasasarana;
@@ -3121,22 +3171,25 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                             rs2=ps2.executeQuery();
                             while(rs2.next()){
                                 jasasarana=0;jasamedis=0;jasamenejemen=0;bhp=0;total=0;
-                                jasasarana=Sequel.cariIsiAngka("select sum(rawat_jl_dr.material)+sum(rawat_jl_dr.kso) from rawat_jl_dr where rawat_jl_dr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                           Sequel.cariIsiAngka("select sum(rawat_jl_pr.material)+sum(rawat_jl_pr.kso) from rawat_jl_pr where rawat_jl_pr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                           Sequel.cariIsiAngka("select sum(rawat_jl_drpr.material)+sum(rawat_jl_drpr.kso) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=? ",rs2.getString("no_rawat"));
+                                double[] datarawatjldrpr6=Sequel.cariIsiAngkaArray("select sum(rawat_jl_drpr.material)+sum(rawat_jl_drpr.kso),sum(rawat_jl_drpr.menejemen),sum(rawat_jl_drpr.bhp),sum(rawat_jl_drpr.biaya_rawat) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=?",4,rs2.getString("no_rawat"));
+                                double[] datarawatjlpr6=Sequel.cariIsiAngkaArray("select sum(rawat_jl_pr.material)+sum(rawat_jl_pr.kso),sum(rawat_jl_pr.menejemen),sum(rawat_jl_pr.bhp),sum(rawat_jl_pr.biaya_rawat) from rawat_jl_pr where rawat_jl_pr.no_rawat=?",4,rs2.getString("no_rawat"));
+                                double[] datarawatjldr6=Sequel.cariIsiAngkaArray("select sum(rawat_jl_dr.material)+sum(rawat_jl_dr.kso),sum(rawat_jl_dr.menejemen),sum(rawat_jl_dr.bhp),sum(rawat_jl_dr.biaya_rawat) from rawat_jl_dr where rawat_jl_dr.no_rawat=?",4,rs2.getString("no_rawat"));
+                                jasasarana=datarawatjldr6[0]+
+                                           datarawatjlpr6[0]+
+                                           datarawatjldrpr6[0];
                                 jasamedis=Sequel.cariIsiAngka("select sum(rawat_jl_dr.tarif_tindakandr) from rawat_jl_dr where rawat_jl_dr.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and rawat_jl_dr.kd_dokter='"+KdDokter.getText()+"' "),rs2.getString("no_rawat"))+
                                           Sequel.cariIsiAngka("select sum(rawat_jl_pr.tarif_tindakanpr) from rawat_jl_pr where rawat_jl_pr.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and rawat_jl_pr.nip='"+KdDokter.getText()+"' "),rs2.getString("no_rawat"))+
                                           Sequel.cariIsiAngka("select sum(rawat_jl_drpr.tarif_tindakandr) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=?"+(NmDokter.getText().trim().equals("")?"":" and rawat_jl_drpr.kd_dokter='"+KdDokter.getText()+"' "),rs2.getString("no_rawat"))+
                                           Sequel.cariIsiAngka("select sum(rawat_jl_drpr.tarif_tindakanpr) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=?"+(NmDokter.getText().trim().equals("")?"":" and rawat_jl_drpr.nip='"+KdDokter.getText()+"' "),rs2.getString("no_rawat"));
-                                jasamenejemen=Sequel.cariIsiAngka("select sum(rawat_jl_dr.menejemen) from rawat_jl_dr where rawat_jl_dr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                              Sequel.cariIsiAngka("select sum(rawat_jl_pr.menejemen) from rawat_jl_pr where rawat_jl_pr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                              Sequel.cariIsiAngka("select sum(rawat_jl_drpr.menejemen) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=? ",rs2.getString("no_rawat"));
-                                bhp=Sequel.cariIsiAngka("select sum(rawat_jl_dr.bhp) from rawat_jl_dr where rawat_jl_dr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                    Sequel.cariIsiAngka("select sum(rawat_jl_pr.bhp) from rawat_jl_pr where rawat_jl_pr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                    Sequel.cariIsiAngka("select sum(rawat_jl_drpr.bhp) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=? ",rs2.getString("no_rawat"));
-                                total=Sequel.cariIsiAngka("select sum(rawat_jl_dr.biaya_rawat) from rawat_jl_dr where rawat_jl_dr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                      Sequel.cariIsiAngka("select sum(rawat_jl_pr.biaya_rawat) from rawat_jl_pr where rawat_jl_pr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                      Sequel.cariIsiAngka("select sum(rawat_jl_drpr.biaya_rawat) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=? ",rs2.getString("no_rawat"));
+                                jasamenejemen=datarawatjldr6[1]+
+                                              datarawatjlpr6[1]+
+                                              datarawatjldrpr6[1];
+                                bhp=datarawatjldr6[2]+
+                                    datarawatjlpr6[2]+
+                                    datarawatjldrpr6[2];
+                                total=datarawatjldr6[3]+
+                                      datarawatjlpr6[3]+
+                                      datarawatjldrpr6[3];
 
                                 subjasasarana=subjasasarana+jasasarana;
                                 ttljasasarana=ttljasasarana+jasasarana;
@@ -3199,22 +3252,25 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     while(rs.next()){
                         jasasarana=0;jasamedis=0;jasamenejemen=0;bhp=0;total=0;
-                        jasasarana=Sequel.cariIsiAngka("select sum(rawat_inap_dr.material)+sum(rawat_inap_dr.kso) from rawat_inap_dr where rawat_inap_dr.no_rawat=? ",rs.getString("no_rawat"))+
-                                   Sequel.cariIsiAngka("select sum(rawat_inap_pr.material)+sum(rawat_inap_pr.kso) from rawat_inap_pr where rawat_inap_pr.no_rawat=? ",rs.getString("no_rawat"))+
-                                   Sequel.cariIsiAngka("select sum(rawat_inap_drpr.material)+sum(rawat_inap_drpr.kso) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=? ",rs.getString("no_rawat"));
+                        double[] datarawatinapdrpr6=Sequel.cariIsiAngkaArray("select sum(rawat_inap_drpr.material)+sum(rawat_inap_drpr.kso),sum(rawat_inap_drpr.menejemen),sum(rawat_inap_drpr.bhp),sum(rawat_inap_drpr.biaya_rawat) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=?",4,rs.getString("no_rawat"));
+                        double[] datarawatinappr6=Sequel.cariIsiAngkaArray("select sum(rawat_inap_pr.material)+sum(rawat_inap_pr.kso),sum(rawat_inap_pr.menejemen),sum(rawat_inap_pr.bhp),sum(rawat_inap_pr.biaya_rawat) from rawat_inap_pr where rawat_inap_pr.no_rawat=?",4,rs.getString("no_rawat"));
+                        double[] datarawatinapdr6=Sequel.cariIsiAngkaArray("select sum(rawat_inap_dr.material)+sum(rawat_inap_dr.kso),sum(rawat_inap_dr.menejemen),sum(rawat_inap_dr.bhp),sum(rawat_inap_dr.biaya_rawat) from rawat_inap_dr where rawat_inap_dr.no_rawat=?",4,rs.getString("no_rawat"));
+                        jasasarana=datarawatinapdr6[0]+
+                                   datarawatinappr6[0]+
+                                   datarawatinapdrpr6[0];
                         jasamedis=Sequel.cariIsiAngka("select sum(rawat_inap_dr.tarif_tindakandr) from rawat_inap_dr where rawat_inap_dr.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and rawat_inap_dr.kd_dokter='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(rawat_inap_pr.tarif_tindakanpr) from rawat_inap_pr where rawat_inap_pr.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and rawat_inap_pr.nip='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(rawat_inap_drpr.tarif_tindakandr) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=?"+(NmDokter.getText().trim().equals("")?"":" and rawat_inap_drpr.kd_dokter='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(rawat_inap_drpr.tarif_tindakanpr) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=?"+(NmDokter.getText().trim().equals("")?"":" and rawat_inap_drpr.nip='"+KdDokter.getText()+"' "),rs.getString("no_rawat"));
-                        jasamenejemen=Sequel.cariIsiAngka("select sum(rawat_inap_dr.menejemen) from rawat_inap_dr where rawat_inap_dr.no_rawat=? ",rs.getString("no_rawat"))+
-                                      Sequel.cariIsiAngka("select sum(rawat_inap_pr.menejemen) from rawat_inap_pr where rawat_inap_pr.no_rawat=? ",rs.getString("no_rawat"))+
-                                      Sequel.cariIsiAngka("select sum(rawat_inap_drpr.menejemen) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=? ",rs.getString("no_rawat"));
-                        bhp=Sequel.cariIsiAngka("select sum(rawat_inap_dr.bhp) from rawat_inap_dr where rawat_inap_dr.no_rawat=? ",rs.getString("no_rawat"))+
-                            Sequel.cariIsiAngka("select sum(rawat_inap_pr.bhp) from rawat_inap_pr where rawat_inap_pr.no_rawat=? ",rs.getString("no_rawat"))+
-                            Sequel.cariIsiAngka("select sum(rawat_inap_drpr.bhp) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=? ",rs.getString("no_rawat"));
-                        total=Sequel.cariIsiAngka("select sum(rawat_inap_dr.biaya_rawat) from rawat_inap_dr where rawat_inap_dr.no_rawat=? ",rs.getString("no_rawat"))+
-                              Sequel.cariIsiAngka("select sum(rawat_inap_pr.biaya_rawat) from rawat_inap_pr where rawat_inap_pr.no_rawat=? ",rs.getString("no_rawat"))+
-                              Sequel.cariIsiAngka("select sum(rawat_inap_drpr.biaya_rawat) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=? ",rs.getString("no_rawat"));
+                        jasamenejemen=datarawatinapdr6[1]+
+                                      datarawatinappr6[1]+
+                                      datarawatinapdrpr6[1];
+                        bhp=datarawatinapdr6[2]+
+                            datarawatinappr6[2]+
+                            datarawatinapdrpr6[2];
+                        total=datarawatinapdr6[3]+
+                              datarawatinappr6[3]+
+                              datarawatinapdrpr6[3];
 
                         subjasasarana=subjasasarana+jasasarana;
                         ttljasasarana=ttljasasarana+jasasarana;
@@ -3258,7 +3314,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     while(rs.next()){
                         jasasarana=0;jasamedis=0;jasamenejemen=0;total=0;
-                        jasasarana=Sequel.cariIsiAngka("select sum(operasi.biayaalat)+sum(operasi.biayasewaok)+sum(operasi.akomodasi)+sum(operasi.biayasarpras) from operasi where operasi.no_rawat=? ",rs.getString("no_rawat"));
+                        double[] dataoperasi6=Sequel.cariIsiAngkaArray("select sum(operasi.biayaalat)+sum(operasi.biayasewaok)+sum(operasi.akomodasi)+sum(operasi.biayasarpras),sum(operasi.bagian_rs) from operasi where operasi.no_rawat=?",2,rs.getString("no_rawat"));
+                        jasasarana=dataoperasi6[0];
                         jasamedis=Sequel.cariIsiAngka("select sum(operasi.biayaoperator1) from operasi where operasi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and operasi.operator1='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(operasi.biayaoperator2) from operasi where operasi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and operasi.operator2='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(operasi.biayaoperator3) from operasi where operasi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and operasi.operator3='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
@@ -3282,7 +3339,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                                   Sequel.cariIsiAngka("select sum(operasi.biaya_omloop3) from operasi where operasi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and operasi.omloop3='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(operasi.biaya_omloop4) from operasi where operasi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and operasi.omloop4='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(operasi.biaya_omloop5) from operasi where operasi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and operasi.omloop5='"+KdDokter.getText()+"' "),rs.getString("no_rawat"));
-                        jasamenejemen=Sequel.cariIsiAngka("select sum(operasi.bagian_rs) from operasi where operasi.no_rawat=? ",rs.getString("no_rawat"));
+                        jasamenejemen=dataoperasi6[1];
                         total=Sequel.cariIsiAngka("select sum(operasi.biayaoperator1)+sum(operasi.biayaoperator2)+"+
                                 "sum(operasi.biayaoperator3)+sum(operasi.biayaasisten_operator1)+sum(operasi.biayaasisten_operator2)+"+
                                 "sum(operasi.biayaasisten_operator3)+sum(operasi.biayainstrumen)+sum(operasi.biayadokter_anak)+"+
@@ -3336,8 +3393,10 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     while(rs.next()){
                         jasasarana=0;jasamedis=0;jasamenejemen=0;bhp=0;total=0;
-                        jasasarana=Sequel.cariIsiAngka("select sum(periksa_lab.bagian_rs)+sum(periksa_lab.kso) from periksa_lab where periksa_lab.no_rawat=? ",rs.getString("no_rawat"))+
-                                   Sequel.cariIsiAngka("select sum(detail_periksa_lab.bagian_rs)+sum(detail_periksa_lab.kso) from detail_periksa_lab where detail_periksa_lab.no_rawat=? ",rs.getString("no_rawat"));
+                        double[] datadetailperiksalab6=Sequel.cariIsiAngkaArray("select sum(detail_periksa_lab.bagian_rs)+sum(detail_periksa_lab.kso),sum(detail_periksa_lab.menejemen),sum(detail_periksa_lab.bhp),sum(detail_periksa_lab.biaya_item) from detail_periksa_lab where detail_periksa_lab.no_rawat=?",4,rs.getString("no_rawat"));
+                        double[] dataperiksalab6=Sequel.cariIsiAngkaArray("select sum(periksa_lab.bagian_rs)+sum(periksa_lab.kso),sum(periksa_lab.menejemen),sum(periksa_lab.bhp),sum(periksa_lab.biaya) from periksa_lab where periksa_lab.no_rawat=?",4,rs.getString("no_rawat"));
+                        jasasarana=dataperiksalab6[0]+
+                                   datadetailperiksalab6[0];
                         jasamedis=Sequel.cariIsiAngka("select sum(periksa_lab.tarif_tindakan_dokter) from periksa_lab where periksa_lab.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and periksa_lab.kd_dokter='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(periksa_lab.tarif_perujuk) from periksa_lab where periksa_lab.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and periksa_lab.dokter_perujuk='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(periksa_lab.tarif_tindakan_petugas) from periksa_lab where periksa_lab.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and periksa_lab.nip='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
@@ -3353,12 +3412,12 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                                                       "on periksa_lab.no_rawat=detail_periksa_lab.no_rawat and periksa_lab.kd_jenis_prw=detail_periksa_lab.kd_jenis_prw "+
                                                       "and periksa_lab.tgl_periksa=detail_periksa_lab.tgl_periksa and periksa_lab.jam=detail_periksa_lab.jam "+
                                                       " where detail_periksa_lab.no_rawat=?"+(NmDokter.getText().trim().equals("")?"":" and periksa_lab.nip='"+KdDokter.getText()+"' "),rs.getString("no_rawat"));
-                        jasamenejemen=Sequel.cariIsiAngka("select sum(periksa_lab.menejemen) from periksa_lab where periksa_lab.no_rawat=? ",rs.getString("no_rawat"))+
-                                      Sequel.cariIsiAngka("select sum(detail_periksa_lab.menejemen) from detail_periksa_lab where detail_periksa_lab.no_rawat=? ",rs.getString("no_rawat"));
-                        bhp=Sequel.cariIsiAngka("select sum(periksa_lab.bhp) from periksa_lab where periksa_lab.no_rawat=? ",rs.getString("no_rawat"))+
-                            Sequel.cariIsiAngka("select sum(detail_periksa_lab.bhp) from detail_periksa_lab where detail_periksa_lab.no_rawat=? ",rs.getString("no_rawat"));
-                        total=Sequel.cariIsiAngka("select sum(periksa_lab.biaya) from periksa_lab where periksa_lab.no_rawat=? ",rs.getString("no_rawat"))+
-                              Sequel.cariIsiAngka("select sum(detail_periksa_lab.biaya_item) from detail_periksa_lab where detail_periksa_lab.no_rawat=? ",rs.getString("no_rawat"));
+                        jasamenejemen=dataperiksalab6[1]+
+                                      datadetailperiksalab6[1];
+                        bhp=dataperiksalab6[2]+
+                            datadetailperiksalab6[2];
+                        total=dataperiksalab6[3]+
+                              datadetailperiksalab6[3];
 
                         subjasasarana=subjasasarana+jasasarana;
                         ttljasasarana=ttljasasarana+jasasarana;
@@ -3402,13 +3461,14 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     while(rs.next()){
                         jasasarana=0;jasamedis=0;jasamenejemen=0;bhp=0;total=0;
-                        jasasarana=Sequel.cariIsiAngka("select sum(periksa_radiologi.bagian_rs)+sum(periksa_radiologi.kso) from periksa_radiologi where periksa_radiologi.no_rawat=? ",rs.getString("no_rawat"));
+                        double[] dataperiksaradiologi6=Sequel.cariIsiAngkaArray("select sum(periksa_radiologi.bagian_rs)+sum(periksa_radiologi.kso),sum(periksa_radiologi.menejemen),sum(periksa_radiologi.bhp),sum(periksa_radiologi.biaya) from periksa_radiologi where periksa_radiologi.no_rawat=?",4,rs.getString("no_rawat"));
+                        jasasarana=dataperiksaradiologi6[0];
                         jasamedis=Sequel.cariIsiAngka("select sum(periksa_radiologi.tarif_tindakan_dokter) from periksa_radiologi where periksa_radiologi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and periksa_radiologi.kd_dokter='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(periksa_radiologi.tarif_perujuk) from periksa_radiologi where periksa_radiologi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and periksa_radiologi.dokter_perujuk='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(periksa_radiologi.tarif_tindakan_petugas) from periksa_radiologi where periksa_radiologi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and periksa_radiologi.nip='"+KdDokter.getText()+"' "),rs.getString("no_rawat"));
-                        jasamenejemen=Sequel.cariIsiAngka("select sum(periksa_radiologi.menejemen) from periksa_radiologi where periksa_radiologi.no_rawat=? ",rs.getString("no_rawat"));
-                        bhp=Sequel.cariIsiAngka("select sum(periksa_radiologi.bhp) from periksa_radiologi where periksa_radiologi.no_rawat=? ",rs.getString("no_rawat"));
-                        total=Sequel.cariIsiAngka("select sum(periksa_radiologi.biaya) from periksa_radiologi where periksa_radiologi.no_rawat=? ",rs.getString("no_rawat"));
+                        jasamenejemen=dataperiksaradiologi6[1];
+                        bhp=dataperiksaradiologi6[2];
+                        total=dataperiksaradiologi6[3];
 
                         subjasasarana=subjasasarana+jasasarana;
                         ttljasasarana=ttljasasarana+jasasarana;
@@ -3497,22 +3557,25 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                             rs2=ps2.executeQuery();
                             while(rs2.next()){
                                 jasasarana=0;jasamedis=0;jasamenejemen=0;bhp=0;total=0;
-                                jasasarana=Sequel.cariIsiAngka("select sum(rawat_jl_dr.material)+sum(rawat_jl_dr.kso) from rawat_jl_dr where rawat_jl_dr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                           Sequel.cariIsiAngka("select sum(rawat_jl_pr.material)+sum(rawat_jl_pr.kso) from rawat_jl_pr where rawat_jl_pr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                           Sequel.cariIsiAngka("select sum(rawat_jl_drpr.material)+sum(rawat_jl_drpr.kso) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=? ",rs2.getString("no_rawat"));
+                                double[] datarawatjldrpr7=Sequel.cariIsiAngkaArray("select sum(rawat_jl_drpr.material)+sum(rawat_jl_drpr.kso),sum(rawat_jl_drpr.menejemen),sum(rawat_jl_drpr.bhp),sum(rawat_jl_drpr.biaya_rawat) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=?",4,rs2.getString("no_rawat"));
+                                double[] datarawatjlpr7=Sequel.cariIsiAngkaArray("select sum(rawat_jl_pr.material)+sum(rawat_jl_pr.kso),sum(rawat_jl_pr.menejemen),sum(rawat_jl_pr.bhp),sum(rawat_jl_pr.biaya_rawat) from rawat_jl_pr where rawat_jl_pr.no_rawat=?",4,rs2.getString("no_rawat"));
+                                double[] datarawatjldr7=Sequel.cariIsiAngkaArray("select sum(rawat_jl_dr.material)+sum(rawat_jl_dr.kso),sum(rawat_jl_dr.menejemen),sum(rawat_jl_dr.bhp),sum(rawat_jl_dr.biaya_rawat) from rawat_jl_dr where rawat_jl_dr.no_rawat=?",4,rs2.getString("no_rawat"));
+                                jasasarana=datarawatjldr7[0]+
+                                           datarawatjlpr7[0]+
+                                           datarawatjldrpr7[0];
                                 jasamedis=Sequel.cariIsiAngka("select sum(rawat_jl_dr.tarif_tindakandr) from rawat_jl_dr where rawat_jl_dr.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and rawat_jl_dr.kd_dokter='"+KdDokter.getText()+"' "),rs2.getString("no_rawat"))+
                                           Sequel.cariIsiAngka("select sum(rawat_jl_pr.tarif_tindakanpr) from rawat_jl_pr where rawat_jl_pr.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and rawat_jl_pr.nip='"+KdDokter.getText()+"' "),rs2.getString("no_rawat"))+
                                           Sequel.cariIsiAngka("select sum(rawat_jl_drpr.tarif_tindakandr) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=?"+(NmDokter.getText().trim().equals("")?"":" and rawat_jl_drpr.kd_dokter='"+KdDokter.getText()+"' "),rs2.getString("no_rawat"))+
                                           Sequel.cariIsiAngka("select sum(rawat_jl_drpr.tarif_tindakanpr) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=?"+(NmDokter.getText().trim().equals("")?"":" and rawat_jl_drpr.nip='"+KdDokter.getText()+"' "),rs2.getString("no_rawat"));
-                                jasamenejemen=Sequel.cariIsiAngka("select sum(rawat_jl_dr.menejemen) from rawat_jl_dr where rawat_jl_dr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                              Sequel.cariIsiAngka("select sum(rawat_jl_pr.menejemen) from rawat_jl_pr where rawat_jl_pr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                              Sequel.cariIsiAngka("select sum(rawat_jl_drpr.menejemen) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=? ",rs2.getString("no_rawat"));
-                                bhp=Sequel.cariIsiAngka("select sum(rawat_jl_dr.bhp) from rawat_jl_dr where rawat_jl_dr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                    Sequel.cariIsiAngka("select sum(rawat_jl_pr.bhp) from rawat_jl_pr where rawat_jl_pr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                    Sequel.cariIsiAngka("select sum(rawat_jl_drpr.bhp) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=? ",rs2.getString("no_rawat"));
-                                total=Sequel.cariIsiAngka("select sum(rawat_jl_dr.biaya_rawat) from rawat_jl_dr where rawat_jl_dr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                      Sequel.cariIsiAngka("select sum(rawat_jl_pr.biaya_rawat) from rawat_jl_pr where rawat_jl_pr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                      Sequel.cariIsiAngka("select sum(rawat_jl_drpr.biaya_rawat) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=? ",rs2.getString("no_rawat"));
+                                jasamenejemen=datarawatjldr7[1]+
+                                              datarawatjlpr7[1]+
+                                              datarawatjldrpr7[1];
+                                bhp=datarawatjldr7[2]+
+                                    datarawatjlpr7[2]+
+                                    datarawatjldrpr7[2];
+                                total=datarawatjldr7[3]+
+                                      datarawatjlpr7[3]+
+                                      datarawatjldrpr7[3];
 
                                 subjasasarana=subjasasarana+jasasarana;
                                 ttljasasarana=ttljasasarana+jasasarana;
@@ -3568,22 +3631,25 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     while(rs.next()){
                         jasasarana=0;jasamedis=0;jasamenejemen=0;bhp=0;total=0;
-                        jasasarana=Sequel.cariIsiAngka("select sum(rawat_inap_dr.material)+sum(rawat_inap_dr.kso) from rawat_inap_dr where rawat_inap_dr.no_rawat=? ",rs.getString("no_rawat"))+
-                                   Sequel.cariIsiAngka("select sum(rawat_inap_pr.material)+sum(rawat_inap_pr.kso) from rawat_inap_pr where rawat_inap_pr.no_rawat=? ",rs.getString("no_rawat"))+
-                                   Sequel.cariIsiAngka("select sum(rawat_inap_drpr.material)+sum(rawat_inap_drpr.kso) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=? ",rs.getString("no_rawat"));
+                        double[] datarawatinapdrpr7=Sequel.cariIsiAngkaArray("select sum(rawat_inap_drpr.material)+sum(rawat_inap_drpr.kso),sum(rawat_inap_drpr.menejemen),sum(rawat_inap_drpr.bhp),sum(rawat_inap_drpr.biaya_rawat) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=?",4,rs.getString("no_rawat"));
+                        double[] datarawatinappr7=Sequel.cariIsiAngkaArray("select sum(rawat_inap_pr.material)+sum(rawat_inap_pr.kso),sum(rawat_inap_pr.menejemen),sum(rawat_inap_pr.bhp),sum(rawat_inap_pr.biaya_rawat) from rawat_inap_pr where rawat_inap_pr.no_rawat=?",4,rs.getString("no_rawat"));
+                        double[] datarawatinapdr7=Sequel.cariIsiAngkaArray("select sum(rawat_inap_dr.material)+sum(rawat_inap_dr.kso),sum(rawat_inap_dr.menejemen),sum(rawat_inap_dr.bhp),sum(rawat_inap_dr.biaya_rawat) from rawat_inap_dr where rawat_inap_dr.no_rawat=?",4,rs.getString("no_rawat"));
+                        jasasarana=datarawatinapdr7[0]+
+                                   datarawatinappr7[0]+
+                                   datarawatinapdrpr7[0];
                         jasamedis=Sequel.cariIsiAngka("select sum(rawat_inap_dr.tarif_tindakandr) from rawat_inap_dr where rawat_inap_dr.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and rawat_inap_dr.kd_dokter='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(rawat_inap_pr.tarif_tindakanpr) from rawat_inap_pr where rawat_inap_pr.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and rawat_inap_pr.nip='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(rawat_inap_drpr.tarif_tindakandr) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=?"+(NmDokter.getText().trim().equals("")?"":" and rawat_inap_drpr.kd_dokter='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(rawat_inap_drpr.tarif_tindakanpr) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=?"+(NmDokter.getText().trim().equals("")?"":" and rawat_inap_drpr.nip='"+KdDokter.getText()+"' "),rs.getString("no_rawat"));
-                        jasamenejemen=Sequel.cariIsiAngka("select sum(rawat_inap_dr.menejemen) from rawat_inap_dr where rawat_inap_dr.no_rawat=? ",rs.getString("no_rawat"))+
-                                      Sequel.cariIsiAngka("select sum(rawat_inap_pr.menejemen) from rawat_inap_pr where rawat_inap_pr.no_rawat=? ",rs.getString("no_rawat"))+
-                                      Sequel.cariIsiAngka("select sum(rawat_inap_drpr.menejemen) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=? ",rs.getString("no_rawat"));
-                        bhp=Sequel.cariIsiAngka("select sum(rawat_inap_dr.bhp) from rawat_inap_dr where rawat_inap_dr.no_rawat=? ",rs.getString("no_rawat"))+
-                            Sequel.cariIsiAngka("select sum(rawat_inap_pr.bhp) from rawat_inap_pr where rawat_inap_pr.no_rawat=? ",rs.getString("no_rawat"))+
-                            Sequel.cariIsiAngka("select sum(rawat_inap_drpr.bhp) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=? ",rs.getString("no_rawat"));
-                        total=Sequel.cariIsiAngka("select sum(rawat_inap_dr.biaya_rawat) from rawat_inap_dr where rawat_inap_dr.no_rawat=? ",rs.getString("no_rawat"))+
-                              Sequel.cariIsiAngka("select sum(rawat_inap_pr.biaya_rawat) from rawat_inap_pr where rawat_inap_pr.no_rawat=? ",rs.getString("no_rawat"))+
-                              Sequel.cariIsiAngka("select sum(rawat_inap_drpr.biaya_rawat) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=? ",rs.getString("no_rawat"));
+                        jasamenejemen=datarawatinapdr7[1]+
+                                      datarawatinappr7[1]+
+                                      datarawatinapdrpr7[1];
+                        bhp=datarawatinapdr7[2]+
+                            datarawatinappr7[2]+
+                            datarawatinapdrpr7[2];
+                        total=datarawatinapdr7[3]+
+                              datarawatinappr7[3]+
+                              datarawatinapdrpr7[3];
 
                         subjasasarana=subjasasarana+jasasarana;
                         ttljasasarana=ttljasasarana+jasasarana;
@@ -3629,7 +3695,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     while(rs.next()){
                         jasasarana=0;jasamedis=0;jasamenejemen=0;total=0;
-                        jasasarana=Sequel.cariIsiAngka("select sum(operasi.biayaalat)+sum(operasi.biayasewaok)+sum(operasi.akomodasi)+sum(operasi.biayasarpras) from operasi where operasi.no_rawat=? ",rs.getString("no_rawat"));
+                        double[] dataoperasi7=Sequel.cariIsiAngkaArray("select sum(operasi.biayaalat)+sum(operasi.biayasewaok)+sum(operasi.akomodasi)+sum(operasi.biayasarpras),sum(operasi.bagian_rs) from operasi where operasi.no_rawat=?",2,rs.getString("no_rawat"));
+                        jasasarana=dataoperasi7[0];
                         jasamedis=Sequel.cariIsiAngka("select sum(operasi.biayaoperator1) from operasi where operasi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and operasi.operator1='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(operasi.biayaoperator2) from operasi where operasi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and operasi.operator2='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(operasi.biayaoperator3) from operasi where operasi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and operasi.operator3='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
@@ -3653,7 +3720,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                                   Sequel.cariIsiAngka("select sum(operasi.biaya_omloop3) from operasi where operasi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and operasi.omloop3='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(operasi.biaya_omloop4) from operasi where operasi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and operasi.omloop4='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(operasi.biaya_omloop5) from operasi where operasi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and operasi.omloop5='"+KdDokter.getText()+"' "),rs.getString("no_rawat"));
-                        jasamenejemen=Sequel.cariIsiAngka("select sum(operasi.bagian_rs) from operasi where operasi.no_rawat=? ",rs.getString("no_rawat"));
+                        jasamenejemen=dataoperasi7[1];
                         total=Sequel.cariIsiAngka("select sum(operasi.biayaoperator1)+sum(operasi.biayaoperator2)+"+
                                 "sum(operasi.biayaoperator3)+sum(operasi.biayaasisten_operator1)+sum(operasi.biayaasisten_operator2)+"+
                                 "sum(operasi.biayaasisten_operator3)+sum(operasi.biayainstrumen)+sum(operasi.biayadokter_anak)+"+
@@ -3709,8 +3776,10 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     while(rs.next()){
                         jasasarana=0;jasamedis=0;jasamenejemen=0;bhp=0;total=0;
-                        jasasarana=Sequel.cariIsiAngka("select sum(periksa_lab.bagian_rs)+sum(periksa_lab.kso) from periksa_lab where periksa_lab.no_rawat=? ",rs.getString("no_rawat"))+
-                                   Sequel.cariIsiAngka("select sum(detail_periksa_lab.bagian_rs)+sum(detail_periksa_lab.kso) from detail_periksa_lab where detail_periksa_lab.no_rawat=? ",rs.getString("no_rawat"));
+                        double[] datadetailperiksalab7=Sequel.cariIsiAngkaArray("select sum(detail_periksa_lab.bagian_rs)+sum(detail_periksa_lab.kso),sum(detail_periksa_lab.menejemen),sum(detail_periksa_lab.bhp),sum(detail_periksa_lab.biaya_item) from detail_periksa_lab where detail_periksa_lab.no_rawat=?",4,rs.getString("no_rawat"));
+                        double[] dataperiksalab7=Sequel.cariIsiAngkaArray("select sum(periksa_lab.bagian_rs)+sum(periksa_lab.kso),sum(periksa_lab.menejemen),sum(periksa_lab.bhp),sum(periksa_lab.biaya) from periksa_lab where periksa_lab.no_rawat=?",4,rs.getString("no_rawat"));
+                        jasasarana=dataperiksalab7[0]+
+                                   datadetailperiksalab7[0];
                         jasamedis=Sequel.cariIsiAngka("select sum(periksa_lab.tarif_tindakan_dokter) from periksa_lab where periksa_lab.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and periksa_lab.kd_dokter='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(periksa_lab.tarif_perujuk) from periksa_lab where periksa_lab.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and periksa_lab.dokter_perujuk='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(periksa_lab.tarif_tindakan_petugas) from periksa_lab where periksa_lab.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and periksa_lab.nip='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
@@ -3726,12 +3795,12 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                                                       "on periksa_lab.no_rawat=detail_periksa_lab.no_rawat and periksa_lab.kd_jenis_prw=detail_periksa_lab.kd_jenis_prw "+
                                                       "and periksa_lab.tgl_periksa=detail_periksa_lab.tgl_periksa and periksa_lab.jam=detail_periksa_lab.jam "+
                                                       " where detail_periksa_lab.no_rawat=?"+(NmDokter.getText().trim().equals("")?"":" and periksa_lab.nip='"+KdDokter.getText()+"' "),rs.getString("no_rawat"));
-                        jasamenejemen=Sequel.cariIsiAngka("select sum(periksa_lab.menejemen) from periksa_lab where periksa_lab.no_rawat=? ",rs.getString("no_rawat"))+
-                                      Sequel.cariIsiAngka("select sum(detail_periksa_lab.menejemen) from detail_periksa_lab where detail_periksa_lab.no_rawat=? ",rs.getString("no_rawat"));
-                        bhp=Sequel.cariIsiAngka("select sum(periksa_lab.bhp) from periksa_lab where periksa_lab.no_rawat=? ",rs.getString("no_rawat"))+
-                            Sequel.cariIsiAngka("select sum(detail_periksa_lab.bhp) from detail_periksa_lab where detail_periksa_lab.no_rawat=? ",rs.getString("no_rawat"));
-                        total=Sequel.cariIsiAngka("select sum(periksa_lab.biaya) from periksa_lab where periksa_lab.no_rawat=? ",rs.getString("no_rawat"))+
-                              Sequel.cariIsiAngka("select sum(detail_periksa_lab.biaya_item) from detail_periksa_lab where detail_periksa_lab.no_rawat=? ",rs.getString("no_rawat"));
+                        jasamenejemen=dataperiksalab7[1]+
+                                      datadetailperiksalab7[1];
+                        bhp=dataperiksalab7[2]+
+                            datadetailperiksalab7[2];
+                        total=dataperiksalab7[3]+
+                              datadetailperiksalab7[3];
 
                         subjasasarana=subjasasarana+jasasarana;
                         ttljasasarana=ttljasasarana+jasasarana;
@@ -3777,13 +3846,14 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     while(rs.next()){
                         jasasarana=0;jasamedis=0;jasamenejemen=0;bhp=0;total=0;
-                        jasasarana=Sequel.cariIsiAngka("select sum(periksa_radiologi.bagian_rs)+sum(periksa_radiologi.kso) from periksa_radiologi where periksa_radiologi.no_rawat=? ",rs.getString("no_rawat"));
+                        double[] dataperiksaradiologi7=Sequel.cariIsiAngkaArray("select sum(periksa_radiologi.bagian_rs)+sum(periksa_radiologi.kso),sum(periksa_radiologi.menejemen),sum(periksa_radiologi.bhp),sum(periksa_radiologi.biaya) from periksa_radiologi where periksa_radiologi.no_rawat=?",4,rs.getString("no_rawat"));
+                        jasasarana=dataperiksaradiologi7[0];
                         jasamedis=Sequel.cariIsiAngka("select sum(periksa_radiologi.tarif_tindakan_dokter) from periksa_radiologi where periksa_radiologi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and periksa_radiologi.kd_dokter='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(periksa_radiologi.tarif_perujuk) from periksa_radiologi where periksa_radiologi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and periksa_radiologi.dokter_perujuk='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(periksa_radiologi.tarif_tindakan_petugas) from periksa_radiologi where periksa_radiologi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and periksa_radiologi.nip='"+KdDokter.getText()+"' "),rs.getString("no_rawat"));
-                        jasamenejemen=Sequel.cariIsiAngka("select sum(periksa_radiologi.menejemen) from periksa_radiologi where periksa_radiologi.no_rawat=? ",rs.getString("no_rawat"));
-                        bhp=Sequel.cariIsiAngka("select sum(periksa_radiologi.bhp) from periksa_radiologi where periksa_radiologi.no_rawat=? ",rs.getString("no_rawat"));
-                        total=Sequel.cariIsiAngka("select sum(periksa_radiologi.biaya) from periksa_radiologi where periksa_radiologi.no_rawat=? ",rs.getString("no_rawat"));
+                        jasamenejemen=dataperiksaradiologi7[1];
+                        bhp=dataperiksaradiologi7[2];
+                        total=dataperiksaradiologi7[3];
 
                         subjasasarana=subjasasarana+jasasarana;
                         ttljasasarana=ttljasasarana+jasasarana;
@@ -3872,22 +3942,25 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                             rs2=ps2.executeQuery();
                             while(rs2.next()){
                                 jasasarana=0;jasamedis=0;jasamenejemen=0;bhp=0;total=0;
-                                jasasarana=Sequel.cariIsiAngka("select sum(rawat_jl_dr.material)+sum(rawat_jl_dr.kso) from rawat_jl_dr where rawat_jl_dr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                           Sequel.cariIsiAngka("select sum(rawat_jl_pr.material)+sum(rawat_jl_pr.kso) from rawat_jl_pr where rawat_jl_pr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                           Sequel.cariIsiAngka("select sum(rawat_jl_drpr.material)+sum(rawat_jl_drpr.kso) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=? ",rs2.getString("no_rawat"));
+                                double[] datarawatjldrpr8=Sequel.cariIsiAngkaArray("select sum(rawat_jl_drpr.material)+sum(rawat_jl_drpr.kso),sum(rawat_jl_drpr.menejemen),sum(rawat_jl_drpr.bhp),sum(rawat_jl_drpr.biaya_rawat) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=?",4,rs2.getString("no_rawat"));
+                                double[] datarawatjlpr8=Sequel.cariIsiAngkaArray("select sum(rawat_jl_pr.material)+sum(rawat_jl_pr.kso),sum(rawat_jl_pr.menejemen),sum(rawat_jl_pr.bhp),sum(rawat_jl_pr.biaya_rawat) from rawat_jl_pr where rawat_jl_pr.no_rawat=?",4,rs2.getString("no_rawat"));
+                                double[] datarawatjldr8=Sequel.cariIsiAngkaArray("select sum(rawat_jl_dr.material)+sum(rawat_jl_dr.kso),sum(rawat_jl_dr.menejemen),sum(rawat_jl_dr.bhp),sum(rawat_jl_dr.biaya_rawat) from rawat_jl_dr where rawat_jl_dr.no_rawat=?",4,rs2.getString("no_rawat"));
+                                jasasarana=datarawatjldr8[0]+
+                                           datarawatjlpr8[0]+
+                                           datarawatjldrpr8[0];
                                 jasamedis=Sequel.cariIsiAngka("select sum(rawat_jl_dr.tarif_tindakandr) from rawat_jl_dr where rawat_jl_dr.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and rawat_jl_dr.kd_dokter='"+KdDokter.getText()+"' "),rs2.getString("no_rawat"))+
                                           Sequel.cariIsiAngka("select sum(rawat_jl_pr.tarif_tindakanpr) from rawat_jl_pr where rawat_jl_pr.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and rawat_jl_pr.nip='"+KdDokter.getText()+"' "),rs2.getString("no_rawat"))+
                                           Sequel.cariIsiAngka("select sum(rawat_jl_drpr.tarif_tindakandr) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=?"+(NmDokter.getText().trim().equals("")?"":" and rawat_jl_drpr.kd_dokter='"+KdDokter.getText()+"' "),rs2.getString("no_rawat"))+
                                           Sequel.cariIsiAngka("select sum(rawat_jl_drpr.tarif_tindakanpr) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=?"+(NmDokter.getText().trim().equals("")?"":" and rawat_jl_drpr.nip='"+KdDokter.getText()+"' "),rs2.getString("no_rawat"));
-                                jasamenejemen=Sequel.cariIsiAngka("select sum(rawat_jl_dr.menejemen) from rawat_jl_dr where rawat_jl_dr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                              Sequel.cariIsiAngka("select sum(rawat_jl_pr.menejemen) from rawat_jl_pr where rawat_jl_pr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                              Sequel.cariIsiAngka("select sum(rawat_jl_drpr.menejemen) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=? ",rs2.getString("no_rawat"));
-                                bhp=Sequel.cariIsiAngka("select sum(rawat_jl_dr.bhp) from rawat_jl_dr where rawat_jl_dr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                    Sequel.cariIsiAngka("select sum(rawat_jl_pr.bhp) from rawat_jl_pr where rawat_jl_pr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                    Sequel.cariIsiAngka("select sum(rawat_jl_drpr.bhp) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=? ",rs2.getString("no_rawat"));
-                                total=Sequel.cariIsiAngka("select sum(rawat_jl_dr.biaya_rawat) from rawat_jl_dr where rawat_jl_dr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                      Sequel.cariIsiAngka("select sum(rawat_jl_pr.biaya_rawat) from rawat_jl_pr where rawat_jl_pr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                      Sequel.cariIsiAngka("select sum(rawat_jl_drpr.biaya_rawat) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=? ",rs2.getString("no_rawat"));
+                                jasamenejemen=datarawatjldr8[1]+
+                                              datarawatjlpr8[1]+
+                                              datarawatjldrpr8[1];
+                                bhp=datarawatjldr8[2]+
+                                    datarawatjlpr8[2]+
+                                    datarawatjldrpr8[2];
+                                total=datarawatjldr8[3]+
+                                      datarawatjlpr8[3]+
+                                      datarawatjldrpr8[3];
 
                                 subjasasarana=subjasasarana+jasasarana;
                                 ttljasasarana=ttljasasarana+jasasarana;
@@ -3943,22 +4016,25 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     while(rs.next()){
                         jasasarana=0;jasamedis=0;jasamenejemen=0;bhp=0;total=0;
-                        jasasarana=Sequel.cariIsiAngka("select sum(rawat_inap_dr.material)+sum(rawat_inap_dr.kso) from rawat_inap_dr where rawat_inap_dr.no_rawat=? ",rs.getString("no_rawat"))+
-                                   Sequel.cariIsiAngka("select sum(rawat_inap_pr.material)+sum(rawat_inap_pr.kso) from rawat_inap_pr where rawat_inap_pr.no_rawat=? ",rs.getString("no_rawat"))+
-                                   Sequel.cariIsiAngka("select sum(rawat_inap_drpr.material)+sum(rawat_inap_drpr.kso) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=? ",rs.getString("no_rawat"));
+                        double[] datarawatinapdrpr8=Sequel.cariIsiAngkaArray("select sum(rawat_inap_drpr.material)+sum(rawat_inap_drpr.kso),sum(rawat_inap_drpr.menejemen),sum(rawat_inap_drpr.bhp),sum(rawat_inap_drpr.biaya_rawat) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=?",4,rs.getString("no_rawat"));
+                        double[] datarawatinappr8=Sequel.cariIsiAngkaArray("select sum(rawat_inap_pr.material)+sum(rawat_inap_pr.kso),sum(rawat_inap_pr.menejemen),sum(rawat_inap_pr.bhp),sum(rawat_inap_pr.biaya_rawat) from rawat_inap_pr where rawat_inap_pr.no_rawat=?",4,rs.getString("no_rawat"));
+                        double[] datarawatinapdr8=Sequel.cariIsiAngkaArray("select sum(rawat_inap_dr.material)+sum(rawat_inap_dr.kso),sum(rawat_inap_dr.menejemen),sum(rawat_inap_dr.bhp),sum(rawat_inap_dr.biaya_rawat) from rawat_inap_dr where rawat_inap_dr.no_rawat=?",4,rs.getString("no_rawat"));
+                        jasasarana=datarawatinapdr8[0]+
+                                   datarawatinappr8[0]+
+                                   datarawatinapdrpr8[0];
                         jasamedis=Sequel.cariIsiAngka("select sum(rawat_inap_dr.tarif_tindakandr) from rawat_inap_dr where rawat_inap_dr.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and rawat_inap_dr.kd_dokter='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(rawat_inap_pr.tarif_tindakanpr) from rawat_inap_pr where rawat_inap_pr.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and rawat_inap_pr.nip='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(rawat_inap_drpr.tarif_tindakandr) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=?"+(NmDokter.getText().trim().equals("")?"":" and rawat_inap_drpr.kd_dokter='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(rawat_inap_drpr.tarif_tindakanpr) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=?"+(NmDokter.getText().trim().equals("")?"":" and rawat_inap_drpr.nip='"+KdDokter.getText()+"' "),rs.getString("no_rawat"));
-                        jasamenejemen=Sequel.cariIsiAngka("select sum(rawat_inap_dr.menejemen) from rawat_inap_dr where rawat_inap_dr.no_rawat=? ",rs.getString("no_rawat"))+
-                                      Sequel.cariIsiAngka("select sum(rawat_inap_pr.menejemen) from rawat_inap_pr where rawat_inap_pr.no_rawat=? ",rs.getString("no_rawat"))+
-                                      Sequel.cariIsiAngka("select sum(rawat_inap_drpr.menejemen) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=? ",rs.getString("no_rawat"));
-                        bhp=Sequel.cariIsiAngka("select sum(rawat_inap_dr.bhp) from rawat_inap_dr where rawat_inap_dr.no_rawat=? ",rs.getString("no_rawat"))+
-                            Sequel.cariIsiAngka("select sum(rawat_inap_pr.bhp) from rawat_inap_pr where rawat_inap_pr.no_rawat=? ",rs.getString("no_rawat"))+
-                            Sequel.cariIsiAngka("select sum(rawat_inap_drpr.bhp) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=? ",rs.getString("no_rawat"));
-                        total=Sequel.cariIsiAngka("select sum(rawat_inap_dr.biaya_rawat) from rawat_inap_dr where rawat_inap_dr.no_rawat=? ",rs.getString("no_rawat"))+
-                              Sequel.cariIsiAngka("select sum(rawat_inap_pr.biaya_rawat) from rawat_inap_pr where rawat_inap_pr.no_rawat=? ",rs.getString("no_rawat"))+
-                              Sequel.cariIsiAngka("select sum(rawat_inap_drpr.biaya_rawat) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=? ",rs.getString("no_rawat"));
+                        jasamenejemen=datarawatinapdr8[1]+
+                                      datarawatinappr8[1]+
+                                      datarawatinapdrpr8[1];
+                        bhp=datarawatinapdr8[2]+
+                            datarawatinappr8[2]+
+                            datarawatinapdrpr8[2];
+                        total=datarawatinapdr8[3]+
+                              datarawatinappr8[3]+
+                              datarawatinapdrpr8[3];
 
                         subjasasarana=subjasasarana+jasasarana;
                         ttljasasarana=ttljasasarana+jasasarana;
@@ -4004,7 +4080,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     while(rs.next()){
                         jasasarana=0;jasamedis=0;jasamenejemen=0;total=0;
-                        jasasarana=Sequel.cariIsiAngka("select sum(operasi.biayaalat)+sum(operasi.biayasewaok)+sum(operasi.akomodasi)+sum(operasi.biayasarpras) from operasi where operasi.no_rawat=? ",rs.getString("no_rawat"));
+                        double[] dataoperasi8=Sequel.cariIsiAngkaArray("select sum(operasi.biayaalat)+sum(operasi.biayasewaok)+sum(operasi.akomodasi)+sum(operasi.biayasarpras),sum(operasi.bagian_rs) from operasi where operasi.no_rawat=?",2,rs.getString("no_rawat"));
+                        jasasarana=dataoperasi8[0];
                         jasamedis=Sequel.cariIsiAngka("select sum(operasi.biayaoperator1) from operasi where operasi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and operasi.operator1='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(operasi.biayaoperator2) from operasi where operasi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and operasi.operator2='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(operasi.biayaoperator3) from operasi where operasi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and operasi.operator3='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
@@ -4028,7 +4105,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                                   Sequel.cariIsiAngka("select sum(operasi.biaya_omloop3) from operasi where operasi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and operasi.omloop3='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(operasi.biaya_omloop4) from operasi where operasi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and operasi.omloop4='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(operasi.biaya_omloop5) from operasi where operasi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and operasi.omloop5='"+KdDokter.getText()+"' "),rs.getString("no_rawat"));
-                        jasamenejemen=Sequel.cariIsiAngka("select sum(operasi.bagian_rs) from operasi where operasi.no_rawat=? ",rs.getString("no_rawat"));
+                        jasamenejemen=dataoperasi8[1];
                         total=Sequel.cariIsiAngka("select sum(operasi.biayaoperator1)+sum(operasi.biayaoperator2)+"+
                                 "sum(operasi.biayaoperator3)+sum(operasi.biayaasisten_operator1)+sum(operasi.biayaasisten_operator2)+"+
                                 "sum(operasi.biayaasisten_operator3)+sum(operasi.biayainstrumen)+sum(operasi.biayadokter_anak)+"+
@@ -4084,8 +4161,10 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     while(rs.next()){
                         jasasarana=0;jasamedis=0;jasamenejemen=0;bhp=0;total=0;
-                        jasasarana=Sequel.cariIsiAngka("select sum(periksa_lab.bagian_rs)+sum(periksa_lab.kso) from periksa_lab where periksa_lab.no_rawat=? ",rs.getString("no_rawat"))+
-                                   Sequel.cariIsiAngka("select sum(detail_periksa_lab.bagian_rs)+sum(detail_periksa_lab.kso) from detail_periksa_lab where detail_periksa_lab.no_rawat=? ",rs.getString("no_rawat"));
+                        double[] datadetailperiksalab8=Sequel.cariIsiAngkaArray("select sum(detail_periksa_lab.bagian_rs)+sum(detail_periksa_lab.kso),sum(detail_periksa_lab.menejemen),sum(detail_periksa_lab.bhp),sum(detail_periksa_lab.biaya_item) from detail_periksa_lab where detail_periksa_lab.no_rawat=?",4,rs.getString("no_rawat"));
+                        double[] dataperiksalab8=Sequel.cariIsiAngkaArray("select sum(periksa_lab.bagian_rs)+sum(periksa_lab.kso),sum(periksa_lab.menejemen),sum(periksa_lab.bhp),sum(periksa_lab.biaya) from periksa_lab where periksa_lab.no_rawat=?",4,rs.getString("no_rawat"));
+                        jasasarana=dataperiksalab8[0]+
+                                   datadetailperiksalab8[0];
                         jasamedis=Sequel.cariIsiAngka("select sum(periksa_lab.tarif_tindakan_dokter) from periksa_lab where periksa_lab.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and periksa_lab.kd_dokter='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(periksa_lab.tarif_perujuk) from periksa_lab where periksa_lab.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and periksa_lab.dokter_perujuk='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(periksa_lab.tarif_tindakan_petugas) from periksa_lab where periksa_lab.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and periksa_lab.nip='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
@@ -4101,12 +4180,12 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                                                       "on periksa_lab.no_rawat=detail_periksa_lab.no_rawat and periksa_lab.kd_jenis_prw=detail_periksa_lab.kd_jenis_prw "+
                                                       "and periksa_lab.tgl_periksa=detail_periksa_lab.tgl_periksa and periksa_lab.jam=detail_periksa_lab.jam "+
                                                       " where detail_periksa_lab.no_rawat=?"+(NmDokter.getText().trim().equals("")?"":" and periksa_lab.nip='"+KdDokter.getText()+"' "),rs.getString("no_rawat"));
-                        jasamenejemen=Sequel.cariIsiAngka("select sum(periksa_lab.menejemen) from periksa_lab where periksa_lab.no_rawat=? ",rs.getString("no_rawat"))+
-                                      Sequel.cariIsiAngka("select sum(detail_periksa_lab.menejemen) from detail_periksa_lab where detail_periksa_lab.no_rawat=? ",rs.getString("no_rawat"));
-                        bhp=Sequel.cariIsiAngka("select sum(periksa_lab.bhp) from periksa_lab where periksa_lab.no_rawat=? ",rs.getString("no_rawat"))+
-                            Sequel.cariIsiAngka("select sum(detail_periksa_lab.bhp) from detail_periksa_lab where detail_periksa_lab.no_rawat=? ",rs.getString("no_rawat"));
-                        total=Sequel.cariIsiAngka("select sum(periksa_lab.biaya) from periksa_lab where periksa_lab.no_rawat=? ",rs.getString("no_rawat"))+
-                              Sequel.cariIsiAngka("select sum(detail_periksa_lab.biaya_item) from detail_periksa_lab where detail_periksa_lab.no_rawat=? ",rs.getString("no_rawat"));
+                        jasamenejemen=dataperiksalab8[1]+
+                                      datadetailperiksalab8[1];
+                        bhp=dataperiksalab8[2]+
+                            datadetailperiksalab8[2];
+                        total=dataperiksalab8[3]+
+                              datadetailperiksalab8[3];
 
                         subjasasarana=subjasasarana+jasasarana;
                         ttljasasarana=ttljasasarana+jasasarana;
@@ -4152,13 +4231,14 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     while(rs.next()){
                         jasasarana=0;jasamedis=0;jasamenejemen=0;bhp=0;total=0;
-                        jasasarana=Sequel.cariIsiAngka("select sum(periksa_radiologi.bagian_rs)+sum(periksa_radiologi.kso) from periksa_radiologi where periksa_radiologi.no_rawat=? ",rs.getString("no_rawat"));
+                        double[] dataperiksaradiologi8=Sequel.cariIsiAngkaArray("select sum(periksa_radiologi.bagian_rs)+sum(periksa_radiologi.kso),sum(periksa_radiologi.menejemen),sum(periksa_radiologi.bhp),sum(periksa_radiologi.biaya) from periksa_radiologi where periksa_radiologi.no_rawat=?",4,rs.getString("no_rawat"));
+                        jasasarana=dataperiksaradiologi8[0];
                         jasamedis=Sequel.cariIsiAngka("select sum(periksa_radiologi.tarif_tindakan_dokter) from periksa_radiologi where periksa_radiologi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and periksa_radiologi.kd_dokter='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(periksa_radiologi.tarif_perujuk) from periksa_radiologi where periksa_radiologi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and periksa_radiologi.dokter_perujuk='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(periksa_radiologi.tarif_tindakan_petugas) from periksa_radiologi where periksa_radiologi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and periksa_radiologi.nip='"+KdDokter.getText()+"' "),rs.getString("no_rawat"));
-                        jasamenejemen=Sequel.cariIsiAngka("select sum(periksa_radiologi.menejemen) from periksa_radiologi where periksa_radiologi.no_rawat=? ",rs.getString("no_rawat"));
-                        bhp=Sequel.cariIsiAngka("select sum(periksa_radiologi.bhp) from periksa_radiologi where periksa_radiologi.no_rawat=? ",rs.getString("no_rawat"));
-                        total=Sequel.cariIsiAngka("select sum(periksa_radiologi.biaya) from periksa_radiologi where periksa_radiologi.no_rawat=? ",rs.getString("no_rawat"));
+                        jasamenejemen=dataperiksaradiologi8[1];
+                        bhp=dataperiksaradiologi8[2];
+                        total=dataperiksaradiologi8[3];
 
                         subjasasarana=subjasasarana+jasasarana;
                         ttljasasarana=ttljasasarana+jasasarana;
@@ -4246,22 +4326,25 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                             rs2=ps2.executeQuery();
                             while(rs2.next()){
                                 jasasarana=0;jasamedis=0;jasamenejemen=0;bhp=0;total=0;
-                                jasasarana=Sequel.cariIsiAngka("select sum(rawat_jl_dr.material)+sum(rawat_jl_dr.kso) from rawat_jl_dr where rawat_jl_dr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                           Sequel.cariIsiAngka("select sum(rawat_jl_pr.material)+sum(rawat_jl_pr.kso) from rawat_jl_pr where rawat_jl_pr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                           Sequel.cariIsiAngka("select sum(rawat_jl_drpr.material)+sum(rawat_jl_drpr.kso) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=? ",rs2.getString("no_rawat"));
+                                double[] datarawatjldrpr9=Sequel.cariIsiAngkaArray("select sum(rawat_jl_drpr.material)+sum(rawat_jl_drpr.kso),sum(rawat_jl_drpr.menejemen),sum(rawat_jl_drpr.bhp),sum(rawat_jl_drpr.biaya_rawat) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=?",4,rs2.getString("no_rawat"));
+                                double[] datarawatjlpr9=Sequel.cariIsiAngkaArray("select sum(rawat_jl_pr.material)+sum(rawat_jl_pr.kso),sum(rawat_jl_pr.menejemen),sum(rawat_jl_pr.bhp),sum(rawat_jl_pr.biaya_rawat) from rawat_jl_pr where rawat_jl_pr.no_rawat=?",4,rs2.getString("no_rawat"));
+                                double[] datarawatjldr9=Sequel.cariIsiAngkaArray("select sum(rawat_jl_dr.material)+sum(rawat_jl_dr.kso),sum(rawat_jl_dr.menejemen),sum(rawat_jl_dr.bhp),sum(rawat_jl_dr.biaya_rawat) from rawat_jl_dr where rawat_jl_dr.no_rawat=?",4,rs2.getString("no_rawat"));
+                                jasasarana=datarawatjldr9[0]+
+                                           datarawatjlpr9[0]+
+                                           datarawatjldrpr9[0];
                                 jasamedis=Sequel.cariIsiAngka("select sum(rawat_jl_dr.tarif_tindakandr) from rawat_jl_dr where rawat_jl_dr.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and rawat_jl_dr.kd_dokter='"+KdDokter.getText()+"' "),rs2.getString("no_rawat"))+
                                           Sequel.cariIsiAngka("select sum(rawat_jl_pr.tarif_tindakanpr) from rawat_jl_pr where rawat_jl_pr.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and rawat_jl_pr.nip='"+KdDokter.getText()+"' "),rs2.getString("no_rawat"))+
                                           Sequel.cariIsiAngka("select sum(rawat_jl_drpr.tarif_tindakandr) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=?"+(NmDokter.getText().trim().equals("")?"":" and rawat_jl_drpr.kd_dokter='"+KdDokter.getText()+"' "),rs2.getString("no_rawat"))+
                                           Sequel.cariIsiAngka("select sum(rawat_jl_drpr.tarif_tindakanpr) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=?"+(NmDokter.getText().trim().equals("")?"":" and rawat_jl_drpr.nip='"+KdDokter.getText()+"' "),rs2.getString("no_rawat"));
-                                jasamenejemen=Sequel.cariIsiAngka("select sum(rawat_jl_dr.menejemen) from rawat_jl_dr where rawat_jl_dr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                              Sequel.cariIsiAngka("select sum(rawat_jl_pr.menejemen) from rawat_jl_pr where rawat_jl_pr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                              Sequel.cariIsiAngka("select sum(rawat_jl_drpr.menejemen) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=? ",rs2.getString("no_rawat"));
-                                bhp=Sequel.cariIsiAngka("select sum(rawat_jl_dr.bhp) from rawat_jl_dr where rawat_jl_dr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                    Sequel.cariIsiAngka("select sum(rawat_jl_pr.bhp) from rawat_jl_pr where rawat_jl_pr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                    Sequel.cariIsiAngka("select sum(rawat_jl_drpr.bhp) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=? ",rs2.getString("no_rawat"));
-                                total=Sequel.cariIsiAngka("select sum(rawat_jl_dr.biaya_rawat) from rawat_jl_dr where rawat_jl_dr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                      Sequel.cariIsiAngka("select sum(rawat_jl_pr.biaya_rawat) from rawat_jl_pr where rawat_jl_pr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                      Sequel.cariIsiAngka("select sum(rawat_jl_drpr.biaya_rawat) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=? ",rs2.getString("no_rawat"));
+                                jasamenejemen=datarawatjldr9[1]+
+                                              datarawatjlpr9[1]+
+                                              datarawatjldrpr9[1];
+                                bhp=datarawatjldr9[2]+
+                                    datarawatjlpr9[2]+
+                                    datarawatjldrpr9[2];
+                                total=datarawatjldr9[3]+
+                                      datarawatjlpr9[3]+
+                                      datarawatjldrpr9[3];
 
                                 subjasasarana=subjasasarana+jasasarana;
                                 ttljasasarana=ttljasasarana+jasasarana;
@@ -4316,22 +4399,25 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     while(rs.next()){
                         jasasarana=0;jasamedis=0;jasamenejemen=0;bhp=0;total=0;
-                        jasasarana=Sequel.cariIsiAngka("select sum(rawat_inap_dr.material)+sum(rawat_inap_dr.kso) from rawat_inap_dr where rawat_inap_dr.no_rawat=? ",rs.getString("no_rawat"))+
-                                   Sequel.cariIsiAngka("select sum(rawat_inap_pr.material)+sum(rawat_inap_pr.kso) from rawat_inap_pr where rawat_inap_pr.no_rawat=? ",rs.getString("no_rawat"))+
-                                   Sequel.cariIsiAngka("select sum(rawat_inap_drpr.material)+sum(rawat_inap_drpr.kso) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=? ",rs.getString("no_rawat"));
+                        double[] datarawatinapdrpr9=Sequel.cariIsiAngkaArray("select sum(rawat_inap_drpr.material)+sum(rawat_inap_drpr.kso),sum(rawat_inap_drpr.menejemen),sum(rawat_inap_drpr.bhp),sum(rawat_inap_drpr.biaya_rawat) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=?",4,rs.getString("no_rawat"));
+                        double[] datarawatinappr9=Sequel.cariIsiAngkaArray("select sum(rawat_inap_pr.material)+sum(rawat_inap_pr.kso),sum(rawat_inap_pr.menejemen),sum(rawat_inap_pr.bhp),sum(rawat_inap_pr.biaya_rawat) from rawat_inap_pr where rawat_inap_pr.no_rawat=?",4,rs.getString("no_rawat"));
+                        double[] datarawatinapdr9=Sequel.cariIsiAngkaArray("select sum(rawat_inap_dr.material)+sum(rawat_inap_dr.kso),sum(rawat_inap_dr.menejemen),sum(rawat_inap_dr.bhp),sum(rawat_inap_dr.biaya_rawat) from rawat_inap_dr where rawat_inap_dr.no_rawat=?",4,rs.getString("no_rawat"));
+                        jasasarana=datarawatinapdr9[0]+
+                                   datarawatinappr9[0]+
+                                   datarawatinapdrpr9[0];
                         jasamedis=Sequel.cariIsiAngka("select sum(rawat_inap_dr.tarif_tindakandr) from rawat_inap_dr where rawat_inap_dr.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and rawat_inap_dr.kd_dokter='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(rawat_inap_pr.tarif_tindakanpr) from rawat_inap_pr where rawat_inap_pr.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and rawat_inap_pr.nip='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(rawat_inap_drpr.tarif_tindakandr) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=?"+(NmDokter.getText().trim().equals("")?"":" and rawat_inap_drpr.kd_dokter='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(rawat_inap_drpr.tarif_tindakanpr) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=?"+(NmDokter.getText().trim().equals("")?"":" and rawat_inap_drpr.nip='"+KdDokter.getText()+"' "),rs.getString("no_rawat"));
-                        jasamenejemen=Sequel.cariIsiAngka("select sum(rawat_inap_dr.menejemen) from rawat_inap_dr where rawat_inap_dr.no_rawat=? ",rs.getString("no_rawat"))+
-                                      Sequel.cariIsiAngka("select sum(rawat_inap_pr.menejemen) from rawat_inap_pr where rawat_inap_pr.no_rawat=? ",rs.getString("no_rawat"))+
-                                      Sequel.cariIsiAngka("select sum(rawat_inap_drpr.menejemen) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=? ",rs.getString("no_rawat"));
-                        bhp=Sequel.cariIsiAngka("select sum(rawat_inap_dr.bhp) from rawat_inap_dr where rawat_inap_dr.no_rawat=? ",rs.getString("no_rawat"))+
-                            Sequel.cariIsiAngka("select sum(rawat_inap_pr.bhp) from rawat_inap_pr where rawat_inap_pr.no_rawat=? ",rs.getString("no_rawat"))+
-                            Sequel.cariIsiAngka("select sum(rawat_inap_drpr.bhp) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=? ",rs.getString("no_rawat"));
-                        total=Sequel.cariIsiAngka("select sum(rawat_inap_dr.biaya_rawat) from rawat_inap_dr where rawat_inap_dr.no_rawat=? ",rs.getString("no_rawat"))+
-                              Sequel.cariIsiAngka("select sum(rawat_inap_pr.biaya_rawat) from rawat_inap_pr where rawat_inap_pr.no_rawat=? ",rs.getString("no_rawat"))+
-                              Sequel.cariIsiAngka("select sum(rawat_inap_drpr.biaya_rawat) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=? ",rs.getString("no_rawat"));
+                        jasamenejemen=datarawatinapdr9[1]+
+                                      datarawatinappr9[1]+
+                                      datarawatinapdrpr9[1];
+                        bhp=datarawatinapdr9[2]+
+                            datarawatinappr9[2]+
+                            datarawatinapdrpr9[2];
+                        total=datarawatinapdr9[3]+
+                              datarawatinappr9[3]+
+                              datarawatinapdrpr9[3];
 
                         subjasasarana=subjasasarana+jasasarana;
                         ttljasasarana=ttljasasarana+jasasarana;
@@ -4376,7 +4462,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     while(rs.next()){
                         jasasarana=0;jasamedis=0;jasamenejemen=0;total=0;
-                        jasasarana=Sequel.cariIsiAngka("select sum(operasi.biayaalat)+sum(operasi.biayasewaok)+sum(operasi.akomodasi)+sum(operasi.biayasarpras) from operasi where operasi.no_rawat=? ",rs.getString("no_rawat"));
+                        double[] dataoperasi9=Sequel.cariIsiAngkaArray("select sum(operasi.biayaalat)+sum(operasi.biayasewaok)+sum(operasi.akomodasi)+sum(operasi.biayasarpras),sum(operasi.bagian_rs) from operasi where operasi.no_rawat=?",2,rs.getString("no_rawat"));
+                        jasasarana=dataoperasi9[0];
                         jasamedis=Sequel.cariIsiAngka("select sum(operasi.biayaoperator1) from operasi where operasi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and operasi.operator1='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(operasi.biayaoperator2) from operasi where operasi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and operasi.operator2='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(operasi.biayaoperator3) from operasi where operasi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and operasi.operator3='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
@@ -4400,7 +4487,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                                   Sequel.cariIsiAngka("select sum(operasi.biaya_omloop3) from operasi where operasi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and operasi.omloop3='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(operasi.biaya_omloop4) from operasi where operasi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and operasi.omloop4='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(operasi.biaya_omloop5) from operasi where operasi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and operasi.omloop5='"+KdDokter.getText()+"' "),rs.getString("no_rawat"));
-                        jasamenejemen=Sequel.cariIsiAngka("select sum(operasi.bagian_rs) from operasi where operasi.no_rawat=? ",rs.getString("no_rawat"));
+                        jasamenejemen=dataoperasi9[1];
                         total=Sequel.cariIsiAngka("select sum(operasi.biayaoperator1)+sum(operasi.biayaoperator2)+"+
                                 "sum(operasi.biayaoperator3)+sum(operasi.biayaasisten_operator1)+sum(operasi.biayaasisten_operator2)+"+
                                 "sum(operasi.biayaasisten_operator3)+sum(operasi.biayainstrumen)+sum(operasi.biayadokter_anak)+"+
@@ -4455,8 +4542,10 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     while(rs.next()){
                         jasasarana=0;jasamedis=0;jasamenejemen=0;bhp=0;total=0;
-                        jasasarana=Sequel.cariIsiAngka("select sum(periksa_lab.bagian_rs)+sum(periksa_lab.kso) from periksa_lab where periksa_lab.no_rawat=? ",rs.getString("no_rawat"))+
-                                   Sequel.cariIsiAngka("select sum(detail_periksa_lab.bagian_rs)+sum(detail_periksa_lab.kso) from detail_periksa_lab where detail_periksa_lab.no_rawat=? ",rs.getString("no_rawat"));
+                        double[] datadetailperiksalab9=Sequel.cariIsiAngkaArray("select sum(detail_periksa_lab.bagian_rs)+sum(detail_periksa_lab.kso),sum(detail_periksa_lab.menejemen),sum(detail_periksa_lab.bhp),sum(detail_periksa_lab.biaya_item) from detail_periksa_lab where detail_periksa_lab.no_rawat=?",4,rs.getString("no_rawat"));
+                        double[] dataperiksalab9=Sequel.cariIsiAngkaArray("select sum(periksa_lab.bagian_rs)+sum(periksa_lab.kso),sum(periksa_lab.menejemen),sum(periksa_lab.bhp),sum(periksa_lab.biaya) from periksa_lab where periksa_lab.no_rawat=?",4,rs.getString("no_rawat"));
+                        jasasarana=dataperiksalab9[0]+
+                                   datadetailperiksalab9[0];
                         jasamedis=Sequel.cariIsiAngka("select sum(periksa_lab.tarif_tindakan_dokter) from periksa_lab where periksa_lab.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and periksa_lab.kd_dokter='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(periksa_lab.tarif_perujuk) from periksa_lab where periksa_lab.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and periksa_lab.dokter_perujuk='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(periksa_lab.tarif_tindakan_petugas) from periksa_lab where periksa_lab.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and periksa_lab.nip='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
@@ -4472,12 +4561,12 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                                                       "on periksa_lab.no_rawat=detail_periksa_lab.no_rawat and periksa_lab.kd_jenis_prw=detail_periksa_lab.kd_jenis_prw "+
                                                       "and periksa_lab.tgl_periksa=detail_periksa_lab.tgl_periksa and periksa_lab.jam=detail_periksa_lab.jam "+
                                                       " where detail_periksa_lab.no_rawat=?"+(NmDokter.getText().trim().equals("")?"":" and periksa_lab.nip='"+KdDokter.getText()+"' "),rs.getString("no_rawat"));
-                        jasamenejemen=Sequel.cariIsiAngka("select sum(periksa_lab.menejemen) from periksa_lab where periksa_lab.no_rawat=? ",rs.getString("no_rawat"))+
-                                      Sequel.cariIsiAngka("select sum(detail_periksa_lab.menejemen) from detail_periksa_lab where detail_periksa_lab.no_rawat=? ",rs.getString("no_rawat"));
-                        bhp=Sequel.cariIsiAngka("select sum(periksa_lab.bhp) from periksa_lab where periksa_lab.no_rawat=? ",rs.getString("no_rawat"))+
-                            Sequel.cariIsiAngka("select sum(detail_periksa_lab.bhp) from detail_periksa_lab where detail_periksa_lab.no_rawat=? ",rs.getString("no_rawat"));
-                        total=Sequel.cariIsiAngka("select sum(periksa_lab.biaya) from periksa_lab where periksa_lab.no_rawat=? ",rs.getString("no_rawat"))+
-                              Sequel.cariIsiAngka("select sum(detail_periksa_lab.biaya_item) from detail_periksa_lab where detail_periksa_lab.no_rawat=? ",rs.getString("no_rawat"));
+                        jasamenejemen=dataperiksalab9[1]+
+                                      datadetailperiksalab9[1];
+                        bhp=dataperiksalab9[2]+
+                            datadetailperiksalab9[2];
+                        total=dataperiksalab9[3]+
+                              datadetailperiksalab9[3];
 
                         subjasasarana=subjasasarana+jasasarana;
                         ttljasasarana=ttljasasarana+jasasarana;
@@ -4522,13 +4611,14 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     while(rs.next()){
                         jasasarana=0;jasamedis=0;jasamenejemen=0;bhp=0;total=0;
-                        jasasarana=Sequel.cariIsiAngka("select sum(periksa_radiologi.bagian_rs)+sum(periksa_radiologi.kso) from periksa_radiologi where periksa_radiologi.no_rawat=? ",rs.getString("no_rawat"));
+                        double[] dataperiksaradiologi9=Sequel.cariIsiAngkaArray("select sum(periksa_radiologi.bagian_rs)+sum(periksa_radiologi.kso),sum(periksa_radiologi.menejemen),sum(periksa_radiologi.bhp),sum(periksa_radiologi.biaya) from periksa_radiologi where periksa_radiologi.no_rawat=?",4,rs.getString("no_rawat"));
+                        jasasarana=dataperiksaradiologi9[0];
                         jasamedis=Sequel.cariIsiAngka("select sum(periksa_radiologi.tarif_tindakan_dokter) from periksa_radiologi where periksa_radiologi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and periksa_radiologi.kd_dokter='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(periksa_radiologi.tarif_perujuk) from periksa_radiologi where periksa_radiologi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and periksa_radiologi.dokter_perujuk='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(periksa_radiologi.tarif_tindakan_petugas) from periksa_radiologi where periksa_radiologi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and periksa_radiologi.nip='"+KdDokter.getText()+"' "),rs.getString("no_rawat"));
-                        jasamenejemen=Sequel.cariIsiAngka("select sum(periksa_radiologi.menejemen) from periksa_radiologi where periksa_radiologi.no_rawat=? ",rs.getString("no_rawat"));
-                        bhp=Sequel.cariIsiAngka("select sum(periksa_radiologi.bhp) from periksa_radiologi where periksa_radiologi.no_rawat=? ",rs.getString("no_rawat"));
-                        total=Sequel.cariIsiAngka("select sum(periksa_radiologi.biaya) from periksa_radiologi where periksa_radiologi.no_rawat=? ",rs.getString("no_rawat"));
+                        jasamenejemen=dataperiksaradiologi9[1];
+                        bhp=dataperiksaradiologi9[2];
+                        total=dataperiksaradiologi9[3];
 
                         subjasasarana=subjasasarana+jasasarana;
                         ttljasasarana=ttljasasarana+jasasarana;
@@ -4615,22 +4705,25 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                             rs2=ps2.executeQuery();
                             while(rs2.next()){
                                 jasasarana=0;jasamedis=0;jasamenejemen=0;bhp=0;total=0;
-                                jasasarana=Sequel.cariIsiAngka("select sum(rawat_jl_dr.material)+sum(rawat_jl_dr.kso) from rawat_jl_dr where rawat_jl_dr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                           Sequel.cariIsiAngka("select sum(rawat_jl_pr.material)+sum(rawat_jl_pr.kso) from rawat_jl_pr where rawat_jl_pr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                           Sequel.cariIsiAngka("select sum(rawat_jl_drpr.material)+sum(rawat_jl_drpr.kso) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=? ",rs2.getString("no_rawat"));
+                                double[] datarawatjldrpr10=Sequel.cariIsiAngkaArray("select sum(rawat_jl_drpr.material)+sum(rawat_jl_drpr.kso),sum(rawat_jl_drpr.menejemen),sum(rawat_jl_drpr.bhp),sum(rawat_jl_drpr.biaya_rawat) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=?",4,rs2.getString("no_rawat"));
+                                double[] datarawatjlpr10=Sequel.cariIsiAngkaArray("select sum(rawat_jl_pr.material)+sum(rawat_jl_pr.kso),sum(rawat_jl_pr.menejemen),sum(rawat_jl_pr.bhp),sum(rawat_jl_pr.biaya_rawat) from rawat_jl_pr where rawat_jl_pr.no_rawat=?",4,rs2.getString("no_rawat"));
+                                double[] datarawatjldr10=Sequel.cariIsiAngkaArray("select sum(rawat_jl_dr.material)+sum(rawat_jl_dr.kso),sum(rawat_jl_dr.menejemen),sum(rawat_jl_dr.bhp),sum(rawat_jl_dr.biaya_rawat) from rawat_jl_dr where rawat_jl_dr.no_rawat=?",4,rs2.getString("no_rawat"));
+                                jasasarana=datarawatjldr10[0]+
+                                           datarawatjlpr10[0]+
+                                           datarawatjldrpr10[0];
                                 jasamedis=Sequel.cariIsiAngka("select sum(rawat_jl_dr.tarif_tindakandr) from rawat_jl_dr where rawat_jl_dr.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and rawat_jl_dr.kd_dokter='"+KdDokter.getText()+"' "),rs2.getString("no_rawat"))+
                                           Sequel.cariIsiAngka("select sum(rawat_jl_pr.tarif_tindakanpr) from rawat_jl_pr where rawat_jl_pr.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and rawat_jl_pr.nip='"+KdDokter.getText()+"' "),rs2.getString("no_rawat"))+
                                           Sequel.cariIsiAngka("select sum(rawat_jl_drpr.tarif_tindakandr) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=?"+(NmDokter.getText().trim().equals("")?"":" and rawat_jl_drpr.kd_dokter='"+KdDokter.getText()+"' "),rs2.getString("no_rawat"))+
                                           Sequel.cariIsiAngka("select sum(rawat_jl_drpr.tarif_tindakanpr) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=?"+(NmDokter.getText().trim().equals("")?"":" and rawat_jl_drpr.nip='"+KdDokter.getText()+"' "),rs2.getString("no_rawat"));
-                                jasamenejemen=Sequel.cariIsiAngka("select sum(rawat_jl_dr.menejemen) from rawat_jl_dr where rawat_jl_dr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                              Sequel.cariIsiAngka("select sum(rawat_jl_pr.menejemen) from rawat_jl_pr where rawat_jl_pr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                              Sequel.cariIsiAngka("select sum(rawat_jl_drpr.menejemen) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=? ",rs2.getString("no_rawat"));
-                                bhp=Sequel.cariIsiAngka("select sum(rawat_jl_dr.bhp) from rawat_jl_dr where rawat_jl_dr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                    Sequel.cariIsiAngka("select sum(rawat_jl_pr.bhp) from rawat_jl_pr where rawat_jl_pr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                    Sequel.cariIsiAngka("select sum(rawat_jl_drpr.bhp) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=? ",rs2.getString("no_rawat"));
-                                total=Sequel.cariIsiAngka("select sum(rawat_jl_dr.biaya_rawat) from rawat_jl_dr where rawat_jl_dr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                      Sequel.cariIsiAngka("select sum(rawat_jl_pr.biaya_rawat) from rawat_jl_pr where rawat_jl_pr.no_rawat=? ",rs2.getString("no_rawat"))+
-                                      Sequel.cariIsiAngka("select sum(rawat_jl_drpr.biaya_rawat) from rawat_jl_drpr where rawat_jl_drpr.no_rawat=? ",rs2.getString("no_rawat"));
+                                jasamenejemen=datarawatjldr10[1]+
+                                              datarawatjlpr10[1]+
+                                              datarawatjldrpr10[1];
+                                bhp=datarawatjldr10[2]+
+                                    datarawatjlpr10[2]+
+                                    datarawatjldrpr10[2];
+                                total=datarawatjldr10[3]+
+                                      datarawatjlpr10[3]+
+                                      datarawatjldrpr10[3];
 
                                 subjasasarana=subjasasarana+jasasarana;
                                 ttljasasarana=ttljasasarana+jasasarana;
@@ -4685,22 +4778,25 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     while(rs.next()){
                         jasasarana=0;jasamedis=0;jasamenejemen=0;bhp=0;total=0;
-                        jasasarana=Sequel.cariIsiAngka("select sum(rawat_inap_dr.material)+sum(rawat_inap_dr.kso) from rawat_inap_dr where rawat_inap_dr.no_rawat=? ",rs.getString("no_rawat"))+
-                                   Sequel.cariIsiAngka("select sum(rawat_inap_pr.material)+sum(rawat_inap_pr.kso) from rawat_inap_pr where rawat_inap_pr.no_rawat=? ",rs.getString("no_rawat"))+
-                                   Sequel.cariIsiAngka("select sum(rawat_inap_drpr.material)+sum(rawat_inap_drpr.kso) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=? ",rs.getString("no_rawat"));
+                        double[] datarawatinapdrpr10=Sequel.cariIsiAngkaArray("select sum(rawat_inap_drpr.material)+sum(rawat_inap_drpr.kso),sum(rawat_inap_drpr.menejemen),sum(rawat_inap_drpr.bhp),sum(rawat_inap_drpr.biaya_rawat) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=?",4,rs.getString("no_rawat"));
+                        double[] datarawatinappr10=Sequel.cariIsiAngkaArray("select sum(rawat_inap_pr.material)+sum(rawat_inap_pr.kso),sum(rawat_inap_pr.menejemen),sum(rawat_inap_pr.bhp),sum(rawat_inap_pr.biaya_rawat) from rawat_inap_pr where rawat_inap_pr.no_rawat=?",4,rs.getString("no_rawat"));
+                        double[] datarawatinapdr10=Sequel.cariIsiAngkaArray("select sum(rawat_inap_dr.material)+sum(rawat_inap_dr.kso),sum(rawat_inap_dr.menejemen),sum(rawat_inap_dr.bhp),sum(rawat_inap_dr.biaya_rawat) from rawat_inap_dr where rawat_inap_dr.no_rawat=?",4,rs.getString("no_rawat"));
+                        jasasarana=datarawatinapdr10[0]+
+                                   datarawatinappr10[0]+
+                                   datarawatinapdrpr10[0];
                         jasamedis=Sequel.cariIsiAngka("select sum(rawat_inap_dr.tarif_tindakandr) from rawat_inap_dr where rawat_inap_dr.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and rawat_inap_dr.kd_dokter='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(rawat_inap_pr.tarif_tindakanpr) from rawat_inap_pr where rawat_inap_pr.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and rawat_inap_pr.nip='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(rawat_inap_drpr.tarif_tindakandr) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=?"+(NmDokter.getText().trim().equals("")?"":" and rawat_inap_drpr.kd_dokter='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(rawat_inap_drpr.tarif_tindakanpr) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=?"+(NmDokter.getText().trim().equals("")?"":" and rawat_inap_drpr.nip='"+KdDokter.getText()+"' "),rs.getString("no_rawat"));
-                        jasamenejemen=Sequel.cariIsiAngka("select sum(rawat_inap_dr.menejemen) from rawat_inap_dr where rawat_inap_dr.no_rawat=? ",rs.getString("no_rawat"))+
-                                      Sequel.cariIsiAngka("select sum(rawat_inap_pr.menejemen) from rawat_inap_pr where rawat_inap_pr.no_rawat=? ",rs.getString("no_rawat"))+
-                                      Sequel.cariIsiAngka("select sum(rawat_inap_drpr.menejemen) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=? ",rs.getString("no_rawat"));
-                        bhp=Sequel.cariIsiAngka("select sum(rawat_inap_dr.bhp) from rawat_inap_dr where rawat_inap_dr.no_rawat=? ",rs.getString("no_rawat"))+
-                            Sequel.cariIsiAngka("select sum(rawat_inap_pr.bhp) from rawat_inap_pr where rawat_inap_pr.no_rawat=? ",rs.getString("no_rawat"))+
-                            Sequel.cariIsiAngka("select sum(rawat_inap_drpr.bhp) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=? ",rs.getString("no_rawat"));
-                        total=Sequel.cariIsiAngka("select sum(rawat_inap_dr.biaya_rawat) from rawat_inap_dr where rawat_inap_dr.no_rawat=? ",rs.getString("no_rawat"))+
-                              Sequel.cariIsiAngka("select sum(rawat_inap_pr.biaya_rawat) from rawat_inap_pr where rawat_inap_pr.no_rawat=? ",rs.getString("no_rawat"))+
-                              Sequel.cariIsiAngka("select sum(rawat_inap_drpr.biaya_rawat) from rawat_inap_drpr where rawat_inap_drpr.no_rawat=? ",rs.getString("no_rawat"));
+                        jasamenejemen=datarawatinapdr10[1]+
+                                      datarawatinappr10[1]+
+                                      datarawatinapdrpr10[1];
+                        bhp=datarawatinapdr10[2]+
+                            datarawatinappr10[2]+
+                            datarawatinapdrpr10[2];
+                        total=datarawatinapdr10[3]+
+                              datarawatinappr10[3]+
+                              datarawatinapdrpr10[3];
 
                         subjasasarana=subjasasarana+jasasarana;
                         ttljasasarana=ttljasasarana+jasasarana;
@@ -4744,7 +4840,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     while(rs.next()){
                         jasasarana=0;jasamedis=0;jasamenejemen=0;total=0;
-                        jasasarana=Sequel.cariIsiAngka("select sum(operasi.biayaalat)+sum(operasi.biayasewaok)+sum(operasi.akomodasi)+sum(operasi.biayasarpras) from operasi where operasi.no_rawat=? ",rs.getString("no_rawat"));
+                        double[] dataoperasi10=Sequel.cariIsiAngkaArray("select sum(operasi.biayaalat)+sum(operasi.biayasewaok)+sum(operasi.akomodasi)+sum(operasi.biayasarpras),sum(operasi.bagian_rs) from operasi where operasi.no_rawat=?",2,rs.getString("no_rawat"));
+                        jasasarana=dataoperasi10[0];
                         jasamedis=Sequel.cariIsiAngka("select sum(operasi.biayaoperator1) from operasi where operasi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and operasi.operator1='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(operasi.biayaoperator2) from operasi where operasi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and operasi.operator2='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(operasi.biayaoperator3) from operasi where operasi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and operasi.operator3='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
@@ -4768,7 +4865,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                                   Sequel.cariIsiAngka("select sum(operasi.biaya_omloop3) from operasi where operasi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and operasi.omloop3='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(operasi.biaya_omloop4) from operasi where operasi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and operasi.omloop4='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(operasi.biaya_omloop5) from operasi where operasi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and operasi.omloop5='"+KdDokter.getText()+"' "),rs.getString("no_rawat"));
-                        jasamenejemen=Sequel.cariIsiAngka("select sum(operasi.bagian_rs) from operasi where operasi.no_rawat=? ",rs.getString("no_rawat"));
+                        jasamenejemen=dataoperasi10[1];
                         total=Sequel.cariIsiAngka("select sum(operasi.biayaoperator1)+sum(operasi.biayaoperator2)+"+
                                 "sum(operasi.biayaoperator3)+sum(operasi.biayaasisten_operator1)+sum(operasi.biayaasisten_operator2)+"+
                                 "sum(operasi.biayaasisten_operator3)+sum(operasi.biayainstrumen)+sum(operasi.biayadokter_anak)+"+
@@ -4822,8 +4919,10 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     while(rs.next()){
                         jasasarana=0;jasamedis=0;jasamenejemen=0;bhp=0;total=0;
-                        jasasarana=Sequel.cariIsiAngka("select sum(periksa_lab.bagian_rs)+sum(periksa_lab.kso) from periksa_lab where periksa_lab.no_rawat=? ",rs.getString("no_rawat"))+
-                                   Sequel.cariIsiAngka("select sum(detail_periksa_lab.bagian_rs)+sum(detail_periksa_lab.kso) from detail_periksa_lab where detail_periksa_lab.no_rawat=? ",rs.getString("no_rawat"));
+                        double[] datadetailperiksalab10=Sequel.cariIsiAngkaArray("select sum(detail_periksa_lab.bagian_rs)+sum(detail_periksa_lab.kso),sum(detail_periksa_lab.menejemen),sum(detail_periksa_lab.bhp),sum(detail_periksa_lab.biaya_item) from detail_periksa_lab where detail_periksa_lab.no_rawat=?",4,rs.getString("no_rawat"));
+                        double[] dataperiksalab10=Sequel.cariIsiAngkaArray("select sum(periksa_lab.bagian_rs)+sum(periksa_lab.kso),sum(periksa_lab.menejemen),sum(periksa_lab.bhp),sum(periksa_lab.biaya) from periksa_lab where periksa_lab.no_rawat=?",4,rs.getString("no_rawat"));
+                        jasasarana=dataperiksalab10[0]+
+                                   datadetailperiksalab10[0];
                         jasamedis=Sequel.cariIsiAngka("select sum(periksa_lab.tarif_tindakan_dokter) from periksa_lab where periksa_lab.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and periksa_lab.kd_dokter='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(periksa_lab.tarif_perujuk) from periksa_lab where periksa_lab.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and periksa_lab.dokter_perujuk='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(periksa_lab.tarif_tindakan_petugas) from periksa_lab where periksa_lab.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and periksa_lab.nip='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
@@ -4839,12 +4938,12 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                                                       "on periksa_lab.no_rawat=detail_periksa_lab.no_rawat and periksa_lab.kd_jenis_prw=detail_periksa_lab.kd_jenis_prw "+
                                                       "and periksa_lab.tgl_periksa=detail_periksa_lab.tgl_periksa and periksa_lab.jam=detail_periksa_lab.jam "+
                                                       " where detail_periksa_lab.no_rawat=?"+(NmDokter.getText().trim().equals("")?"":" and periksa_lab.nip='"+KdDokter.getText()+"' "),rs.getString("no_rawat"));
-                        jasamenejemen=Sequel.cariIsiAngka("select sum(periksa_lab.menejemen) from periksa_lab where periksa_lab.no_rawat=? ",rs.getString("no_rawat"))+
-                                      Sequel.cariIsiAngka("select sum(detail_periksa_lab.menejemen) from detail_periksa_lab where detail_periksa_lab.no_rawat=? ",rs.getString("no_rawat"));
-                        bhp=Sequel.cariIsiAngka("select sum(periksa_lab.bhp) from periksa_lab where periksa_lab.no_rawat=? ",rs.getString("no_rawat"))+
-                            Sequel.cariIsiAngka("select sum(detail_periksa_lab.bhp) from detail_periksa_lab where detail_periksa_lab.no_rawat=? ",rs.getString("no_rawat"));
-                        total=Sequel.cariIsiAngka("select sum(periksa_lab.biaya) from periksa_lab where periksa_lab.no_rawat=? ",rs.getString("no_rawat"))+
-                              Sequel.cariIsiAngka("select sum(detail_periksa_lab.biaya_item) from detail_periksa_lab where detail_periksa_lab.no_rawat=? ",rs.getString("no_rawat"));
+                        jasamenejemen=dataperiksalab10[1]+
+                                      datadetailperiksalab10[1];
+                        bhp=dataperiksalab10[2]+
+                            datadetailperiksalab10[2];
+                        total=dataperiksalab10[3]+
+                              datadetailperiksalab10[3];
 
                         subjasasarana=subjasasarana+jasasarana;
                         ttljasasarana=ttljasasarana+jasasarana;
@@ -4888,13 +4987,14 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     rs=ps.executeQuery();
                     while(rs.next()){
                         jasasarana=0;jasamedis=0;jasamenejemen=0;bhp=0;total=0;
-                        jasasarana=Sequel.cariIsiAngka("select sum(periksa_radiologi.bagian_rs)+sum(periksa_radiologi.kso) from periksa_radiologi where periksa_radiologi.no_rawat=? ",rs.getString("no_rawat"));
+                        double[] dataperiksaradiologi10=Sequel.cariIsiAngkaArray("select sum(periksa_radiologi.bagian_rs)+sum(periksa_radiologi.kso),sum(periksa_radiologi.menejemen),sum(periksa_radiologi.bhp),sum(periksa_radiologi.biaya) from periksa_radiologi where periksa_radiologi.no_rawat=?",4,rs.getString("no_rawat"));
+                        jasasarana=dataperiksaradiologi10[0];
                         jasamedis=Sequel.cariIsiAngka("select sum(periksa_radiologi.tarif_tindakan_dokter) from periksa_radiologi where periksa_radiologi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and periksa_radiologi.kd_dokter='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(periksa_radiologi.tarif_perujuk) from periksa_radiologi where periksa_radiologi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and periksa_radiologi.dokter_perujuk='"+KdDokter.getText()+"' "),rs.getString("no_rawat"))+
                                   Sequel.cariIsiAngka("select sum(periksa_radiologi.tarif_tindakan_petugas) from periksa_radiologi where periksa_radiologi.no_rawat=? "+(NmDokter.getText().trim().equals("")?"":" and periksa_radiologi.nip='"+KdDokter.getText()+"' "),rs.getString("no_rawat"));
-                        jasamenejemen=Sequel.cariIsiAngka("select sum(periksa_radiologi.menejemen) from periksa_radiologi where periksa_radiologi.no_rawat=? ",rs.getString("no_rawat"));
-                        bhp=Sequel.cariIsiAngka("select sum(periksa_radiologi.bhp) from periksa_radiologi where periksa_radiologi.no_rawat=? ",rs.getString("no_rawat"));
-                        total=Sequel.cariIsiAngka("select sum(periksa_radiologi.biaya) from periksa_radiologi where periksa_radiologi.no_rawat=? ",rs.getString("no_rawat"));
+                        jasamenejemen=dataperiksaradiologi10[1];
+                        bhp=dataperiksaradiologi10[2];
+                        total=dataperiksaradiologi10[3];
 
                         subjasasarana=subjasasarana+jasasarana;
                         ttljasasarana=ttljasasarana+jasasarana;

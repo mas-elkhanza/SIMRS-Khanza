@@ -1683,7 +1683,8 @@ public final class InhealthDataSJP extends javax.swing.JDialog {
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
         runBackground(() ->tampil());
         if(akses.getform().equals("DlgReg")||akses.getform().equals("DlgIGD")||akses.getform().equals("DlgKamarInap")){
-            no_peserta=Sequel.cariIsi("select no_peserta from pasien where no_rkm_medis=?",TNoRM.getText());
+            String[] datapasien=Sequel.cariIsiArray("select no_peserta,pasien.jk from pasien where no_rkm_medis=?",2,TNoRM.getText());
+            no_peserta=datapasien[0];
             if(no_peserta.trim().equals("")){
                 JOptionPane.showMessageDialog(null,"Pasien tidak mempunyai kepesertaan BPJS");
                 dispose();
@@ -1710,7 +1711,7 @@ public final class InhealthDataSJP extends javax.swing.JDialog {
                         TglLahir.setText(root.path("TGLLAHIR").asText().substring(0,11));
                         KdPpkRujukan.setText(root.path("KODEPROVIDER").asText());
                         NmPpkRujukan.setText(root.path("NAMAPROVIDER").asText());
-                        jkel=Sequel.cariIsi("select pasien.jk from pasien where pasien.no_rkm_medis=?",TNoRM.getText());
+                        jkel=datapasien[1];
                         JK.setText(jkel.replaceAll("P","PEREMPUAN").replaceAll("L","LAKI-LAKI"));
                     }else {
                         emptTeks();

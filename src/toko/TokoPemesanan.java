@@ -1297,8 +1297,9 @@ private void btnPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FI
         NoOrder.setText(noorder);
         kdsup.setText(Sequel.cariIsi("select toko_surat_pemesanan.kode_suplier from toko_surat_pemesanan where toko_surat_pemesanan.no_pemesanan=?",noorder));
         nmsup.setText(Sequel.cariIsi("select tokosuplier.nama_suplier from tokosuplier where tokosuplier.kode_suplier=?",kdsup.getText()));
-        meterai=Sequel.cariIsiAngka("select toko_surat_pemesanan.meterai from toko_surat_pemesanan where toko_surat_pemesanan.no_pemesanan=?",noorder);
-        ppn=Sequel.cariIsiAngka("select toko_surat_pemesanan.ppn from toko_surat_pemesanan where toko_surat_pemesanan.no_pemesanan=?",noorder);
+        double[] datatokosuratpemesanan=Sequel.cariIsiAngkaArray("select toko_surat_pemesanan.meterai,toko_surat_pemesanan.ppn from toko_surat_pemesanan where toko_surat_pemesanan.no_pemesanan=?",2,noorder);
+        meterai=datatokosuratpemesanan[0];
+        ppn=datatokosuratpemesanan[1];
         Meterai.setText(Valid.SetAngka2(meterai));
         try{
             Valid.tabelKosong(tabMode);

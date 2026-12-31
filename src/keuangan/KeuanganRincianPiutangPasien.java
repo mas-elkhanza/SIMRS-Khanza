@@ -1418,9 +1418,10 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                             ps2.close();
                         }
                     }
-                    cicilan=Sequel.cariIsiAngka("SELECT ifnull(SUM(bayar_piutang.besar_cicilan),0) FROM bayar_piutang where bayar_piutang.no_rawat=?",rs.getString(1));
-                    diskon=Sequel.cariIsiAngka("SELECT ifnull(SUM(bayar_piutang.diskon_piutang),0) FROM bayar_piutang where bayar_piutang.no_rawat=?",rs.getString(1));
-                    tidakdibayar=Sequel.cariIsiAngka("SELECT ifnull(SUM(bayar_piutang.tidak_terbayar),0) FROM bayar_piutang where bayar_piutang.no_rawat=?",rs.getString(1));
+                    double[] databayarpiutang=Sequel.cariIsiAngkaArray("select ifnull(SUM(bayar_piutang.besar_cicilan),0),ifnull(SUM(bayar_piutang.diskon_piutang),0),ifnull(SUM(bayar_piutang.tidak_terbayar),0) from bayar_piutang where bayar_piutang.no_rawat=?",3,rs.getString(1));
+                    cicilan=databayarpiutang[0];
+                    diskon=databayarpiutang[1];
+                    tidakdibayar=databayarpiutang[2];
                     tabMode.addRow(new Object[]{
                         rs.getString("no_rawat"),rs.getString("tgl_piutang"),rs.getString("no_rkm_medis"),rs.getString("nm_pasien"),
                         rs.getString("status"),rs.getString("tgltempo"),rs.getString("png_jawab"),

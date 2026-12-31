@@ -1805,8 +1805,9 @@ private void btnGudangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
         NoOrder.setText(noorder);
         kdsup.setText(Sequel.cariIsi("select surat_pemesanan_medis.kode_suplier from surat_pemesanan_medis where surat_pemesanan_medis.no_pemesanan=?",noorder));
         nmsup.setText(Sequel.cariIsi("select datasuplier.nama_suplier from datasuplier where datasuplier.kode_suplier=?",kdsup.getText()));
-        meterai=Sequel.cariIsiAngka("select surat_pemesanan_medis.meterai from surat_pemesanan_medis where surat_pemesanan_medis.no_pemesanan=?",noorder);
-        ppn=Sequel.cariIsiAngka("select surat_pemesanan_medis.ppn from surat_pemesanan_medis where surat_pemesanan_medis.no_pemesanan=?",noorder);
+        double[] datasuratpemesananmedis=Sequel.cariIsiAngkaArray("select surat_pemesanan_medis.meterai,surat_pemesanan_medis.ppn from surat_pemesanan_medis where surat_pemesanan_medis.no_pemesanan=?",2,noorder);
+        meterai=datasuratpemesananmedis[0];
+        ppn=datasuratpemesananmedis[1];
         Meterai.setText(Valid.SetAngka2(meterai));
         try{
             Valid.tabelKosong(tabMode);

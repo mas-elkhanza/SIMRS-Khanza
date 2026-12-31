@@ -1252,8 +1252,9 @@ private void btnSatuanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
             nmjenis.setText(tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),3).toString());
             stok.setText(tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),4).toString());
             harga.setText(Valid.SetAngka6(Double.parseDouble(tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),5).toString())));
-            kode_sat.setText(Sequel.cariIsi("select ipsrsbarang.kode_sat from ipsrsbarang where ipsrsbarang.kode_brng=?",kode_brng.getText()));
-            kdjenis.setText(Sequel.cariIsi("select ipsrsbarang.jenis from ipsrsbarang where ipsrsbarang.kode_brng=?",kode_brng.getText()));
+            String[] dataipsrsbarang=Sequel.cariIsiArray("select ipsrsbarang.kode_sat,ipsrsbarang.jenis from ipsrsbarang where ipsrsbarang.kode_brng=?",2,kode_brng.getText());
+            kode_sat.setText(dataipsrsbarang[0]);
+            kdjenis.setText(dataipsrsbarang[1]);
         }
     }
 

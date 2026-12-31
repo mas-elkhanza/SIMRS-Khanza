@@ -1482,8 +1482,9 @@ private void BtnSeekActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                 kontraakun=Sequel.cariIsi("select set_akun.Piutang_Obat from set_akun");
                 AkunPiutang.removeAllItems();
                 AkunPiutang.addItem(Sequel.cariIsi("select rekening.nm_rek from rekening where rekening.kd_rek=?",kontraakun));
-                Kdmem.setText(Sequel.cariIsi("select piutang.no_rkm_medis from piutang where piutang.nota_piutang=?",NoRawat.getText()));
-                Nmmem.setText(Sequel.cariIsi("select piutang.nm_pasien from piutang where piutang.nota_piutang=?",NoRawat.getText()));
+                String[] datapiutang=Sequel.cariIsiArray("select piutang.no_rkm_medis,piutang.nm_pasien from piutang where piutang.nota_piutang=?",2,NoRawat.getText());
+                Kdmem.setText(datapiutang[0]);
+                Nmmem.setText(datapiutang[1]);
                 sisapiutang=Sequel.cariIsiAngka("SELECT ifnull(SUM(piutang.sisapiutang),0) FROM piutang where piutang.nota_piutang=?",NoRawat.getText())
                             -Sequel.cariIsiAngka("SELECT ifnull(SUM(bayar_piutang.besar_cicilan)+SUM(bayar_piutang.diskon_piutang)+SUM(bayar_piutang.tidak_terbayar),0) FROM bayar_piutang where bayar_piutang.no_rawat=?",NoRawat.getText());
                 Sisa.setText(Valid.SetAngka(sisapiutang));

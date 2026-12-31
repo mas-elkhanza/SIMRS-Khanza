@@ -10981,9 +10981,10 @@ private void MnDataPemberianObatActionPerformed(java.awt.event.ActionEvent evt) 
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());
                 param.put("norawat",TNoRw.getText());
-                param.put("bb",Sequel.cariIsi("select berat from pemeriksaan_ralan where no_rawat=?",TNoRw.getText()));
-                param.put("td",Sequel.cariIsi("select tensi from pemeriksaan_ralan where no_rawat=?",TNoRw.getText()));
-                param.put("tb",Sequel.cariIsi("select tinggi from pemeriksaan_ralan where no_rawat=?",TNoRw.getText()));
+                String[] datapemeriksaanralan=Sequel.cariIsiArray("select berat,tensi,tinggi from pemeriksaan_ralan where no_rawat=?",3,TNoRw.getText());
+                param.put("bb",datapemeriksaanralan[0]);
+                param.put("td",datapemeriksaanralan[1]);
+                param.put("tb",datapemeriksaanralan[2]);
                 param.put("logo",cachelogo.getLogo());
                 finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbKasirRalan.getValueAt(tbKasirRalan.getSelectedRow(),0).toString());
                 param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbKasirRalan.getValueAt(tbKasirRalan.getSelectedRow(),1).toString()+"\nID "+(finger.equals("")?tbKasirRalan.getValueAt(tbKasirRalan.getSelectedRow(),0).toString():finger)+"\n"+Valid.SetTgl3(tbKasirRalan.getValueAt(tbKasirRalan.getSelectedRow(),12).toString()));  
@@ -11025,9 +11026,10 @@ private void MnDataPemberianObatActionPerformed(java.awt.event.ActionEvent evt) 
                     param.put("kontakrs",akses.getkontakrs());
                     param.put("emailrs",akses.getemailrs());
                     param.put("norawat",TNoRw.getText());
-                    param.put("bb",Sequel.cariIsi("select berat from pemeriksaan_ralan where no_rawat=?",TNoRw.getText()));
-                    param.put("td",Sequel.cariIsi("select tensi from pemeriksaan_ralan where no_rawat=?",TNoRw.getText()));
-                    param.put("tb",Sequel.cariIsi("select tinggi from pemeriksaan_ralan where no_rawat=?",TNoRw.getText()));
+                    String[] datapemeriksaanralan2=Sequel.cariIsiArray("select berat,tensi,tinggi from pemeriksaan_ralan where no_rawat=?",3,TNoRw.getText());
+                    param.put("bb",datapemeriksaanralan2[0]);
+                    param.put("td",datapemeriksaanralan2[1]);
+                    param.put("tb",datapemeriksaanralan2[2]);
                     param.put("logo",cachelogo.getLogo());
                     param.put("finger","#1A");
                     if(Valid.MyReportPDF2("rptSuratSehat2TTE.jasper","report","::[ Surat Keterangan Sehat ]::",param)){
@@ -11225,9 +11227,10 @@ private void MnDataPemberianObatActionPerformed(java.awt.event.ActionEvent evt) 
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());
                             param.put("norawat",TNoRw.getText());
-                            param.put("bb",Sequel.cariIsi("select berat from pemeriksaan_ralan where no_rawat=?",TNoRw.getText()));
-                            param.put("td",Sequel.cariIsi("select tensi from pemeriksaan_ralan where no_rawat=?",TNoRw.getText()));
-                            param.put("tb",Sequel.cariIsi("select tinggi from pemeriksaan_ralan where no_rawat=?",TNoRw.getText()));
+                            String[] datapemeriksaanralan3=Sequel.cariIsiArray("select berat,tensi,tinggi from pemeriksaan_ralan where no_rawat=?",3,TNoRw.getText());
+                            param.put("bb",datapemeriksaanralan3[0]);
+                            param.put("td",datapemeriksaanralan3[1]);
+                            param.put("tb",datapemeriksaanralan3[2]);
                             param.put("logo",cachelogo.getLogo());
                             param.put("finger","#");
                             if(Valid.MyReportPDF2("rptSuratSehat2TTE.jasper","report","::[ Surat Keterangan Sehat ]::",param)){

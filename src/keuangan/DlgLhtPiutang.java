@@ -1053,9 +1053,10 @@ private void MnDetailCicilanActionPerformed(java.awt.event.ActionEvent evt) {//G
                 rs=ps.executeQuery();
                 totalpiutang=0;totalcicilan=0;totaluangmuka=0;totaldiskon=0;totaltidakterbayar=0;
                 while(rs.next()){
-                    cicilan=Sequel.cariIsiAngka("SELECT ifnull(SUM(bayar_piutang.besar_cicilan),0) FROM bayar_piutang where bayar_piutang.no_rawat=?",rs.getString(1));
-                    diskon=Sequel.cariIsiAngka("SELECT ifnull(SUM(bayar_piutang.diskon_piutang),0) FROM bayar_piutang where bayar_piutang.no_rawat=?",rs.getString(1));
-                    tidakterbayar=Sequel.cariIsiAngka("SELECT ifnull(SUM(bayar_piutang.tidak_terbayar),0) FROM bayar_piutang where bayar_piutang.no_rawat=?",rs.getString(1));
+                    double[] databayarpiutang=Sequel.cariIsiAngkaArray("select ifnull(SUM(bayar_piutang.besar_cicilan),0),ifnull(SUM(bayar_piutang.diskon_piutang),0),ifnull(SUM(bayar_piutang.tidak_terbayar),0) from bayar_piutang where bayar_piutang.no_rawat=?",3,rs.getString(1));
+                    cicilan=databayarpiutang[0];
+                    diskon=databayarpiutang[1];
+                    tidakterbayar=databayarpiutang[2];
                     tabMode.addRow(new Object[]{
                         rs.getString(1),rs.getString(2),rs.getString(3),rs.getString(4),rs.getDouble(5),rs.getDouble(6),
                         cicilan,diskon,tidakterbayar,(rs.getDouble(7)-cicilan-diskon-tidakterbayar),rs.getString(8),rs.getString(9)

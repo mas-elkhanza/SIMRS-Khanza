@@ -220,7 +220,7 @@
             </table>
             <br/>
             <h7 class="text-dark">
-                Melalui penyataan ini segala resiko dan yang kemungkinan terjadi sebagai akibat dari pengambilan keputusan ini menjadi tanggung jawab saya pribadi dan keluarga
+                Melalui pernyataan ini segala resiko dan yang kemungkinan terjadi sebagai akibat dari pengambilan keputusan ini menjadi tanggung jawab saya pribadi dan keluarga
             </h7>
             <br/><br/>
             <h7 class="text-dark"><center>Yang Membuat Pernyataan</center></h7>

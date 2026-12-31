@@ -2144,10 +2144,11 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                     Map<String, Object> param = new HashMap<>();
                     param.put("noperiksa",Kd2.getText());
                     param.put("norm",NoRM.getText());
-                    param.put("namapasien",Sequel.cariIsi("select pasien.nm_pasien from pasien where pasien.no_rkm_medis=? ",NoRM.getText()));
+                    String[] datapasien=Sequel.cariIsiArray("select pasien.nm_pasien,DATE_FORMAT(pasien.tgl_lahir,'%d-%m-%Y') from pasien where pasien.no_rkm_medis=?",2,NoRM.getText());
+                    param.put("namapasien",datapasien[0]);
                     param.put("jkel",Jk.getText());
                     param.put("umur",Umur.getText());
-                    param.put("lahir",Sequel.cariIsi("select DATE_FORMAT(pasien.tgl_lahir,'%d-%m-%Y') from pasien where pasien.no_rkm_medis=? ",NoRM.getText()));
+                    param.put("lahir",datapasien[1]);
                     param.put("pengirim",tbDokter.getValueAt(tbDokter.getSelectedRow(),5).toString());
                     param.put("tanggal",Valid.SetTgl3(tbDokter.getValueAt(tbDokter.getSelectedRow(),3).toString()));
                     param.put("penjab",tbDokter.getValueAt(tbDokter.getSelectedRow(),6).toString());

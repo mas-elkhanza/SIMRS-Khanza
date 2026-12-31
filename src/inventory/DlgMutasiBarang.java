@@ -1313,9 +1313,10 @@ private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
     private void tampil(String nopermintaan) {
         Valid.tabelKosong(tabMode);
         try{
-            kdke.setText(Sequel.cariIsi("select permintaan_medis.kd_bangsal from permintaan_medis where permintaan_medis.no_permintaan=?", nopermintaan));
+            String[] datapermintaanmedis=Sequel.cariIsiArray("select permintaan_medis.kd_bangsal,permintaan_medis.kd_bangsaltujuan from permintaan_medis where permintaan_medis.no_permintaan=?",2,nopermintaan);
+            kdke.setText(datapermintaanmedis[0]);
             nmke.setText(Sequel.CariBangsal(kdke.getText()));
-            kddari.setText(Sequel.cariIsi("select permintaan_medis.kd_bangsaltujuan from permintaan_medis where permintaan_medis.no_permintaan=?", nopermintaan));
+            kddari.setText(datapermintaanmedis[1]);
             nmdari.setText(Sequel.CariBangsal(kddari.getText()));
             Keterangan.setText("Permintaan No. "+nopermintaan);
             nomorpermintaan=nopermintaan;

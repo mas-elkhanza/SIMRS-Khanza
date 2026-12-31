@@ -16,7 +16,7 @@
 </head>
 <body>
     <div class="container">
-        <h5 class="text-danger"><center>Pengambilan photo pasin No.RM : <?=$_SESSION['pasien'];?></center></h5>
+        <h5 class="text-danger"><center>Pengambilan photo pasien No.RM : <?=$_SESSION['pasien'];?></center></h5>
         <form method="POST" action="pages/storeImage.php" onsubmit="return validasiIsi();" enctype=multipart/form-data>
             <input type="hidden" name="pasien" value="<?=htmlspecialchars((string)(isset($_SESSION['pasien'])?$_SESSION['pasien']:""),ENT_QUOTES);?>">
             <div class="row">

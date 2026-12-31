@@ -147,7 +147,7 @@
                                         </table>
                                         <br/>
                                         <h7>
-                                            Melalui penyataan ini segala resiko dan yang kemungkinan terjadi sebagai akibat dari pengambilan keputusan ini menjadi tanggung jawab saya pribadi dan keluarga
+                                            Melalui pernyataan ini segala resiko dan yang kemungkinan terjadi sebagai akibat dari pengambilan keputusan ini menjadi tanggung jawab saya pribadi dan keluarga
                                         </h7>
                                         <br/>
                                         <br/>

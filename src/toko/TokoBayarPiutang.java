@@ -1271,8 +1271,9 @@ private void BtnSeekActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
             Valid.textKosong(NoNota,"No.Tagihan/No.Rawat");
         }else{
             if(Sequel.cariInteger("select count(tokopiutang.nota_piutang) from tokopiutang where tokopiutang.nota_piutang=?",NoNota.getText())>0){
-                Kdmem.setText(Sequel.cariIsi("select tokopiutang.no_member from tokopiutang where tokopiutang.nota_piutang=?",NoNota.getText()));
-                Nmmem.setText(Sequel.cariIsi("select tokopiutang.nm_member from tokopiutang where tokopiutang.nota_piutang=?",NoNota.getText()));
+                String[] datatokopiutang=Sequel.cariIsiArray("select tokopiutang.no_member,tokopiutang.nm_member from tokopiutang where tokopiutang.nota_piutang=?",2,NoNota.getText());
+                Kdmem.setText(datatokopiutang[0]);
+                Nmmem.setText(datatokopiutang[1]);
                 sisapiutang=Sequel.cariIsiAngka("SELECT ifnull(SUM(tokopiutang.sisapiutang),0) FROM tokopiutang where tokopiutang.nota_piutang=?",NoNota.getText())
                         -Sequel.cariIsiAngka("SELECT ifnull(SUM(toko_bayar_piutang.besar_cicilan),0) FROM toko_bayar_piutang where toko_bayar_piutang.nota_piutang=?",NoNota.getText());
                 Sisa.setText(Valid.SetAngka(Valid.roundUp(sisapiutang,100)));

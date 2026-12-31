@@ -147,7 +147,7 @@
                                  <div class='col-lg-12 col-md-12 col-sm-12 col-xs-12'>
                                     <div class='card'>
                                         <div class='body'>
-                                            <center>Silahkan tunjukkan bukti registerasi/pendaftaran kepada petugas kami jika dibutuhkan</center><br/>
+                                            <center>Silahkan tunjukkan bukti registrasi/pendaftaran kepada petugas kami jika dibutuhkan</center><br/>
                                             <center><a href='index.php?act=HomeUser&hal=Beranda' class='btn btn-danger waves-effect'>Kembali</a></center>
                                         </div>
                                     </div>

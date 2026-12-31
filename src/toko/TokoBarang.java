@@ -1483,8 +1483,9 @@ private void btnSatuanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
             distributor.setText(tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),7).toString());
             grosir.setText(tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),8).toString());
             retail.setText(tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),9).toString());
-            kode_sat.setText(Sequel.cariIsi("select kode_sat from tokobarang where kode_brng=?",kode_brng.getText()));
-            kdjenis.setText(Sequel.cariIsi("select jenis from tokobarang where kode_brng=?",kode_brng.getText()));
+            String[] datatokobarang=Sequel.cariIsiArray("select kode_sat,jenis from tokobarang where kode_brng=?",2,kode_brng.getText());
+            kode_sat.setText(datatokobarang[0]);
+            kdjenis.setText(datatokobarang[1]);
         }
     }
 

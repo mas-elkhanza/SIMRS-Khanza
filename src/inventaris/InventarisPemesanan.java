@@ -1412,8 +1412,9 @@ private void kdptgKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_kdp
         NoOrder.setText(noorder);
         kdsup.setText(Sequel.cariIsi("select kode_suplier from surat_pemesanan_non_medis where no_pemesanan=?",noorder));
         nmsup.setText(Sequel.cariIsi("select ipsrssuplier.nama_suplier from ipsrssuplier where ipsrssuplier.kode_suplier=?",kdsup.getText()));
-        meterai=Sequel.cariIsiAngka("select meterai from surat_pemesanan_non_medis where no_pemesanan=?",noorder);
-        ppn=Sequel.cariIsiAngka("select ppn from surat_pemesanan_non_medis where no_pemesanan=?",noorder);
+        double[] datasuratpemesanannonmedis=Sequel.cariIsiAngkaArray("select meterai,ppn from surat_pemesanan_non_medis where no_pemesanan=?",2,noorder);
+        meterai=datasuratpemesanannonmedis[0];
+        ppn=datasuratpemesanannonmedis[1];
         Meterai.setText(Valid.SetAngka2(meterai));
         try{
             Valid.tabelKosong(tabMode);

@@ -675,7 +675,7 @@
                     }else if(!(($decode['jeniskelamin']=="L")||($decode['jeniskelamin']=="P"))){ 
                         $response = array(
                             'metadata' => array(
-                                'message' => 'Jenis Kelmain tidak ditemukan',
+                                'message' => 'Jenis Kelamin tidak ditemukan',
                                 'code' => 201
                             )
                         );

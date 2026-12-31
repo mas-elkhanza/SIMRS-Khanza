@@ -958,7 +958,7 @@ public final class RMPenilaianPsikologiKlinis extends javax.swing.JDialog {
         FormInput.add(jLabel56);
         jLabel56.setBounds(0, 100, 80, 23);
 
-        TujuanPemeriksaan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Klinik", "Bimbingan", "Forensik", " " }));
+        TujuanPemeriksaan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Klinik", "Bimbingan", "Forensik", "" }));
         TujuanPemeriksaan.setName("TujuanPemeriksaan"); // NOI18N
         TujuanPemeriksaan.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {

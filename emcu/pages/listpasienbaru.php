@@ -180,7 +180,7 @@
 ?>
 <link href="plugins/bootstrap-datepicker/css/bootstrap-datepicker.min.css" rel="stylesheet" />
 <div class="block-header">
-    <h2><center>PANGAJUAN PASIEN BARU YANG BELUM TERDAFTAR DI <?=$_SESSION["nama_instansi"];?></center></h2>
+    <h2><center>PENGAJUAN PASIEN BARU YANG BELUM TERDAFTAR DI <?=$_SESSION["nama_instansi"];?></center></h2>
 </div>
 <div class="row clearfix">
     <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">

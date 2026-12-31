@@ -4175,8 +4175,9 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                         post.addHeader("apikey",koneksiDB.APIKEYSERTISIGN());
                         post.addHeader("Accept","application/json");
                         json=Sequel.cariIsi("select dokter.email from dokter where dokter.kd_dokter=?", akses.getkode());
-                        kddpjp=Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.nik=?", akses.getkode());
-                        dpjp=Sequel.cariIsi("select pegawai.nama from pegawai where pegawai.nik=?", akses.getkode());
+                        String[] datapegawai=Sequel.cariIsiArray("select pegawai.no_ktp,pegawai.nama from pegawai where pegawai.nik=?",2,akses.getkode());
+                        kddpjp=datapegawai[0];
+                        dpjp=datapegawai[1];
                         MultipartEntityBuilder entityBuilder = MultipartEntityBuilder.create()
                             .addBinaryBody("document", f, ContentType.APPLICATION_PDF, f.getName())
                             .addTextBody("signer", json)
@@ -41807,7 +41808,8 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                 JOptionPane.showMessageDialog(null, "Pasien belum terdaftar di SATUSEHAT atau NIK pasien belum diisi");
                 return;
             }
-            String idpraktisi = cekID.tampilIDParktisi(Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.nik=?", akses.getkode()));
+            String[] datapegawai2=Sequel.cariIsiArray("select pegawai.no_ktp,pegawai.nama from pegawai where pegawai.nik=?",2,akses.getkode());
+            String idpraktisi = cekID.tampilIDParktisi(datapegawai2[0]);
             if (idpraktisi.equals("")) {
                 JOptionPane.showMessageDialog(null, "Praktisi belum terdaftar di SATUSEHAT atau NIK praktisi belum diisi");
                 return;
@@ -41816,7 +41818,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                     "\"patient_id\": \"" + idpasien + "\"," +
                     "\"patient_name\": \"" + NmPasien.getText() + "\"," +
                     "\"practitioner_id\": \"" + idpraktisi + "\"," +
-                    "\"practitioner_name\": \"" + Sequel.cariIsi("select pegawai.nama from pegawai where pegawai.nik=?", akses.getkode()) + "\"," +
+                    "\"practitioner_name\": \"" + datapegawai2[1] + "\"," +
                     "\"organization_id\": \"" + koneksiDB.IDSATUSEHAT() + "\"," +
                     "\"organization_name\": \"" + akses.getnamars() + "\"" +
                  "}";

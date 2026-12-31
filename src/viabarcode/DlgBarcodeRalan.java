@@ -1216,10 +1216,11 @@ public final class DlgBarcodeRalan extends javax.swing.JDialog {
     }
     
     public void setNoRm(String norwt) {
-        this.kd_pj=Sequel.cariIsi("select reg_periksa.kd_pj from reg_periksa where reg_periksa.no_rawat=?",norwt);
-        this.kd_poli=Sequel.cariIsi("select reg_periksa.kd_poli from reg_periksa where reg_periksa.no_rawat=?",norwt);
-        this.kd_dokter=Sequel.cariIsi("select reg_periksa.kd_dokter from reg_periksa where reg_periksa.no_rawat=?",norwt);
-        this.norm=Sequel.cariIsi("select reg_periksa.no_rkm_medis from reg_periksa where reg_periksa.no_rawat=?",norwt);
+        String[] dataregperiksa=Sequel.cariIsiArray("select reg_periksa.kd_pj,reg_periksa.kd_poli,reg_periksa.kd_dokter,reg_periksa.no_rkm_medis from reg_periksa where reg_periksa.no_rawat=?",4,norwt);
+        this.kd_pj=dataregperiksa[0];
+        this.kd_poli=dataregperiksa[1];
+        this.kd_dokter=dataregperiksa[2];
+        this.norm=dataregperiksa[3];
         kenaikan=Sequel.cariIsiAngka("select (hargajual/100) from set_harga_obat_ralan where kd_pj=?",this.kd_pj);
         TCariTindakan.requestFocus();
         

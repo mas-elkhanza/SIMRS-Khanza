@@ -1028,12 +1028,13 @@ private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                 Map<String, Object> param = new HashMap<>();
                 param.put("noperiksa",TNoPermintaan.getText());
                 param.put("norm",TNoRM.getText());
-                param.put("pekerjaan",Sequel.cariIsi("select pasien.pekerjaan from pasien where pasien.no_rkm_medis=?",TNoRM.getText()));
-                param.put("noktp",Sequel.cariIsi("select pasien.no_ktp from pasien where pasien.no_rkm_medis=?",TNoRM.getText()));
+                String[] datapasien=Sequel.cariIsiArray("select pasien.pekerjaan,pasien.no_ktp,DATE_FORMAT(pasien.tgl_lahir,'%d-%m-%Y') from pasien where pasien.no_rkm_medis=?",3,TNoRM.getText());
+                param.put("pekerjaan",datapasien[0]);
+                param.put("noktp",datapasien[1]);
                 param.put("namapasien",TPasien.getText());
                 param.put("jkel",Jk.getText());
                 param.put("umur",Umur.getText());
-                param.put("lahir",Sequel.cariIsi("select DATE_FORMAT(pasien.tgl_lahir,'%d-%m-%Y') from pasien where pasien.no_rkm_medis=? ",TNoRM.getText()));
+                param.put("lahir",datapasien[2]);
                 param.put("pengirim",NmPerujuk.getText());
                 param.put("tanggal",Tanggal.getSelectedItem());
                 param.put("alamat",Alamat.getText());

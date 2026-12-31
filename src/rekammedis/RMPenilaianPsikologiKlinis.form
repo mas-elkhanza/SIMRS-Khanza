@@ -847,7 +847,7 @@
                                 <StringItem index="0" value="Klinik"/>
                                 <StringItem index="1" value="Bimbingan"/>
                                 <StringItem index="2" value="Forensik"/>
-                                <StringItem index="3" value=" "/>
+                                <StringItem index="3" value=""/>
                               </StringArray>
                             </Property>
                             <Property name="name" type="java.lang.String" value="TujuanPemeriksaan" noResource="true"/>

@@ -47,7 +47,7 @@
                                         <td width='100%'>
                                             <b>B. Jumlah Tempat Tidur</b><br/>
                                             <table width='100%' align='center' class='table table-hover js-basic-example dataTable'>";
-            $_sql="Select kamar.kelas,count(kamar.kelas) as jumlah from kamar group by kamar.kelas" ;  
+            $_sql="Select kamar.kelas,count(kamar.kelas) as jumlah from kamar where kamar.statusdata='1' group by kamar.kelas" ;  
             $hasil=bukaquery($_sql);
             while ($data = mysqli_fetch_array ($hasil)){
                 echo "                          <tr>
@@ -144,7 +144,7 @@
                                                     <td width='2%' valign='top'>7.</td><td width='98%'>Pengunjung diwajibkan untuk membuang sampah pada tempat yang telah disediakan oleh ".$_SESSION["nama_instansi"]."</td>
                                                 </tr>
                                                 <tr>
-                                                    <td width='2%' valign='top'>8.</td><td width='98%'>Pasien, Penunggu Pasien dan Pengunjung dianjurkan untuk tidak membawa / menyimpan uang dalam jumlah yang besar, perhiasan dan barang berharga lainnya. ".$_SESSION["nama_instansi"]." tidak bertanggung jawab untuk segala kerusakan atau kehilangan yang teriadi diseluruh area ".$_SESSION["nama_instansi"]."</td>
+                                                    <td width='2%' valign='top'>8.</td><td width='98%'>Pasien, Penunggu Pasien dan Pengunjung dianjurkan untuk tidak membawa / menyimpan uang dalam jumlah yang besar, perhiasan dan barang berharga lainnya. ".$_SESSION["nama_instansi"]." tidak bertanggung jawab untuk segala kerusakan atau kehilangan yang terjadi diseluruh area ".$_SESSION["nama_instansi"]."</td>
                                                 </tr>
                                                 <tr>
                                                     <td width='2%' valign='top'>9.</td><td width='98%'>Pengunjung dilarang merusak dan atau membawa pulang fasilitas atau peralatan milik ".$_SESSION["nama_instansi"].". Segala jenis kerusakan yang timbul akibat dari kelalaian dan atau unsur kesengajaan yang mengakibatkan kerugian bagi pihak ".$_SESSION["nama_instansi"]." akan menjadi tanggung jawab pengunjung</td>
@@ -169,7 +169,7 @@
                                                     <td width='2%' valign='top'>1.</td><td width='98%'>Pasien pulang harus atas sepengetahuan atau seijin dokter yang merawat</td>
                                                 </tr>
                                                 <tr>
-                                                    <td width='2%' valign='top'>2.</td><td width='98%'>Di luar kotentuan tersebut dinyatakan pulang atas permintaan sendiri, jika demikian pasien atau Keluarga pasien diminta untuk menandatangani formulir pulang atas permintaan sendiri</td>
+                                                    <td width='2%' valign='top'>2.</td><td width='98%'>Di luar ketentuan tersebut dinyatakan pulang atas permintaan sendiri, jika demikian pasien atau Keluarga pasien diminta untuk menandatangani formulir pulang atas permintaan sendiri</td>
                                                 </tr>
                                                 <tr>
                                                     <td width='2%' valign='top'>3.</td><td width='98%'>Kartu tunggu pasien harap dikembalikan kepada petugas administrasi</td>
@@ -194,7 +194,7 @@
                                 <table width='100%' align='center' class='table table-hover js-basic-example dataTable'>
                                     <tr>
                                         <td width='100%'>
-                                            A. Hak-hak Pasien yang dimaksud adalah hak-hak pasien sebagaimana yang diatur di dalam Undang-undang Nomor 44 Tahun 2009 tentang Rumah Sakit (Pasal 32 UU 44/2009), menebutkan bahwa setiap pasien mempunyai hak sebagai berikut :<br/>
+                                            A. Hak-hak Pasien yang dimaksud adalah hak-hak pasien sebagaimana yang diatur di dalam Undang-undang Nomor 44 Tahun 2009 tentang Rumah Sakit (Pasal 32 UU 44/2009), menyebutkan bahwa setiap pasien mempunyai hak sebagai berikut :<br/>
                                             <table width='100%' align='center' class='table table-hover js-basic-example dataTable'>
                                                 <tr>
                                                     <td width='2%' valign='top'>1.</td><td width='98%'>Memperoleh informasi mengenai tata tertib dan peraturan yang berlaku di Rumah Sakit;</td>
@@ -224,10 +224,10 @@
                                                     <td width='2%' valign='top'>9.</td><td width='98%'>Mendapatkan privasi dan kerahasiaan penyakit yang diderita termasuk data-data medisnya (isi rekam medis);</td>
                                                 </tr>
                                                 <tr>
-                                                    <td width='2%' valign='top'>10.</td><td width='98%'>Mendapat informasi yang meliputi diagnosis dan tata cara tindakan medis, tujuan tindakan medis, alternarif tindakan, risiko dan komplikasi yang mungkin terjadi, dan prognosis terhadap tindakan yang dilakukan serta perkiraan biaya pengobatan/tindakan medis yang akan dilakukan terhadap dirinya;</td>
+                                                    <td width='2%' valign='top'>10.</td><td width='98%'>Mendapat informasi yang meliputi diagnosis dan tata cara tindakan medis, tujuan tindakan medis, alternatif tindakan, risiko dan komplikasi yang mungkin terjadi, dan prognosis terhadap tindakan yang dilakukan serta perkiraan biaya pengobatan/tindakan medis yang akan dilakukan terhadap dirinya;</td>
                                                 </tr>
                                                 <tr>
-                                                    <td width='2%' valign='top'>11.</td><td width='98%'>Memberikan persetujuan atau menolak sebagian atau seluruh tindakan yang akan diberikan ole tenaga kesehatan terhadap penyakit yang dideritanya setelah menerima dan memahami informasi mengenai tindakan tersebut secara lengkap dengan pengecualian yang diatur dalam ketentuan peraturan perundang-undangan;</td>
+                                                    <td width='2%' valign='top'>11.</td><td width='98%'>Memberikan persetujuan atau menolak sebagian atau seluruh tindakan yang akan diberikan oleh tenaga kesehatan terhadap penyakit yang dideritanya setelah menerima dan memahami informasi mengenai tindakan tersebut secara lengkap dengan pengecualian yang diatur dalam ketentuan peraturan perundang-undangan;</td>
                                                 </tr>
                                                 <tr>
                                                     <td width='2%' valign='top'>12.</td><td width='98%'>Didampingi keluarganya dan atau penasehatnya dalam keadaan kritis atau menjelang kematian;</td>
@@ -245,7 +245,7 @@
                                                     <td width='2%' valign='top'>16.</td><td width='98%'>Menolak pelayanan bimbingan rohani yang tidak sesuai dengan agama dan kepercayaan yang dianutnya;</td>
                                                 </tr>
                                                 <tr>
-                                                    <td width='2%' valign='top'>17.</td><td width='98%'>Menggugat dan/atau menuntut Rumah Sakit apabila Rumah Sakit diduga memberikan pelayanan yang tidak sesual dengan standar baik secara perdata ataupun pidana; dan</td>
+                                                    <td width='2%' valign='top'>17.</td><td width='98%'>Menggugat dan/atau menuntut Rumah Sakit apabila Rumah Sakit diduga memberikan pelayanan yang tidak sesuai dengan standar baik secara perdata ataupun pidana; dan</td>
                                                 </tr>
                                                 <tr>
                                                     <td width='2%' valign='top'>18.</td><td width='98%'>Mengeluhkan pelayanan Rumah Sakit yang tidak sesuai dengan standar pelayanan melalui media cetak dan elektronik sesuai dengan ketentuan peraturan perundang-undangan.</td>
@@ -287,13 +287,13 @@
                                         <td width='2%' valign='top'>2.</td><td width='98%'>Saya memberikan kuasa kepada setiap pemberi pelayanan kesehatan yang merawat saya untuk memeriksa dan atau memberitahukan informasi mengenai kesehatan saya kepada pemberi pelayanan kesehatan lainnya yang turut merawat saya selama di ".$_SESSION["nama_instansi"].".</td>
                                     </tr>
                                     <tr>
-                                        <td width='2%' valign='top'>3.</td><td width='98%'>Saya mengerti bahwa tidak diperbolehkan untuk membawa benda tajam, barang-barang berharga selama mendapatkan pelayanan kesehatan di ".$_SESSION["nama_instansi"]." dan saya memahami bahwa ".$_SESSION["nama_instansi"]."s tidak bertanggungjawab terhadap segala bentuk kehilangan, kerusakan dan pencurian terhadap barang-barang milik saya dan secara pribadi bertanggungjawab atas barang-barang yang saya miliki.</td>
+                                        <td width='2%' valign='top'>3.</td><td width='98%'>Saya mengerti bahwa tidak diperbolehkan untuk membawa benda tajam, barang-barang berharga selama mendapatkan pelayanan kesehatan di ".$_SESSION["nama_instansi"]." dan saya memahami bahwa ".$_SESSION["nama_instansi"]." tidak bertanggungjawab terhadap segala bentuk kehilangan, kerusakan dan pencurian terhadap barang-barang milik saya dan secara pribadi bertanggungjawab atas barang-barang yang saya miliki.</td>
                                     </tr>
                                     <tr>
-                                        <td width='2%' valign='top'>4.</td><td width='98%'>Saya mengerti dan memahami bahwa segala kerusakan fasilitas ".$_SESSION["nama_instansi"]." yang diakibatkan oleh kelalaian pasien atau penunggu pasien dapat dikenakan sanksi sesuai dengan peraturan yang berlaku di ".$_SESSION["nama_instansi"]." dan saya bersedia untuk menerima sanksi tersebut tapa paksaan dari pihak manapun.</td>
+                                        <td width='2%' valign='top'>4.</td><td width='98%'>Saya mengerti dan memahami bahwa segala kerusakan fasilitas ".$_SESSION["nama_instansi"]." yang diakibatkan oleh kelalaian pasien atau penunggu pasien dapat dikenakan sanksi sesuai dengan peraturan yang berlaku di ".$_SESSION["nama_instansi"]." dan saya bersedia untuk menerima sanksi tersebut tanpa paksaan dari pihak manapun.</td>
                                     </tr>
                                     <tr>
-                                        <td width='2%' valign='top'>5.</td><td width='98%'>Saya mengerti dan memahami bahwa saya, keluarga atau pihak lainnya tidak diperbolehkan untuk mendokumentasikan dalam bentuk apapun (foto, rekaman video, dan lain-lain) terhadap seluruh proses pelayanan kesehatan yang saya atau keluarga sayajalani di ".$_SESSION["nama_instansi"]." tanpa seizin dari pihak ".$_SESSION["nama_instansi"].".</td>
+                                        <td width='2%' valign='top'>5.</td><td width='98%'>Saya mengerti dan memahami bahwa saya, keluarga atau pihak lainnya tidak diperbolehkan untuk mendokumentasikan dalam bentuk apapun (foto, rekaman video, dan lain-lain) terhadap seluruh proses pelayanan kesehatan yang saya atau keluarga saya jalani di ".$_SESSION["nama_instansi"]." tanpa seizin dari pihak ".$_SESSION["nama_instansi"].".</td>
                                     </tr>
                                     <tr>
                                         <td width='2%' valign='top'>6.</td><td width='98%'>Saya telah menerima informasi tentang peraturan yang diberlakukan oleh ".$_SESSION["nama_instansi"]." dan saya beserta keluarga bersedia untuk mematuhi jam berkunjung pasien sesuai dengan peraturan rumah sakit dan anggota keluarga saya yang menunggu saya bersedia untuk memakai tanda pengenal khusus penunggu pasien.</td>
@@ -305,7 +305,7 @@
                                         <td width='2%' valign='top'>8.</td><td width='98%'>Saya memberikan persetujuan dan kuasa kepada ".$_SESSION["nama_instansi"]." untuk memberikan informasi tentang diagnosis, hasil pelayanan kesehatan dan pengobatan kepada ".$rsquerypersetujuan["pengobatan_kepada"]."</td>
                                     </tr>
                                     <tr>
-                                        <td width='2%' valign='top'>9.</td><td width='98%'>Saya menyatakan bahwa say telah menerima infiormasi tentang adanya tatacara mengajukan keluhan terhadap pelayanan kesehatan terhadap diri say dan say setuju untuk mengikuti tata cara mengajukan keluhan tersebut sesuai dengan prosedur yang ada di ".$_SESSION["nama_instansi"].".</td>
+                                        <td width='2%' valign='top'>9.</td><td width='98%'>Saya menyatakan bahwa saya telah menerima informasi tentang adanya tatacara mengajukan keluhan terhadap pelayanan kesehatan terhadap diri saya dan saya setuju untuk mengikuti tata cara mengajukan keluhan tersebut sesuai dengan prosedur yang ada di ".$_SESSION["nama_instansi"].".</td>
                                     </tr>
                                     <tr>
                                         <td width='2%' valign='top'>10.</td><td width='98%'>Melalui dokumen ini saya sampaikan bahwa saya atau keluarga saya memiliki nilai kepercayaan dalam pengobatan atau perawatan yang antara lain adalah ".$rsquerypersetujuan["nilai_kepercayaan"]."</td>

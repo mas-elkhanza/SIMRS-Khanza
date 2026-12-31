@@ -9586,9 +9586,10 @@ public class DlgKamarInap extends javax.swing.JDialog {
                             if(rs2.next()){
                                 this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
                                 Map<String, Object> param = new HashMap<>();                
-                                param.put("nama",rs2.getString("nm_pasien"));             
-                                param.put("jkel",Sequel.cariIsi("select if(pasien.jk='L','Laki-Laki','Perempuan') from pasien where pasien.no_rkm_medis=?",rs2.getString("no_rkm_medis")));             
-                                param.put("lahir",Sequel.cariIsi("select DATE_FORMAT(pasien.tgl_lahir,'%d-%m-%Y') from pasien where pasien.no_rkm_medis=?",rs2.getString("no_rkm_medis")));             
+                                param.put("nama",rs2.getString("nm_pasien"));
+                                String[] datapasien=Sequel.cariIsiArray("select if(pasien.jk='L','Laki-Laki','Perempuan'),DATE_FORMAT(pasien.tgl_lahir,'%d-%m-%Y') from pasien where pasien.no_rkm_medis=?",2,rs2.getString("no_rkm_medis"));             
+                                param.put("jkel",datapasien[0]);             
+                                param.put("lahir",datapasien[1]);             
                                 param.put("norm",rs2.getString("no_rkm_medis"));             
                                 param.put("namars",akses.getnamars());
                                 param.put("alamatrs",akses.getalamatrs());
@@ -9622,9 +9623,10 @@ public class DlgKamarInap extends javax.swing.JDialog {
                 }else{            
                         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
                         Map<String, Object> param = new HashMap<>();                
-                        param.put("nama",TPasien.getText());             
-                        param.put("jkel",Sequel.cariIsi("select if(pasien.jk='L','Laki-Laki','Perempuan') from pasien where pasien.no_rkm_medis=?",TNoRM.getText()));             
-                        param.put("lahir",Sequel.cariIsi("select DATE_FORMAT(pasien.tgl_lahir,'%d-%m-%Y') from pasien where pasien.no_rkm_medis=?",TNoRM.getText()));             
+                        param.put("nama",TPasien.getText());
+                        String[] datapasien2=Sequel.cariIsiArray("select if(pasien.jk='L','Laki-Laki','Perempuan'),DATE_FORMAT(pasien.tgl_lahir,'%d-%m-%Y') from pasien where pasien.no_rkm_medis=?",2,TNoRM.getText());             
+                        param.put("jkel",datapasien2[0]);             
+                        param.put("lahir",datapasien2[1]);             
                         param.put("norm",TNoRM.getText());             
                         param.put("namars",akses.getnamars());
                         param.put("alamatrs",akses.getalamatrs());
@@ -9761,8 +9763,9 @@ public class DlgKamarInap extends javax.swing.JDialog {
                                         dlgrwjl.bypassranap=true;
                                         dlgrwjl.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
                                         dlgrwjl.setLocationRelativeTo(internalFrame1);
-                                        dlgrwjl.SetPoli(Sequel.cariIsi("select reg_periksa.kd_poli from reg_periksa where reg_periksa.no_rawat=?",rs2.getString("no_rawat2")));
-                                        dlgrwjl.SetPj(Sequel.cariIsi("select reg_periksa.kd_pj from reg_periksa where reg_periksa.no_rawat=?",rs2.getString("no_rawat2")));
+                                        String[] dataregperiksa=Sequel.cariIsiArray("select reg_periksa.kd_poli,reg_periksa.kd_pj from reg_periksa where reg_periksa.no_rawat=?",2,rs2.getString("no_rawat2"));
+                                        dlgrwjl.SetPoli(dataregperiksa[0]);
+                                        dlgrwjl.SetPj(dataregperiksa[1]);
                                         if(R1.isSelected()==true){
                                             dlgrwjl.setNoRm(rs2.getString("no_rawat2"),new Date(),new Date());
                                         }else if(R2.isSelected()==true){
@@ -9796,8 +9799,9 @@ public class DlgKamarInap extends javax.swing.JDialog {
                     dlgrwjl.bypassranap=true;
                     dlgrwjl.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
                     dlgrwjl.setLocationRelativeTo(internalFrame1);
-                    dlgrwjl.SetPoli(Sequel.cariIsi("select reg_periksa.kd_poli from reg_periksa where reg_periksa.no_rawat=?",norawat.getText()));
-                    dlgrwjl.SetPj(Sequel.cariIsi("select reg_periksa.kd_pj from reg_periksa where reg_periksa.no_rawat=?",norawat.getText()));
+                    String[] dataregperiksa2=Sequel.cariIsiArray("select reg_periksa.kd_poli,reg_periksa.kd_pj from reg_periksa where reg_periksa.no_rawat=?",2,norawat.getText());
+                    dlgrwjl.SetPoli(dataregperiksa2[0]);
+                    dlgrwjl.SetPj(dataregperiksa2[1]);
                     if(R1.isSelected()==true){
                         dlgrwjl.setNoRm(norawat.getText(),new Date(),new Date());
                     }else if(R2.isSelected()==true){
@@ -9933,9 +9937,10 @@ public class DlgKamarInap extends javax.swing.JDialog {
                             if(rs2.next()){
                                 this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
                                 Map<String, Object> param = new HashMap<>();                
-                                param.put("nama",rs2.getString("nm_pasien"));             
-                                param.put("jkel",Sequel.cariIsi("select if(pasien.jk='L','Laki-Laki','Perempuan') from pasien where pasien.no_rkm_medis=?",rs2.getString("no_rkm_medis")));             
-                                param.put("lahir",Sequel.cariIsi("select DATE_FORMAT(pasien.tgl_lahir,'%d-%m-%Y') from pasien where pasien.no_rkm_medis=?",rs2.getString("no_rkm_medis")));             
+                                param.put("nama",rs2.getString("nm_pasien"));
+                                String[] datapasien3=Sequel.cariIsiArray("select if(pasien.jk='L','Laki-Laki','Perempuan'),DATE_FORMAT(pasien.tgl_lahir,'%d-%m-%Y') from pasien where pasien.no_rkm_medis=?",2,rs2.getString("no_rkm_medis"));             
+                                param.put("jkel",datapasien3[0]);             
+                                param.put("lahir",datapasien3[1]);             
                                 param.put("norm",rs2.getString("no_rkm_medis"));             
                                 param.put("namars",akses.getnamars());
                                 param.put("alamatrs",akses.getalamatrs());
@@ -9970,9 +9975,10 @@ public class DlgKamarInap extends javax.swing.JDialog {
                 }else{            
                         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
                         Map<String, Object> param = new HashMap<>();                
-                        param.put("nama",TPasien.getText());             
-                        param.put("jkel",Sequel.cariIsi("select if(pasien.jk='L','Laki-Laki','Perempuan') from pasien where pasien.no_rkm_medis=?",TNoRM.getText()));             
-                        param.put("lahir",Sequel.cariIsi("select DATE_FORMAT(pasien.tgl_lahir,'%d-%m-%Y') from pasien where pasien.no_rkm_medis=?",TNoRM.getText()));             
+                        param.put("nama",TPasien.getText());
+                        String[] datapasien4=Sequel.cariIsiArray("select if(pasien.jk='L','Laki-Laki','Perempuan'),DATE_FORMAT(pasien.tgl_lahir,'%d-%m-%Y') from pasien where pasien.no_rkm_medis=?",2,TNoRM.getText());             
+                        param.put("jkel",datapasien4[0]);             
+                        param.put("lahir",datapasien4[1]);             
                         param.put("norm",TNoRM.getText());             
                         param.put("namars",akses.getnamars());
                         param.put("alamatrs",akses.getalamatrs());
@@ -11096,9 +11102,10 @@ public class DlgKamarInap extends javax.swing.JDialog {
                             if(rs2.next()){
                                 this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
                                 Map<String, Object> param = new HashMap<>();                
-                                param.put("nama",rs2.getString("nm_pasien"));             
-                                param.put("jkel",Sequel.cariIsi("select if(pasien.jk='L','Laki-Laki','Perempuan') from pasien where pasien.no_rkm_medis=?",rs2.getString("no_rkm_medis")));             
-                                param.put("lahir",Sequel.cariIsi("select DATE_FORMAT(pasien.tgl_lahir,'%d-%m-%Y') from pasien where pasien.no_rkm_medis=?",rs2.getString("no_rkm_medis")));             
+                                param.put("nama",rs2.getString("nm_pasien"));
+                                String[] datapasien5=Sequel.cariIsiArray("select if(pasien.jk='L','Laki-Laki','Perempuan'),DATE_FORMAT(pasien.tgl_lahir,'%d-%m-%Y') from pasien where pasien.no_rkm_medis=?",2,rs2.getString("no_rkm_medis"));             
+                                param.put("jkel",datapasien5[0]);             
+                                param.put("lahir",datapasien5[1]);             
                                 param.put("norm",rs2.getString("no_rkm_medis"));             
                                 param.put("namars",akses.getnamars());
                                 param.put("alamatrs",akses.getalamatrs());
@@ -11134,9 +11141,10 @@ public class DlgKamarInap extends javax.swing.JDialog {
                 }else{            
                         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
                         Map<String, Object> param = new HashMap<>();                
-                        param.put("nama",TPasien.getText());             
-                        param.put("jkel",Sequel.cariIsi("select if(pasien.jk='L','Laki-Laki','Perempuan') from pasien where pasien.no_rkm_medis=?",TNoRM.getText()));             
-                        param.put("lahir",Sequel.cariIsi("select DATE_FORMAT(pasien.tgl_lahir,'%d-%m-%Y') from pasien where pasien.no_rkm_medis=?",TNoRM.getText()));             
+                        param.put("nama",TPasien.getText());
+                        String[] datapasien6=Sequel.cariIsiArray("select if(pasien.jk='L','Laki-Laki','Perempuan'),DATE_FORMAT(pasien.tgl_lahir,'%d-%m-%Y') from pasien where pasien.no_rkm_medis=?",2,TNoRM.getText());             
+                        param.put("jkel",datapasien6[0]);             
+                        param.put("lahir",datapasien6[1]);             
                         param.put("norm",TNoRM.getText());             
                         param.put("namars",akses.getnamars());
                         param.put("alamatrs",akses.getalamatrs());
@@ -12496,23 +12504,25 @@ public class DlgKamarInap extends javax.swing.JDialog {
                             rs2=psanak.executeQuery();
                             if(rs2.next()){
                                 Map<String, Object> param = new HashMap<>();                
-                                param.put("nama",rs2.getString("nm_pasien"));             
-                                param.put("jkel",Sequel.cariIsi("select if(pasien.jk='L','Laki-Laki','Perempuan') from pasien where pasien.no_rkm_medis=?",rs2.getString("no_rkm_medis")));             
-                                param.put("lahir",Sequel.cariIsi("select DATE_FORMAT(pasien.tgl_lahir,'%d-%m-%Y') from pasien where pasien.no_rkm_medis=?",rs2.getString("no_rkm_medis")));             
+                                param.put("nama",rs2.getString("nm_pasien"));
+                                String[] datapasien7=Sequel.cariIsiArray("select if(pasien.jk='L','Laki-Laki','Perempuan'),DATE_FORMAT(pasien.tgl_lahir,'%d-%m-%Y'),pasien.agama,pasien.pekerjaan,pasien.namakeluarga,pasien.no_tlp from pasien where pasien.no_rkm_medis=?",6,rs2.getString("no_rkm_medis"));             
+                                param.put("jkel",datapasien7[0]);             
+                                param.put("lahir",datapasien7[1]);             
                                 param.put("norm",rs2.getString("no_rkm_medis"));             
                                 param.put("ruang",tbKamIn.getValueAt(tbKamIn.getSelectedRow(),7).toString().replaceAll("  "," "));             
-                                param.put("kelas", Sequel.cariIsi("select kamar.kelas from kamar inner join bangsal on kamar.kd_bangsal=bangsal.kd_bangsal where kamar.kd_kamar=? ",tbKamIn.getValueAt(tbKamIn.getSelectedRow(),19).toString()));             
-                                param.put("tanggaldaftar",Sequel.cariIsi("select DATE_FORMAT(reg_periksa.tgl_registrasi,'%d-%m-%Y') from reg_periksa where reg_periksa.no_rawat=?",rs2.getString("no_rawat2")));             
-                                param.put("jamdaftar",Sequel.cariIsi("select reg_periksa.jam_reg from reg_periksa where reg_periksa.no_rawat=?",rs2.getString("no_rawat2")));             
-                                param.put("noreg",Sequel.cariIsi("select reg_periksa.no_reg from reg_periksa where reg_periksa.no_rawat=?",rs2.getString("no_rawat2")));             
+                                param.put("kelas", Sequel.cariIsi("select kamar.kelas from kamar inner join bangsal on kamar.kd_bangsal=bangsal.kd_bangsal where kamar.kd_kamar=? ",tbKamIn.getValueAt(tbKamIn.getSelectedRow(),19).toString()));
+                                String[] dataregperiksa3=Sequel.cariIsiArray("select DATE_FORMAT(reg_periksa.tgl_registrasi,'%d-%m-%Y'),reg_periksa.jam_reg,reg_periksa.no_reg from reg_periksa where reg_periksa.no_rawat=?",3,rs2.getString("no_rawat2"));             
+                                param.put("tanggaldaftar",dataregperiksa3[0]);             
+                                param.put("jamdaftar",dataregperiksa3[1]);             
+                                param.put("noreg",dataregperiksa3[2]);             
                                 param.put("pendidikan","-");             
-                                param.put("agama",Sequel.cariIsi("select pasien.agama from pasien where pasien.no_rkm_medis=?",rs2.getString("no_rkm_medis")));             
+                                param.put("agama",datapasien7[2]);             
                                 param.put("bangsa","Jawa/Indonesia");             
-                                param.put("pekerjaan",Sequel.cariIsi("select pasien.pekerjaan from pasien where pasien.no_rkm_medis=?",rs2.getString("no_rkm_medis")));
+                                param.put("pekerjaan",datapasien7[3]);
                                 param.put("status","Single");
                                 param.put("alamat",tbKamIn.getValueAt(tbKamIn.getSelectedRow(),3).toString());
-                                param.put("keluarga",Sequel.cariIsi("select pasien.namakeluarga from pasien where pasien.no_rkm_medis=?",rs2.getString("no_rkm_medis")));
-                                param.put("telp",Sequel.cariIsi("select pasien.no_tlp from pasien where pasien.no_rkm_medis=?",rs2.getString("no_rkm_medis")));
+                                param.put("keluarga",datapasien7[4]);
+                                param.put("telp",datapasien7[5]);
                                 param.put("rujukandari",Sequel.cariIsi("select rujuk_masuk.perujuk from rujuk_masuk where rujuk_masuk.no_rawat=?",rs2.getString("no_rawat2")));
                                 param.put("chkri",Sequel.cariIsi("select if(count(kamar_inap.no_rawat)>1,'V','') from reg_periksa inner join pasien inner join kamar_inap "+
                                         "on pasien.no_rkm_medis=reg_periksa.no_rkm_medis and reg_periksa.no_rawat=kamar_inap.no_rawat where reg_periksa.no_rkm_medis=? ",rs2.getString("no_rkm_medis")));
@@ -12570,23 +12580,25 @@ public class DlgKamarInap extends javax.swing.JDialog {
                         JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu pasien...!!!");
                     }else{
                         Map<String, Object> param = new HashMap<>();                
-                        param.put("nama",TPasienCari.getText());             
-                        param.put("jkel",Sequel.cariIsi("select if(pasien.jk='L','Laki-Laki','Perempuan') from pasien where pasien.no_rkm_medis=?",TNoRMCari.getText()));             
-                        param.put("lahir",Sequel.cariIsi("select DATE_FORMAT(pasien.tgl_lahir,'%d-%m-%Y') from pasien where pasien.no_rkm_medis=?",TNoRMCari.getText()));             
+                        param.put("nama",TPasienCari.getText());
+                        String[] datapasien8=Sequel.cariIsiArray("select if(pasien.jk='L','Laki-Laki','Perempuan'),DATE_FORMAT(pasien.tgl_lahir,'%d-%m-%Y'),pasien.pnd,pasien.agama,pasien.pekerjaan,pasien.stts_nikah,pasien.namakeluarga,pasien.no_tlp from pasien where pasien.no_rkm_medis=?",8,TNoRMCari.getText());             
+                        param.put("jkel",datapasien8[0]);             
+                        param.put("lahir",datapasien8[1]);             
                         param.put("norm",TNoRMCari.getText());             
                         param.put("ruang",tbKamIn.getValueAt(tbKamIn.getSelectedRow(),7).toString().replaceAll("  "," "));             
-                        param.put("kelas", Sequel.cariIsi("select kamar.kelas from kamar inner join bangsal on kamar.kd_bangsal=bangsal.kd_bangsal where kamar.kd_kamar=? ",tbKamIn.getValueAt(tbKamIn.getSelectedRow(),19).toString()));             
-                        param.put("tanggaldaftar",Sequel.cariIsi("select DATE_FORMAT(reg_periksa.tgl_registrasi,'%d-%m-%Y') from reg_periksa where reg_periksa.no_rawat=?",TNoRwCari.getText()));             
-                        param.put("jamdaftar",Sequel.cariIsi("select reg_periksa.jam_reg from reg_periksa where reg_periksa.no_rawat=?",TNoRwCari.getText()));             
-                        param.put("noreg",Sequel.cariIsi("select reg_periksa.no_reg from reg_periksa where reg_periksa.no_rawat=?",TNoRwCari.getText()));             
-                        param.put("pendidikan",Sequel.cariIsi("select pasien.pnd from pasien where pasien.no_rkm_medis=?",TNoRMCari.getText()));             
-                        param.put("agama",Sequel.cariIsi("select pasien.agama from pasien where pasien.no_rkm_medis=?",TNoRMCari.getText()));             
+                        param.put("kelas", Sequel.cariIsi("select kamar.kelas from kamar inner join bangsal on kamar.kd_bangsal=bangsal.kd_bangsal where kamar.kd_kamar=? ",tbKamIn.getValueAt(tbKamIn.getSelectedRow(),19).toString()));
+                        String[] dataregperiksa4=Sequel.cariIsiArray("select DATE_FORMAT(reg_periksa.tgl_registrasi,'%d-%m-%Y'),reg_periksa.jam_reg,reg_periksa.no_reg from reg_periksa where reg_periksa.no_rawat=?",3,TNoRwCari.getText());             
+                        param.put("tanggaldaftar",dataregperiksa4[0]);             
+                        param.put("jamdaftar",dataregperiksa4[1]);             
+                        param.put("noreg",dataregperiksa4[2]);             
+                        param.put("pendidikan",datapasien8[2]);             
+                        param.put("agama",datapasien8[3]);             
                         param.put("bangsa","Jawa/Indonesia");             
-                        param.put("pekerjaan",Sequel.cariIsi("select pasien.pekerjaan from pasien where pasien.no_rkm_medis=?",TNoRMCari.getText()));
-                        param.put("status",Sequel.cariIsi("select pasien.stts_nikah from pasien where pasien.no_rkm_medis=?",TNoRMCari.getText()));
+                        param.put("pekerjaan",datapasien8[4]);
+                        param.put("status",datapasien8[5]);
                         param.put("alamat",tbKamIn.getValueAt(tbKamIn.getSelectedRow(),3).toString());
-                        param.put("keluarga",Sequel.cariIsi("select pasien.namakeluarga from pasien where pasien.no_rkm_medis=?",TNoRMCari.getText()));
-                        param.put("telp",Sequel.cariIsi("select pasien.no_tlp from pasien where pasien.no_rkm_medis=?",TNoRMCari.getText()));
+                        param.put("keluarga",datapasien8[6]);
+                        param.put("telp",datapasien8[7]);
                         param.put("rujukandari",Sequel.cariIsi("select rujuk_masuk.perujuk from rujuk_masuk where rujuk_masuk.no_rawat=?",TNoRwCari.getText()));
                         param.put("chkri",Sequel.cariIsi("select if(count(kamar_inap.no_rawat)>1,'V','') from reg_periksa inner join pasien inner join kamar_inap "+
                                 "on pasien.no_rkm_medis=reg_periksa.no_rkm_medis and reg_periksa.no_rawat=kamar_inap.no_rawat where reg_periksa.no_rkm_medis=? ",TNoRMCari.getText()));

@@ -2557,14 +2557,15 @@ public final class UTDDonor extends javax.swing.JDialog {
                 JenisDonor.setSelectedItem(tbTranfusiDarah.getValueAt(tbTranfusiDarah.getSelectedRow(),14).toString());
                 TempatAftap.setSelectedItem(tbTranfusiDarah.getValueAt(tbTranfusiDarah.getSelectedRow(),15).toString());
                 NmPetugas.setText(tbTranfusiDarah.getValueAt(tbTranfusiDarah.getSelectedRow(),16).toString());
-                KdPetugas.setText(Sequel.cariIsi("select petugas_aftap from utd_donor where no_donor=?",NomorDonor.getText()));
+                String[] datautddonor=Sequel.cariIsiArray("select petugas_aftap,petugas_u_saring from utd_donor where no_donor=?",2,NomorDonor.getText());
+                KdPetugas.setText(datautddonor[0]);
                 HBSAg.setSelectedItem(tbTranfusiDarah.getValueAt(tbTranfusiDarah.getSelectedRow(),17).toString());
                 HCV.setSelectedItem(tbTranfusiDarah.getValueAt(tbTranfusiDarah.getSelectedRow(),18).toString());
                 HIV.setSelectedItem(tbTranfusiDarah.getValueAt(tbTranfusiDarah.getSelectedRow(),19).toString());
                 Spilis.setSelectedItem(tbTranfusiDarah.getValueAt(tbTranfusiDarah.getSelectedRow(),20).toString());
                 Malaria.setSelectedItem(tbTranfusiDarah.getValueAt(tbTranfusiDarah.getSelectedRow(),21).toString());
                 NmPetugas2.setText(tbTranfusiDarah.getValueAt(tbTranfusiDarah.getSelectedRow(),22).toString());
-                KdPetugas2.setText(Sequel.cariIsi("select petugas_u_saring from utd_donor where no_donor=?",NomorDonor.getText()));
+                KdPetugas2.setText(datautddonor[1]);
                 try {
                     Valid.tabelKosong(tabModeMedis);
                     pscekmedis=koneksi.prepareStatement(sqlpscekmedis);

@@ -1001,7 +1001,7 @@
                         <Component class="widget.ComboBox" name="Bentuktubuh">
                           <Properties>
                             <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
-                              <StringArray count="12">
+                              <StringArray count="11">
                                 <StringItem index="0" value="Sangat Tinggi"/>
                                 <StringItem index="1" value="Sangat Pendek"/>
                                 <StringItem index="2" value="Sangat Kurus"/>
@@ -1012,8 +1012,7 @@
                                 <StringItem index="7" value="Pendek"/>
                                 <StringItem index="8" value="Langsing"/>
                                 <StringItem index="9" value="Gemuk"/>
-                                <StringItem index="10" value=" "/>
-                                <StringItem index="11" value=" "/>
+                                <StringItem index="10" value=""/>
                               </StringArray>
                             </Property>
                             <Property name="selectedIndex" type="int" value="5"/>
@@ -1194,7 +1193,7 @@
                                 <StringItem index="2" value="Dengan Tekanan Suara"/>
                                 <StringItem index="3" value="Terpengaruh Bahasa Daerah"/>
                                 <StringItem index="4" value="Disertai Dengan Istilah Bahasa Asing"/>
-                                <StringItem index="5" value=" "/>
+                                <StringItem index="5" value=""/>
                               </StringArray>
                             </Property>
                             <Property name="name" type="java.lang.String" value="Penggunaankata" noResource="true"/>
@@ -1259,7 +1258,7 @@
                                 <StringItem index="0" value="Klinik"/>
                                 <StringItem index="1" value="Bimbingan"/>
                                 <StringItem index="2" value="Forensik"/>
-                                <StringItem index="3" value=" "/>
+                                <StringItem index="3" value=""/>
                               </StringArray>
                             </Property>
                             <Property name="name" type="java.lang.String" value="TujuanPemeriksaan" noResource="true"/>

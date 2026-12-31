@@ -1105,9 +1105,10 @@ public class DlgCariPermintaanLayananProgramKFR extends javax.swing.JDialog {
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());
                 param.put("logo",cachelogo.getLogo());
-                String kodedokter=Sequel.cariIsi("select layanan_kedokteran_fisik_rehabilitasi.kd_dokter from layanan_kedokteran_fisik_rehabilitasi where layanan_kedokteran_fisik_rehabilitasi.no_rawat=?",tbObat.getValueAt(tbObat.getSelectedRow(),1).toString());
+                String[] datalayanankedokteranfisikrehabilitasi=Sequel.cariIsiArray("select layanan_kedokteran_fisik_rehabilitasi.kd_dokter,DATE_FORMAT(layanan_kedokteran_fisik_rehabilitasi.tanggal,'%d-%m-%Y') from layanan_kedokteran_fisik_rehabilitasi where layanan_kedokteran_fisik_rehabilitasi.no_rawat=?",2,tbObat.getValueAt(tbObat.getSelectedRow(),1).toString());
+                String kodedokter=datalayanankedokteranfisikrehabilitasi[0];
                 finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",kodedokter);
-                param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+Sequel.CariDokter(kodedokter)+"\nID "+(finger.equals("")?kodedokter:finger)+"\n"+Sequel.cariIsi("select DATE_FORMAT(layanan_kedokteran_fisik_rehabilitasi.tanggal,'%d-%m-%Y') from layanan_kedokteran_fisik_rehabilitasi where layanan_kedokteran_fisik_rehabilitasi.no_rawat=?",tbObat.getValueAt(tbObat.getSelectedRow(),1).toString()));
+                param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+Sequel.CariDokter(kodedokter)+"\nID "+(finger.equals("")?kodedokter:finger)+"\n"+datalayanankedokteranfisikrehabilitasi[1]);
                 Valid.MyReportqry("rptCetakLayananKedokteranFisikRehabilitasi.jasper","report","::[ Lembar Formulir Layanan Rawat Jalan Kedokteran Fisik & Rehabilitasi ]::",
                             "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,if(pasien.jk='L','Laki-Laki','Perempuan') as jk,pasien.tgl_lahir,layanan_kedokteran_fisik_rehabilitasi.tanggal,"+
                             "layanan_kedokteran_fisik_rehabilitasi.kd_dokter,dokter.nm_dokter,layanan_kedokteran_fisik_rehabilitasi.pendamping,layanan_kedokteran_fisik_rehabilitasi.keterangan_pendamping,"+
@@ -1133,7 +1134,8 @@ public class DlgCariPermintaanLayananProgramKFR extends javax.swing.JDialog {
             }
         }else if(pilihan.equals("Laporan PDF Sertisign")){
             if(tbObat.getSelectedRow()>-1){
-                String kodedokter=Sequel.cariIsi("select layanan_kedokteran_fisik_rehabilitasi.kd_dokter from layanan_kedokteran_fisik_rehabilitasi where layanan_kedokteran_fisik_rehabilitasi.no_rawat=?",tbObat.getValueAt(tbObat.getSelectedRow(),1).toString());
+                String[] datalayanankedokteranfisikrehabilitasi2=Sequel.cariIsiArray("select layanan_kedokteran_fisik_rehabilitasi.kd_dokter,DATE_FORMAT(layanan_kedokteran_fisik_rehabilitasi.tanggal,'%d-%m-%Y') from layanan_kedokteran_fisik_rehabilitasi where layanan_kedokteran_fisik_rehabilitasi.no_rawat=?",2,tbObat.getValueAt(tbObat.getSelectedRow(),1).toString());
+                String kodedokter=datalayanankedokteranfisikrehabilitasi2[0];
                 if(akses.getkode().equals(kodedokter)){
                     Map<String, Object> param = new HashMap<>();
                     param.put("namars",akses.getnamars());
@@ -1164,7 +1166,7 @@ public class DlgCariPermintaanLayananProgramKFR extends javax.swing.JDialog {
                                 .addBinaryBody("document", f, ContentType.APPLICATION_PDF, f.getName())
                                 .addTextBody("signer",Sequel.cariIsi("select dokter.email from dokter where dokter.kd_dokter=?", akses.getkode()))
                                 .addTextBody("keyword","#1A")
-                                .addTextBody("qrValue","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+Sequel.CariDokter(kodedokter)+"\nID "+Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.nik=?", akses.getkode())+"\n"+Sequel.cariIsi("select DATE_FORMAT(layanan_kedokteran_fisik_rehabilitasi.tanggal,'%d-%m-%Y') from layanan_kedokteran_fisik_rehabilitasi where layanan_kedokteran_fisik_rehabilitasi.no_rawat=?",tbObat.getValueAt(tbObat.getSelectedRow(),1).toString()))
+                                .addTextBody("qrValue","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+Sequel.CariDokter(kodedokter)+"\nID "+Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.nik=?", akses.getkode())+"\n"+datalayanankedokteranfisikrehabilitasi2[1])
                                 .addTextBody("w", "40")
                                 .addTextBody("h", "40");
                             HttpEntity entity = entityBuilder.build();
@@ -1253,7 +1255,8 @@ public class DlgCariPermintaanLayananProgramKFR extends javax.swing.JDialog {
             Valid.textKosong(Phrase,"Phrase");
         }else{
             if(tbObat.getSelectedRow()>-1){
-                String kodedokter=Sequel.cariIsi("select layanan_kedokteran_fisik_rehabilitasi.kd_dokter from layanan_kedokteran_fisik_rehabilitasi where layanan_kedokteran_fisik_rehabilitasi.no_rawat=?",tbObat.getValueAt(tbObat.getSelectedRow(),1).toString());
+                String[] datalayanankedokteranfisikrehabilitasi3=Sequel.cariIsiArray("select layanan_kedokteran_fisik_rehabilitasi.kd_dokter,DATE_FORMAT(layanan_kedokteran_fisik_rehabilitasi.tanggal,'%d-%m-%Y') from layanan_kedokteran_fisik_rehabilitasi where layanan_kedokteran_fisik_rehabilitasi.no_rawat=?",2,tbObat.getValueAt(tbObat.getSelectedRow(),1).toString());
+                String kodedokter=datalayanankedokteranfisikrehabilitasi3[0];
                 if(akses.getkode().equals(kodedokter)){
                     Map<String, Object> param = new HashMap<>();
                     param.put("namars",akses.getnamars());
@@ -1291,7 +1294,7 @@ public class DlgCariPermintaanLayananProgramKFR extends javax.swing.JDialog {
                                      "\"passphrase\":"+mapper.writeValueAsString(Phrase.getText())+"," +
                                      "\"tampilan\":\"visible\"," +
                                      "\"image\":\"false\"," +
-                                     "\"linkQR\":"+mapper.writeValueAsString("Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+" dan ditandatangani secara elektronik oleh "+Sequel.CariDokter(kodedokter)+" ID "+kodedokter+" Tanggal "+Sequel.cariIsi("select DATE_FORMAT(layanan_kedokteran_fisik_rehabilitasi.tanggal,'%d-%m-%Y') from layanan_kedokteran_fisik_rehabilitasi where layanan_kedokteran_fisik_rehabilitasi.no_rawat=?",tbObat.getValueAt(tbObat.getSelectedRow(),1).toString()))+"," +
+                                     "\"linkQR\":"+mapper.writeValueAsString("Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+" dan ditandatangani secara elektronik oleh "+Sequel.CariDokter(kodedokter)+" ID "+kodedokter+" Tanggal "+datalayanankedokteranfisikrehabilitasi3[1])+"," +
                                      "\"width\":\"55\"," +
                                      "\"height\":\"55\"," +
                                      "\"tag_koordinat\":\"#\"" +

@@ -935,8 +935,9 @@ public final class DlgSensusHarianPoli extends javax.swing.JDialog {
                                 while(rsreg.next()){
                                     lama="";baru="";
                                     dirujukke=Sequel.cariIsi("select rujuk_ke from rujuk where no_rawat=?",rsreg.getString("no_rawat"));
-                                    rujukandari=Sequel.cariIsi("select perujuk from rujuk_masuk where no_rawat=?",rsreg.getString("no_rawat"));
-                                    alamatrujukandari=Sequel.cariIsi("select alamat from rujuk_masuk where no_rawat=?",rsreg.getString("no_rawat"));
+                                    String[] datarujukmasuk=Sequel.cariIsiArray("select perujuk,alamat from rujuk_masuk where no_rawat=?",2,rsreg.getString("no_rawat"));
+                                    rujukandari=datarujukmasuk[0];
+                                    alamatrujukandari=datarujukmasuk[1];
                                     if(rsreg.getString("stts_daftar").equals("Baru")){
                                         baru="V";
                                         jmlbaru=jmlbaru+1;
@@ -1154,8 +1155,9 @@ public final class DlgSensusHarianPoli extends javax.swing.JDialog {
                                 while(rsreg.next()){
                                     lama="";baru="";
                                     dirujukke=Sequel.cariIsi("select rujuk_ke from rujuk where no_rawat=?",rsreg.getString("no_rawat"));
-                                    rujukandari=Sequel.cariIsi("select perujuk from rujuk_masuk where no_rawat=?",rsreg.getString("no_rawat"));
-                                    alamatrujukandari=Sequel.cariIsi("select alamat from rujuk_masuk where no_rawat=?",rsreg.getString("no_rawat"));
+                                    String[] datarujukmasuk2=Sequel.cariIsiArray("select perujuk,alamat from rujuk_masuk where no_rawat=?",2,rsreg.getString("no_rawat"));
+                                    rujukandari=datarujukmasuk2[0];
+                                    alamatrujukandari=datarujukmasuk2[1];
                                     if(rsreg.getString("stts_daftar").equals("Baru")){
                                         baru="V";
                                         jmlbaru=jmlbaru+1;

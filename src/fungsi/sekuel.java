@@ -1809,6 +1809,69 @@ public final class sekuel {
         return dicari;
     }
     
+    public String[] cariIsiArray(String sql,int jml,String data){
+        String[] hasil=new String[jml];
+        for(int k=0;k<jml;k++){
+            hasil[k]="";
+        }
+        try {
+            ps=connect.prepareStatement(sql);
+            try{                            
+                ps.setString(1,data);
+                rs=ps.executeQuery();            
+                if(rs.next()){
+                    for(int k=0;k<jml;k++){
+                        hasil[k]=rs.getString(k+1);
+                    }
+                }
+            }catch(Exception e){
+                System.out.println("Notifikasi : "+e);
+            }finally{
+                if(rs != null ){
+                    rs.close();
+                }
+
+                if(ps != null){
+                    ps.close();
+                }
+            }
+        } catch (Exception e) {
+            System.out.println("Notifikasi : "+e);
+        }
+            
+        return hasil;
+    }
+    
+    public double[] cariIsiAngkaArray(String sql,int jml,String data){
+        double[] hasil=new double[jml];
+        try {
+            ps=connect.prepareStatement(sql);
+            try{                            
+                ps.setString(1,data);
+                rs=ps.executeQuery();            
+                if(rs.next()){
+                    for(int k=0;k<jml;k++){
+                        hasil[k]=rs.getDouble(k+1);
+                    }
+                }
+            }catch(Exception e){
+                System.out.println("Notifikasi : "+e);
+            }finally{
+                if(rs != null ){
+                    rs.close();
+                }
+
+                if(ps != null){
+                    ps.close();
+                }
+            }
+        } catch (Exception e) {
+            System.out.println("Notifikasi : "+e);
+        }
+            
+        return hasil;
+    }
+    
     public Date cariIsi2(String sql){
         try {
             ps=connect.prepareStatement(sql);

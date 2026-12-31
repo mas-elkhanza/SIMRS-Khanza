@@ -139,7 +139,7 @@
                         <tr class='head'>
                             <td width='10%'><div align='center'>Proses</div></td>
                             <td width='20%'><div align='center'>Jns.Tdk Hadir</div></td>
-                            <td width='50%'><div align='center'>Katerangan</div></td>
+                            <td width='50%'><div align='center'>Keterangan</div></td>
                             <td width='20%'><div align='center'>Jumlah</div></td>
                         </tr>";
                 while($baris = mysqli_fetch_array($hasil)) {

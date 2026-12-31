@@ -71,7 +71,7 @@
                                     </tr>
                                     <tr>
                                         <td width='4%' valign='top'>2.</td>
-                                        <td width='96%' valign='top' align='justify'>Berdasarkan pemeriksaan Fisik dan pemeriksaan Urine dengan menggunakan alat ANSWER yang dilaksanakan pada hari/tanggal ".konversiHari($rsquerysurathamil["hari"]).", ".$rsquerysurathamil["tanggal"]." ". konversiBulan($rsquerysurathamil["bulan"])." ".$rsquerysurathamil["tahun"].", bahwa pada saat pemeriksaaan didapatkan hasil sebagai berikut  :
+                                        <td width='96%' valign='top' align='justify'>Berdasarkan pemeriksaan Fisik dan pemeriksaan Urine dengan menggunakan alat ANSWER yang dilaksanakan pada hari/tanggal ".konversiHari($rsquerysurathamil["hari"]).", ".$rsquerysurathamil["tanggal"]." ". konversiBulan($rsquerysurathamil["bulan"])." ".$rsquerysurathamil["tahun"].", bahwa pada saat pemeriksaan didapatkan hasil sebagai berikut  :
                                             <table width='100%' class='table-hover' border='0' align='right' cellpadding='5' cellspacing='5' class='tbl_form'>
                                                 <tr> 
                                                     <td width='3%' valign='top'>&nbsp;</td><td width='28%' valign='top'>&nbsp;</td><td width='1%' valign='top'>&nbsp;</td><td width='68%' valign='top'>&nbsp;</td>

@@ -1145,12 +1145,13 @@ public final class DlgPeriksaLaboratorium extends javax.swing.JDialog {
                 Map<String, Object> param = new HashMap<>();
                 param.put("noperiksa",TNoRw.getText());
                 param.put("norm",TNoRM.getText());
-                param.put("pekerjaan",Sequel.cariIsi("select pasien.pekerjaan from pasien where pasien.no_rkm_medis=?",TNoRM.getText()));
-                param.put("noktp",Sequel.cariIsi("select pasien.no_ktp from pasien where pasien.no_rkm_medis=?",TNoRM.getText()));
+                String[] datapasien=Sequel.cariIsiArray("select pasien.pekerjaan,pasien.no_ktp,DATE_FORMAT(pasien.tgl_lahir,'%d-%m-%Y') from pasien where pasien.no_rkm_medis=?",3,TNoRM.getText());
+                param.put("pekerjaan",datapasien[0]);
+                param.put("noktp",datapasien[1]);
                 param.put("namapasien",TPasien.getText());
                 param.put("jkel",Jk.getText());
                 param.put("umur",Umur.getText());
-                param.put("lahir",Sequel.cariIsi("select DATE_FORMAT(pasien.tgl_lahir,'%d-%m-%Y') from pasien where pasien.no_rkm_medis=? ",TNoRM.getText()));
+                param.put("lahir",datapasien[2]);
                 param.put("pengirim",NmPerujuk.getText());
                 param.put("tanggal",Tanggal.getSelectedItem());
                 param.put("penjab",NmDokterPj.getText());
@@ -1213,8 +1214,9 @@ public final class DlgPeriksaLaboratorium extends javax.swing.JDialog {
                     }
                 }else{
                     param.put("nopermintaan",noorder);
-                    param.put("tanggalpermintaan",Sequel.cariIsi("select DATE_FORMAT(permintaan_lab.tgl_permintaan,'%d-%m-%Y') from permintaan_lab where permintaan_lab.noorder=?",noorder));
-                    param.put("jampermintaan",Sequel.cariIsi("select permintaan_lab.jam_permintaan from permintaan_lab where permintaan_lab.noorder=?",noorder));
+                    String[] datapermintaanlab=Sequel.cariIsiArray("select DATE_FORMAT(permintaan_lab.tgl_permintaan,'%d-%m-%Y'),permintaan_lab.jam_permintaan from permintaan_lab where permintaan_lab.noorder=?",2,noorder);
+                    param.put("tanggalpermintaan",datapermintaanlab[0]);
+                    param.put("jampermintaan",datapermintaanlab[1]);
                     pilihan = (String)JOptionPane.showInputDialog(null,"Silahkan pilih hasil pemeriksaan..!","Hasil Pemeriksaan",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Model 1","Model 2", "Model 3", "Model 4", "Model 5", "Model 6", "Model 7", "Model 8", "Model 9", "Model 10", "Model 11"},"Model 1");
                     switch (pilihan) {
                         case "Model 1":
@@ -1351,12 +1353,13 @@ public final class DlgPeriksaLaboratorium extends javax.swing.JDialog {
                     Map<String, Object> param = new HashMap<>();
                     param.put("noperiksa",TNoRw.getText());
                     param.put("norm",TNoRM.getText());
-                    param.put("pekerjaan",Sequel.cariIsi("select pasien.pekerjaan from pasien where pasien.no_rkm_medis=?",TNoRM.getText()));
-                    param.put("noktp",Sequel.cariIsi("select pasien.no_ktp from pasien where pasien.no_rkm_medis=?",TNoRM.getText()));
+                    String[] datapasien2=Sequel.cariIsiArray("select pasien.pekerjaan,pasien.no_ktp,DATE_FORMAT(pasien.tgl_lahir,'%d-%m-%Y') from pasien where pasien.no_rkm_medis=?",3,TNoRM.getText());
+                    param.put("pekerjaan",datapasien2[0]);
+                    param.put("noktp",datapasien2[1]);
                     param.put("namapasien",TPasien.getText());
                     param.put("jkel",Jk.getText());
                     param.put("umur",Umur.getText());
-                    param.put("lahir",Sequel.cariIsi("select DATE_FORMAT(pasien.tgl_lahir,'%d-%m-%Y') from pasien where pasien.no_rkm_medis=? ",TNoRM.getText()));
+                    param.put("lahir",datapasien2[2]);
                     param.put("pengirim",NmPerujuk.getText());
                     param.put("tanggal",Tanggal.getSelectedItem());
                     param.put("penjab",NmDokterPj.getText());
@@ -1459,8 +1462,9 @@ public final class DlgPeriksaLaboratorium extends javax.swing.JDialog {
                         }
                     }else{
                         param.put("nopermintaan",noorder);
-                        param.put("tanggalpermintaan",Sequel.cariIsi("select DATE_FORMAT(permintaan_lab.tgl_permintaan,'%d-%m-%Y') from permintaan_lab where permintaan_lab.noorder=?",noorder));
-                        param.put("jampermintaan",Sequel.cariIsi("select permintaan_lab.jam_permintaan from permintaan_lab where permintaan_lab.noorder=?",noorder));
+                        String[] datapermintaanlab2=Sequel.cariIsiArray("select DATE_FORMAT(permintaan_lab.tgl_permintaan,'%d-%m-%Y'),permintaan_lab.jam_permintaan from permintaan_lab where permintaan_lab.noorder=?",2,noorder);
+                        param.put("tanggalpermintaan",datapermintaanlab2[0]);
+                        param.put("jampermintaan",datapermintaanlab2[1]);
                         pilihan = (String)JOptionPane.showInputDialog(null,"Silahkan pilih hasil pemeriksaan..!","Hasil Pemeriksaan",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Model 1","Model 2", "Model 3", "Model 4", "Model 5", "Model 6", "Model 7", "Model 8", "Model 9", "Model 10", "Model 11"},"Model 1");
                         switch (pilihan) {
                             case "Model 1":
@@ -1561,12 +1565,13 @@ public final class DlgPeriksaLaboratorium extends javax.swing.JDialog {
                     Map<String, Object> param = new HashMap<>();
                     param.put("noperiksa",TNoRw.getText());
                     param.put("norm",TNoRM.getText());
-                    param.put("pekerjaan",Sequel.cariIsi("select pasien.pekerjaan from pasien where pasien.no_rkm_medis=?",TNoRM.getText()));
-                    param.put("noktp",Sequel.cariIsi("select pasien.no_ktp from pasien where pasien.no_rkm_medis=?",TNoRM.getText()));
+                    String[] datapasien3=Sequel.cariIsiArray("select pasien.pekerjaan,pasien.no_ktp,DATE_FORMAT(pasien.tgl_lahir,'%d-%m-%Y') from pasien where pasien.no_rkm_medis=?",3,TNoRM.getText());
+                    param.put("pekerjaan",datapasien3[0]);
+                    param.put("noktp",datapasien3[1]);
                     param.put("namapasien",TPasien.getText());
                     param.put("jkel",Jk.getText());
                     param.put("umur",Umur.getText());
-                    param.put("lahir",Sequel.cariIsi("select DATE_FORMAT(pasien.tgl_lahir,'%d-%m-%Y') from pasien where pasien.no_rkm_medis=? ",TNoRM.getText()));
+                    param.put("lahir",datapasien3[2]);
                     param.put("pengirim",NmPerujuk.getText());
                     param.put("tanggal",Tanggal.getSelectedItem());
                     param.put("penjab",NmDokterPj.getText());
@@ -1669,8 +1674,9 @@ public final class DlgPeriksaLaboratorium extends javax.swing.JDialog {
                         }
                     }else{
                         param.put("nopermintaan",noorder);
-                        param.put("tanggalpermintaan",Sequel.cariIsi("select DATE_FORMAT(permintaan_lab.tgl_permintaan,'%d-%m-%Y') from permintaan_lab where permintaan_lab.noorder=?",noorder));
-                        param.put("jampermintaan",Sequel.cariIsi("select permintaan_lab.jam_permintaan from permintaan_lab where permintaan_lab.noorder=?",noorder));
+                        String[] datapermintaanlab3=Sequel.cariIsiArray("select DATE_FORMAT(permintaan_lab.tgl_permintaan,'%d-%m-%Y'),permintaan_lab.jam_permintaan from permintaan_lab where permintaan_lab.noorder=?",2,noorder);
+                        param.put("tanggalpermintaan",datapermintaanlab3[0]);
+                        param.put("jampermintaan",datapermintaanlab3[1]);
                         pilihan = (String)JOptionPane.showInputDialog(null,"Silahkan pilih hasil pemeriksaan..!","Hasil Pemeriksaan",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Model 1","Model 2", "Model 3", "Model 4", "Model 5", "Model 6", "Model 7", "Model 8", "Model 9", "Model 10", "Model 11"},"Model 1");
                         switch (pilihan) {
                             case "Model 1":
@@ -1861,12 +1867,13 @@ public final class DlgPeriksaLaboratorium extends javax.swing.JDialog {
                     Map<String, Object> param = new HashMap<>();
                     param.put("noperiksa",TNoRw.getText());
                     param.put("norm",TNoRM.getText());
-                    param.put("pekerjaan",Sequel.cariIsi("select pasien.pekerjaan from pasien where pasien.no_rkm_medis=?",TNoRM.getText()));
-                    param.put("noktp",Sequel.cariIsi("select pasien.no_ktp from pasien where pasien.no_rkm_medis=?",TNoRM.getText()));
+                    String[] datapasien4=Sequel.cariIsiArray("select pasien.pekerjaan,pasien.no_ktp,DATE_FORMAT(pasien.tgl_lahir,'%d-%m-%Y') from pasien where pasien.no_rkm_medis=?",3,TNoRM.getText());
+                    param.put("pekerjaan",datapasien4[0]);
+                    param.put("noktp",datapasien4[1]);
                     param.put("namapasien",TPasien.getText());
                     param.put("jkel",Jk.getText());
                     param.put("umur",Umur.getText());
-                    param.put("lahir",Sequel.cariIsi("select DATE_FORMAT(pasien.tgl_lahir,'%d-%m-%Y') from pasien where pasien.no_rkm_medis=? ",TNoRM.getText()));
+                    param.put("lahir",datapasien4[2]);
                     param.put("pengirim",NmPerujuk.getText());
                     param.put("tanggal",Tanggal.getSelectedItem());
                     param.put("penjab",NmDokterPj.getText());
@@ -1984,8 +1991,9 @@ public final class DlgPeriksaLaboratorium extends javax.swing.JDialog {
                         }
                     }else{
                         param.put("nopermintaan",noorder);
-                        param.put("tanggalpermintaan",Sequel.cariIsi("select DATE_FORMAT(permintaan_lab.tgl_permintaan,'%d-%m-%Y') from permintaan_lab where permintaan_lab.noorder=?",noorder));
-                        param.put("jampermintaan",Sequel.cariIsi("select permintaan_lab.jam_permintaan from permintaan_lab where permintaan_lab.noorder=?",noorder));
+                        String[] datapermintaanlab4=Sequel.cariIsiArray("select DATE_FORMAT(permintaan_lab.tgl_permintaan,'%d-%m-%Y'),permintaan_lab.jam_permintaan from permintaan_lab where permintaan_lab.noorder=?",2,noorder);
+                        param.put("tanggalpermintaan",datapermintaanlab4[0]);
+                        param.put("jampermintaan",datapermintaanlab4[1]);
                         pilihan = (String)JOptionPane.showInputDialog(null,"Silahkan pilih hasil pemeriksaan..!","Hasil Pemeriksaan",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Model 1","Model 2", "Model 3", "Model 4", "Model 5", "Model 6", "Model 7", "Model 8", "Model 9", "Model 10", "Model 11"},"Model 1");
                         switch (pilihan) {
                             case "Model 1":
@@ -2101,12 +2109,13 @@ public final class DlgPeriksaLaboratorium extends javax.swing.JDialog {
                     Map<String, Object> param = new HashMap<>();
                     param.put("noperiksa",TNoRw.getText());
                     param.put("norm",TNoRM.getText());
-                    param.put("pekerjaan",Sequel.cariIsi("select pasien.pekerjaan from pasien where pasien.no_rkm_medis=?",TNoRM.getText()));
-                    param.put("noktp",Sequel.cariIsi("select pasien.no_ktp from pasien where pasien.no_rkm_medis=?",TNoRM.getText()));
+                    String[] datapasien5=Sequel.cariIsiArray("select pasien.pekerjaan,pasien.no_ktp,DATE_FORMAT(pasien.tgl_lahir,'%d-%m-%Y') from pasien where pasien.no_rkm_medis=?",3,TNoRM.getText());
+                    param.put("pekerjaan",datapasien5[0]);
+                    param.put("noktp",datapasien5[1]);
                     param.put("namapasien",TPasien.getText());
                     param.put("jkel",Jk.getText());
                     param.put("umur",Umur.getText());
-                    param.put("lahir",Sequel.cariIsi("select DATE_FORMAT(pasien.tgl_lahir,'%d-%m-%Y') from pasien where pasien.no_rkm_medis=? ",TNoRM.getText()));
+                    param.put("lahir",datapasien5[2]);
                     param.put("pengirim",NmPerujuk.getText());
                     param.put("tanggal",Tanggal.getSelectedItem());
                     param.put("penjab",NmDokterPj.getText());
@@ -2224,8 +2233,9 @@ public final class DlgPeriksaLaboratorium extends javax.swing.JDialog {
                         }
                     }else{
                         param.put("nopermintaan",noorder);
-                        param.put("tanggalpermintaan",Sequel.cariIsi("select DATE_FORMAT(permintaan_lab.tgl_permintaan,'%d-%m-%Y') from permintaan_lab where permintaan_lab.noorder=?",noorder));
-                        param.put("jampermintaan",Sequel.cariIsi("select permintaan_lab.jam_permintaan from permintaan_lab where permintaan_lab.noorder=?",noorder));
+                        String[] datapermintaanlab5=Sequel.cariIsiArray("select DATE_FORMAT(permintaan_lab.tgl_permintaan,'%d-%m-%Y'),permintaan_lab.jam_permintaan from permintaan_lab where permintaan_lab.noorder=?",2,noorder);
+                        param.put("tanggalpermintaan",datapermintaanlab5[0]);
+                        param.put("jampermintaan",datapermintaanlab5[1]);
                         pilihan = (String)JOptionPane.showInputDialog(null,"Silahkan pilih hasil pemeriksaan..!","Hasil Pemeriksaan",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Model 1","Model 2", "Model 3", "Model 4", "Model 5", "Model 6", "Model 7", "Model 8", "Model 9", "Model 10", "Model 11"},"Model 1");
                         switch (pilihan) {
                             case "Model 1":

@@ -34,6 +34,7 @@
     <meta name="robots" content="noindex,nofollow">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <title>Edukasi, Konfirmasi & Persetujuan</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon"/>
     <link href="css/login.css?v=<?=filemtime(__DIR__."/css/login.css");?>" rel="stylesheet" type="text/css" />
     <script type="text/javascript" src="conf/validator.js"></script>
     <script>

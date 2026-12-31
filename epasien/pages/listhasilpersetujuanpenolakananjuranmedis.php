@@ -77,7 +77,7 @@
                                 <h7>
                                     Menyatakan bahwa benar saya/pasien menolak <b>".$rsquerypersetujuan["nama_penolakan"]."</b>, dengan alasan <b>".$rsquerypersetujuan["alasan_penolakan"]."</b> serta sudah mendapatkan informasi mengenai resiko dari penolakan yang dilakukan yaitu <b>".$rsquerypersetujuan["informasi_risiko_penolakan"]."</b> dan tidak akan menuntut/menggugat pernyataaan ini dikemudian hari untuk alasan apapun.
                                     <br/><br/>
-                                    Demikian peryataan ini saya buat dengan sebenar-benarnya. Atas perhatiannya saya ucapkan terima kasih.
+                                    Demikian pernyataan ini saya buat dengan sebenar-benarnya. Atas perhatiannya saya ucapkan terima kasih.
                                 </h7>
                                 <br/>
                                 <br/>

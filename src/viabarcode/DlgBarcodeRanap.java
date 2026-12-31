@@ -1194,8 +1194,9 @@ public final class DlgBarcodeRanap extends javax.swing.JDialog {
     }
     
     public void setNoRm(String norwt) {
-        this.kd_pj=Sequel.cariIsi("select reg_periksa.kd_pj from reg_periksa where reg_periksa.no_rawat=?",norwt);
-        this.norm=Sequel.cariIsi("select reg_periksa.no_rkm_medis from reg_periksa where reg_periksa.no_rawat=?",norwt);
+        String[] dataregperiksa=Sequel.cariIsiArray("select reg_periksa.kd_pj,reg_periksa.no_rkm_medis,reg_periksa.kd_dokter from reg_periksa where reg_periksa.no_rawat=?",3,norwt);
+        this.kd_pj=dataregperiksa[0];
+        this.norm=dataregperiksa[1];
         this.kd_bangsal=Sequel.cariIsi(
                 "select bangsal.kd_bangsal from bangsal inner join kamar inner join kamar_inap "+
                 "on bangsal.kd_bangsal=kamar.kd_bangsal and kamar.kd_kamar=kamar_inap.kd_kamar "+
@@ -1203,7 +1204,7 @@ public final class DlgBarcodeRanap extends javax.swing.JDialog {
         this.kelas=Sequel.cariIsi(
                 "select kamar.kelas from kamar inner join kamar_inap on kamar.kd_kamar=kamar_inap.kd_kamar "+
                 "where kamar_inap.no_rawat=? and kamar_inap.stts_pulang='-' order by STR_TO_DATE(concat(kamar_inap.tgl_masuk,' ',kamar_inap.jam_masuk),'%Y-%m-%d %H:%i:%s') desc limit 1",norwt);
-        this.kd_dokter=Sequel.cariIsi("select reg_periksa.kd_dokter from reg_periksa where reg_periksa.no_rawat=?",norwt);
+        this.kd_dokter=dataregperiksa[2];
         lokasistok=Sequel.cariIsi("select set_depo_ranap.kd_depo from set_depo_ranap where set_depo_ranap.kd_bangsal=?",Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",this.kd_bangsal));
         if(lokasistok.equals("")){
             if(lokasidepoutama.getDepoDefault().equals("")){

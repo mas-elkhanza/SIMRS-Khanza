@@ -104,7 +104,7 @@
                         <b>B. Jumlah Tempat Tidur</b><br>
                         <table class="default" width="99%" border="0" align="center" cellpadding="3px" cellspacing="0px">
                         <?php
-                            $_sql="Select kamar.kelas,count(kamar.kelas) as jumlah from kamar group by kamar.kelas" ;  
+                            $_sql="Select kamar.kelas,count(kamar.kelas) as jumlah from kamar where kamar.statusdata='1' group by kamar.kelas" ;  
                             $hasil=bukaquery($_sql);
                             while ($data = mysqli_fetch_array ($hasil)){
                                 echo "<tr class='text-dark'>
@@ -202,7 +202,7 @@
                                 <td width="2%" valign="top">7.</td><td width="98%">Pengunjung diwajibkan untuk membuang sampah pada tempat yang telah disediakan oleh <?=$namars?></td>
                             </tr>
                             <tr class="text-dark">
-                                <td width="2%" valign="top">8.</td><td width="98%">Pasien, Penunggu Pasien dan Pengunjung dianjurkan untuk tidak membawa / menyimpan uang dalam jumlah yang besar, perhiasan dan barang berharga lainnya. <?=$namars?> tidak bertanggung jawab untuk segala kerusakan atau kehilangan yang teriadi diseluruh area <?=$namars?></td>
+                                <td width="2%" valign="top">8.</td><td width="98%">Pasien, Penunggu Pasien dan Pengunjung dianjurkan untuk tidak membawa / menyimpan uang dalam jumlah yang besar, perhiasan dan barang berharga lainnya. <?=$namars?> tidak bertanggung jawab untuk segala kerusakan atau kehilangan yang terjadi diseluruh area <?=$namars?></td>
                             </tr>
                             <tr class="text-dark">
                                 <td width="2%" valign="top">9.</td><td width="98%">Pengunjung dilarang merusak dan atau membawa pulang fasilitas atau peralatan milik <?=$namars?>. Segala jenis kerusakan yang timbul akibat dari kelalaian dan atau unsur kesengajaan yang mengakibatkan kerugian bagi pihak <?=$namars?> akan menjadi tanggung jawab pengunjung</td>
@@ -227,7 +227,7 @@
                                 <td width="2%" valign="top">1.</td><td width="98%">Pasien pulang harus atas sepengetahuan atau seijin dokter yang merawat</td>
                             </tr>
                             <tr class="text-dark">
-                                <td width="2%" valign="top">2.</td><td width="98%">Di luar kotentuan tersebut dinyatakan pulang atas permintaan sendiri, jika demikian pasien atau Keluarga pasien diminta untuk menandatangani formulir pulang atas permintaan sendiri</td>
+                                <td width="2%" valign="top">2.</td><td width="98%">Di luar ketentuan tersebut dinyatakan pulang atas permintaan sendiri, jika demikian pasien atau Keluarga pasien diminta untuk menandatangani formulir pulang atas permintaan sendiri</td>
                             </tr>
                             <tr class="text-dark">
                                 <td width="2%" valign="top">3.</td><td width="98%">Kartu tunggu pasien harap dikembalikan kepada petugas administrasi</td>
@@ -252,7 +252,7 @@
             <table class="default" width="99%" border="0" align="center" cellpadding="3px" cellspacing="0px">
                 <tr class="text-dark">
                     <td width="100%">
-                        A. Hak-hak Pasien yang dimaksud adalah hak-hak pasien sebagaimana yang diatur di dalam Undang-undang Nomor 44 Tahun 2009 tentang Rumah Sakit (Pasal 32 UU 44/2009), menebutkan bahwa setiap pasien mempunyai hak sebagai berikut :<br>
+                        A. Hak-hak Pasien yang dimaksud adalah hak-hak pasien sebagaimana yang diatur di dalam Undang-undang Nomor 44 Tahun 2009 tentang Rumah Sakit (Pasal 32 UU 44/2009), menyebutkan bahwa setiap pasien mempunyai hak sebagai berikut :<br>
                         <table class="default" width="99%" border="0" align="center" cellpadding="3px" cellspacing="0px">
                             <tr class="text-dark">
                                 <td width="2%" valign="top">1.</td><td width="98%">Memperoleh informasi mengenai tata tertib dan peraturan yang berlaku di Rumah Sakit;</td>
@@ -282,10 +282,10 @@
                                 <td width="2%" valign="top">9.</td><td width="98%">Mendapatkan privasi dan kerahasiaan penyakit yang diderita termasuk data-data medisnya (isi rekam medis);</td>
                             </tr>
                             <tr class="text-dark">
-                                <td width="2%" valign="top">10.</td><td width="98%">Mendapat informasi yang meliputi diagnosis dan tata cara tindakan medis, tujuan tindakan medis, alternarif tindakan, risiko dan komplikasi yang mungkin terjadi, dan prognosis terhadap tindakan yang dilakukan serta perkiraan biaya pengobatan/tindakan medis yang akan dilakukan terhadap dirinya;</td>
+                                <td width="2%" valign="top">10.</td><td width="98%">Mendapat informasi yang meliputi diagnosis dan tata cara tindakan medis, tujuan tindakan medis, alternatif tindakan, risiko dan komplikasi yang mungkin terjadi, dan prognosis terhadap tindakan yang dilakukan serta perkiraan biaya pengobatan/tindakan medis yang akan dilakukan terhadap dirinya;</td>
                             </tr>
                             <tr class="text-dark">
-                                <td width="2%" valign="top">11.</td><td width="98%">Memberikan persetujuan atau menolak sebagian atau seluruh tindakan yang akan diberikan ole tenaga kesehatan terhadap penyakit yang dideritanya setelah menerima dan memahami informasi mengenai tindakan tersebut secara lengkap dengan pengecualian yang diatur dalam ketentuan peraturan perundang-undangan;</td>
+                                <td width="2%" valign="top">11.</td><td width="98%">Memberikan persetujuan atau menolak sebagian atau seluruh tindakan yang akan diberikan oleh tenaga kesehatan terhadap penyakit yang dideritanya setelah menerima dan memahami informasi mengenai tindakan tersebut secara lengkap dengan pengecualian yang diatur dalam ketentuan peraturan perundang-undangan;</td>
                             </tr>
                             <tr class="text-dark">
                                 <td width="2%" valign="top">12.</td><td width="98%">Didampingi keluarganya dan atau penasehatnya dalam keadaan kritis atau menjelang kematian;</td>
@@ -303,7 +303,7 @@
                                 <td width="2%" valign="top">16.</td><td width="98%">Menolak pelayanan bimbingan rohani yang tidak sesuai dengan agama dan kepercayaan yang dianutnya;</td>
                             </tr>
                             <tr class="text-dark">
-                                <td width="2%" valign="top">17.</td><td width="98%">Menggugat dan/atau menuntut Rumah Sakit apabila Rumah Sakit diduga memberikan pelayanan yang tidak sesual dengan standar baik secara perdata ataupun pidana; dan</td>
+                                <td width="2%" valign="top">17.</td><td width="98%">Menggugat dan/atau menuntut Rumah Sakit apabila Rumah Sakit diduga memberikan pelayanan yang tidak sesuai dengan standar baik secara perdata ataupun pidana; dan</td>
                             </tr>
                             <tr class="text-dark">
                                 <td width="2%" valign="top">18.</td><td width="98%">Mengeluhkan pelayanan Rumah Sakit yang tidak sesuai dengan standar pelayanan melalui media cetak dan elektronik sesuai dengan ketentuan peraturan perundang-undangan.</td>
@@ -345,13 +345,13 @@
                     <td width="2%" valign="top">2.</td><td width="98%">Saya memberikan kuasa kepada setiap pemberi pelayanan kesehatan yang merawat saya untuk memeriksa dan atau memberitahukan informasi mengenai kesehatan saya kepada pemberi pelayanan kesehatan lainnya yang turut merawat saya selama di <?=$namars?>.</td>
                 </tr>
                 <tr class="text-dark">
-                    <td width="2%" valign="top">3.</td><td width="98%">Saya mengerti bahwa tidak diperbolehkan untuk membawa benda tajam, barang-barang berharga selama mendapatkan pelayanan kesehatan di <?=$namars?> dan saya memahami bahwa <?=$namars?>s tidak bertanggungjawab terhadap segala bentuk kehilangan, kerusakan dan pencurian terhadap barang-barang milik saya dan secara pribadi bertanggungjawab atas barang-barang yang saya miliki.</td>
+                    <td width="2%" valign="top">3.</td><td width="98%">Saya mengerti bahwa tidak diperbolehkan untuk membawa benda tajam, barang-barang berharga selama mendapatkan pelayanan kesehatan di <?=$namars?> dan saya memahami bahwa <?=$namars?> tidak bertanggungjawab terhadap segala bentuk kehilangan, kerusakan dan pencurian terhadap barang-barang milik saya dan secara pribadi bertanggungjawab atas barang-barang yang saya miliki.</td>
                 </tr>
                 <tr class="text-dark">
-                    <td width="2%" valign="top">4.</td><td width="98%">Saya mengerti dan memahami bahwa segala kerusakan fasilitas <?=$namars?> yang diakibatkan oleh kelalaian pasien atau penunggu pasien dapat dikenakan sanksi sesuai dengan peraturan yang berlaku di <?=$namars?> dan saya bersedia untuk menerima sanksi tersebut tapa paksaan dari pihak manapun.</td>
+                    <td width="2%" valign="top">4.</td><td width="98%">Saya mengerti dan memahami bahwa segala kerusakan fasilitas <?=$namars?> yang diakibatkan oleh kelalaian pasien atau penunggu pasien dapat dikenakan sanksi sesuai dengan peraturan yang berlaku di <?=$namars?> dan saya bersedia untuk menerima sanksi tersebut tanpa paksaan dari pihak manapun.</td>
                 </tr>
                 <tr class="text-dark">
-                    <td width="2%" valign="top">5.</td><td width="98%">Saya mengerti dan memahami bahwa saya, keluarga atau pihak lainnya tidak diperbolehkan untuk mendokumentasikan dalam bentuk apapun (foto, rekaman video, dan lain-lain) terhadap seluruh proses pelayanan kesehatan yang saya atau keluarga sayajalani di <?=$namars?> tanpa seizin dari pihak <?=$namars?>.</td>
+                    <td width="2%" valign="top">5.</td><td width="98%">Saya mengerti dan memahami bahwa saya, keluarga atau pihak lainnya tidak diperbolehkan untuk mendokumentasikan dalam bentuk apapun (foto, rekaman video, dan lain-lain) terhadap seluruh proses pelayanan kesehatan yang saya atau keluarga saya jalani di <?=$namars?> tanpa seizin dari pihak <?=$namars?>.</td>
                 </tr>
                 <tr class="text-dark">
                     <td width="2%" valign="top">6.</td><td width="98%">Saya telah menerima informasi tentang peraturan yang diberlakukan oleh <?=$namars?> dan saya beserta keluarga bersedia untuk mematuhi jam berkunjung pasien sesuai dengan peraturan rumah sakit dan anggota keluarga saya yang menunggu saya bersedia untuk memakai tanda pengenal khusus penunggu pasien.</td>
@@ -363,7 +363,7 @@
                     <td width="2%" valign="top">8.</td><td width="98%">Saya memberikan persetujuan dan kuasa kepada <?=$namars?> untuk memberikan informasi tentang diagnosis, hasil pelayanan kesehatan dan pengobatan kepada <select name="pengobatan_kepada" class="text-dark"><option value='Suami'>Suami</option><option value='Istri'>Istri</option><option value='Anak'>Anak</option><option value='Ayah'>Ayah</option><option value='Ibu'>Ibu</option><option value='Saudara'>Saudara</option><option value='Keponakan'>Keponakan</option><option value='Adik'>Adik</option><option value='Kakak'>Kakak</option><option value='Orang Tua'>Orang Tua</option><option value='Diri Sendiri'>Diri Sendiri</option></select></td>
                 </tr>
                 <tr class="text-dark">
-                    <td width="2%" valign="top">9.</td><td width="98%">Saya menyatakan bahwa say telah menerima infiormasi tentang adanya tatacara mengajukan keluhan terhadap pelayanan kesehatan terhadap diri say dan say setuju untuk mengikuti tata cara mengajukan keluhan tersebut sesuai dengan prosedur yang ada di <?=$namars?>.</td>
+                    <td width="2%" valign="top">9.</td><td width="98%">Saya menyatakan bahwa saya telah menerima informasi tentang adanya tatacara mengajukan keluhan terhadap pelayanan kesehatan terhadap diri saya dan saya setuju untuk mengikuti tata cara mengajukan keluhan tersebut sesuai dengan prosedur yang ada di <?=$namars?>.</td>
                 </tr>
                 <tr class="text-dark">
                     <td width="2%" valign="top">10.</td><td width="98%">Melalui dokumen ini saya sampaikan bahwa saya atau keluarga saya memiliki nilai kepercayaan dalam pengobatan atau perawatan yang antara lain adalah <input name="nilai_kepercayaan" type="text" id="TxtIsi1" size="40" maxlength="50" pattern="[a-zA-Z0-9, ./@_-]{1,50}" title=" a-zA-Z0-9, ./@_- (Maksimal 50 karakter)" autocomplete="off"><span id="MsgIsi1" style="color:#CC0000; font-size:10px;"></span></td>

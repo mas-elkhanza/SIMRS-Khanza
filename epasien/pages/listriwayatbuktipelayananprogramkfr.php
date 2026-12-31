@@ -16,7 +16,7 @@
                             <tr>
                                 <th width="15%"><center>Tanggal</center></th>
                                 <th width="17%"><center>No.Rawat</center></th>
-                                <th width="35%"><center>Pogram</center></th>
+                                <th width="35%"><center>Program</center></th>
                                 <th width="23%"><center>Pemberi Pelayanan</center></th>
                                 <th width="10%"><center>Detail</center></th>
                             </tr>

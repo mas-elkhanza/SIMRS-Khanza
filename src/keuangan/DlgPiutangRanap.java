@@ -1334,11 +1334,12 @@ private void BtnCari1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
 
                             ekses=rs.getDouble("uangmuka");
                             ttlekses=ttlekses+ekses;
-                            dibayar=Sequel.cariIsiAngka("select sum(bayar_piutang.besar_cicilan) from bayar_piutang where bayar_piutang.no_rawat=?",rs.getString("no_rawat"));
+                            double[] databayarpiutang=Sequel.cariIsiAngkaArray("select sum(bayar_piutang.besar_cicilan),sum(bayar_piutang.diskon_piutang),sum(bayar_piutang.tidak_terbayar) from bayar_piutang where bayar_piutang.no_rawat=?",3,rs.getString("no_rawat"));
+                            dibayar=databayarpiutang[0];
                             ttldibayar=ttldibayar+dibayar;
-                            diskon=Sequel.cariIsiAngka("select sum(bayar_piutang.diskon_piutang) from bayar_piutang where bayar_piutang.no_rawat=?",rs.getString("no_rawat"));
+                            diskon=databayarpiutang[1];
                             ttldiskon=ttldiskon+diskon;
-                            tidakdibayar=Sequel.cariIsiAngka("select sum(bayar_piutang.tidak_terbayar) from bayar_piutang where bayar_piutang.no_rawat=?",rs.getString("no_rawat"));
+                            tidakdibayar=databayarpiutang[2];
                             ttltidakdibayar=ttltidakdibayar+tidakdibayar;
                             sisa=rs.getDouble("totalpiutang")-ekses-dibayar-diskon-tidakdibayar;
                             ttlsisa=ttlsisa+sisa;
