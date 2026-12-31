@@ -1465,12 +1465,12 @@ public final class validasi {
     }
     
     public String MaxTeks(String original,int max){
-        if(original.length()>=max){
-            s=original.substring(0,(max-1));
+        if(original.length()>max){
+            s=original.substring(0,max);
         }else{
             s=original;
         }
-        return original;
+        return s;
     }
     
     public void SetTgl(JDateTimePicker dtp,String tgl){            
