@@ -126,7 +126,7 @@
                                     }
                                 }
 
-                                $jumlah = $laborat+$radiologi+$operasi+$obat+$tindakan+$tambahan+$potongan+$kamar+$registrasi+$harian+$returObat+$resepPulang;
+                                $jumlah = $laborat+$radiologi+$operasi+$obat+$tindakan+$tambahan-$potongan+$kamar+$registrasi+$harian+$returObat+$resepPulang;
 
                                 $diag           = $rsPBR["kd_penyakit"];
                                 $perkiraanTarif = (float)$rsPBR["tarif"];

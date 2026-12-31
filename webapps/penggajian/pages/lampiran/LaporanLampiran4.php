@@ -34,6 +34,10 @@
      $semuanya=0;
      $cari    = isset($_GET['iyem'])?trim($_GET['iyem']):NULL;
      $cari    = json_decode(encrypt_decrypt($cari,"d"),true);
+     if((!isset($cari["usere"]))||($cari["usere"]!==USERHYBRIDWEB)||(!cekPassHybrid(isset($cari["passwordte"])?$cari["passwordte"]:""))){
+         exit(header("Location:../index.php"));
+     }
+     $keyword = validTeks(isset($cari["keyword"])?$cari["keyword"]:"");
      $_sql2   = "SELECT normal-$jumlahlibur,jmlhr,normal FROM set_tahun";
      $hasil2  = bukaquery($_sql2);
      $baris2  = mysqli_fetch_row($hasil2);
@@ -92,432 +96,422 @@
          $datatnjbulanan[$barisprefetch["idpegawai"]][] = $barisprefetch;
      }
      while($barisbid = mysqli_fetch_array($hasilcaribid)) {
-        $keyword = "";
-        if (isset($cari["usere"])) {
-            if(($cari["usere"]===USERHYBRIDWEB)&&cekPassHybrid($cari["passwordte"])){
-                $keyword = validTeks(isset($cari["keyword"])?$cari["keyword"]:"");
-                $_sql = "select pegawai.id,pegawai.nik,pegawai.nama,pegawai.jbtn,pegawai.pendidikan,pegawai.mulai_kerja,pegawai.wajibmasuk,departemen.nama as departemen,
-                        kelompok_jabatan.indek as indekkelompok,resiko_kerja.indek as indekresiko,emergency_index.indek as indekemergency,jnj_jabatan.nama as jnj_jabatan,
-                        jnj_jabatan.indek as indekjabatan,jnj_jabatan.tnj,pegawai.indexins,CONCAT(FLOOR(PERIOD_DIFF(DATE_FORMAT('$tahun-$bulan-$hari', '%Y%m'),
-                        DATE_FORMAT(mulai_kerja, '%Y%m'))/12), ' Tahun ',MOD(PERIOD_DIFF(DATE_FORMAT('$tahun-$bulan-$hari', '%Y%m'), DATE_FORMAT(mulai_kerja, '%Y%m')),12), ' Bulan ') as lama,
-                        pendidikan.indek as index_pendidikan,(To_days('$tahun-$bulan-$hari')-to_days(mulai_kerja))/365 as masker,stts_kerja.indek as index_status,
-                        pegawai.indek as index_struktural,pegawai.pengurang,pegawai.mulai_kontrak,CONCAT(FLOOR(PERIOD_DIFF(DATE_FORMAT('$tahun-$bulan-$hari', '%Y%m'),DATE_FORMAT(mulai_kontrak, '%Y%m'))/12), ' Tahun ',MOD(PERIOD_DIFF(DATE_FORMAT('$tahun-$bulan-$hari', '%Y%m'), DATE_FORMAT(mulai_kontrak, '%Y%m')),12), ' Bulan ') as lamakontrak,
-                        (To_days('$tahun-$bulan-$hari')-to_days(mulai_kontrak))/365 as maskon, pegawai.cuti_diambil,pegawai.dankes,
-                        (select (pembagian_akte.persen/100)*set_akte.bagian_kry from pembagian_akte,set_akte where pembagian_akte.id=pegawai.id and set_akte.tahun='".$tahun."' and set_akte.bulan='".$bulanindex."') as rk_akte,
-                        (select sum(ketidakhadiran.jml) from ketidakhadiran where ketidakhadiran.id=pegawai.id and ketidakhadiran.tgl like '%".$tahun."-".$bulan."%' and ketidakhadiran.jns='A') as rk_alpa,
-                        (select sum(ketidakhadiran.jml) from ketidakhadiran where ketidakhadiran.id=pegawai.id and ketidakhadiran.tgl like '%".$tahun."-".$bulan."%' and ketidakhadiran.jns='C') as rk_cuti,
-                        (select sum(pengajuan_cuti.jumlah) from pengajuan_cuti where pengajuan_cuti.tanggal_awal like '%".$tahun."-".$bulan."%' and pengajuan_cuti.status='Disetujui' and pengajuan_cuti.nik=pegawai.nik) as rk_cutiaju,
-                        (select evaluasi_kinerja.indek from evaluasi_kinerja inner join evaluasi_kinerja_pegawai on evaluasi_kinerja_pegawai.kode_evaluasi=evaluasi_kinerja.kode_evaluasi where evaluasi_kinerja_pegawai.id=pegawai.id order by evaluasi_kinerja_pegawai.tahun desc,evaluasi_kinerja_pegawai.bulan desc limit 1) as rk_evaluasi,
-                        (select count(rekap_presensi.id) from rekap_presensi where rekap_presensi.id=pegawai.id and rekap_presensi.jam_datang like '%".$tahun."-".$bulan."%') as rk_hadir,
-                        (select sum(ketidakhadiran.jml) from ketidakhadiran where ketidakhadiran.id=pegawai.id and ketidakhadiran.tgl like '%".$tahun."-".$bulan."%' and ketidakhadiran.jns='I') as rk_izin,
-                        (select sum(jasa_lain.bsr_jasa) from jasa_lain where jasa_lain.id=pegawai.id and jasa_lain.thn='".$tahun."' and jasa_lain.bln='".$bulanindex."') as rk_jasalain,
-                        (select sum(jgmlm.jml) from jgmlm where jgmlm.id=pegawai.id and jgmlm.tgl like '%".$tahun."-".$bulan."%') as rk_jgmlm,
-                        (select sum(tindakan.jm) from tindakan where tindakan.id=pegawai.id and tindakan.tgl like '%".$tahun."-".$bulan."%') as rk_jm,
-                        (select kasift.id from kasift where kasift.id=pegawai.id) as rk_ksid,
-                        (select kasift.jmlks from kasift where kasift.id=pegawai.id) as rk_ksjml,
-                        (select kasift.bsr from kasift where kasift.id=pegawai.id) as rk_ksbsr,
-                        (select sum(presensi.lembur) from presensi where presensi.id=pegawai.id and presensi.tgl like '%".$tahun."-".$bulan."%' and presensi.jns='HB') as rk_lemburhb,
-                        (select sum(presensi.lembur) from presensi where presensi.id=pegawai.id and presensi.tgl like '%".$tahun."-".$bulan."%' and presensi.jns='HR') as rk_lemburhr,
-                        (select pencapaian_kinerja.indek from pencapaian_kinerja inner join pencapaian_kinerja_pegawai on pencapaian_kinerja_pegawai.kode_pencapaian=pencapaian_kinerja.kode_pencapaian where pencapaian_kinerja_pegawai.id=pegawai.id order by pencapaian_kinerja_pegawai.tahun desc,pencapaian_kinerja_pegawai.bulan desc limit 1) as rk_pencapaian,
-                        (select potongan.jamsostek from potongan where potongan.id=pegawai.id and potongan.tahun='".$tahun."' and potongan.bulan='".$bulanindex."') as rk_ptjamsostek,
-                        (select potongan.dansos from potongan where potongan.id=pegawai.id and potongan.tahun='".$tahun."' and potongan.bulan='".$bulanindex."') as rk_ptdansos,
-                        (select potongan.simwajib from potongan where potongan.id=pegawai.id and potongan.tahun='".$tahun."' and potongan.bulan='".$bulanindex."') as rk_ptsimwajib,
-                        (select potongan.angkop from potongan where potongan.id=pegawai.id and potongan.tahun='".$tahun."' and potongan.bulan='".$bulanindex."') as rk_ptangkop,
-                        (select potongan.angla from potongan where potongan.id=pegawai.id and potongan.tahun='".$tahun."' and potongan.bulan='".$bulanindex."') as rk_ptangla,
-                        (select potongan.telpri from potongan where potongan.id=pegawai.id and potongan.tahun='".$tahun."' and potongan.bulan='".$bulanindex."') as rk_pttelpri,
-                        (select potongan.pajak from potongan where potongan.id=pegawai.id and potongan.tahun='".$tahun."' and potongan.bulan='".$bulanindex."') as rk_ptpajak,
-                        (select potongan.pribadi from potongan where potongan.id=pegawai.id and potongan.tahun='".$tahun."' and potongan.bulan='".$bulanindex."') as rk_ptpribadi,
-                        (select potongan.lain from potongan where potongan.id=pegawai.id and potongan.tahun='".$tahun."' and potongan.bulan='".$bulanindex."') as rk_ptlain,
-                        (select potongan.bpjs from potongan where potongan.id=pegawai.id and potongan.tahun='".$tahun."' and potongan.bulan='".$bulanindex."') as rk_ptbpjs,
-                        (select (pembagian_resume.persen/100)*set_resume.pendapatan_resume from pembagian_resume,set_resume where pembagian_resume.id=pegawai.id and set_resume.tahun='".$tahun."' and set_resume.bulan='".$bulanindex."') as rk_resume,
-                        (select sum(ketidakhadiran.jml) from ketidakhadiran where ketidakhadiran.id=pegawai.id and ketidakhadiran.tgl like '%".$tahun."-".$bulan."%' and ketidakhadiran.jns='S') as rk_sakit,
-                        (select sum(tambahjaga.jml) from tambahjaga where tambahjaga.id=pegawai.id and tambahjaga.tgl like '%".$tahun."-".$bulan."%') as rk_tambahjaga,
-                        (select (pembagian_tuslah.persen/100)*set_tuslah.pendapatan_tuslah from pembagian_tuslah,set_tuslah where pembagian_tuslah.id=pegawai.id and set_tuslah.tahun='".$tahun."' and set_tuslah.bulan='".$bulanindex."') as rk_tuslah
-                        from pegawai inner join pendidikan inner join stts_kerja inner join kelompok_jabatan inner join resiko_kerja inner join emergency_index
-                        inner join jnj_jabatan inner join departemen on pegawai.departemen=departemen.dep_id and pegawai.pendidikan=pendidikan.tingkat and pegawai.stts_kerja=stts_kerja.stts and pegawai.jnj_jabatan=jnj_jabatan.kode
-                        and pegawai.kode_kelompok=kelompok_jabatan.kode_kelompok and pegawai.kode_resiko=resiko_kerja.kode_resiko and pegawai.kode_emergency=emergency_index.kode_emergency
-                        where pegawai.stts_aktif='AKTIF' and pegawai.bidang='".$barisbid[0]."' and (pegawai.nik like '%".$keyword."%' or pegawai.nama like '%".$keyword."%'
-                        or pegawai.jbtn like '%".$keyword."%' or pegawai.pendidikan like '%".$keyword."%'
-                        or jnj_jabatan.nama like '%".$keyword."%' or departemen.nama like '%".$keyword."%') order by pegawai.id ASC ";
-                $hasil=bukaquery($_sql);
+        $_sql = "select pegawai.id,pegawai.nik,pegawai.nama,pegawai.jbtn,pegawai.pendidikan,pegawai.mulai_kerja,pegawai.wajibmasuk,departemen.nama as departemen,
+                kelompok_jabatan.indek as indekkelompok,resiko_kerja.indek as indekresiko,emergency_index.indek as indekemergency,jnj_jabatan.nama as jnj_jabatan,
+                jnj_jabatan.indek as indekjabatan,jnj_jabatan.tnj,pegawai.indexins,CONCAT(FLOOR(PERIOD_DIFF(DATE_FORMAT('$tahun-$bulan-$hari', '%Y%m'),
+                DATE_FORMAT(mulai_kerja, '%Y%m'))/12), ' Tahun ',MOD(PERIOD_DIFF(DATE_FORMAT('$tahun-$bulan-$hari', '%Y%m'), DATE_FORMAT(mulai_kerja, '%Y%m')),12), ' Bulan ') as lama,
+                pendidikan.indek as index_pendidikan,(To_days('$tahun-$bulan-$hari')-to_days(mulai_kerja))/365 as masker,stts_kerja.indek as index_status,
+                pegawai.indek as index_struktural,pegawai.pengurang,pegawai.mulai_kontrak,CONCAT(FLOOR(PERIOD_DIFF(DATE_FORMAT('$tahun-$bulan-$hari', '%Y%m'),DATE_FORMAT(mulai_kontrak, '%Y%m'))/12), ' Tahun ',MOD(PERIOD_DIFF(DATE_FORMAT('$tahun-$bulan-$hari', '%Y%m'), DATE_FORMAT(mulai_kontrak, '%Y%m')),12), ' Bulan ') as lamakontrak,
+                (To_days('$tahun-$bulan-$hari')-to_days(mulai_kontrak))/365 as maskon, pegawai.cuti_diambil,pegawai.dankes,
+                (select (pembagian_akte.persen/100)*set_akte.bagian_kry from pembagian_akte,set_akte where pembagian_akte.id=pegawai.id and set_akte.tahun='".$tahun."' and set_akte.bulan='".$bulanindex."') as rk_akte,
+                (select sum(ketidakhadiran.jml) from ketidakhadiran where ketidakhadiran.id=pegawai.id and ketidakhadiran.tgl like '%".$tahun."-".$bulan."%' and ketidakhadiran.jns='A') as rk_alpa,
+                (select sum(ketidakhadiran.jml) from ketidakhadiran where ketidakhadiran.id=pegawai.id and ketidakhadiran.tgl like '%".$tahun."-".$bulan."%' and ketidakhadiran.jns='C') as rk_cuti,
+                (select sum(pengajuan_cuti.jumlah) from pengajuan_cuti where pengajuan_cuti.tanggal_awal like '%".$tahun."-".$bulan."%' and pengajuan_cuti.status='Disetujui' and pengajuan_cuti.nik=pegawai.nik) as rk_cutiaju,
+                (select evaluasi_kinerja.indek from evaluasi_kinerja inner join evaluasi_kinerja_pegawai on evaluasi_kinerja_pegawai.kode_evaluasi=evaluasi_kinerja.kode_evaluasi where evaluasi_kinerja_pegawai.id=pegawai.id order by evaluasi_kinerja_pegawai.tahun desc,evaluasi_kinerja_pegawai.bulan desc limit 1) as rk_evaluasi,
+                (select count(rekap_presensi.id) from rekap_presensi where rekap_presensi.id=pegawai.id and rekap_presensi.jam_datang like '%".$tahun."-".$bulan."%') as rk_hadir,
+                (select sum(ketidakhadiran.jml) from ketidakhadiran where ketidakhadiran.id=pegawai.id and ketidakhadiran.tgl like '%".$tahun."-".$bulan."%' and ketidakhadiran.jns='I') as rk_izin,
+                (select sum(jasa_lain.bsr_jasa) from jasa_lain where jasa_lain.id=pegawai.id and jasa_lain.thn='".$tahun."' and jasa_lain.bln='".$bulanindex."') as rk_jasalain,
+                (select sum(jgmlm.jml) from jgmlm where jgmlm.id=pegawai.id and jgmlm.tgl like '%".$tahun."-".$bulan."%') as rk_jgmlm,
+                (select sum(tindakan.jm) from tindakan where tindakan.id=pegawai.id and tindakan.tgl like '%".$tahun."-".$bulan."%') as rk_jm,
+                (select kasift.id from kasift where kasift.id=pegawai.id) as rk_ksid,
+                (select kasift.jmlks from kasift where kasift.id=pegawai.id) as rk_ksjml,
+                (select kasift.bsr from kasift where kasift.id=pegawai.id) as rk_ksbsr,
+                (select sum(presensi.lembur) from presensi where presensi.id=pegawai.id and presensi.tgl like '%".$tahun."-".$bulan."%' and presensi.jns='HB') as rk_lemburhb,
+                (select sum(presensi.lembur) from presensi where presensi.id=pegawai.id and presensi.tgl like '%".$tahun."-".$bulan."%' and presensi.jns='HR') as rk_lemburhr,
+                (select pencapaian_kinerja.indek from pencapaian_kinerja inner join pencapaian_kinerja_pegawai on pencapaian_kinerja_pegawai.kode_pencapaian=pencapaian_kinerja.kode_pencapaian where pencapaian_kinerja_pegawai.id=pegawai.id order by pencapaian_kinerja_pegawai.tahun desc,pencapaian_kinerja_pegawai.bulan desc limit 1) as rk_pencapaian,
+                (select potongan.jamsostek from potongan where potongan.id=pegawai.id and potongan.tahun='".$tahun."' and potongan.bulan='".$bulanindex."') as rk_ptjamsostek,
+                (select potongan.dansos from potongan where potongan.id=pegawai.id and potongan.tahun='".$tahun."' and potongan.bulan='".$bulanindex."') as rk_ptdansos,
+                (select potongan.simwajib from potongan where potongan.id=pegawai.id and potongan.tahun='".$tahun."' and potongan.bulan='".$bulanindex."') as rk_ptsimwajib,
+                (select potongan.angkop from potongan where potongan.id=pegawai.id and potongan.tahun='".$tahun."' and potongan.bulan='".$bulanindex."') as rk_ptangkop,
+                (select potongan.angla from potongan where potongan.id=pegawai.id and potongan.tahun='".$tahun."' and potongan.bulan='".$bulanindex."') as rk_ptangla,
+                (select potongan.telpri from potongan where potongan.id=pegawai.id and potongan.tahun='".$tahun."' and potongan.bulan='".$bulanindex."') as rk_pttelpri,
+                (select potongan.pajak from potongan where potongan.id=pegawai.id and potongan.tahun='".$tahun."' and potongan.bulan='".$bulanindex."') as rk_ptpajak,
+                (select potongan.pribadi from potongan where potongan.id=pegawai.id and potongan.tahun='".$tahun."' and potongan.bulan='".$bulanindex."') as rk_ptpribadi,
+                (select potongan.lain from potongan where potongan.id=pegawai.id and potongan.tahun='".$tahun."' and potongan.bulan='".$bulanindex."') as rk_ptlain,
+                (select potongan.bpjs from potongan where potongan.id=pegawai.id and potongan.tahun='".$tahun."' and potongan.bulan='".$bulanindex."') as rk_ptbpjs,
+                (select (pembagian_resume.persen/100)*set_resume.pendapatan_resume from pembagian_resume,set_resume where pembagian_resume.id=pegawai.id and set_resume.tahun='".$tahun."' and set_resume.bulan='".$bulanindex."') as rk_resume,
+                (select sum(ketidakhadiran.jml) from ketidakhadiran where ketidakhadiran.id=pegawai.id and ketidakhadiran.tgl like '%".$tahun."-".$bulan."%' and ketidakhadiran.jns='S') as rk_sakit,
+                (select sum(tambahjaga.jml) from tambahjaga where tambahjaga.id=pegawai.id and tambahjaga.tgl like '%".$tahun."-".$bulan."%') as rk_tambahjaga,
+                (select (pembagian_tuslah.persen/100)*set_tuslah.pendapatan_tuslah from pembagian_tuslah,set_tuslah where pembagian_tuslah.id=pegawai.id and set_tuslah.tahun='".$tahun."' and set_tuslah.bulan='".$bulanindex."') as rk_tuslah
+                from pegawai inner join pendidikan inner join stts_kerja inner join kelompok_jabatan inner join resiko_kerja inner join emergency_index
+                inner join jnj_jabatan inner join departemen on pegawai.departemen=departemen.dep_id and pegawai.pendidikan=pendidikan.tingkat and pegawai.stts_kerja=stts_kerja.stts and pegawai.jnj_jabatan=jnj_jabatan.kode
+                and pegawai.kode_kelompok=kelompok_jabatan.kode_kelompok and pegawai.kode_resiko=resiko_kerja.kode_resiko and pegawai.kode_emergency=emergency_index.kode_emergency
+                where pegawai.stts_aktif='AKTIF' and pegawai.bidang='".$barisbid[0]."' and (pegawai.nik like '%".$keyword."%' or pegawai.nama like '%".$keyword."%'
+                or pegawai.jbtn like '%".$keyword."%' or pegawai.pendidikan like '%".$keyword."%'
+                or jnj_jabatan.nama like '%".$keyword."%' or departemen.nama like '%".$keyword."%') order by pegawai.id ASC ";
+        $hasil=bukaquery($_sql);
 
-                        $ttlgapok=0;
-                        $ttltnjjbtn=0;
-                        $ttltnjtnj=0;
-                        $ttltmbhjgmlm=0;
-                        $ttltmbahanjg=0;
-                        $ttltnjhadir=0;
-                        $ttljmlgaji=0;
-                        $ttllemburhb=0;
-                        $ttllemburhr=0;
-                        $ttltotal=0;
-                        $ttlindexjaga=0;
-                        $ttlttlinsentif=0;
-                        $ttljm=0;
-                        $ttljmltmb=0;
-                        $ttlttlgaji=0;
-                        $ttljamsostek=0;
-                        $ttlbpjs=0;
-                        $ttldansos=0;
-                        $ttlsimwajib=0;
-                        $ttlangkop=0;
-                        $ttlangla=0;
-                        $ttltelpri=0;
-                        $ttlpajak=0;
-                        $ttlpribadi=0;
-                        $ttllain=0;
-                        $ttlttlditerima=0;
-                        $ttljasalain=0;
+                $ttlgapok=0;
+                $ttltnjjbtn=0;
+                $ttltnjtnj=0;
+                $ttltmbhjgmlm=0;
+                $ttltmbahanjg=0;
+                $ttltnjhadir=0;
+                $ttljmlgaji=0;
+                $ttllemburhb=0;
+                $ttllemburhr=0;
+                $ttltotal=0;
+                $ttlindexjaga=0;
+                $ttlttlinsentif=0;
+                $ttljm=0;
+                $ttljmltmb=0;
+                $ttlttlgaji=0;
+                $ttljamsostek=0;
+                $ttlbpjs=0;
+                $ttldansos=0;
+                $ttlsimwajib=0;
+                $ttlangkop=0;
+                $ttlangla=0;
+                $ttltelpri=0;
+                $ttlpajak=0;
+                $ttlpribadi=0;
+                $ttllain=0;
+                $ttlttlditerima=0;
+                $ttljasalain=0;
 
-                if(mysqli_num_rows($hasil)!=0) {
-                    echo "&nbsp;&nbsp;&nbsp;<b><font color='999999'>Bagian/Bidang : $barisbid[0]</font></b>
-                            <table width='1880px' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
-                            <tr class='head'>
-                                 <td width='80px'><div align='center'>NIP</div></td>
-                                 <td width='250px'><div align='center'>Nama</div></td>
-                                 <td width='90px'><div align='center'>Bidang</div></td>
-                                 <td width='60px'><div align='center'>BPD</div></td>
-                                 <td width='100px'><div align='center'><font color='green'>Total Gaji</div></td>
-                                 <td width='870px'><div align='center'>Potongan Gaji</div></td>
-                                 <td width='100px'><div align='center'><font color='green'>Total Gaji Diterima</div></td>
-                            </tr>";
-                            while($baris = mysqli_fetch_array($hasil)) {
-                                $_sqlgp    = "SELECT `gapok1`, `kenaikan`, `maksimal`
-                                  from pendidikan  where tingkat='".$baris["pendidikan"]."' ";
-                                  $barisgp = getBarisCache($_sqlgp);
-                                  $gapokgp    = 0;
-                                  @$gapok1    = $barisgp["gapok1"];
-                                  @$kenaikan  = $barisgp["kenaikan"];
-                                  @$maksimal  = $barisgp["maksimal"];
+        if(mysqli_num_rows($hasil)!=0) {
+            echo "&nbsp;&nbsp;&nbsp;<b><font color='999999'>Bagian/Bidang : $barisbid[0]</font></b>
+                    <table width='1880px' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
+                    <tr class='head'>
+                         <td width='80px'><div align='center'>NIP</div></td>
+                         <td width='250px'><div align='center'>Nama</div></td>
+                         <td width='90px'><div align='center'>Bidang</div></td>
+                         <td width='60px'><div align='center'>BPD</div></td>
+                         <td width='100px'><div align='center'><font color='green'>Total Gaji</div></td>
+                         <td width='870px'><div align='center'>Potongan Gaji</div></td>
+                         <td width='100px'><div align='center'><font color='green'>Total Gaji Diterima</div></td>
+                    </tr>";
+                    while($baris = mysqli_fetch_array($hasil)) {
+                        $_sqlgp    = "SELECT `gapok1`, `kenaikan`, `maksimal`
+                          from pendidikan  where tingkat='".$baris["pendidikan"]."' ";
+                          $barisgp = getBarisCache($_sqlgp);
+                          $gapokgp    = 0;
+                          @$gapok1    = $barisgp["gapok1"];
+                          @$kenaikan  = $barisgp["kenaikan"];
+                          @$maksimal  = $barisgp["maksimal"];
 
-                                  if($baris["maskon"]<$maksimal){
-                                     $gapokgp=$gapok1+($kenaikan*round($baris["maskon"]));
-                                  }elseif($baris["maskon"]>=$maksimal){
-                                     $gapokgp=$gapok1+($kenaikan*$maksimal);
-                                  }
+                          if($baris["maskon"]<$maksimal){
+                             $gapokgp=$gapok1+($kenaikan*round($baris["maskon"]));
+                          }elseif($baris["maskon"]>=$maksimal){
+                             $gapokgp=$gapok1+($kenaikan*$maksimal);
+                          }
 
-                                  $masa_kerja=0;
-                                  $masker    =validangka($baris["masker"]);
-                                    if($masker<1){
-                                        $masa_kerja=0;
-                                    }else if(($masker>=1)&&($masker<2)){
-                                        $masa_kerja=2;
-                                    }else if(($masker>=2)&&($masker<3)){
-                                        $masa_kerja=4;
-                                    }else if(($masker>=3)&&($masker<4)){
-                                        $masa_kerja=6;
-                                    }else if(($masker>=4)&&($masker<5)){
-                                        $masa_kerja=8;
-                                    }else if(($masker>=5)&&($masker<6)){
-                                        $masa_kerja=10;
-                                    }else if(($masker>=6)&&($masker<7)){
-                                        $masa_kerja=12;
-                                    }else if($masker>=7){
-                                        $masa_kerja=14;
-                                    }
-
-                                  $indexevaluasi= $baris["rk_evaluasi"];
-                                  if(empty($indexevaluasi)){
-                                    $indexevaluasi=0;
-                                  }
-
-                                  $indexpencapaian= $baris["rk_pencapaian"];
-                                  if(empty($indexpencapaian)){
-                                    $indexpencapaian=0;
-                                  }
-
-                                  $total=0;
-                                  if($baris["pengurang"]==0){
-                                    $total=($baris["index_pendidikan"]+$masa_kerja+$baris["index_status"]+$baris["index_struktural"]+
-                                            $baris["indekjabatan"]+$baris["indekkelompok"]+$baris["indekresiko"]+$baris["indekemergency"]+
-                                            $indexevaluasi+$indexpencapaian);
-                                  }else if($baris["pengurang"]>0){
-                                    $total=($baris["index_pendidikan"]+$masa_kerja+$baris["index_status"]+$baris["index_struktural"]+
-                                            $baris["indekjabatan"]+$baris["indekkelompok"]+$baris["indekresiko"]+$baris["indekemergency"]+
-                                            $indexevaluasi+$indexpencapaian)*($baris["pengurang"]/100);
-                                  } 
-                                  $ttltotal=$ttltotal+$total;
-
-                                 $jmlmsk         = isset($baris2[0])?$baris2[0]:0;
-                                     if($baris["wajibmasuk"]==-1){
-                                         $jmlmsk=0;
-                                     }else if($baris["wajibmasuk"]==-2){
-                                         $jmlmsk=(isset($baris2[1])?$baris2[1]:0)-4;
-                                     }else if($baris["wajibmasuk"]==-3){
-                                         $jmlmsk=(isset($baris2[1])?$baris2[1]:0)-2-$jumlahlibur;
-                                     }else if($baris["wajibmasuk"]==-4){
-                                         $jmlmsk=isset($baris2[2])?$baris2[2]:0;
-                                     }else if($baris["wajibmasuk"]==-5){
-                                         $jmlmsk=isset($datajadwal[$baris[0]])?$datajadwal[$baris[0]]:null;
-                                     }else if($baris["wajibmasuk"]!=0){
-                                         $jmlmsk=$baris["wajibmasuk"];
-                                     }
-
-                                    $baris3 = array($baris["rk_jgmlm"]);
-                                    $jgmlm    = isset($baris3[0])?$baris3[0]:0;
-                                    $sisamlm=(isset($baris3[0])?$baris3[0]:0)-0;
-
-                                    $baris4 = array($baris["rk_alpa"]);
-                                    $ttla     = isset($baris4[0])?$baris4[0]:0;
-
-                                    $baris5 = array($baris["rk_sakit"]);
-                                    $ttls     = isset($baris5[0])?$baris5[0]:0;
-
-                                    $baris6 = array($baris["rk_cuti"]);
-                                    $ttlc     = (isset($baris6[0])?$baris6[0]:0)+$baris["rk_cutiaju"];
-
-                                    $baris7 = array($baris["rk_izin"]);
-                                    $ttli     = isset($baris7[0])?$baris7[0]:0;
-
-                                    $baris8 = array($baris["rk_tambahjaga"]);
-                                    $ttltmb   = isset($baris8[0])?$baris8[0]:0;
-
-
-                                    $ttln=$baris["rk_hadir"]+$ttltmb;
-                                    $tmbh=$ttltmb;
-
-                                    $baris9 = isset($baris["rk_ksid"])?array($baris["rk_ksid"],$baris["rk_ksjml"],$baris["rk_ksbsr"]):null;
-
-                                    $ks   = isset($baris9[1])?$baris9[1]:0;
-                                    $bsrkasift=isset($baris9[2])?$baris9[2]:0;
-                                    if(isset($baris9[1])){
-                                        $ks=$baris9[1];
-                                    }else{
-                                        $ks=$ttln;
-                                    }
-                                    $ttlkasift=$ks*$bsrkasift;
-
-                                    $baris10 = array($baris["rk_lemburhb"]);
-                                        $hb   = isset($baris10[0])?$baris10[0]:0;
-
-                                    $baris11 = array($baris["rk_lemburhr"]);
-                        $hr   = isset($baris11[0])?$baris11[0]:0;
-
-                                    $gapok=0;
-                                    if(empty ($gapokgp)){
-                                        $gapok=0;
-                                    }else {
-                                        $gapok=$gapokgp;
-                                    }
-                                    $ttlgapok=$ttlgapok+$gapok;
-
-                                    $tnjjbtn=0;
-                                    if(empty ($baris["tnj"])){
-                                        $tnjjbtn=0;
-                                    }else {
-                                        $tnjjbtn=$baris["tnj"];
-                                    }
-                                    $ttltnjjbtn=$ttltnjjbtn+$tnjjbtn;
-
-                                    $tmbhjgmlm = $sisamlm*$baris17[0];
-                                    $ttltmbhjgmlm=$ttltmbhjgmlm+$tmbhjgmlm;
-
-                                    $_sql18  ="SELECT tnj from set_jgtambah where pendidikan='".$baris["pendidikan"]."' ";
-                                    $baris18 = getBarisCache($_sql18);
-                                    $tmbahanjg =0;
-                        $alpha=(isset($baris18[0])?$baris18[0]:0)*$ttla;
-                                        if(($tmbh>0)){
-                                             $tmbahanjg=$tmbh*(isset($baris18[0])?$baris18[0]:0);
-                                        }
-                                    $ttltmbahanjg=$ttltmbahanjg+$tmbahanjg;
-
-                                    $tnjhadir =0;
-                                    if(($ttln>=$jmlmsk)&&($jmlmsk!=0)){
-                            $tnjhadir=(isset($baris19[0])?$baris19[0]:0);
-                       }
-                                    $ttltnjhadir=$ttltnjhadir+$tnjhadir;
-
-                                    //potongan kurang kehadiran 25.000
-                                    $ptg_krghadir=0;
-                                    if($ttln<$jmlmsk){
-                                        $ptg_krghadir=25000;
-                                    }
-
-                        $lemburhb=$hb*(isset($baris20[0])?$baris20[0]:0);
-                                    $ttllemburhb=$ttllemburhb+$lemburhb;
-
-                        $lemburhr=$hr*(isset($baris21[0])?$baris21[0]:0);
-                                    $ttllemburhr=$ttllemburhr+$lemburhr;
-
-                                    $_sql22  ="SELECT ($ttln/sum(n))*100 from indekref where kdindex='".$baris["indexins"]."'";
-
-
-                                    $baris22 = getBarisCache($_sql22);
-                        $indexjaga=round((isset($baris22[0])?$baris22[0]:0),2);
-
-                                    /*if($baris[0]=="1"){
-                                        $indexjaga=0;
-                                    }*/
-
-                                    $ttlindexjaga=$ttlindexjaga+$indexjaga;
-
-                                    $indexpas=0;
-
-                                    if(isset($datajumpasien[$baris[0]])){
-                                        $indexpas = $datajumpasien[$baris[0]];
-                                    }  
-
-                                    $ttlindex=$total+$indexjaga+$indexpas;
-
-                                    $baris24 = array($baris["rk_jm"]);
-                        $jm   = (isset($baris24[0])?$baris24[0]:0);
-                                    $ttljm=$ttljm+$jm;
-
-                                    $baris26 = array($baris["rk_jasalain"]);
-
-                                    $baris27 = array($baris["rk_akte"]);
-
-                                    $baris28 = array($baris["rk_resume"]);
-
-                                    $baris29 = array($baris["rk_tuslah"]);
-
-                                    $jlwarung = 0;
-                                    if(isset($datawarung[$baris[0]])){
-                                        $barissumindex = getBarisCache("select sum(indextotal.ttl) from indextotal where indextotal.kdindex='".$baris["indexins"]."'");
-                                        if(!empty($barissumindex[0])){
-                                            $jlwarung = ((float)(string)$ttlindex/$barissumindex[0])*$bagianwarung;
-                                        }
-                                    }
-
-                                    $jl   = (isset($baris26[0])?$baris26[0]:0)+
-                                                (isset($baris27[0])?$baris27[0]:0)+
-                                                (isset($baris28[0])?$baris28[0]:0)+
-                                                (isset($baris29[0])?$baris29[0]:0)+
-                                                $jlwarung;
-                                        $ttljasalain=$ttljasalain+$jl;
-
-
-                                echo "<tr class='isi' valign='top'>
-                                         <td>".$baris["nik"]."&nbsp;</td>
-                                         <td>".$baris["nama"]."&nbsp;</td>
-                                         <td>".$baris["jbtn"]."&nbsp;</td>
-                                         <td>".$baris[18]."&nbsp;</td>";
-
-                                                    $tnjtnj=0;
-                                                    foreach((isset($datatnjharian[$baris[0]])?$datatnjharian[$baris[0]]:array()) as $baris16) {
-                                                        $tunjanganpengurang=0;
-                                                        $barispengurang=array("tnj"=>$baris16["pengurang"]);
-                                                        $tunjanganpengurang=isset($barispengurang["tnj"])?$barispengurang["tnj"]:0;						
-                                                            $nilaitunjangan=0;
-                                                            $nilaitunjangan=($ttln*(isset($baris16[1])?$baris16[1]:0))-$tunjanganpengurang;
-                                                            if($nilaitunjangan<0){
-                                                                $nilaitunjangan=0;
-                                                            }
-
-                                                        $tnjtnj=$tnjtnj+$nilaitunjangan;
-                                                    }
-
-                                                    $tnjtnjbln=0;
-                                                    foreach((isset($datatnjbulanan[$baris[0]])?$datatnjbulanan[$baris[0]]:array()) as $baris50) {
-                                                        $tnjtnjbln=$tnjtnjbln+$baris50[1];
-                                                    }
-
-                                                    $ttltnjtnj=$ttltnjtnj+$tnjtnj+$tnjtnjbln+$ttlkasift;
-                                                    $ttljmlgaji=$ttljmlgaji+$gapok+$tnjjbtn+$tnjtnj+$tnjtnjbln+$ttlkasift+$tmbhjgmlm+$tmbahanjg+$tnjhadir;
-
-                                                    $ttlinsentif = null;
-                                                    if(isset($dataindexins[$baris["indexins"]])){
-                                                        $barissumindex = getBarisCache("select sum(indextotal.ttl) from indextotal where indextotal.kdindex='".$baris["indexins"]."'");
-                                                        if(!empty($barissumindex[0])){
-                                                            $ttlinsentif = ((float)(string)$ttlindex/$barissumindex[0])*(($dataindexins[$baris["indexins"]]/100)*$totalinsentif);
-                                                        }
-                                                    }
-                                                    $ttlttlinsentif=$ttlttlinsentif+$ttlinsentif;
-                                                    $jmltmb=$ttlinsentif+$jm+$jl;
-                                                    $ttljmltmb=$ttljmltmb+$jmltmb;
-
-                                                    $ttlgaji=$jmltmb+$lemburhb+$lemburhr+$gapok+$tnjjbtn+$tnjtnj+$tnjtnjbln+$ttlkasift+$tmbhjgmlm+$tmbahanjg+$tnjhadir;
-                                                    $ttlttlgaji=$ttlttlgaji+$ttlgaji;
-
-                                           echo " 
-                                          <td><font size='2' color='green'><i>".formatDec($ttlgaji)."</i></font></td>
-                                          <td>";
-                                                $baris25 = array($baris["rk_ptjamsostek"],$baris["rk_ptdansos"],$baris["rk_ptsimwajib"],$baris["rk_ptangkop"],$baris["rk_ptangla"],$baris["rk_pttelpri"],$baris["rk_ptpajak"],$baris["rk_ptpribadi"],$baris["rk_ptlain"],$baris["rk_ptbpjs"]);
-                                                $jamsostek   = isset($baris25[0])?$baris25[0]:0;
-                                                    $dansos      = isset($baris25[1])?$baris25[1]:0;
-                                                    $simwajib    = isset($baris25[2])?$baris25[2]:0;
-                                                    $angkop      = isset($baris25[3])?$baris25[3]:0;
-                                                    $angla       = isset($baris25[4])?$baris25[4]:0;
-                                                    $telpri      = isset($baris25[5])?$baris25[5]:0;
-                                                    $pajak       = isset($baris25[6])?$baris25[6]:0;
-                                                    $pribadi     = isset($baris25[7])?$baris25[7]:0;
-                                                    $lain        = isset($baris25[8])?$baris25[8]:0;
-                                                    $bpjs        = isset($baris25[9])?$baris25[9]:0;
-
-                                                    $ttljamsostek=$ttljamsostek+$jamsostek;
-                                                    $ttldansos=$ttldansos+$dansos;
-                                                    $ttlsimwajib=$ttlsimwajib+$simwajib;
-                                                    $ttlangkop=$ttlangkop+$angkop;
-                                                    $ttlangla=$ttlangla+$angla;
-                                                    $ttltelpri=$ttltelpri+$telpri;
-                                                    $ttlpajak=$ttlpajak+$pajak;
-                                                    $ttlpribadi=$ttlpribadi+$pribadi;
-                                                    $ttllain=$ttllain+$lain;
-                                                    $ttlbpjs=$ttlbpjs+$bpjs;
-
-                                                $ttlditerima=$ttlgaji-($bpjs+$jamsostek+$dansos+$simwajib+$angkop+$angla+$telpri+$pajak+$pribadi+$lain);
-                                                $ttlttlditerima=$ttlttlditerima+$ttlditerima;
-                                         echo "
-                                             <table>
-                                               <TR class='isi'>
-                                                 <TD width='100px'>BPJS</TD>
-                                                 <TD width='100px'>Jamsostek</TD>
-                                                 <TD width='100px'>Dana Sosial</TD>
-                                                 <TD width='100px'>Simp.Wajib</TD>
-                                                 <TD width='100px'>Ang.Koperasi</TD>
-                                                 <TD width='100px'>Ang.Lain</TD>
-                                                 <TD width='100px'>Telp.Pribadi</TD>
-                                                 <TD width='100px'>Pajak</TD>
-                                                 <TD width='100px'>Pribadi</TD>
-                                                 <TD width='100px'>Potongan Lain</TD>
-                                               </TR>
-                                               <TR class='isi'>
-                                                 <TD>".formatDec($bpjs)."</TD>
-                                                 <TD>".formatDec($jamsostek)."</TD>
-                                                 <TD>".formatDec($dansos)."</TD>
-                                                 <TD>".formatDec($simwajib)."</TD>
-                                                 <TD>".formatDec($angkop)."</TD>
-                                                 <TD>".formatDec($angla)."</TD>
-                                                 <TD>".formatDec($telpri)."</TD>
-                                                 <TD>".formatDec($pajak)."</TD>
-                                                 <TD>".formatDec($pribadi)."</TD>
-                                                 <TD>".formatDec($lain)."</TD>
-                                             </table>
-                                          </td>
-                                          <TD><font size='2' color='green'><i>".formatDec($ttlditerima)."</i></font></TD>
-                                       </tr>";
+                          $masa_kerja=0;
+                          $masker    =validangka($baris["masker"]);
+                            if($masker<1){
+                                $masa_kerja=0;
+                            }else if(($masker>=1)&&($masker<2)){
+                                $masa_kerja=2;
+                            }else if(($masker>=2)&&($masker<3)){
+                                $masa_kerja=4;
+                            }else if(($masker>=3)&&($masker<4)){
+                                $masa_kerja=6;
+                            }else if(($masker>=4)&&($masker<5)){
+                                $masa_kerja=8;
+                            }else if(($masker>=5)&&($masker<6)){
+                                $masa_kerja=10;
+                            }else if(($masker>=6)&&($masker<7)){
+                                $masa_kerja=12;
+                            }else if($masker>=7){
+                                $masa_kerja=14;
                             }
-                    $ttlttlindex=$ttlindexjaga+$ttltotal;
-                    echo "<tr class='head'>
-                                 <td COLSPAN='4'><div align='right'>Total Gaji $barisbid[0] : </div></td>
 
-                                 <td width='100px'><div align='center'><font size='2' color='green'><i>".formatDec($ttlttlgaji)."</i></font></div></td>
-                                 <td>
-                                             <table>
-                                               <TR class='isi5'>
-                                                 <TD width='100px'>".formatDec($ttlbpjs)."</TD>
-                                                 <TD width='100px'>".formatDec($ttljamsostek)."</TD>
-                                                 <TD width='100px'>".formatDec($ttldansos)."</TD>
-                                                 <TD width='100px'>".formatDec($ttlsimwajib)."</TD>
-                                                 <TD width='100px'>".formatDec($ttlangkop)."</TD>
-                                                 <TD width='100px'>".formatDec($ttlangla)."</TD>
-                                                 <TD width='100px'>".formatDec($ttltelpri)."</TD>
-                                                 <TD width='100px'>".formatDec($ttlpajak)."</TD>
-                                                 <TD width='100px'>".formatDec($ttlpribadi)."</TD>
-                                                 <TD width='100px'>".formatDec($ttllain)."</TD>
-                                             </table>
-                                 </td>
-                                 <TD><font size='2' color='green'><i>".formatDec($ttlttlditerima)."</i></font></TD>
-                            </tr>
-                          </table>";                  
-                }
-                $semuanya=$semuanya+$ttlttlditerima;
-            }else{
-                exit(header("Location:../index.php"));
-            }
-        }else{
-            exit(header("Location:../index.php"));
+                          $indexevaluasi= $baris["rk_evaluasi"];
+                          if(empty($indexevaluasi)){
+                            $indexevaluasi=0;
+                          }
+
+                          $indexpencapaian= $baris["rk_pencapaian"];
+                          if(empty($indexpencapaian)){
+                            $indexpencapaian=0;
+                          }
+
+                          $total=0;
+                          if($baris["pengurang"]==0){
+                            $total=($baris["index_pendidikan"]+$masa_kerja+$baris["index_status"]+$baris["index_struktural"]+
+                                    $baris["indekjabatan"]+$baris["indekkelompok"]+$baris["indekresiko"]+$baris["indekemergency"]+
+                                    $indexevaluasi+$indexpencapaian);
+                          }else if($baris["pengurang"]>0){
+                            $total=($baris["index_pendidikan"]+$masa_kerja+$baris["index_status"]+$baris["index_struktural"]+
+                                    $baris["indekjabatan"]+$baris["indekkelompok"]+$baris["indekresiko"]+$baris["indekemergency"]+
+                                    $indexevaluasi+$indexpencapaian)*($baris["pengurang"]/100);
+                          } 
+                          $ttltotal=$ttltotal+$total;
+
+                         $jmlmsk         = isset($baris2[0])?$baris2[0]:0;
+                             if($baris["wajibmasuk"]==-1){
+                                 $jmlmsk=0;
+                             }else if($baris["wajibmasuk"]==-2){
+                                 $jmlmsk=(isset($baris2[1])?$baris2[1]:0)-4;
+                             }else if($baris["wajibmasuk"]==-3){
+                                 $jmlmsk=(isset($baris2[1])?$baris2[1]:0)-2-$jumlahlibur;
+                             }else if($baris["wajibmasuk"]==-4){
+                                 $jmlmsk=isset($baris2[2])?$baris2[2]:0;
+                             }else if($baris["wajibmasuk"]==-5){
+                                 $jmlmsk=isset($datajadwal[$baris[0]])?$datajadwal[$baris[0]]:null;
+                             }else if($baris["wajibmasuk"]!=0){
+                                 $jmlmsk=$baris["wajibmasuk"];
+                             }
+
+                            $baris3 = array($baris["rk_jgmlm"]);
+                            $jgmlm    = isset($baris3[0])?$baris3[0]:0;
+                            $sisamlm=(isset($baris3[0])?$baris3[0]:0)-0;
+
+                            $baris4 = array($baris["rk_alpa"]);
+                            $ttla     = isset($baris4[0])?$baris4[0]:0;
+
+                            $baris5 = array($baris["rk_sakit"]);
+                            $ttls     = isset($baris5[0])?$baris5[0]:0;
+
+                            $baris6 = array($baris["rk_cuti"]);
+                            $ttlc     = (isset($baris6[0])?$baris6[0]:0)+$baris["rk_cutiaju"];
+
+                            $baris7 = array($baris["rk_izin"]);
+                            $ttli     = isset($baris7[0])?$baris7[0]:0;
+
+                            $baris8 = array($baris["rk_tambahjaga"]);
+                            $ttltmb   = isset($baris8[0])?$baris8[0]:0;
+
+
+                            $ttln=$baris["rk_hadir"]+$ttltmb;
+                            $tmbh=$ttltmb;
+
+                            $baris9 = isset($baris["rk_ksid"])?array($baris["rk_ksid"],$baris["rk_ksjml"],$baris["rk_ksbsr"]):null;
+
+                            $ks   = isset($baris9[1])?$baris9[1]:0;
+                            $bsrkasift=isset($baris9[2])?$baris9[2]:0;
+                            if(isset($baris9[1])){
+                                $ks=$baris9[1];
+                            }else{
+                                $ks=$ttln;
+                            }
+                            $ttlkasift=$ks*$bsrkasift;
+
+                            $baris10 = array($baris["rk_lemburhb"]);
+                                $hb   = isset($baris10[0])?$baris10[0]:0;
+
+                            $baris11 = array($baris["rk_lemburhr"]);
+                $hr   = isset($baris11[0])?$baris11[0]:0;
+
+                            $gapok=0;
+                            if(empty ($gapokgp)){
+                                $gapok=0;
+                            }else {
+                                $gapok=$gapokgp;
+                            }
+                            $ttlgapok=$ttlgapok+$gapok;
+
+                            $tnjjbtn=0;
+                            if(empty ($baris["tnj"])){
+                                $tnjjbtn=0;
+                            }else {
+                                $tnjjbtn=$baris["tnj"];
+                            }
+                            $ttltnjjbtn=$ttltnjjbtn+$tnjjbtn;
+
+                            $tmbhjgmlm = $sisamlm*$baris17[0];
+                            $ttltmbhjgmlm=$ttltmbhjgmlm+$tmbhjgmlm;
+
+                            $_sql18  ="SELECT tnj from set_jgtambah where pendidikan='".$baris["pendidikan"]."' ";
+                            $baris18 = getBarisCache($_sql18);
+                            $tmbahanjg =0;
+                $alpha=(isset($baris18[0])?$baris18[0]:0)*$ttla;
+                                if(($tmbh>0)){
+                                     $tmbahanjg=$tmbh*(isset($baris18[0])?$baris18[0]:0);
+                                }
+                            $ttltmbahanjg=$ttltmbahanjg+$tmbahanjg;
+
+                            $tnjhadir =0;
+                            if(($ttln>=$jmlmsk)&&($jmlmsk!=0)){
+                    $tnjhadir=(isset($baris19[0])?$baris19[0]:0);
+               }
+                            $ttltnjhadir=$ttltnjhadir+$tnjhadir;
+
+                            //potongan kurang kehadiran 25.000
+                            $ptg_krghadir=0;
+                            if($ttln<$jmlmsk){
+                                $ptg_krghadir=25000;
+                            }
+
+                $lemburhb=$hb*(isset($baris20[0])?$baris20[0]:0);
+                            $ttllemburhb=$ttllemburhb+$lemburhb;
+
+                $lemburhr=$hr*(isset($baris21[0])?$baris21[0]:0);
+                            $ttllemburhr=$ttllemburhr+$lemburhr;
+
+                            $_sql22  ="SELECT ($ttln/sum(n))*100 from indekref where kdindex='".$baris["indexins"]."'";
+
+
+                            $baris22 = getBarisCache($_sql22);
+                $indexjaga=round((isset($baris22[0])?$baris22[0]:0),2);
+
+                            /*if($baris[0]=="1"){
+                                $indexjaga=0;
+                            }*/
+
+                            $ttlindexjaga=$ttlindexjaga+$indexjaga;
+
+                            $indexpas=0;
+
+                            if(isset($datajumpasien[$baris[0]])){
+                                $indexpas = $datajumpasien[$baris[0]];
+                            }  
+
+                            $ttlindex=$total+$indexjaga+$indexpas;
+
+                            $baris24 = array($baris["rk_jm"]);
+                $jm   = (isset($baris24[0])?$baris24[0]:0);
+                            $ttljm=$ttljm+$jm;
+
+                            $baris26 = array($baris["rk_jasalain"]);
+
+                            $baris27 = array($baris["rk_akte"]);
+
+                            $baris28 = array($baris["rk_resume"]);
+
+                            $baris29 = array($baris["rk_tuslah"]);
+
+                            $jlwarung = 0;
+                            if(isset($datawarung[$baris[0]])){
+                                $barissumindex = getBarisCache("select sum(indextotal.ttl) from indextotal where indextotal.kdindex='".$baris["indexins"]."'");
+                                if(!empty($barissumindex[0])){
+                                    $jlwarung = ((float)(string)$ttlindex/$barissumindex[0])*$bagianwarung;
+                                }
+                            }
+
+                            $jl   = (isset($baris26[0])?$baris26[0]:0)+
+                                        (isset($baris27[0])?$baris27[0]:0)+
+                                        (isset($baris28[0])?$baris28[0]:0)+
+                                        (isset($baris29[0])?$baris29[0]:0)+
+                                        $jlwarung;
+                                $ttljasalain=$ttljasalain+$jl;
+
+
+                        echo "<tr class='isi' valign='top'>
+                                 <td>".$baris["nik"]."&nbsp;</td>
+                                 <td>".$baris["nama"]."&nbsp;</td>
+                                 <td>".$baris["jbtn"]."&nbsp;</td>
+                                 <td>".$baris[18]."&nbsp;</td>";
+
+                                            $tnjtnj=0;
+                                            foreach((isset($datatnjharian[$baris[0]])?$datatnjharian[$baris[0]]:array()) as $baris16) {
+                                                $tunjanganpengurang=0;
+                                                $barispengurang=array("tnj"=>$baris16["pengurang"]);
+                                                $tunjanganpengurang=isset($barispengurang["tnj"])?$barispengurang["tnj"]:0;						
+                                                    $nilaitunjangan=0;
+                                                    $nilaitunjangan=($ttln*(isset($baris16[1])?$baris16[1]:0))-$tunjanganpengurang;
+                                                    if($nilaitunjangan<0){
+                                                        $nilaitunjangan=0;
+                                                    }
+
+                                                $tnjtnj=$tnjtnj+$nilaitunjangan;
+                                            }
+
+                                            $tnjtnjbln=0;
+                                            foreach((isset($datatnjbulanan[$baris[0]])?$datatnjbulanan[$baris[0]]:array()) as $baris50) {
+                                                $tnjtnjbln=$tnjtnjbln+$baris50[1];
+                                            }
+
+                                            $ttltnjtnj=$ttltnjtnj+$tnjtnj+$tnjtnjbln+$ttlkasift;
+                                            $ttljmlgaji=$ttljmlgaji+$gapok+$tnjjbtn+$tnjtnj+$tnjtnjbln+$ttlkasift+$tmbhjgmlm+$tmbahanjg+$tnjhadir;
+
+                                            $ttlinsentif = null;
+                                            if(isset($dataindexins[$baris["indexins"]])){
+                                                $barissumindex = getBarisCache("select sum(indextotal.ttl) from indextotal where indextotal.kdindex='".$baris["indexins"]."'");
+                                                if(!empty($barissumindex[0])){
+                                                    $ttlinsentif = ((float)(string)$ttlindex/$barissumindex[0])*(($dataindexins[$baris["indexins"]]/100)*$totalinsentif);
+                                                }
+                                            }
+                                            $ttlttlinsentif=$ttlttlinsentif+$ttlinsentif;
+                                            $jmltmb=$ttlinsentif+$jm+$jl;
+                                            $ttljmltmb=$ttljmltmb+$jmltmb;
+
+                                            $ttlgaji=$jmltmb+$lemburhb+$lemburhr+$gapok+$tnjjbtn+$tnjtnj+$tnjtnjbln+$ttlkasift+$tmbhjgmlm+$tmbahanjg+$tnjhadir;
+                                            $ttlttlgaji=$ttlttlgaji+$ttlgaji;
+
+                                   echo " 
+                                  <td><font size='2' color='green'><i>".formatDec($ttlgaji)."</i></font></td>
+                                  <td>";
+                                        $baris25 = array($baris["rk_ptjamsostek"],$baris["rk_ptdansos"],$baris["rk_ptsimwajib"],$baris["rk_ptangkop"],$baris["rk_ptangla"],$baris["rk_pttelpri"],$baris["rk_ptpajak"],$baris["rk_ptpribadi"],$baris["rk_ptlain"],$baris["rk_ptbpjs"]);
+                                        $jamsostek   = isset($baris25[0])?$baris25[0]:0;
+                                            $dansos      = isset($baris25[1])?$baris25[1]:0;
+                                            $simwajib    = isset($baris25[2])?$baris25[2]:0;
+                                            $angkop      = isset($baris25[3])?$baris25[3]:0;
+                                            $angla       = isset($baris25[4])?$baris25[4]:0;
+                                            $telpri      = isset($baris25[5])?$baris25[5]:0;
+                                            $pajak       = isset($baris25[6])?$baris25[6]:0;
+                                            $pribadi     = isset($baris25[7])?$baris25[7]:0;
+                                            $lain        = isset($baris25[8])?$baris25[8]:0;
+                                            $bpjs        = isset($baris25[9])?$baris25[9]:0;
+
+                                            $ttljamsostek=$ttljamsostek+$jamsostek;
+                                            $ttldansos=$ttldansos+$dansos;
+                                            $ttlsimwajib=$ttlsimwajib+$simwajib;
+                                            $ttlangkop=$ttlangkop+$angkop;
+                                            $ttlangla=$ttlangla+$angla;
+                                            $ttltelpri=$ttltelpri+$telpri;
+                                            $ttlpajak=$ttlpajak+$pajak;
+                                            $ttlpribadi=$ttlpribadi+$pribadi;
+                                            $ttllain=$ttllain+$lain;
+                                            $ttlbpjs=$ttlbpjs+$bpjs;
+
+                                        $ttlditerima=$ttlgaji-($bpjs+$jamsostek+$dansos+$simwajib+$angkop+$angla+$telpri+$pajak+$pribadi+$lain);
+                                        $ttlttlditerima=$ttlttlditerima+$ttlditerima;
+                                 echo "
+                                     <table>
+                                       <TR class='isi'>
+                                         <TD width='100px'>BPJS</TD>
+                                         <TD width='100px'>Jamsostek</TD>
+                                         <TD width='100px'>Dana Sosial</TD>
+                                         <TD width='100px'>Simp.Wajib</TD>
+                                         <TD width='100px'>Ang.Koperasi</TD>
+                                         <TD width='100px'>Ang.Lain</TD>
+                                         <TD width='100px'>Telp.Pribadi</TD>
+                                         <TD width='100px'>Pajak</TD>
+                                         <TD width='100px'>Pribadi</TD>
+                                         <TD width='100px'>Potongan Lain</TD>
+                                       </TR>
+                                       <TR class='isi'>
+                                         <TD>".formatDec($bpjs)."</TD>
+                                         <TD>".formatDec($jamsostek)."</TD>
+                                         <TD>".formatDec($dansos)."</TD>
+                                         <TD>".formatDec($simwajib)."</TD>
+                                         <TD>".formatDec($angkop)."</TD>
+                                         <TD>".formatDec($angla)."</TD>
+                                         <TD>".formatDec($telpri)."</TD>
+                                         <TD>".formatDec($pajak)."</TD>
+                                         <TD>".formatDec($pribadi)."</TD>
+                                         <TD>".formatDec($lain)."</TD>
+                                     </table>
+                                  </td>
+                                  <TD><font size='2' color='green'><i>".formatDec($ttlditerima)."</i></font></TD>
+                               </tr>";
+                    }
+            $ttlttlindex=$ttlindexjaga+$ttltotal;
+            echo "<tr class='head'>
+                         <td COLSPAN='4'><div align='right'>Total Gaji $barisbid[0] : </div></td>
+
+                         <td width='100px'><div align='center'><font size='2' color='green'><i>".formatDec($ttlttlgaji)."</i></font></div></td>
+                         <td>
+                                     <table>
+                                       <TR class='isi5'>
+                                         <TD width='100px'>".formatDec($ttlbpjs)."</TD>
+                                         <TD width='100px'>".formatDec($ttljamsostek)."</TD>
+                                         <TD width='100px'>".formatDec($ttldansos)."</TD>
+                                         <TD width='100px'>".formatDec($ttlsimwajib)."</TD>
+                                         <TD width='100px'>".formatDec($ttlangkop)."</TD>
+                                         <TD width='100px'>".formatDec($ttlangla)."</TD>
+                                         <TD width='100px'>".formatDec($ttltelpri)."</TD>
+                                         <TD width='100px'>".formatDec($ttlpajak)."</TD>
+                                         <TD width='100px'>".formatDec($ttlpribadi)."</TD>
+                                         <TD width='100px'>".formatDec($ttllain)."</TD>
+                                     </table>
+                         </td>
+                         <TD><font size='2' color='green'><i>".formatDec($ttlttlditerima)."</i></font></TD>
+                    </tr>
+                  </table>";                  
         }
+        $semuanya=$semuanya+$ttlttlditerima;
      }
      echo("<br><br><table width='1880px' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                     <tr class='head'>

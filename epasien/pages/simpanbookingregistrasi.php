@@ -158,25 +158,18 @@
         if (($alasan=="")&&(!empty($penjab))&&(!empty($kd_poli))&&(!empty($tanggal))&&(!empty($kd_dokter))&&
             (getOne2("select (TO_DAYS('$tanggal')-TO_DAYS(CURRENT_DATE()))")>0)&&
             (($kuota<=0)||(getOne("select count(no_rkm_medis) from booking_registrasi where tanggal_periksa='$tanggal' and kd_dokter='$kd_dokter' and kd_poli='$kd_poli'")<$kuota))) {
-            $nourut = "";
             switch (URUTNOREG) {
                 case "poli" : 
-                    $max    = getOne("select ifnull(MAX(CONVERT(no_reg,signed)),0)+1 from booking_registrasi where kd_poli='$kd_poli' and tanggal_periksa='$tanggal'");
-                    $nourut = sprintf("%03s", $max);
-                    break;
-                case "dokter" : 
-                    $max    = getOne("select ifnull(MAX(CONVERT(no_reg,signed)),0)+1 from booking_registrasi where kd_dokter='$kd_dokter' and tanggal_periksa='$tanggal'");
-                    $nourut = sprintf("%03s", $max);
+                    $max = getOne("select ifnull(MAX(CONVERT(no_reg,signed)),0)+1 from booking_registrasi where kd_poli='$kd_poli' and tanggal_periksa='$tanggal'");
                     break;
                 case "dokter + poli" : 
-                    $max    = getOne("select ifnull(MAX(CONVERT(no_reg,signed)),0)+1 from booking_registrasi where kd_poli='$kd_poli' and kd_dokter='$kd_dokter' and tanggal_periksa='$tanggal'");
-                    $nourut = sprintf("%03s", $max);
+                    $max = getOne("select ifnull(MAX(CONVERT(no_reg,signed)),0)+1 from booking_registrasi where kd_poli='$kd_poli' and kd_dokter='$kd_dokter' and tanggal_periksa='$tanggal'");
                     break;
                 default : 
-                    $max    = getOne("select ifnull(MAX(CONVERT(no_reg,signed)),0)+1 from booking_registrasi where kd_dokter='$kd_dokter' and tanggal_periksa='$tanggal'");
-                    $nourut = sprintf("%03s", $max);
+                    $max = getOne("select ifnull(MAX(CONVERT(no_reg,signed)),0)+1 from booking_registrasi where kd_dokter='$kd_dokter' and tanggal_periksa='$tanggal'");
                     break;
             }
+            $nourut = sprintf("%03s", $max);
             
             try{
                 $insert = Tambah4("booking_registrasi","CURRENT_DATE(),CURRENT_TIME(),'$normpasien','$tanggal','$kd_dokter','$kd_poli','$nourut','$penjab','1','$tanggal 00:00:00','Belum'");
