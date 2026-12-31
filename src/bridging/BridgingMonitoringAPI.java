@@ -126,15 +126,10 @@ public final class BridgingMonitoringAPI extends javax.swing.JDialog {
 
         LoadHTML = new widget.editorpane();
         internalFrame1 = new widget.InternalFrame();
+        TabRawat = new widget.TabPane();
+        internalFrame2 = new widget.InternalFrame();
         Scroll = new widget.ScrollPane();
         tbObat = new widget.Table();
-        jPanel3 = new javax.swing.JPanel();
-        panelisi1 = new widget.PanelBiasa();
-        ScrollRequest = new widget.ScrollPane();
-        Request = new widget.TextArea();
-        ScrollResponse = new widget.ScrollPane();
-        Response = new widget.TextArea();
-        jPanel1 = new javax.swing.JPanel();
         panelGlass9 = new widget.panelisi();
         jLabel1 = new widget.Label();
         DTPCari1 = new widget.Tanggal();
@@ -147,6 +142,12 @@ public final class BridgingMonitoringAPI extends javax.swing.JDialog {
         jLabel5 = new widget.Label();
         TCari = new widget.TextBox();
         BtnCari = new widget.Button();
+        internalFrame3 = new widget.InternalFrame();
+        panelisi1 = new widget.PanelBiasa();
+        ScrollRequest = new widget.ScrollPane();
+        Request = new widget.TextArea();
+        ScrollResponse = new widget.ScrollPane();
+        Response = new widget.TextArea();
         panelGlass8 = new widget.panelisi();
         BtnHapus = new widget.Button();
         BtnPrint = new widget.Button();
@@ -171,6 +172,16 @@ public final class BridgingMonitoringAPI extends javax.swing.JDialog {
         internalFrame1.setName("internalFrame1"); // NOI18N
         internalFrame1.setLayout(new java.awt.BorderLayout(1, 1));
 
+        TabRawat.setBackground(new java.awt.Color(254, 255, 254));
+        TabRawat.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        TabRawat.setForeground(new java.awt.Color(50, 50, 50));
+        TabRawat.setName("TabRawat"); // NOI18N
+        TabRawat.setPreferredSize(new java.awt.Dimension(457, 480));
+
+        internalFrame2.setBorder(null);
+        internalFrame2.setName("internalFrame2"); // NOI18N
+        internalFrame2.setLayout(new java.awt.BorderLayout(1, 1));
+
         Scroll.setName("Scroll"); // NOI18N
         Scroll.setOpaque(true);
         Scroll.setPreferredSize(new java.awt.Dimension(452, 200));
@@ -188,45 +199,7 @@ public final class BridgingMonitoringAPI extends javax.swing.JDialog {
             }
         });
         Scroll.setViewportView(tbObat);
-        internalFrame1.add(Scroll, java.awt.BorderLayout.CENTER);
-
-        jPanel3.setName("jPanel3"); // NOI18N
-        jPanel3.setOpaque(false);
-        jPanel3.setPreferredSize(new java.awt.Dimension(44, 360));
-        jPanel3.setLayout(new java.awt.BorderLayout(1, 1));
-
-        panelisi1.setBorder(null);
-        panelisi1.setName("panelisi1"); // NOI18N
-        panelisi1.setPreferredSize(new java.awt.Dimension(44, 260));
-        panelisi1.setLayout(new java.awt.GridLayout(1, 2));
-
-        ScrollRequest.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "Request", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
-        ScrollRequest.setName("ScrollRequest"); // NOI18N
-        ScrollRequest.setOpaque(true);
-
-        Request.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
-        Request.setColumns(20);
-        Request.setRows(5);
-        Request.setName("Request"); // NOI18N
-        ScrollRequest.setViewportView(Request);
-        panelisi1.add(ScrollRequest);
-
-        ScrollResponse.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "Response", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
-        ScrollResponse.setName("ScrollResponse"); // NOI18N
-        ScrollResponse.setOpaque(true);
-
-        Response.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
-        Response.setColumns(20);
-        Response.setRows(5);
-        Response.setName("Response"); // NOI18N
-        ScrollResponse.setViewportView(Response);
-        panelisi1.add(ScrollResponse);
-        jPanel3.add(panelisi1, java.awt.BorderLayout.CENTER);
-
-        jPanel1.setName("jPanel1"); // NOI18N
-        jPanel1.setOpaque(false);
-        jPanel1.setPreferredSize(new java.awt.Dimension(44, 100));
-        jPanel1.setLayout(new java.awt.BorderLayout(1, 1));
+        internalFrame2.add(Scroll, java.awt.BorderLayout.CENTER);
 
         panelGlass9.setName("panelGlass9"); // NOI18N
         panelGlass9.setPreferredSize(new java.awt.Dimension(44, 44));
@@ -234,7 +207,7 @@ public final class BridgingMonitoringAPI extends javax.swing.JDialog {
 
         jLabel1.setText("Tanggal :");
         jLabel1.setName("jLabel1"); // NOI18N
-        jLabel1.setPreferredSize(new java.awt.Dimension(55, 23));
+        jLabel1.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel1);
 
         DTPCari1.setForeground(new java.awt.Color(50, 70, 50));
@@ -242,7 +215,7 @@ public final class BridgingMonitoringAPI extends javax.swing.JDialog {
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
         DTPCari1.setOpaque(false);
-        DTPCari1.setPreferredSize(new java.awt.Dimension(95, 23));
+        DTPCari1.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(DTPCari1);
 
         jLabel2.setText("s.d.");
@@ -255,7 +228,7 @@ public final class BridgingMonitoringAPI extends javax.swing.JDialog {
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
         DTPCari2.setOpaque(false);
-        DTPCari2.setPreferredSize(new java.awt.Dimension(95, 23));
+        DTPCari2.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(DTPCari2);
 
         jLabel3.setText("Sistem :");
@@ -308,7 +281,42 @@ public final class BridgingMonitoringAPI extends javax.swing.JDialog {
             }
         });
         panelGlass9.add(BtnCari);
-        jPanel1.add(panelGlass9, java.awt.BorderLayout.PAGE_START);
+        internalFrame2.add(panelGlass9, java.awt.BorderLayout.PAGE_END);
+        TabRawat.addTab("Data Monitoring API", internalFrame2);
+
+        internalFrame3.setBorder(null);
+        internalFrame3.setName("internalFrame3"); // NOI18N
+        internalFrame3.setLayout(new java.awt.BorderLayout(1, 1));
+
+        panelisi1.setBorder(null);
+        panelisi1.setName("panelisi1"); // NOI18N
+        panelisi1.setPreferredSize(new java.awt.Dimension(44, 260));
+        panelisi1.setLayout(new java.awt.GridLayout(1, 2));
+
+        ScrollRequest.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "Request", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
+        ScrollRequest.setName("ScrollRequest"); // NOI18N
+        ScrollRequest.setOpaque(true);
+
+        Request.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        Request.setColumns(20);
+        Request.setRows(5);
+        Request.setName("Request"); // NOI18N
+        ScrollRequest.setViewportView(Request);
+        panelisi1.add(ScrollRequest);
+
+        ScrollResponse.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "Response", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
+        ScrollResponse.setName("ScrollResponse"); // NOI18N
+        ScrollResponse.setOpaque(true);
+
+        Response.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        Response.setColumns(20);
+        Response.setRows(5);
+        Response.setName("Response"); // NOI18N
+        ScrollResponse.setViewportView(Response);
+        panelisi1.add(ScrollResponse);
+        internalFrame3.add(panelisi1, java.awt.BorderLayout.CENTER);
+        TabRawat.addTab("Detail Request Dan Response", internalFrame3);
+        internalFrame1.add(TabRawat, java.awt.BorderLayout.CENTER);
 
         panelGlass8.setName("panelGlass8"); // NOI18N
         panelGlass8.setPreferredSize(new java.awt.Dimension(44, 54));
@@ -396,9 +404,7 @@ public final class BridgingMonitoringAPI extends javax.swing.JDialog {
         LCount.setName("LCount"); // NOI18N
         LCount.setPreferredSize(new java.awt.Dimension(420, 23));
         panelGlass8.add(LCount);
-        jPanel1.add(panelGlass8, java.awt.BorderLayout.CENTER);
-        jPanel3.add(jPanel1, java.awt.BorderLayout.PAGE_END);
-        internalFrame1.add(jPanel3, java.awt.BorderLayout.PAGE_END);
+        internalFrame1.add(panelGlass8, java.awt.BorderLayout.PAGE_END);
 
         getContentPane().add(internalFrame1, java.awt.BorderLayout.CENTER);
 
@@ -554,6 +560,7 @@ public final class BridgingMonitoringAPI extends javax.swing.JDialog {
         TCari.setText("");
         CmbSistem.setSelectedIndex(0);
         CmbStatus.setSelectedIndex(0);
+        TabRawat.setSelectedIndex(0);
         runBackground(() ->tampil());
     }//GEN-LAST:event_BtnAllActionPerformed
 
@@ -618,6 +625,9 @@ public final class BridgingMonitoringAPI extends javax.swing.JDialog {
     private void tbObatMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tbObatMouseClicked
         if(tabMode.getRowCount()!=0){
             getData();
+            if(evt.getClickCount()==2){
+                TabRawat.setSelectedIndex(1);
+            }
         }
     }//GEN-LAST:event_tbObatMouseClicked
 
@@ -625,6 +635,9 @@ public final class BridgingMonitoringAPI extends javax.swing.JDialog {
         if(tabMode.getRowCount()!=0){
             if((evt.getKeyCode()==KeyEvent.VK_ENTER)||(evt.getKeyCode()==KeyEvent.VK_UP)||(evt.getKeyCode()==KeyEvent.VK_DOWN)){
                 getData();
+            }else if(evt.getKeyCode()==KeyEvent.VK_SPACE){
+                getData();
+                TabRawat.setSelectedIndex(1);
             }
         }
     }//GEN-LAST:event_tbObatKeyReleased
@@ -689,15 +702,16 @@ public final class BridgingMonitoringAPI extends javax.swing.JDialog {
     private widget.ScrollPane ScrollRequest;
     private widget.ScrollPane ScrollResponse;
     private widget.TextBox TCari;
+    private widget.TabPane TabRawat;
     private widget.InternalFrame internalFrame1;
+    private widget.InternalFrame internalFrame2;
+    private widget.InternalFrame internalFrame3;
     private widget.Label jLabel1;
     private widget.Label jLabel2;
     private widget.Label jLabel3;
     private widget.Label jLabel4;
     private widget.Label jLabel5;
     private widget.Label jLabel6;
-    private javax.swing.JPanel jPanel1;
-    private javax.swing.JPanel jPanel3;
     private widget.panelisi panelGlass8;
     private widget.panelisi panelGlass9;
     private widget.PanelBiasa panelisi1;

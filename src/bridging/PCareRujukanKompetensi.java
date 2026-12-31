@@ -63,7 +63,7 @@ public final class PCareRujukanKompetensi extends javax.swing.JDialog {
     private int i=0;
     private ApiBPJSSisrute api=new ApiBPJSSisrute(koneksiDB.SECRETKEYAPIPCARE(),koneksiDB.CONSIDAPIPCARE());
     private ApiSatuSehatRujukan cekViaSatuSehat=new ApiSatuSehatRujukan();
-    private String URL="",requestJson="",link="",utc="",idkriteria="",idfaskes="",pencarianfaskes="",alamattujuan="",stratatujuan="",nokunjungan="",otorisasi="",statusdiagnosa1="",statusdiagnosa2="",statusdiagnosa3="";
+    private String URL="",requestJson="",link="",utc="",idkriteria="",idfaskes="",pencarianfaskes="",alamattujuan="",stratatujuan="",nokunjungan="",nokunjunganlama="",rujukanlama="",otorisasi="",statusdiagnosa1="",statusdiagnosa2="",statusdiagnosa3="";
     private HttpHeaders headers;
     private HttpEntity requestEntity;
     private ObjectMapper mapper = new ObjectMapper();
@@ -423,6 +423,7 @@ public final class PCareRujukanKompetensi extends javax.swing.JDialog {
         BtnSimpan = new widget.Button();
         BtnBatal = new widget.Button();
         BtnHapus = new widget.Button();
+        BtnEdit = new widget.Button();
         BtnPrint = new widget.Button();
         BtnAll = new widget.Button();
         BtnKeluar = new widget.Button();
@@ -1457,9 +1458,19 @@ public final class PCareRujukanKompetensi extends javax.swing.JDialog {
         Scroll.setOpaque(true);
         Scroll.setPreferredSize(new java.awt.Dimension(452, 200));
 
-        tbObat.setToolTipText("Silahkan klik untuk memilih data yang mau dihapus ataupun dicetak");
+        tbObat.setToolTipText("Silahkan klik untuk memilih data yang mau diganti, dihapus ataupun dicetak");
         tbObat.setComponentPopupMenu(jPopupMenu1);
         tbObat.setName("tbObat"); // NOI18N
+        tbObat.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tbObatMouseClicked(evt);
+            }
+        });
+        tbObat.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                tbObatKeyReleased(evt);
+            }
+        });
         Scroll.setViewportView(tbObat);
         internalFrame3.add(Scroll, java.awt.BorderLayout.CENTER);
 
@@ -1596,6 +1607,24 @@ public final class PCareRujukanKompetensi extends javax.swing.JDialog {
         });
         panelGlass8.add(BtnHapus);
 
+        BtnEdit.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/inventaris.png"))); // NOI18N
+        BtnEdit.setMnemonic('G');
+        BtnEdit.setText("Ganti");
+        BtnEdit.setToolTipText("Alt+G");
+        BtnEdit.setName("BtnEdit"); // NOI18N
+        BtnEdit.setPreferredSize(new java.awt.Dimension(100, 30));
+        BtnEdit.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnEditActionPerformed(evt);
+            }
+        });
+        BtnEdit.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                BtnEditKeyPressed(evt);
+            }
+        });
+        panelGlass8.add(BtnEdit);
+
         BtnPrint.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/b_print.png"))); // NOI18N
         BtnPrint.setMnemonic('T');
         BtnPrint.setText("Cetak");
@@ -1657,80 +1686,9 @@ public final class PCareRujukanKompetensi extends javax.swing.JDialog {
     }// </editor-fold>//GEN-END:initComponents
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
-        if(ceksukses==true){
-            JOptionPane.showMessageDialog(null,"Maaf, proses ke server PCare masih berjalan. Silahkan tunggu sampai selesai..!!");
-            return;
-        }
-        if((!TNoRM.getText().equals(""))&&IDPasien.getText().trim().equals("")){
-            tampilIDPasien();
-        }
-        if((!KdTenagaMedis.getText().equals(""))&&IDDokter.getText().trim().equals("")){
-            tampilIDDokter();
-        }
-        if(TNoRw.getText().trim().equals("")){
-            Valid.textKosong(TNoRw,"Pasien");
-        }else if(NoKartu.getText().trim().equals("")){
-            Valid.textKosong(NoKartu,"No.Kartu");
-        }else if(NmPoliTujuan.getText().trim().equals("")){
-            Valid.textKosong(NmPoliTujuan,"Poli");
-        }else if(Keluhan.getText().trim().equals("")){
-            Valid.textKosong(Keluhan,"Keluhan");
-        }else if(Sistole.getText().trim().equals("")||Sistole.getText().trim().equals("0")||Sistole.getText().trim().equals("-")){
-            Valid.textKosong(Sistole,"Sistole");
-        }else if(Diastole.getText().trim().equals("")||Diastole.getText().trim().equals("0")||Diastole.getText().trim().equals("-")){
-            Valid.textKosong(Diastole,"Diastole");
-        }else if(BeratBadan.getText().trim().equals("")||BeratBadan.getText().trim().equals("0")||BeratBadan.getText().trim().equals("-")){
-            Valid.textKosong(BeratBadan,"Berat Badan");
-        }else if(TinggiBadan.getText().trim().equals("")||TinggiBadan.getText().trim().equals("0")||TinggiBadan.getText().trim().equals("-")){
-            Valid.textKosong(TinggiBadan,"Tinggi Badan");
-        }else if(LingkarPerut.getText().trim().equals("")||LingkarPerut.getText().trim().equals("0")||LingkarPerut.getText().trim().equals("-")){
-            Valid.textKosong(LingkarPerut,"Lingkar Perut");
-        }else if(Respiratory.getText().trim().equals("")||Respiratory.getText().trim().equals("0")||Respiratory.getText().trim().equals("-")){
-            Valid.textKosong(Respiratory,"Respiratory Rate");
-        }else if(Heartrate.getText().trim().equals("")||Heartrate.getText().trim().equals("0")||Heartrate.getText().trim().equals("-")){
-            Valid.textKosong(Heartrate,"Heart Rate");
-        }else if(TSuhu.getText().trim().equals("")||TSuhu.getText().trim().equals("0")||TSuhu.getText().trim().equals("-")){
-            Valid.textKosong(TSuhu,"Suhu");
-        }else if(KdSadar.getText().trim().equals("")){
-            Valid.textKosong(BtnKesadaran,"Kesadaran");
-        }else if(KdPrognosa.getText().trim().equals("")){
-            Valid.textKosong(BtnPrognosa,"Prognosa");
-        }else if(KdAlergiMakanan.getText().trim().equals("")){
-            Valid.textKosong(BtnAlergiMakanan,"Alergi Makanan");
-        }else if(KdAlergiUdara.getText().trim().equals("")){
-            Valid.textKosong(BtnAlergiUdara,"Alergi Udara");
-        }else if(KdAlergiObat.getText().trim().equals("")){
-            Valid.textKosong(BtnAlergiObat,"Alergi Obat");
-        }else if(KdTenagaMedis.getText().trim().equals("")){
-            Valid.textKosong(BtnTenagaMedis,"Tenaga Medis");
-        }else if(IDDokter.getText().trim().equals("")){
-            Valid.textKosong(IDDokter,"ID Dokter Satu Sehat");
-        }else if(IDEncounter.getText().trim().equals("")){
-            Valid.textKosong(IDEncounter,"ID Encounter Satu Sehat");
-        }else if(IDPasien.getText().trim().equals("")){
-            Valid.textKosong(IDPasien,"ID Pasien Satu Sehat");
-        }else if(KdDiagnosa1.getText().trim().equals("")){
-            Valid.textKosong(BtnDiagnosa1,"Diagnosa 1");
-        }else if((statusdiagnosa1.equals("true")||statusdiagnosa2.equals("true")||statusdiagnosa3.equals("true"))&&(KdTACC.getText().trim().equals("")||KdTACC.getText().trim().equals("-1"))){
-            JOptionPane.showMessageDialog(null,"Diagnosa non spesialistik harus ada alasan TACC");
-            BtnTACC.requestFocus();
-        }else if(KdSubSpesialis.getText().trim().equals("")||NmSubSpesialis.getText().trim().equals("")){
-            Valid.textKosong(BtnSubSpesialis,"Subspesialis");
-        }else if(cekKriteria()==false){
-            BtnKriteria.requestFocus();
-        }else if(KdPpkRujukan.getText().trim().equals("")||NmPpkRujukan.getText().trim().equals("")){
-            Valid.textKosong(BtnFaskes,"PPK Rujukan");
-        }else if(KdPpkSatuSehat.getText().trim().equals("")){
-            JOptionPane.showMessageDialog(null,"Maaf, PPK Rujukan belum memiliki kode Satu Sehat. Silahkan pilih PPK Rujukan yang lain...!!!!");
-            tbFaskes.requestFocus();
-        }else if(idkriteria.equals("")||idfaskes.equals("")||(!pencarianfaskes.equals(getPencarian()))){
-            JOptionPane.showMessageDialog(null,"Maaf, isian rujukan berubah setelah PPK Rujukan dicari. Silahkan cari kembali PPK Rujukan...!!!!");
-            BtnFaskes.requestFocus();
-        }else if(Keterangan.getText().trim().equals("")){
-            Valid.textKosong(Keterangan,"Keterangan Rujukan");
-        }else if(Instruksi.getText().trim().equals("")){
-            Valid.textKosong(Instruksi,"Instruksi Pasien");
-        }else if(cekKunjungan(TNoRw.getText())==true){
+        if(!nokunjunganlama.equals("")){
+            JOptionPane.showMessageDialog(null,"Maaf, kunjungan "+nokunjunganlama+" sudah terkirim ke PCare. Silahkan klik Ganti untuk mengubah...!!!!");
+        }else if((cekData()==true)&&(cekKunjungan(TNoRw.getText())==true)){
             int reply = JOptionPane.showConfirmDialog(rootPane,"Eeiiiiiits, udah bener belum data rujukan yang mau dikirim..??","Konfirmasi",JOptionPane.YES_NO_OPTION);
             if (reply == JOptionPane.YES_OPTION) {
                 try {
@@ -1888,9 +1846,52 @@ public final class PCareRujukanKompetensi extends javax.swing.JDialog {
         if(evt.getKeyCode()==KeyEvent.VK_SPACE){
             BtnHapusActionPerformed(null);
         }else{
-            Valid.pindah(evt,BtnBatal,BtnPrint);
+            Valid.pindah(evt,BtnBatal,BtnEdit);
         }
     }//GEN-LAST:event_BtnHapusKeyPressed
+
+    private void BtnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnEditActionPerformed
+        if(nokunjunganlama.equals("")){
+            JOptionPane.showMessageDialog(null,"Silahkan pilih dulu data yang mau diganti di Data Rujukan..!!");
+            TabRawat.setSelectedIndex(1);
+            runBackground(() ->tampil());
+        }else if(!rujukanlama.equals(getRujukan())){
+            JOptionPane.showMessageDialog(null,"Maaf, dokter, diagnosa 1, kelompok layanan, subspesialis, sarana, tanggal rujuk, kriteria, wilayah, PPK rujukan, keterangan dan instruksi\ntidak bisa diganti karena sudah terkirim ke Satu Sehat. Silahkan hapus lalu kirim ulang rujukannya..!!");
+        }else if(cekData()==true){
+            int reply = JOptionPane.showConfirmDialog(rootPane,"Kunjungan "+nokunjunganlama+" akan diubah di server PCare. Data yang mau diganti sudah benar..??","Konfirmasi",JOptionPane.YES_NO_OPTION);
+            if (reply == JOptionPane.YES_OPTION) {
+                ganti();
+            }
+        }
+    }//GEN-LAST:event_BtnEditActionPerformed
+
+    private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnEditKeyPressed
+        if(evt.getKeyCode()==KeyEvent.VK_SPACE){
+            BtnEditActionPerformed(null);
+        }else{
+            Valid.pindah(evt,BtnHapus,BtnPrint);
+        }
+    }//GEN-LAST:event_BtnEditKeyPressed
+
+    private void tbObatMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tbObatMouseClicked
+        if(tabMode.getRowCount()!=0){
+            getData();
+            if((evt.getClickCount()==2)&&(tbObat.getSelectedColumn()==0)){
+                TabRawat.setSelectedIndex(0);
+            }
+        }
+    }//GEN-LAST:event_tbObatMouseClicked
+
+    private void tbObatKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_tbObatKeyReleased
+        if(tabMode.getRowCount()!=0){
+            if((evt.getKeyCode()==KeyEvent.VK_ENTER)||(evt.getKeyCode()==KeyEvent.VK_UP)||(evt.getKeyCode()==KeyEvent.VK_DOWN)){
+                getData();
+            }else if(evt.getKeyCode()==KeyEvent.VK_SPACE){
+                getData();
+                TabRawat.setSelectedIndex(0);
+            }
+        }
+    }//GEN-LAST:event_tbObatKeyReleased
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
@@ -2174,7 +2175,7 @@ public final class PCareRujukanKompetensi extends javax.swing.JDialog {
         if(evt.getKeyCode()==KeyEvent.VK_SPACE){
             BtnPrintActionPerformed(null);
         }else{
-            Valid.pindah(evt,BtnHapus,BtnAll);
+            Valid.pindah(evt,BtnEdit,BtnAll);
         }
     }//GEN-LAST:event_BtnPrintKeyPressed
 
@@ -3031,6 +3032,7 @@ public final class PCareRujukanKompetensi extends javax.swing.JDialog {
     private widget.Button BtnDiagnosa1;
     private widget.Button BtnDiagnosa2;
     private widget.Button BtnDiagnosa3;
+    private widget.Button BtnEdit;
     private widget.Button BtnFaskes;
     private widget.Button BtnHapus;
     private widget.Button BtnKelompok;
@@ -3403,6 +3405,86 @@ public final class PCareRujukanKompetensi extends javax.swing.JDialog {
         }
     }
 
+    private boolean cekData() {
+        if(ceksukses==true){
+            JOptionPane.showMessageDialog(null,"Maaf, proses ke server PCare masih berjalan. Silahkan tunggu sampai selesai..!!");
+            return false;
+        }
+        if((!TNoRM.getText().equals(""))&&IDPasien.getText().trim().equals("")){
+            tampilIDPasien();
+        }
+        if((!KdTenagaMedis.getText().equals(""))&&IDDokter.getText().trim().equals("")){
+            tampilIDDokter();
+        }
+        if(TNoRw.getText().trim().equals("")){
+            Valid.textKosong(TNoRw,"Pasien");
+        }else if(NoKartu.getText().trim().equals("")){
+            Valid.textKosong(NoKartu,"No.Kartu");
+        }else if(NmPoliTujuan.getText().trim().equals("")){
+            Valid.textKosong(NmPoliTujuan,"Poli");
+        }else if(Keluhan.getText().trim().equals("")){
+            Valid.textKosong(Keluhan,"Keluhan");
+        }else if(Sistole.getText().trim().equals("")||Sistole.getText().trim().equals("0")||Sistole.getText().trim().equals("-")){
+            Valid.textKosong(Sistole,"Sistole");
+        }else if(Diastole.getText().trim().equals("")||Diastole.getText().trim().equals("0")||Diastole.getText().trim().equals("-")){
+            Valid.textKosong(Diastole,"Diastole");
+        }else if(BeratBadan.getText().trim().equals("")||BeratBadan.getText().trim().equals("0")||BeratBadan.getText().trim().equals("-")){
+            Valid.textKosong(BeratBadan,"Berat Badan");
+        }else if(TinggiBadan.getText().trim().equals("")||TinggiBadan.getText().trim().equals("0")||TinggiBadan.getText().trim().equals("-")){
+            Valid.textKosong(TinggiBadan,"Tinggi Badan");
+        }else if(LingkarPerut.getText().trim().equals("")||LingkarPerut.getText().trim().equals("0")||LingkarPerut.getText().trim().equals("-")){
+            Valid.textKosong(LingkarPerut,"Lingkar Perut");
+        }else if(Respiratory.getText().trim().equals("")||Respiratory.getText().trim().equals("0")||Respiratory.getText().trim().equals("-")){
+            Valid.textKosong(Respiratory,"Respiratory Rate");
+        }else if(Heartrate.getText().trim().equals("")||Heartrate.getText().trim().equals("0")||Heartrate.getText().trim().equals("-")){
+            Valid.textKosong(Heartrate,"Heart Rate");
+        }else if(TSuhu.getText().trim().equals("")||TSuhu.getText().trim().equals("0")||TSuhu.getText().trim().equals("-")){
+            Valid.textKosong(TSuhu,"Suhu");
+        }else if(KdSadar.getText().trim().equals("")){
+            Valid.textKosong(BtnKesadaran,"Kesadaran");
+        }else if(KdPrognosa.getText().trim().equals("")){
+            Valid.textKosong(BtnPrognosa,"Prognosa");
+        }else if(KdAlergiMakanan.getText().trim().equals("")){
+            Valid.textKosong(BtnAlergiMakanan,"Alergi Makanan");
+        }else if(KdAlergiUdara.getText().trim().equals("")){
+            Valid.textKosong(BtnAlergiUdara,"Alergi Udara");
+        }else if(KdAlergiObat.getText().trim().equals("")){
+            Valid.textKosong(BtnAlergiObat,"Alergi Obat");
+        }else if(KdTenagaMedis.getText().trim().equals("")){
+            Valid.textKosong(BtnTenagaMedis,"Tenaga Medis");
+        }else if(IDDokter.getText().trim().equals("")){
+            Valid.textKosong(IDDokter,"ID Dokter Satu Sehat");
+        }else if(IDEncounter.getText().trim().equals("")){
+            Valid.textKosong(IDEncounter,"ID Encounter Satu Sehat");
+        }else if(IDPasien.getText().trim().equals("")){
+            Valid.textKosong(IDPasien,"ID Pasien Satu Sehat");
+        }else if(KdDiagnosa1.getText().trim().equals("")){
+            Valid.textKosong(BtnDiagnosa1,"Diagnosa 1");
+        }else if((statusdiagnosa1.equals("true")||statusdiagnosa2.equals("true")||statusdiagnosa3.equals("true"))&&(KdTACC.getText().trim().equals("")||KdTACC.getText().trim().equals("-1"))){
+            JOptionPane.showMessageDialog(null,"Diagnosa non spesialistik harus ada alasan TACC");
+            BtnTACC.requestFocus();
+        }else if(KdSubSpesialis.getText().trim().equals("")||NmSubSpesialis.getText().trim().equals("")){
+            Valid.textKosong(BtnSubSpesialis,"Subspesialis");
+        }else if(cekKriteria()==false){
+            BtnKriteria.requestFocus();
+        }else if(KdPpkRujukan.getText().trim().equals("")||NmPpkRujukan.getText().trim().equals("")){
+            Valid.textKosong(BtnFaskes,"PPK Rujukan");
+        }else if(KdPpkSatuSehat.getText().trim().equals("")){
+            JOptionPane.showMessageDialog(null,"Maaf, PPK Rujukan belum memiliki kode Satu Sehat. Silahkan pilih PPK Rujukan yang lain...!!!!");
+            tbFaskes.requestFocus();
+        }else if(idkriteria.equals("")||idfaskes.equals("")||(!pencarianfaskes.equals(getPencarian()))){
+            JOptionPane.showMessageDialog(null,"Maaf, isian rujukan berubah setelah PPK Rujukan dicari. Silahkan cari kembali PPK Rujukan...!!!!");
+            BtnFaskes.requestFocus();
+        }else if(Keterangan.getText().trim().equals("")){
+            Valid.textKosong(Keterangan,"Keterangan Rujukan");
+        }else if(Instruksi.getText().trim().equals("")){
+            Valid.textKosong(Instruksi,"Instruksi Pasien");
+        }else{
+            return true;
+        }
+        return false;
+    }
+
     private boolean cekKriteria() {
         if(tbKriteria.isEditing()){
             tbKriteria.getCellEditor().stopCellEditing();
@@ -3452,6 +3534,11 @@ public final class PCareRujukanKompetensi extends javax.swing.JDialog {
         return IDEncounter.getText()+"|"+KdDiagnosa1.getText()+"|"+KdKelompok.getText()+"|"+KdSubSpesialis.getText()+"|"+KdSarana.getText()+"|"+TanggalEstRujuk.getSelectedItem()+"|"+getKriteria()+"|"+Propinsi.getSelectedItem()+"|"+Kabupaten.getSelectedItem();
     }
 
+    //bagian yang sudah terkirim ke Satu Sehat
+    private String getRujukan() {
+        return KdTenagaMedis.getText()+"|"+KdPpkRujukan.getText()+"|"+Keterangan.getText()+"|"+Instruksi.getText()+"|"+getPencarian();
+    }
+
     private String getKode(widget.ComboBox pilihan) {
         if((pilihan.getSelectedItem()==null)||(!pilihan.getSelectedItem().toString().contains(" - "))){
             return "";
@@ -3481,28 +3568,28 @@ public final class PCareRujukanKompetensi extends javax.swing.JDialog {
         if(!nokunjungan.equals("")){
             hasil=Sequel.menyimpantf2("pcare_rujuk_subspesialis","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","No.Rawat",50,new String[]{
                 TNoRw.getText(),nokunjungan,Valid.SetTgl(TglDaftar.getText()),TNoRM.getText(),TPasien.getText(),
-                NoKartu.getText(),KdPoliTujuan.getText(),NmPoliTujuan.getText(),Valid.MaxTeks(Keluhan.getText(),400),KdSadar.getText(),
+                NoKartu.getText(),KdPoliTujuan.getText(),NmPoliTujuan.getText(),BridgingLogAPI.teks(Keluhan.getText(),400),KdSadar.getText(),
                 NmSadar.getText(),Sistole.getText(),Diastole.getText(),BeratBadan.getText(),TinggiBadan.getText(),
-                Respiratory.getText(),Heartrate.getText(),LingkarPerut.getText(),Valid.MaxTeks(TerapiObat.getText(),2000),"4",
-                "Rujuk Lanjut",Valid.SetTgl(TanggalPulang.getSelectedItem()+""),KdTenagaMedis.getText(),Valid.MaxTeks(NmTenagaMedis.getText(),50),KdDiagnosa1.getText(),
-                Valid.MaxTeks(NmDiagnosa1.getText(),400),KdDiagnosa2.getText(),Valid.MaxTeks(NmDiagnosa2.getText(),400),KdDiagnosa3.getText(),Valid.MaxTeks(NmDiagnosa3.getText(),400),
-                Valid.SetTgl(TanggalEstRujuk.getSelectedItem()+""),KdPpkRujukan.getText(),Valid.MaxTeks(NmPpkRujukan.getText(),100),KdSubSpesialis.getText(),Valid.MaxTeks(NmSubSpesialis.getText(),50),
-                KdSarana.getText(),Valid.MaxTeks(NmSarana.getText(),50),KdTACC.getText(),NmTACC.getText(),Valid.MaxTeks(AlasanTACC.getText(),400),
+                Respiratory.getText(),Heartrate.getText(),LingkarPerut.getText(),BridgingLogAPI.teks(TerapiObat.getText(),2000),"4",
+                "Rujuk Lanjut",Valid.SetTgl(TanggalPulang.getSelectedItem()+""),KdTenagaMedis.getText(),BridgingLogAPI.teks(NmTenagaMedis.getText(),50),KdDiagnosa1.getText(),
+                BridgingLogAPI.teks(NmDiagnosa1.getText(),400),KdDiagnosa2.getText(),BridgingLogAPI.teks(NmDiagnosa2.getText(),400),KdDiagnosa3.getText(),BridgingLogAPI.teks(NmDiagnosa3.getText(),400),
+                Valid.SetTgl(TanggalEstRujuk.getSelectedItem()+""),KdPpkRujukan.getText(),BridgingLogAPI.teks(NmPpkRujukan.getText(),100),KdSubSpesialis.getText(),BridgingLogAPI.teks(NmSubSpesialis.getText(),50),
+                KdSarana.getText(),BridgingLogAPI.teks(NmSarana.getText(),50),KdTACC.getText(),NmTACC.getText(),BridgingLogAPI.teks(AlasanTACC.getText(),400),
                 KdAlergiMakanan.getText(),NmAlergiMakanan.getText(),KdAlergiUdara.getText(),NmAlergiUdara.getText(),KdAlergiObat.getText(),
-                NmAlergiObat.getText(),KdPrognosa.getText(),NmPrognosa.getText(),Valid.MaxTeks(TerapiNonObat.getText(),2000),Valid.MaxTeks(BMHP.getText(),2000)
+                NmAlergiObat.getText(),KdPrognosa.getText(),NmPrognosa.getText(),BridgingLogAPI.teks(TerapiNonObat.getText(),2000),BridgingLogAPI.teks(BMHP.getText(),2000)
             });
         }
         if(hasil==true){
             hasil=Sequel.menyimpantf2("pcare_rujuk_kompetensi","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","Rujukan Kompetensi",20,new String[]{
                 TNoRw.getText(),response.path("noRujukanSatuSehat").asText().replaceAll("null",""),response.path("serviceRequestId").asText().replaceAll("null",""),idkriteria,idfaskes,
                 KdKelompok.getText(),NmKelompok.getText(),koneksiDB.IDSATUSEHAT(),KdPpkSatuSehat.getText(),IDPasien.getText(),IDDokter.getText(),IDEncounter.getText(),
-                Instruksi.getText(),Keterangan.getText(),getKode(Propinsi),getNama(Propinsi),getKode(Kabupaten),getNama(Kabupaten),Valid.MaxTeks(alamattujuan,250),Valid.MaxTeks(stratatujuan,20)
+                BridgingLogAPI.teks(Instruksi.getText(),500),BridgingLogAPI.teks(Keterangan.getText(),500),getKode(Propinsi),getNama(Propinsi),getKode(Kabupaten),getNama(Kabupaten),BridgingLogAPI.teks(alamattujuan,250),BridgingLogAPI.teks(stratatujuan,20)
             });
         }
         if(hasil==true){
             for(i=0;i<tbKriteria.getRowCount();i++){
                 if(Sequel.menyimpantf2("pcare_rujuk_kompetensi_kriteria","?,?,?,?,?,?","Kriteria Rujukan",6,new String[]{
-                        TNoRw.getText(),tbKriteria.getValueAt(i,1).toString(),tbKriteria.getValueAt(i,2).toString(),tbKriteria.getValueAt(i,3).toString(),
+                        TNoRw.getText(),tbKriteria.getValueAt(i,1).toString(),BridgingLogAPI.teks(tbKriteria.getValueAt(i,2).toString(),200),tbKriteria.getValueAt(i,3).toString(),
                         tbKriteria.getValueAt(i,0).toString(),(tbKriteria.getValueAt(i,0).toString().equals("true")?tbKriteria.getValueAt(i,4).toString().trim():"")
                     })==false){
                     hasil=false;
@@ -3612,6 +3699,7 @@ public final class PCareRujukanKompetensi extends javax.swing.JDialog {
                     Sequel.meghapus("pcare_rujuk_subspesialis","no_rawat",tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
                     tabMode.removeRow(tbObat.getSelectedRow());
                     LCount.setText(""+tabMode.getRowCount());
+                    emptTeks();
                 }else{
                     JOptionPane.showMessageDialog(null,nameNode.path("message").asText());
                 }
@@ -3706,6 +3794,233 @@ public final class PCareRujukanKompetensi extends javax.swing.JDialog {
         }
     }
 
+    private void getData() {
+        if((tbObat.getSelectedRow()== -1)||(ceksukses==true)){
+            return;
+        }
+        emptDiagnosa();
+        jejaringwilayah=null;
+        Propinsi.removeAllItems();
+        Kabupaten.removeAllItems();
+        nokunjunganlama="";
+        statusdiagnosa1="";
+        statusdiagnosa2="";
+        statusdiagnosa3="";
+        try {
+            ps=koneksi.prepareStatement(
+                    "select pcare_rujuk_subspesialis.no_rawat,pcare_rujuk_subspesialis.noKunjungan,pcare_rujuk_subspesialis.tglDaftar,pcare_rujuk_subspesialis.no_rkm_medis,pcare_rujuk_subspesialis.nm_pasien,pcare_rujuk_subspesialis.noKartu,pcare_rujuk_subspesialis.kdPoli,"+
+                    "pcare_rujuk_subspesialis.nmPoli,pcare_rujuk_subspesialis.keluhan,pcare_rujuk_subspesialis.kdSadar,pcare_rujuk_subspesialis.nmSadar,pcare_rujuk_subspesialis.sistole,pcare_rujuk_subspesialis.diastole,pcare_rujuk_subspesialis.beratBadan,"+
+                    "pcare_rujuk_subspesialis.tinggiBadan,pcare_rujuk_subspesialis.respRate,pcare_rujuk_subspesialis.heartRate,pcare_rujuk_subspesialis.lingkarPerut,pcare_rujuk_subspesialis.terapi,pcare_rujuk_subspesialis.tglPulang,pcare_rujuk_subspesialis.kdDokter,"+
+                    "pcare_rujuk_subspesialis.nmDokter,pcare_rujuk_subspesialis.kdDiag1,pcare_rujuk_subspesialis.nmDiag1,pcare_rujuk_subspesialis.kdDiag2,pcare_rujuk_subspesialis.nmDiag2,pcare_rujuk_subspesialis.kdDiag3,pcare_rujuk_subspesialis.nmDiag3,"+
+                    "pcare_rujuk_subspesialis.tglEstRujuk,pcare_rujuk_subspesialis.kdPPK,pcare_rujuk_subspesialis.nmPPK,pcare_rujuk_subspesialis.kdSubSpesialis,pcare_rujuk_subspesialis.nmSubSpesialis,pcare_rujuk_subspesialis.kdSarana,pcare_rujuk_subspesialis.nmSarana,"+
+                    "pcare_rujuk_subspesialis.kdTACC,pcare_rujuk_subspesialis.nmTACC,pcare_rujuk_subspesialis.alasanTACC,pcare_rujuk_subspesialis.KdAlergiMakanan,pcare_rujuk_subspesialis.NmAlergiMakanan,pcare_rujuk_subspesialis.KdAlergiUdara,pcare_rujuk_subspesialis.NmAlergiUdara,"+
+                    "pcare_rujuk_subspesialis.KdAlergiObat,pcare_rujuk_subspesialis.NmAlergiObat,pcare_rujuk_subspesialis.KdPrognosa,pcare_rujuk_subspesialis.NmPrognosa,pcare_rujuk_subspesialis.terapi_non_obat,pcare_rujuk_subspesialis.bmhp,pcare_rujuk_kompetensi.id_kriteria,"+
+                    "pcare_rujuk_kompetensi.id_faskes,pcare_rujuk_kompetensi.kd_kelompok_layanan,pcare_rujuk_kompetensi.nm_kelompok_layanan,pcare_rujuk_kompetensi.kd_faskes_tujuan,pcare_rujuk_kompetensi.id_pasien,pcare_rujuk_kompetensi.id_dokter,pcare_rujuk_kompetensi.id_encounter,"+
+                    "pcare_rujuk_kompetensi.instruksi_pasien,pcare_rujuk_kompetensi.keterangan,pcare_rujuk_kompetensi.kd_prop,pcare_rujuk_kompetensi.nm_prop,pcare_rujuk_kompetensi.kd_kab,pcare_rujuk_kompetensi.nm_kab,pcare_rujuk_kompetensi.alamat_tujuan,"+
+                    "pcare_rujuk_kompetensi.strata_tujuan "+
+                    "from pcare_rujuk_kompetensi inner join pcare_rujuk_subspesialis on pcare_rujuk_subspesialis.no_rawat=pcare_rujuk_kompetensi.no_rawat where pcare_rujuk_kompetensi.no_rawat=?");
+            try {
+                ps.setString(1,tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
+                rs=ps.executeQuery();
+                if(rs.next()){
+                    nokunjunganlama=rs.getString("noKunjungan");
+                    TNoRw.setText(rs.getString("no_rawat"));
+                    TNoRM.setText(rs.getString("no_rkm_medis"));
+                    TPasien.setText(rs.getString("nm_pasien"));
+                    NoKartu.setText(rs.getString("noKartu"));
+                    KdPoliTujuan.setText(rs.getString("kdPoli"));
+                    NmPoliTujuan.setText(rs.getString("nmPoli"));
+                    Keluhan.setText(rs.getString("keluhan"));
+                    KdSadar.setText(rs.getString("kdSadar"));
+                    NmSadar.setText(rs.getString("nmSadar"));
+                    Sistole.setText(rs.getString("sistole"));
+                    Diastole.setText(rs.getString("diastole"));
+                    BeratBadan.setText(rs.getString("beratBadan"));
+                    TinggiBadan.setText(rs.getString("tinggiBadan"));
+                    Respiratory.setText(rs.getString("respRate"));
+                    Heartrate.setText(rs.getString("heartRate"));
+                    LingkarPerut.setText(rs.getString("lingkarPerut"));
+                    TerapiObat.setText(rs.getString("terapi"));
+                    KdTenagaMedis.setText(rs.getString("kdDokter"));
+                    NmTenagaMedis.setText(rs.getString("nmDokter"));
+                    KdDiagnosa1.setText(rs.getString("kdDiag1"));
+                    NmDiagnosa1.setText(rs.getString("nmDiag1"));
+                    KdDiagnosa2.setText(rs.getString("kdDiag2"));
+                    NmDiagnosa2.setText(rs.getString("nmDiag2"));
+                    KdDiagnosa3.setText(rs.getString("kdDiag3"));
+                    NmDiagnosa3.setText(rs.getString("nmDiag3"));
+                    KdSubSpesialis.setText(rs.getString("kdSubSpesialis"));
+                    NmSubSpesialis.setText(rs.getString("nmSubSpesialis"));
+                    KdSarana.setText(rs.getString("kdSarana"));
+                    NmSarana.setText(rs.getString("nmSarana"));
+                    KdTACC.setText(rs.getString("kdTACC"));
+                    NmTACC.setText(rs.getString("nmTACC"));
+                    AlasanTACC.setText(rs.getString("alasanTACC"));
+                    KdAlergiMakanan.setText(rs.getString("KdAlergiMakanan"));
+                    NmAlergiMakanan.setText(rs.getString("NmAlergiMakanan"));
+                    KdAlergiUdara.setText(rs.getString("KdAlergiUdara"));
+                    NmAlergiUdara.setText(rs.getString("NmAlergiUdara"));
+                    KdAlergiObat.setText(rs.getString("KdAlergiObat"));
+                    NmAlergiObat.setText(rs.getString("NmAlergiObat"));
+                    KdPrognosa.setText(rs.getString("KdPrognosa"));
+                    NmPrognosa.setText(rs.getString("NmPrognosa"));
+                    TerapiNonObat.setText(rs.getString("terapi_non_obat"));
+                    BMHP.setText(rs.getString("bmhp"));
+                    KdKelompok.setText(rs.getString("kd_kelompok_layanan"));
+                    NmKelompok.setText(rs.getString("nm_kelompok_layanan"));
+                    IDPasien.setText(rs.getString("id_pasien"));
+                    IDDokter.setText(rs.getString("id_dokter"));
+                    IDEncounter.setText(rs.getString("id_encounter"));
+                    Instruksi.setText(rs.getString("instruksi_pasien"));
+                    Keterangan.setText(rs.getString("keterangan"));
+                    TglDaftar.setText(Valid.SetTgl3(rs.getString("tglDaftar")));
+                    Valid.SetTgl(TanggalPulang,rs.getString("tglPulang"));
+                    Valid.SetTgl(TanggalEstRujuk,rs.getString("tglEstRujuk"));
+                    idkriteria=rs.getString("id_kriteria");
+                    idfaskes=rs.getString("id_faskes");
+                    Propinsi.addItem(rs.getString("kd_prop")+" - "+rs.getString("nm_prop"));
+                    Kabupaten.removeAllItems();
+                    Kabupaten.addItem(rs.getString("kd_kab")+" - "+rs.getString("nm_kab"));
+                    KdPpkRujukan.setText(rs.getString("kdPPK"));
+                    NmPpkRujukan.setText(rs.getString("nmPPK"));
+                    KdPpkSatuSehat.setText(rs.getString("kd_faskes_tujuan"));
+                    alamattujuan=rs.getString("alamat_tujuan");
+                    stratatujuan=rs.getString("strata_tujuan");
+                    tabModeFaskes.addRow(new Object[]{
+                        rs.getString("kdPPK"),rs.getString("nmPPK"),stratatujuan,"","","","","","","",alamattujuan,"",rs.getString("kd_faskes_tujuan"),""
+                    });
+                }
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+
+            ps=koneksi.prepareStatement(
+                    "select pcare_rujuk_kompetensi_kriteria.link_id,pcare_rujuk_kompetensi_kriteria.kriteria,pcare_rujuk_kompetensi_kriteria.tipe,pcare_rujuk_kompetensi_kriteria.dipilih,"+
+                    "pcare_rujuk_kompetensi_kriteria.kode_prosedur from pcare_rujuk_kompetensi_kriteria where pcare_rujuk_kompetensi_kriteria.no_rawat=?");
+            try {
+                ps.setString(1,TNoRw.getText());
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    tabModeKriteria.addRow(new Object[]{
+                        rs.getString("dipilih").equals("true"),rs.getString("link_id"),rs.getString("kriteria"),rs.getString("tipe"),rs.getString("kode_prosedur")
+                    });
+                }
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+        } catch (Exception e) {
+            System.out.println("Notifikasi : "+e);
+        }
+        //suhu tidak disimpan di data rujukan, diambil dari pemeriksaan terakhir
+        TSuhu.setText(Sequel.cariIsi("select pemeriksaan_ralan.suhu_tubuh from pemeriksaan_ralan where pemeriksaan_ralan.no_rawat=? order by pemeriksaan_ralan.tgl_perawatan desc,pemeriksaan_ralan.jam_rawat desc limit 1",TNoRw.getText()));
+        pencarianfaskes=getPencarian();
+        rujukanlama=getRujukan();
+    }
+
+    //PCare tidak menyediakan ubah rujukan Satu Sehat, yang diubah hanya data kunjungannya
+    private void ganti() {
+        try {
+            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            headers = new HttpHeaders();
+            headers.setContentType(MediaType.TEXT_PLAIN);
+            headers.add("X-Cons-ID",koneksiDB.CONSIDAPIPCARE());
+            utc=String.valueOf(api.GetUTCdatetimeAsString());
+            headers.add("X-Timestamp",utc);
+            headers.add("X-Signature",api.getHmac(utc));
+            headers.add("X-Authorization","Basic "+Base64.encodeBase64String(otorisasi.getBytes()));
+            headers.add("user_key",koneksiDB.USERKEYAPIPCARE());
+            URL = koneksiDB.URLAPIPCARE()+"/kunjungan/V1";
+            requestJson ="{" +
+                            "\"noKunjungan\": \""+nokunjunganlama+"\"," +
+                            "\"noKartu\": \""+NoKartu.getText()+"\"," +
+                            "\"keluhan\": \""+Valid.teksJson(Keluhan.getText())+"\"," +
+                            "\"kdSadar\": \""+KdSadar.getText()+"\"," +
+                            "\"sistole\": "+Sistole.getText()+"," +
+                            "\"diastole\": "+Diastole.getText()+"," +
+                            "\"beratBadan\": "+BeratBadan.getText()+"," +
+                            "\"tinggiBadan\": "+TinggiBadan.getText()+"," +
+                            "\"respRate\": "+Respiratory.getText()+"," +
+                            "\"heartRate\": "+Heartrate.getText()+"," +
+                            "\"lingkarPerut\": "+LingkarPerut.getText()+"," +
+                            "\"kdStatusPulang\": \"4\"," +
+                            "\"tglPulang\": \""+TanggalPulang.getSelectedItem()+"\"," +
+                            "\"kdDokter\": \""+KdTenagaMedis.getText()+"\"," +
+                            "\"kdDiag1\": \""+KdDiagnosa1.getText()+"\"," +
+                            "\"kdDiag2\": "+(KdDiagnosa2.getText().equals("")?"null":"\""+KdDiagnosa2.getText()+"\"")+"," +
+                            "\"kdDiag3\": "+(KdDiagnosa3.getText().equals("")?"null":"\""+KdDiagnosa3.getText()+"\"")+"," +
+                            "\"kdPoliRujukInternal\": null," +
+                            "\"rujukLanjut\": {" +
+                                "\"tglEstRujuk\": \""+TanggalEstRujuk.getSelectedItem()+"\"," +
+                                "\"kdppk\": \""+KdPpkRujukan.getText()+"\"," +
+                                "\"subSpesialis\": {" +
+                                    "\"kdSubSpesialis1\": \""+KdSubSpesialis.getText()+"\"," +
+                                    "\"kdSarana\": "+(KdSarana.getText().equals("")?"null":"\""+KdSarana.getText()+"\"") +
+                                "}," +
+                                "\"khusus\": null" +
+                            "}," +
+                            "\"kdTacc\": "+(KdTACC.getText().equals("")?"-1":KdTACC.getText())+"," +
+                            "\"alasanTacc\": "+(KdTACC.getText().equals("")||KdTACC.getText().equals("-1")?"null":"\""+Valid.teksJson(AlasanTACC.getText())+"\"")+"," +
+                            "\"anamnesa\": \""+Valid.teksJson(Keluhan.getText())+"\"," +
+                            "\"alergiMakan\": \""+KdAlergiMakanan.getText()+"\"," +
+                            "\"alergiUdara\": \""+KdAlergiUdara.getText()+"\"," +
+                            "\"alergiObat\": \""+KdAlergiObat.getText()+"\"," +
+                            "\"kdPrognosa\": \""+KdPrognosa.getText()+"\"," +
+                            "\"terapiObat\": \""+(TerapiObat.getText().trim().equals("")?"Tidak Ada":Valid.teksJson(TerapiObat.getText()))+"\"," +
+                            "\"terapiNonObat\": \""+(TerapiNonObat.getText().trim().equals("")?"Tidak Ada":Valid.teksJson(TerapiNonObat.getText()))+"\"," +
+                            "\"bmhp\": \""+(BMHP.getText().trim().equals("")?"Tidak Ada":Valid.teksJson(BMHP.getText()))+"\"," +
+                            "\"suhu\": \""+TSuhu.getText()+"\"" +
+                         "}";
+            System.out.println("URL : "+URL);
+            System.out.println("JSON : "+requestJson);
+            requestEntity = new HttpEntity(requestJson,headers);
+            root = api.kirim(HttpMethod.PUT,URL,requestEntity,utc);
+            nameNode = root.path("metaData");
+            System.out.println("code : "+nameNode.path("code").asText());
+            System.out.println("message : "+nameNode.path("message").asText());
+            if(nameNode.path("code").asText().equals("200")){
+                if(Sequel.mengedittf("pcare_rujuk_subspesialis","no_rawat=?","keluhan=?,kdSadar=?,nmSadar=?,sistole=?,diastole=?,beratBadan=?,tinggiBadan=?,respRate=?,heartRate=?,lingkarPerut=?,terapi=?,tglPulang=?,kdDiag2=?,nmDiag2=?,kdDiag3=?,nmDiag3=?,"+
+                        "kdTACC=?,nmTACC=?,alasanTACC=?,KdAlergiMakanan=?,NmAlergiMakanan=?,KdAlergiUdara=?,NmAlergiUdara=?,KdAlergiObat=?,NmAlergiObat=?,KdPrognosa=?,NmPrognosa=?,terapi_non_obat=?,bmhp=?",30,new String[]{
+                        BridgingLogAPI.teks(Keluhan.getText(),400),KdSadar.getText(),NmSadar.getText(),Sistole.getText(),Diastole.getText(),BeratBadan.getText(),TinggiBadan.getText(),Respiratory.getText(),
+                        Heartrate.getText(),LingkarPerut.getText(),BridgingLogAPI.teks(TerapiObat.getText(),2000),Valid.SetTgl(TanggalPulang.getSelectedItem()+""),KdDiagnosa2.getText(),
+                        BridgingLogAPI.teks(NmDiagnosa2.getText(),400),KdDiagnosa3.getText(),BridgingLogAPI.teks(NmDiagnosa3.getText(),400),KdTACC.getText(),NmTACC.getText(),BridgingLogAPI.teks(AlasanTACC.getText(),400),
+                        KdAlergiMakanan.getText(),NmAlergiMakanan.getText(),KdAlergiUdara.getText(),NmAlergiUdara.getText(),KdAlergiObat.getText(),NmAlergiObat.getText(),KdPrognosa.getText(),NmPrognosa.getText(),
+                        BridgingLogAPI.teks(TerapiNonObat.getText(),2000),BridgingLogAPI.teks(BMHP.getText(),2000),TNoRw.getText()
+                    })==true){
+                    JOptionPane.showMessageDialog(null,"Kunjungan "+nokunjunganlama+" berhasil diganti..!!");
+                    emptTeks();
+                    TabRawat.setSelectedIndex(1);
+                    runBackground(() ->tampil());
+                }else{
+                    JOptionPane.showMessageDialog(null,"Kunjungan "+nokunjunganlama+" sudah berubah di server PCare, tetapi gagal diganti di SIMRS.\nSilahkan klik Ganti sekali lagi...!!!!");
+                }
+            }else{
+                JOptionPane.showMessageDialog(null,nameNode.path("message").asText());
+            }
+        }catch (Exception ex) {
+            System.out.println("Notifikasi Bridging : "+ex);
+            if(ex.toString().contains("UnknownHostException")){
+                JOptionPane.showMessageDialog(null,"Koneksi ke server PCare terputus...!");
+            }else{
+                JOptionPane.showMessageDialog(null,"Respon dari server PCare tidak bisa dibaca. Silahkan cek dulu di PCare sebelum mengirim ulang...!");
+            }
+        }
+        this.setCursor(Cursor.getDefaultCursor());
+    }
+
     private void emptDiagnosa() {
         KdKelompok.setText("");
         NmKelompok.setText("");
@@ -3726,6 +4041,8 @@ public final class PCareRujukanKompetensi extends javax.swing.JDialog {
     }
 
     public void emptTeks() {
+        nokunjunganlama="";
+        rujukanlama="";
         TanggalEstRujuk.setDate(new Date());
         KdSubSpesialis.setText("");
         NmSubSpesialis.setText("");
@@ -3824,6 +4141,7 @@ public final class PCareRujukanKompetensi extends javax.swing.JDialog {
     public void isCek(){
         BtnSimpan.setEnabled(akses.getbridging_pcare_daftar());
         BtnHapus.setEnabled(akses.getbridging_pcare_daftar());
+        BtnEdit.setEnabled(akses.getbridging_pcare_daftar());
         BtnPrint.setEnabled(akses.getbridging_pcare_daftar());
     }
 

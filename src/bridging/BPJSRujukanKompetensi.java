@@ -2561,19 +2561,19 @@ public final class BPJSRujukanKompetensi extends javax.swing.JDialog {
             idservicerequest=Sequel.cariIsi("select bridging_rujukan_kompetensi.id_servicerequest from bridging_rujukan_kompetensi where bridging_rujukan_kompetensi.no_rujukan=?",norujukanlama);
         }
         boolean hasil=Sequel.mengedittf("bridging_rujukan_bpjs","no_rujukan=?","tglRujukan=?,tglRencanaKunjungan=?,ppkDirujuk=?,nm_ppkDirujuk=?,jnsPelayanan=?,catatan=?,diagRujukan=?,nama_diagRujukan=?,tipeRujukan=?,poliRujukan=?,nama_poliRujukan=?,user=?",13,new String[]{
-            Valid.SetTgl(TanggalRujukan.getSelectedItem()+""),Valid.SetTgl(TanggalKunjungan.getSelectedItem()+""),KdPpkRujukan.getText(),Valid.MaxTeks(NmPpkRujukan.getText(),100),
-            JenisPelayanan.getSelectedItem().toString().substring(0,1),Valid.MaxTeks(Catatan.getText(),200),KdPenyakit.getText(),NmPenyakit.getText(),TipeRujukan.getSelectedItem().toString(),
-            KdSpesialis.getText(),Valid.MaxTeks(NmSpesialis.getText(),50),user,norujukanlama
+            Valid.SetTgl(TanggalRujukan.getSelectedItem()+""),Valid.SetTgl(TanggalKunjungan.getSelectedItem()+""),KdPpkRujukan.getText(),BridgingLogAPI.teks(NmPpkRujukan.getText(),100),
+            JenisPelayanan.getSelectedItem().toString().substring(0,1),BridgingLogAPI.teks(Catatan.getText(),200),KdPenyakit.getText(),NmPenyakit.getText(),TipeRujukan.getSelectedItem().toString(),
+            KdSpesialis.getText(),BridgingLogAPI.teks(NmSpesialis.getText(),50),user,norujukanlama
         });
         if(hasil==true){
             Sequel.mengedittf("rujuk","no_rujuk=?","rujuk_ke=?,tgl_rujuk=?,keterangan_diagnosa=?,kd_dokter=?,keterangan=?",6,new String[]{
-                NmPpkRujukan.getText(),Valid.SetTgl(TanggalRujukan.getSelectedItem()+""),NmPenyakit.getText(),KdDokter.getText(),Catatan.getText(),norujukanlama
+                BridgingLogAPI.teks(NmPpkRujukan.getText(),150),Valid.SetTgl(TanggalRujukan.getSelectedItem()+""),NmPenyakit.getText(),KdDokter.getText(),BridgingLogAPI.teks(Catatan.getText(),200),norujukanlama
             });
             hasil=Sequel.mengedittf("bridging_rujukan_kompetensi","no_rujukan=?","no_rujukan_satusehat=?,id_servicerequest=?,id_kriteria=?,id_faskes=?,kd_kelompok_layanan=?,nm_kelompok_layanan=?,kd_faskes_perujuk=?,kd_faskes_tujuan=?,id_pasien=?,kd_dokter=?,"+
                 "id_dokter=?,id_encounter=?,instruksi_pasien=?,keterangan=?,kd_prop=?,nm_prop=?,kd_kab=?,nm_kab=?,alamat_tujuan=?,strata_tujuan=?",21,new String[]{
                 nomorbaru,idservicerequest,idkriteria,idfaskes,KdKelompok.getText(),NmKelompok.getText(),koneksiDB.IDSATUSEHAT(),KdPpkSatuSehat.getText(),IDPasien.getText(),KdDokter.getText(),
-                IDDokter.getText(),IDEncounter.getText(),Instruksi.getText(),Keterangan.getText(),getKode(Propinsi),getNama(Propinsi),getKode(Kabupaten),getNama(Kabupaten),
-                Valid.MaxTeks(alamattujuan,250),Valid.MaxTeks(stratatujuan,20),norujukanlama
+                IDDokter.getText(),IDEncounter.getText(),BridgingLogAPI.teks(Instruksi.getText(),500),BridgingLogAPI.teks(Keterangan.getText(),500),getKode(Propinsi),getNama(Propinsi),getKode(Kabupaten),getNama(Kabupaten),
+                BridgingLogAPI.teks(alamattujuan,250),BridgingLogAPI.teks(stratatujuan,20),norujukanlama
             });
         }
         if(hasil==true){
@@ -2581,7 +2581,7 @@ public final class BPJSRujukanKompetensi extends javax.swing.JDialog {
             hasil=simpanKriteria(norujukanlama);
             //tujuan pada resume klinis yang sudah dibuat ikut diganti
             Sequel.mengedittf("rujukan_resume_klinis","no_rawat=? and jenis='Rujukan' and no_rujukan=?","no_rujukan=?,alamat_tujuan=?,tanggal=?,kd_faskes_tujuan=?,nm_faskes_tujuan=?",7,new String[]{
-                nomorbaru,Valid.MaxTeks(alamattujuan,250),Valid.SetTgl(TanggalRujukan.getSelectedItem()+""),KdPpkRujukan.getText(),NmPpkRujukan.getText(),TNoRw.getText(),nomorlama
+                nomorbaru,BridgingLogAPI.teks(alamattujuan,250),Valid.SetTgl(TanggalRujukan.getSelectedItem()+""),KdPpkRujukan.getText(),BridgingLogAPI.teks(NmPpkRujukan.getText(),200),TNoRw.getText(),nomorlama
             });
         }
         return hasil;
@@ -2591,7 +2591,7 @@ public final class BPJSRujukanKompetensi extends javax.swing.JDialog {
         boolean hasil=true;
         for(i=0;i<tbKriteria.getRowCount();i++){
             if(Sequel.menyimpantf2("bridging_rujukan_kompetensi_kriteria","?,?,?,?,?,?","Kriteria Rujukan",6,new String[]{
-                    nomor,tbKriteria.getValueAt(i,1).toString(),tbKriteria.getValueAt(i,2).toString(),tbKriteria.getValueAt(i,3).toString(),
+                    nomor,tbKriteria.getValueAt(i,1).toString(),BridgingLogAPI.teks(tbKriteria.getValueAt(i,2).toString(),200),tbKriteria.getValueAt(i,3).toString(),
                     tbKriteria.getValueAt(i,0).toString(),(tbKriteria.getValueAt(i,0).toString().equals("true")?tbKriteria.getValueAt(i,4).toString().trim():"")
                 })==false){
                 hasil=false;
@@ -2605,20 +2605,20 @@ public final class BPJSRujukanKompetensi extends javax.swing.JDialog {
         if(!norujukan.equals("")){
             hasil=Sequel.menyimpantf2("bridging_rujukan_bpjs","?,?,?,?,?,?,?,?,?,?,?,?,?,?","No.Rujukan",14,new String[]{
                 NoSEP.getText(),Valid.SetTgl(TanggalRujukan.getSelectedItem()+""),Valid.SetTgl(TanggalKunjungan.getSelectedItem()+""),KdPpkRujukan.getText(),
-                Valid.MaxTeks(NmPpkRujukan.getText(),100),JenisPelayanan.getSelectedItem().toString().substring(0,1),
-                Valid.MaxTeks(Catatan.getText(),200),KdPenyakit.getText(),NmPenyakit.getText(),TipeRujukan.getSelectedItem().toString(),
-                KdSpesialis.getText(),Valid.MaxTeks(NmSpesialis.getText(),50),norujukan,user
+                BridgingLogAPI.teks(NmPpkRujukan.getText(),100),JenisPelayanan.getSelectedItem().toString().substring(0,1),
+                BridgingLogAPI.teks(Catatan.getText(),200),KdPenyakit.getText(),NmPenyakit.getText(),TipeRujukan.getSelectedItem().toString(),
+                KdSpesialis.getText(),BridgingLogAPI.teks(NmSpesialis.getText(),50),norujukan,user
             });
         }
         if(hasil==true){
             Sequel.menyimpan2("rujuk","?,?,?,?,?,?,?,?,?,?",10,new String[]{
-                norujukan,TNoRw.getText(),NmPpkRujukan.getText(),Valid.SetTgl(TanggalRujukan.getSelectedItem()+""),NmPenyakit.getText(),KdDokter.getText(),"-","-",Catatan.getText(),
+                norujukan,TNoRw.getText(),BridgingLogAPI.teks(NmPpkRujukan.getText(),150),Valid.SetTgl(TanggalRujukan.getSelectedItem()+""),NmPenyakit.getText(),KdDokter.getText(),"-","-",BridgingLogAPI.teks(Catatan.getText(),200),
                 Sequel.cariIsi("select current_time()")
             });
             hasil=Sequel.menyimpantf2("bridging_rujukan_kompetensi","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","Rujukan Kompetensi",21,new String[]{
                 norujukan,response.path("noRujukanSatuSehat").asText().replaceAll("null",""),response.path("serviceRequestId").asText().replaceAll("null",""),idkriteria,idfaskes,
                 KdKelompok.getText(),NmKelompok.getText(),koneksiDB.IDSATUSEHAT(),KdPpkSatuSehat.getText(),IDPasien.getText(),KdDokter.getText(),IDDokter.getText(),IDEncounter.getText(),
-                Instruksi.getText(),Keterangan.getText(),getKode(Propinsi),getNama(Propinsi),getKode(Kabupaten),getNama(Kabupaten),Valid.MaxTeks(alamattujuan,250),Valid.MaxTeks(stratatujuan,20)
+                BridgingLogAPI.teks(Instruksi.getText(),500),BridgingLogAPI.teks(Keterangan.getText(),500),getKode(Propinsi),getNama(Propinsi),getKode(Kabupaten),getNama(Kabupaten),BridgingLogAPI.teks(alamattujuan,250),BridgingLogAPI.teks(stratatujuan,20)
             });
         }
         if(hasil==true){
