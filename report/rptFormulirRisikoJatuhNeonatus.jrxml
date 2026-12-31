@@ -611,7 +611,7 @@
 					<font fontName="Tahoma" size="9" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<text><![CDATA[Orentasi Ruangan Pada Orang Tua/Keluarga]]></text>
+				<text><![CDATA[Orientasi Ruangan Pada Orang Tua/Keluarga]]></text>
 			</staticText>
 			<textField isStretchWithOverflow="true">
 				<reportElement positionType="Float" x="484" y="80" width="66" height="14" uuid="4dc8d396-db01-485c-9d4d-2246c8704084">

@@ -619,7 +619,7 @@
 					<font fontName="Tahoma" size="9" isBold="true"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<text><![CDATA[AIRBONE DISEASE]]></text>
+				<text><![CDATA[AIRBORNE DISEASE]]></text>
 			</staticText>
 			<staticText>
 				<reportElement mode="Transparent" x="28" y="35" width="446" height="14" forecolor="#000000" backcolor="#F0F0DC" uuid="19f2ab39-2e38-426d-960f-9ce8473a5969"/>
@@ -689,7 +689,7 @@
 					<font fontName="Tahoma" size="9" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<text><![CDATA[Airbone Lainnya]]></text>
+				<text><![CDATA[Airborne Lainnya]]></text>
 			</staticText>
 			<textField isStretchWithOverflow="true">
 				<reportElement positionType="Float" x="484" y="95" width="66" height="14" uuid="d7a16320-4492-45fe-a6b5-951f4c240c18">
@@ -1365,7 +1365,7 @@
 					<font fontName="Tahoma" size="9" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<text><![CDATA[Intruksi Rawat Isolasi Dari DPJP]]></text>
+				<text><![CDATA[Instruksi Rawat Isolasi Dari DPJP]]></text>
 			</staticText>
 			<staticText>
 				<reportElement mode="Transparent" x="28" y="432" width="234" height="14" forecolor="#000000" backcolor="#F0F0DC" uuid="940d6a34-3dfd-4a0a-9738-7a72ef94b93d"/>

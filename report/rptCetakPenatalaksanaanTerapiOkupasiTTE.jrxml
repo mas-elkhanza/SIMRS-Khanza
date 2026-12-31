@@ -660,7 +660,7 @@
 					<font fontName="Tahoma" size="8" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Pemeriksan Penunjang : "+$F{pemeriksaan_penunjang}]]></textFieldExpression>
+				<textFieldExpression><![CDATA["Pemeriksaan Penunjang : "+$F{pemeriksaan_penunjang}]]></textFieldExpression>
 			</textField>
 			<line>
 				<reportElement x="0" y="385" width="557" height="1" uuid="fc496ac4-44d4-4310-8bef-667ebd1511ce"/>

@@ -859,7 +859,7 @@
 				<textElement textAlignment="Right">
 					<font fontName="Tahoma" size="7"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Efek Samping Obat Psikatri :"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["Efek Samping Obat Psikiatri :"]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement x="130" y="0" width="50" height="11" uuid="1947b461-ee5d-4cce-a3c6-8bb49c255ae0"/>

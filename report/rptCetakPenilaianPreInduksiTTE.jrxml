@@ -998,7 +998,7 @@
 					<font fontName="Tahoma" size="8" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Keteter : "+$F{teknik_regional_kateter}]]></textFieldExpression>
+				<textFieldExpression><![CDATA["Kateter : "+$F{teknik_regional_kateter}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true">
 				<reportElement positionType="Float" x="172" y="407" width="382" height="11" uuid="c56cd1db-772a-49bd-84f7-d7bd899ff1f2">

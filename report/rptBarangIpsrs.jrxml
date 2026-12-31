@@ -67,7 +67,7 @@ on ipsrsbarang.kode_sat=kodesatuan.kode_sat and ipsrsbarang.jenis=ipsrsjenisbara
 					<font fontName="Tahoma" size="11" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<text><![CDATA[Data Barang Non Medis, Radiologi, Loundry, ATK, IPSRS]]></text>
+				<text><![CDATA[Data Barang Non Medis, Radiologi, Laundry, ATK, IPSRS]]></text>
 			</staticText>
 			<textField>
 				<reportElement x="0" y="25" width="555" height="14" uuid="fabc236a-9d10-437f-818b-d2a65340d0e2"/>

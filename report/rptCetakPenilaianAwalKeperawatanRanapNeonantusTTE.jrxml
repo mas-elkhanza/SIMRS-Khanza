@@ -1803,7 +1803,7 @@
 					<font fontName="Tahoma" size="8"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<text><![CDATA[Deperoleh Dari]]></text>
+				<text><![CDATA[Diperoleh Dari]]></text>
 			</staticText>
 			<textField pattern="dd/MM/yyyy">
 				<reportElement x="377" y="30" width="66" height="11" uuid="c2c10f93-94f2-4c39-b70f-bca3289a0493">
@@ -2542,7 +2542,7 @@
 					<font fontName="Tahoma" size="8"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<text><![CDATA[Antopometri BBL]]></text>
+				<text><![CDATA[Antropometri BBL]]></text>
 			</staticText>
 			<textField>
 				<reportElement x="226" y="82" width="22" height="11" uuid="cedf31ef-7180-4f8b-b1d0-55e92855972a">

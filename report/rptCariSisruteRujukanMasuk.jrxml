@@ -229,7 +229,7 @@
 				<textElement verticalAlignment="Middle" lineSpacing="Single">
 					<font fontName="Tahoma" size="8" isBold="false"/>
 				</textElement>
-				<text><![CDATA[Dignosa Rujuk]]></text>
+				<text><![CDATA[Diagnosa Rujuk]]></text>
 			</staticText>
 			<staticText>
 				<reportElement mode="Opaque" x="1429" y="84" width="78" height="16" forecolor="#000000" backcolor="#F0F0DC"/>

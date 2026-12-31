@@ -828,7 +828,7 @@
 					<font fontName="Tahoma" size="9" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<text><![CDATA[Adanya Diagnosa Gangguang Jiwa]]></text>
+				<text><![CDATA[Adanya Diagnosa Gangguan Jiwa]]></text>
 			</staticText>
 			<staticText>
 				<reportElement mode="Transparent" x="4" y="68" width="181" height="14" forecolor="#000000" backcolor="#F0F0DC" uuid="ecb412c8-bdde-4d09-99e6-bab6f38d4c31"/>

@@ -197,7 +197,7 @@ inner join dokter on uji_fungsi_kfr.kd_dokter=dokter.kd_dokter]]>
 					<font fontName="Tahoma" size="8" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<text><![CDATA[Diagnosis Fugsional]]></text>
+				<text><![CDATA[Diagnosis Fungsional]]></text>
 			</staticText>
 			<staticText>
 				<reportElement mode="Opaque" x="260" y="0" width="44" height="16" forecolor="#000000" backcolor="#F0F0DC" uuid="f24b606f-5ee8-4085-89ab-d71ce3951409"/>

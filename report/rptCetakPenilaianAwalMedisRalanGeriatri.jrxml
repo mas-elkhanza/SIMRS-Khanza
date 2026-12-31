@@ -1348,7 +1348,7 @@
 					<font fontName="Tahoma" size="8" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Skrinning Risiko Jatuh (OMS) : "+$F{skrining_jatuh}]]></textFieldExpression>
+				<textFieldExpression><![CDATA["Skrining Risiko Jatuh (OMS) : "+$F{skrining_jatuh}]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement mode="Transparent" x="250" y="412" width="305" height="11" uuid="a0fa7ec8-a334-45b5-8f34-08f398cd6beb">

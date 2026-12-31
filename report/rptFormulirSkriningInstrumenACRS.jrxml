@@ -875,7 +875,7 @@
 					<font fontName="Tahoma" size="9" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<text><![CDATA[II. INTEPRETASI/KESIMPULAN HASIL PEMERIKSAAN (ACRS)]]></text>
+				<text><![CDATA[II. INTERPRETASI/KESIMPULAN HASIL PEMERIKSAAN (ACRS)]]></text>
 			</staticText>
 			<line>
 				<reportElement positionType="FixRelativeToBottom" x="10" y="0" width="1" height="33" uuid="133d4578-8563-4f73-9c35-4fc874150934">

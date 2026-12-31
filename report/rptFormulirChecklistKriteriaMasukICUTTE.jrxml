@@ -1698,7 +1698,7 @@
 					<font fontName="Tahoma" size="9" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<text><![CDATA[Perbedaan Cerebrovaskuler, SAH, Atau Contusion Dengan Gangguan Kesadaran Atau Neorologi]]></text>
+				<text><![CDATA[Perbedaan Cerebrovaskuler, SAH, Atau Contusion Dengan Gangguan Kesadaran Atau Neurologi]]></text>
 			</staticText>
 			<staticText>
 				<reportElement mode="Transparent" x="28" y="562" width="446" height="14" forecolor="#000000" backcolor="#F0F0DC" uuid="3c3f97f4-82a5-4441-8986-ac0c92d8483c"/>
@@ -1944,7 +1944,7 @@
 					<font fontName="Tahoma" size="9" isBold="true"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<text><![CDATA[KRITERIA FISILOGIS KLINIS]]></text>
+				<text><![CDATA[KRITERIA FISIOLOGIS KLINIS]]></text>
 			</staticText>
 			<staticText>
 				<reportElement mode="Transparent" x="2" y="577" width="20" height="14" forecolor="#000000" backcolor="#F0F0DC" uuid="4b807c3b-aced-481b-9a01-2b173a2356eb">

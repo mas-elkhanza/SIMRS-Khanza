@@ -67,7 +67,7 @@
 					<font fontName="Tahoma" size="11" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<text><![CDATA[Data Stok Keluar Barang Non Medis, Radiologi, Loundry, ATK, IPSRS]]></text>
+				<text><![CDATA[Data Stok Keluar Barang Non Medis, Radiologi, Laundry, ATK, IPSRS]]></text>
 			</staticText>
 			<line>
 				<reportElement x="0" y="48" width="802" height="1" uuid="77db3bd7-dc51-4949-991a-9c98c4caf461"/>

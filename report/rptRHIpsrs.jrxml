@@ -68,7 +68,7 @@
 				<textElement textAlignment="Center" lineSpacing="Single">
 					<font fontName="Tahoma" size="14" isBold="false"/>
 				</textElement>
-				<text><![CDATA[Rekap Harian Pengadaan Barang Non Medis, Radiologi, Loundry, ATK, Dapur, IPSRS]]></text>
+				<text><![CDATA[Rekap Harian Pengadaan Barang Non Medis, Radiologi, Laundry, ATK, Dapur, IPSRS]]></text>
 			</staticText>
 			<textField>
 				<reportElement x="2" y="35" width="800" height="14"/>

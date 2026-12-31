@@ -510,7 +510,7 @@ Keluar]]></text>
 					<font fontName="Tahoma" size="8" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<text><![CDATA[Dokter Pegirim]]></text>
+				<text><![CDATA[Dokter Pengirim]]></text>
 			</staticText>
 			<staticText>
 				<reportElement mode="Opaque" x="1199" y="0" width="30" height="23" forecolor="#000000" backcolor="#F0F0DC" uuid="d8536ccc-c51b-4f89-8235-c1915e3cae4e">

@@ -41,7 +41,7 @@
 				<textElement textAlignment="Center" lineSpacing="Single">
 					<font fontName="Tahoma" size="11" isBold="false"/>
 				</textElement>
-				<text><![CDATA[Rekap Harian Stok Keluar Barang Non Medis, Radiologi, Loundry, ATK, Dapur, IPSRS]]></text>
+				<text><![CDATA[Rekap Harian Stok Keluar Barang Non Medis, Radiologi, Laundry, ATK, Dapur, IPSRS]]></text>
 			</staticText>
 			<image scaleImage="FillFrame" onErrorType="Blank">
 				<reportElement x="0" y="2" width="48" height="45"/>

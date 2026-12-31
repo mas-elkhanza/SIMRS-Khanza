@@ -811,7 +811,7 @@
 					<font fontName="Tahoma" size="9" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<text><![CDATA[10. Warga Binaan Permasyarakatan (WBP) ?]]></text>
+				<text><![CDATA[10. Warga Binaan Pemasyarakatan (WBP) ?]]></text>
 			</staticText>
 			<textField isStretchWithOverflow="true">
 				<reportElement positionType="Float" x="310" y="446" width="235" height="14" uuid="2820d49b-7333-4876-95f3-0fb9b4876ebb">
