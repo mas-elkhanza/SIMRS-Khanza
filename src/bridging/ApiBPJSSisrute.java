@@ -57,6 +57,12 @@ public class ApiBPJSSisrute {
         }
     }
 
+    //rujukan FKTP memakai secret key dan cons id PCare
+    public ApiBPJSSisrute(String secretkey,String consid){
+        Key = secretkey;
+        Consid = consid;
+    }
+
     public String getHmac(String utc) {
         salt = Consid +"&"+utc;
 	generateHmacSHA256Signature = null;

@@ -20178,6 +20178,74 @@ LOCK TABLES `pcare_rujuk_khusus` WRITE;
 UNLOCK TABLES;
 
 --
+-- Table structure for table `pcare_rujuk_kompetensi`
+--
+
+DROP TABLE IF EXISTS `pcare_rujuk_kompetensi`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `pcare_rujuk_kompetensi` (
+  `no_rawat` varchar(17) NOT NULL,
+  `no_rujukan_satusehat` varchar(60) NOT NULL,
+  `id_servicerequest` varchar(60) NOT NULL,
+  `id_kriteria` varchar(60) NOT NULL,
+  `id_faskes` varchar(60) NOT NULL,
+  `kd_kelompok_layanan` varchar(10) NOT NULL,
+  `nm_kelompok_layanan` varchar(150) NOT NULL,
+  `kd_faskes_perujuk` varchar(20) NOT NULL,
+  `kd_faskes_tujuan` varchar(20) NOT NULL,
+  `id_pasien` varchar(30) NOT NULL,
+  `id_dokter` varchar(30) NOT NULL,
+  `id_encounter` varchar(40) NOT NULL,
+  `instruksi_pasien` text NOT NULL,
+  `keterangan` text NOT NULL,
+  `kd_prop` varchar(10) NOT NULL,
+  `nm_prop` varchar(60) NOT NULL,
+  `kd_kab` varchar(10) NOT NULL,
+  `nm_kab` varchar(60) NOT NULL,
+  PRIMARY KEY (`no_rawat`),
+  CONSTRAINT `pcare_rujuk_kompetensi_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `pcare_rujuk_subspesialis` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `pcare_rujuk_kompetensi`
+--
+
+LOCK TABLES `pcare_rujuk_kompetensi` WRITE;
+/*!40000 ALTER TABLE `pcare_rujuk_kompetensi` DISABLE KEYS */;
+/*!40000 ALTER TABLE `pcare_rujuk_kompetensi` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `pcare_rujuk_kompetensi_kriteria`
+--
+
+DROP TABLE IF EXISTS `pcare_rujuk_kompetensi_kriteria`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `pcare_rujuk_kompetensi_kriteria` (
+  `no_rawat` varchar(17) NOT NULL,
+  `link_id` varchar(50) NOT NULL,
+  `kriteria` varchar(200) NOT NULL,
+  `tipe` varchar(20) NOT NULL,
+  `dipilih` enum('true','false') NOT NULL,
+  `kode_prosedur` varchar(20) NOT NULL,
+  PRIMARY KEY (`no_rawat`,`link_id`),
+  CONSTRAINT `pcare_rujuk_kompetensi_kriteria_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `pcare_rujuk_kompetensi` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `pcare_rujuk_kompetensi_kriteria`
+--
+
+LOCK TABLES `pcare_rujuk_kompetensi_kriteria` WRITE;
+/*!40000 ALTER TABLE `pcare_rujuk_kompetensi_kriteria` DISABLE KEYS */;
+/*!40000 ALTER TABLE `pcare_rujuk_kompetensi_kriteria` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `pcare_rujuk_subspesialis`
 --
 
@@ -51917,4 +51985,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-31 20:49:57
+-- Dump completed on 2026-12-31 21:07:13

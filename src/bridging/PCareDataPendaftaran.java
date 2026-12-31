@@ -527,6 +527,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
         ppFilterGagal = new widget.MenuItem();
         ppSinkronGagal = new widget.MenuItem();
         ppJadikanKunjungan = new widget.MenuItem();
+        ppRujukanKompetensi = new widget.MenuItem();
         jPopupMenu3 = new widget.PopupMenu();
         ppRujukanPCare = new widget.MenuItem();
         StatusDiagnosa1 = new widget.TextBox();
@@ -1138,6 +1139,22 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
             }
         });
         jPopupMenu2.add(ppJadikanKunjungan);
+
+        ppRujukanKompetensi.setBackground(new java.awt.Color(255, 255, 254));
+        ppRujukanKompetensi.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        ppRujukanKompetensi.setForeground(new java.awt.Color(50, 50, 50));
+        ppRujukanKompetensi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        ppRujukanKompetensi.setText("Rujukan Berbasis Kompetensi");
+        ppRujukanKompetensi.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        ppRujukanKompetensi.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        ppRujukanKompetensi.setName("ppRujukanKompetensi"); // NOI18N
+        ppRujukanKompetensi.setPreferredSize(new java.awt.Dimension(190, 26));
+        ppRujukanKompetensi.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ppRujukanKompetensiBtnPrintActionPerformed(evt);
+            }
+        });
+        jPopupMenu2.add(ppRujukanKompetensi);
 
         jPopupMenu3.setName("jPopupMenu3"); // NOI18N
 
@@ -6280,6 +6297,38 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_ppJadikanKunjunganBtnPrintActionPerformed
 
+    private void ppRujukanKompetensiBtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppRujukanKompetensiBtnPrintActionPerformed
+        if(tbPendaftaran.getSelectedRow()!= -1){
+            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            i=tbPendaftaran.getSelectedRow();
+            emptTeks();
+            NoKartu.setText(tbPendaftaran.getValueAt(i,5).toString());
+            TPasien.setText(tbPendaftaran.getValueAt(i,3).toString());
+            setNoRm2(tbPendaftaran.getValueAt(i,0).toString());
+            PCareRujukanKompetensi form=new PCareRujukanKompetensi(null,false);
+            form.isCek();
+            form.setPasien(
+                tbPendaftaran.getValueAt(i,0).toString(),tbPendaftaran.getValueAt(i,2).toString(),tbPendaftaran.getValueAt(i,3).toString(),tbPendaftaran.getValueAt(i,5).toString(),
+                Valid.SetTgl3(tbPendaftaran.getValueAt(i,1).toString()),tbPendaftaran.getValueAt(i,6).toString(),tbPendaftaran.getValueAt(i,7).toString()
+            );
+            form.setPemeriksaan(
+                Keluhan.getText(),Sistole.getText(),Diastole.getText(),BeratBadan.getText(),TinggiBadan.getText(),LingkarPerut.getText(),Respiratory.getText(),Heartrate.getText(),TSuhu.getText(),
+                KdSadar.getText(),NmSadar.getText(),KdPrognosa.getText(),NmPrognosa.getText(),KdAlergiMakanan.getText(),NmAlergiMakanan.getText(),KdAlergiUdara.getText(),NmAlergiUdara.getText(),
+                KdAlergiObat.getText(),NmAlergiObat.getText()
+            );
+            form.setDiagnosa(
+                KdTenagaMedis.getText(),NmTenagaMedis.getText(),KdDiagnosa1.getText(),NmDiagnosa1.getText(),KdDiagnosa2.getText(),NmDiagnosa2.getText(),KdDiagnosa3.getText(),NmDiagnosa3.getText(),
+                TerapiObat.getText(),TerapiNonObat.getText(),BMHP.getText(),TanggalPulang.getDate()
+            );
+            form.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            form.setLocationRelativeTo(internalFrame1);
+            form.setVisible(true);
+            this.setCursor(Cursor.getDefaultCursor());
+        }else{
+            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih dulu data pendaftaran yang mau dirujuk...!!!!");
+        }
+    }//GEN-LAST:event_ppRujukanKompetensiBtnPrintActionPerformed
+
     private void ppKirimTindakanObatBtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppKirimTindakanObatBtnPrintActionPerformed
         for(i=0;i<tbKunjungan.getRowCount();i++){
             if(tbKunjungan.getValueAt(i,30).toString().equals("Terkirim")){
@@ -7464,6 +7513,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
     private widget.MenuItem ppJadikanKunjungan;
     private widget.MenuItem ppKirimTindakanObat;
     private widget.MenuItem ppRiwayat;
+    private widget.MenuItem ppRujukanKompetensi;
     private widget.MenuItem ppRujukanPCare;
     private widget.MenuItem ppSinkronGagal;
     private widget.Tanggal tanggal;
@@ -8760,6 +8810,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
         MnPemberianObat.setEnabled(akses.getpcare_pemberian_obat());
         MnTIndakan.setEnabled(akses.getpcare_pemberian_tindakan());
         MnTIndakan1.setEnabled(akses.getpcare_pemberian_tindakan());
+        ppRujukanKompetensi.setEnabled(akses.getbridging_pcare_daftar());
         ppRiwayat.setEnabled(akses.getresume_pasien());            
     }
     
