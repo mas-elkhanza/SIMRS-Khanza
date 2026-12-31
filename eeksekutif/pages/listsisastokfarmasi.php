@@ -39,8 +39,8 @@
                         <tbody>
                         <?php
                             $sqlkolomstok = "";
-                            foreach($bangsalList as $kodebangsal) {
-                                $sqlkolomstok .= ",sum(case when g.kd_bangsal='".$kodebangsal."' then g.total_stok else 0 end) as stok_".$kodebangsal;
+                            foreach($bangsalList as $urutbangsal => $kodebangsal) {
+                                $sqlkolomstok .= ",sum(case when g.kd_bangsal='".$kodebangsal."' then g.total_stok else 0 end) as stok_".$urutbangsal;
                             }
                             $no        = 1;
                             $totalAset    = 0;
@@ -65,14 +65,14 @@
                                         <td align='left' style='white-space:nowrap;'>".$rsqueryStok["nama_golongan"]."</td>
                                         <td align='left' style='white-space:nowrap;'>".$rsqueryStok["kode_sat"]."</td>
                                         <td align='right' style='white-space:nowrap;'>".number_format($rsqueryStok["dasar"],0,',','.')."</td>";
-                                foreach($bangsalList as $kodebangsal) {
-                                    $stokbangsal  = (int)$rsqueryStok["stok_".$kodebangsal];
+                                foreach($bangsalList as $urutbangsal => $kodebangsal) {
+                                    $stokbangsal  = (float)$rsqueryStok["stok_".$urutbangsal];
                                     $totalBarang += $stokbangsal;
                                     if(!isset($depoAset[$kodebangsal])) {
                                         $depoAset[$kodebangsal] = 0;
                                     }
                                     $depoAset[$kodebangsal] += $rsqueryStok["dasar"] * $stokbangsal;
-                                    echo "<td align='right' style='white-space:nowrap;'>".number_format($stokbangsal,0,',','.')."</td>";
+                                    echo "<td align='right' style='white-space:nowrap;'>".number_format($stokbangsal,(round($stokbangsal,2)==round($stokbangsal)?0:2),',','.')."</td>";
                                 }
                                 $nilaiAsetBarang  = $rsqueryStok["dasar"] * $totalBarang;
                                 $totalAset       += $nilaiAsetBarang;
@@ -88,7 +88,7 @@
                                     $golonganAset[$rsqueryStok["nama_golongan"]] = 0;
                                 }
                                 $golonganAset[$rsqueryStok["nama_golongan"]] += $nilaiAsetBarang;
-                                echo "<td align='right' style='white-space:nowrap;'>".number_format($totalBarang,0,',','.')."</td>
+                                echo "<td align='right' style='white-space:nowrap;'>".number_format($totalBarang,(round($totalBarang,2)==round($totalBarang)?0:2),',','.')."</td>
                                         <td align='right' style='white-space:nowrap;'>".number_format($nilaiAsetBarang,0,',','.')."</td>
                                       </tr>";
                             }

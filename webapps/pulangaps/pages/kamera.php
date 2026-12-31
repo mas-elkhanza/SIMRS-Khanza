@@ -80,7 +80,7 @@
 </head>
 <body>
     <div class="container">
-        <h5 class="text-dark"><center><button class="btn btn-secondary" onclick="window.location.reload();">Refresh</button><br/><br/>Penyataan Pulang Atas Permintaan Sendiri No. <?=$nopernyataan;?></center></h5>
+        <h5 class="text-dark"><center><button class="btn btn-secondary" onclick="window.location.reload();">Refresh</button><br/><br/>Pernyataan Pulang Atas Permintaan Sendiri No. <?=$nopernyataan;?></center></h5>
         <h7 class="text-dark"><center>Tanggal <?=$tgl_pulang;?></center></h7><br/>
         <form method="POST" action="pages/storeImage.php" onsubmit="return validasiIsi();" enctype=multipart/form-data>
             <input type="hidden" name="nopernyataan" value="<?=$nopernyataan;?>">

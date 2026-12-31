@@ -21,7 +21,7 @@
 
             if(mysqli_num_rows($hasil)!=0) { 
               echo "<table width='100%'  border='1' align='left' cellpadding='0' cellspacing='0' class='tbl_form'>
-                     <caption><br/><center><font color='000000' size='4' face='Arial'>Laporan Kunjuangan Rawat Jalan Per Poli<br> Periode $tanggal1 s.d. $tanggal2 </font></center><br/></caption>
+                     <caption><br/><center><font color='000000' size='4' face='Arial'>Laporan Kunjungan Rawat Jalan Per Poli<br> Periode $tanggal1 s.d. $tanggal2 </font></center><br/></caption>
                      <tr class=isi15>
                         <td width='5%' align=center>No</td>
                         <td width='35%' align=center>Nama Poli</td>

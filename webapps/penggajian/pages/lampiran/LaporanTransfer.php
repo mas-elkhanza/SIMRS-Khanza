@@ -109,7 +109,7 @@
                         $ttljasalain=0;
                 if(mysqli_num_rows($hasil)!=0) {
                     echo "<table width='100%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
-                            <caption><h3><font color='999999'>Laporan Tansfer Gaji Karyawan Tahun ".$tahun." Bulan ".$bulan."</font></h3></caption>
+                            <caption><h3><font color='999999'>Laporan Transfer Gaji Karyawan Tahun ".$tahun." Bulan ".$bulan."</font></h3></caption>
                             <tr class='head'>
                                  <td width='20%'><div align='center'>NIP</div></td>
                                  <td width='30%'><div align='center'>Nama</div></td>
