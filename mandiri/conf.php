@@ -11,11 +11,13 @@
     @define('CLIENTID', $akunmandiri['client_id']);
     @define('CLIENTSECRET', $akunmandiri['client_secret']);
 
-    function bukakoneksi() {
+    function bukakoneksi() {
         global $konektorkhanza;
+
         if($konektorkhanza instanceof mysqli){
             return $konektorkhanza;
         }
+
         $response = array(
             'metadata' => array(
                 'titile' => 'Configurasi Not Found !',
@@ -23,14 +25,17 @@
                 'code' => 404
             )
         );
+
         try{
             $konektor = mysqli_connect(DB_HOST, DB_USER, DB_PASS, DB_NAME);
         }catch(mysqli_sql_exception $e){
             $konektor = false;
         }
+
         if(!$konektor){
             die("" . json_encode($response, true) . "");
         }
+
         $konektorkhanza=$konektor;
         return $konektor;
     }
@@ -58,9 +63,11 @@
 
     function tutupkoneksi(){
         global $konektorkhanza;
+
         if($konektorkhanza instanceof mysqli){
             mysqli_close($konektorkhanza);
         }
+
         $konektorkhanza=null;
     }
 

@@ -92,7 +92,7 @@ public final class BPJSCekKlaimJasaRaharja extends javax.swing.JDialog {
         setSize(628,674);
 
         Object[] row={
-            "No","No.SEP","Tgl.SEP","Tgl.Pulang","No.R.M.","Jenis Pelayanan","Diagnosa","No.Kartu","Nama Pasien","Tgl.Kejadian",
+            "No","No.SEP","Tgl.SEP","Tgl.Pulang","No.R.M.","Jenis Pelayanan","Poli","Diagnosa","No.Kartu","Nama Pasien","Tgl.Kejadian",
             "No.Register","Status Dijamin","Status Dikirim","Biaya Dijamin","Plafon","Jumlah Dibayar","Result","Status"
         };
         tabMode=new DefaultTableModel(null,row){
@@ -104,7 +104,7 @@ public final class BPJSCekKlaimJasaRaharja extends javax.swing.JDialog {
         tbKamar.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbKamar.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        for (i = 0; i < 18; i++) {
+        for (i = 0; i < 19; i++) {
             TableColumn column = tbKamar.getColumnModel().getColumn(i);
             if(i==0){
                 column.setPreferredWidth(30);
@@ -119,17 +119,17 @@ public final class BPJSCekKlaimJasaRaharja extends javax.swing.JDialog {
             }else if(i==5){
                 column.setPreferredWidth(85);
             }else if(i==6){
-                column.setPreferredWidth(170);
-            }else if(i==7){
                 column.setPreferredWidth(100);
+            }else if(i==7){
+                column.setPreferredWidth(170);
             }else if(i==8){
-                column.setPreferredWidth(160);
+                column.setPreferredWidth(100);
             }else if(i==9){
-                column.setPreferredWidth(70);
+                column.setPreferredWidth(160);
             }else if(i==10){
-                column.setPreferredWidth(125);
+                column.setPreferredWidth(70);
             }else if(i==11){
-                column.setPreferredWidth(90);
+                column.setPreferredWidth(125);
             }else if(i==12){
                 column.setPreferredWidth(90);
             }else if(i==13){
@@ -139,8 +139,10 @@ public final class BPJSCekKlaimJasaRaharja extends javax.swing.JDialog {
             }else if(i==15){
                 column.setPreferredWidth(90);
             }else if(i==16){
-                column.setPreferredWidth(70);
+                column.setPreferredWidth(90);
             }else if(i==17){
+                column.setPreferredWidth(70);
+            }else if(i==18){
                 column.setPreferredWidth(60);
             }
         }
@@ -333,7 +335,7 @@ public final class BPJSCekKlaimJasaRaharja extends javax.swing.JDialog {
                     case "Laporan 1 (HTML)":
                         htmlContent = new StringBuilder();
                         htmlContent.append("<tr class='isi2'>").
-                                        append("<td valign='top' colspan='18' align='center'>").
+                                        append("<td valign='top' colspan='19' align='center'>").
                                             append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                             append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                             append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
@@ -347,6 +349,7 @@ public final class BPJSCekKlaimJasaRaharja extends javax.swing.JDialog {
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Pulang</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M.</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Pelayanan</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Poli</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Diagnosa</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Kartu</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>").
@@ -380,11 +383,12 @@ public final class BPJSCekKlaimJasaRaharja extends javax.swing.JDialog {
                                             append("<td valign='top'>").append(tbKamar.getValueAt(i,15).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbKamar.getValueAt(i,16).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbKamar.getValueAt(i,17).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbKamar.getValueAt(i,18).toString()).append("</td>").
                                         append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
-                              "<table width='1980px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                              "<table width='2080px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
                                htmlContent.toString()+
                               "</table>"+
                             "</html>"
@@ -403,7 +407,7 @@ public final class BPJSCekKlaimJasaRaharja extends javax.swing.JDialog {
                     case "Laporan 2 (WPS)":
                         htmlContent = new StringBuilder();
                         htmlContent.append("<tr class='isi2'>").
-                                        append("<td valign='top' colspan='18' align='center'>").
+                                        append("<td valign='top' colspan='19' align='center'>").
                                             append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                             append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                             append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
@@ -417,6 +421,7 @@ public final class BPJSCekKlaimJasaRaharja extends javax.swing.JDialog {
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Pulang</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M.</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Pelayanan</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Poli</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Diagnosa</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Kartu</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>").
@@ -450,11 +455,12 @@ public final class BPJSCekKlaimJasaRaharja extends javax.swing.JDialog {
                                             append("<td valign='top'>").append(tbKamar.getValueAt(i,15).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbKamar.getValueAt(i,16).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbKamar.getValueAt(i,17).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbKamar.getValueAt(i,18).toString()).append("</td>").
                                         append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
-                              "<table width='1980px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                              "<table width='2080px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
                                htmlContent.toString()+
                               "</table>"+
                             "</html>"
@@ -473,7 +479,7 @@ public final class BPJSCekKlaimJasaRaharja extends javax.swing.JDialog {
                     case "Laporan 3 (Excel)":
                         htmlContent = new StringBuilder();
                         htmlContent.append("<tr class='isi2'>").
-                                        append("<td valign='top' colspan='18' align='center'>").
+                                        append("<td valign='top' colspan='19' align='center'>").
                                             append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                             append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                             append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
@@ -487,6 +493,7 @@ public final class BPJSCekKlaimJasaRaharja extends javax.swing.JDialog {
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Pulang</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M.</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Pelayanan</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Poli</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Diagnosa</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Kartu</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>").
@@ -520,11 +527,12 @@ public final class BPJSCekKlaimJasaRaharja extends javax.swing.JDialog {
                                             append("<td valign='top'>").append(tbKamar.getValueAt(i,15).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbKamar.getValueAt(i,16).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbKamar.getValueAt(i,17).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbKamar.getValueAt(i,18).toString()).append("</td>").
                                         append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
-                              "<table width='1980px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                              "<table width='2080px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
                                htmlContent.toString()+
                               "</table>"+
                             "</html>"
@@ -543,10 +551,10 @@ public final class BPJSCekKlaimJasaRaharja extends javax.swing.JDialog {
                     case "Laporan 4 (CSV)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
-                            "\"No\";\"No.SEP\";\"Tgl.SEP\";\"Tgl.Pulang\";\"No.R.M.\";\"Jenis Pelayanan\";\"Diagnosa\";\"No.Kartu\";\"Nama Pasien\";\"Tgl.Kejadian\";\"No.Register\";\"Status Dijamin\";\"Status Dikirim\";\"Biaya Dijamin\";\"Plafon\";\"Jumlah Dibayar\";\"Result\";\"Status\"\n"
+                            "\"No\";\"No.SEP\";\"Tgl.SEP\";\"Tgl.Pulang\";\"No.R.M.\";\"Jenis Pelayanan\";\"Poli\";\"Diagnosa\";\"No.Kartu\";\"Nama Pasien\";\"Tgl.Kejadian\";\"No.Register\";\"Status Dijamin\";\"Status Dikirim\";\"Biaya Dijamin\";\"Plafon\";\"Jumlah Dibayar\";\"Result\";\"Status\"\n"
                         );
                         for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append("\"").append(tbKamar.getValueAt(i,0).toString()).append("\";\"").append(tbKamar.getValueAt(i,1).toString()).append("\";\"").append(tbKamar.getValueAt(i,2).toString()).append("\";\"").append(tbKamar.getValueAt(i,3).toString()).append("\";\"").append(tbKamar.getValueAt(i,4).toString()).append("\";\"").append(tbKamar.getValueAt(i,5).toString()).append("\";\"").append(tbKamar.getValueAt(i,6).toString()).append("\";\"").append(tbKamar.getValueAt(i,7).toString()).append("\";\"").append(tbKamar.getValueAt(i,8).toString()).append("\";\"").append(tbKamar.getValueAt(i,9).toString()).append("\";\"").append(tbKamar.getValueAt(i,10).toString()).append("\";\"").append(tbKamar.getValueAt(i,11).toString()).append("\";\"").append(tbKamar.getValueAt(i,12).toString()).append("\";\"").append(tbKamar.getValueAt(i,13).toString()).append("\";\"").append(tbKamar.getValueAt(i,14).toString()).append("\";\"").append(tbKamar.getValueAt(i,15).toString()).append("\";\"").append(tbKamar.getValueAt(i,16).toString()).append("\";\"").append(tbKamar.getValueAt(i,17).toString()).append("\"\n");
+                            htmlContent.append("\"").append(tbKamar.getValueAt(i,0).toString()).append("\";\"").append(tbKamar.getValueAt(i,1).toString()).append("\";\"").append(tbKamar.getValueAt(i,2).toString()).append("\";\"").append(tbKamar.getValueAt(i,3).toString()).append("\";\"").append(tbKamar.getValueAt(i,4).toString()).append("\";\"").append(tbKamar.getValueAt(i,5).toString()).append("\";\"").append(tbKamar.getValueAt(i,6).toString()).append("\";\"").append(tbKamar.getValueAt(i,7).toString()).append("\";\"").append(tbKamar.getValueAt(i,8).toString()).append("\";\"").append(tbKamar.getValueAt(i,9).toString()).append("\";\"").append(tbKamar.getValueAt(i,10).toString()).append("\";\"").append(tbKamar.getValueAt(i,11).toString()).append("\";\"").append(tbKamar.getValueAt(i,12).toString()).append("\";\"").append(tbKamar.getValueAt(i,13).toString()).append("\";\"").append(tbKamar.getValueAt(i,14).toString()).append("\";\"").append(tbKamar.getValueAt(i,15).toString()).append("\";\"").append(tbKamar.getValueAt(i,16).toString()).append("\";\"").append(tbKamar.getValueAt(i,17).toString()).append("\";\"").append(tbKamar.getValueAt(i,18).toString()).append("\"\n");
                         }
                         f = new File("CekKlaimJasaRaharja.csv");
                         bw = new BufferedWriter(new FileWriter(f));
@@ -567,17 +575,17 @@ public final class BPJSCekKlaimJasaRaharja extends javax.swing.JDialog {
                                             append("\"temp4\":\"").append(Valid.teksJson(tabMode.getValueAt(r,3).toString())).append("\",").
                                             append("\"temp5\":\"").append(Valid.teksJson(tabMode.getValueAt(r,4).toString())).append("\",").
                                             append("\"temp6\":\"").append(Valid.teksJson(tabMode.getValueAt(r,5).toString())).append("\",").
-                                            append("\"temp7\":\"").append(Valid.teksJson(tabMode.getValueAt(r,6).toString())).append("\",").
-                                            append("\"temp8\":\"").append(Valid.teksJson(tabMode.getValueAt(r,7).toString())).append("\",").
-                                            append("\"temp9\":\"").append(Valid.teksJson(tabMode.getValueAt(r,8).toString())).append("\",").
-                                            append("\"temp10\":\"").append(Valid.teksJson(tabMode.getValueAt(r,9).toString())).append("\",").
-                                            append("\"temp11\":\"").append(Valid.teksJson(tabMode.getValueAt(r,10).toString())).append("\",").
-                                            append("\"temp12\":\"").append(Valid.teksJson(tabMode.getValueAt(r,11).toString())).append("\",").
-                                            append("\"temp13\":\"").append(Valid.teksJson(tabMode.getValueAt(r,12).toString())).append("\",").
-                                            append("\"temp14\":\"").append(Valid.teksJson(tabMode.getValueAt(r,13).toString())).append("\",").
-                                            append("\"temp15\":\"").append(Valid.teksJson(tabMode.getValueAt(r,14).toString())).append("\",").
-                                            append("\"temp16\":\"").append(Valid.teksJson(tabMode.getValueAt(r,15).toString())).append("\",").
-                                            append("\"temp17\":\"").append(Valid.teksJson(tabMode.getValueAt(r,16).toString())).append("\"").
+                                            append("\"temp7\":\"").append(Valid.teksJson(tabMode.getValueAt(r,7).toString())).append("\",").
+                                            append("\"temp8\":\"").append(Valid.teksJson(tabMode.getValueAt(r,8).toString())).append("\",").
+                                            append("\"temp9\":\"").append(Valid.teksJson(tabMode.getValueAt(r,9).toString())).append("\",").
+                                            append("\"temp10\":\"").append(Valid.teksJson(tabMode.getValueAt(r,10).toString())).append("\",").
+                                            append("\"temp11\":\"").append(Valid.teksJson(tabMode.getValueAt(r,11).toString())).append("\",").
+                                            append("\"temp12\":\"").append(Valid.teksJson(tabMode.getValueAt(r,12).toString())).append("\",").
+                                            append("\"temp13\":\"").append(Valid.teksJson(tabMode.getValueAt(r,13).toString())).append("\",").
+                                            append("\"temp14\":\"").append(Valid.teksJson(tabMode.getValueAt(r,14).toString())).append("\",").
+                                            append("\"temp15\":\"").append(Valid.teksJson(tabMode.getValueAt(r,15).toString())).append("\",").
+                                            append("\"temp16\":\"").append(Valid.teksJson(tabMode.getValueAt(r,16).toString())).append("\",").
+                                            append("\"temp17\":\"").append(Valid.teksJson(tabMode.getValueAt(r,17).toString())).append("\"").
                                         append("},");
                         }
 

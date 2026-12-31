@@ -46,7 +46,6 @@
         }
     }
     mysqli_free_result($querygrafik);
-    mysqli_close($koneksi);
     foreach ($kolommcu as $urut => $kolom) {
         if (isset($jumlahmcu[$urut])) {
             ksort($jumlahmcu[$urut]);

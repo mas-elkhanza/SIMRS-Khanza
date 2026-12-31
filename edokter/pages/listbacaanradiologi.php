@@ -145,7 +145,6 @@
                     try {
                         $konektor = bukakoneksi();
                         $hasil    = mysqli_real_escape_string($konektor,$hasil);
-                        mysqli_close($konektor);
                         Tambah3("hasil_radiologi","'$norawat','$tglperiksa','$jam','$hasil'");
                         JSRedirect("index.php?act=HasilRadiologi");
                     } catch(mysqli_sql_exception $e){

@@ -938,12 +938,14 @@ private void BtnCari1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                             "group by kamar_inap.no_rawat order by kamar_inap.tgl_keluar");
                     }else{
                         ps= koneksi.prepareStatement(
-                            "sselect kamar_inap.no_rawat,kamar_inap.tgl_keluar,kamar_inap.stts_pulang from kamar_inap "+
+                            "select kamar_inap.no_rawat,kamar_inap.tgl_keluar,kamar_inap.stts_pulang from kamar_inap "+
                             "inner join reg_periksa on kamar_inap.no_rawat=reg_periksa.no_rawat "+
                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                             "inner join penjab on reg_periksa.kd_pj=penjab.kd_pj "+
                             "inner join nota_inap on reg_periksa.no_rawat=nota_inap.no_rawat "+
-                            "where kamar_inap.stts_pulang<>'Pindah Kamar' and reg_periksa.no_rawat not in (select piutang_pasien.no_rawat from piutang_pasien where piutang_pasien.no_rawat=reg_periksa.no_rawat) and kamar_inap.tgl_keluar=? and concat(kamar.kd_bangsal,bangsal.nm_bangsal) like ? and concat(reg_periksa.kd_pj,penjab.png_jawab) like ?"+
+                            "inner join kamar on kamar_inap.kd_kamar=kamar.kd_kamar "+
+                            "inner join bangsal on kamar.kd_bangsal=bangsal.kd_bangsal "+
+                            "where kamar_inap.stts_pulang<>'Pindah Kamar' and reg_periksa.no_rawat not in (select piutang_pasien.no_rawat from piutang_pasien where piutang_pasien.no_rawat=reg_periksa.no_rawat) and kamar_inap.tgl_keluar=? and concat(kamar.kd_bangsal,bangsal.nm_bangsal) like ? and concat(reg_periksa.kd_pj,penjab.png_jawab) like ? "+
                             "group by kamar_inap.no_rawat order by kamar_inap.tgl_keluar");
                     }
                         

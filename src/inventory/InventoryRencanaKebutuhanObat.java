@@ -690,6 +690,7 @@ public class InventoryRencanaKebutuhanObat extends javax.swing.JDialog {
                     }
                     ppBersihkanActionPerformed(null);
                     autoNomor();
+                    runBackground(() ->LoadData());
                 }
             }
         }
