@@ -817,6 +817,7 @@ public final class SatuSehatRujukanMasuk extends javax.swing.JDialog {
         while((!alamat.equals(""))&&halaman.add(alamat)&&(halaman.size()<=50)){
             root=api.get(alamat);
             if(root==null){
+                LCount.setText("0");
                 JOptionPane.showMessageDialog(null,"Rujukan masuk gagal diambil. "+api.getPesan()+"..!!");
                 return;
             }

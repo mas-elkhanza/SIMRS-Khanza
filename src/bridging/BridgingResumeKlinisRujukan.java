@@ -233,6 +233,7 @@ public final class BridgingResumeKlinisRujukan extends javax.swing.JDialog {
         jLabel11 = new widget.Label();
         scrollPane1 = new widget.ScrollPane();
         Keluhan = new widget.TextArea();
+        BtnAmbil = new widget.Button();
         jLabel12 = new widget.Label();
         KeadaanUmum = new widget.TextBox();
         jLabel13 = new widget.Label();
@@ -285,9 +286,7 @@ public final class BridgingResumeKlinisRujukan extends javax.swing.JDialog {
         BtnSimpan = new widget.Button();
         BtnBatal = new widget.Button();
         BtnHapus = new widget.Button();
-        BtnAmbil = new widget.Button();
-        BtnSurat = new widget.Button();
-        BtnResume = new widget.Button();
+        BtnEdit = new widget.Button();
         BtnPrint = new widget.Button();
         BtnAll = new widget.Button();
         BtnKeluar = new widget.Button();
@@ -551,7 +550,24 @@ public final class BridgingResumeKlinisRujukan extends javax.swing.JDialog {
         });
         scrollPane1.setViewportView(Keluhan);
         FormInput.add(scrollPane1);
-        scrollPane1.setBounds(124, 220, 610, 53);
+        scrollPane1.setBounds(124, 220, 580, 53);
+
+        BtnAmbil.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/refresh.png"))); // NOI18N
+        BtnAmbil.setMnemonic('2');
+        BtnAmbil.setToolTipText("Alt+2 : Ambil data rekam medis terbaru");
+        BtnAmbil.setName("BtnAmbil"); // NOI18N
+        BtnAmbil.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnAmbilActionPerformed(evt);
+            }
+        });
+        BtnAmbil.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                BtnAmbilKeyPressed(evt);
+            }
+        });
+        FormInput.add(BtnAmbil);
+        BtnAmbil.setBounds(706, 220, 28, 23);
 
         jLabel12.setText("Keadaan Umum :");
         jLabel12.setName("jLabel12"); // NOI18N
@@ -838,7 +854,7 @@ public final class BridgingResumeKlinisRujukan extends javax.swing.JDialog {
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
         DTPCari1.setOpaque(false);
-        DTPCari1.setPreferredSize(new java.awt.Dimension(95, 23));
+        DTPCari1.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(DTPCari1);
 
         jLabel27.setText("s.d.");
@@ -851,7 +867,7 @@ public final class BridgingResumeKlinisRujukan extends javax.swing.JDialog {
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
         DTPCari2.setOpaque(false);
-        DTPCari2.setPreferredSize(new java.awt.Dimension(95, 23));
+        DTPCari2.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(DTPCari2);
 
         jLabel28.setText("Key Word :");
@@ -860,7 +876,7 @@ public final class BridgingResumeKlinisRujukan extends javax.swing.JDialog {
         panelGlass9.add(jLabel28);
 
         TCari.setName("TCari"); // NOI18N
-        TCari.setPreferredSize(new java.awt.Dimension(205, 23));
+        TCari.setPreferredSize(new java.awt.Dimension(195, 23));
         TCari.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
                 TCariKeyPressed(evt);
@@ -869,8 +885,8 @@ public final class BridgingResumeKlinisRujukan extends javax.swing.JDialog {
         panelGlass9.add(TCari);
 
         BtnCari.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/accept.png"))); // NOI18N
-        BtnCari.setMnemonic('2');
-        BtnCari.setToolTipText("Alt+2");
+        BtnCari.setMnemonic('3');
+        BtnCari.setToolTipText("Alt+3");
         BtnCari.setName("BtnCari"); // NOI18N
         BtnCari.setPreferredSize(new java.awt.Dimension(28, 23));
         BtnCari.addActionListener(new java.awt.event.ActionListener() {
@@ -893,7 +909,7 @@ public final class BridgingResumeKlinisRujukan extends javax.swing.JDialog {
         LCount.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         LCount.setText("0");
         LCount.setName("LCount"); // NOI18N
-        LCount.setPreferredSize(new java.awt.Dimension(50, 23));
+        LCount.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(LCount);
         internalFrame3.add(panelGlass9, java.awt.BorderLayout.PAGE_END);
         TabRawat.addTab("Data Resume Klinis", internalFrame3);
@@ -957,59 +973,23 @@ public final class BridgingResumeKlinisRujukan extends javax.swing.JDialog {
         });
         panelGlass8.add(BtnHapus);
 
-        BtnAmbil.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/refresh.png"))); // NOI18N
-        BtnAmbil.setMnemonic('R');
-        BtnAmbil.setText("Ambil Data RM");
-        BtnAmbil.setToolTipText("Alt+R");
-        BtnAmbil.setName("BtnAmbil"); // NOI18N
-        BtnAmbil.setPreferredSize(new java.awt.Dimension(140, 30));
-        BtnAmbil.addActionListener(new java.awt.event.ActionListener() {
+        BtnEdit.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/inventaris.png"))); // NOI18N
+        BtnEdit.setMnemonic('G');
+        BtnEdit.setText("Ganti");
+        BtnEdit.setToolTipText("Alt+G");
+        BtnEdit.setName("BtnEdit"); // NOI18N
+        BtnEdit.setPreferredSize(new java.awt.Dimension(100, 30));
+        BtnEdit.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                BtnAmbilActionPerformed(evt);
+                BtnEditActionPerformed(evt);
             }
         });
-        BtnAmbil.addKeyListener(new java.awt.event.KeyAdapter() {
+        BtnEdit.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
-                BtnAmbilKeyPressed(evt);
+                BtnEditKeyPressed(evt);
             }
         });
-        panelGlass8.add(BtnAmbil);
-
-        BtnSurat.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/b_print.png"))); // NOI18N
-        BtnSurat.setMnemonic('P');
-        BtnSurat.setText("Surat Pengantar");
-        BtnSurat.setToolTipText("Alt+P");
-        BtnSurat.setName("BtnSurat"); // NOI18N
-        BtnSurat.setPreferredSize(new java.awt.Dimension(145, 30));
-        BtnSurat.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                BtnSuratActionPerformed(evt);
-            }
-        });
-        BtnSurat.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                BtnSuratKeyPressed(evt);
-            }
-        });
-        panelGlass8.add(BtnSurat);
-
-        BtnResume.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/b_print.png"))); // NOI18N
-        BtnResume.setMnemonic('L');
-        BtnResume.setText("Resume Klinis");
-        BtnResume.setToolTipText("Alt+L");
-        BtnResume.setName("BtnResume"); // NOI18N
-        BtnResume.setPreferredSize(new java.awt.Dimension(135, 30));
-        BtnResume.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                BtnResumeActionPerformed(evt);
-            }
-        });
-        BtnResume.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                BtnResumeKeyPressed(evt);
-            }
-        });
-        panelGlass8.add(BtnResume);
+        panelGlass8.add(BtnEdit);
 
         BtnPrint.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/b_print.png"))); // NOI18N
         BtnPrint.setMnemonic('T');
@@ -1072,55 +1052,51 @@ public final class BridgingResumeKlinisRujukan extends javax.swing.JDialog {
     }// </editor-fold>//GEN-END:initComponents
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
-        if(simpan()==true){
-            JOptionPane.showMessageDialog(null,"Data resume klinis rujukan berhasil disimpan..!!");
+        if(cekData()==true){
+            simpan();
         }
     }//GEN-LAST:event_BtnSimpanActionPerformed
 
     private void BtnBatalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnBatalActionPerformed
         emptTeks();
-        TabRawat.setSelectedIndex(0);
     }//GEN-LAST:event_BtnBatalActionPerformed
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
-        if(TabRawat.getSelectedIndex()==0){
-            JOptionPane.showMessageDialog(null,"Silahkan pilih dulu data yang mau dihapus di Data Resume Klinis..!!");
-            TabRawat.setSelectedIndex(1);
-            runBackground(() ->tampilData());
-        }else if(tbObat.getSelectedRow()!= -1){
-            int reply = JOptionPane.showConfirmDialog(rootPane,"Eeiiiiiits, udah bener belum data yang mau dihapus..??","Konfirmasi",JOptionPane.YES_NO_OPTION);
-            if (reply == JOptionPane.YES_OPTION) {
-                if(Sequel.queryu2tf("delete from rujukan_resume_klinis where rujukan_resume_klinis.no_rawat=? and rujukan_resume_klinis.jenis=? and rujukan_resume_klinis.no_rujukan=?",3,new String[]{
-                    tbObat.getValueAt(tbObat.getSelectedRow(),0).toString(),tbObat.getValueAt(tbObat.getSelectedRow(),3).toString(),tbObat.getValueAt(tbObat.getSelectedRow(),6).toString()
-                })==true){
-                    tabMode.removeRow(tbObat.getSelectedRow());
-                    LCount.setText(""+tabMode.getRowCount());
-                    emptTeks();
-                }else{
-                    JOptionPane.showMessageDialog(null,"Maaf, data resume klinis rujukan gagal dihapus..!!");
-                }
+        if(tbObat.getSelectedRow()>-1){
+            if(JOptionPane.showConfirmDialog(rootPane,"Eeiiiiiits, udah bener belum data yang mau dihapus..??","Konfirmasi",JOptionPane.YES_NO_OPTION)==JOptionPane.YES_OPTION){
+                hapus();
             }
         }else{
-            JOptionPane.showMessageDialog(null,"Silahkan pilih dulu data yang mau dihapus..!!");
+            JOptionPane.showMessageDialog(rootPane,"Silahkan anda pilih data terlebih dahulu..!!");
         }
     }//GEN-LAST:event_BtnHapusActionPerformed
+
+    private void BtnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnEditActionPerformed
+        if(cekData()==true){
+            if(tbObat.getSelectedRow()>-1){
+                ganti();
+            }else{
+                JOptionPane.showMessageDialog(rootPane,"Silahkan anda pilih data terlebih dahulu..!!");
+            }
+        }
+    }//GEN-LAST:event_BtnEditActionPerformed
 
     private void BtnAllActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnAllActionPerformed
         TCari.setText("");
         TabRawat.setSelectedIndex(1);
-        runBackground(() ->tampilData());
+        runBackground(() ->tampil());
     }//GEN-LAST:event_BtnAllActionPerformed
 
     private void TabRawatMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_TabRawatMouseClicked
         if(TabRawat.getSelectedIndex()==1){
-            runBackground(() ->tampilData());
+            runBackground(() ->tampil());
         }
     }//GEN-LAST:event_TabRawatMouseClicked
 
     private void tbObatMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tbObatMouseClicked
         if(tabMode.getRowCount()!=0){
             getData();
-            if((evt.getClickCount()==2)&&(tbObat.getSelectedRow()!= -1)){
+            if((evt.getClickCount()==2)&&(tbObat.getSelectedColumn()==0)){
                 TabRawat.setSelectedIndex(0);
             }
         }
@@ -1130,25 +1106,32 @@ public final class BridgingResumeKlinisRujukan extends javax.swing.JDialog {
         if(tabMode.getRowCount()!=0){
             if((evt.getKeyCode()==KeyEvent.VK_ENTER)||(evt.getKeyCode()==KeyEvent.VK_UP)||(evt.getKeyCode()==KeyEvent.VK_DOWN)){
                 getData();
+            }else if(evt.getKeyCode()==KeyEvent.VK_SPACE){
+                getData();
+                TabRawat.setSelectedIndex(0);
             }
         }
     }//GEN-LAST:event_tbObatKeyReleased
 
     private void MnSuratPengantarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnSuratPengantarActionPerformed
-        if(tbObat.getSelectedRow()!= -1){
+        if(tbObat.getSelectedRow()>-1){
             getData();
-            BtnSuratActionPerformed(null);
+            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            Valid.MyReport("rptSuratPengantarRujukan.jasper","report","::[ Surat Pengantar "+Jenis.getText()+" ]::",getParameter());
+            this.setCursor(Cursor.getDefaultCursor());
         }else{
-            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data resume klinis yang mau dicetak...!!!!");
+            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data terlebih dahulu..!!!!");
         }
     }//GEN-LAST:event_MnSuratPengantarActionPerformed
 
     private void MnResumeKlinisActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnResumeKlinisActionPerformed
-        if(tbObat.getSelectedRow()!= -1){
+        if(tbObat.getSelectedRow()>-1){
             getData();
-            BtnResumeActionPerformed(null);
+            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            Valid.MyReport("rptResumeKlinisRujukan.jasper","report","::[ Resume Klinis Pasien "+Jenis.getText()+" ]::",getParameter());
+            this.setCursor(Cursor.getDefaultCursor());
         }else{
-            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data resume klinis yang mau dicetak...!!!!");
+            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data terlebih dahulu..!!!!");
         }
     }//GEN-LAST:event_MnResumeKlinisActionPerformed
 
@@ -1161,22 +1144,6 @@ public final class BridgingResumeKlinisRujukan extends javax.swing.JDialog {
             this.setCursor(Cursor.getDefaultCursor());
         }
     }//GEN-LAST:event_BtnAmbilActionPerformed
-
-    private void BtnSuratActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSuratActionPerformed
-        if(simpan()==true){
-            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-            Valid.MyReport("rptSuratPengantarRujukan.jasper","report","::[ Surat Pengantar "+Jenis.getText()+" ]::",getParameter());
-            this.setCursor(Cursor.getDefaultCursor());
-        }
-    }//GEN-LAST:event_BtnSuratActionPerformed
-
-    private void BtnResumeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnResumeActionPerformed
-        if(simpan()==true){
-            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-            Valid.MyReport("rptResumeKlinisRujukan.jasper","report","::[ Resume Klinis Pasien "+Jenis.getText()+" ]::",getParameter());
-            this.setCursor(Cursor.getDefaultCursor());
-        }
-    }//GEN-LAST:event_BtnResumeActionPerformed
 
     private void BtnKeluarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnKeluarActionPerformed
         dispose();
@@ -1395,7 +1362,7 @@ public final class BridgingResumeKlinisRujukan extends javax.swing.JDialog {
     }//GEN-LAST:event_TCariKeyPressed
 
     private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCariActionPerformed
-        runBackground(() ->tampilData());
+        runBackground(() ->tampil());
     }//GEN-LAST:event_BtnCariActionPerformed
 
     private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnCariKeyPressed
@@ -1412,19 +1379,19 @@ public final class BridgingResumeKlinisRujukan extends javax.swing.JDialog {
                 @Override
                 public void insertUpdate(DocumentEvent e) {
                     if(TCari.getText().length()>2){
-                        runBackground(() ->tampilData());
+                        runBackground(() ->tampil());
                     }
                 }
                 @Override
                 public void removeUpdate(DocumentEvent e) {
                     if(TCari.getText().length()>2){
-                        runBackground(() ->tampilData());
+                        runBackground(() ->tampil());
                     }
                 }
                 @Override
                 public void changedUpdate(DocumentEvent e) {
                     if(TCari.getText().length()>2){
-                        runBackground(() ->tampilData());
+                        runBackground(() ->tampil());
                     }
                 }
             });
@@ -1444,11 +1411,19 @@ public final class BridgingResumeKlinisRujukan extends javax.swing.JDialog {
     }//GEN-LAST:event_DiagnosaKeyPressed
 
     private void KeluhanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_KeluhanKeyPressed
-        Valid.pindah2(evt,Diagnosa,KeadaanUmum);
+        Valid.pindah2(evt,Diagnosa,BtnAmbil);
     }//GEN-LAST:event_KeluhanKeyPressed
 
+    private void BtnAmbilKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnAmbilKeyPressed
+        if(evt.getKeyCode()==KeyEvent.VK_SPACE){
+            BtnAmbilActionPerformed(null);
+        }else{
+            Valid.pindah(evt,Keluhan,KeadaanUmum);
+        }
+    }//GEN-LAST:event_BtnAmbilKeyPressed
+
     private void KeadaanUmumKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_KeadaanUmumKeyPressed
-        Valid.pindah(evt,Keluhan,Kesadaran);
+        Valid.pindah(evt,BtnAmbil,Kesadaran);
     }//GEN-LAST:event_KeadaanUmumKeyPressed
 
     private void KesadaranKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_KesadaranKeyPressed
@@ -1523,39 +1498,23 @@ public final class BridgingResumeKlinisRujukan extends javax.swing.JDialog {
         if(evt.getKeyCode()==KeyEvent.VK_SPACE){
             BtnHapusActionPerformed(null);
         }else{
-            Valid.pindah(evt,BtnBatal,BtnAmbil);
+            Valid.pindah(evt,BtnBatal,BtnEdit);
         }
     }//GEN-LAST:event_BtnHapusKeyPressed
 
-    private void BtnAmbilKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnAmbilKeyPressed
+    private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnEditKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_SPACE){
-            BtnAmbilActionPerformed(null);
+            BtnEditActionPerformed(null);
         }else{
-            Valid.pindah(evt,BtnHapus,BtnSurat);
+            Valid.pindah(evt,BtnHapus,BtnPrint);
         }
-    }//GEN-LAST:event_BtnAmbilKeyPressed
-
-    private void BtnSuratKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnSuratKeyPressed
-        if(evt.getKeyCode()==KeyEvent.VK_SPACE){
-            BtnSuratActionPerformed(null);
-        }else{
-            Valid.pindah(evt,BtnAmbil,BtnResume);
-        }
-    }//GEN-LAST:event_BtnSuratKeyPressed
-
-    private void BtnResumeKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnResumeKeyPressed
-        if(evt.getKeyCode()==KeyEvent.VK_SPACE){
-            BtnResumeActionPerformed(null);
-        }else{
-            Valid.pindah(evt,BtnSurat,BtnPrint);
-        }
-    }//GEN-LAST:event_BtnResumeKeyPressed
+    }//GEN-LAST:event_BtnEditKeyPressed
 
     private void BtnPrintKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnPrintKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_SPACE){
             BtnPrintActionPerformed(null);
         }else{
-            Valid.pindah(evt,BtnResume,BtnAll);
+            Valid.pindah(evt,BtnEdit,BtnAll);
         }
     }//GEN-LAST:event_BtnPrintKeyPressed
 
@@ -1600,12 +1559,11 @@ public final class BridgingResumeKlinisRujukan extends javax.swing.JDialog {
     private widget.Button BtnBatal;
     private widget.Button BtnCari;
     private widget.Button BtnDokter;
+    private widget.Button BtnEdit;
     private widget.Button BtnHapus;
     private widget.Button BtnKeluar;
     private widget.Button BtnPrint;
-    private widget.Button BtnResume;
     private widget.Button BtnSimpan;
-    private widget.Button BtnSurat;
     private widget.Tanggal DTPCari1;
     private widget.Tanggal DTPCari2;
     private widget.TextBox Diagnosa;
@@ -1737,14 +1695,25 @@ public final class BridgingResumeKlinisRujukan extends javax.swing.JDialog {
         if((!norujukan.equals(""))&&(Sequel.cariInteger("select count(rujukan_resume_klinis.no_rawat) from rujukan_resume_klinis where rujukan_resume_klinis.no_rujukan='' and rujukan_resume_klinis.jenis='"+jenis+"' and rujukan_resume_klinis.no_rawat=?",norawat)>0)){
             Sequel.mengedittf("rujukan_resume_klinis","no_rawat=? and jenis=? and no_rujukan=''","no_rujukan=?",3,new String[]{norujukan,norawat,jenis});
         }
-        if(tampil()==false){
-            ambilDataRM();
-        }
         Valid.SetTgl(DTPCari1,Valid.SetTgl(tanggal));
+        if(Valid.SetTgl(tanggal).compareTo(Valid.SetTgl(DTPCari2.getSelectedItem()+""))>0){
+            Valid.SetTgl(DTPCari2,Valid.SetTgl(tanggal));
+        }
         TCari.setText(norawat);
+        tampil();
+        //resume yang sudah pernah disimpan langsung dibuka di Data Resume Klinis
+        for(i=0;i<tbObat.getRowCount();i++){
+            if(tbObat.getValueAt(i,3).toString().equals(jenis)&&tbObat.getValueAt(i,6).toString().equals(norujukan)){
+                tbObat.setRowSelectionInterval(i,i);
+                getData();
+                TabRawat.setSelectedIndex(1);
+                return;
+            }
+        }
+        ambilDataRM();
     }
 
-    private void tampilData() {
+    private void tampil() {
         Valid.tabelKosong(tabMode);
         try{
             ps=koneksi.prepareStatement(
@@ -1850,59 +1819,8 @@ public final class BridgingResumeKlinisRujukan extends javax.swing.JDialog {
         Terapi.setText("");
         Tindakan.setText("");
         Rencana.setText("");
-        Keluhan.requestFocus();
-    }
-
-    private boolean tampil() {
-        boolean ada=false;
-        try {
-            ps=koneksi.prepareStatement(
-                    "select rujukan_resume_klinis.kd_dokter,dokter.nm_dokter,rujukan_resume_klinis.alamat_tujuan,rujukan_resume_klinis.keluhan_utama,rujukan_resume_klinis.keadaan_umum,rujukan_resume_klinis.kesadaran,rujukan_resume_klinis.gcs,rujukan_resume_klinis.td,"+
-                    "rujukan_resume_klinis.nadi,rujukan_resume_klinis.suhu,rujukan_resume_klinis.rr,rujukan_resume_klinis.kelainan,rujukan_resume_klinis.alergi,rujukan_resume_klinis.diagnosa,"+
-                    "rujukan_resume_klinis.alasan,rujukan_resume_klinis.penunjang,rujukan_resume_klinis.terapi,rujukan_resume_klinis.tindakan,rujukan_resume_klinis.rencana "+
-                    "from rujukan_resume_klinis inner join dokter on dokter.kd_dokter=rujukan_resume_klinis.kd_dokter "+
-                    "where rujukan_resume_klinis.no_rawat=? and rujukan_resume_klinis.jenis=? and rujukan_resume_klinis.no_rujukan=?");
-            try {
-                ps.setString(1,TNoRw.getText());
-                ps.setString(2,Jenis.getText());
-                ps.setString(3,NoRujukan.getText());
-                rs=ps.executeQuery();
-                if(rs.next()){
-                    ada=true;
-                    KdDokter.setText(rs.getString("kd_dokter"));
-                    NmDokter.setText(rs.getString("nm_dokter"));
-                    AlamatTujuan.setText(rs.getString("alamat_tujuan"));
-                    Keluhan.setText(rs.getString("keluhan_utama"));
-                    KeadaanUmum.setText(rs.getString("keadaan_umum"));
-                    Kesadaran.setText(rs.getString("kesadaran"));
-                    GCS.setText(rs.getString("gcs"));
-                    TD.setText(rs.getString("td"));
-                    Nadi.setText(rs.getString("nadi"));
-                    Suhu.setText(rs.getString("suhu"));
-                    RR.setText(rs.getString("rr"));
-                    Kelainan.setText(rs.getString("kelainan"));
-                    Alergi.setText(rs.getString("alergi"));
-                    Diagnosa.setText(rs.getString("diagnosa"));
-                    Alasan.setText(rs.getString("alasan"));
-                    Penunjang.setText(rs.getString("penunjang"));
-                    Terapi.setText(rs.getString("terapi"));
-                    Tindakan.setText(rs.getString("tindakan"));
-                    Rencana.setText(rs.getString("rencana"));
-                }
-            } catch (Exception e) {
-                System.out.println("Notif : "+e);
-            } finally{
-                if(rs!=null){
-                    rs.close();
-                }
-                if(ps!=null){
-                    ps.close();
-                }
-            }
-        } catch (Exception e) {
-            System.out.println("Notifikasi : "+e);
-        }
-        return ada;
+        TabRawat.setSelectedIndex(0);
+        Diagnosa.requestFocus();
     }
 
     private void ambilDataRM() {
@@ -2049,7 +1967,7 @@ public final class BridgingResumeKlinisRujukan extends javax.swing.JDialog {
         return hasil;
     }
 
-    private boolean simpan() {
+    private boolean cekData() {
         if(TNoRw.getText().trim().equals("")||TPasien.getText().trim().equals("")){
             Valid.textKosong(TNoRw,"Pasien");
         }else if(KdDokter.getText().trim().equals("")||NmDokter.getText().trim().equals("")){
@@ -2065,26 +1983,73 @@ public final class BridgingResumeKlinisRujukan extends javax.swing.JDialog {
         }else if(Jenis.getText().equals("Rujuk Balik")&&Rencana.getText().trim().equals("")){
             Valid.textKosong(Rencana,"Rencana Tindak Lanjut");
         }else{
-            boolean hasil=Sequel.menyimpantf("rujukan_resume_klinis","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?",27,new String[]{
-                TNoRw.getText(),Jenis.getText(),NoRujukan.getText(),KdDokter.getText(),AlamatTujuan.getText(),
-                Valid.SetTgl(Tanggal.getText()),Status.getText(),NoSEP.getText(),kodeasal,KdTujuan.getText(),NmTujuan.getText(),
+            return true;
+        }
+        return false;
+    }
+
+    private void simpan() {
+        if(Sequel.menyimpantf("rujukan_resume_klinis","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","Resume Klinis Rujukan",27,new String[]{
+                TNoRw.getText(),Jenis.getText(),NoRujukan.getText(),KdDokter.getText(),AlamatTujuan.getText(),Valid.SetTgl(Tanggal.getText()),Status.getText(),NoSEP.getText(),kodeasal,KdTujuan.getText(),NmTujuan.getText(),
                 Keluhan.getText(),KeadaanUmum.getText(),Kesadaran.getText(),GCS.getText(),TD.getText(),Nadi.getText(),
                 Suhu.getText(),RR.getText(),Kelainan.getText(),Alergi.getText(),Diagnosa.getText(),Alasan.getText(),
                 Penunjang.getText(),Terapi.getText(),Tindakan.getText(),Rencana.getText()
-            },"no_rawat=? and jenis=? and no_rujukan=?","kd_dokter=?,alamat_tujuan=?,tanggal=?,status=?,no_sep=?,kd_faskes_asal=?,kd_faskes_tujuan=?,nm_faskes_tujuan=?,keluhan_utama=?,keadaan_umum=?,kesadaran=?,gcs=?,td=?,nadi=?,suhu=?,rr=?,kelainan=?,alergi=?,diagnosa=?,alasan=?,penunjang=?,terapi=?,tindakan=?,rencana=?",27,new String[]{
-                KdDokter.getText(),AlamatTujuan.getText(),
-                Valid.SetTgl(Tanggal.getText()),Status.getText(),NoSEP.getText(),kodeasal,KdTujuan.getText(),NmTujuan.getText(),
+            })==true){
+                tabMode.addRow(new Object[]{
+                    TNoRw.getText(),TNoRM.getText(),TPasien.getText(),Jenis.getText(),Valid.SetTgl(Tanggal.getText()),Status.getText(),
+                    NoRujukan.getText(),NoSEP.getText(),kodeasal,KdTujuan.getText(),NmTujuan.getText(),AlamatTujuan.getText(),
+                    KdDokter.getText(),NmDokter.getText(),Keluhan.getText(),KeadaanUmum.getText(),Kesadaran.getText(),GCS.getText(),
+                    TD.getText(),Nadi.getText(),Suhu.getText(),RR.getText(),Kelainan.getText(),Alergi.getText(),
+                    Diagnosa.getText(),Alasan.getText(),Penunjang.getText(),Terapi.getText(),Tindakan.getText(),Rencana.getText()
+                });
+                LCount.setText(""+tabMode.getRowCount());
+                emptTeks();
+                TabRawat.setSelectedIndex(1);
+        }
+    }
+
+    private void ganti() {
+        if(Sequel.mengedittf("rujukan_resume_klinis","no_rawat=? and jenis=? and no_rujukan=?","kd_dokter=?,alamat_tujuan=?,tanggal=?,status=?,no_sep=?,kd_faskes_asal=?,kd_faskes_tujuan=?,nm_faskes_tujuan=?,keluhan_utama=?,keadaan_umum=?,kesadaran=?,gcs=?,td=?,nadi=?,suhu=?,rr=?,kelainan=?,alergi=?,diagnosa=?,alasan=?,penunjang=?,terapi=?,tindakan=?,rencana=?",27,new String[]{
+                KdDokter.getText(),AlamatTujuan.getText(),Valid.SetTgl(Tanggal.getText()),Status.getText(),NoSEP.getText(),kodeasal,KdTujuan.getText(),NmTujuan.getText(),
                 Keluhan.getText(),KeadaanUmum.getText(),Kesadaran.getText(),GCS.getText(),TD.getText(),Nadi.getText(),
                 Suhu.getText(),RR.getText(),Kelainan.getText(),Alergi.getText(),Diagnosa.getText(),Alasan.getText(),
                 Penunjang.getText(),Terapi.getText(),Tindakan.getText(),Rencana.getText(),
-                TNoRw.getText(),Jenis.getText(),NoRujukan.getText()
-            });
-            if(hasil==false){
-                JOptionPane.showMessageDialog(null,"Maaf, data resume klinis rujukan gagal disimpan..!!");
-            }
-            return hasil;
+                tbObat.getValueAt(tbObat.getSelectedRow(),0).toString(),tbObat.getValueAt(tbObat.getSelectedRow(),3).toString(),tbObat.getValueAt(tbObat.getSelectedRow(),6).toString()
+            })==true){
+                tbObat.setValueAt(AlamatTujuan.getText(),tbObat.getSelectedRow(),11);
+                tbObat.setValueAt(KdDokter.getText(),tbObat.getSelectedRow(),12);
+                tbObat.setValueAt(NmDokter.getText(),tbObat.getSelectedRow(),13);
+                tbObat.setValueAt(Keluhan.getText(),tbObat.getSelectedRow(),14);
+                tbObat.setValueAt(KeadaanUmum.getText(),tbObat.getSelectedRow(),15);
+                tbObat.setValueAt(Kesadaran.getText(),tbObat.getSelectedRow(),16);
+                tbObat.setValueAt(GCS.getText(),tbObat.getSelectedRow(),17);
+                tbObat.setValueAt(TD.getText(),tbObat.getSelectedRow(),18);
+                tbObat.setValueAt(Nadi.getText(),tbObat.getSelectedRow(),19);
+                tbObat.setValueAt(Suhu.getText(),tbObat.getSelectedRow(),20);
+                tbObat.setValueAt(RR.getText(),tbObat.getSelectedRow(),21);
+                tbObat.setValueAt(Kelainan.getText(),tbObat.getSelectedRow(),22);
+                tbObat.setValueAt(Alergi.getText(),tbObat.getSelectedRow(),23);
+                tbObat.setValueAt(Diagnosa.getText(),tbObat.getSelectedRow(),24);
+                tbObat.setValueAt(Alasan.getText(),tbObat.getSelectedRow(),25);
+                tbObat.setValueAt(Penunjang.getText(),tbObat.getSelectedRow(),26);
+                tbObat.setValueAt(Terapi.getText(),tbObat.getSelectedRow(),27);
+                tbObat.setValueAt(Tindakan.getText(),tbObat.getSelectedRow(),28);
+                tbObat.setValueAt(Rencana.getText(),tbObat.getSelectedRow(),29);
+                emptTeks();
+                TabRawat.setSelectedIndex(1);
         }
-        return false;
+    }
+
+    private void hapus() {
+        if(Sequel.queryu2tf("delete from rujukan_resume_klinis where rujukan_resume_klinis.no_rawat=? and rujukan_resume_klinis.jenis=? and rujukan_resume_klinis.no_rujukan=?",3,new String[]{
+            tbObat.getValueAt(tbObat.getSelectedRow(),0).toString(),tbObat.getValueAt(tbObat.getSelectedRow(),3).toString(),tbObat.getValueAt(tbObat.getSelectedRow(),6).toString()
+        })==true){
+            tabMode.removeRow(tbObat.getSelectedRow());
+            LCount.setText(""+tabMode.getRowCount());
+            TabRawat.setSelectedIndex(1);
+        }else{
+            JOptionPane.showMessageDialog(null,"Gagal menghapus..!!");
+        }
     }
 
     private Map<String, Object> getParameter() {
@@ -2129,11 +2094,10 @@ public final class BridgingResumeKlinisRujukan extends javax.swing.JDialog {
     public void isCek(){
         BtnSimpan.setEnabled(akses.getsisrute_rujukan_keluar());
         BtnHapus.setEnabled(akses.getsisrute_rujukan_keluar());
+        BtnEdit.setEnabled(akses.getsisrute_rujukan_keluar());
         BtnPrint.setEnabled(akses.getsisrute_rujukan_keluar());
         MnSuratPengantar.setEnabled(akses.getsisrute_rujukan_keluar());
         MnResumeKlinis.setEnabled(akses.getsisrute_rujukan_keluar());
-        BtnSurat.setEnabled(akses.getsisrute_rujukan_keluar());
-        BtnResume.setEnabled(akses.getsisrute_rujukan_keluar());
     }
 
     private void runBackground(Runnable task) {

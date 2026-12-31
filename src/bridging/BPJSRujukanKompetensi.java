@@ -1271,12 +1271,13 @@ public final class BPJSRujukanKompetensi extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnSimpanKeyPressed
 
     private void BtnBatalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnBatalActionPerformed
+        TabRawat.setSelectedIndex(0);
         emptTeks();
     }//GEN-LAST:event_BtnBatalActionPerformed
 
     private void BtnBatalKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnBatalKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_SPACE){
-            emptTeks();
+            BtnBatalActionPerformed(null);
         }else{
             Valid.pindah(evt,BtnSimpan,BtnHapus);
         }

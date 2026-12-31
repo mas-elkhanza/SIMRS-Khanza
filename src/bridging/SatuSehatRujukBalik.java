@@ -57,7 +57,7 @@ public final class SatuSehatRujukBalik extends javax.swing.JDialog {
     private ResultSet rs;
     private int i=0;
     private ApiSatuSehatRujukan api=new ApiSatuSehatRujukan();
-    private String json="",idorganisasi="",idasuransi="",idcondition="";
+    private String json="",idorganisasi="",idasuransi="",idfaskes="",idcondition="";
     private JsonNode root;
     private StringBuilder htmlContent;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
@@ -747,6 +747,9 @@ public final class SatuSehatRujukBalik extends javax.swing.JDialog {
             Valid.textKosong(BtnDiagnosa,"Diagnosa Rujuk Balik");
         }else if(IDFaskes.getText().trim().equals("")||NmFaskes.getText().trim().equals("")){
             Valid.textKosong(IDFaskes,"Faskes Tujuan");
+        }else if(!IDFaskes.getText().trim().equals(idfaskes)){
+            JOptionPane.showMessageDialog(null,"Maaf, ID Satu Sehat faskes tujuan berubah. Silahkan cek dulu faskes tujuan..!!");
+            BtnFaskes.requestFocus();
         }else if(Kriteria.getText().trim().equals("")){
             Valid.textKosong(Kriteria,"Kriteria Rujuk Balik");
         }else if(Instruksi.getText().trim().equals("")){
@@ -764,8 +767,11 @@ public final class SatuSehatRujukBalik extends javax.swing.JDialog {
     private void BtnBatalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnBatalActionPerformed
         if(ceksukses==true){
             JOptionPane.showMessageDialog(null,"Maaf, proses ke Satu Sehat masih berjalan. Silahkan tunggu sampai selesai..!!");
-        }else{
+        }else if(TNoRw.getText().equals("")){
             emptTeks();
+            TabRawat.setSelectedIndex(0);
+        }else{
+            setNoRm(TNoRw.getText(),Status.getText());
         }
     }//GEN-LAST:event_BtnBatalActionPerformed
 
@@ -1355,7 +1361,8 @@ public final class SatuSehatRujukBalik extends javax.swing.JDialog {
     private void cekFaskes() {
         NmFaskes.setText("");
         AlamatFaskes.setText("");
-        root=api.get("/Organization/"+IDFaskes.getText().trim());
+        idfaskes=IDFaskes.getText().trim();
+        root=api.get("/Organization/"+idfaskes);
         if(root==null){
             JOptionPane.showMessageDialog(null,"Faskes tujuan tidak ditemukan. "+api.getPesan()+"..!!");
         }else{
@@ -1649,6 +1656,7 @@ public final class SatuSehatRujukBalik extends javax.swing.JDialog {
         Instruksi.setText("");
         idasuransi="";
         idcondition="";
+        idfaskes="";
     }
 
     public void isCek(){
